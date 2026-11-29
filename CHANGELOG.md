@@ -5,6 +5,13 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 <!-- Der Abschnitt einer Version beginnt mit „## [x.y.z]“ und reicht bis zum nächsten „## [“.
      Der Release-Workflow übernimmt genau diesen Abschnitt als Text des GitHub-Releases. -->
 
+## [Unveröffentlicht]
+
+### Behoben
+- **Drucken unter Linux:** Mindmap und Karteikarten druckten unter Linux eine große graue Fläche mit, die Mindmap zusätzlich eine leere zweite Seite; die Folien der Präsentation liefen ohne Seitenumbruch ineinander. Jetzt druckt jede Ansicht nur ihren Inhalt, eine Folie je Seite. Unter Windows bleibt der Druck unverändert.
+- **Einstellungen:** Die Reiter brachen bei manchen Zoomstufen unsauber um; jetzt brechen sie bei Bedarf ordentlich in eine weitere Zeile um.
+- **Statusleiste:** Bleibt auch im schmalen Fenster oder bei großem Zoom einzeilig – weniger wichtige Angaben (Textstellen, Dokumentzahl) treten dann zurück, KI-Modell und Profil werden gekürzt und stehen vollständig im Tooltip.
+
 ## [1.3.0] – 2026-11-27
 
 StudyScope kann im Chat auf Wunsch zusätzlich im Internet suchen, lässt sich in Stufen vergrößern und verkleinern und schützt Ihre API-Schlüssel unter Windows jetzt deutlich besser.

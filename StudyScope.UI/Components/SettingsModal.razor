@@ -23,13 +23,14 @@
             </button>
         </div>
 
-        <!-- Abschnitte: KI-Modell (Chat/Skripte) und Sprachausgabe (Audio) -->
-        <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--ss-border-light);">
-            <button type="button" class="st-tab @(section == "ai" ? "active" : "")" @onclick='() => section = "ai"'>@UiStrings.Settings_Tab_Ai</button>
-            <button type="button" class="st-tab @(section == "speech" ? "active" : "")" @onclick='() => section = "speech"'>@UiStrings.Settings_Tab_Speech</button>
-            <button type="button" class="st-tab @(section == "export" ? "active" : "")" @onclick='() => section = "export"'>@UiStrings.Settings_Tab_Export</button>
-            <button type="button" class="st-tab @(section == "websearch" ? "active" : "")" @onclick='() => section = "websearch"'>@UiStrings.Settings_Tab_WebSearch</button>
-            <button type="button" class="st-tab @(section == "appearance" ? "active" : "")" @onclick='() => section = "appearance"'>@UiStrings.Settings_Tab_Appearance</button>
+        <!-- Abschnitte. Die Reiter dürfen umbrechen (künftige Sprachen/Reiter, Zoom): jede Zeile hat ihre eigene
+             Unterstreichung, es gibt keinen gemeinsamen Rahmen, an dem der aktive Reiter hängen müsste. -->
+        <div class="st-tabs" role="tablist" aria-label="@UiStrings.Settings_Title">
+            @foreach (var (id, label) in Sections)
+            {
+                <button type="button" role="tab" class="st-tab @(section == id ? "active" : "")" aria-selected="@(section == id ? "true" : "false")"
+                        data-label="@label" @onclick="() => section = id">@label</button>
+            }
         </div>
         </div>
 
@@ -236,8 +237,14 @@
     .st-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 22px; }
     .st-footer { position: sticky; inset-block-end: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; padding-block: 12px 18px; background: var(--ss-surface); border-block-start: 1px solid var(--ss-border-light); }
     .st-footer-end { justify-content: flex-end; }
-    .st-tab { border: 1px solid transparent; border-bottom: none; background: transparent; padding: 6px 10px; white-space: nowrap; font-size: 13px; cursor: pointer; border-start-start-radius: 4px; border-start-end-radius: 4px; color: var(--ss-text-2); margin-bottom: -1px; }
-    .st-tab.active { background: var(--ss-surface); border-color: var(--ss-border-light); font-weight: bold; color: var(--ss-text); }
+    /* Reiter: brechen bei Platzmangel sauber in weitere Zeilen um, ohne festes Pixel-Budget */
+    .st-tabs { display: flex; flex-wrap: wrap; column-gap: 2px; row-gap: 2px; margin-bottom: 14px; border-bottom: 1px solid var(--ss-border-light); }
+    .st-tab { display: inline-flex; flex-direction: column; align-items: center; border: none; border-bottom: 2px solid transparent; background: transparent; padding: 6px 10px; white-space: nowrap; font-size: 13px; font-family: inherit; cursor: pointer; border-start-start-radius: 4px; border-start-end-radius: 4px; color: var(--ss-text-2); }
+    .st-tab:hover { background: var(--ss-hover); }
+    .st-tab.active { border-bottom-color: var(--ss-primary); font-weight: bold; color: var(--ss-text); }
+    .st-tab:focus-visible { outline: 2px solid var(--ss-primary); outline-offset: -2px; }
+    /* Fette Fassung unsichtbar mitreservieren: der aktive Reiter wird nicht breiter (kein Umbruch beim Wechsel) */
+    .st-tab[data-label]::after { content: attr(data-label); font-weight: bold; height: 0; overflow: hidden; visibility: hidden; user-select: none; pointer-events: none; }
 </style>
 
 @code {
@@ -247,6 +254,16 @@
     [Parameter] public string InitialSection { get; set; } = "ai";
 
     private string section = "ai";
+
+    /// <summary>Reiter in Anzeigereihenfolge (Eigenschaft, damit die Texte nach einem Sprachwechsel neu gelesen werden).</summary>
+    private static IReadOnlyList<(string Id, string Label)> Sections =>
+    [
+        ("ai", UiStrings.Settings_Tab_Ai),
+        ("speech", UiStrings.Settings_Tab_Speech),
+        ("export", UiStrings.Settings_Tab_Export),
+        ("websearch", UiStrings.Settings_Tab_WebSearch),
+        ("appearance", UiStrings.Settings_Tab_Appearance),
+    ];
 
     protected override void OnInitialized() => section = InitialSection is "speech" or "export" or "websearch" or "appearance" ? InitialSection : "ai";
 

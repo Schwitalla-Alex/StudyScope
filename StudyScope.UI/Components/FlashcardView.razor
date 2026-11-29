@@ -416,20 +416,10 @@
                 display: none;
             }
 
+            /* Druck / PDF (gemeinsamer Druckweg, Druckbereich .print-only-container) */
             @@media print {
-                body * {
-                    visibility: hidden;
-                }
-
-                .print-only-container, .print-only-container * {
-                    visibility: visible;
-                }
-
                 .print-only-container {
                     display: block !important;
-                    position: absolute;
-                    inset-inline-start: 0;
-                    top: 0;
                     width: 100%;
                 }
 
@@ -665,7 +655,15 @@
 
     private async Task PrintCardsAsync()
     {
-        await JSRuntime.InvokeVoidAsync("window.print");
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("studyScopePrint.print", ".print-only-container");
+        }
+        catch (Exception ex)
+        {
+            statusMessage = Loc.Format(UiStrings.Common_PrintDialogFailed, ("error", ex.Message));
+            isErrorMessage = true;
+        }
     }
 
     private async Task ExportMarkdownAsync()

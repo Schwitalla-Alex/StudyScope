@@ -228,14 +228,12 @@
         @@keyframes mm-slide { 0% { left: -40%; } 100% { left: 100%; } }  /* ss:physisch – Ladebalken läuft immer von links nach rechts */
         .mm-print-header { display: none; }
 
-        /* Druck / PDF: nur die Mindmap als Grafik, auf eine A4-Seite quer eingepasst */
+        /* Druck / PDF (gemeinsamer Druckweg, Druckbereich .mm-canvas): nur die Mindmap als Grafik auf einer Seite.
+           Windows druckt A4 quer; WebKitGTK (Linux) beachtet @@page size nicht, daher passt die Grafik auch ins Hochformat. */
         @@media print {
             @@page { size: A4 landscape; margin: 12mm; }
-            body * { visibility: hidden; }
-            .mm-canvas, .mm-canvas * { visibility: visible; }
-            .mm-canvas { position: absolute; left: 0; top: 0;  /* ss:physisch – Druckseite */ width: 100%; overflow: visible !important; border: none !important; border-radius: 0; }
+            .mm-canvas { width: 100%; border: none !important; border-radius: 0; background: none !important; }
             .mm-print-header { display: block; margin-bottom: 6mm; }
-            .mm-root { overflow: visible !important; }
             .mm-canvas svg {
                 width: 100% !important;
                 height: auto !important;
@@ -313,7 +311,7 @@
 
         try
         {
-            await JSRuntime.InvokeVoidAsync("window.print");
+            await JSRuntime.InvokeVoidAsync("studyScopePrint.print", ".mm-canvas");
         }
         catch (Exception ex)
         {

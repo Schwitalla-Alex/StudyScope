@@ -214,13 +214,13 @@
 
         .pp-print-only { display: none; }
 
-        /* Druck / PDF: jede Folie auf eine eigene Seite im Format 16:9 */
+        /* Druck / PDF (gemeinsamer Druckweg, Druckbereich .pp-print-only): jede Folie auf eine eigene Seite. Windows
+           druckt im Format 297 × 167 mm; WebKitGTK (Linux) beachtet @@page size nicht – dort füllt die Folie die
+           Seitenbreite (A4 hoch oder quer) im Seitenverhältnis des Folienformats. */
         @@media print {
             @@page { size: 297mm 167mm; margin: 0; }
-            body * { visibility: hidden; }
-            .pp-print-only, .pp-print-only * { visibility: visible; }
-            .pp-print-only { display: block; position: absolute; left: 0; top: 0; width: 297mm; }  /* ss:physisch – Druckseite */
-            .pp-print-page { width: 297mm; height: 167mm; overflow: hidden; break-after: page; page-break-after: always; }
+            .pp-print-only { display: block !important; width: 100%; }
+            .pp-print-page { width: 100%; aspect-ratio: 297 / 167; overflow: hidden; break-after: page; page-break-after: always; }
             .pp-print-page:last-child { break-after: auto; page-break-after: auto; }
             .pp-print-page .pp-slide { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
@@ -366,7 +366,7 @@
     {
         try
         {
-            await JSRuntime.InvokeVoidAsync("window.print");
+            await JSRuntime.InvokeVoidAsync("studyScopePrint.print", ".pp-print-only");
         }
         catch (Exception ex)
         {
