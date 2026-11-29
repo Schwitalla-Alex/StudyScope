@@ -61,6 +61,8 @@ Setup und `install.sh` erscheinen in der Sprache Ihres Systems: Deutsch auf deut
 
 `install.sh` prüft die benötigten Systembibliotheken (WebKitGTK 4.1, GTK 3, libnotify, ICU), nennt bei Bedarf den passenden Installationsbefehl Ihrer Distribution und startet dann den Setup-Assistenten. Installiert wird nach `~/.local/share/StudyScope`, mit Eintrag im Anwendungsmenü. Deinstallation über den Menüeintrag (Rechtsklick ➔ „StudyScope deinstallieren“) oder mit `bash install.sh --uninstall`.
 
+**Drucken unter Linux:** Querformat ist derzeit nicht zuverlässig – wählt man im Druckdialog unter „Seite einrichten“ das Querformat, erzeugt WebKitGTK leere Seiten (auch außerhalb von StudyScope). Bitte im Hochformat drucken; alle Druckansichten von StudyScope sind dafür ausgelegt.
+
 ### Download-Links
 Diese Links zeigen immer auf die neueste veröffentlichte Version und eignen sich z. B. für eine Homepage:
 
