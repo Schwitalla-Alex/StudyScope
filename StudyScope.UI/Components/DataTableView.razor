@@ -407,15 +407,14 @@
         .dt-empty-row { text-align: center; color: var(--ss-text-muted); padding: 20px !important; cursor: default !important; }
         .dt-empty { margin: auto; text-align: center; color: var(--ss-text-muted); max-width: 480px; background: var(--ss-surface); padding: 30px; border-radius: 8px; border: 1px dashed var(--ss-border); }
 
+        /* Druck / PDF (gemeinsamer Druckweg, Druckbereich .dt-print-area): Windows A4 quer, WebKitGTK (Linux) beachtet
+           @@page size nicht – die Tabelle bricht dann im Hochformat um. */
         @@media print {
             @@page { size: A4 landscape; margin: 12mm; }
-            body * { visibility: hidden; }
-            .dt-print-area, .dt-print-area * { visibility: visible; }
-            .dt-print-area { position: absolute; left: 0; top: 0; width: 100%; display: block; }  /* ss:physisch – Druckseite */
+            .dt-print-area { width: 100%; display: block !important; }
             .dt-print-header { display: block; margin-bottom: 5mm; }
             .dt-noprint, .dt-noprint * { display: none !important; }
-            .dt-scroll { overflow: visible !important; max-height: none !important; min-height: 0 !important; border: none; border-radius: 0; }
-            .dt-root, .dt-main, .dt-body { background: var(--ss-surface) !important; overflow: visible !important; }
+            .dt-scroll { overflow: visible !important; max-height: none !important; min-height: 0 !important; border: none; border-radius: 0; background: none !important; }
             .dt-table { font-size: 9pt; }
             .dt-table th { position: static; background: var(--ss-selected-bg) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .dt-table thead { display: table-header-group; }
@@ -714,7 +713,7 @@
         StateHasChanged();
         try
         {
-            await JSRuntime.InvokeVoidAsync("window.print");
+            await JSRuntime.InvokeVoidAsync("studyScopePrint.print", ".dt-print-area");
         }
         catch (Exception ex)
         {

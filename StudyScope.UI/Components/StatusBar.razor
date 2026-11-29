@@ -5,15 +5,18 @@
 @inject ZoomViewModel ZoomVm
 @implements IDisposable
 
-<div style="background: var(--ss-panel); border-top: 1px solid var(--ss-border); padding: 4px 15px; font-size: 12px; color: var(--ss-text-2); display: flex; justify-content: space-between; align-items: center; user-select: none;">
+<!-- Immer einzeilig: bei wenig Platz fallen zuerst die Textstellen, dann die Dokumentzahl weg (Container-Abfragen),
+     KI-Modell und Profil werden gekürzt (voller Text im Tooltip); Wiedergabe und Zoom bleiben sichtbar. -->
+<div class="sb-bar">
+<div class="sb-inner">
     <!-- Linker Bereich: Dokumente & Textstellen -->
-    <div style="display: flex; gap: 20px;">
-        <span>@LocHtml.Format(UiStrings.Status_Documents, ("total", DocVm.TotalDocumentCount), ("active", DocVm.ActiveDocumentCount))</span>
-        <span>@LocHtml.Format(UiStrings.Status_Chunks, ("count", DocVm.TotalChunkCount))</span>
+    <div class="sb-left">
+        <span class="sb-docs">@LocHtml.Format(UiStrings.Status_Documents, ("total", DocVm.TotalDocumentCount), ("active", DocVm.ActiveDocumentCount))</span>
+        <span class="sb-chunks">@LocHtml.Format(UiStrings.Status_Chunks, ("count", DocVm.TotalChunkCount))</span>
     </div>
 
     <!-- Rechter Bereich: laufende Wiedergabe, aktives KI-Modell & Profil -->
-    <div style="display: flex; gap: 20px; align-items: center;">
+    <div class="sb-right">
         @if (AuVm.NowPlayingTitle is { } playing)
         {
             <span class="sb-audio" title="@UiStrings.Status_AudioTitle">
@@ -39,12 +42,22 @@
         {
             <span class="sb-web" title="@Loc.Format(UiStrings.Status_WebOnTitle, ("provider", DocVm.WebSearchProviderName))">@UiStrings.Status_WebOn</span>
         }
-        <span>@UiStrings.Status_Ai <b>@DocVm.CurrentAiModelDisplayName</b></span>
-        <span>@UiStrings.Status_Profile <b>@DocVm.CurrentProfileDisplayName</b></span>
+        <span class="sb-fit" title="@DocVm.CurrentAiModelDisplayName">@UiStrings.Status_Ai <b>@DocVm.CurrentAiModelDisplayName</b></span>
+        <span class="sb-fit" title="@DocVm.CurrentProfileDisplayName">@UiStrings.Status_Profile <b>@DocVm.CurrentProfileDisplayName</b></span>
     </div>
+</div>
 </div>
 
 <style>
+    .sb-bar { container-type: inline-size; background: var(--ss-panel); border-top: 1px solid var(--ss-border); padding: 4px 15px; font-size: 12px; color: var(--ss-text-2); user-select: none; }
+    .sb-inner { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 20px; white-space: nowrap; min-width: 0; }
+    .sb-left, .sb-right { display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; min-width: 0; }
+    .sb-left { flex: 0 1 auto; overflow: hidden; }
+    .sb-right { flex: 0 1 auto; justify-content: flex-end; }
+    .sb-right > * { flex: 0 0 auto; }
+    .sb-right > .sb-fit { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; }
+    @@container (max-width: 900px) { .sb-chunks { display: none; } }
+    @@container (max-width: 620px) { .sb-docs { display: none; } }
     .sb-audio { display: inline-flex; align-items: center; gap: 5px; max-width: 460px; white-space: nowrap; background: var(--ss-surface); border: 1px solid var(--ss-border); border-radius: 10px; padding-block: 0; padding-inline: 8px 4px; }
     .sb-audio b { overflow: hidden; text-overflow: ellipsis; max-width: 220px; display: inline-block; vertical-align: bottom; }
     .sb-audio-btn { border: none; background: transparent; cursor: pointer; font-size: 12px; padding: 1px 4px; border-radius: 4px; }

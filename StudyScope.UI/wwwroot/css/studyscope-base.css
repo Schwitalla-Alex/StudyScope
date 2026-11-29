@@ -241,10 +241,22 @@ body.ss-resizing, body.ss-resizing * { cursor: col-resize !important; user-selec
 @media (prefers-reduced-motion: reduce) {
     .ss-sidebar, .ss-sidebar-inner, .ss-sidebar-rail, .ss-sidebar.collapsed .ss-sidebar-inner, .ss-sidebar.collapsed .ss-sidebar-rail { transition: none; }
 }
-/* Druck: Die Reiter blenden mit „body * { visibility: hidden }“ alles außer ihrem Druckbereich aus. Die sichtbar
-   geschaltete schmale Leiste ist spezifischer und würde sonst mitgedruckt. */
+/* Druck (gemeinsamer Druckweg, studyscope-print.js): Gedruckt wird nur der Bereich mit „ss-print-target“. Alles andere
+   fällt per display: none heraus, die Vorfahren verlieren Höhe, Rahmen, Hintergrund und Überlauf. So fließt der Inhalt
+   über beliebig viele Seiten, und es gibt weder Leerseiten noch graue Flächen – auch unter WebKitGTK (Linux), das den
+   Hintergrund des body mitdruckt und 100vh beim Drucken mit der Fensterhöhe rechnet. Die Komponenten legen nur noch
+   ihr eigenes Aussehen fest (Kopfzeile, Tabellenrahmen, Folienumbruch); @page size beachtet WebKitGTK nicht, daher
+   müssen alle Druckansichten auch im Hochformat passen. */
 @media print {
-    .ss-sidebar-rail, .ss-sidebar-rail * { visibility: hidden !important; }
-    .ss-sidebar-resizer, .ss-resize-overlay { display: none !important; }
-    .ss-menu { display: none !important; }
+    html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; background: none !important; }
+    body { display: block !important; }
+    html.ss-printing body *:not(:has(.ss-print-target)):not(.ss-print-target):not(.ss-print-target *) { display: none !important; }
+    html.ss-printing body :has(.ss-print-target) {
+        display: block !important; position: static !important; inset: auto !important; width: auto !important;
+        height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important;
+        margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+        box-shadow: none !important; transform: none !important;
+    }
+    html.ss-printing .ss-print-target { position: static !important; overflow: visible !important; margin: 0 !important; }
+    .ss-sidebar-resizer, .ss-resize-overlay, .ss-menu { display: none !important; }
 }
