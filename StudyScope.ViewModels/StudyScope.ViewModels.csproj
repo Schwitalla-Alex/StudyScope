@@ -6,10 +6,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-  </ItemGroup>
-
   <!-- Texte der Oberfläche: neutrale Sprache Deutsch, typisierte Klasse VmStrings wird beim Bauen erzeugt -->
   <ItemGroup>
     <EmbeddedResource Update="Resources\VmStrings.resx">
