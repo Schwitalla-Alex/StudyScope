@@ -103,9 +103,14 @@ public class PiperCatalogTests
         var workflow = File.ReadAllText(Path.Combine(RepositoryRoot, ".github", "workflows", "piper-engine.yml"));
         string Env(string name) => Regex.Match(workflow, $@"^\s*{name}:\s*""([^""]+)""", RegexOptions.Multiline).Groups[1].Value;
 
-        Assert.That(Env("PIPER_RELEASE"), Is.EqualTo(PiperCatalog.EngineVersion));
-        Assert.That(Env("PIPER_FILE_VERSION"), Is.EqualTo(PiperCatalog.EngineFileVersion));
-        Assert.That("https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-" + Uri.EscapeDataString(Env("PIPER_RELEASE")),
+        // Gleiches Upstream (Version + Commit); die Bau-Nummer des Workflows darf der des Katalogs vorauslaufen, bis das
+        // neue Release veröffentlicht und im Katalog eingetragen ist (bestehende Releases werden nie verändert)
+        static string Upstream(string release) => release.Split('+')[0] + "+" + release.Split('+')[1].Split('.')[0];
+        Assert.That(Upstream(Env("PIPER_RELEASE")), Is.EqualTo(Upstream(PiperCatalog.EngineVersion)));
+        Assert.That(Env("PIPER_COMMIT"), Does.StartWith(PiperCatalog.EngineVersion.Split('+')[1].Split('.')[0]));
+        Assert.That(BuildNumber(Env("PIPER_RELEASE")), Is.GreaterThanOrEqualTo(BuildNumber(PiperCatalog.EngineVersion)));
+        Assert.That(PiperCatalog.EngineFileVersion, Is.EqualTo(PiperCatalog.EngineVersion.Replace('+', '-')));
+        Assert.That("https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-" + Uri.EscapeDataString(PiperCatalog.EngineVersion),
             Is.EqualTo(PiperCatalog.EngineReleaseUrl));
 
         var windows = PiperCatalog.EngineFor("win-x64");
@@ -116,6 +121,13 @@ public class PiperCatalogTests
             + "/piper-engine-" + PiperCatalog.EngineFileVersion + "-win-x64.zip"));
         Assert.That(PiperCatalog.EngineFor("linux-arm64"), Is.Null);
         Assert.That(PiperCatalog.EngineFor(null), Is.Null);
+    }
+
+    /// <summary>Bau-Nummer hinter dem Commit („1.8.0+d82a3ca.2“ → 2; ohne Nummer 1).</summary>
+    private static int BuildNumber(string release)
+    {
+        var parts = release.Split('+')[1].Split('.');
+        return parts.Length > 1 ? int.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture) : 1;
     }
 
     /// <summary>

@@ -33,8 +33,13 @@ env:
   PIPER_VERSION: "1.8.0"
   PIPER_BASE_TAG: "v1.8.0"
   PIPER_COMMIT: "d82a3caca2e548f81494e2f872833b3d20f5bef5"
-  PIPER_RELEASE: "1.8.0+d82a3ca"
-  PIPER_FILE_VERSION: "1.8.0-d82a3ca"
+  # Bau 2 (Endung „.2“): Linux auf ubuntu-22.04 (glibc 2.35) statt 24.04 – passt zu Ubuntu 22.04 / Debian 12.
+  # Bestehende Releases werden nie verändert, daher neue Bau-Nummer statt neuem Bau unter altem Namen.
+  PIPER_RELEASE: "1.8.0+d82a3ca.2"
+  PIPER_FILE_VERSION: "1.8.0-d82a3ca.2"
+  # Linux-Voraussetzungen von StudyScope (Ubuntu 22.04 / Debian 12): höchstens diese Versionen (check-glibc.sh)
+  MAX_GLIBC: "2.35"
+  MAX_GLIBCXX: "3.4.30"
   # Abhängigkeiten, die libpiper/CMakeLists.txt auf diesem Commit festlegt (werden beim Bau geprüft)
   ESPEAK_COMMIT: "212928b394a96e8fd2096616bfd54e17845c48f6"
   OPENJTALK_COMMIT: "4a1ef70897689d2ee6b8f9be35454a3a4b15b289"
@@ -57,7 +62,8 @@ jobs:
         include:
           - os: windows-latest
             rid: win-x64
-          - os: ubuntu-24.04
+          # ältestes unterstütztes Ubuntu: das Ergebnis läuft auch auf neueren Systemen (Probelauf im Job „compat“)
+          - os: ubuntu-22.04
             rid: linux-x64
     defaults:
       run:
@@ -121,6 +127,10 @@ jobs:
           bash .github/piper-engine/package.sh "${{ matrix.rid }}" install ort \
             build/espeak_ng/src/espeak_ng_external build/open_jtalk/src/openjtalk_external upstream out
 
+      - name: glibc-Wächter (Ubuntu 22.04 / Debian 12)
+        if: matrix.rid == 'linux-x64'
+        run: bash .github/piper-engine/check-glibc.sh out/piper "$MAX_GLIBC" "$MAX_GLIBCXX"
+
       - name: Stimmen für den Probelauf (Cache)
         uses: actions/cache@v6
         with:
@@ -159,6 +169,70 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+  # Das auf ubuntu-22.04 gebaute Linux-Paket auf neueren bzw. anderen Systemen starten: gleicher Probelauf
+  # (Länge des Testsatzes thorsten/joe) mit dem fertigen Archiv, ohne Bauwerkzeuge.
+  compat-ubuntu:
+    name: Linux-Paket auf Ubuntu 24.04
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: StudyScope holen (Skripte)
+        uses: actions/checkout@v7
+
+      - name: Linux-Paket holen
+        uses: actions/download-artifact@v8
+        with:
+          name: piper-engine-linux-x64
+          path: dist
+
+      - name: Entpacken
+        run: mkdir out && tar -xzf dist/piper-engine-*-linux-x64.tar.gz -C out && ls -l out/piper
+
+      - name: Stimmen für den Probelauf (Cache)
+        uses: actions/cache@v6
+        with:
+          path: voices-cache
+          key: piper-voices-${{ env.VOICES_COMMIT }}-thorsten-joe
+
+      - name: Probelauf de/en
+        run: bash .github/piper-engine/smoke-test.sh out/piper voices-cache
+
+  compat-debian:
+    name: Linux-Paket auf Debian 12
+    needs: build
+    runs-on: ubuntu-24.04
+    container: debian:12
+    timeout-minutes: 20
+    steps:
+      - name: Werkzeuge für den Probelauf
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl python3
+          ldd --version | head -n 1
+
+      - name: StudyScope holen (Skripte)
+        uses: actions/checkout@v7
+
+      - name: Linux-Paket holen
+        uses: actions/download-artifact@v8
+        with:
+          name: piper-engine-linux-x64
+          path: dist
+
+      - name: Entpacken
+        run: mkdir out && tar -xzf dist/piper-engine-*-linux-x64.tar.gz -C out && ls -l out/piper
+
+      - name: Stimmen für den Probelauf (Cache)
+        uses: actions/cache@v6
+        with:
+          path: voices-cache
+          key: piper-voices-${{ env.VOICES_COMMIT }}-thorsten-joe
+
+      - name: Probelauf de/en
+        shell: bash
+        run: bash .github/piper-engine/smoke-test.sh out/piper voices-cache
+
   source:
     name: Quellarchiv (GPL-3.0)
     runs-on: ubuntu-24.04
@@ -180,7 +254,7 @@ jobs:
 
   release:
     name: Release-Entwurf anlegen
-    needs: [build, source]
+    needs: [build, compat-ubuntu, compat-debian, source]
     if: github.event_name == 'workflow_dispatch' && inputs.release && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -204,6 +278,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: dist
+          pattern: piper-engine-*
           merge-multiple: true
 
       - name: Prüfsummen und Release-Text
