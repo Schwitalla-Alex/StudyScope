@@ -28,7 +28,7 @@ public partial class AudioViewModel : INotifyPropertyChanged
 {
     public static string LocalAiHint => SpeechProviderState.LocalAiHint;
     public static string GeminiPrivacyHint => SpeechProviderState.GeminiPrivacyHint;
-    public static string NoFileExportHint => SpeechProviderState.NoFileExportHint;
+    public string NoFileExportHint => _speech.NoFileExportHint;
 
     private readonly IAudioScriptService _audioService;
     private readonly IDocumentService _documentService;

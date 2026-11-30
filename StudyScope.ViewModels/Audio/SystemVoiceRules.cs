@@ -25,23 +25,34 @@ public static class SystemVoiceRules
     public static string WindowsVoiceHint(string? language) =>
         Loc.Format(VmStrings.Voice_WindowsInstallHint, ("language", LanguageKey(language)));
 
-    public static string LinuxNoSpeechHint => VmStrings.Voice_LinuxNoSpeech;
+    /// <summary>
+    /// Hinweis, wenn WebKitGTK unter Linux nicht vorliest: nennt die Offline-Stimme nur, wenn es für dieses System ein
+    /// Programm gibt (<paramref name="offlineVoiceAvailable"/>), sonst nur Gemini TTS.
+    /// </summary>
+    public static string LinuxNoSpeechHint(bool offlineVoiceAvailable) =>
+        offlineVoiceAvailable ? VmStrings.Voice_LinuxNoSpeechOffline : VmStrings.Voice_LinuxNoSpeech;
 
-    public static SpeechAvailability Evaluate(bool supported, IReadOnlyList<SpeechVoice> voices, bool isLinux, string? language)
+    /// <summary>Hinweis auf eine Sprachausgabe mit Audiodatei (Offline-Stimme nur, wenn es sie auf diesem System gibt).</summary>
+    public static string UseFileVoiceHint(bool offlineVoiceAvailable) =>
+        offlineVoiceAvailable ? VmStrings.Voice_UseOfflineOrGemini : VmStrings.Voice_UseGemini;
+
+    /// <param name="offlineVoiceAvailable">Gibt es für dieses System die Offline-Stimme (<c>PiperCatalog.IsSupportedOnThisPlatform</c>)?</param>
+    public static SpeechAvailability Evaluate(bool supported, IReadOnlyList<SpeechVoice> voices, bool isLinux, string? language,
+        bool offlineVoiceAvailable = false)
     {
         var key = LanguageKey(language);
         if (!supported)
         {
             return SpeechAvailability.Unavailable(
                 VmStrings.Voice_NotSupported,
-                isLinux ? LinuxNoSpeechHint : VmStrings.Voice_UseGemini);
+                isLinux ? LinuxNoSpeechHint(offlineVoiceAvailable) : UseFileVoiceHint(offlineVoiceAvailable));
         }
 
         if (voices.Count == 0)
         {
             return SpeechAvailability.Unavailable(
                 VmStrings.Voice_NoneInstalled,
-                isLinux ? LinuxNoSpeechHint : WindowsVoiceHint(key));
+                isLinux ? LinuxNoSpeechHint(offlineVoiceAvailable) : WindowsVoiceHint(key));
         }
 
         var matching = voices.Where(v => v.Matches(key)).ToList();
