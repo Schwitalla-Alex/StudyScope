@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using StudyScope.Core.Common;
 using StudyScope.Core.Interfaces;
 using StudyScope.Core.Models;
 using StudyScope.ViewModels.Mindmap;
@@ -67,6 +68,15 @@ public class ReportViewModel : INotifyPropertyChanged
 
     private async Task<string?> OutputLanguageSettingAsync(string profileName) =>
         OutputLanguageProvider == null ? null : await OutputLanguageProvider.GetSettingAsync(profileName);
+
+    /// <summary>
+    /// Websuche je Erstellung (fehlt in Tests bzw. ohne Dienst → Häkchen ausgeblendet). Ins Netz geht nur der selbst
+    /// eingegebene Suchtext (<see cref="WebQuery"/>), nie Vorlagen, eigene Vorgaben, Titel, Auszüge oder Dateinamen.
+    /// </summary>
+    public WebSearchConsent? WebSearch { get; set; }
+
+    /// <summary>Öffnet Web-Quellen im Browser des Systems (fehlt in Tests → nichts geöffnet).</summary>
+    public IExternalLinkOpener? LinkOpener { get; set; }
 
     public ReportViewModel(
         IReportService reportService,
@@ -159,6 +169,106 @@ public class ReportViewModel : INotifyPropertyChanged
     /// <summary>Videos mit Sprechtext (eingebettet wird der Text je Folie, nicht Folien oder Audio).</summary>
     public int VideoScriptCount => _videos.Items.Count(ReportVideoScripts.HasNarration);
 
+    // ---------------- Websuche (je Erstellung, Standard aus) ----------------
+
+    /// <summary>Häkchen „Auch im Internet suchen“ wird angeboten (Suchdienst im Programm vorhanden).</summary>
+    public bool IsWebSearchAvailable => WebSearch != null;
+
+    private bool _useWebSearch;
+    /// <summary>Häkchen im Formular „Neuer Bericht“ – nur über <see cref="RequestWebSearchAsync"/> einschaltbar.</summary>
+    public bool UseWebSearch { get => _useWebSearch; private set { _useWebSearch = value; OnPropertyChanged(); } }
+
+    private string _webQuery = string.Empty;
+    /// <summary>Suchtext des Formulars – der einzige Text, der ins Internet geht (anfangs leer, der Bericht hat kein Thema).</summary>
+    public string WebQuery { get => _webQuery; set { _webQuery = value ?? string.Empty; OnPropertyChanged(); } }
+
+    /// <summary>Suchdienst, an den der Suchtext ginge (für Hinweis und Kostenangabe).</summary>
+    public string WebSearchProviderName { get; private set; } = string.Empty;
+
+    /// <summary>Die Chat-KI des Profils läuft lokal (Hinweisdialog).</summary>
+    public bool IsLocalChatAi { get; private set; }
+
+    private bool _isWebNoticeOpen;
+    /// <summary>Der Hinweis vor dem ersten Suchen ist offen (Dialog anzeigen).</summary>
+    public bool IsWebNoticeOpen { get => _isWebNoticeOpen; private set { _isWebNoticeOpen = value; OnPropertyChanged(); } }
+
+    /// <summary>Hinweis unter dem Suchfeld: wohin der Text geht, bei Tavily mit Kosten.</summary>
+    public string WebSearchCostHint => string.Equals(WebSearchProviderName, "Tavily", StringComparison.Ordinal)
+        ? VmStrings.Report_WebHintTavily
+        : Loc.Format(VmStrings.WebForm_Hint, ("provider", WebSearchProviderName));
+
+    private bool _isSearchingWeb;
+    /// <summary>Die Websuche läuft gerade (vor der KI).</summary>
+    public bool IsSearchingWeb { get => _isSearchingWeb; private set { _isSearchingWeb = value; OnPropertyChanged(); } }
+
+    private bool _statusOpensWebSettings;
+    /// <summary>Die Statusmeldung bietet „Einstellungen öffnen“ an (Schlüssel bzw. Dienst prüfen).</summary>
+    public bool StatusOpensWebSettings { get => _statusOpensWebSettings; private set { _statusOpensWebSettings = value; OnPropertyChanged(); } }
+
+    /// <summary>
+    /// Häkchen „Auch im Internet suchen“: Ausschalten sofort; Einschalten nur mit eingerichtetem Dienst
+    /// (<see cref="WebSearchToggleResult.NotConfigured"/> → Einstellungen öffnen) und bestätigtem Hinweis
+    /// (<see cref="WebSearchToggleResult.NeedsNotice"/> → <see cref="IsWebNoticeOpen"/>). Nichts wird gesucht.
+    /// </summary>
+    public async Task<WebSearchToggleResult> RequestWebSearchAsync(bool enable)
+    {
+        if (!enable)
+        {
+            UseWebSearch = false;
+            return WebSearchToggleResult.Disabled;
+        }
+
+        if (WebSearch == null)
+            return WebSearchToggleResult.NotConfigured;
+
+        var check = await WebSearch.CheckAsync(_profileName);
+        WebSearchProviderName = check.ProviderName;
+        IsLocalChatAi = check.IsLocalChatAi;
+        OnPropertyChanged(nameof(WebSearchProviderName));
+        OnPropertyChanged(nameof(WebSearchCostHint));
+
+        switch (check.Result)
+        {
+            case WebSearchToggleResult.Enabled:
+                UseWebSearch = true;
+                return WebSearchToggleResult.Enabled;
+            case WebSearchToggleResult.NeedsNotice:
+                IsWebNoticeOpen = true;
+                return WebSearchToggleResult.NeedsNotice;
+            default:
+                UseWebSearch = false;
+                return WebSearchToggleResult.NotConfigured;
+        }
+    }
+
+    /// <summary>„Verstanden, einschalten“: merkt den Hinweis für diesen Dienst (Chat-Häkchen bleibt) und setzt das Häkchen.</summary>
+    public async Task AcceptWebNoticeAsync()
+    {
+        if (!IsWebNoticeOpen) return;
+        IsWebNoticeOpen = false;
+        if (WebSearch == null || string.IsNullOrEmpty(WebSearchProviderName))
+            return;
+
+        await WebSearch.AcceptNoticeAsync(_profileName, WebSearchProviderName);
+        UseWebSearch = true;
+    }
+
+    /// <summary>Hinweis abgebrochen: Häkchen bleibt aus, nichts gespeichert.</summary>
+    public void CancelWebNotice() => IsWebNoticeOpen = false;
+
+    /// <summary>
+    /// Öffnet die Web-Quelle zur Marke „[W n]“ des gewählten Berichts im Browser des Systems. Die Ansicht (iframe) meldet
+    /// nur die Nummer; geöffnet wird ausschließlich die gespeicherte Adresse des Treffers und nur, wenn sie http/https ist.
+    /// </summary>
+    /// <returns>false bei unbekannter Marke, ungültiger Adresse oder ohne Browser.</returns>
+    public bool OpenWebSource(int marker)
+    {
+        var source = SelectedReport?.WebSourceAt(marker);
+        if (source == null || LinkOpener == null || !ExternalUrl.TryParse(source.Url, out _))
+            return false;
+        return LinkOpener.OpenUrl(source.Url);
+    }
+
     // ---------------- Fortschritt und Status ----------------
 
     private bool _isBusy;
@@ -181,6 +291,7 @@ public class ReportViewModel : INotifyPropertyChanged
 
     public void ShowStatus(string message, bool isError, IReadOnlyList<string>? tips = null, string? details = null, bool isWarning = false)
     {
+        StatusOpensWebSettings = false;
         IsError = isError;
         IsWarning = !isError && isWarning;
         StatusTips = tips ?? Array.Empty<string>();
@@ -191,6 +302,7 @@ public class ReportViewModel : INotifyPropertyChanged
     public void ClearStatus()
     {
         StatusMessage = null;
+        StatusOpensWebSettings = false;
         StatusTips = Array.Empty<string>();
         StatusDetails = null;
         IsError = false;
@@ -209,6 +321,9 @@ public class ReportViewModel : INotifyPropertyChanged
 
         _library = await _reportService.LoadLibraryAsync(profileName);
         await LoadStudioContentAsync(profileName);
+        UseWebSearch = false;
+        WebQuery = string.Empty;
+        CancelWebNotice();
 
         // Standard-Einbettungen: alles, was vorhanden ist
         NewEmbeds = new ReportEmbeds
@@ -344,6 +459,14 @@ public class ReportViewModel : INotifyPropertyChanged
             return;
         }
 
+        // Ohne eigenen Suchtext keine Websuche – und kein still erzeugter Bericht ohne Web
+        var webQueryText = UseWebSearch && WebSearch != null ? WebQuery.Trim() : null;
+        if (webQueryText is { Length: 0 })
+        {
+            ShowStatus(VmStrings.WebForm_QueryMissing, isError: true);
+            return;
+        }
+
         IsBusy = true;
         ClearStatus();
         _cts = new CancellationTokenSource();
@@ -360,7 +483,22 @@ public class ReportViewModel : INotifyPropertyChanged
             var fallbackTitle = FallbackTitles.Titled(FallbackTitles.Language(outputLanguage, chunks),
                 () => TemplateTexts.Name(template), selectedDocs, _profileName);
 
-            var result = await _reportService.GenerateReportAsync(chunks, Template, CustomInstruction, fallbackTitle, outputLanguage, token);
+            WebSearchOutcome? web = null;
+            if (webQueryText != null)
+            {
+                IsSearchingWeb = true;
+                try { web = await WebSearch!.SearchForFormAsync(_profileName, webQueryText, outputLanguage, chunks, token); }
+                finally { IsSearchingWeb = false; }
+
+                if (web.Abort)
+                {
+                    UseWebSearch = false;
+                    ShowStatus(web.Warning!, isError: true);
+                    return;
+                }
+            }
+
+            var result = await _reportService.GenerateReportAsync(chunks, Template, CustomInstruction, fallbackTitle, outputLanguage, web?.Results, token);
             if (token.IsCancellationRequested)
             {
                 ShowStatus(VmStrings.Report_Cancelled, isError: false);
@@ -379,6 +517,7 @@ public class ReportViewModel : INotifyPropertyChanged
                 report.Title = CustomTitle.Trim();
             report.CreatedAt = DateTime.Now;
             report.SourceDocuments = selectedDocs.Select(d => d.FileName).ToList();
+            report.WebQuery = webQueryText;
             report.Embeds = new ReportEmbeds
             {
                 Mindmap = NewEmbeds.Mindmap,
@@ -394,15 +533,17 @@ public class ReportViewModel : INotifyPropertyChanged
             await _reportService.SaveLibraryAsync(_profileName, _library);
 
             CustomTitle = string.Empty;
+            UseWebSearch = false;
+            WebQuery = string.Empty;
             IsFormOpen = false;
             OnPropertyChanged(nameof(Reports));
             SelectedReport = report;
 
             if (result.WasRepaired)
-                ShowStatus(VmStrings.Report_CreatedRepaired, isError: false,
-                    new[] { VmStrings.Report_TipRegenerate, VmStrings.Report_TipFewerDocuments }, isWarning: true);
+                ShowResult(VmStrings.Report_CreatedRepaired, warning: true, web, report,
+                    new[] { VmStrings.Report_TipRegenerate, VmStrings.Report_TipFewerDocuments });
             else
-                ShowStatus(Loc.Format(VmStrings.Report_Created, ("title", report.Title), ("sections", report.Sections.Count)), isError: false);
+                ShowResult(Loc.Format(VmStrings.Report_Created, ("title", report.Title), ("sections", report.Sections.Count)), warning: false, web, report);
         }
         catch (OperationCanceledException)
         {
@@ -418,6 +559,25 @@ public class ReportViewModel : INotifyPropertyChanged
             _cts = null;
             IsBusy = false;
         }
+    }
+
+    /// <summary>Hängt an eine Erfolgsmeldung an, wie viele Quellen aus dem Internet zitiert sind bzw. warum ohne Web.</summary>
+    private void ShowResult(string message, bool warning, WebSearchOutcome? web, Report report, IReadOnlyList<string>? tips = null)
+    {
+        if (web == null)
+        {
+            ShowStatus(message, isError: false, tips, isWarning: warning);
+            return;
+        }
+
+        if (web.Results != null)
+        {
+            ShowStatus(message + " " + Loc.Format(VmStrings.Report_WebSources, ("count", report.WebSources?.Count ?? 0)), isError: false, tips, isWarning: warning);
+            return;
+        }
+
+        ShowStatus(message + " " + web.Warning, isError: false, tips, isWarning: true);
+        StatusOpensWebSettings = web.OpensSettings;
     }
 
     // ---------------- Verwalten ----------------

@@ -338,6 +338,11 @@ Verbindliche Begriffe und Regeln für die Übersetzung der Oberfläche. Die deut
 | Suchtext | search text | selbst eingegebener Text für die Websuche (nicht „query“) |
 | Beim Ergänzen auch im Internet suchen | Also search the web when adding rows | Häkchen bei „Weitere Zeilen ergänzen“ |
 | Web: Titel | Web: title | Quellspalte der Datentabelle; „Web:“ in allen Sprachen gleich |
+| Quellen aus dem Internet | Sources from the web | Abschnitt im Bericht (6-2) mit den zitierten Treffern |
+| [W1] | [W1] | Quellmarke im Berichtstext; in allen Sprachen gleich |
+| abgerufen am … | retrieved on … | Abrufdatum einer Web-Quelle |
+| Websuche nach „…“ | Web search for “…” | Suchtext über der Quellenliste |
+| … Quellen aus dem Internet zitiert | … web sources cited | Meldung nach dem Erstellen eines Berichts |
 | … stützt sich auf das Internet | … is based on the web | Meldung nach dem Erstellen |
 
 ## Schlüssel in den `.resx`-Dateien

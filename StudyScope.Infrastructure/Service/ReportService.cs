@@ -52,17 +52,19 @@ public class ReportService : IReportService
         string customInstruction,
         string fallbackTitle,
         string? outputLanguage = null,
+        IReadOnlyList<WebSearchResult>? webResults = null,
         CancellationToken cancellationToken = default)
     {
         var chunks = ChunkSelector.SelectRepresentative(contextChunks, MindmapService.MaxChunks);
         if (chunks.Count == 0)
             return new ReportGenerationResult { FailureReason = MindmapFailureReason.NoContent };
 
+        var web = webResults is { Count: > 0 } ? webResults : null;
         var language = ResultLanguage.Resolve(outputLanguage, chunks);
-        var prompt = ResultLanguage.ApplyToPrompt(BuildPrompt(template, customInstruction), language);
-        var raw = await _llmService.AskAsync(LlmRequest.ForTask(TaskKind.Report, prompt, chunks, language), cancellationToken);
+        var prompt = ResultLanguage.ApplyToPrompt(BuildPrompt(template, customInstruction, withWeb: web != null), language);
+        var raw = await _llmService.AskAsync(BuildRequest(prompt, chunks, web, language), cancellationToken);
         var fallback = string.IsNullOrWhiteSpace(fallbackTitle) ? ResultLanguage.Content(language, () => ContentStrings.Content_ReportTitle) : fallbackTitle;
-        var parsed = AnalyzeResponse(raw, fallback);
+        var parsed = AnalyzeResponse(raw, fallback, web, DateTime.Now, chunks);
 
         if (parsed.Value != null)
         {
@@ -81,10 +83,21 @@ public class ReportService : IReportService
     }
 
     /// <summary>
+    /// Auftrag an die KI. Ohne Treffer genau wie vor der Websuche (<see cref="LlmRequest.ForTask"/>); mit Treffern folgen
+    /// die Web-Auszüge über <see cref="WebContextPrompt.WebChunks"/> (Marken „[W n]“, entschärft, ohne Adressen) den
+    /// Auszügen der Unterlagen.
+    /// </summary>
+    public static LlmRequest BuildRequest(string prompt, IReadOnlyList<string> chunks, IReadOnlyList<WebSearchResult>? web, CultureInfo language) =>
+        web is { Count: > 0 }
+            ? LlmRequest.ForTaskWithWeb(TaskKind.Report, prompt, chunks.Concat(WebContextPrompt.WebChunks(web)), language)
+            : LlmRequest.ForTask(TaskKind.Report, prompt, chunks, language);
+
+    /// <summary>
     /// Prompt je Vorlage. Beginnt mit „Erstelle einen Bericht“ (Erkennung der Fake-KI), enthält „JSON“
     /// (der Dispatcher gibt dann für einige Provider ein JSON-Array vor – daher Array mit genau einem Objekt).
+    /// Mit <paramref name="withWeb"/> kommt genau eine Regel zu den Quellmarken hinzu (<see cref="WebRule"/>); sonst unverändert.
     /// </summary>
-    public static string BuildPrompt(ReportTemplate template, string customInstruction)
+    public static string BuildPrompt(ReportTemplate template, string customInstruction, bool withWeb = false)
     {
         var sb = new StringBuilder();
         sb.Append("Erstelle einen Bericht aus den bereitgestellten Textauszügen.\n");
@@ -97,6 +110,8 @@ public class ReportService : IReportService
         sb.Append("\"faq\": [{\"question\": \"Frage\", \"answer\": \"Antwort\"}], \"takeaway\": \"Merksatz\"}]}]\n");
         sb.Append("Regeln:\n");
         sb.Append("- Felder, die für einen Abschnitt nicht passen, als leere Liste bzw. leeren Text angeben.\n");
+        if (withWeb)
+            sb.Append(WebRule);
         sb.Append("- Sachlich, verständlich, gut gegliedert. Nur Inhalte verwenden, die in den Auszügen vorkommen. Sprache: Deutsch.\n");
         return sb.ToString();
     }
@@ -120,9 +135,84 @@ public class ReportService : IReportService
             : $"Nach folgender Vorgabe des Benutzers: „{customInstruction.Trim()}“"
     };
 
-    /// <summary>Wertet die KI-Antwort aus (nachsichtig, inkl. Reparatur abgeschnittener Antworten).</summary>
-    public static LenientJson.Result<Report> AnalyzeResponse(string? rawResponse, string fallbackTitle) =>
-        LenientJson.Analyze(rawResponse, element => BuildReport(element, fallbackTitle));
+    /// <summary>Regel zu den Quellmarken (nur mit Websuche).</summary>
+    public const string WebRule =
+        "- Auszüge mit den Marken [W1], [W2] … stammen aus einer Websuche. Setze direkt hinter jede Aussage, die sich auf einen solchen Auszug stützt, " +
+        "seine Marke in eckigen Klammern, z. B. [W2], bei mehreren [W1, W3]. Aussagen aus den Unterlagen bekommen keine Marke. " +
+        "Keine Webadressen oder Links im Text.\n";
+
+    /// <summary>
+    /// Wertet die KI-Antwort aus (nachsichtig, inkl. Reparatur abgeschnittener Antworten). Mit Treffern der Websuche
+    /// werden die Marken ausgewertet (<see cref="ApplyWebSources"/>); ohne bleibt alles wie bisher.
+    /// </summary>
+    /// <param name="documentTexts">An die KI gegebene Auszüge der Unterlagen: Webadressen daraus bleiben im Text.</param>
+    public static LenientJson.Result<Report> AnalyzeResponse(string? rawResponse, string fallbackTitle,
+        IReadOnlyList<WebSearchResult>? webResults = null, DateTime? retrievedAt = null, IEnumerable<string>? documentTexts = null)
+    {
+        var result = LenientJson.Analyze(rawResponse, element => BuildReport(element, fallbackTitle));
+        if (result.Value != null && webResults is { Count: > 0 })
+            ApplyWebSources(result.Value, webResults, retrievedAt ?? DateTime.Now, WebAddressFilter.KnownAddresses(documentTexts, webResults));
+        return result;
+    }
+
+    /// <summary>
+    /// Quellmarken eines Berichts mit Websuche: Nur Marken auf vorhandene Treffer bleiben, neu nummeriert in der
+    /// Reihenfolge ihres ersten Auftretens („[W1]“ = erster Eintrag in <see cref="Report.WebSources"/>); unbekannte Marken
+    /// entfallen. Titel, Überschriften und Begriffe tragen keine Marken. Titel und Adresse der Quellen stammen
+    /// ausschließlich aus den Treffern; Webadressen im Text bleiben nur, wenn sie in den Auszügen der Unterlagen oder
+    /// unter den Treffern vorkommen (<see cref="WebAddressFilter"/>).
+    /// </summary>
+    public static void ApplyWebSources(Report report, IReadOnlyList<WebSearchResult> webResults, DateTime retrievedAt, IReadOnlySet<string> knownAddresses)
+    {
+        bool Valid(int n) => n >= 1 && n <= webResults.Count;
+
+        // 1. Zitierte Treffer in der Reihenfolge des Textes
+        var order = new List<int>();
+        void Collect(string? text)
+        {
+            foreach (System.Text.RegularExpressions.Match m in WebSourceMarkers.GroupRegex().Matches(text ?? string.Empty))
+                foreach (var n in WebSourceMarkers.Numbers(m))
+                    if (Valid(n) && !order.Contains(n))
+                        order.Add(n);
+        }
+
+        Collect(report.Summary);
+        foreach (var section in report.Sections)
+        {
+            section.Paragraphs.ForEach(Collect);
+            section.Bullets.ForEach(Collect);
+            section.Terms.ForEach(t => Collect(t.Definition));
+            section.Questions.ForEach(q => { Collect(q.Question); Collect(q.Answer); });
+            Collect(section.Takeaway);
+        }
+
+        // 2. Umschreiben: Marken neu nummerieren bzw. entfernen, unbekannte Adressen entfernen
+        int? Map(int n) { var i = order.IndexOf(n); return i >= 0 ? i + 1 : null; }
+        string Body(string text) => WebAddressFilter.Remove(WebSourceMarkers.Rewrite(text, Map), knownAddresses);
+        string Plain(string text) => WebAddressFilter.Remove(WebSourceMarkers.Rewrite(text, _ => null), knownAddresses);
+
+        report.Title = Plain(report.Title);
+        report.Summary = Body(report.Summary);
+        foreach (var section in report.Sections)
+        {
+            section.Heading = Plain(section.Heading);
+            section.Paragraphs = section.Paragraphs.Select(Body).Where(t => t.Length > 0).ToList();
+            section.Bullets = section.Bullets.Select(Body).Where(t => t.Length > 0).ToList();
+            foreach (var term in section.Terms)
+            {
+                term.Term = Plain(term.Term);
+                term.Definition = Body(term.Definition);
+            }
+            foreach (var q in section.Questions)
+            {
+                q.Question = Body(q.Question);
+                q.Answer = Body(q.Answer);
+            }
+            section.Takeaway = Body(section.Takeaway);
+        }
+
+        report.WebSources = order.Count == 0 ? null : order.Select(n => WebSource.From(webResults[n - 1], retrievedAt)).ToList();
+    }
 
     private static bool IsReportOrSection(JsonElement element) =>
         element.ValueKind == JsonValueKind.Object &&
@@ -342,6 +432,8 @@ public class ReportService : IReportService
                 // … und vor den Videos: keine Video-Skripte einbetten
                 report.Embeds.VideoScripts ??= false;
                 report.SourceDocuments ??= new List<string>();
+                report.WebSources?.RemoveAll(w => w == null || string.IsNullOrWhiteSpace(w.Url));
+                if (report.WebSources is { Count: 0 }) report.WebSources = null;
                 foreach (var section in report.Sections)
                 {
                     section.Paragraphs ??= new List<string>();

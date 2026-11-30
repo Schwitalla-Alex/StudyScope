@@ -155,7 +155,11 @@ class Program
             sp.GetRequiredService<IAudioScriptService>(),
             sp.GetRequiredService<IVideoScriptService>(),
             sp.GetService<IAudioTranscoder>(),
-            sp.GetRequiredService<IOutputLanguageProvider>()));
+            sp.GetRequiredService<IOutputLanguageProvider>())
+        {
+            WebSearch = new WebSearchConsent(sp.GetRequiredService<IWebSearchService>(), sp.GetRequiredService<IStorageService>()),
+            LinkOpener = sp.GetRequiredService<IExternalLinkOpener>()
+        });
 
         // Root-Komponente setzen
         appBuilder.RootComponents.Add<App>("#app");

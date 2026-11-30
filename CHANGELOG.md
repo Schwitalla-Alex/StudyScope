@@ -14,6 +14,10 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
   - Vor dem ersten Suchen erscheint derselbe Datenschutzhinweis wie im Chat; die Bestätigung gilt je Profil und Suchdienst und schaltet die Websuche im Chat nicht ein.
   - Ist der Suchdienst nicht erreichbar oder findet er nichts, entsteht die Tabelle nur aus den Unterlagen – mit Hinweis. Bei Tavily kostet jedes Erstellen bzw. Ergänzen mit Häkchen 1 Credit.
   - Gespeichert werden nur Titel, Adresse und Abrufdatum der verwendeten Treffer sowie Ihr Suchtext, nie Ausschnitte von Webseiten.
+- **Websuche im Bericht:** Auch ein Bericht kann sich zusätzlich auf das Internet stützen – mit dem eigenen Häkchen **„🌐 Auch im Internet suchen“** im Formular „Neuer Bericht“ und Ihrem Suchtext im Feld **„Im Internet suchen nach“** (nur dieser Text geht ins Internet).
+  - Aussagen aus dem Internet sind im Text mit **[W1]**, **[W2]** … gekennzeichnet; der neue Abschnitt **„Quellen aus dem Internet“** nennt Titel, Adresse und Abrufdatum – getrennt von Ihren Unterlagen. Titel und Adresse stammen immer aus den Treffern des Suchdienstes, eine von der KI erfundene Adresse erscheint nirgends.
+  - In der App öffnet ein Klick auf eine Quelle die Seite im Browser; Word-Export mit Links, Markdown, Text und HTML ebenso mit Quellenliste.
+  - Wie bei der Datentabelle: derselbe Datenschutzhinweis, Warnung statt Abbruch, wenn die Suche nichts findet oder nicht erreichbar ist, bei Tavily 1 Credit je Bericht. Vorhandene Berichte bleiben unverändert.
 
 ### Behoben
 - **Websuche speichern bei gesperrtem Schlüsselbund (Linux):** Ein neuer Tavily-Schlüssel wird jetzt erst nach dem Entsperren des Schlüsselbunds bei Tavily geprüft. Bleibt der Schlüsselbund gesperrt, geht der Schlüssel nicht mehr ins Netz; gespeichert werden wie bisher nur die übrigen Angaben, mit klarer Meldung.

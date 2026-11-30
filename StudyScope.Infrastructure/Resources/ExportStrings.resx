@@ -6,6 +6,10 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="Export_CreatedWith" xml:space="preserve"><value>Erstellt mit StudyScope</value><comment>Fußzeile exportierter HTML-Seiten</comment></data>
   <data name="Export_CreatedAt" xml:space="preserve"><value>erstellt am {date}</value><comment>Teil einer Kopfzeile nach „·“; {date} ist Datum (ggf. mit Uhrzeit) im Format der Exportsprache</comment></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>Quellen aus dem Internet</value><comment>Überschrift; Treffer der Websuche, auf die sich der Bericht stützt</comment></data>
+  <data name="Report_WebQuery" xml:space="preserve"><value>Websuche nach „{query}“</value><comment>{query} = selbst eingegebener Suchtext</comment></data>
+  <data name="Report_WebRetrieved" xml:space="preserve"><value>abgerufen am {date}</value><comment>{date} = Datum der Websuche</comment></data>
+  <data name="Report_WebOpen" xml:space="preserve"><value>Im Browser öffnen</value><comment>Tooltip einer Web-Quelle in der App</comment></data>
   <data name="Export_Sources" xml:space="preserve"><value>Quellen: {sources}</value><comment>{sources} = Dateinamen, durch Komma getrennt</comment></data>
   <data name="Export_Topic" xml:space="preserve"><value>Thema: {topic}</value><comment>Thema einer Datentabelle</comment></data>
   <data name="Export_Focus" xml:space="preserve"><value>Schwerpunkt: {topic}</value><comment>Schwerpunkt eines Audio-Skripts</comment></data>

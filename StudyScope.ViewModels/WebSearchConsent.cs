@@ -1,9 +1,12 @@
+using StudyScope.Core.Common;
 using StudyScope.Core.Interfaces;
+using StudyScope.Core.Localization;
 using StudyScope.Core.Models;
+using StudyScope.ViewModels.Resources;
 
 namespace StudyScope.ViewModels;
 
-/// <summary>Stand der Websuche für ein Häkchen „Auch im Internet suchen“ in einem Formular (Datentabelle).</summary>
+/// <summary>Stand der Websuche für ein Häkchen „Auch im Internet suchen“ in einem Formular (Datentabelle, Bericht).</summary>
 /// <param name="Result">
 /// <see cref="WebSearchToggleResult.Enabled"/> = darf suchen, <see cref="WebSearchToggleResult.NeedsNotice"/> = erst den
 /// Hinweis für diesen Dienst bestätigen, <see cref="WebSearchToggleResult.NotConfigured"/> = kein Suchdienst eingerichtet.
@@ -12,8 +15,15 @@ namespace StudyScope.ViewModels;
 /// <param name="IsLocalChatAi">Die Chat-KI des Profils läuft lokal (Hinweis: nicht mehr vollständig offline).</param>
 public sealed record WebSearchConsentCheck(WebSearchToggleResult Result, string ProviderName, bool IsLocalChatAi);
 
+/// <summary>Ergebnis der Websuche vor der KI: Treffer (null = ohne Web) bzw. Hinweis, warum nur die Unterlagen zählen.</summary>
+/// <param name="Results">Treffer; null bei Fehler, ohne Treffer oder Abbruch.</param>
+/// <param name="Warning">Hinweis für die Statusmeldung (null bei Treffern).</param>
+/// <param name="OpensSettings">Der Hinweis bekommt „Einstellungen öffnen“ (Einstellungen können helfen).</param>
+/// <param name="Abort">Nicht erzeugen: Der Dienst hat gewechselt, der Hinweis muss erst bestätigt werden.</param>
+public sealed record WebSearchOutcome(IReadOnlyList<WebSearchResult>? Results, string? Warning, bool OpensSettings, bool Abort);
+
 /// <summary>
-/// Websuche je Erzeugung (Datentabelle): eigenes Häkchen im Formular, unabhängig vom Chat-Häkchen. Voraussetzung sind
+/// Websuche je Erzeugung (Datentabelle, Bericht): eigenes Häkchen im Formular, unabhängig vom Chat-Häkchen. Voraussetzung sind
 /// ein eingerichteter Suchdienst und der für genau diesen Dienst bestätigte Hinweis – derselbe Hinweis wie im Chat
 /// (<see cref="WebSearchProfileState.NoticeAcceptedFor"/>, je Profil). Bestätigen hier schaltet das Chat-Häkchen nie ein.
 /// </summary>
@@ -66,5 +76,40 @@ public sealed class WebSearchConsent
         var state = await _storage.LoadWebSearchStateAsync(profileName) ?? WebSearchProfileState.Off;
         var chatWasActive = state.IsActiveFor(providerName);
         await _storage.SaveWebSearchStateAsync(profileName, new WebSearchProfileState(chatWasActive, providerName));
+    }
+
+    /// <summary>
+    /// Sucht mit dem selbst eingegebenen Suchtext (einziger Weg: <see cref="WebSearchQuery.FromUserQuestion"/>). Prüft vorher
+    /// erneut Dienst und Hinweis (der Dienst kann inzwischen gewechselt haben – dann nicht suchen, <see cref="WebSearchOutcome.Abort"/>).
+    /// Fehler und fehlende Treffer werden nie still übergangen: Das Ergebnis entsteht dann nur aus den Unterlagen, mit Hinweis.
+    /// Ein Abbruch durch den Benutzer bleibt eine <see cref="OperationCanceledException"/>.
+    /// </summary>
+    /// <param name="texts">Texte der Unterlagen (für die Ergebnissprache „wie Unterlagen“).</param>
+    public async Task<WebSearchOutcome> SearchForFormAsync(string profileName, string queryText, string? outputLanguage,
+        IEnumerable<string> texts, CancellationToken cancellationToken)
+    {
+        var check = await CheckAsync(profileName);
+        if (check.Result == WebSearchToggleResult.NeedsNotice)
+            return new WebSearchOutcome(null, VmStrings.WebForm_NoticeAgain, false, Abort: true);
+
+        if (check.Result == WebSearchToggleResult.NotConfigured)
+        {
+            var notConfigured = WebSearchException.NotConfigured();
+            return new WebSearchOutcome(null, Loc.Format(VmStrings.WebForm_Unavailable, ("error", notConfigured.Message)), true, Abort: false);
+        }
+
+        try
+        {
+            var language = OutputLanguage.Resolve(outputLanguage, texts);
+            var results = await Search.SearchAsync(WebSearchQuery.FromUserQuestion(queryText), language, cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+            return results.Count == 0
+                ? new WebSearchOutcome(null, VmStrings.WebForm_NoResults, false, Abort: false)
+                : new WebSearchOutcome(results, null, false, Abort: false);
+        }
+        catch (WebSearchException ex)
+        {
+            return new WebSearchOutcome(null, Loc.Format(VmStrings.WebForm_Unavailable, ("error", ex.Message)), ex.SettingsCanHelp, Abort: false);
+        }
     }
 }

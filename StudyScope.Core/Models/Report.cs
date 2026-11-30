@@ -114,6 +114,29 @@ public class Report
     public ReportEmbeds Embeds { get; set; } = new();
     public List<string> SourceDocuments { get; set; } = new();
     public DateTime CreatedAt { get; set; } = DateTime.Now;
+
+    /// <summary>
+    /// Selbst eingegebener Suchtext, falls beim Erstellen auch im Internet gesucht wurde (null = ohne Websuche,
+    /// ältere Berichte). Der einzige Text, der dafür ins Netz ging.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? WebQuery { get; set; }
+
+    /// <summary>
+    /// Im Text zitierte Treffer der Websuche: Marke „[W n]“ im Text = Eintrag n (ab 1). Titel, Adresse und Abrufdatum
+    /// stammen ausschließlich aus den Treffern, nie aus dem Text der KI; Ausschnitte von Webseiten werden nie gespeichert.
+    /// null = keine (ohne Websuche, ältere Berichte oder nichts zitiert).
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<WebSource>? WebSources { get; set; }
+
+    /// <summary>Der Bericht stützt sich (auch) auf Treffer aus dem Internet.</summary>
+    [JsonIgnore]
+    public bool HasWebSources => WebSources is { Count: > 0 };
+
+    /// <summary>Treffer zur Marke „[W n]“ (n ab 1) bzw. null, wenn es sie nicht gibt.</summary>
+    public WebSource? WebSourceAt(int marker) =>
+        WebSources != null && marker >= 1 && marker <= WebSources.Count ? WebSources[marker - 1] : null;
 }
 
 /// <summary>Alle Berichte eines Profils.</summary>

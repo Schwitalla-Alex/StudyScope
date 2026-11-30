@@ -43,8 +43,9 @@ public static class ReportHtmlExporter
         sb.Append($"<div class=\"badge\">{H(ReportTemplates.Icon(report.Template))} {H(ExportNames.Template(report.Template))}</div>");
         sb.Append($"<h1>{H(report.Title)}</h1>");
         sb.Append($"<div class=\"meta\">{H(ReportTextExporter.MetaLine(report))}</div>");
+        var webCount = report.WebSources?.Count ?? 0;
         if (!string.IsNullOrWhiteSpace(report.Summary))
-            sb.Append($"<p class=\"summary\">{Text(report.Summary)}</p>");
+            sb.Append($"<p class=\"summary\">{Refs(Text(report.Summary), webCount)}</p>");
         sb.Append("</header>\n");
 
         // Inhaltsverzeichnis
@@ -54,6 +55,7 @@ public static class ReportHtmlExporter
             if (!string.IsNullOrWhiteSpace(report.Sections[i].Heading))
                 toc.Add(($"abschnitt-{i + 1}", report.Sections[i].Heading));
         }
+        if (report.HasWebSources) toc.Add(("web-quellen", $"🌐 {ExportStrings.Report_WebSources}"));
         if (studio.Mindmap != null) toc.Add(("mindmap", $"🧠 {ExportStrings.Report_Mindmap}"));
         if (studio.Flashcards.Count > 0) toc.Add(("karteikarten", $"🎴 {ExportStrings.Report_Flashcards}"));
         if (studio.QuizQuestions.Count > 0) toc.Add(("selbsttest", $"❓ {ExportStrings.Report_SelfTest}"));
@@ -74,7 +76,9 @@ public static class ReportHtmlExporter
 
         // Abschnitte
         for (var i = 0; i < report.Sections.Count; i++)
-            AppendSection(sb, report.Sections[i], i + 1);
+            AppendSection(sb, report.Sections[i], i + 1, webCount);
+
+        if (report.HasWebSources) AppendWebSources(sb, report, options.InApp);
 
         // Studio-Inhalte
         if (studio.Mindmap != null) AppendMindmap(sb, studio.Mindmap);
@@ -106,11 +110,14 @@ public static class ReportHtmlExporter
                $" data-t-expand=\"{H(ExportStrings.Report_ExpandAll)}\" data-t-collapse=\"{H(ExportStrings.Report_CollapseAll)}\"";
     }
 
-    private static void AppendSection(StringBuilder sb, ReportSection section, int number)
+    private static void AppendSection(StringBuilder sb, ReportSection section, int number, int webCount)
     {
+        string Text(string? text) => Refs(ReportHtmlExporter.Text(text), webCount);
+        string H(string? text) => Refs(ReportHtmlExporter.H(text), webCount);
+
         sb.Append($"<section class=\"section\" id=\"abschnitt-{number}\">");
         if (!string.IsNullOrWhiteSpace(section.Heading))
-            sb.Append($"<h2>{H(section.Heading)}</h2>");
+            sb.Append($"<h2>{ReportHtmlExporter.H(section.Heading)}</h2>");
 
         foreach (var paragraph in section.Paragraphs)
             sb.Append($"<p>{Text(paragraph)}</p>");
@@ -127,7 +134,7 @@ public static class ReportHtmlExporter
         {
             sb.Append($"<div class=\"terms\"><div class=\"label\">{H(ExportStrings.Report_Terms)}</div><dl>");
             foreach (var term in section.Terms)
-                sb.Append($"<dt>{H(term.Term)}</dt><dd>{Text(term.Definition)}</dd>");
+                sb.Append($"<dt>{ReportHtmlExporter.H(term.Term)}</dt><dd>{Text(term.Definition)}</dd>");
             sb.Append("</dl></div>");
         }
 
@@ -143,6 +150,53 @@ public static class ReportHtmlExporter
             sb.Append($"<div class=\"takeaway\"><b>💡 {H(ExportStrings.Report_Takeaway)}</b> {Text(section.Takeaway)}</div>");
 
         sb.Append("</section>\n");
+    }
+
+    /// <summary>
+    /// Quellmarken im (bereits maskierten) Text als Sprungmarken zu „Quellen aus dem Internet“: „[W1, W3]“ →
+    /// Verweise auf <c>#web-1</c>/<c>#web-3</c>. Marken ohne Eintrag bleiben reiner Text (gibt es nach dem Speichern nicht).
+    /// </summary>
+    private static string Refs(string encoded, int webCount)
+    {
+        if (webCount == 0) return encoded;
+        return WebSourceMarkers.GroupRegex().Replace(encoded, m =>
+        {
+            var parts = WebSourceMarkers.Numbers(m).Select(n => n >= 1 && n <= webCount
+                ? $"<a href=\"#web-{n}\">W{n}</a>"
+                : $"W{n}");
+            return $"{m.Groups["space"].Value}<span class=\"web-ref\">[{string.Join(", ", parts)}]</span>";
+        });
+    }
+
+    /// <summary>
+    /// „Quellen aus dem Internet“: je Treffer Marke, Titel, Adresse und Abrufdatum. Exportierte Datei: Titel als Link
+    /// (nur gespeicherte http/https-Adresse, neues Fenster, ohne Referrer). In der App: Knopf, der per <c>postMessage</c>
+    /// nur die Nummer der Marke meldet – geöffnet wird in der App über die gespeicherte Adresse, nie über Text aus dem Rahmen.
+    /// </summary>
+    private static void AppendWebSources(StringBuilder sb, Report report, bool inApp)
+    {
+        sb.Append($"<section class=\"section web-sources\" id=\"web-quellen\"><h2>🌐 {H(ExportStrings.Report_WebSources)}</h2>");
+        if (!string.IsNullOrWhiteSpace(report.WebQuery))
+            sb.Append($"<div class=\"hint\">{H(ReportTextExporter.WebQueryLine(report))}</div>");
+        sb.Append("<ol class=\"web-list\">");
+        for (var i = 0; i < report.WebSources!.Count; i++)
+        {
+            var source = report.WebSources[i];
+            var number = (i + 1).ToString(CultureInfo.InvariantCulture);
+            string title;
+            if (!ExternalUrl.TryParse(source.Url, out _))
+                title = $"<span class=\"web-title\">{H(source.DisplayTitle)}</span>";
+            else if (inApp)
+                title = $"<button type=\"button\" class=\"link web-open\" data-web=\"{number}\" title=\"{H(ExportStrings.Report_WebOpen)}\" " +
+                        "onclick=\"event.preventDefault();window.parent.postMessage({type:'studyscope-open-web',marker:Number(this.dataset.web)},'*');\">" +
+                        $"{H(source.DisplayTitle)}</button>";
+            else
+                title = $"<a class=\"web-title\" href=\"{H(source.Url)}\" target=\"_blank\" rel=\"noopener noreferrer\">{H(source.DisplayTitle)}</a>";
+
+            sb.Append($"<li id=\"web-{number}\"><span class=\"web-mark\">{H(ReportTextExporter.WebSourceMarker(i))}</span><span class=\"web-body\">{title}");
+            sb.Append($"<span class=\"web-url\">{H(source.Url)}</span><span class=\"meta-small\">{H(ReportTextExporter.WebRetrieved(source))}</span></span></li>");
+        }
+        sb.Append("</ol></section>\n");
     }
 
     private static void AppendMindmap(StringBuilder sb, MindmapDocument mindmap)
@@ -395,6 +449,13 @@ h2 { font-size: 20px; margin: 0 0 10px; color: var(--accent); }
 .hint { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
 .count { font-size: 13px; color: var(--muted); font-weight: 400; margin-inline-start: 6px; }
 .link { background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; font: inherit; text-decoration: underline; }
+.web-ref { font-size: .85em; white-space: nowrap; } .web-ref a { color: var(--accent); text-decoration: none; } .web-ref a:hover { text-decoration: underline; }
+.web-list { padding-inline-start: 0; list-style: none; }
+.web-list li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; margin: 10px 0; scroll-margin-block-start: 12px; }
+.web-mark { font-weight: 700; color: var(--accent); }
+.web-body { min-width: 0; } .web-title { color: var(--accent); } .web-open { text-align: start; }
+.web-url { display: block; color: var(--muted); font-size: 12px; word-break: break-all; }
+.web-list .meta-small { display: block; margin-bottom: 0; }
 .btn { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
 .btn.light { background: #fff; color: #495057; border: 1px solid #ced4da; }
 .btn:disabled { opacity: .45; cursor: default; }
