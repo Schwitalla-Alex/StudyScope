@@ -133,17 +133,19 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
         if (segments.Count == 0)
             throw new LlmServiceException(InfraStrings.Tts_EmptyScript, ProviderName);
 
-        var root = _voices.RootDirectory;
-        CleanupStaleWork(root, StaleWorkAge);
-        var workName = $"work/{Guid.NewGuid():N}";
-        var workDirectory = Path.Combine(root, "work", Path.GetFileName(workName));
-        Directory.CreateDirectory(workDirectory);
-
         var directory = Path.GetDirectoryName(filePath);
         if (!string.IsNullOrEmpty(directory))
             Directory.CreateDirectory(directory);
         var tempPath = filePath + ".part";
         TryDelete(tempPath);
+
+        var root = _voices.RootDirectory;
+        CleanupStaleWork(root, StaleWorkAge);
+        var workName = $"work/{Guid.NewGuid():N}";
+        var workDirectory = Path.Combine(root, "work", Path.GetFileName(workName));
+        Directory.CreateDirectory(workDirectory);
+        // Sperre für die ganze Erzeugung: solange sie offen ist, räumt keine andere Instanz den Ordner ab
+        var workLock = AcquireWorkLock(workDirectory);
 
         try
         {
@@ -234,6 +236,7 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
         }
         finally
         {
+            workLock.Dispose();
             TryDeleteDirectory(workDirectory);
         }
     }
@@ -254,9 +257,22 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
     /// <summary>Ab diesem Alter gilt ein Arbeitsordner als verwaist (z. B. App während der Erzeugung geschlossen).</summary>
     public static readonly TimeSpan StaleWorkAge = TimeSpan.FromMinutes(30);
 
+    /// <summary>Sperrdatei im Arbeitsordner, solange eine Erzeugung läuft.</summary>
+    public const string WorkLockFileName = ".lock";
+
     /// <summary>
-    /// Entfernt verwaiste Arbeitsordner unter <c>work/</c>, die länger als <paramref name="maxAge"/> nicht geändert
-    /// wurden – laufende Erzeugungen schreiben laufend Dateien und bleiben unberührt.
+    /// Öffnet die Sperrdatei exklusiv (<see cref="FileShare.None"/>) und hält sie bis zum Ende der Erzeugung offen.
+    /// Windows verweigert dann jedes weitere Öffnen und das Löschen; unter Linux setzt .NET dafür eine
+    /// <c>flock</c>-Sperre. Endet die App unerwartet, gibt das Betriebssystem die Sperre frei.
+    /// </summary>
+    public static FileStream AcquireWorkLock(string workDirectory) =>
+        new(Path.Combine(workDirectory, WorkLockFileName), FileMode.Create, FileAccess.ReadWrite, FileShare.None);
+
+    /// <summary>
+    /// Entfernt verwaiste Arbeitsordner unter <c>work/</c>: Ordner mit Sperrdatei nur, wenn sich die Sperre öffnen
+    /// lässt (keine Erzeugung hält sie – auch nicht in einer zweiten App-Instanz), dann sofort; Ordner ohne
+    /// Sperrdatei (gerade angelegt bzw. ältere Fassung) erst, wenn sie länger als <paramref name="maxAge"/> nicht
+    /// geändert wurden.
     /// </summary>
     public static void CleanupStaleWork(string root, TimeSpan maxAge)
     {
@@ -267,10 +283,20 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
         {
             try
             {
-                var newest = Directory.EnumerateFiles(dir).Select(File.GetLastWriteTimeUtc)
-                    .Append(Directory.GetLastWriteTimeUtc(dir)).Max();
-                if (newest < limit)
-                    Directory.Delete(dir, recursive: true);
+                var lockPath = Path.Combine(dir, WorkLockFileName);
+                if (File.Exists(lockPath))
+                {
+                    // Gelingt das exklusive Öffnen nicht, läuft dort noch eine Erzeugung → Ordner bleibt
+                    using (new FileStream(lockPath, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { }
+                }
+                else
+                {
+                    var newest = Directory.EnumerateFiles(dir).Select(File.GetLastWriteTimeUtc)
+                        .Append(Directory.GetLastWriteTimeUtc(dir)).Max();
+                    if (newest >= limit)
+                        continue;
+                }
+                Directory.Delete(dir, recursive: true);
             }
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }

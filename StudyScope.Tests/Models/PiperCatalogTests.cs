@@ -119,6 +119,19 @@ public class PiperCatalogTests
     }
 
     /// <summary>
+    /// Ohne Programm für das System wird die Offline-Stimme gar nicht angeboten (Program.cs registriert den Dienst nur
+    /// dann) – bis 7-2 also unter Linux nicht, unter Windows x64 schon.
+    /// </summary>
+    [Test]
+    public void SupportedPlatforms_WindowsX64Only_UntilLinuxFollows()
+    {
+        Assert.That(PiperCatalog.Engines.Select(e => e.Rid), Is.EquivalentTo(new[] { "win-x64" }));
+        var expected = OperatingSystem.IsWindows()
+            && System.Runtime.InteropServices.RuntimeInformation.OSArchitecture == System.Runtime.InteropServices.Architecture.X64;
+        Assert.That(PiperCatalog.IsSupportedOnThisPlatform, Is.EqualTo(expected));
+    }
+
+    /// <summary>
     /// Adresse, Größe und SHA-256 des Programms stammen aus dem veröffentlichten Release (SHA256SUMS.txt) – ohne sie
     /// kann niemand die Offline-Stimme einrichten.
     /// </summary>

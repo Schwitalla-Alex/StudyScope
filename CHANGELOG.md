@@ -17,6 +17,7 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 ### Gut zu wissen
 - Die Hinweise „wird an Google gesendet“ und der Datenschutzhinweis erscheinen nur noch bei Gemini TTS; bei der Offline-Stimme steht stattdessen „bleibt auf diesem Computer“.
 - Die Deinstallation entfernt Programm und Stimmen der Offline-Stimme nur zusammen mit „Profile und Einstellungen mitlöschen“.
+- Unter Linux erscheint die Offline-Stimme bis zur Linux-Fassung nicht im Audio- und Video-Reiter; die Einstellungen zeigen „bald verfügbar“.
 
 ## [1.5.0] – 2026-11-30
 

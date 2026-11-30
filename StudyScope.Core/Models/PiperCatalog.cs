@@ -98,6 +98,12 @@ public static class PiperCatalog
             ? null
             : OperatingSystem.IsWindows() ? "win-x64" : OperatingSystem.IsLinux() ? "linux-x64" : null;
 
+    /// <summary>
+    /// Gibt es für dieses System ein Programm? Sonst bietet die App die Offline-Stimme in Audio und Video gar nicht
+    /// an (statt eines ausgegrauten Eintrags) und zeigt in den Einstellungen nur „bald verfügbar“.
+    /// </summary>
+    public static bool IsSupportedOnThisPlatform => EngineFor(CurrentRid) != null;
+
     /// <summary>Programm für die Plattform (null = nicht verfügbar).</summary>
     public static PiperEngineInfo? EngineFor(string? rid) =>
         rid == null ? null : Engines.FirstOrDefault(e => e.Rid == rid);
