@@ -24,6 +24,7 @@ public class ChatWebSearchTests
     private Mock<IDocumentService> _documents = null!;
     private Mock<IWebSearchService> _web = null!;
     private DocumentListViewModel _docVm = null!;
+    private LlmRequest? _request;
     private string? _prompt;
     private List<string>? _chunks;
 
@@ -52,8 +53,8 @@ public class ChatWebSearchTests
         File.WriteAllText(genetics, "x");
 
         _llm = new Mock<ILlmService>();
-        _llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
-            .Callback<string, IEnumerable<string>, CancellationToken>((p, c, _) => { _prompt = p; _chunks = c.ToList(); })
+        _llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<LlmRequest, CancellationToken>((r, _) => { _request = r; _prompt = r.Prompt; _chunks = r.Chunks.ToList(); })
             .ReturnsAsync("Antwort [D1] [W1]");
 
         _documents = new Mock<IDocumentService>();
@@ -190,7 +191,9 @@ public class ChatWebSearchTests
 
         await Ask(vm, "Wo findet die Photosynthese statt?");
 
-        Assert.That(_prompt, Is.EqualTo("Wo findet die Photosynthese statt?\n\n" + WebContextPrompt.MarkerLine));
+        Assert.That(_prompt, Is.EqualTo("Wo findet die Photosynthese statt?\n\n" + WebContextPrompt.WebInstruction));
+        Assert.That(_request!.WebSearch, Is.True, "Web-Chat nur über den Request");
+        Assert.That(_request.Task, Is.Null);
         Assert.That(_chunks, Has.Count.EqualTo(5));
         Assert.That(_chunks![0], Is.EqualTo("[D1] Unterlage: biologie.txt\nDie Photosynthese findet in den Chloroplasten statt und erzeugt Glukose."));
         Assert.That(_chunks[1], Does.StartWith("[D2] Unterlage: genetik.txt\n"));
@@ -224,7 +227,8 @@ public class ChatWebSearchTests
 
         await Ask(vm, "Where does photosynthesis take place?");
 
-        Assert.That(_prompt, Is.EqualTo("Where does photosynthesis take place?\n\n" + WebContextPrompt.MarkerLine + "\n\n"
+        Assert.That(_request!.OutputLanguage?.TwoLetterISOLanguageName, Is.EqualTo("en"));
+        Assert.That(_prompt, Is.EqualTo("Where does photosynthesis take place?\n\n" + WebContextPrompt.WebInstruction + "\n\n"
                                         + OutputLanguage.PromptLine(CultureInfo.GetCultureInfo("en"))));
         Assert.That(System.Text.RegularExpressions.Regex.Matches(_prompt!, OutputLanguage.LinePrefix).Count, Is.EqualTo(1));
         Assert.That(searchLanguage?.TwoLetterISOLanguageName, Is.EqualTo("en"));
@@ -243,6 +247,7 @@ public class ChatWebSearchTests
         Assert.That(vm.Messages.Select(m => m.Role), Is.EqualTo(new[] { MessageRole.User, MessageRole.System, MessageRole.Assistant }));
         Assert.That(vm.Messages[1].Content, Does.StartWith("Websuche nicht verfügbar: Das Kontingent ist aufgebraucht."));
         Assert.That(_prompt, Is.EqualTo("Wo findet die Photosynthese statt?"), "Antwort nur aus den Unterlagen, wie ohne Websuche");
+        Assert.That(_request!.WebSearch, Is.False);
         Assert.That(vm.Messages[2].Sources, Is.Empty);
     }
 
@@ -276,7 +281,7 @@ public class ChatWebSearchTests
 
         await Ask(vm, "Wo findet die Photosynthese statt?");
 
-        _llm.Verify(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()), Times.Never);
+        _llm.Verify(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()), Times.Never);
         Assert.That(vm.Messages.Last().Role, Is.EqualTo(MessageRole.System));
         Assert.That(vm.Messages.Last().Content, Is.EqualTo(StudyScope.ViewModels.Resources.VmStrings.Chat_Cancelled));
         Assert.That(vm.IsBusy, Is.False);

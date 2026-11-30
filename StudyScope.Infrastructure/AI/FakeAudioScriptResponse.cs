@@ -9,13 +9,13 @@ namespace StudyScope.Infrastructure.AI;
 /// </summary>
 public static class FakeAudioScriptResponse
 {
-    public static string Create(string prompt, IReadOnlyList<string> chunks)
+    public static string Create(string prompt, IReadOnlyList<string> chunks, bool english = false)
     {
         var isPodcast = prompt.Contains("Format: Podcast-Gespräch", StringComparison.OrdinalIgnoreCase);
         var isBriefing = prompt.Contains("Format: Kurz-Briefing", StringComparison.OrdinalIgnoreCase);
         // Texte englisch, wenn die Sprachzeile es verlangt – dann auch mit englischen Rollen („Host“, „Expert“, „Narrator“),
         // wie sie echte Modelle oft liefern; AudioScriptService.NormalizeSpeakers ordnet sie den gespeicherten Rollen zu
-        var en = FakeLanguage.IsEnglish(prompt);
+        var en = english;
         var host = en ? "Host" : "Moderatorin";
         var expert = en ? "Expert" : "Experte";
 

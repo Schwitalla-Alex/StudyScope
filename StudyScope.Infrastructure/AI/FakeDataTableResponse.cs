@@ -10,9 +10,9 @@ namespace StudyScope.Infrastructure.AI;
 /// </summary>
 public static partial class FakeDataTableResponse
 {
-    public static string Create(string prompt, IReadOnlyList<string> chunks)
+    public static string Create(string prompt, IReadOnlyList<string> chunks, bool english = false)
     {
-        var en = FakeLanguage.IsEnglish(prompt);
+        var en = english;
         var columns = ColumnLine().Match(prompt) is { Success: true } m && !m.Groups["cols"].Value.StartsWith("Wähle", StringComparison.Ordinal)
             ? m.Groups["cols"].Value.Split('|').Select(c => c.Trim()).Where(c => c.Length > 0).ToList()
             : new List<string>();

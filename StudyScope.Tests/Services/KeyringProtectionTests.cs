@@ -490,7 +490,7 @@ public class KeyringProtectionTests
         storage.Setup(s => s.GetLastActiveProfileNameAsync()).ReturnsAsync(Profile);
         storage.Setup(s => s.LoadAiConfigForProfileAsync(Profile)).ReturnsAsync(new AiConfig { SelectedProvider = AiProviderType.FakeAi, ApiKeyLocked = true });
 
-        await new LlmServiceDispatcher(storage.Object, new HttpClient(new FailingHandler()), access.Object).AskQuestionAsync("Frage", Array.Empty<string>());
+        await new LlmServiceDispatcher(storage.Object, new HttpClient(new FailingHandler()), access.Object).AskAsync(LlmRequest.Chat("Frage", Array.Empty<string>()));
         access.Verify(a => a.EnsureUnlockedAsync(It.IsAny<CancellationToken>()), Times.Never, "Fake-KI/lokal: nie fragen");
 
         storage.Setup(s => s.LoadAiConfigForProfileAsync(Profile)).ReturnsAsync(new AiConfig
@@ -498,7 +498,7 @@ public class KeyringProtectionTests
             SelectedProvider = AiProviderType.OpenAiGpt4, SelectedModelName = "gpt-4o-mini", ApiKeyLocked = true
         });
         var ex = Assert.ThrowsAsync<LlmServiceException>(() =>
-            new LlmServiceDispatcher(storage.Object, new HttpClient(new FailingHandler()), access.Object).AskQuestionAsync("Frage", Array.Empty<string>()));
+            new LlmServiceDispatcher(storage.Object, new HttpClient(new FailingHandler()), access.Object).AskAsync(LlmRequest.Chat("Frage", Array.Empty<string>())));
         Assert.That(ex!.Message, Does.Contain("OpenAI").And.Contain("Schlüsselbund"));
         access.Verify(a => a.EnsureUnlockedAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -515,7 +515,7 @@ public class KeyringProtectionTests
             .ReturnsAsync(new AiConfig { SelectedProvider = AiProviderType.OpenAiGpt4, SelectedModelName = "m", ApiKey = Key });
         var handler = new RecordingHandler();
 
-        try { await new LlmServiceDispatcher(storage.Object, new HttpClient(handler), access.Object).AskQuestionAsync("Frage", Array.Empty<string>()); }
+        try { await new LlmServiceDispatcher(storage.Object, new HttpClient(handler), access.Object).AskAsync(LlmRequest.Chat("Frage", Array.Empty<string>())); }
         catch (LlmServiceException) { /* Antwort des Fakes ist absichtlich kein gültiges JSON */ }
 
         Assert.That(handler.Authorization, Does.Contain(Key));

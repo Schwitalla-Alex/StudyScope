@@ -43,7 +43,7 @@ public class LlmServiceDispatcherTests
         var dispatcher = new LlmServiceDispatcher(_storageMock.Object, new HttpClient());
 
         // Act
-        var answer = await dispatcher.AskQuestionAsync("Hallo", new List<string> { "Testkontext" });
+        var answer = await dispatcher.AskAsync(LlmRequest.Chat("Hallo", new List<string> { "Testkontext" }));
 
         // Assert
         Assert.That(answer, Does.Contain("Testmodus"));
@@ -61,7 +61,7 @@ public class LlmServiceDispatcherTests
         _storageMock.Setup(s => s.LoadAiConfigAsync()).ReturnsAsync(GeminiOhneKey);
 
         var dispatcher = new LlmServiceDispatcher(_storageMock.Object, new HttpClient());
-        var answer = await dispatcher.AskQuestionAsync("Hallo", new List<string> { "Testkontext" });
+        var answer = await dispatcher.AskAsync(LlmRequest.Chat("Hallo", new List<string> { "Testkontext" }));
 
         Assert.That(answer, Does.Contain("Testmodus"));
         _storageMock.Verify(s => s.LoadAiConfigAsync(), Times.Never);
@@ -120,9 +120,8 @@ public class LlmServiceDispatcherTests
         var dispatcher = CreateFakeKiDispatcher();
         var chunks = new List<string> { "Photosynthese wandelt Lichtenergie in chemische Energie um.", "Chlorophyll absorbiert rotes und blaues Licht." };
 
-        // Der Prompt enthält bewusst auch "JSON" und "Lernkarteikarten": entscheidend ist nur die Kennzeile
-        var raw = await dispatcher.AskQuestionAsync(
-            StudyScope.Core.Common.TaskPrompt.Mark(StudyScope.Core.Common.TaskKind.Mindmap, "Erstelle eine Mindmap als JSON-Array, keine Lernkarteikarten."), chunks);
+        // Der Prompt enthält bewusst auch "JSON" und "Lernkarteikarten": entscheidend ist nur die Art im Request
+        var raw = await dispatcher.AskAsync(LlmRequest.ForTask(StudyScope.Core.Common.TaskKind.Mindmap, "Erstelle eine Mindmap als JSON-Array, keine Lernkarteikarten.", chunks, null));
         var root = MindmapService.ParseMindmap(raw, "Ersatztitel");
 
         Assert.That(root, Is.Not.Null, "Antwort muss als Mindmap parsebar sein: " + raw);
@@ -139,8 +138,7 @@ public class LlmServiceDispatcherTests
     {
         var dispatcher = CreateFakeKiDispatcher();
 
-        var raw = await dispatcher.AskQuestionAsync(
-            StudyScope.Core.Common.TaskPrompt.Mark(StudyScope.Core.Common.TaskKind.Flashcards, "Erstelle Lernkarteikarten als JSON."), new List<string> { "Testkontext" });
+        var raw = await dispatcher.AskAsync(LlmRequest.ForTask(StudyScope.Core.Common.TaskKind.Flashcards, "Erstelle Lernkarteikarten als JSON.", new List<string> { "Testkontext" }, null));
 
         Assert.That(raw, Does.Contain("\"question\""));
         Assert.That(MindmapService.ParseMindmap(raw, "Ersatztitel"), Is.Null);

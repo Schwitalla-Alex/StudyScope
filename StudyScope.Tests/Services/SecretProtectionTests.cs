@@ -413,7 +413,7 @@ public class SecretProtectionTests
         var http = new HttpClient(new FailingHandler());
         var dispatcher = new LlmServiceDispatcher(storage.Object, http);
 
-        var ex = Assert.ThrowsAsync<LlmServiceException>(() => dispatcher.AskQuestionAsync("Frage", Array.Empty<string>()));
+        var ex = Assert.ThrowsAsync<LlmServiceException>(() => dispatcher.AskAsync(LlmRequest.Chat("Frage", Array.Empty<string>())));
 
         Assert.That(ex!.Message, Does.Contain("OpenAI").And.Contain("neu ein"));
     }
@@ -429,7 +429,7 @@ public class SecretProtectionTests
         });
 
         Assert.DoesNotThrowAsync(() => new LlmServiceDispatcher(storage.Object, new HttpClient(new FailingHandler()))
-            .AskQuestionAsync("Frage", Array.Empty<string>()));
+            .AskAsync(LlmRequest.Chat("Frage", Array.Empty<string>())));
     }
 
     [Test]

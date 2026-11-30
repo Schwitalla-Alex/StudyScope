@@ -10,11 +10,7 @@ public class FakeLlmService : ILlmService
         return Task.FromResult(true);
     }
 
-    public Task<string> AskQuestionAsync(string prompt, IEnumerable<string> contextChunks, CancellationToken cancellationToken = default)
-    {
-        var chunks = contextChunks?.ToList() ?? new List<string>();
-
-        // Gleiche Weiche wie der Dispatcher: Aufträge nur an der Kennzeile, sonst Chat bzw. Web-Chat
-        return Task.FromResult(FakeAiRouter.Answer(prompt, chunks));
-    }
+    // Gleiche Weiche wie der Dispatcher: Art nur aus dem Request
+    public Task<string> AskAsync(LlmRequest request, CancellationToken cancellationToken = default) =>
+        Task.FromResult(FakeAiRouter.Answer(request));
 }

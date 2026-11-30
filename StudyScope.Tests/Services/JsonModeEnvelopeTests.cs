@@ -41,7 +41,7 @@ public class JsonModeEnvelopeTests
         foreach (var variant in Variants(raw))
         {
             var llm = new Mock<ILlmService>();
-            llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
+            llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(variant);
 
             var cards = await new FlashcardService(llm.Object).GenerateFlashcardsAsync(new[] { "Text" }, expected);
@@ -55,7 +55,7 @@ public class JsonModeEnvelopeTests
     public async Task Karteikarten_TextOhneKarten_LiefertLeereListe()
     {
         var llm = new Mock<ILlmService>();
-        llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
+        llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync("{\"fehler\": \"Keine Inhalte gefunden\", \"liste\": [1, 2]}");
 
         var cards = await new FlashcardService(llm.Object).GenerateFlashcardsAsync(new[] { "Text" }, 3);

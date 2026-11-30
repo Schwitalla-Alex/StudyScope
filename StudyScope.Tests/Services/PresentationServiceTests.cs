@@ -320,11 +320,13 @@ public class PresentationServiceTests
 
         public int CallCount { get; private set; }
         public string LastPrompt { get; private set; } = string.Empty;
+        public LlmRequest? LastRequest { get; private set; }
 
-        public Task<string> AskQuestionAsync(string prompt, IEnumerable<string> contextChunks, CancellationToken cancellationToken = default)
+        public Task<string> AskAsync(LlmRequest request, CancellationToken cancellationToken = default)
         {
             CallCount++;
-            LastPrompt = prompt;
+            LastPrompt = request.Prompt;
+            LastRequest = request;
             return Task.FromResult(_response);
         }
 

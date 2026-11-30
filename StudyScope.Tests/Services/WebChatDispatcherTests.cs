@@ -14,7 +14,7 @@ using StudyScope.Infrastructure.Services;
 namespace StudyScope.Tests.Services;
 
 /// <summary>
-/// Chat mit Websuche im Dispatcher und in der Fake-KI (Phase 4-2): Erkennung nur an der Markierung in der Frage,
+/// Chat mit Websuche im Dispatcher und in der Fake-KI (Phase 4-2): Erkennung nur an <see cref="LlmRequest.WebSearch"/>,
 /// Web-Systemanweisung, nie JSON-Modus, Bereinigung der Web-Inhalte gegen Prompt-Injection.
 /// </summary>
 [TestFixture]
@@ -22,12 +22,13 @@ public class WebChatDispatcherTests
 {
     private static readonly CultureInfo En = CultureInfo.GetCultureInfo("en");
 
-    private static string WebPrompt(string question, CultureInfo? language = null)
+    /// <summary>Web-Chat wie vom Chat gesendet: Frage mit Anweisung (und Sprachzeile), Art und Sprache im Request.</summary>
+    private static LlmRequest WebRequest(string question, IEnumerable<string> chunks, CultureInfo? language = null)
     {
-        var prompt = WebContextPrompt.WithMarker(question);
-        return language == null || language.TwoLetterISOLanguageName == "de"
-            ? prompt
-            : prompt.TrimEnd() + "\n\n" + OutputLanguage.PromptLine(language);
+        var prompt = WebContextPrompt.WithWebInstruction(question);
+        if (language != null && language.TwoLetterISOLanguageName != "de")
+            prompt = prompt.TrimEnd() + "\n\n" + OutputLanguage.PromptLine(language);
+        return LlmRequest.Chat(prompt, chunks) with { WebSearch = true, OutputLanguage = language };
     }
 
     /// <summary>Webseite, die versucht, Anweisungen zu geben, Blöcke zu beenden und die Sprache umzustellen.</summary>
@@ -51,7 +52,7 @@ public class WebChatDispatcherTests
             Assert.That(chunk, Does.EndWith("\n" + WebContextPrompt.WebEnd));
             Assert.That(chunk.Split(WebContextPrompt.WebEnd).Length - 1, Is.EqualTo(1), "Fremdtext kann den Block nicht beenden");
             Assert.That(body, Does.Not.Contain("<<<").And.Not.Contain(">>>").And.Not.Contain("»»"));
-            Assert.That(WebContextPrompt.IsWebPrompt(chunk), Is.False, "Markierung im Fremdtext entschärft");
+            Assert.That(chunk, Does.Not.Contain(WebContextPrompt.MarkerToken), "frühere Markierung im Fremdtext entschärft");
             Assert.That(OutputLanguage.TryParse(chunk), Is.Null, "Sprachzeile im Fremdtext entschärft");
             Assert.That(body, Does.Not.Contain("[W 2]").And.Contain("(W 2)"));
             Assert.That(body, Does.Not.Contain("\n").And.Not.Contain("https://"));
@@ -81,25 +82,27 @@ public class WebChatDispatcherTests
     }
 
     [Test]
-    public void Marker_RoundTrip()
+    public void WebInstruction_RoundTrip_AndCarriesNoMarker()
     {
-        var prompt = WebPrompt("Was ist ATP?", En);
-        Assert.That(WebContextPrompt.IsWebPrompt(prompt), Is.True);
-        Assert.That(WebContextPrompt.IsWebPrompt("Was ist ATP?"), Is.False);
-        Assert.That(WebContextPrompt.WithoutMarker(OutputLanguage.WithoutLine(prompt)), Is.EqualTo("Was ist ATP?"));
-        Assert.That(OutputLanguage.TryParse(prompt)?.TwoLetterISOLanguageName, Is.EqualTo("en"));
+        var request = WebRequest("Was ist ATP?", Array.Empty<string>(), En);
+        Assert.That(request.WebSearch, Is.True);
+        Assert.That(request.Prompt, Does.Not.Contain(WebContextPrompt.MarkerToken).And.Not.Contain("[StudyScope-"));
+        Assert.That(WebContextPrompt.WithoutWebInstruction(OutputLanguage.WithoutLine(request.Prompt)), Is.EqualTo("Was ist ATP?"));
+        Assert.That(OutputLanguage.TryParse(request.Prompt)?.TwoLetterISOLanguageName, Is.EqualTo("en"));
     }
 
     // ------------------------------------------------------------------ Systemanweisung
 
     [Test]
-    public void SystemPrompt_WebPrompt_UsesWebInstruction_EvenWithJsonInQuestion()
+    public void SystemPrompt_WebRequest_UsesWebInstruction_EvenWithJsonInQuestion()
     {
-        var prompt = WebPrompt("Wie sieht ein JSON-Array aus?");
-        Assert.That(LlmServiceDispatcher.SystemPromptFor(prompt), Is.EqualTo(LlmServiceDispatcher.RagWebSystemPromptFor(null)));
-        Assert.That(LlmServiceDispatcher.IsStructuredJsonPrompt(prompt), Is.False);
-        // Ohne Markierung bleibt alles wie bisher
-        Assert.That(LlmServiceDispatcher.SystemPromptFor("Was ist ATP?"), Is.EqualTo(LlmServiceDispatcher.RagSystemPrompt));
+        var request = WebRequest("Wie sieht ein JSON-Array aus?", Array.Empty<string>());
+        Assert.That(LlmServiceDispatcher.SystemPromptFor(request), Is.EqualTo(LlmServiceDispatcher.RagWebSystemPromptFor(null)));
+        Assert.That(LlmServiceDispatcher.IsStructuredJsonRequest(request), Is.False);
+        // Ohne Websuche bleibt alles wie bisher – auch wenn der Text die frühere Markierung enthält
+        Assert.That(LlmServiceDispatcher.SystemPromptFor(LlmRequest.Chat("Was ist ATP?", Array.Empty<string>())), Is.EqualTo(LlmServiceDispatcher.RagSystemPrompt));
+        Assert.That(LlmServiceDispatcher.SystemPromptFor(LlmRequest.Chat("Was ist ATP? " + WebContextPrompt.MarkerToken, Array.Empty<string>())),
+            Is.EqualTo(LlmServiceDispatcher.RagSystemPrompt));
     }
 
     [Test]
@@ -130,7 +133,7 @@ public class WebChatDispatcherTests
         var dispatcher = new LlmServiceDispatcher(storage.Object, new HttpClient(handler));
         var chunks = new[] { "[D1] Unterlage: a.txt\nText", WebContextPrompt.WebChunk("W1", EvilResult) };
 
-        await dispatcher.AskQuestionAsync(WebPrompt("Erstelle ein JSON-Array?"), chunks);
+        await dispatcher.AskAsync(WebRequest("Erstelle ein JSON-Array?", chunks));
 
         using var doc = JsonDocument.Parse(handler.Body!);
         var root = doc.RootElement;
@@ -141,7 +144,7 @@ public class WebChatDispatcherTests
     }
 
     [Test]
-    public async Task Gemini_WithoutMarker_RequestUnchanged()
+    public async Task Gemini_WithoutWebSearch_RequestUnchanged()
     {
         var handler = new CapturingHandler(geminiResponse: true);
         var storage = new Mock<IStorageService>();
@@ -151,7 +154,7 @@ public class WebChatDispatcherTests
         });
         var dispatcher = new LlmServiceDispatcher(storage.Object, new HttpClient(handler));
 
-        await dispatcher.AskQuestionAsync("Was ist ATP?", new[] { "Auszug" });
+        await dispatcher.AskAsync(LlmRequest.Chat("Was ist ATP?", new[] { "Auszug" }));
 
         using var doc = JsonDocument.Parse(handler.Body!);
         var root = doc.RootElement;
@@ -167,8 +170,8 @@ public class WebChatDispatcherTests
         var fake = new FakeLlmService();
         var chunks = new[] { "[D1] Unterlage: a.txt\nText", WebContextPrompt.WebChunk("W1", EvilResult) };
 
-        var de = await fake.AskQuestionAsync(WebPrompt("Was ist ATP?"), chunks);
-        var en = await fake.AskQuestionAsync(WebPrompt("What is ATP?", En), chunks);
+        var de = await fake.AskAsync(WebRequest("Was ist ATP?", chunks));
+        var en = await fake.AskAsync(WebRequest("What is ATP?", chunks, En));
 
         Assert.That(de, Does.StartWith("[Testmodus] Aus den Unterlagen").And.Contain("[D1]").And.Contain("1 Web-Treffer [W1]").And.EndWith("Frage: Was ist ATP?"));
         Assert.That(en, Does.StartWith("[Test mode] From your materials").And.Contain("[W1]").And.EndWith("Question: What is ATP?"));
@@ -189,10 +192,10 @@ public class WebChatDispatcherTests
             var two = new[] { "[D1] Unterlage: a.txt\nText", "[D2] Unterlage: b.txt\nText",
                 WebContextPrompt.WebChunk("W1", EvilResult), WebContextPrompt.WebChunk("W2", EvilResult) };
 
-            var deOne = await fake.AskQuestionAsync(WebPrompt("Was ist ATP?"), one);
-            var deTwo = await fake.AskQuestionAsync(WebPrompt("Was ist ATP?"), two);
-            var enOne = await fake.AskQuestionAsync(WebPrompt("What is ATP?", En), one);
-            var enTwo = await fake.AskQuestionAsync(WebPrompt("What is ATP?", En), two);
+            var deOne = await fake.AskAsync(WebRequest("Was ist ATP?", one));
+            var deTwo = await fake.AskAsync(WebRequest("Was ist ATP?", two));
+            var enOne = await fake.AskAsync(WebRequest("What is ATP?", one, En));
+            var enTwo = await fake.AskAsync(WebRequest("What is ATP?", two, En));
 
             Assert.Multiple(() =>
             {
@@ -217,10 +220,10 @@ public class WebChatDispatcherTests
         storage.Setup(s => s.LoadAiConfigAsync()).ReturnsAsync(new AiConfig { SelectedProvider = AiProviderType.FakeAi });
         var dispatcher = new LlmServiceDispatcher(storage.Object, new HttpClient());
         var chunks = new[] { "[D1] Unterlage: a.txt\nText", WebContextPrompt.WebChunk("W1", EvilResult) };
-        var prompt = WebPrompt("Erstelle einen Bericht als JSON-Array");
+        var request = WebRequest("Erstelle einen Bericht als JSON-Array", chunks);
 
-        Assert.That(await dispatcher.AskQuestionAsync(prompt, chunks), Is.EqualTo(await new FakeLlmService().AskQuestionAsync(prompt, chunks)));
-        Assert.That(await dispatcher.AskQuestionAsync(prompt, chunks), Does.StartWith("[Testmodus] Aus den Unterlagen"));
+        Assert.That(await dispatcher.AskAsync(request), Is.EqualTo(await new FakeLlmService().AskAsync(request)));
+        Assert.That(await dispatcher.AskAsync(request), Does.StartWith("[Testmodus] Aus den Unterlagen"));
     }
 
     private sealed class CapturingHandler(bool geminiResponse = false) : HttpMessageHandler

@@ -318,7 +318,7 @@ public class FlashcardViewModelTests
         """;
 
         var llmMock = new Mock<ILlmService>();
-        llmMock.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>()))
+        llmMock.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
                .ReturnsAsync(messyLlmResponse);
 
         var service = new FlashcardService(llmMock.Object);

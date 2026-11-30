@@ -254,7 +254,7 @@ public class SpeechLanguageTests
     public async Task FakeAi_EnglishPodcast_UsesEnglishRoles_StoredAsGermanRoles()
     {
         var prompt = "Erstelle ein Audio-Skript … JSON-Array\nFormat: Podcast-Gespräch\n- " + OutputLanguage.PromptLine(System.Globalization.CultureInfo.GetCultureInfo("en"));
-        Assert.That(FakeAudioScriptResponse.Create(prompt, new[] { EnglishText }), Does.Contain("\"Host\"").And.Contain("\"Expert\""));
+        Assert.That(FakeAudioScriptResponse.Create(prompt, new[] { EnglishText }, english: true), Does.Contain("\"Host\"").And.Contain("\"Expert\""));
 
         var service = new AudioScriptService(new FakeLlmService(), Path.GetTempPath());
         var result = await service.GenerateAsync(new[] { new SourceChunk("cells.txt", EnglishText) },

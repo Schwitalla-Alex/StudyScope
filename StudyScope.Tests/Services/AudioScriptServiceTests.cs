@@ -270,15 +270,14 @@ public class AudioScriptServiceTests
         storage.Setup(s => s.LoadAiConfigForProfileAsync("Testprofil")).ReturnsAsync(new AiConfig { SelectedProvider = AiProviderType.FakeAi });
         var dispatcher = new LlmServiceDispatcher(storage.Object, new HttpClient());
 
-        // Schwerpunkt mit Wörtern anderer Bereiche: entscheidend ist nur die Kennzeile
-        var prompt = StudyScope.Core.Common.TaskPrompt.Mark(StudyScope.Core.Common.TaskKind.AudioScript,
-            AudioScriptService.BuildPrompt(AudioScriptFormat.Summary, AudioScriptLength.Short,
-                "Mindmap, Quiz-Themen, Erstelle eine Präsentation, Lernkarteikarten"));
+        // Schwerpunkt mit Wörtern anderer Bereiche: entscheidend ist nur die Art im Request
+        var prompt = AudioScriptService.BuildPrompt(AudioScriptFormat.Summary, AudioScriptLength.Short,
+            "Mindmap, Quiz-Themen, Erstelle eine Präsentation, Lernkarteikarten");
         var chunks = new List<string> { "Osmose bezeichnet die Diffusion von Wasser durch eine Membran." };
 
         foreach (var llm in new ILlmService[] { dispatcher, new FakeLlmService() })
         {
-            var raw = await llm.AskQuestionAsync(prompt, chunks);
+            var raw = await llm.AskAsync(LlmRequest.ForTask(StudyScope.Core.Common.TaskKind.AudioScript, prompt, chunks, null));
             var result = AudioScriptService.AnalyzeResponse(raw, AudioScriptFormat.Summary, "x");
 
             Assert.That(result.IsSuccess, Is.True, raw);

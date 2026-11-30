@@ -36,7 +36,7 @@ public class ChatViewModelTests
         await chatVm.SendPromptAsync();
 
         // Assert
-        _llmServiceMock.Verify(x => x.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>()), Times.Never);
+        _llmServiceMock.Verify(x => x.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()), Times.Never);
         Assert.That(chatVm.Messages, Is.Empty);
     }
 
@@ -48,10 +48,7 @@ public class ChatViewModelTests
         var answer = "§ 12 regelt die Frist.";
 
         //CancellationToken als 3. Parameter im Setup matchen:
-        _llmServiceMock.Setup(x => x.AskQuestionAsync(
-                question,
-                It.IsAny<IEnumerable<string>>(),
-                It.IsAny<CancellationToken>()))
+        _llmServiceMock.Setup(x => x.AskAsync(It.Is<LlmRequest>(r => r.Prompt == question && r.Task == null), It.IsAny<CancellationToken>()))
             .ReturnsAsync(answer);
 
         var chatVm = new ChatViewModel(_llmServiceMock.Object, _pdfServiceMock.Object, _documentListViewModel);

@@ -115,7 +115,7 @@ public class VideoScriptServiceTests
     public async Task Generate_MissingScenes_FilledFromNotesOrBullets()
     {
         var llm = new Mock<ILlmService>();
-        llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
+        llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync("""[{"title": "KI-Video", "scenes": [{"slideIndex": 0, "narration": "Hallo und willkommen."}]}]""");
         var presentation = SamplePresentation();
         presentation.Slides[2].Notes = string.Empty;
@@ -146,7 +146,7 @@ public class VideoScriptServiceTests
     public async Task Generate_NoUsableText_FailsWithRawResponse()
     {
         var llm = new Mock<ILlmService>();
-        llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
+        llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync("""[{"title": "Leer", "scenes": []}]""");
         var service = new VideoScriptService(llm.Object, _tempDir);
 

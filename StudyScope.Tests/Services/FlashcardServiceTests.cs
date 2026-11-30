@@ -36,7 +36,7 @@ public class FlashcardServiceTests
 
         // Assert
         Assert.That(result, Is.Empty);
-        _llmServiceMock.Verify(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>()), Times.Never);
+        _llmServiceMock.Verify(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Test]
@@ -49,7 +49,7 @@ public class FlashcardServiceTests
             new { question = "Was regelt das BGB?", answer = "Das Privatrecht in Deutschland." }
         });
 
-        _llmServiceMock.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>()))
+        _llmServiceMock.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
                        .ReturnsAsync(jsonResponse);
 
         // Act
@@ -69,7 +69,7 @@ public class FlashcardServiceTests
         var chunks = new List<string> { "Textinhalt" };
         var jsonWithMarkdown = "```json\n[{\"question\":\"Frage 1\",\"answer\":\"Antwort 1\"}]\n```";
 
-        _llmServiceMock.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>()))
+        _llmServiceMock.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
                        .ReturnsAsync(jsonWithMarkdown);
 
         // Act

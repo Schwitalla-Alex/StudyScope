@@ -410,9 +410,9 @@ public class ChatViewModel : INotifyPropertyChanged
                 }
             }
 
-            // Eigene Kennungen, die der Benutzer selbst tippt („[StudyScope-Auftrag: …]“, „[StudyScope-Websuche]“), lösen
-            // weder einen Auftrag noch den Web-Modus aus; Fragen ohne diese Zeichenfolge bleiben unverändert
-            var questionForAi = TaskPrompt.Defuse(promptText);
+            // Die Frage geht unverändert an die KI: Art (Chat/Web-Chat) und Sprache reisen als Daten im LlmRequest,
+            // nichts im Text des Benutzers kann einen Auftrag oder den Web-Modus auslösen
+            var questionForAi = promptText;
 
             string prompt;
             List<string> chunksForAi;
@@ -422,7 +422,7 @@ public class ChatViewModel : INotifyPropertyChanged
                 // Unterlagen „[D1] Datei“ (gleiche Datei = gleiche Marke) und Treffer „[W1] Titel – Domain“, Frage mit Markierung
                 var labelled = LabelDocumentChunks(relevant, out var documentSources);
                 chunksForAi = labelled.Concat(WebContextPrompt.WebChunks(webResults)).ToList();
-                prompt = WithLanguageLine(WebContextPrompt.WithMarker(questionForAi), language);
+                prompt = WithLanguageLine(WebContextPrompt.WithWebInstruction(questionForAi), language);
                 sources = documentSources
                     .Concat(webResults.Select((r, i) => new ChatSource(ChatSourceKind.Web, WebContextPrompt.WebLabel(i + 1), r.Title, r.Url, r.Domain)))
                     .ToList();
@@ -434,7 +434,8 @@ public class ChatViewModel : INotifyPropertyChanged
                 prompt = WithLanguageLine(questionForAi, language);
             }
 
-            var response = await _llmService.AskQuestionAsync(prompt, chunksForAi, token);
+            var request = LlmRequest.Chat(prompt, chunksForAi) with { WebSearch = webResults.Count > 0, OutputLanguage = language };
+            var response = await _llmService.AskAsync(request, token);
 
             // Der Dienst meldet einen Abbruch teils als Text statt als Ausnahme – wie einen Abbruch behandeln
             _cancellationTokenSource.Token.ThrowIfCancellationRequested();
