@@ -62,6 +62,33 @@ public class KeyringProtectionTests
         return node?.GetValue<string>();
     }
 
+    // ---------------- Kein echter Schlüsselbund im Testlauf ----------------
+
+    [Test]
+    public async Task Testlauf_ErreichtNieEinenEchtenSitzungsBus()
+    {
+        Assert.That(Environment.GetEnvironmentVariable(NoSessionBus.Variable), Is.EqualTo(NoSessionBus.BlockedAddress));
+        Assert.That(Tmds.DBus.Protocol.DBusAddress.Session, Is.EqualTo(NoSessionBus.BlockedAddress));
+
+        if (OperatingSystem.IsLinux())
+        {
+            // Der echte Client (auch der des Setups) kommt nicht durch …
+            Assert.That(ConnectRealClientAsync, Throws.Exception);
+
+            // … und der echte Datenschlüssel fällt ohne Abfrage in den Rückfall
+            var dataKey = KeyringDataKey.ForUserDataDirectory(_dir);
+            await dataKey.TryLoadAsync();
+            Assert.That(dataKey.State, Is.EqualTo(KeyringState.NotAvailable));
+        }
+    }
+
+    [System.Runtime.Versioning.SupportedOSPlatform("linux")]
+    private static async Task ConnectRealClientAsync()
+    {
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        (await SecretServiceClient.ConnectAsync(cts.Token))?.Dispose();
+    }
+
     // ---------------- Format und Lesen ----------------
 
     [Test]
