@@ -300,7 +300,7 @@
   <data name="SpeechProvider_System" xml:space="preserve"><value>System voice (free, offline)</value></data>
   <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (cloud, audio file)</value></data>
   <data name="Speech_LocalAiHint" xml:space="preserve"><value>Your local AI writes the script. To read it aloud, use the system voice (offline) or Gemini TTS (audio file, podcast with two voices).</value></data>
-  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>The system voice cannot export files – it only reads aloud directly. For an audio file (WAV), choose Gemini TTS.</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>The system voice cannot export files – it only reads aloud directly. For an audio file (WAV), choose the offline voice or Gemini TTS.</value></data>
   <data name="Speech_NotIncluded" xml:space="preserve"><value>This text-to-speech option is not included in this version.</value></data>
   <data name="Speech_CheckFailed" xml:space="preserve"><value>Check failed: {error}</value></data>
   <data name="Speech_Checking" xml:space="preserve"><value>Text-to-speech is still being checked…</value></data>
@@ -417,7 +417,7 @@
   <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ The video from the report no longer exists (deleted or in another profile).</value></data>
   <data name="Speech_Recheck" xml:space="preserve"><value>↻ Check again</value></data>
   <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>Install {language, select, de {a German voice} en {an English voice} other {a voice for the language}} on Windows: Settings › Time &amp; language › Language &amp; region › {language, select, de {German} en {English} other {the language}} (if it is missing, “Add a language” first) › Language options › download “Text-to-speech” (Windows 11 alternatively: Time &amp; language › Speech › Manage voices › Add voices). Then restart StudyScope.</value></data>
-  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>On Linux, the built-in browser component (WebKitGTK) often does not support text-to-speech. Use Gemini TTS instead – it also creates an audio file.</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>On Linux, the built-in browser component (WebKitGTK) often does not support text-to-speech. Use the offline voice or Gemini TTS instead – they also create an audio file.</value></data>
   <data name="Voice_NotSupported" xml:space="preserve"><value>Your system does not provide text-to-speech.</value></data>
   <data name="Voice_UseGemini" xml:space="preserve"><value>Use Gemini TTS to generate the episode as an audio file.</value></data>
   <data name="Voice_NoneInstalled" xml:space="preserve"><value>No voice is installed.</value></data>
@@ -486,7 +486,8 @@
   <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>Download cancelled – incomplete files were removed.</value></data>
   <data name="OfflineVoice_Removed" xml:space="preserve"><value>{item} was removed.</value></data>
   <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>{item} could not be removed completely (file in use?). Finish running generations and try again.</value></data>
-  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>The offline voice (audio files created locally and free of charge) is currently available for Windows (64-bit). It will soon be available for this system as well – until then, use the system voice or Gemini TTS.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>The offline voice (audio files generated locally and free of charge) is available for Windows and Linux (64-bit, x64). On this system, you can use the system voice or Gemini TTS.</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>This Linux system is too old for the offline voice (glibc {found}, requires {required} or later). It runs on Ubuntu 22.04, Debian 12, Fedora 35 or later – until then, you can use the system voice or Gemini TTS.</value></data>
   <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>The offline voice needs the Microsoft Visual C++ runtime (x64), which is missing. StudyScope does not ship it – install it with Microsoft's official installer, then check again.</value></data>
   <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>The offline voice program is not available for this version of StudyScope yet.</value></data>
   <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>The address could not be opened: {url}</value></data>

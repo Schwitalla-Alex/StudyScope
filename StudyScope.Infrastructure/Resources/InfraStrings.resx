@@ -71,8 +71,16 @@
   <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Bereit – der Schlüssel liegt im gesperrten Schlüsselbund und wird beim Erzeugen entsperrt.</value></data>
   <data name="Piper_DisplayName" xml:space="preserve"><value>Offline-Stimme (Piper, lokal, Audiodatei)</value></data>
   <data name="Piper_Ready" xml:space="preserve"><value>Bereit – Stimme {voice}, offline und kostenlos</value></data>
-  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Auf diesem System noch nicht verfügbar.</value></data>
-  <data name="Piper_PlatformHint" xml:space="preserve"><value>Die Offline-Stimme gibt es zurzeit für Windows (64 Bit); Linux folgt.</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Auf diesem System nicht verfügbar.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Die Offline-Stimme gibt es für Windows und Linux (jeweils 64 Bit, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Dieses Linux ist zu alt für die Offline-Stimme (glibc {found}, nötig ab {required}).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Sie läuft ab Ubuntu 22.04, Debian 12 oder Fedora 35. Bis dahin können Sie die Systemstimme oder Gemini TTS nutzen.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Das Programm der Offline-Stimme läuft auf diesem Linux nicht, weil eine Systembibliothek zu alt ist ({requirement}). Die Offline-Stimme braucht Ubuntu 22.04, Debian 12, Fedora 35 oder neuer.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Dem Programm der Offline-Stimme fehlt eine Bibliothek ({library}). Ist es eine Systembibliothek, installieren Sie sie über die Paketverwaltung; sonst entfernen Sie das Programm unter ⚙️ Einstellungen › Sprachausgabe und laden es neu herunter.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Das Programm der Offline-Stimme darf nicht ausgeführt werden. Liegt Ihr Home-Ordner auf einem Laufwerk, das mit „noexec“ eingebunden ist? Sonst entfernen Sie das Programm unter ⚙️ Einstellungen › Sprachausgabe und laden es neu herunter.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Das Programm der Offline-Stimme passt nicht zu diesem System. Es braucht Linux (x64) mit glibc, zum Beispiel Ubuntu, Debian oder Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Das Programm der Offline-Stimme wurde vom System beendet (Signal {signal}), zum Beispiel weil der Arbeitsspeicher knapp war. Schließen Sie andere Programme und versuchen Sie es erneut.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Das Programm der Offline-Stimme hat beim Probelauf nicht geantwortet und wurde nicht eingerichtet. Versuchen Sie es erneut.</value></data>
   <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Die Microsoft-Visual-C++-Laufzeit fehlt.</value></data>
   <data name="Piper_RuntimeHint" xml:space="preserve"><value>Installieren Sie sie unter ⚙️ Einstellungen › Sprachausgabe über den Knopf zum offiziellen Installer von Microsoft und prüfen Sie danach erneut.</value></data>
   <data name="Piper_EngineMissing" xml:space="preserve"><value>Noch nicht eingerichtet.</value></data>

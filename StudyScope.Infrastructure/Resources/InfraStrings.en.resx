@@ -71,8 +71,16 @@
   <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Ready – the key is in the locked keyring and will be unlocked when you generate audio.</value></data>
   <data name="Piper_DisplayName" xml:space="preserve"><value>Offline voice (Piper, local, audio file)</value></data>
   <data name="Piper_Ready" xml:space="preserve"><value>Ready – voice {voice}, offline and free</value></data>
-  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Not available on this system yet.</value></data>
-  <data name="Piper_PlatformHint" xml:space="preserve"><value>The offline voice is currently available for Windows (64-bit); Linux will follow.</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Not available on this system.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>The offline voice is available for Windows and Linux (64-bit, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>This Linux system is too old for the offline voice (glibc {found}, requires {required} or later).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>It runs on Ubuntu 22.04, Debian 12, Fedora 35 or later. Until then, you can use the system voice or Gemini TTS.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>The offline voice program cannot run on this Linux system because a system library is too old ({requirement}). The offline voice requires Ubuntu 22.04, Debian 12, Fedora 35 or later.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>The offline voice program is missing a library ({library}). If it is a system library, install it with your package manager; otherwise remove the program under ⚙️ Settings › Text-to-speech and download it again.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>The offline voice program is not allowed to run. Is your home folder on a drive mounted with “noexec”? Otherwise remove the program under ⚙️ Settings › Text-to-speech and download it again.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>The offline voice program does not match this system. It requires Linux (x64) with glibc, for example Ubuntu, Debian or Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>The offline voice program was stopped by the system (signal {signal}), for example because memory was low. Close other programs and try again.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>The offline voice program did not respond during the test run and was not set up. Please try again.</value></data>
   <data name="Piper_RuntimeMissing" xml:space="preserve"><value>The Microsoft Visual C++ runtime is missing.</value></data>
   <data name="Piper_RuntimeHint" xml:space="preserve"><value>Install it from ⚙️ Settings › Text-to-speech using the button for Microsoft's official installer, then check again.</value></data>
   <data name="Piper_EngineMissing" xml:space="preserve"><value>Not set up yet.</value></data>

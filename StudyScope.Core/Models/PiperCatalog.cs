@@ -7,10 +7,15 @@ namespace StudyScope.Core.Models;
 public sealed record PiperFile(string Url, long Size, string Sha256, string FileName);
 
 /// <summary>Das Piper-Programm für eine Plattform (ZIP bzw. tar.gz mit dem Ordner <c>piper/</c>).</summary>
-/// <param name="Version">Stand des Engine-Releases, z. B. „1.8.0+d82a3ca“ (zugleich Unterordner).</param>
+/// <param name="Version">Stand des Engine-Releases, z. B. „1.8.0+d82a3ca.2“ (zugleich Unterordner).</param>
 /// <param name="Rid">Plattform, z. B. „win-x64“.</param>
 /// <param name="ExecutableName">Programm im Ordner <c>piper/</c>.</param>
-public sealed record PiperEngineInfo(string Version, string Rid, PiperFile Archive, string ExecutableName);
+/// <param name="MinimumGlibc">Linux: kleinste glibc-Version, mit der das Programm läuft (null = keine Prüfung).</param>
+public sealed record PiperEngineInfo(string Version, string Rid, PiperFile Archive, string ExecutableName, Version? MinimumGlibc = null)
+{
+    /// <summary>Das Paket ist ein tar.gz (Linux) statt eines ZIP.</summary>
+    public bool IsTarGz => Archive.FileName.EndsWith(".tar.gz", StringComparison.OrdinalIgnoreCase);
+}
 
 /// <summary>Eine Piper-Stimme (Hugging Face rhasspy/piper-voices, feste Fassung).</summary>
 /// <param name="Key">Name wie „de_DE-thorsten-medium“ (zugleich Ordnername).</param>
@@ -39,14 +44,20 @@ public sealed record PiperLanguageVoice(PiperVoiceInfo Voice, bool IsFemale);
 public static class PiperCatalog
 {
     /// <summary>Stand des Programms (Release <c>piper-engine-&lt;EngineVersion&gt;</c>).</summary>
-    public const string EngineVersion = "1.8.0+d82a3ca";
+    public const string EngineVersion = "1.8.0+d82a3ca.2";
 
     /// <summary>Dateiname-Teil des Releases (ohne „+“).</summary>
-    public const string EngineFileVersion = "1.8.0-d82a3ca";
+    public const string EngineFileVersion = "1.8.0-d82a3ca.2";
 
-    public const string EngineReleaseUrl = "https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-1.8.0%2Bd82a3ca";
+    public const string EngineReleaseUrl = "https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-1.8.0%2Bd82a3ca.2";
 
-    private const string EngineDownloadBase = "https://github.com/Schwitalla-Alex/StudyScope/releases/download/piper-engine-1.8.0%2Bd82a3ca/";
+    private const string EngineDownloadBase = "https://github.com/Schwitalla-Alex/StudyScope/releases/download/piper-engine-1.8.0%2Bd82a3ca.2/";
+
+    /// <summary>
+    /// Kleinste glibc-Version für das Linux-Programm: gebaut auf Ubuntu 22.04, <c>piper_exe</c> verlangt GLIBC_2.34
+    /// (Wächter <c>check-glibc.sh</c> im Workflow, höchstens 2.35) – läuft auf Ubuntu 22.04+, Debian 12+, Fedora 35+.
+    /// </summary>
+    public static readonly Version LinuxMinimumGlibc = new(2, 34);
 
     /// <summary>Stand der Stimmen auf Hugging Face (rhasspy/piper-voices).</summary>
     public const string VoicesCommit = "7d1912925c997866f80a3948d2122926c87a6058";
@@ -62,11 +73,15 @@ public static class PiperCatalog
 
     public static IReadOnlyList<PiperEngineInfo> Engines { get; } = new[]
     {
+        // Größe und SHA-256 aus SHA256SUMS.txt des veröffentlichten Releases (30.11.2026, = GitHub-Digest)
         new PiperEngineInfo(EngineVersion, "win-x64",
-            // Größe und SHA-256 aus SHA256SUMS.txt des veröffentlichten Releases (30.11.2026)
             new PiperFile(EngineDownloadBase + "piper-engine-" + EngineFileVersion + "-win-x64.zip",
-                5778254, "522bad869f0f48bcb1ba1d7593d610007d001c5839023e480859e9ed8b59358f", "piper-engine-" + EngineFileVersion + "-win-x64.zip"),
-            "piper_exe.exe")
+                5778258, "1896be61c77deb821f8554142a9d757aa9bc7e686beedb4996790a6bc00aac76", "piper-engine-" + EngineFileVersion + "-win-x64.zip"),
+            "piper_exe.exe"),
+        new PiperEngineInfo(EngineVersion, "linux-x64",
+            new PiperFile(EngineDownloadBase + "piper-engine-" + EngineFileVersion + "-linux-x64.tar.gz",
+                9132433, "83c46f96b9fba30c6460d8b4d380d15b290d56f6a152db09512fb925022c28f7", "piper-engine-" + EngineFileVersion + "-linux-x64.tar.gz"),
+            "piper_exe", LinuxMinimumGlibc)
     };
 
     public static IReadOnlyList<PiperVoiceInfo> Voices { get; } = new[]
@@ -99,8 +114,8 @@ public static class PiperCatalog
             : OperatingSystem.IsWindows() ? "win-x64" : OperatingSystem.IsLinux() ? "linux-x64" : null;
 
     /// <summary>
-    /// Gibt es für dieses System ein Programm? Sonst bietet die App die Offline-Stimme in Audio und Video gar nicht
-    /// an (statt eines ausgegrauten Eintrags) und zeigt in den Einstellungen nur „bald verfügbar“.
+    /// Gibt es für dieses System ein Programm (Windows und Linux, je x64)? Sonst bietet die App die Offline-Stimme in
+    /// Audio und Video gar nicht an (statt eines ausgegrauten Eintrags) und nennt in den Einstellungen die Systeme.
     /// </summary>
     public static bool IsSupportedOnThisPlatform => EngineFor(CurrentRid) != null;
 

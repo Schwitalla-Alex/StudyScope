@@ -62,6 +62,9 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
         {
             OfflineVoiceProblem.None => SpeechAvailability.Ready(Loc.Format(InfraStrings.Piper_Ready, ("voice", _voices.InstalledVoiceFor(code)!.Name))),
             OfflineVoiceProblem.PlatformNotSupported => SpeechAvailability.Unavailable(InfraStrings.Piper_PlatformNotSupported, InfraStrings.Piper_PlatformHint),
+            OfflineVoiceProblem.SystemTooOld => SpeechAvailability.Unavailable(
+                PiperVoiceManager.SystemTooOldMessage(_voices.SystemGlibcVersion, _voices.Engine?.MinimumGlibc ?? PiperCatalog.LinuxMinimumGlibc),
+                InfraStrings.Piper_SystemTooOldHint),
             OfflineVoiceProblem.RuntimeMissing => SpeechAvailability.Unavailable(InfraStrings.Piper_RuntimeMissing, InfraStrings.Piper_RuntimeHint),
             OfflineVoiceProblem.EngineMissing => SpeechAvailability.Unavailable(InfraStrings.Piper_EngineMissing, InfraStrings.Piper_SetupHint),
             OfflineVoiceProblem.LanguageNotSupported => SpeechAvailability.Unavailable(
@@ -173,7 +176,8 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
             }
             catch (Win32Exception ex)
             {
-                throw new LlmServiceException(InfraStrings.Piper_StartFailed, ProviderName, null, ex.Message, ex);
+                var error = PiperProgramErrors.ForStartFailure(ex, _voices.EngineExecutablePath);
+                throw new LlmServiceException(error.Message, ProviderName, null, error.Detail, ex);
             }
             catch (TimeoutException)
             {
@@ -242,16 +246,13 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
     }
 
     /// <summary>
-    /// Fehler des Programms: 0xC0000135 (DLL nicht gefunden) bzw. 0xC000007B heißt unter Windows fast immer, dass die
-    /// Visual-C++-Laufzeit fehlt; sonst allgemeine Meldung mit Rückgabewert, Fehlerausgabe in <c>Detail</c>.
+    /// Fehler des Programms als Meldung mit Handlungsempfehlung (Visual-C++-Laufzeit, Linux: System zu alt, Bibliothek
+    /// fehlt, nicht ausführbar, Signal – siehe <see cref="PiperProgramErrors"/>), Fehlerausgabe in <c>Detail</c>.
     /// </summary>
     public static LlmServiceException ErrorForExitCode(ProcessRunResult run)
     {
-        var code = unchecked((uint)run.ExitCode);
-        if (code is 0xC0000135 or 0xC000007B)
-            return new LlmServiceException(InfraStrings.Piper_RuntimeFailed, ProviderName, null, $"0x{code:X8} {run.ErrorTail}".Trim());
-        var text = run.ExitCode < 0 ? $"0x{code:X8}" : run.ExitCode.ToString(CultureInfo.InvariantCulture);
-        return new LlmServiceException(Loc.Format(InfraStrings.Piper_Failed, ("code", text)), ProviderName, null, run.ErrorTail);
+        var error = PiperProgramErrors.ForExitCode(run);
+        return new LlmServiceException(error.Message, ProviderName, null, error.Detail);
     }
 
     /// <summary>Ab diesem Alter gilt ein Arbeitsordner als verwaist (z. B. App während der Erzeugung geschlossen).</summary>

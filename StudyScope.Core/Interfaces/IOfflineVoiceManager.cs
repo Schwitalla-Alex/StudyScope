@@ -13,8 +13,11 @@ public enum OfflineVoiceProblem
 {
     None,
 
-    /// <summary>Für diese Plattform gibt es (noch) kein Programm (z. B. Linux vor 7-2, ARM).</summary>
+    /// <summary>Für diese Plattform gibt es kein Programm (z. B. ARM, macOS).</summary>
     PlatformNotSupported,
+
+    /// <summary>Linux: die glibc ist älter als das Programm verlangt (<see cref="PiperEngineInfo.MinimumGlibc"/>).</summary>
+    SystemTooOld,
 
     /// <summary>Windows: Microsoft-Visual-C++-Laufzeit (x64) fehlt.</summary>
     RuntimeMissing,
@@ -47,6 +50,9 @@ public interface IOfflineVoiceManager
 
     /// <summary>Offizieller Installer der Visual-C++-Laufzeit (Windows).</summary>
     string RuntimeDownloadUrl { get; }
+
+    /// <summary>Linux: glibc-Version dieses Systems (null = unbekannt bzw. anderes System).</summary>
+    Version? SystemGlibcVersion { get; }
 
     bool IsEngineInstalled { get; }
 

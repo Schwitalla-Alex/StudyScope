@@ -121,12 +121,13 @@ Im Chat kann StudyScope zusätzlich im Internet suchen – nur wenn Sie es je Pr
 
 ## 💻 Offline-Stimme (optional)
 
-Audiodateien für Audio-Beiträge und Videos lassen sich auch **ohne Cloud und kostenlos** auf dem eigenen Computer erzeugen – mit der Offline-Stimme [Piper](https://github.com/OHF-Voice/piper1-gpl). Programm und Stimmen sind nicht im Installationsprogramm enthalten, sondern werden einmalig unter **☰ ➔ Einstellungen ➔ 🔊 Sprachausgabe ➔ Offline-Stimme** heruntergeladen (Programm ca. 6 MB, je Stimme ca. 63 MB). Danach wählen Sie im Reiter „Audio“ bzw. „Video“ **„Offline-Stimme“**.
+Audiodateien für Audio-Beiträge und Videos lassen sich auch **ohne Cloud und kostenlos** auf dem eigenen Computer erzeugen – mit der Offline-Stimme [Piper](https://github.com/OHF-Voice/piper1-gpl). Programm und Stimmen sind nicht im Installationsprogramm enthalten, sondern werden einmalig unter **☰ ➔ Einstellungen ➔ 🔊 Sprachausgabe ➔ Offline-Stimme** heruntergeladen (Programm ca. 6 MB unter Windows bzw. 9 MB unter Linux, je Stimme ca. 63 MB). Danach wählen Sie im Reiter „Audio“ bzw. „Video“ **„Offline-Stimme“**.
 
 - **Datenschutz:** Der Skripttext verlässt das Gerät nicht. Beim Herunterladen werden nur die Dateien abgerufen (GitHub-Release von StudyScope bzw. Hugging Face); jede Datei wird anhand ihrer SHA-256-Prüfsumme kontrolliert.
 - **Stimmen:** Deutsch „Thorsten“, Englisch „Joe“ (beide CC0). Vorgelesen wird in der Sprache des Beitrags; beim Podcast sprechen beide Rollen mit derselben Stimme.
-- **Windows:** Das Programm braucht die Microsoft-Visual-C++-Laufzeit (x64). Fehlt sie, zeigt StudyScope einen Knopf zum offiziellen Installer von Microsoft. **Linux** folgt.
-- **Speicherort:** `%LOCALAPPDATA%\StudyScope\Piper` (nicht im servergespeicherten Profil). „Entfernen“ in den Einstellungen löscht Programm bzw. Stimme; die Deinstallation entfernt den Ordner nur zusammen mit „Profile und Einstellungen mitlöschen“.
+- **Windows:** Das Programm braucht die Microsoft-Visual-C++-Laufzeit (x64). Fehlt sie, zeigt StudyScope einen Knopf zum offiziellen Installer von Microsoft.
+- **Linux (x64):** Ubuntu 22.04, Debian 12, Fedora 35 oder neuer (glibc 2.34); auf älteren Systemen nennt StudyScope den Grund und lädt nichts herunter. Programm ca. 9 MB. Abgespielt wird über GStreamer, das WebKitGTK unter Ubuntu/Debian schon mitbringt.
+- **Speicherort:** Windows `%LOCALAPPDATA%\StudyScope\Piper` (nicht im servergespeicherten Profil), Linux `~/.local/share/StudyScope-data/Piper`. „Entfernen“ in den Einstellungen löscht Programm bzw. Stimme; die Deinstallation entfernt den Ordner nur zusammen mit „Profile und Einstellungen mitlöschen“.
 - **Lizenzen:** Piper (piper1-gpl) steht unter GPL-3.0 und läuft als eigenes Programm; StudyScope bleibt Apache-2.0. Einzelheiten in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## ⚙️ KI-Einrichtung
