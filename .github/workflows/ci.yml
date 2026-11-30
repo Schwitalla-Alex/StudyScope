@@ -142,6 +142,21 @@ jobs:
         shell: pwsh
         run: ./.github/scripts/test-summary.ps1 -ResultsDirectory TestResults -Title "Tests (${{ matrix.name }})"
 
+      # Übersetzungslücken (aus Englisch ergänzte Texte, fehlende Sprachdateien) nur als Bericht, einmal je Lauf
+      - name: Übersetzungen prüfen
+        if: ${{ !cancelled() && matrix.name == 'Linux' }}
+        shell: pwsh
+        run: ./.github/scripts/i18n-gaps.ps1 -OutputPath "${{ runner.temp }}/i18n-luecken.csv"
+
+      - name: Übersetzungslücken hochladen
+        if: ${{ !cancelled() && matrix.name == 'Linux' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: i18n-luecken
+          path: ${{ runner.temp }}/i18n-luecken.csv
+          retention-days: 14
+          if-no-files-found: ignore
+
       - name: Testergebnisse hochladen
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

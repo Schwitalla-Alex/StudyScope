@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Jeffijoe.MessageFormat;
@@ -7,8 +7,9 @@ namespace StudyScope.Tests.Localization;
 
 /// <summary>
 /// Übersetzungen vollständig und passend halten. Gilt automatisch für jeden Ressourcensatz (<c>*.resx</c>) und jede
-/// Sprache (<c>*.&lt;kultur&gt;.resx</c>), auch für künftige: gleiche Schlüssel wie die neutrale (deutsche) Datei,
-/// keine leeren Texte, gleiche Platzhalter, gültiges ICU-Format mit „other“ in jeder Mehrzahl-Auswahl. Außerdem wird
+/// Sprache (<c>*.&lt;kultur&gt;.resx</c>), auch für künftige: Deutsch (neutral) und Englisch vollständig mit genau denselben
+/// Schlüsseln; weitere Sprachen dürfen Lücken haben (beim Build aus Englisch ergänzt, siehe <c>Directory.Build.targets</c>),
+/// aber keine überzähligen Schlüssel; keine leeren Texte, gleiche Platzhalter, gültiges ICU-Format mit „other“ in jeder Mehrzahl-Auswahl. Außerdem wird
 /// der Code geprüft: <c>Loc.Format</c>/<c>LocHtml.Format</c> übergeben genau die Platzhalter des Textes, und ein Text
 /// mit Platzhaltern wird nie ohne <c>Format</c> ausgegeben (sonst stünde „{count}“ auf dem Bildschirm).
 /// </summary>
@@ -36,13 +37,20 @@ public class ResourceTests
         }
     }
 
+    /// <summary>Sprachen, die immer vollständig sein müssen (neben der neutralen): Englisch ist der Rückfall aller anderen.</summary>
+    private static readonly string[] CompleteLanguages = { "en" };
+
     private static bool IsBuildOutput(string path) =>
         path.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Any(p => p is "bin" or "obj");
+
+    /// <summary>Prüfsätze der Tests (z. B. der Rückfall-Prüfsatz mit Lücken) gehören nicht zur App.</summary>
+    private static bool IsTestProject(string path) =>
+        path.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).FirstOrDefault() == "StudyScope.Tests";
 
     private static List<ResourceSet> Sets()
     {
         var files = Directory.EnumerateFiles(RepoRoot, "*.resx", SearchOption.AllDirectories)
-            .Where(f => !IsBuildOutput(Path.GetRelativePath(RepoRoot, f)))
+            .Where(f => !IsBuildOutput(Path.GetRelativePath(RepoRoot, f)) && !IsTestProject(Path.GetRelativePath(RepoRoot, f)))
             .ToList();
         var sets = new List<ResourceSet>();
         foreach (var neutral in files)
@@ -99,7 +107,7 @@ public class ResourceTests
     }
 
     [Test]
-    public void Translations_HaveExactlyTheNeutralKeys_AndNoEmptyTexts()
+    public void Translations_HaveTheNeutralKeys_AndNoEmptyTexts()
     {
         var problems = new List<string>();
         foreach (var set in Sets())
@@ -109,7 +117,8 @@ public class ResourceTests
             foreach (var (culture, path) in set.CulturePaths)
             {
                 var translated = Read(path);
-                problems.AddRange(neutral.Keys.Except(translated.Keys).Select(k => $"{set.Name}.{culture}: „{k}“ fehlt"));
+                if (CompleteLanguages.Contains(culture, StringComparer.OrdinalIgnoreCase))
+                    problems.AddRange(neutral.Keys.Except(translated.Keys).Select(k => $"{set.Name}.{culture}: „{k}“ fehlt"));
                 problems.AddRange(translated.Keys.Except(neutral.Keys).Select(k => $"{set.Name}.{culture}: „{k}“ ist überzählig"));
                 problems.AddRange(translated.Where(e => string.IsNullOrWhiteSpace(e.Value)).Select(e => $"{set.Name}.{culture}: „{e.Key}“ ist leer"));
             }

@@ -5,6 +5,11 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 <!-- Der Abschnitt einer Version beginnt mit „## [x.y.z]“ und reicht bis zum nächsten „## [“.
      Der Release-Workflow übernimmt genau diesen Abschnitt als Text des GitHub-Releases. -->
 
+## [Unveröffentlicht]
+
+### Intern
+- **Vorbereitung weiterer Sprachen:** Fehlt in einer künftigen Sprache eine Übersetzung, zeigt StudyScope den englischen Text statt des deutschen (auch im Installationsprogramm und in Exporten); die Mehrzahl bleibt dabei richtig. Für Übersetzer listet ein Bericht die noch fehlenden Texte auf. Für Deutsch und Englisch ändert sich nichts.
+
 ## [1.7.0] – 2026-11-30
 
 Die Offline-Stimme gibt es jetzt auch unter Linux: Audio-Beiträge und Videos lassen sich auch dort kostenlos auf dem eigenen Computer vertonen, ohne dass Text das Gerät verlässt.

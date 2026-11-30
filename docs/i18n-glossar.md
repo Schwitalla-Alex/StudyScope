@@ -1,6 +1,6 @@
 # Glossar Deutsch → Englisch
 
-Verbindliche Begriffe und Regeln für die Übersetzung der Oberfläche. Die deutschen Texte sind das Original (neutrale `.resx`), die englischen stehen in `*.en.resx`. Eine weitere Sprache bekommt eine eigene Spalte bzw. ein eigenes Glossar nach demselben Muster.
+Verbindliche Begriffe und Regeln für die Übersetzung der Oberfläche. Die deutschen Texte sind das Original (neutrale `.resx`), die englischen stehen in `*.en.resx`. Eine weitere Sprache bekommt eine eigene Spalte bzw. ein eigenes Glossar nach demselben Muster. Sie beginnt als Kopie der englischen `.resx`; was (noch) fehlt, ergänzt der Build aus dem Englischen (CLAUDE.md „Englisch als Rückfall“).
 
 ## Grundregeln
 

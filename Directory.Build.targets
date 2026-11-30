@@ -1,0 +1,40 @@
+<Project>
+
+	<!--
+	  Englisch als Rückfall für fehlende Texte (Punkt 8): Vor dem Erzeugen der Satellitenassemblies werden in jeder
+	  Übersetzung <Satz>.<sprache>.resx fehlende oder leere Texte aus <Satz>.en.resx ergänzt (Zwischendatei unter obj/,
+	  die Quelle bleibt unverändert). Zur Laufzeit gilt damit: gewählte Sprache → Englisch → neutral (Deutsch).
+	  Prüfbauten für Übersetzer: -p:StudyScopeMarkFallback=true setzt „‹en› “ vor jeden ergänzten Text – nie im Release.
+	-->
+	<UsingTask TaskName="FillTranslationGaps"
+	           TaskFactory="RoslynCodeTaskFactory"
+	           AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+		<Task>
+			<Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)build\i18n\FillTranslationGaps.cs" />
+		</Task>
+	</UsingTask>
+
+	<Target Name="StudyScopeFillTranslationGaps"
+	        AfterTargets="CreateManifestResourceNames"
+	        BeforeTargets="CoreResGen"
+	        Condition="'@(EmbeddedResource)' != ''">
+		<ItemGroup>
+			<_StudyScopeTranslation Include="@(EmbeddedResource)"
+			                        Condition="'%(EmbeddedResource.Extension)' == '.resx' and '%(EmbeddedResource.WithCulture)' == 'true'" />
+		</ItemGroup>
+		<FillTranslationGaps Resources="@(_StudyScopeTranslation)"
+		                     OutputDirectory="$(MSBuildProjectDirectory)\$(IntermediateOutputPath)i18n"
+		                     MarkFallback="$(StudyScopeMarkFallback)"
+		                     ProjectName="$(MSBuildProjectName)"
+		                     Condition="'@(_StudyScopeTranslation)' != ''">
+			<Output TaskParameter="Filled" ItemName="_StudyScopeFilled" />
+			<Output TaskParameter="Replaced" ItemName="_StudyScopeReplaced" />
+		</FillTranslationGaps>
+		<ItemGroup>
+			<EmbeddedResource Remove="@(_StudyScopeReplaced)" />
+			<EmbeddedResource Include="@(_StudyScopeFilled)" />
+			<_StudyScopeTranslation Remove="@(_StudyScopeTranslation)" />
+		</ItemGroup>
+	</Target>
+
+</Project>
