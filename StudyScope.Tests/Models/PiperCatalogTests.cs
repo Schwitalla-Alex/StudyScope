@@ -109,7 +109,7 @@ public class PiperCatalogTests
         Assert.That(Upstream(Env("PIPER_RELEASE")), Is.EqualTo(Upstream(PiperCatalog.EngineVersion)));
         Assert.That(Env("PIPER_COMMIT"), Does.StartWith(PiperCatalog.EngineVersion.Split('+')[1].Split('.')[0]));
         Assert.That(BuildNumber(Env("PIPER_RELEASE")), Is.GreaterThanOrEqualTo(BuildNumber(PiperCatalog.EngineVersion)));
-        Assert.That(PiperCatalog.EngineFileVersion, Is.EqualTo(PiperCatalog.EngineVersion.Replace('+', '-')));
+        Assert.That(PiperCatalog.EngineVersion.Replace('+', '-'), Is.EqualTo(PiperCatalog.EngineFileVersion));
         Assert.That("https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-" + Uri.EscapeDataString(PiperCatalog.EngineVersion),
             Is.EqualTo(PiperCatalog.EngineReleaseUrl));
 
@@ -132,13 +132,14 @@ public class PiperCatalogTests
 
     /// <summary>
     /// Ohne Programm für das System wird die Offline-Stimme gar nicht angeboten (Program.cs registriert den Dienst nur
-    /// dann) – bis 7-2 also unter Linux nicht, unter Windows x64 schon.
+    /// dann) – unter Windows und Linux (je x64) schon, sonst (ARM, macOS) nicht.
     /// </summary>
     [Test]
-    public void SupportedPlatforms_WindowsX64Only_UntilLinuxFollows()
+    public void SupportedPlatforms_WindowsAndLinuxX64()
     {
-        Assert.That(PiperCatalog.Engines.Select(e => e.Rid), Is.EquivalentTo(new[] { "win-x64" }));
-        var expected = OperatingSystem.IsWindows()
+        Assert.That(PiperCatalog.Engines.Select(e => e.Rid), Is.EquivalentTo(new[] { "win-x64", "linux-x64" }));
+        Assert.That(PiperCatalog.Engines.Select(e => e.Version).Distinct(), Is.EqualTo(new[] { PiperCatalog.EngineVersion }), "beide aus demselben Release");
+        var expected = (OperatingSystem.IsWindows() || OperatingSystem.IsLinux())
             && System.Runtime.InteropServices.RuntimeInformation.OSArchitecture == System.Runtime.InteropServices.Architecture.X64;
         Assert.That(PiperCatalog.IsSupportedOnThisPlatform, Is.EqualTo(expected));
     }

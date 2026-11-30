@@ -5,6 +5,16 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 <!-- Der Abschnitt einer Version beginnt mit „## [x.y.z]“ und reicht bis zum nächsten „## [“.
      Der Release-Workflow übernimmt genau diesen Abschnitt als Text des GitHub-Releases. -->
 
+## [Unveröffentlicht]
+
+### Neu
+- **Offline-Stimme jetzt auch unter Linux (x64):** Programm und Stimmen laden Sie wie unter Windows einmalig unter **☰ ➔ Einstellungen ➔ 🔊 Sprachausgabe ➔ Offline-Stimme** herunter (Programm ca. 9 MB, Stimme ca. 63 MB); danach steht im Reiter „Audio“ bzw. „Video“ die Sprachausgabe **„Offline-Stimme“** zur Wahl. Gespeichert wird unter `~/.local/share/StudyScope-data/Piper`.
+
+### Gut zu wissen
+- **Voraussetzung unter Linux:** Ubuntu 22.04, Debian 12, Fedora 35 oder neuer (glibc 2.34). Auf älteren Systemen nennt StudyScope den Grund und lädt nichts herunter. Nach dem Entpacken startet StudyScope das Programm einmal zur Probe; fehlt eine Bibliothek oder darf das Programm nicht ausgeführt werden (z. B. Home-Ordner mit `noexec`), sagt die Meldung, was zu tun ist.
+- **Sicheres Entpacken:** Das Linux-Paket wird nur mit Ordnern und normalen Dateien entpackt (keine Verknüpfungen, nichts außerhalb des Zielordners); ausführbar ist allein das Programm `piper_exe`.
+- **Neues Programmpaket für beide Systeme:** Die Offline-Stimme nutzt jetzt das Release `piper-engine-1.8.0+d82a3ca.2` (unter Windows unverändert im Funktionsumfang). Ein bereits eingerichtetes Programm wird beim nächsten Download ersetzt; die Stimmen bleiben erhalten.
+
 ## [1.6.0] – 2026-11-30
 
 Audio-Beiträge und Videos lassen sich jetzt auch offline vertonen: Die neue Offline-Stimme erzeugt Audiodateien kostenlos auf Ihrem Computer, ohne dass Text das Gerät verlässt.

@@ -125,6 +125,7 @@ public class OfflineVoiceViewModelTests
         public PiperEngineInfo? Engine => EngineInfo;
         public bool IsRuntimeAvailable => Runtime;
         public string RuntimeDownloadUrl => VcRuntimeCheck.DownloadUrl;
+        public Version? SystemGlibcVersion { get; set; }
         public bool IsEngineInstalled => EngineInstalled;
         public bool IsVoiceInstalled(string voiceKey) => InstalledVoices.Contains(voiceKey);
         public PiperVoiceInfo? InstalledVoiceFor(string? language) =>
@@ -277,7 +278,7 @@ public class OfflineVoiceViewModelTests
     public void Settings_BlockedWithoutPlatformOrPublishedProgram()
     {
         var none = new OfflineVoiceSettingsViewModel(new FakeManager { EngineInfo = null });
-        Assert.That(none.BlockingHint, Does.Contain("Windows (64 Bit)").And.Contain("bald verfügbar"));
+        Assert.That(none.BlockingHint, Does.Contain("Windows und Linux").And.Not.Contain("bald"));
         Assert.That(none.IsPlatformSupported, Is.False);
         Assert.That(none.CanDownload("de_DE-thorsten-medium"), Is.False);
 
@@ -297,6 +298,26 @@ public class OfflineVoiceViewModelTests
         });
         Assert.That(installed.BlockingHint, Is.Null);
         Assert.That(installed.CanDownload("de_DE-thorsten-medium"), Is.True);
+    }
+
+    [Test]
+    public void Settings_LinuxTooOld_BlocksDownload_WithVersions()
+    {
+        var linux = new PiperEngineInfo("1.8.0+d82a3ca.2", "linux-x64",
+            new PiperFile("https://example.org/engine.tar.gz", 9_000_000, new string('a', 64), "engine.tar.gz"), "piper_exe", new Version(2, 34));
+
+        var old = new OfflineVoiceSettingsViewModel(new FakeManager { EngineInfo = linux, SystemGlibcVersion = new Version(2, 31) });
+        Assert.That(old.IsSystemTooOld, Is.True);
+        Assert.That(old.BlockingHint, Does.Contain("zu alt").And.Contain("2.31").And.Contain("2.34").And.Contain("Ubuntu 22.04"));
+        Assert.That(old.CanDownload(OfflineVoiceSettingsViewModel.EngineKey), Is.False);
+        Assert.That(old.CanDownload("de_DE-thorsten-medium"), Is.False);
+
+        var current = new OfflineVoiceSettingsViewModel(new FakeManager { EngineInfo = linux, SystemGlibcVersion = new Version(2, 39) });
+        Assert.That(current.BlockingHint, Is.Null);
+        Assert.That(current.CanDownload("de_DE-thorsten-medium"), Is.True);
+
+        var unknown = new OfflineVoiceSettingsViewModel(new FakeManager { EngineInfo = linux, SystemGlibcVersion = null });
+        Assert.That(unknown.IsSystemTooOld, Is.False, "unbekannt → der Probelauf entscheidet");
     }
 
     [Test]

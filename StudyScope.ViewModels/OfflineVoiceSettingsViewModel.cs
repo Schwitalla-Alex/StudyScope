@@ -45,6 +45,10 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
 
     public bool IsRuntimeAvailable => _manager.IsRuntimeAvailable;
 
+    /// <summary>Linux: die glibc ist älter als das Programm verlangt – kein Download möglich.</summary>
+    public bool IsSystemTooOld =>
+        _manager.Engine?.MinimumGlibc is { } minimum && _manager.SystemGlibcVersion is { } actual && actual < minimum;
+
     public bool IsEngineInstalled => _manager.IsEngineInstalled;
 
     /// <summary>Das Programm ist im Katalog mit Adresse und Prüfsumme hinterlegt (sonst kein Download möglich).</summary>
@@ -62,6 +66,8 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
     /// <summary>Hinweis, warum die Offline-Stimme hier nicht eingerichtet werden kann (null = kein Hindernis).</summary>
     public string? BlockingHint =>
         !IsPlatformSupported ? VmStrings.OfflineVoice_PlatformNotSupported
+        : IsSystemTooOld ? Loc.Format(VmStrings.OfflineVoice_SystemTooOld,
+            ("found", _manager.SystemGlibcVersion?.ToString(2) ?? "?"), ("required", _manager.Engine!.MinimumGlibc!.ToString(2)))
         : !IsEnginePublished && !IsEngineInstalled ? VmStrings.OfflineVoice_EngineNotPublished
         : null;
 

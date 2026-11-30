@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Formats.Tar;
 using System.IO.Compression;
 using System.Net;
 using System.Security.Cryptography;
@@ -14,8 +16,10 @@ namespace StudyScope.Infrastructure.Services;
 /// Programm und Stimmen der Offline-Stimme im lokalen Datenordner (<see cref="AppPaths.PiperDirectory"/>):
 /// <c>engine/&lt;Version&gt;/piper/…</c> und <c>voices/&lt;Schlüssel&gt;/…</c>. Heruntergeladen wird nur auf
 /// ausdrücklichen Wunsch von festen Adressen aus <see cref="PiperCatalog"/>; jede Datei entsteht erst als
-/// <c>.part</c>, wird gegen Größe und SHA-256 geprüft und dann verschoben. Das Programmpaket wird in einen leeren
-/// Ordner entpackt, Einträge außerhalb des Zielordners werden abgelehnt.
+/// <c>.part</c>, wird gegen Größe und SHA-256 geprüft und dann verschoben. Das Programmpaket (ZIP unter Windows,
+/// tar.gz unter Linux) wird in einen leeren Ordner entpackt, Einträge außerhalb des Zielordners sowie Links und
+/// Gerätedateien werden abgelehnt. Unter Linux prüft die Verwaltung vorher die glibc-Version und nach dem Entpacken
+/// mit einem Probelauf (<c>piper_exe --version</c>), ob das Programm auf diesem System startet.
 /// </summary>
 public sealed class PiperVoiceManager : IOfflineVoiceManager
 {
@@ -24,6 +28,8 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
 
     private readonly HttpClient _http;
     private readonly Func<bool> _runtimeAvailable;
+    private readonly Func<Version?> _glibcVersion;
+    private readonly IProcessRunner _probeRunner;
     private readonly IReadOnlyList<PiperVoiceInfo> _voices;
     private readonly SemaphoreSlim _installLock = new(1, 1);
 
@@ -36,14 +42,19 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
     /// <param name="engine">Programm laut Katalog (Tests: eigener Eintrag); null = Katalog für diese Plattform.</param>
     /// <param name="voices">Stimmen (Tests: eigene Einträge); null = Katalog.</param>
     /// <param name="runtimeAvailable">Prüfung der Visual-C++-Laufzeit (Tests: fest).</param>
+    /// <param name="glibcVersion">glibc-Version des Systems (Tests: fest); null = <see cref="PiperProgramErrors.CurrentGlibcVersion"/>.</param>
+    /// <param name="probeRunner">Prozess für den Probelauf nach dem Entpacken (Tests: Attrappe).</param>
     public PiperVoiceManager(string? rootDirectory, HttpClient? httpClient = null, PiperEngineInfo? engine = null,
-        IReadOnlyList<PiperVoiceInfo>? voices = null, Func<bool>? runtimeAvailable = null, bool useCatalogEngine = true)
+        IReadOnlyList<PiperVoiceInfo>? voices = null, Func<bool>? runtimeAvailable = null, bool useCatalogEngine = true,
+        Func<Version?>? glibcVersion = null, IProcessRunner? probeRunner = null)
     {
         RootDirectory = rootDirectory ?? AppPaths.PiperDirectory;
         _http = httpClient ?? new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
         Engine = engine ?? (useCatalogEngine ? PiperCatalog.EngineFor(PiperCatalog.CurrentRid) : null);
         _voices = voices ?? PiperCatalog.Voices;
         _runtimeAvailable = runtimeAvailable ?? VcRuntimeCheck.IsAvailable;
+        _glibcVersion = glibcVersion ?? PiperProgramErrors.CurrentGlibcVersion;
+        _probeRunner = probeRunner ?? new ProcessRunner();
     }
 
     public event Action? Changed;
@@ -55,6 +66,19 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
     public bool IsRuntimeAvailable => _runtimeAvailable();
 
     public string RuntimeDownloadUrl => VcRuntimeCheck.DownloadUrl;
+
+    public Version? SystemGlibcVersion => _glibcVersion();
+
+    /// <summary>Zeitlimit des Probelaufs nach dem Entpacken.</summary>
+    public static TimeSpan ProbeTimeout { get; set; } = TimeSpan.FromSeconds(30);
+
+    /// <summary>Die glibc des Systems ist bekannt und älter als vom Programm verlangt.</summary>
+    private bool IsSystemTooOld =>
+        Engine?.MinimumGlibc is { } minimum && SystemGlibcVersion is { } actual && actual < minimum;
+
+    /// <summary>Meldung „System zu alt“ mit gefundener und verlangter Version.</summary>
+    public static string SystemTooOldMessage(Version? actual, Version minimum) =>
+        Loc.Format(InfraStrings.Piper_SystemTooOld, ("found", actual?.ToString(2) ?? "?"), ("required", minimum.ToString(2)));
 
     /// <summary>Zeitlimit für den Beginn einer Antwort bzw. zwischen zwei Datenblöcken.</summary>
     public static TimeSpan StallTimeout { get; set; } = TimeSpan.FromSeconds(60);
@@ -101,6 +125,8 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
     {
         if (Engine == null)
             return OfflineVoiceProblem.PlatformNotSupported;
+        if (IsSystemTooOld)
+            return OfflineVoiceProblem.SystemTooOld;
         if (!IsRuntimeAvailable)
             return OfflineVoiceProblem.RuntimeMissing;
         if (!IsEngineInstalled)
@@ -117,6 +143,10 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
         var engine = Engine ?? throw new OfflineVoiceException(InfraStrings.Piper_PlatformNotSupported);
         if (engine.Archive.Size <= 0 || !IsSha256(engine.Archive.Sha256))
             throw new OfflineVoiceException(InfraStrings.Offline_EngineNotPublished);
+        // Zu altes Linux: gar nicht erst herunterladen
+        if (IsSystemTooOld)
+            throw new OfflineVoiceException(SystemTooOldMessage(SystemGlibcVersion, engine.MinimumGlibc!),
+                $"glibc {SystemGlibcVersion} < {engine.MinimumGlibc}");
 
         await _installLock.WaitAsync(cancellationToken);
         try
@@ -132,10 +162,17 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
 
                 DeleteDirectory(staging);
                 Directory.CreateDirectory(staging);
-                ExtractZipSafely(archivePath, staging);
+                var executableEntry = "piper/" + engine.ExecutableName;
+                if (engine.IsTarGz)
+                    ExtractTarGzSafely(archivePath, staging, executableEntry);
+                else
+                    ExtractZipSafely(archivePath, staging);
                 var executable = Path.Combine(staging, "piper", engine.ExecutableName);
                 if (!File.Exists(executable) || !File.Exists(Path.Combine(staging, "piper", "espeak-ng-data", "phontab")))
                     throw new OfflineVoiceException(InfraStrings.Offline_ArchiveInvalid, engine.ExecutableName);
+
+                if (NeedsProbe(engine))
+                    await ProbeAsync(executable, Path.Combine(staging, "piper"), cancellationToken);
 
                 await File.WriteAllTextAsync(Path.Combine(staging, EngineMarkerFileName),
                     JsonSerializer.Serialize(new { version = engine.Version, rid = engine.Rid, sha256 = engine.Archive.Sha256 }),
@@ -341,6 +378,121 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
         {
             throw new OfflineVoiceException(InfraStrings.Offline_ArchiveInvalid, ex.Message, ex);
         }
+    }
+
+    /// <summary>
+    /// Probelauf nur für Linux-Pakete: dort scheitert ein Programm an zu alter glibc/libstdc++ oder fehlenden
+    /// Bibliotheken erst beim Start. Unter Windows prüft die App die Visual-C++-Laufzeit schon vor dem Download.
+    /// </summary>
+    private static bool NeedsProbe(PiperEngineInfo engine) => engine.Rid.StartsWith("linux-", StringComparison.Ordinal);
+
+    /// <summary>
+    /// Startet das frisch entpackte Programm mit <c>--version</c> (lädt alle Bibliotheken, spricht nichts). Scheitert
+    /// das, wird nichts installiert und die Meldung nennt die Ursache (System zu alt, Bibliothek fehlt, nicht
+    /// ausführbar …).
+    /// </summary>
+    private async Task ProbeAsync(string executable, string workingDirectory, CancellationToken cancellationToken)
+    {
+        ProcessRunResult run;
+        try
+        {
+            run = await _probeRunner.RunAsync(executable, new[] { "--version" }, workingDirectory, string.Empty, null, ProbeTimeout, cancellationToken);
+        }
+        catch (Win32Exception ex)
+        {
+            var error = PiperProgramErrors.ForStartFailure(ex, executable);
+            throw new OfflineVoiceException(error.Message, error.Detail, ex);
+        }
+        catch (TimeoutException)
+        {
+            throw new OfflineVoiceException(InfraStrings.Piper_ProbeTimeout, "--version: timeout");
+        }
+
+        if (run.ExitCode != 0)
+        {
+            var error = PiperProgramErrors.ForExitCode(run);
+            throw new OfflineVoiceException(error.Message, error.Detail);
+        }
+    }
+
+    /// <summary>
+    /// Entpackt ein tar.gz in <paramref name="destination"/>. Erlaubt sind nur Ordner und reguläre Dateien –
+    /// symbolische und harte Links, Geräte- und FIFO-Dateien, absolute Pfade, „..“ und doppelte Einträge führen zum
+    /// Abbruch. Unter Linux bekommt nur <paramref name="executableEntry"/> (z. B. „piper/piper_exe“) das
+    /// Ausführungsrecht (0755), alle anderen Dateien 0644, Ordner 0755 – Rechte aus dem Archiv werden nicht übernommen.
+    /// </summary>
+    public static void ExtractTarGzSafely(string archivePath, string destination, string executableEntry)
+    {
+        var root = Path.GetFullPath(destination);
+        if (!root.EndsWith(Path.DirectorySeparatorChar))
+            root += Path.DirectorySeparatorChar;
+        var written = new HashSet<string>(StringComparer.Ordinal);
+
+        try
+        {
+            using var file = File.OpenRead(archivePath);
+            using var gzip = new GZipStream(file, CompressionMode.Decompress);
+            using var reader = new TarReader(gzip);
+            while (reader.GetNextEntry() is { } entry)
+            {
+                // Globale Metadaten (pax) enthalten keine Datei
+                if (entry.EntryType == TarEntryType.GlobalExtendedAttributes)
+                    continue;
+
+                var name = entry.Name;
+                while (name.StartsWith("./", StringComparison.Ordinal))
+                    name = name[2..];
+                var isDirectory = entry.EntryType == TarEntryType.Directory;
+                var isFile = entry.EntryType is TarEntryType.RegularFile or TarEntryType.V7RegularFile or TarEntryType.ContiguousFile;
+                if (!isDirectory && !isFile)
+                    throw new OfflineVoiceException(InfraStrings.Offline_ArchiveInvalid, $"{entry.EntryType}: {entry.Name}");
+
+                var trimmed = name.TrimEnd('/');
+                if (trimmed.Length == 0 && isDirectory)
+                    continue;
+                if (trimmed.Length == 0 || name.StartsWith('/') || Path.IsPathRooted(name) || name.Contains('\\')
+                    || name.Any(char.IsControl) || trimmed.Split('/').Any(p => p is ".." or "." or ""))
+                    throw new OfflineVoiceException(InfraStrings.Offline_ArchiveInvalid, entry.Name);
+
+                var target = Path.GetFullPath(Path.Combine(root, trimmed));
+                if (!target.StartsWith(root, StringComparison.Ordinal))
+                    throw new OfflineVoiceException(InfraStrings.Offline_ArchiveInvalid, entry.Name);
+
+                if (isDirectory)
+                {
+                    if (File.Exists(target))
+                        throw new OfflineVoiceException(InfraStrings.Offline_ArchiveInvalid, entry.Name);
+                    Directory.CreateDirectory(target);
+                    SetMode(target, directory: true, executable: false);
+                    continue;
+                }
+
+                if (!written.Add(trimmed) || File.Exists(target) || Directory.Exists(target))
+                    throw new OfflineVoiceException(InfraStrings.Offline_ArchiveInvalid, entry.Name);
+                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                using (var output = new FileStream(target, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                    entry.DataStream?.CopyTo(output);
+                SetMode(target, directory: false, executable: string.Equals(trimmed, executableEntry, StringComparison.Ordinal));
+            }
+        }
+        catch (Exception ex) when (ex is InvalidDataException or FormatException or EndOfStreamException)
+        {
+            throw new OfflineVoiceException(InfraStrings.Offline_ArchiveInvalid, ex.Message, ex);
+        }
+    }
+
+    /// <summary>Rechte unter Linux: Ordner und Programm 0755, sonst 0644 (Windows: nichts zu tun).</summary>
+    private static void SetMode(string path, bool directory, bool executable)
+    {
+        if (OperatingSystem.IsWindows())
+            return;
+        const UnixFileMode readWrite = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.GroupRead | UnixFileMode.OtherRead;
+        const UnixFileMode execute = UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute;
+        var mode = directory || executable ? readWrite | execute : readWrite;
+        if (directory)
+            Directory.CreateDirectory(path).UnixFileMode = mode;
+        else
+            File.SetUnixFileMode(path, mode);
     }
 
     // ---------------- Entfernen ----------------

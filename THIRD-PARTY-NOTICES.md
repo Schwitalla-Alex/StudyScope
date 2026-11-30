@@ -8,17 +8,19 @@ ship, but downloads and uses at the user's request.
 ## Offline-Stimme (Piper) / Offline voice (Piper)
 
 Nur nach ausdrücklichem Klick unter **Einstellungen › Sprachausgabe › Offline-Stimme** heruntergeladen, jede Datei mit
-fester Adresse und SHA-256-Prüfsumme. Gespeichert im lokalen Datenordner (Windows `%LOCALAPPDATA%\StudyScope\Piper`).
+fester Adresse und SHA-256-Prüfsumme. Gespeichert im lokalen Datenordner (Windows `%LOCALAPPDATA%\StudyScope\Piper`,
+Linux `~/.local/share/StudyScope-data/Piper`).
 StudyScope startet das Programm als **eigenen Prozess**; es wird nicht in StudyScope eingebunden.
 Downloaded only after an explicit click in **Settings › Text-to-speech › Offline voice**, each file from a fixed address
 with a SHA-256 checksum, and run as a **separate process**.
 
 ### Programm / Program
 
-Release [`piper-engine-1.8.0+d82a3ca`](https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-1.8.0%2Bd82a3ca)
-von StudyScope, gebaut ohne Änderungen am Quellcode mit [`.github/workflows/piper-engine.yml`](.github/workflows/piper-engine.yml).
-Lizenztexte stehen im Paket unter `COPYING` und `licenses/`, der vollständige Quellcode als `piper-engine-1.8.0-d82a3ca-source.tar.gz`
-im selben Release.
+Release [`piper-engine-1.8.0+d82a3ca.2`](https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-1.8.0%2Bd82a3ca.2)
+von StudyScope (`…-win-x64.zip`, `…-linux-x64.tar.gz`), gebaut ohne Änderungen am Quellcode mit
+[`.github/workflows/piper-engine.yml`](.github/workflows/piper-engine.yml) – Linux auf Ubuntu 22.04 (läuft ab glibc 2.34).
+Lizenztexte stehen im Paket unter `COPYING` und `licenses/`, der vollständige Quellcode als
+`piper-engine-1.8.0-d82a3ca.2-source.tar.gz` im selben Release.
 
 | Bestandteil / Component | Lizenz / License | Quelle / Source |
 |---|---|---|

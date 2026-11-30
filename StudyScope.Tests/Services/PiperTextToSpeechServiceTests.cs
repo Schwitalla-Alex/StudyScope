@@ -43,6 +43,7 @@ public class PiperTextToSpeechServiceTests
         public PiperEngineInfo? Engine => PiperCatalog.EngineFor("win-x64");
         public bool IsRuntimeAvailable => Problem != OfflineVoiceProblem.RuntimeMissing;
         public string RuntimeDownloadUrl => VcRuntimeCheck.DownloadUrl;
+        public Version? SystemGlibcVersion { get; set; }
         public bool IsEngineInstalled => Problem is OfflineVoiceProblem.None or OfflineVoiceProblem.VoiceMissing or OfflineVoiceProblem.LanguageNotSupported;
         public bool IsVoiceInstalled(string voiceKey) => Problem == OfflineVoiceProblem.None;
         public PiperVoiceInfo? InstalledVoiceFor(string? language) =>
@@ -310,7 +311,8 @@ public class PiperTextToSpeechServiceTests
     }
 
     [TestCase(OfflineVoiceProblem.None, "de", SpeechAvailabilityStatus.Ready, "Thorsten")]
-    [TestCase(OfflineVoiceProblem.PlatformNotSupported, "de", SpeechAvailabilityStatus.Unavailable, "noch nicht verfügbar")]
+    [TestCase(OfflineVoiceProblem.PlatformNotSupported, "de", SpeechAvailabilityStatus.Unavailable, "Windows und Linux")]
+    [TestCase(OfflineVoiceProblem.SystemTooOld, "de", SpeechAvailabilityStatus.Unavailable, "Ubuntu 22.04")]
     [TestCase(OfflineVoiceProblem.RuntimeMissing, "de", SpeechAvailabilityStatus.Unavailable, "Visual-C++-Laufzeit")]
     [TestCase(OfflineVoiceProblem.EngineMissing, "de", SpeechAvailabilityStatus.Unavailable, "Noch nicht eingerichtet")]
     [TestCase(OfflineVoiceProblem.VoiceMissing, "en", SpeechAvailabilityStatus.Unavailable, "English")]

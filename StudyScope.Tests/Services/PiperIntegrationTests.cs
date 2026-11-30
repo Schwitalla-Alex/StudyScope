@@ -10,13 +10,14 @@ namespace StudyScope.Tests.Services;
 /// Offline-Stimme mit dem echten Piper-Programm (nur lokal, nicht in der CI – Download über 120 MB, Entscheidung H):
 /// Installation über den echten Download-Weg (lokale Dateien hinter einer HTTP-Attrappe, echte SHA-256 der
 /// Katalog-Stimmen), danach Sprechen auf Deutsch und Englisch mit exakten Startzeiten.
-/// Voraussetzung: <c>STUDYSCOPE_PIPER_ENGINE_ZIP</c> = Pfad zu <c>piper-engine-…-win-x64.zip</c> und
+/// Voraussetzung: <c>STUDYSCOPE_PIPER_ENGINE_ZIP</c> = Pfad zu <c>piper-engine-…-win-x64.zip</c> (Linux:
+/// <c>…-linux-x64.tar.gz</c>, dann mit Probelauf und Rechteprüfung) und
 /// <c>STUDYSCOPE_PIPER_VOICES_DIR</c> = Ordner mit den Dateien der Katalog-Stimmen
 /// (<c>&lt;Schlüssel&gt;.onnx</c>, <c>.onnx.json</c>, <c>&lt;Schlüssel&gt;.MODEL_CARD</c>); sonst übersprungen.
 /// </summary>
 [TestFixture]
 [Category("Integration")]
-[Platform("Win")]
+[Platform("Win,Linux")]
 public class PiperIntegrationTests
 {
     private string _root = null!;
@@ -51,9 +52,11 @@ public class PiperIntegrationTests
             Assert.Ignore("Echtes Piper nicht bereitgestellt (STUDYSCOPE_PIPER_ENGINE_ZIP, STUDYSCOPE_PIPER_VOICES_DIR).");
 
         var zipBytes = await File.ReadAllBytesAsync(zip!);
-        var engine = new PiperEngineInfo(PiperCatalog.EngineVersion, "win-x64",
+        var linux = OperatingSystem.IsLinux();
+        Assert.That(zip!.EndsWith(".tar.gz", StringComparison.OrdinalIgnoreCase), Is.EqualTo(linux), "Paket passend zum System angeben");
+        var engine = new PiperEngineInfo(PiperCatalog.EngineVersion, linux ? "linux-x64" : "win-x64",
             new PiperFile("https://example.org/" + Path.GetFileName(zip), zipBytes.Length, Convert.ToHexStringLower(SHA256.HashData(zipBytes)), Path.GetFileName(zip!)),
-            "piper_exe.exe");
+            linux ? "piper_exe" : "piper_exe.exe", linux ? PiperCatalog.LinuxMinimumGlibc : null);
         var files = new Dictionary<string, string> { [engine.Archive.Url] = zip! };
         foreach (var voice in PiperCatalog.Voices)
         {
