@@ -5,19 +5,29 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 <!-- Der Abschnitt einer Version beginnt mit „## [x.y.z]“ und reicht bis zum nächsten „## [“.
      Der Release-Workflow übernimmt genau diesen Abschnitt als Text des GitHub-Releases. -->
 
-## [Unveröffentlicht]
+## [1.6.0] – 2026-11-30
+
+Audio-Beiträge und Videos lassen sich jetzt auch offline vertonen: Die neue Offline-Stimme erzeugt Audiodateien kostenlos auf Ihrem Computer, ohne dass Text das Gerät verlässt.
+
+*English summary:* New **offline voice** (Piper) for Windows: audio summaries and videos can now be voiced locally and free of charge – no text leaves your computer. Download the program and a voice once under **☰ ➔ Settings ➔ 🔊 Text-to-speech ➔ Offline voice** (about 69 MB in total from GitHub and Hugging Face, every file checked against its checksum; nothing is downloaded until you click). Then choose **“Offline voice”** in the “Audio” or “Video” tab. Voices: German “Thorsten” and English “Joe” (both CC0); a podcast uses the same voice for both roles. The program needs the **Microsoft Visual C++ runtime** – if it is missing, a button takes you to Microsoft’s official installer. The program (piper1-gpl, GPL-3.0) runs as a separate process; licenses are listed in `THIRD-PARTY-NOTICES.md`. **Linux** support will follow; until then the offline voice does not appear in the Audio and Video tabs on Linux.
 
 ### Neu
-- **Offline-Stimme (Piper):** Audiodateien für Audio-Beiträge und Videos entstehen auf Wunsch auf Ihrem Computer – kostenlos und ohne dass Text das Gerät verlässt. Programm und Stimmen laden Sie einmalig unter **☰ ➔ Einstellungen ➔ 🔊 Sprachausgabe ➔ Offline-Stimme** herunter (nicht im Installationsprogramm; Programm ca. 6 MB, je Stimme ca. 63 MB, jede Datei mit Prüfsumme kontrolliert). Danach steht im Reiter „Audio“ bzw. „Video“ die Sprachausgabe **„Offline-Stimme“** zur Wahl – mit Schätzung von Dauer und Größe, Fortschritt, Abbrechen und Hervorhebung beim Abspielen wie bei Gemini TTS; Videos werden Szene für Szene vertont.
+- **Offline-Stimme (Piper):** Audiodateien für Audio-Beiträge und Videos entstehen auf Wunsch auf Ihrem Computer – kostenlos und ohne dass Text das Gerät verlässt. Programm und Stimmen laden Sie einmalig unter **☰ ➔ Einstellungen ➔ 🔊 Sprachausgabe ➔ Offline-Stimme** herunter. Danach steht im Reiter „Audio“ bzw. „Video“ die Sprachausgabe **„Offline-Stimme“** zur Wahl – mit Schätzung von Dauer und Größe, Fortschritt, Abbrechen und Hervorhebung beim Abspielen wie bei Gemini TTS; Videos werden Szene für Szene vertont.
   - Stimmen: Deutsch „Thorsten“, Englisch „Joe“ (beide CC0); vorgelesen wird in der Sprache des Beitrags, beim Podcast mit einer Stimme für beide Rollen.
-  - Zurzeit für Windows (64 Bit); Linux folgt. Unter Windows braucht das Programm die Microsoft-Visual-C++-Laufzeit – fehlt sie, führt ein Knopf zum offiziellen Installer von Microsoft.
   - „Probe“ spricht einen kurzen Satz zur Kontrolle; „Entfernen“ löscht Programm bzw. Stimme wieder.
-  - Lizenzhinweise in `THIRD-PARTY-NOTICES.md`; Piper (GPL-3.0) läuft als eigenes Programm, StudyScope bleibt Apache-2.0.
+  - Gespeichert wird unter `%LOCALAPPDATA%\StudyScope\Piper` (nicht im servergespeicherten Profil).
 
 ### Gut zu wissen
-- Die Hinweise „wird an Google gesendet“ und der Datenschutzhinweis erscheinen nur noch bei Gemini TTS; bei der Offline-Stimme steht stattdessen „bleibt auf diesem Computer“.
+- **Vorerst nur unter Windows (64 Bit), Linux folgt.** Unter Linux erscheint die Offline-Stimme bis dahin nicht im Audio- und Video-Reiter; die Einstellungen zeigen „bald verfügbar“.
+- **Download erst auf Klick:** Programm (ca. 6 MB, GitHub-Release von StudyScope) und Stimme (ca. 63 MB, Hugging Face) – zusammen ca. 69 MB – werden erst geladen, wenn Sie es bestätigen. Jede Datei wird anhand ihrer Prüfsumme kontrolliert; unvollständige oder veränderte Dateien werden verworfen.
+- **Keine Texte verlassen den Rechner:** Beim Herunterladen werden nur die Dateien abgerufen. Skripte und Sprechtexte werden ausschließlich auf Ihrem Computer vertont; die Hinweise „wird an Google gesendet“ und der Datenschutzhinweis erscheinen nur noch bei Gemini TTS.
+- **Microsoft-Visual-C++-Laufzeit nötig:** Das Programm braucht sie (sie ist auf vielen Windows-Rechnern schon vorhanden). Fehlt sie, zeigt StudyScope einen Knopf zum offiziellen Installer von Microsoft; StudyScope liefert sie nicht mit.
+- **Lizenzen:** Das Programm (piper1-gpl) steht unter GPL-3.0 und läuft als eigener Prozess – StudyScope bleibt Apache-2.0. Quellcode und Lizenztexte liegen im Release `piper-engine-1.8.0+d82a3ca`; die Übersicht steht in `THIRD-PARTY-NOTICES.md`.
 - Die Deinstallation entfernt Programm und Stimmen der Offline-Stimme nur zusammen mit „Profile und Einstellungen mitlöschen“.
-- Unter Linux erscheint die Offline-Stimme bis zur Linux-Fassung nicht im Audio- und Video-Reiter; die Einstellungen zeigen „bald verfügbar“.
+
+### Hinweis zum Update
+- Profile, Dokumente, Inhalte und Einstellungen bleiben erhalten. Unter Windows einfach das neue Setup über die bestehende Installation ausführen, unter Linux das neue Paket wie gewohnt installieren.
+- **Zurück auf 1.5.0:** möglich, ohne Datenverlust. Ist in einem Profil „Offline-Stimme“ gewählt, zeigt 1.5.0 im Audio- und Video-Reiter „Diese Sprachausgabe ist in dieser Version nicht enthalten“ und sperrt ▶; mit Offline-Stimme erzeugte Audiodateien bleiben erhalten und lassen sich weiter als WAV bzw. MP3 exportieren. Wählen Sie in 1.5.0 eine andere Sprachausgabe (z. B. Systemstimme); nach einem erneuten Update auf 1.6.0 wählen Sie „Offline-Stimme“ wieder aus – Programm und Stimmen sind dann noch da. 1.5.0 kennt den Ordner `%LOCALAPPDATA%\StudyScope\Piper` nicht und lässt ihn unverändert; die Deinstallation von 1.5.0 entfernt ihn nicht (bei Bedarf von Hand löschen).
 
 ## [1.5.0] – 2026-11-30
 
