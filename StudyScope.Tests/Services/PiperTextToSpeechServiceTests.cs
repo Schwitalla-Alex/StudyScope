@@ -354,6 +354,58 @@ public class PiperTextToSpeechServiceTests
     }
 
     [Test]
+    public void LockedWorkFolder_IsNeverRemoved_EvenWhenOld()
+    {
+        var running = Path.Combine(_root, "work", "lange-erzeugung");
+        Directory.CreateDirectory(running);
+        var old = DateTime.UtcNow - TimeSpan.FromHours(5);
+        using (PiperTextToSpeechService.AcquireWorkLock(running))
+        {
+            File.WriteAllText(Path.Combine(running, "seg_0000.wav"), "x");
+            File.SetLastWriteTimeUtc(Path.Combine(running, "seg_0000.wav"), old);
+            Directory.SetLastWriteTimeUtc(running, old);
+
+            // wie eine zweite App-Instanz bzw. eine Erzeugung nach über 30 Minuten
+            PiperTextToSpeechService.CleanupStaleWork(_root, PiperTextToSpeechService.StaleWorkAge);
+            Assert.That(Directory.Exists(running), Is.True, "Sperre gehalten → Ordner bleibt");
+            Assert.That(File.Exists(Path.Combine(running, "seg_0000.wav")), Is.True);
+        }
+
+        // Sperre freigegeben (Erzeugung beendet bzw. App abgestürzt) → sofort entfernbar, auch wenn jung
+        Directory.SetLastWriteTimeUtc(running, DateTime.UtcNow);
+        PiperTextToSpeechService.CleanupStaleWork(_root, PiperTextToSpeechService.StaleWorkAge);
+        Assert.That(Directory.Exists(running), Is.False);
+    }
+
+    [Test]
+    public async Task Synthesize_HoldsLockWhileProgramRuns_AndRemovesFolderAfterwards()
+    {
+        var (service, runner, _) = Create();
+        var lockHeld = false;
+        var survived = false;
+        runner.DuringRun = () =>
+        {
+            var dir = Directory.GetDirectories(Path.Combine(_root, "work")).Single();
+            try
+            {
+                using (new FileStream(Path.Combine(dir, PiperTextToSpeechService.WorkLockFileName), FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { }
+            }
+            catch (IOException)
+            {
+                lockHeld = true;
+            }
+            PiperTextToSpeechService.CleanupStaleWork(_root, TimeSpan.Zero);
+            survived = Directory.Exists(dir);
+        };
+
+        await service.SynthesizeToFileAsync(Podcast("de", ("Moderatorin", "A.")), Context(), _output);
+
+        Assert.That(lockHeld, Is.True, "Sperre ist während der Erzeugung gehalten");
+        Assert.That(survived, Is.True, "laufende Erzeugung wird auch bei Alter 0 nicht abgeräumt");
+        Assert.That(Directory.Exists(Path.Combine(_root, "work")), Is.False);
+    }
+
+    [Test]
     public void CleanForInput_RemovesLineBreaksAndControlCharacters()
     {
         Assert.That(PiperTextToSpeechService.CleanForInput("  Eins\r\nZwei\tDrei\u0007  "), Is.EqualTo("Eins Zwei Drei"));

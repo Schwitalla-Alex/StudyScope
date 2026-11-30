@@ -4,14 +4,19 @@
 
 <div class="ov-section">
     <h4 class="ov-title">@UiStrings.Offline_Title</h4>
-    <div class="ov-intro">@UiStrings.Offline_Intro</div>
 
-    @if (OfflineVm.BlockingHint is { } blocking)
+    @if (!OfflineVm.IsPlatformSupported)
     {
+        <div class="ov-note confirm">💡 @VmStrings.OfflineVoice_PlatformNotSupported</div>
+    }
+    else if (OfflineVm.BlockingHint is { } blocking)
+    {
+        <div class="ov-intro">@UiStrings.Offline_Intro</div>
         <div class="ov-note warn">💡 @blocking</div>
     }
     else
     {
+        <div class="ov-intro">@UiStrings.Offline_Intro</div>
         @if (!OfflineVm.IsRuntimeAvailable)
         {
             <div class="ov-note warn">

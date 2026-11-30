@@ -277,7 +277,8 @@ public class OfflineVoiceViewModelTests
     public void Settings_BlockedWithoutPlatformOrPublishedProgram()
     {
         var none = new OfflineVoiceSettingsViewModel(new FakeManager { EngineInfo = null });
-        Assert.That(none.BlockingHint, Does.Contain("Windows (64 Bit)"));
+        Assert.That(none.BlockingHint, Does.Contain("Windows (64 Bit)").And.Contain("bald verfügbar"));
+        Assert.That(none.IsPlatformSupported, Is.False);
         Assert.That(none.CanDownload("de_DE-thorsten-medium"), Is.False);
 
         var unpublished = new OfflineVoiceSettingsViewModel(new FakeManager

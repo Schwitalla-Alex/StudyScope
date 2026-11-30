@@ -87,7 +87,10 @@ class Program
         appBuilder.Services.AddSingleton<BrowserSpeechService>();
         appBuilder.Services.AddSingleton<IOfflineVoiceManager>(_ => new PiperVoiceManager());
         appBuilder.Services.AddSingleton<ITextToSpeechService>(sp => sp.GetRequiredService<BrowserSpeechService>());
-        appBuilder.Services.AddSingleton<ITextToSpeechService>(sp => new PiperTextToSpeechService(sp.GetRequiredService<IOfflineVoiceManager>()));
+        // Offline-Stimme nur anbieten, wenn es ein Programm für dieses System gibt (Linux folgt in 7-2) – sonst kein
+        // ausgegrauter Eintrag in Audio/Video, in den Einstellungen steht „bald verfügbar“
+        if (PiperCatalog.IsSupportedOnThisPlatform)
+            appBuilder.Services.AddSingleton<ITextToSpeechService>(sp => new PiperTextToSpeechService(sp.GetRequiredService<IOfflineVoiceManager>()));
         appBuilder.Services.AddSingleton<ITextToSpeechService>(_ => new GeminiTextToSpeechService());
         appBuilder.Services.AddSingleton<BrowserAudioPlayer>();
         appBuilder.Services.AddSingleton<IAudioFilePlayer>(sp => sp.GetRequiredService<BrowserAudioPlayer>());
