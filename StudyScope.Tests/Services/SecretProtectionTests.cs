@@ -133,7 +133,7 @@ public class SecretProtectionTests
         Assert.That(SecretProtector.Fallback().Unprotect("abcd").Value, Is.EqualTo("abcd"));
     }
 
-    [TestCase("ss2:kr:abc:AAAA")]
+    // „ss2:kr:“ ohne Schlüsselbund-Zugriff: unter Windows nicht lesbar, unter Linux „gesperrt“ – siehe KeyringProtectionTests
     [TestCase("ss2:zukunft:AAAA")]
     [TestCase(ForeignValue)]
     public void UnbekannteOderFremdeWerte_SindNichtLesbar_UndKommenNieAlsKlartextZurueck(string stored)
