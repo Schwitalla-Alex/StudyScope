@@ -24,15 +24,48 @@ public class SpeechSettingsViewModel : INotifyPropertyChanged
     /// <summary>Wird nach erfolgreichem Speichern ausgelöst (z. B. damit der Audio-Reiter neu prüft).</summary>
     public event Action? Saved;
 
-    public SpeechSettingsViewModel(IStorageService storage, IEnumerable<ITextToSpeechService> speechServices, IKeyProtectionInfo? keyProtection = null)
+    public SpeechSettingsViewModel(IStorageService storage, IEnumerable<ITextToSpeechService> speechServices, IKeyProtectionInfo? keyProtection = null,
+        IKeyAccess? keyAccess = null)
     {
         _storage = storage;
         _gemini = speechServices.OfType<IAudioFileSpeechService>().FirstOrDefault(s => s.Provider == SpeechProviderType.GeminiTts);
         _keyProtection = keyProtection;
+        _keyAccess = keyAccess ?? NoKeyring.Instance;
     }
 
     private readonly IKeyProtectionInfo? _keyProtection;
+    private readonly IKeyAccess _keyAccess;
     private bool _geminiKeyUnreadable;
+    private bool _geminiKeyLocked;
+
+    /// <summary>Der eigene Gemini-Schlüssel liegt im gesperrten Linux-Schlüsselbund (bleibt erhalten) und es wurde kein neuer eingetragen.</summary>
+    public bool GeminiKeyIsLocked => _geminiKeyLocked && string.IsNullOrWhiteSpace(GeminiApiKey);
+
+    private bool ChatKeyIsLocked => _chatConfig is { SelectedProvider: AiProviderType.GoogleGemini, ApiKeyIsLocked: true };
+
+    /// <summary>
+    /// Vor „Verbindung testen“: Liegt ein benötigter Schlüssel im gesperrten Schlüsselbund, wird zum Entsperren
+    /// aufgefordert und neu gelesen (eigener Schlüssel ins leere Feld). false = gesperrt geblieben.
+    /// </summary>
+    private async Task<bool> UnlockStoredKeysAsync()
+    {
+        if (!GeminiKeyIsLocked && !ChatKeyIsLocked)
+            return true;
+        if (!await _keyAccess.EnsureUnlockedAsync())
+            return false;
+
+        _chatConfig = await _storage.LoadAiConfigForProfileAsync(ProfileName) ?? await _storage.LoadAiConfigAsync();
+        if (GeminiKeyIsLocked)
+        {
+            var settings = await _storage.LoadSpeechSettingsAsync(ProfileName) ?? new SpeechSettings();
+            if (settings.GeminiApiKeyLocked)
+                return false;
+            _geminiKeyLocked = false;
+            GeminiApiKey = settings.GeminiApiKey ?? string.Empty;
+        }
+        OnPropertyChanged(string.Empty);
+        return !ChatKeyIsLocked;
+    }
 
     /// <summary>Wie der Schlüssel gespeichert wird (Zeile unter dem Feld); null ohne Angabe.</summary>
     public string? KeyProtectionText => KeyProtectionTexts.Line(_keyProtection);
@@ -80,13 +113,13 @@ public class SpeechSettingsViewModel : INotifyPropertyChanged
         Loc.Format(GeminiTtsInfo.IsFemaleVoice(voice) ? VmStrings.Speech_VoiceFemale : VmStrings.Speech_VoiceMale, ("voice", voice));
 
     /// <summary>Die Chat-KI des Profils ist Gemini mit Schlüssel – dann wird dieser Schlüssel verwendet.</summary>
-    public bool ChatProvidesGeminiKey => _chatConfig is { SelectedProvider: AiProviderType.GoogleGemini } c && !string.IsNullOrWhiteSpace(c.ApiKey);
+    public bool ChatProvidesGeminiKey => _chatConfig is { SelectedProvider: AiProviderType.GoogleGemini } c && (!string.IsNullOrWhiteSpace(c.ApiKey) || c.ApiKeyIsLocked);
 
     /// <summary>Welcher Schlüssel gilt (Anzeige unter dem Eingabefeld).</summary>
     public string KeySourceText =>
         ChatProvidesGeminiKey
             ? VmStrings.Speech_KeyFromChat
-            : string.IsNullOrWhiteSpace(GeminiApiKey)
+            : string.IsNullOrWhiteSpace(GeminiApiKey) && !GeminiKeyIsLocked
                 ? VmStrings.Speech_NoKey
                 : VmStrings.Speech_OwnKey;
 
@@ -101,7 +134,7 @@ public class SpeechSettingsViewModel : INotifyPropertyChanged
     private bool _isTesting;
     public bool IsTesting { get => _isTesting; private set { _isTesting = value; OnPropertyChanged(); } }
 
-    public bool CanTestConnection => _gemini != null && !IsTesting && (ChatProvidesGeminiKey || !string.IsNullOrWhiteSpace(GeminiApiKey));
+    public bool CanTestConnection => _gemini != null && !IsTesting && (ChatProvidesGeminiKey || !string.IsNullOrWhiteSpace(GeminiApiKey) || GeminiKeyIsLocked);
 
     private void ClearStatus()
     {
@@ -117,6 +150,7 @@ public class SpeechSettingsViewModel : INotifyPropertyChanged
 
         _geminiApiKey = settings.GeminiApiKey ?? string.Empty;
         _geminiKeyUnreadable = settings.GeminiApiKeyUnreadable;
+        _geminiKeyLocked = settings.GeminiApiKeyLocked;
         _geminiModel = string.IsNullOrWhiteSpace(settings.GeminiModel) ? GeminiTtsInfo.DefaultModel : settings.GeminiModel;
         _voicePrimary = settings.GeminiVoicePrimary;
         _voiceSecondary = settings.GeminiVoiceSecondary;
@@ -143,12 +177,33 @@ public class SpeechSettingsViewModel : INotifyPropertyChanged
         {
             var current = await _storage.LoadSpeechSettingsAsync(ProfileName) ?? new SpeechSettings();
             var updated = ApplyForm(current);
-            await _storage.SaveSpeechSettingsAsync(ProfileName, updated);
+            // Gesperrt geladener Schlüssel ohne neue Eingabe bleibt gespeichert, auch wenn inzwischen entsperrt ist
+            updated.GeminiApiKeyLocked |= GeminiKeyIsLocked;
+
+            // Neuer Schlüssel unter Linux nur geschützt im Schlüsselbund: bleibt er gesperrt, wird nur der Schlüssel
+            // nicht gespeichert (der bisherige bleibt), die übrigen Angaben schon
+            var keyNotSaved = !string.IsNullOrWhiteSpace(updated.GeminiApiKey) && !await _keyAccess.EnsureCanStoreAsync();
+            if (keyNotSaved)
+                KeepStoredKey(updated);
+
+            try
+            {
+                await _storage.SaveSpeechSettingsAsync(ProfileName, updated);
+            }
+            catch (KeyringLockedException)
+            {
+                KeepStoredKey(updated);
+                await _storage.SaveSpeechSettingsAsync(ProfileName, updated);
+                keyNotSaved = true;
+            }
+
             GeminiModel = updated.GeminiModel;
-            IsSuccess = true;
-            StatusMessage = Loc.Format(VmStrings.Speech_Saved, ("profile", ProfileDisplay.Name(ProfileName)));
+            IsSuccess = !keyNotSaved;
+            StatusMessage = keyNotSaved
+                ? KeyProtectionTexts.NotSavedLocked
+                : Loc.Format(VmStrings.Speech_Saved, ("profile", ProfileDisplay.Name(ProfileName)));
             Saved?.Invoke();
-            return true;
+            return !keyNotSaved;
         }
         catch (Exception ex)
         {
@@ -166,6 +221,13 @@ public class SpeechSettingsViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(CanTestConnection));
         try
         {
+            if (!await UnlockStoredKeysAsync())
+            {
+                IsSuccess = false;
+                StatusMessage = KeyProtectionTexts.UnlockFailed;
+                return;
+            }
+
             var settings = ApplyForm(await _storage.LoadSpeechSettingsAsync(ProfileName) ?? new SpeechSettings());
             var message = await _gemini.TestConnectionAsync(new SpeechContext(settings, _chatConfig));
             IsSuccess = true;
@@ -186,6 +248,12 @@ public class SpeechSettingsViewModel : INotifyPropertyChanged
             IsTesting = false;
             OnPropertyChanged(nameof(CanTestConnection));
         }
+    }
+
+    private static void KeepStoredKey(SpeechSettings settings)
+    {
+        settings.GeminiApiKey = string.Empty;
+        settings.GeminiApiKeyLocked = true;
     }
 
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)

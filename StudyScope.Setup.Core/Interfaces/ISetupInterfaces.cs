@@ -43,6 +43,12 @@ public interface IInstallService
     Task<InstallManifest> InstallAsync(InstallOptions options, IProgress<InstallProgress>? progress = null, CancellationToken cancellationToken = default);
 
     Task UninstallAsync(UninstallOptions options, IProgress<InstallProgress>? progress = null, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Nach der letzten Deinstallation mit „Profile und Einstellungen mitlöschen“: Der Eintrag im Linux-Schlüsselbund
+    /// konnte nicht entfernt werden (gesperrt oder nicht erreichbar) und ist stehen geblieben.
+    /// </summary>
+    bool KeyringEntryKept => false;
 }
 
 /// <summary>Legt Verknüpfungen an (Windows: Startmenü/Desktop, Linux: .desktop-Dateien).</summary>

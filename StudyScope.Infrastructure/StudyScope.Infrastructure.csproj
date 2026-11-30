@@ -12,6 +12,8 @@
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.157.0" />
     <!-- Windows DPAPI für API-Schlüssel (MIT, Microsoft); unter Linux nicht aufgerufen -->
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.3" />
+    <!-- Linux-Schlüsselbund (Secret Service) über D-Bus, rein verwaltet (MIT); unter Windows nicht aufgerufen -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,6 +23,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\StudyScope.Core\StudyScope.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Schlüsselbund-Zugriff (ISecretServiceClient) ist intern; die Tests ersetzen ihn durch einen Fake -->
+    <InternalsVisibleTo Include="StudyScope.Tests" />
   </ItemGroup>
 
   <!-- Texte (Meldungen InfraStrings, Exporte ExportStrings): neutrale Sprache Deutsch, typisierte Klassen werden beim Bauen erzeugt -->

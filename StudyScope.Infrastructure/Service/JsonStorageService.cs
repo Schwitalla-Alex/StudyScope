@@ -137,14 +137,16 @@ public class JsonStorageService : IStorageService
                 // Schlüssel für die UI/ViewModels transparent lesen (im Speicher immer Klartext; nicht lesbar → leer + Kennzeichen)
                 if (profile.AiSettings != null)
                 {
-                    profile.AiSettings.ApiKey = ReadSecret(profile.AiSettings.ApiKey, out var unreadable);
+                    profile.AiSettings.ApiKey = ReadSecret(profile.AiSettings.ApiKey, out var unreadable, out var locked);
                     profile.AiSettings.ApiKeyUnreadable = unreadable;
+                    profile.AiSettings.ApiKeyLocked = locked;
                 }
 
                 if (profile.SpeechSettings != null)
                 {
-                    profile.SpeechSettings.GeminiApiKey = ReadSecret(profile.SpeechSettings.GeminiApiKey, out var unreadable);
+                    profile.SpeechSettings.GeminiApiKey = ReadSecret(profile.SpeechSettings.GeminiApiKey, out var unreadable, out var locked);
                     profile.SpeechSettings.GeminiApiKeyUnreadable = unreadable;
+                    profile.SpeechSettings.GeminiApiKeyLocked = locked;
                 }
 
                 return profile;
@@ -189,7 +191,7 @@ public class JsonStorageService : IStorageService
     private AiConfig ProtectedCopy(AiConfig config, string? existingStored) => new()
     {
         SelectedProvider = config.SelectedProvider,
-        ApiKey = StoreSecret(config.ApiKey, existingStored),
+        ApiKey = StoreSecret(config.ApiKey, existingStored, config.ApiKeyLocked),
         ModelName = config.ModelName,
         LocalEndpointUrl = config.LocalEndpointUrl,
         SelectedModelName = config.SelectedModelName
@@ -199,7 +201,7 @@ public class JsonStorageService : IStorageService
     private SpeechSettings ProtectedCopy(SpeechSettings settings, string? existingStored)
     {
         var copy = settings.Clone();
-        copy.GeminiApiKey = StoreSecret(settings.GeminiApiKey, existingStored);
+        copy.GeminiApiKey = StoreSecret(settings.GeminiApiKey, existingStored, settings.GeminiApiKeyLocked);
         return copy;
     }
 
@@ -217,26 +219,42 @@ public class JsonStorageService : IStorageService
 
     /// <summary>
     /// Liest einen gespeicherten Schlüssel (alle Formate seit 1.0). Nicht lesbar → leer und <paramref name="unreadable"/>;
-    /// der gespeicherte Wert wird nie als Klartext weitergegeben.
+    /// im gesperrten Linux-Schlüsselbund → leer und <paramref name="locked"/>. Der gespeicherte Wert wird nie als
+    /// Klartext weitergegeben.
     /// </summary>
-    private string ReadSecret(string? stored, out bool unreadable)
+    private string ReadSecret(string? stored, out bool unreadable, out bool locked)
     {
         var result = _protector.Unprotect(stored);
         unreadable = result.Status == SecretReadStatus.Unreadable;
+        locked = result.Status == SecretReadStatus.Locked;
         return result.Value;
     }
 
     /// <summary>
     /// Wert zum Speichern: ein eingetragener Schlüssel wird geschützt. Ohne Schlüssel bleibt ein gespeicherter, hier
-    /// nicht lesbarer Wert byte-gleich erhalten (z. B. vom alten Computer) – entfernt wird er nur über
-    /// <see cref="DiscardUnreadableKeyAsync"/>.
+    /// nicht lesbarer bzw. gesperrter Wert byte-gleich erhalten (z. B. vom alten Computer oder im gesperrten
+    /// Schlüsselbund) – entfernt wird ein nicht lesbarer Wert nur über <see cref="DiscardUnreadableKeyAsync"/>.
+    /// <paramref name="wasLocked"/>: Der Schlüssel war beim Laden gesperrt (Formular mit leerem Feld) – auch wenn der
+    /// Schlüsselbund inzwischen entsperrt ist, bleibt der gespeicherte Wert dann stehen.
     /// </summary>
-    private string StoreSecret(string? plainText, string? existingStored)
+    private string StoreSecret(string? plainText, string? existingStored, bool wasLocked = false)
     {
         if (!string.IsNullOrWhiteSpace(plainText))
-            return _protector.Protect(plainText);
+        {
+            if (_protector.TryProtect(plainText, out var stored))
+                return stored;
 
-        return !string.IsNullOrWhiteSpace(existingStored) && _protector.Unprotect(existingStored).Status == SecretReadStatus.Unreadable
+            // Schlüsselbund gesperrt: derselbe Schlüssel wie gespeichert (z. B. Profil mit Rückfall-Wert neu geschrieben)
+            // bleibt unverändert; ein neuer Schlüssel wird nie schwächer gespeichert
+            if (!string.IsNullOrWhiteSpace(existingStored) && _protector.Unprotect(existingStored).Value == plainText)
+                return existingStored;
+            throw new KeyringLockedException();
+        }
+
+        if (string.IsNullOrWhiteSpace(existingStored))
+            return string.Empty;
+
+        return wasLocked || _protector.Unprotect(existingStored).Status is SecretReadStatus.Unreadable or SecretReadStatus.Locked
             ? existingStored
             : string.Empty;
     }
@@ -449,8 +467,9 @@ public class JsonStorageService : IStorageService
 
             // Gespeichert wird geschützt; ältere Formate (auch Klartext) bleiben lesbar und werden beim nächsten Speichern
             // bzw. beim Start (SecretMigration) neu geschützt.
-            config.ApiKey = ReadSecret(config.ApiKey, out var unreadable);
+            config.ApiKey = ReadSecret(config.ApiKey, out var unreadable, out var locked);
             config.ApiKeyUnreadable = unreadable;
+            config.ApiKeyLocked = locked;
             return config;
         }
         catch
@@ -515,8 +534,9 @@ public class JsonStorageService : IStorageService
             if ((await ReadConfigNodeAsync())?[WebSearchSettingsProperty] is JsonObject node &&
                 node.Deserialize<WebSearchSettings>(JsonOptions) is { } settings)
             {
-                settings.TavilyApiKey = ReadSecret(settings.TavilyApiKey, out var unreadable);
+                settings.TavilyApiKey = ReadSecret(settings.TavilyApiKey, out var unreadable, out var locked);
                 settings.TavilyApiKeyUnreadable = unreadable;
+                settings.TavilyApiKeyLocked = locked;
                 settings.SearxngUrl ??= string.Empty;
                 settings.MaxResults = WebSearchSettings.ClampMaxResults(settings.MaxResults);
                 if (!Enum.IsDefined(settings.Provider))
@@ -543,7 +563,7 @@ public class JsonStorageService : IStorageService
     private WebSearchSettings ProtectedCopy(WebSearchSettings settings, string? existingStored)
     {
         var copy = settings.Clone();
-        copy.TavilyApiKey = StoreSecret(settings.TavilyApiKey?.Trim(), existingStored);
+        copy.TavilyApiKey = StoreSecret(settings.TavilyApiKey?.Trim(), existingStored, settings.TavilyApiKeyLocked);
         copy.SearxngUrl = (settings.SearxngUrl ?? string.Empty).Trim();
         copy.MaxResults = WebSearchSettings.ClampMaxResults(settings.MaxResults);
         return copy;
@@ -624,8 +644,9 @@ public class JsonStorageService : IStorageService
             if ((await ReadConfigNodeAsync())?[SpeechSettingsProperty] is JsonObject node &&
                 node.Deserialize<SpeechSettings>(JsonOptions) is { } global)
             {
-                global.GeminiApiKey = ReadSecret(global.GeminiApiKey, out var unreadable);
+                global.GeminiApiKey = ReadSecret(global.GeminiApiKey, out var unreadable, out var locked);
                 global.GeminiApiKeyUnreadable = unreadable;
+                global.GeminiApiKeyLocked = locked;
                 return Normalize(global);
             }
         }

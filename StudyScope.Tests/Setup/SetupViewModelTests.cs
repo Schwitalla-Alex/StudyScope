@@ -289,6 +289,20 @@ public class UninstallViewModelTests
             It.IsAny<IProgress<InstallProgress>>(), It.IsAny<CancellationToken>()), Times.Once);
         Assert.That(vm.IsDeleteConfirmationVisible, Is.False);
         Assert.That(vm.UserDataDeleted, Is.True);
+        Assert.That(vm.KeyringEntryKept, Is.False);
+    }
+
+    [Test]
+    public async Task Sicherheitsabfrage_Bestaetigt_SchluesselbundEintragBlieb_ZeigtHinweis()
+    {
+        _service.Setup(s => s.KeyringEntryKept).Returns(true);
+        var vm = CreateViewModel();
+        vm.DeleteUserData = true;
+        await vm.RequestUninstallAsync();
+
+        await vm.ConfirmDeleteUserDataAsync();
+
+        Assert.That(vm.KeyringEntryKept, Is.True);
     }
 
     [Test]

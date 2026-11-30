@@ -1,5 +1,5 @@
 @using StudyScope.ViewModels
-@* Hinweise unter einem Schlüsselfeld: nicht lesbarer gespeicherter Schlüssel (mit „entfernen“) und wie Schlüssel gespeichert werden *@
+@* Hinweise unter einem Schlüsselfeld: nicht lesbarer gespeicherter Schlüssel (mit „entfernen“), Schlüssel im gesperrten Schlüsselbund und wie Schlüssel gespeichert werden *@
 
 @if (NeedsReentry)
 {
@@ -7,6 +7,10 @@
         <div>@KeyProtectionTexts.Unreadable</div>
         <button type="button" class="ss-link-btn ss-keynote-discard" disabled="@discarding" @onclick="DiscardAsync">@VmStrings.KeyProtection_Discard</button>
     </div>
+}
+@if (IsLocked)
+{
+    <div class="ss-keynote ss-keynote-locked" role="status">@KeyProtectionTexts.Locked</div>
 }
 @if (!string.IsNullOrEmpty(ProtectionText))
 {
@@ -17,12 +21,16 @@
     .ss-keynote { font-size: 11.5px; margin-block-start: 4px; line-height: 1.4; }
     .ss-keynote-info { color: var(--ss-text-muted); }
     .ss-keynote-warn { padding-block: 4px; padding-inline: 8px; border-radius: 4px; background: var(--ss-warning-bg); color: var(--ss-warning-text); border: 1px solid var(--ss-warning-border); }
+    .ss-keynote-locked { padding-block: 4px; padding-inline: 8px; border-radius: 4px; background: var(--ss-info-bg); color: var(--ss-info-text); border: 1px solid var(--ss-info-border); }
     .ss-keynote-discard { margin-block-start: 4px; font-size: 11.5px; }
 </style>
 
 @code {
     /// <summary>Gespeicherter Schlüssel ist hier nicht lesbar und noch kein neuer eingetragen.</summary>
     [Parameter] public bool NeedsReentry { get; set; }
+
+    /// <summary>Gespeicherter Schlüssel liegt im gesperrten Linux-Schlüsselbund (bleibt erhalten) und noch kein neuer eingetragen.</summary>
+    [Parameter] public bool IsLocked { get; set; }
 
     /// <summary>Wie Schlüssel gespeichert werden; leer = keine Zeile.</summary>
     [Parameter] public string? ProtectionText { get; set; }

@@ -39,6 +39,23 @@ public sealed class SpeechProviderState
     public AiConfig? ChatConfig { get; private set; }
     public SpeechContext Context => new(Settings, ChatConfig, Language);
 
+    /// <summary>Zugang zum Linux-Schlüsselbund (entsperrt nur vor Erzeugen bzw. „Verbindung testen“).</summary>
+    public IKeyAccess KeyAccess { get; set; } = NoKeyring.Instance;
+
+    /// <summary>Der Gemini-Schlüssel (Chat-KI oder eigener) liegt im gesperrten Schlüsselbund.</summary>
+    public bool IsGeminiKeyLocked =>
+        ChatConfig is { SelectedProvider: AiProviderType.GoogleGemini, ApiKeyIsLocked: true } || Settings.GeminiApiKeyIsLocked;
+
+    /// <summary>
+    /// Vor einer aktiven Aktion mit Gemini TTS (Erzeugen, „Verbindung testen“): Liegt der Schlüssel im gesperrten
+    /// Schlüsselbund, wird zum Entsperren aufgefordert und danach neu geladen.
+    /// </summary>
+    public async Task EnsureKeyUnlockedAsync(CancellationToken cancellationToken = default)
+    {
+        if (SelectedProvider == SpeechProviderType.GeminiTts && IsGeminiKeyLocked && await KeyAccess.EnsureUnlockedAsync(cancellationToken))
+            await ReloadAsync(OutputSetting);
+    }
+
     /// <summary>Einstellung „Sprache der KI-Ergebnisse“ des Profils (Rückfall für Inhalte ohne erkennbare Sprache).</summary>
     public string? OutputSetting { get; private set; }
 

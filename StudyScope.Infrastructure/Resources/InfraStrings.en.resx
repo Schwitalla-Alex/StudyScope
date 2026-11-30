@@ -68,4 +68,5 @@
   <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>The address of the SearXNG instance is not valid. Only http and https addresses are allowed, for example http://localhost:8888.</value></data>
   <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>The SearXNG instance rejects requests in JSON format (HTTP 403). The JSON format must be enabled in the instance (search › formats: json in settings.yml).</value></data>
   <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>The SearXNG instance did not return JSON. Check the address and whether the JSON format is enabled in the instance.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Ready – the key is in the locked keyring and will be unlocked when you generate audio.</value></data>
 </root>

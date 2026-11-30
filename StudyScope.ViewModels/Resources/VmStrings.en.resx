@@ -451,4 +451,11 @@
   <data name="KeyProtection_Fallback" xml:space="preserve"><value>On this system, keys are only obscured, not protected by the operating system. Anyone who copies your user data can read them.</value></data>
   <data name="KeyProtection_Unreadable" xml:space="preserve"><value>The saved key can't be read here because it was saved on another computer or under another user account. Please enter it again.</value></data>
   <data name="KeyProtection_Discard" xml:space="preserve"><value>Remove saved key</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 The key is stored encrypted; the key for it is kept in your Linux account's keyring.</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 Protected by your Linux account's keyring (currently locked).</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>No keyring service found (for example GNOME Keyring or KWallet): keys are only obscured. Anyone who copies your user data can read them.</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>No default keyring is set up (for example without a desktop login): keys are only obscured. Anyone who copies your user data can read them.</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>The saved key is in the locked keyring. It is kept and will be unlocked when you save or test the connection.</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ The keyring stayed locked – the saved key isn't available. Please unlock it when StudyScope asks.</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 Waiting for the keyring to be unlocked … Please confirm in the keyring window.</value></data>
 </root>

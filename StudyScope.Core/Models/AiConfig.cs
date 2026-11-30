@@ -38,4 +38,16 @@ public class AiConfig
     /// <summary>Schlüssel muss neu eingetragen werden (nicht lesbar und kein neuer eingetragen).</summary>
     [JsonIgnore]
     public bool ApiKeyNeedsReentry => ApiKeyUnreadable && string.IsNullOrWhiteSpace(ApiKey);
+
+    /// <summary>
+    /// Nur im Speicher: Der Schlüssel liegt im Linux-Schlüsselbund, der beim Lesen gesperrt bzw. nicht erreichbar war.
+    /// <see cref="ApiKey"/> ist dann leer; der gespeicherte Wert bleibt beim Speichern unverändert, solange kein neuer
+    /// Schlüssel eingetragen ist. Entsperrt wird nur bei einer aktiven Aktion (<see cref="Interfaces.IKeyAccess"/>).
+    /// </summary>
+    [JsonIgnore]
+    public bool ApiKeyLocked { get; set; }
+
+    /// <summary>Schlüssel vorhanden, aber zurzeit gesperrt (kein neuer eingetragen).</summary>
+    [JsonIgnore]
+    public bool ApiKeyIsLocked => ApiKeyLocked && string.IsNullOrWhiteSpace(ApiKey);
 }

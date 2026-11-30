@@ -283,6 +283,46 @@ public class InstallServiceBaseTests
     }
 
     [Test]
+    public async Task UninstallAsync_MitBenutzerdaten_EntferntAuchDenSchluesselbundEintragDiesesOrdners()
+    {
+        _env.CreateUserData();
+        var service = CreateService();
+        await service.InstallAsync(Options());
+
+        await service.UninstallAsync(new UninstallOptions { InstallDirectory = _env.InstallDirectory, DeleteUserData = true });
+
+        Assert.That(service.SecretDirectories, Is.EqualTo(new[] { _env.UserDataDirectory }));
+        Assert.That(service.KeyringEntryKept, Is.False);
+    }
+
+    [Test]
+    public async Task UninstallAsync_OhneBenutzerdaten_LaesstDenSchluesselbundInRuhe()
+    {
+        var service = CreateService();
+        await service.InstallAsync(Options());
+
+        await service.UninstallAsync(new UninstallOptions { InstallDirectory = _env.InstallDirectory, DeleteUserData = false });
+
+        Assert.That(service.SecretDirectories, Is.Empty);
+        Assert.That(service.KeyringEntryKept, Is.False);
+    }
+
+    [Test]
+    public async Task UninstallAsync_SchluesselbundGesperrt_MeldetDenStehengebliebenenEintrag_UndDeinstalliertTrotzdem()
+    {
+        _env.CreateUserData();
+        var service = CreateService();
+        service.SecretsRemovable = false;
+        await service.InstallAsync(Options());
+
+        await service.UninstallAsync(new UninstallOptions { InstallDirectory = _env.InstallDirectory, DeleteUserData = true });
+
+        Assert.That(service.KeyringEntryKept, Is.True);
+        Assert.That(Directory.Exists(_env.UserDataDirectory), Is.False);
+        Assert.That(Directory.Exists(_env.InstallDirectory), Is.False);
+    }
+
+    [Test]
     public async Task UninstallAsync_LaufendesSetup_WirdAlsGesperrtGemeldet()
     {
         Directory.CreateDirectory(Path.GetDirectoryName(_env.SetupExecutable)!);

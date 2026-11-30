@@ -39,6 +39,14 @@ public class WebSearchSettings
     [JsonIgnore]
     public bool TavilyApiKeyNeedsReentry => TavilyApiKeyUnreadable && string.IsNullOrWhiteSpace(TavilyApiKey);
 
+    /// <summary>Nur im Speicher: gespeicherter Tavily-Schlüssel liegt im gesperrten Schlüsselbund, siehe <see cref="AiConfig.ApiKeyLocked"/>.</summary>
+    [JsonIgnore]
+    public bool TavilyApiKeyLocked { get; set; }
+
+    /// <summary>Tavily-Schlüssel vorhanden, aber zurzeit gesperrt.</summary>
+    [JsonIgnore]
+    public bool TavilyApiKeyIsLocked => TavilyApiKeyLocked && string.IsNullOrWhiteSpace(TavilyApiKey);
+
     /// <summary>Basisadresse der SearXNG-Instanz (http/https), z. B. „http://localhost:8888“.</summary>
     public string SearxngUrl { get; set; } = string.Empty;
 
@@ -49,7 +57,8 @@ public class WebSearchSettings
     [JsonIgnore]
     public bool IsConfigured => Provider switch
     {
-        WebSearchProviderType.Tavily => !string.IsNullOrWhiteSpace(TavilyApiKey),
+        // Ein Schlüssel im gesperrten Schlüsselbund gilt als eingerichtet (entsperrt wird bei der Suche)
+        WebSearchProviderType.Tavily => !string.IsNullOrWhiteSpace(TavilyApiKey) || TavilyApiKeyLocked,
         WebSearchProviderType.Searxng => IsValidSearxngUrl(SearxngUrl),
         _ => false
     };
@@ -77,6 +86,7 @@ public class WebSearchSettings
         Provider = Provider,
         TavilyApiKey = TavilyApiKey,
         TavilyApiKeyUnreadable = TavilyApiKeyUnreadable,
+        TavilyApiKeyLocked = TavilyApiKeyLocked,
         SearxngUrl = SearxngUrl,
         MaxResults = MaxResults
     };

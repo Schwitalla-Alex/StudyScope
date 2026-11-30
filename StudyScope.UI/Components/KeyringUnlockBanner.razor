@@ -1,0 +1,27 @@
+@using StudyScope.ViewModels
+@inject KeyringUnlockViewModel UnlockVm
+@implements IDisposable
+@* Hinweis über allem (auch über Dialogen), solange der Schlüsselbund auf das Entsperren wartet *@
+
+@if (UnlockVm.IsWaiting)
+{
+    <div class="ss-keyring-wait" role="status" aria-live="polite">
+        <span class="ss-keyring-wait-text">@VmStrings.Keyring_Waiting</span>
+        <button type="button" class="btn btn-secondary ss-keyring-wait-cancel" @onclick="UnlockVm.Cancel">@UiStrings.Common_Cancel</button>
+    </div>
+}
+
+<style>
+    .ss-keyring-wait { position: fixed; inset-block-start: 12px; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: calc(100vw - 32px); z-index: 3000; display: flex; align-items: center; gap: 12px; padding-block: 10px; padding-inline: 16px; border-radius: 8px; background: var(--ss-info-bg); color: var(--ss-info-text); border: 1px solid var(--ss-info-border); box-shadow: var(--ss-menu-shadow); font-size: 13px; }
+    .ss-keyring-wait-cancel { flex: 0 0 auto; }
+    @@media print { .ss-keyring-wait { display: none; } }
+</style>
+
+@code {
+    protected override void OnInitialized() => UnlockVm.PropertyChanged += OnChanged;
+
+    // Das Warten beginnt und endet in einem Hintergrund-Thread des Schlüsselbunds
+    private void OnChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => UnlockVm.PropertyChanged -= OnChanged;
+}

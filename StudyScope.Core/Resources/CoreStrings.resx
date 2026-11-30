@@ -47,4 +47,6 @@
   <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider} hat eine unerwartete Antwort geliefert.</value></data>
   <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Es ist kein Suchdienst eingerichtet. Bitte unter Einstellungen › Websuche einen Dienst auswählen.</value></data>
   <data name="Secret_KeyUnreadable" xml:space="preserve"><value>Der gespeicherte Schlüssel für {provider} kann hier nicht gelesen werden, weil er auf einem anderen Computer oder unter einem anderen Benutzerkonto gespeichert wurde. Bitte tragen Sie ihn unter ☰ › Einstellungen neu ein.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>Der neue Schlüssel wurde nicht gespeichert, weil der Schlüsselbund gesperrt blieb. Unter Linux speichert StudyScope Schlüssel nur geschützt über den Schlüsselbund, nie schwächer. Entsperren Sie ihn beim nächsten Speichern; der bisher gespeicherte Schlüssel bleibt unverändert.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>Der gespeicherte Schlüssel für {provider} ist im Schlüsselbund geschützt, und der Schlüsselbund ist gesperrt. Entsperren Sie ihn, wenn er danach fragt, und versuchen Sie es erneut.</value></data>
 </root>

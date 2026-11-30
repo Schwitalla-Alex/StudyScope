@@ -451,4 +451,11 @@
   <data name="KeyProtection_Fallback" xml:space="preserve"><value>Auf diesem System werden Schlüssel nur verschleiert gespeichert, nicht durch das Betriebssystem geschützt. Wer Ihre Benutzerdaten kopiert, kann sie lesen.</value></data>
   <data name="KeyProtection_Unreadable" xml:space="preserve"><value>Der gespeicherte Schlüssel kann hier nicht gelesen werden, weil er auf einem anderen Computer oder unter einem anderen Benutzerkonto gespeichert wurde. Bitte tragen Sie ihn neu ein.</value></data>
   <data name="KeyProtection_Discard" xml:space="preserve"><value>Gespeicherten Schlüssel entfernen</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 Der Schlüssel wird verschlüsselt gespeichert; den Schlüssel dazu verwahrt der Schlüsselbund Ihres Linux-Kontos.</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 Geschützt über den Schlüsselbund Ihres Linux-Kontos (zurzeit gesperrt).</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>Kein Schlüsselbund-Dienst gefunden (z. B. GNOME-Schlüsselbund oder KWallet): Schlüssel werden nur verschleiert gespeichert. Wer Ihre Benutzerdaten kopiert, kann sie lesen.</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>Es ist kein Standard-Schlüsselbund eingerichtet (z. B. ohne Anmeldung am Desktop): Schlüssel werden nur verschleiert gespeichert. Wer Ihre Benutzerdaten kopiert, kann sie lesen.</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>Der gespeicherte Schlüssel liegt im gesperrten Schlüsselbund. Er bleibt erhalten und wird beim Speichern oder beim Testen der Verbindung entsperrt.</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ Der Schlüsselbund blieb gesperrt – der gespeicherte Schlüssel ist nicht verfügbar. Bitte entsperren Sie ihn, wenn StudyScope danach fragt.</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 Warte auf Entsperren des Schlüsselbunds … Bitte bestätigen Sie im Fenster des Schlüsselbunds.</value></data>
 </root>

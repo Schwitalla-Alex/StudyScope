@@ -21,19 +21,22 @@ public sealed class WebSearchDispatcher : IWebSearchService
     private readonly IWebSearchProvider _searxng;
     private readonly IWebSearchProvider _fake = new FakeWebSearchService();
     private readonly Func<string, string?> _environment;
+    private readonly IKeyAccess _keyAccess;
 
-    public WebSearchDispatcher(IStorageService storage, HttpClient http, Func<string, string?>? environment = null)
-        : this(storage, new TavilySearchService(http), new SearxngSearchService(http), environment)
+    public WebSearchDispatcher(IStorageService storage, HttpClient http, Func<string, string?>? environment = null, IKeyAccess? keyAccess = null)
+        : this(storage, new TavilySearchService(http), new SearxngSearchService(http), environment, keyAccess)
     {
     }
 
     /// <summary>Für Tests: eigene Dienste und Umgebung.</summary>
-    public WebSearchDispatcher(IStorageService storage, IWebSearchProvider tavily, IWebSearchProvider searxng, Func<string, string?>? environment = null)
+    public WebSearchDispatcher(IStorageService storage, IWebSearchProvider tavily, IWebSearchProvider searxng, Func<string, string?>? environment = null,
+        IKeyAccess? keyAccess = null)
     {
         _storage = storage;
         _tavily = tavily;
         _searxng = searxng;
         _environment = environment ?? Environment.GetEnvironmentVariable;
+        _keyAccess = keyAccess ?? NoKeyring.Instance;
     }
 
     /// <summary>Fake-Suche aktiv (nur über die Umgebungsvariable, nie über die Einstellungen).</summary>
@@ -43,6 +46,10 @@ public sealed class WebSearchDispatcher : IWebSearchService
     {
         ArgumentNullException.ThrowIfNull(query);
         var settings = await _storage.LoadWebSearchSettingsAsync();
+        // Suche = aktive Aktion: nur hier zum Entsperren des Schlüsselbunds auffordern (und nur, wenn Tavily ihn braucht)
+        if (!IsFakeMode && settings is { Provider: WebSearchProviderType.Tavily, TavilyApiKeyIsLocked: true }
+            && await _keyAccess.EnsureUnlockedAsync(cancellationToken))
+            settings = await _storage.LoadWebSearchSettingsAsync();
         var maxResults = WebSearchSettings.ClampMaxResults(settings.MaxResults);
         if (IsFakeMode)
             return await _fake.SearchAsync(settings, query, language, maxResults, cancellationToken);
@@ -89,6 +96,8 @@ public sealed class WebSearchDispatcher : IWebSearchService
     {
         if (settings is { Provider: WebSearchProviderType.Tavily, TavilyApiKeyNeedsReentry: true })
             throw WebSearchException.KeyUnreadable(settings.ProviderName);
+        if (settings is { Provider: WebSearchProviderType.Tavily, TavilyApiKeyIsLocked: true })
+            throw WebSearchException.KeyLocked(settings.ProviderName);
         if (!settings.IsConfigured)
             throw WebSearchException.NotConfigured();
 

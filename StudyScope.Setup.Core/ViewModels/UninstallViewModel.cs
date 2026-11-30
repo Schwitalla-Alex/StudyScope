@@ -67,6 +67,9 @@ public sealed class UninstallViewModel : ViewModelBase
     /// <summary>Wurden die Benutzerdaten tatsächlich mitgelöscht? (für die Abschlussseite)</summary>
     public bool UserDataDeleted { get; private set; }
 
+    /// <summary>Der Eintrag im Linux-Schlüsselbund ist stehen geblieben (gesperrt oder nicht erreichbar).</summary>
+    public bool KeyringEntryKept { get; private set; }
+
     public void Initialize() => ExistingInstallation = _installService.FindExistingInstallation();
 
     /// <summary>„Deinstallieren“: bei angehaktem Löschen erst die Sicherheitsabfrage zeigen.</summary>
@@ -116,6 +119,7 @@ public sealed class UninstallViewModel : ViewModelBase
             }, progress);
 
             UserDataDeleted = deleteUserData;
+            KeyringEntryKept = deleteUserData && _installService.KeyringEntryKept;
             CurrentStep = UninstallStep.Finished;
         }
         catch (InstallException ex)

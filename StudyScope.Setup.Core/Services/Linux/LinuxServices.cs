@@ -78,6 +78,29 @@ public sealed class LinuxInstallService : InstallServiceBase
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
     }
 
+    /// <summary>
+    /// Entfernt den Datenschlüssel dieses Benutzerdaten-Ordners aus dem Schlüsselbund – nur den Eintrag mit genau dessen
+    /// Kennung (eine Sandbox berührt so nie den echten Eintrag), ohne Abfrage. Kein Schlüsselbund-Dienst = nichts zu tun.
+    /// </summary>
+    protected override bool RemoveStoredSecrets(string userDataDirectory)
+    {
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            using var client = StudyScope.Keyring.SecretServiceClient.ConnectAsync(cts.Token).GetAwaiter().GetResult();
+            return client == null
+                || StudyScope.Keyring.KeyringItem.TryDeleteForAsync(client, userDataDirectory, cts.Token).GetAwaiter().GetResult();
+        }
+        catch (Tmds.DBus.Protocol.DBusErrorReplyException ex) when (ex.ErrorName == "org.freedesktop.DBus.Error.ServiceUnknown")
+        {
+            return true; // kein Schlüsselbund-Dienst: StudyScope hat nie einen Eintrag angelegt
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
     protected override void OnFilesInstalled(string installDirectory, InstallManifest manifest)
     {
         const UnixFileMode executable = UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute

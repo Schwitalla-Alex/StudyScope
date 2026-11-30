@@ -12,6 +12,13 @@
     <ProjectReference Include="..\StudyScope.Core\StudyScope.Core.csproj" />
   </ItemGroup>
 
+  <!-- Linux: Eintrag im Schlüsselbund bei „Profile und Einstellungen mitlöschen“ entfernen. Derselbe D-Bus-Code wie
+       in der App (eine Quelle, interne Typen), ohne Abhängigkeit auf StudyScope.Infrastructure. -->
+  <ItemGroup>
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.95.2" />
+    <Compile Include="..\StudyScope.Infrastructure\Service\Keyring\SecretServiceClient.cs" Link="Services\Linux\SecretServiceClient.cs" />
+  </ItemGroup>
+
   <!-- Texte der Setup-Logik: neutrale Sprache Deutsch, Übersetzungen in SetupCoreStrings.<kultur>.resx.
        Die Satellitenassemblies landen beim Veröffentlichen mit in der Einzeldatei setup.exe. -->
   <ItemGroup>

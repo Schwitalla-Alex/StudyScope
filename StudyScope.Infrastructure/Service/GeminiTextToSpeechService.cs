@@ -105,9 +105,16 @@ public class GeminiTextToSpeechService : IAudioFileSpeechService
             : null;
     }
 
-    /// <summary>Kein Schlüssel: Ausnahme mit passender Meldung (nicht lesbar bzw. fehlt).</summary>
+    /// <summary>Kein nutzbarer Schlüssel, aber einer liegt im gesperrten Linux-Schlüsselbund (Chat-KI Gemini oder eigener).</summary>
+    public static bool HasLockedKey(SpeechContext context) =>
+        ResolveApiKey(context).Source == KeySource.None &&
+        (context.ChatConfig is { SelectedProvider: AiProviderType.GoogleGemini, ApiKeyIsLocked: true } || context.Settings.GeminiApiKeyIsLocked);
+
+    /// <summary>Kein Schlüssel: Ausnahme mit passender Meldung (gesperrt, nicht lesbar bzw. fehlt).</summary>
     private static LlmServiceException MissingKey(SpeechContext context) =>
-        new(UnreadableKeyMessage(context) ?? Loc.Format(InfraStrings.Tts_NoKeyWithHint, ("hint", MissingKeyHint)), ProviderName);
+        new(HasLockedKey(context)
+            ? Loc.Format(CoreStrings.Secret_KeyLocked, ("provider", ProviderName))
+            : UnreadableKeyMessage(context) ?? Loc.Format(InfraStrings.Tts_NoKeyWithHint, ("hint", MissingKeyHint)), ProviderName);
 
     public static string KeySourceText(KeySource source) => source switch
     {
@@ -127,6 +134,8 @@ public class GeminiTextToSpeechService : IAudioFileSpeechService
         {
             KeySource.ChatSettings => SpeechAvailability.Ready(InfraStrings.Tts_ReadyChatKey),
             KeySource.SpeechSettings => SpeechAvailability.Ready(InfraStrings.Tts_ReadyOwnKey),
+            // Entsperrt wird erst beim Erzeugen bzw. bei „Verbindung testen“
+            _ when HasLockedKey(context) => SpeechAvailability.Ready(InfraStrings.Tts_ReadyLockedKey),
             _ => UnreadableKeyMessage(context) is { } unreadable
                 ? SpeechAvailability.Unavailable(unreadable, MissingKeyHint)
                 : SpeechAvailability.Unavailable(InfraStrings.Tts_NoKey, MissingKeyHint)
