@@ -323,6 +323,12 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
             settings = ToSettings();
         }
 
+        // Erst entsperren, dann prüfen: Kann ein Schlüssel nicht geschützt gespeichert werden (Schlüsselbund bleibt
+        // gesperrt), geht er gar nicht erst ins Netz – gespeichert werden nur die übrigen Angaben (Meldung in StoreAsync)
+        var canStoreKey = await CanStoreKeyAsync(settings);
+        if (!canStoreKey)
+            return await StoreAsync(settings, VmStrings.WebSearch_Saved, warning: false, keepOpen: false, canStoreKey: false);
+
         ResetVerificationOffers();
         using var cts = new CancellationTokenSource();
         _verifyCts = cts;
@@ -363,10 +369,10 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
                 if (verification.Usage is { } usage) lines.Add(UsageText(usage));
                 if (verification.UsedCredit) lines.Add(VmStrings.WebSearch_CheckUsedCredit);
                 if (keyWarning != null) lines.Add(keyWarning);
-                return await StoreAsync(settings, string.Join(Environment.NewLine, lines), warning: false, keepOpen: lines.Count > 1);
+                return await StoreAsync(settings, string.Join(Environment.NewLine, lines), warning: false, keepOpen: lines.Count > 1, canStoreKey: true);
 
             case WebSearchVerificationStatus.LimitReached:
-                return await StoreAsync(settings, Loc.Format(VmStrings.WebSearch_SavedLimit, ("error", error)), warning: true, keepOpen: true);
+                return await StoreAsync(settings, Loc.Format(VmStrings.WebSearch_SavedLimit, ("error", error)), warning: true, keepOpen: true, canStoreKey: true);
 
             case WebSearchVerificationStatus.Rejected:
                 ShowTavilyAccountLink = settings.Provider == WebSearchProviderType.Tavily
@@ -381,13 +387,21 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
         }
     }
 
-    private async Task<bool> StoreAsync(WebSearchSettings settings, string message, bool warning, bool keepOpen)
+    /// <summary>
+    /// Kann der Schlüssel der Einstellungen geschützt gespeichert werden? Ohne Schlüssel bzw. ohne Schlüsselbund sofort
+    /// true; sonst wird zum Entsperren aufgefordert (aktive Aktion „Speichern“).
+    /// </summary>
+    private async Task<bool> CanStoreKeyAsync(WebSearchSettings settings) =>
+        string.IsNullOrWhiteSpace(settings.TavilyApiKey) || await _keyAccess.EnsureCanStoreAsync();
+
+    /// <param name="canStoreKey">Ergebnis von <see cref="CanStoreKeyAsync"/>, wenn schon gefragt (sonst null) – damit nur einmal zum Entsperren aufgefordert wird.</param>
+    private async Task<bool> StoreAsync(WebSearchSettings settings, string message, bool warning, bool keepOpen, bool? canStoreKey = null)
     {
         try
         {
             // Neuer Schlüssel unter Linux nur geschützt im Schlüsselbund: bleibt er gesperrt, wird nur der Schlüssel
             // nicht gespeichert (der bisherige bleibt), die übrigen Angaben schon – mit klarer Meldung
-            var keyNotSaved = !string.IsNullOrWhiteSpace(settings.TavilyApiKey) && !await _keyAccess.EnsureCanStoreAsync();
+            var keyNotSaved = !(canStoreKey ?? await CanStoreKeyAsync(settings));
             if (keyNotSaved)
                 KeepStoredKey(settings);
 

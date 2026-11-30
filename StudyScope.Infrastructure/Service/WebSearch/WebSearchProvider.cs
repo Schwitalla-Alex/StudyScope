@@ -73,17 +73,20 @@ public static class WebSearchHttp
     /// <summary>
     /// Bereinigt die Treffer: nur http/https-Adressen ohne Benutzerdaten, ohne doppelte Adressen, Titel und Ausschnitt
     /// ohne Steuerzeichen und Zeilenumbrüche, begrenzte Länge, höchstens <paramref name="maxResults"/> Treffer.
+    /// Doppelt heißt: gleiche Zieladresse (<see cref="TargetAddress"/>, <see cref="DuplicateKey"/>) – ein Umweg über den
+    /// Google-Übersetzer zählt wie die Originaladresse; es bleibt der erste Treffer, angezeigt mit der Originaladresse.
     /// </summary>
     public static IReadOnlyList<WebSearchResult> Clean(IEnumerable<WebSearchResult> results, int maxResults)
     {
         var list = new List<WebSearchResult>();
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var result in results)
         {
             if (list.Count >= maxResults) break;
-            if (!ExternalUrl.TryParse(result.Url, out var uri)) continue;
+            if (!ExternalUrl.TryParse(result.Url, out var parsed)) continue;
+            var uri = TargetAddress(parsed);
             var url = uri.AbsoluteUri;
-            if (!seen.Add(url)) continue;
+            if (!seen.Add(DuplicateKey(uri))) continue;
 
             var snippet = Shorten(OneLine(result.Snippet), MaxSnippetLength);
             var title = Shorten(OneLine(result.Title), MaxTitleLength);
@@ -92,6 +95,78 @@ public static class WebSearchHttp
             list.Add(cleaned);
         }
         return list;
+    }
+
+    private const string TranslateProxySuffix = ".translate.goog";
+
+    /// <summary>
+    /// Die eigentliche Zieladresse eines Treffers: Seiten, die über den Google-Übersetzer verlinkt sind, werden auf die
+    /// Originaladresse zurückgeführt – <c>https://my--site-example-com.translate.goog/pfad?_x_tr_sl=en</c> →
+    /// <c>https://my-site.example.com/pfad</c> („--“ steht für einen Bindestrich, „-“ für einen Punkt; Parameter
+    /// <c>_x_tr_…</c> entfallen) und <c>https://translate.google.com/translate?u=&lt;Adresse&gt;</c> (auch <c>/website</c>
+    /// und andere Länderendungen) → <c>&lt;Adresse&gt;</c>. Alles andere – auch ein nicht zulässiges Ziel – bleibt unverändert.
+    /// </summary>
+    public static Uri TargetAddress(Uri uri)
+    {
+        var host = uri.IdnHost;
+        if (host.EndsWith(TranslateProxySuffix, StringComparison.OrdinalIgnoreCase) && host.Length > TranslateProxySuffix.Length)
+        {
+            var original = DecodeProxyHost(host[..^TranslateProxySuffix.Length]);
+            var query = string.Join('&', uri.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries)
+                .Where(p => !p.StartsWith("_x_tr_", StringComparison.OrdinalIgnoreCase)));
+            var candidate = $"{uri.Scheme}://{original}{uri.AbsolutePath}{(query.Length > 0 ? "?" + query : "")}{uri.Fragment}";
+            return ExternalUrl.TryParse(candidate, out var target) ? target : uri;
+        }
+
+        if (IsGoogleTranslateHost(host)
+            && (uri.AbsolutePath.Equals("/translate", StringComparison.OrdinalIgnoreCase)
+                || uri.AbsolutePath.Equals("/website", StringComparison.OrdinalIgnoreCase))
+            && QueryValue(uri, "u") is { } inner
+            && ExternalUrl.TryParse(inner, out var innerUri))
+            return innerUri;
+
+        return uri;
+    }
+
+    /// <summary>
+    /// Vergleichsschlüssel für doppelte Treffer: Host ohne Groß-/Kleinschreibung, http und https gleich, ohne Fragment
+    /// und ohne abschließenden Schrägstrich; Standard-Port entfällt, die Abfrage zählt mit.
+    /// </summary>
+    public static string DuplicateKey(Uri uri)
+    {
+        var port = uri.IsDefaultPort || uri.Port is 80 or 443 ? "" : ":" + uri.Port.ToString(CultureInfo.InvariantCulture);
+        return uri.IdnHost.ToLowerInvariant() + port + uri.AbsolutePath.TrimEnd('/') + uri.Query;
+    }
+
+    /// <summary>Host-Teil eines translate.goog-Hosts zurückübersetzen: „--“ → „-“, „-“ → „.“.</summary>
+    private static string DecodeProxyHost(string encoded)
+    {
+        var builder = new StringBuilder(encoded.Length);
+        for (var i = 0; i < encoded.Length; i++)
+        {
+            if (encoded[i] != '-') { builder.Append(encoded[i]); continue; }
+            if (i + 1 < encoded.Length && encoded[i + 1] == '-') { builder.Append('-'); i++; }
+            else builder.Append('.');
+        }
+        return builder.ToString();
+    }
+
+    /// <summary>translate.google.com, translate.google.de, translate.google.co.uk …</summary>
+    private static bool IsGoogleTranslateHost(string host)
+    {
+        var labels = host.ToLowerInvariant().Split('.');
+        return labels.Length is 3 or 4 && labels[0] == "translate" && labels[1] == "google";
+    }
+
+    private static string? QueryValue(Uri uri, string name)
+    {
+        foreach (var part in uri.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var eq = part.IndexOf('=');
+            if (eq > 0 && part[..eq].Equals(name, StringComparison.Ordinal))
+                return Uri.UnescapeDataString(part[(eq + 1)..].Replace('+', ' '));
+        }
+        return null;
     }
 
     /// <summary>Liest ein Datum tolerant (ISO 8601 bzw. RFC 1123); sonst null.</summary>
