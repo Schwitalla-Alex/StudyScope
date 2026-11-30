@@ -1,0 +1,216 @@
+# Piper-Engine für die Offline-Stimme (Punkt 7-1a): baut das Kommandozeilenprogramm von piper1-gpl aus einem festen
+# Upstream-Tag für Windows und Linux, prüft es mit je einer deutschen und englischen Stimme und legt – nur bei
+# manuellem Start auf master mit „release“ – ein Release als ENTWURF an (Vorabversion, nie „Latest“, damit die
+# dauerhaften Download-Links der App weiter auf das App-Release zeigen). Veröffentlicht wird von Hand.
+# StudyScope startet das Programm als eigenen Prozess; die GPL-3.0 gilt für dieses Programm, nicht für StudyScope.
+# Pull Requests, die diesen Workflow ändern, bauen und prüfen nur (kein Release).
+name: Piper-Engine
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Release-Entwurf piper-engine-<Version> anlegen (nur auf master)"
+        type: boolean
+        default: false
+  pull_request:
+    branches: [master]
+    paths:
+      - ".github/workflows/piper-engine.yml"
+      - ".github/piper-engine/**"
+
+concurrency:
+  group: piper-engine-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PIPER_VERSION: "1.8.0"
+  PIPER_TAG: "v1.8.0"
+  PIPER_COMMIT: "639388b6317fc4731e91d53da42aea68fd4166ff"
+  # espeak-ng-Commit, den piper1-gpl v1.8.0 in libpiper/CMakeLists.txt festlegt (wird beim Bau geprüft)
+  ESPEAK_COMMIT: "212928b394a96e8fd2096616bfd54e17845c48f6"
+  # onnxruntime wie bei piper1-gpl v1.8.0, aber aus dem unveränderlichen NuGet-Paket mit fester Prüfsumme
+  ORT_VERSION: "1.22.0"
+  ORT_NUPKG_SHA256: "d571e63a2329baacb713f441e65ad75284de354db6e1ac435fe4bebbb417986a"
+  # Wörterbücher von espeak-ng im Paket; weitere Sprachen hier ergänzen (zusammen mit StudyScope.Core/Languages/<sprache>/)
+  ESPEAK_LANGUAGES: "de en"
+  # Stand der Stimmen für den Probelauf (Hugging Face rhasspy/piper-voices)
+  VOICES_COMMIT: "7d1912925c997866f80a3948d2122926c87a6058"
+
+jobs:
+  build:
+    name: Bauen und prüfen (${{ matrix.rid }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: ubuntu-24.04
+            rid: linux-x64
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: StudyScope holen (Skripte)
+        uses: actions/checkout@v7
+
+      - name: piper1-gpl ${{ env.PIPER_TAG }} holen
+        uses: actions/checkout@v7
+        with:
+          repository: OHF-Voice/piper1-gpl
+          ref: ${{ env.PIPER_TAG }}
+          path: upstream
+          persist-credentials: false
+
+      - name: Commits prüfen (Tag und espeak-ng)
+        run: |
+          actual=$(git -C upstream rev-parse HEAD)
+          if [ "$actual" != "$PIPER_COMMIT" ]; then
+            echo "::error::Tag $PIPER_TAG zeigt auf $actual statt $PIPER_COMMIT – Tag wurde verschoben, bitte prüfen."
+            exit 1
+          fi
+          grep -q "GIT_TAG $ESPEAK_COMMIT" upstream/libpiper/CMakeLists.txt \
+            || { echo "::error::libpiper/CMakeLists.txt nutzt nicht espeak-ng $ESPEAK_COMMIT"; exit 1; }
+
+      - name: onnxruntime ${{ env.ORT_VERSION }} aus NuGet (Prüfsumme)
+        run: |
+          curl -fsSL --retry 3 -o ort.nupkg \
+            "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/$ORT_VERSION/microsoft.ml.onnxruntime.$ORT_VERSION.nupkg"
+          echo "$ORT_NUPKG_SHA256  ort.nupkg" | sha256sum -c -
+          mkdir -p nupkg ort/lib ort/include
+          unzip -q ort.nupkg -d nupkg
+          cp nupkg/build/native/include/*.h ort/include/
+          cp nupkg/runtimes/${{ matrix.rid }}/native/* ort/lib/
+          cp nupkg/LICENSE nupkg/ThirdPartyNotices.txt ort/
+          ls -l ort/lib
+
+      - name: Konfigurieren
+        run: |
+          extra=()
+          if [ "${{ matrix.rid }}" = "linux-x64" ]; then
+            # Bibliotheken neben dem Programm finden, ohne LD_LIBRARY_PATH
+            extra+=('-DCMAKE_INSTALL_RPATH=$ORIGIN')
+          fi
+          cmake -S upstream/libpiper -B build -DCMAKE_BUILD_TYPE=Release \
+            "-DCMAKE_INSTALL_PREFIX=$PWD/install" "-DONNXRUNTIME_DIR=$PWD/ort" "${extra[@]}"
+
+      - name: Bauen
+        run: cmake --build build --config Release --parallel
+
+      - name: Installieren
+        run: cmake --install build --config Release
+
+      - name: Paket zusammenstellen
+        run: |
+          bash .github/piper-engine/package.sh "${{ matrix.rid }}" install ort \
+            build/espeak_ng/src/espeak_ng_external upstream out
+
+      - name: Stimmen für den Probelauf (Cache)
+        uses: actions/cache@v6
+        with:
+          path: voices-cache
+          key: piper-voices-${{ env.VOICES_COMMIT }}-thorsten-joe
+
+      - name: Probelauf de/en
+        run: bash .github/piper-engine/smoke-test.sh out/piper voices-cache
+
+      - name: Archiv erstellen
+        id: archive
+        run: |
+          name="piper-engine-$PIPER_VERSION-${{ matrix.rid }}"
+          if [ "${{ matrix.rid }}" = "win-x64" ]; then
+            (cd out && 7z a -tzip -mx=9 "../$name.zip" piper >/dev/null)
+            file="$name.zip"
+          else
+            tar -czf "$name.tar.gz" -C out piper
+            file="$name.tar.gz"
+          fi
+          ls -l "$file"
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Piper-Engine ${{ matrix.rid }}"
+            echo ""
+            echo "| Datei | Größe | SHA-256 |"
+            echo "|---|---|---|"
+            echo "| \`$file\` | $(wc -c < "$file") Byte | \`$(sha256sum "$file" | cut -d' ' -f1)\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Paket hochladen
+        uses: actions/upload-artifact@v7
+        with:
+          name: piper-engine-${{ matrix.rid }}
+          path: ${{ steps.archive.outputs.file }}
+          retention-days: 7
+          if-no-files-found: error
+
+  source:
+    name: Quellarchiv (GPL-3.0)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: StudyScope holen (Skripte)
+        uses: actions/checkout@v7
+
+      - name: Quellarchiv bauen
+        run: bash .github/piper-engine/source-archive.sh "$PWD" "piper-engine-$PIPER_VERSION-source.tar.gz"
+
+      - name: Quellarchiv hochladen
+        uses: actions/upload-artifact@v7
+        with:
+          name: piper-engine-source
+          path: piper-engine-${{ env.PIPER_VERSION }}-source.tar.gz
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    name: Release-Entwurf anlegen
+    needs: [build, source]
+    if: github.event_name == 'workflow_dispatch' && inputs.release && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: StudyScope holen
+        uses: actions/checkout@v7
+
+      - name: Gibt es das Release schon?
+        run: |
+          tag="piper-engine-$PIPER_VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "::error title=Release abgebrochen::Zu $tag gibt es schon ein Release (oder einen Entwurf). Bestehende Releases werden nicht verändert – den Entwurf bei Bedarf auf GitHub löschen und den Lauf erneut starten."
+            exit 1
+          fi
+
+      - name: Pakete holen
+        uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Prüfsummen und Release-Text
+        run: |
+          cd dist
+          sha256sum piper-engine-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          cd ..
+          bash .github/piper-engine/release-notes.sh dist > release-notes.md
+          cat release-notes.md
+
+      - name: Release-Entwurf anlegen (Vorabversion, nicht „Latest“)
+        run: |
+          tag="piper-engine-$PIPER_VERSION"
+          gh release create "$tag" --draft --prerelease --latest=false \
+            --target "$GITHUB_SHA" \
+            --title "Piper-Engine $PIPER_VERSION (Offline-Stimme / offline voice)" \
+            --notes-file release-notes.md \
+            dist/piper-engine-* dist/SHA256SUMS.txt
+          echo "Entwurf angelegt: $tag" >> "$GITHUB_STEP_SUMMARY"
