@@ -3,7 +3,8 @@
 # StudyScope.Core/Languages/<sprache>/. Liest die .resx direkt, ohne Build. Ergebnis als CSV (Arbeitsliste für Übersetzer).
 #
 # Art: fehlt = Schlüssel fehlt, leer = Wert leer, wie-en = Wert gleich dem Englischen (neue Sprachen beginnen als Kopie der
-# englischen Datei – meist unübersetzt, manchmal gewollt wie 'OK'), datei = Sprachdatei fehlt.
+# englischen Datei – meist unübersetzt, manchmal gewollt wie 'OK'), zu-lang = kurzer Text (bis 30 Zeichen) mehr als
+# anderthalbmal so lang wie das Englische (Hinweis auf abgeschnittene Knöpfe), datei = Sprachdatei fehlt.
 #
 # Aufruf: pwsh .github/scripts/i18n-gaps.ps1 [-OutputPath i18n-luecken.csv] [-Language fr]
 # In GitHub Actions zusätzlich eine Zeile je Sprache in der Job-Zusammenfassung. Bricht nie ab (nur ein Bericht).
@@ -14,7 +15,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$languageFiles = @("stopwords.txt", "voices.txt", "abbreviations.txt", "piper-voices.txt")
+$languageFiles = @("language.txt", "dates.txt", "stopwords.txt", "voices.txt", "abbreviations.txt", "piper-voices.txt")
 
 function Read-Resx([string]$path) {
     $result = [ordered]@{}
@@ -24,6 +25,13 @@ function Read-Resx([string]$path) {
         $result[$data.name] = [string]$data.value
     }
     return $result
+}
+
+# Kurze Texte (Knöpfe, Reiter, Beschriftungen bis 30 Zeichen), deren Übersetzung mehr als anderthalbmal so lang ist
+# wie das Englische – Hinweis auf abgeschnittene oder umbrechende Beschriftungen, kein Fehler.
+function Test-TooLong([string]$english, [string]$translated) {
+    if ($english.Length -eq 0 -or $english.Length -gt 30) { return $false }
+    return ($translated.Length -gt [Math]::Ceiling($english.Length * 1.5)) -and ($translated.Length -gt $english.Length + 6)
 }
 
 function Test-BuildOrTestPath([string]$relative) {
@@ -62,7 +70,7 @@ foreach ($neutral in $files | Where-Object { -not (Get-CultureOf $_.BaseName) })
         if (-not $culture -or $culture -like "en*") { continue }
         if ($Language -and $culture -ne $Language) { continue }
         [void]$languages.Add($culture)
-        if (-not $stats.ContainsKey($culture)) { $stats[$culture] = @{ Total = 0; Missing = 0; Empty = 0; Same = 0 } }
+        if (-not $stats.ContainsKey($culture)) { $stats[$culture] = @{ Total = 0; Missing = 0; Empty = 0; Same = 0; Long = 0 } }
         $translated = Read-Resx $file.FullName
         foreach ($key in $english.Keys) {
             $stats[$culture].Total++
@@ -70,10 +78,12 @@ foreach ($neutral in $files | Where-Object { -not (Get-CultureOf $_.BaseName) })
             if (-not $translated.Contains($key)) { $kind = "fehlt"; $stats[$culture].Missing++ }
             elseif ([string]::IsNullOrWhiteSpace($translated[$key])) { $kind = "leer"; $stats[$culture].Empty++ }
             elseif ($translated[$key] -ceq $english[$key]) { $kind = "wie-en"; $stats[$culture].Same++ }
+            elseif (Test-TooLong $english[$key] $translated[$key]) { $kind = "zu-lang"; $stats[$culture].Long++ }
             if ($kind) {
                 $rows.Add([pscustomobject]@{
                     Satz = $set; Schluessel = $key; Sprache = $culture; Art = $kind
                     Deutsch = $german[$key]; Englisch = $english[$key]
+                    Uebersetzung = $(if ($translated.Contains($key)) { $translated[$key] } else { "" })
                 })
             }
         }
@@ -85,7 +95,7 @@ foreach ($culture in $languages) {
     $code = ([System.Globalization.CultureInfo]::GetCultureInfo($culture)).TwoLetterISOLanguageName
     foreach ($name in $languageFiles) {
         if (-not (Test-Path -LiteralPath (Join-Path $root "StudyScope.Core/Languages/$code/$name"))) {
-            $rows.Add([pscustomobject]@{ Satz = "Languages"; Schluessel = $name; Sprache = $code; Art = "datei"; Deutsch = ""; Englisch = "" })
+            $rows.Add([pscustomobject]@{ Satz = "Languages"; Schluessel = $name; Sprache = $code; Art = "datei"; Deutsch = ""; Englisch = ""; Uebersetzung = "" })
             $missingFiles[$culture] = @($missingFiles[$culture]) + $name | Where-Object { $_ }
         }
     }
@@ -100,7 +110,7 @@ if ($languages.Count -eq 0) {
 foreach ($culture in $languages) {
     $s = $stats[$culture]
     $gaps = $s.Missing + $s.Empty
-    $line = "${culture}: $gaps von $($s.Total) Texten fehlen (aus Englisch ergänzt), $($s.Same) wie Englisch"
+    $line = "${culture}: $gaps von $($s.Total) Texten fehlen (aus Englisch ergänzt), $($s.Same) wie Englisch, $($s.Long) deutlich länger"
     if ($missingFiles[$culture]) { $line += "; Sprachdateien fehlen: $($missingFiles[$culture] -join ', ')" }
     $lines.Add($line)
 }

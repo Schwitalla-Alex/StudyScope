@@ -37,4 +37,23 @@ public static class LanguageData
         }
         return lines;
     }
+
+    /// <summary>Datei mit Angaben je Sprache (<c>language.txt</c>): deutscher Name für die Prompt-Zeile u. a.</summary>
+    public const string InfoFileName = "language.txt";
+
+    /// <summary>
+    /// Wert einer Angabe „Schlüssel = Wert“ aus <c>language.txt</c> der Sprache (z. B. <c>Info("fr", "german")</c> →
+    /// „Französisch“), null ohne Datei oder Eintrag. Schlüssel ohne Groß-/Kleinschreibung.
+    /// </summary>
+    public static string? Info(string language, string key)
+    {
+        foreach (var line in ReadLines(language, InfoFileName))
+        {
+            var eq = line.IndexOf('=');
+            if (eq <= 0) continue;
+            if (string.Equals(line[..eq].Trim(), key, StringComparison.OrdinalIgnoreCase))
+                return line[(eq + 1)..].Trim() is { Length: > 0 } value ? value : null;
+        }
+        return null;
+    }
 }

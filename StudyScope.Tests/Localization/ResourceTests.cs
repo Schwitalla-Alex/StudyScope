@@ -166,6 +166,69 @@ public class ResourceTests
 
     private const string UiLanguageNeutral = "de";
 
+    private static readonly string[] PluralKeywords = { "zero", "one", "two", "few", "many", "other" };
+
+    /// <summary>
+    /// Mehrzahl-Kategorien einer Sprache nach CLDR, ermittelt über die Bibliothek selbst: ein Muster mit allen sechs
+    /// Kategorien wird mit vielen Zahlen formatiert, jede getroffene Kategorie gehört zur Sprache (fr: one, many, other).
+    /// </summary>
+    internal static HashSet<string> PluralCategories(string culture)
+    {
+        var formatter = new MessageFormatter(culture: CultureInfo.GetCultureInfo(culture));
+        var pattern = "{n, plural, " + string.Join(" ", PluralKeywords.Select(k => $"{k} {{{k}}}")) + "}";
+        var numbers = Enumerable.Range(0, 1001).Select(i => (double)i)
+            .Concat(new[] { 1000000d, 2000000d, 0.5, 1.5, 2.5, 0.1, 1.1, 21.5 });
+        return numbers.Select(n => formatter.FormatMessage(pattern, new Dictionary<string, object?> { ["n"] = n }))
+            .ToHashSet(StringComparer.Ordinal);
+    }
+
+    [TestCase("de", "one,other")]
+    [TestCase("en", "one,other")]
+    [TestCase("fr", "one,many,other")]
+    [TestCase("pl", "one,few,many,other")]
+    [TestCase("ar", "zero,one,two,few,many,other")]
+    [TestCase("ja", "other")]
+    public void PluralCategories_FollowCldr(string culture, string expected)
+    {
+        Assert.That(PluralCategories(culture), Is.EquivalentTo(expected.Split(',')));
+    }
+
+    /// <summary>
+    /// Jede Mehrzahl einer Sprache nennt genau die CLDR-Kategorien dieser Sprache (z. B. Polnisch ohne „few“ wäre ein
+    /// Fehler, „two“ im Deutschen eine tote Auswahl). Exakte Werte wie „=0“ sind zusätzlich erlaubt.
+    /// </summary>
+    [Test]
+    public void EveryPlural_UsesExactlyTheCategoriesOfItsLanguage()
+    {
+        var problems = new List<string>();
+        foreach (var set in Sets())
+        {
+            var files = new List<(string Culture, string Path)> { (UiLanguageNeutral, set.NeutralPath) };
+            files.AddRange(set.CulturePaths.Select(c => (c.Key, c.Value)));
+            foreach (var (culture, path) in files)
+            {
+                var required = PluralCategories(culture);
+                foreach (var (key, value) in Read(path))
+                {
+                    IcuPattern pattern;
+                    try { pattern = IcuPattern.Parse(value); }
+                    catch (FormatException) { continue; }  // meldet Translations_UseTheSamePlaceholders_AndValidIcuFormat
+                    foreach (var (name, type, selectors) in pattern.Choices.Where(c => c.Type == "plural"))
+                    {
+                        var used = selectors.Where(s => PluralKeywords.Contains(s)).ToHashSet();
+                        var missing = required.Except(used).ToList();
+                        var unused = used.Except(required).ToList();
+                        if (missing.Count > 0)
+                            problems.Add($"{set.Name}.{culture}: „{key}“ ({name}) ohne {string.Join(", ", missing)}");
+                        if (unused.Count > 0)
+                            problems.Add($"{set.Name}.{culture}: „{key}“ ({name}) mit {string.Join(", ", unused)}, die es in dieser Sprache nicht gibt");
+                    }
+                }
+            }
+        }
+        Assert.That(problems, Is.Empty, string.Join("\n", problems));
+    }
+
     /// <summary>Mit Beispielzahlen in der jeweiligen Sprache formatieren: findet Fehler, die der Leser nicht sieht.</summary>
     private static IEnumerable<string> TryFormat(string label, string value, IcuPattern pattern, string culture)
     {
