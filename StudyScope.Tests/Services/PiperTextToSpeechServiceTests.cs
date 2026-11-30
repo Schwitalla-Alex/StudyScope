@@ -45,6 +45,7 @@ public class PiperTextToSpeechServiceTests
         public string RuntimeDownloadUrl => VcRuntimeCheck.DownloadUrl;
         public Version? SystemGlibcVersion { get; set; }
         public bool IsEngineInstalled => Problem is OfflineVoiceProblem.None or OfflineVoiceProblem.VoiceMissing or OfflineVoiceProblem.LanguageNotSupported;
+        public string? OutdatedEngineVersion => Problem == OfflineVoiceProblem.EngineOutdated ? "1.8.0+d82a3ca" : null;
         public bool IsVoiceInstalled(string voiceKey) => Problem == OfflineVoiceProblem.None;
         public PiperVoiceInfo? InstalledVoiceFor(string? language) =>
             Problem == OfflineVoiceProblem.None ? PiperCatalog.VoicesFor(language).FirstOrDefault()?.Voice : null;
@@ -299,6 +300,24 @@ public class PiperTextToSpeechServiceTests
     }
 
     [Test]
+    [SetCulture("de-DE")]
+    public async Task OutdatedProgram_NeedsUpdate_OnlyForThatState()
+    {
+        var (service, runner, voices) = Create();
+        voices.Problem = OfflineVoiceProblem.EngineOutdated;
+
+        var availability = await service.GetAvailabilityAsync(Context("de"));
+        Assert.That(availability.NeedsUpdate, Is.True);
+        Assert.That(availability.Message, Is.EqualTo("Programm-Update verfügbar (ca. 5,8 MB)."));
+        var ex = Assert.ThrowsAsync<LlmServiceException>(() => service.SynthesizeToFileAsync(Podcast("de", ("Moderatorin", "A.")), Context(), _output));
+        Assert.That(ex!.Message, Does.Contain("Programm-Update verfügbar"));
+        Assert.That(runner.Executable, Is.Null);
+
+        voices.Problem = OfflineVoiceProblem.EngineMissing;
+        Assert.That((await service.GetAvailabilityAsync(Context("de"))).NeedsUpdate, Is.False);
+    }
+
+    [Test]
     public void NotSetUp_IsRejected_WithoutStartingProgram()
     {
         var (service, runner, voices) = Create();
@@ -315,6 +334,7 @@ public class PiperTextToSpeechServiceTests
     [TestCase(OfflineVoiceProblem.SystemTooOld, "de", SpeechAvailabilityStatus.Unavailable, "Ubuntu 22.04")]
     [TestCase(OfflineVoiceProblem.RuntimeMissing, "de", SpeechAvailabilityStatus.Unavailable, "Visual-C++-Laufzeit")]
     [TestCase(OfflineVoiceProblem.EngineMissing, "de", SpeechAvailabilityStatus.Unavailable, "Noch nicht eingerichtet")]
+    [TestCase(OfflineVoiceProblem.EngineOutdated, "de", SpeechAvailabilityStatus.Unavailable, "Programm-Update verfügbar")]
     [TestCase(OfflineVoiceProblem.VoiceMissing, "en", SpeechAvailabilityStatus.Unavailable, "English")]
     [TestCase(OfflineVoiceProblem.None, "fr", SpeechAvailabilityStatus.Unavailable, "Français")]
     public async Task Availability_PerState(OfflineVoiceProblem problem, string language, SpeechAvailabilityStatus status, string text)

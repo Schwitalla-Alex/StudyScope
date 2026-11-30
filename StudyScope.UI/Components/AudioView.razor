@@ -470,7 +470,7 @@
             }
             @if (AuVm.SpeechServices.Any(s => s.Provider == SpeechProviderType.Piper) && AuVm.AvailabilityOf(SpeechProviderType.Piper).Status == SpeechAvailabilityStatus.Unavailable)
             {
-                <button type="button" class="au-link" style="margin-top: 6px;" @onclick="() => OnOpenSpeechSettings.InvokeAsync()">@UiStrings.Speech_SetupOffline</button>
+                <button type="button" class="au-link" style="margin-top: 6px;" @onclick="() => OnOpenSpeechSettings.InvokeAsync()">@(AuVm.AvailabilityOf(SpeechProviderType.Piper).NeedsUpdate ? UiStrings.Speech_UpdateOffline : UiStrings.Speech_SetupOffline)</button>
             }
             @if (AuVm.AvailabilityOf(SpeechProviderType.GeminiTts).Status == SpeechAvailabilityStatus.Unavailable)
             {

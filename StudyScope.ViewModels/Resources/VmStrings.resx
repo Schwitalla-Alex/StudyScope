@@ -496,4 +496,8 @@
   <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>Die Adresse konnte nicht geöffnet werden: {url}</value></data>
   <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>Das Programm wird nur zusammen mit den Stimmen gebraucht; entfernen Sie es, wenn Sie die Offline-Stimme nicht mehr nutzen.</value></data>
   <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>Programm und Stimme „{voice}“ wurden heruntergeladen und geprüft.</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>Programm-Update verfügbar (ca. {size} MB)</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>Programm-Update (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>{item} herunterladen? Ca. {size} MB von {source}. Es gehen keine Texte ins Netz – nur der Abruf der Dateien. Jede Datei wird anhand ihrer Prüfsumme kontrolliert. Der bisherige Stand (Piper {old}) wird erst nach erfolgreichem Abschluss entfernt; Ihre Stimmen bleiben erhalten.</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>Das Programm wurde aktualisiert (Piper {version}) und geprüft. Ihre Stimmen bleiben erhalten.</value></data>
 </root>

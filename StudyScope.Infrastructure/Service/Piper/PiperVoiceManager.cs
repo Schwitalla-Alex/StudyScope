@@ -102,6 +102,53 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
         Engine != null && File.Exists(EngineExecutablePath) && File.Exists(Path.Combine(EspeakDataPath, "phontab"))
         && File.Exists(Path.Combine(EngineDirectory, EngineMarkerFileName));
 
+    /// <summary>
+    /// Ein anderer, vollständig installierter Programmstand derselben Plattform (Markierung <c>installed.json</c> mit
+    /// passender <c>rid</c> und vorhandenem Programm), solange der Stand aus dem Katalog fehlt – z. B. nach dem Update
+    /// von StudyScope 1.6.0 („1.8.0+d82a3ca“) auf 1.7.0 („1.8.0+d82a3ca.2“).
+    /// </summary>
+    public string? OutdatedEngineVersion
+    {
+        get
+        {
+            if (Engine is not { } engine || IsEngineInstalled)
+                return null;
+            var engineRoot = Path.Combine(RootDirectory, "engine");
+            if (!Directory.Exists(engineRoot))
+                return null;
+            foreach (var dir in Directory.GetDirectories(engineRoot).Order(StringComparer.Ordinal))
+            {
+                var name = Path.GetFileName(dir);
+                if (name.EndsWith(".part", StringComparison.OrdinalIgnoreCase) || string.Equals(name, engine.Version, StringComparison.Ordinal))
+                    continue;
+                if (ReadEngineMarker(dir) is { } marker && string.Equals(marker.Rid, engine.Rid, StringComparison.Ordinal)
+                    && File.Exists(Path.Combine(dir, "piper", engine.ExecutableName)))
+                    return string.IsNullOrWhiteSpace(marker.Version) ? name : marker.Version;
+            }
+            return null;
+        }
+    }
+
+    private sealed record EngineMarker(string? Version, string? Rid);
+
+    private static EngineMarker? ReadEngineMarker(string engineDirectory)
+    {
+        try
+        {
+            var path = Path.Combine(engineDirectory, EngineMarkerFileName);
+            if (!File.Exists(path))
+                return null;
+            using var doc = JsonDocument.Parse(File.ReadAllText(path));
+            var root = doc.RootElement;
+            string? Read(string key) => root.ValueKind == JsonValueKind.Object && root.TryGetProperty(key, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+            return new EngineMarker(Read("version"), Read("rid"));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        {
+            return null;
+        }
+    }
+
     public bool IsVoiceInstalled(string voiceKey) =>
         FindVoice(voiceKey) is { } voice && voice.Files.All(f => FileHasSize(Path.Combine(VoiceDirectory(voice.Key), f.FileName), f.Size));
 
@@ -130,7 +177,7 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
         if (!IsRuntimeAvailable)
             return OfflineVoiceProblem.RuntimeMissing;
         if (!IsEngineInstalled)
-            return OfflineVoiceProblem.EngineMissing;
+            return OutdatedEngineVersion != null ? OfflineVoiceProblem.EngineOutdated : OfflineVoiceProblem.EngineMissing;
         if (VoicesFor(language).Count == 0)
             return OfflineVoiceProblem.LanguageNotSupported;
         return InstalledVoiceFor(language) == null ? OfflineVoiceProblem.VoiceMissing : OfflineVoiceProblem.None;
@@ -178,16 +225,16 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
                     JsonSerializer.Serialize(new { version = engine.Version, rid = engine.Rid, sha256 = engine.Archive.Sha256 }),
                     CancellationToken.None);
 
-                // Frühere Programmstände entfernen (Stimmen bleiben)
-                if (Directory.Exists(engineRoot))
-                {
-                    foreach (var dir in Directory.GetDirectories(engineRoot))
-                    {
-                        if (!string.Equals(Path.GetFullPath(dir), Path.GetFullPath(staging), StringComparison.OrdinalIgnoreCase))
-                            DeleteDirectory(dir);
-                    }
-                }
+                // Erst den neuen Stand an seinen Platz bringen (ein unvollständiger Rest desselben Stands wird ersetzt),
+                // danach frühere Programmstände entfernen – scheitert etwas vorher, bleibt der alte Stand nutzbar.
+                // Stimmen bleiben immer.
+                DeleteDirectory(EngineDirectory);
                 Directory.Move(staging, EngineDirectory);
+                foreach (var dir in Directory.GetDirectories(engineRoot))
+                {
+                    if (!string.Equals(Path.GetFullPath(dir), Path.GetFullPath(EngineDirectory), StringComparison.OrdinalIgnoreCase))
+                        DeleteDirectory(dir);
+                }
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

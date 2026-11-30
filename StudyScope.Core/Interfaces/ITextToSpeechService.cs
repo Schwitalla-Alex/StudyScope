@@ -23,6 +23,9 @@ public sealed record SpeechAvailability(SpeechAvailabilityStatus Status, string 
 {
     public bool IsAvailable => Status is SpeechAvailabilityStatus.Ready or SpeechAvailabilityStatus.ReadyWithWarning;
 
+    /// <summary>Nicht verfügbar, weil ein Update nötig ist (Offline-Stimme: älterer Programmstand) – Knopf „aktualisieren“ statt „einrichten“.</summary>
+    public bool NeedsUpdate { get; init; }
+
     public static SpeechAvailability Checking(string? message = null) => new(SpeechAvailabilityStatus.Checking, message ?? CoreStrings.Speech_CheckingDefault);
     public static SpeechAvailability Ready(string message) => new(SpeechAvailabilityStatus.Ready, message);
     public static SpeechAvailability Warning(string message, string? hint = null) => new(SpeechAvailabilityStatus.ReadyWithWarning, message, hint);

@@ -67,6 +67,9 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
                 InfraStrings.Piper_SystemTooOldHint),
             OfflineVoiceProblem.RuntimeMissing => SpeechAvailability.Unavailable(InfraStrings.Piper_RuntimeMissing, InfraStrings.Piper_RuntimeHint),
             OfflineVoiceProblem.EngineMissing => SpeechAvailability.Unavailable(InfraStrings.Piper_EngineMissing, InfraStrings.Piper_SetupHint),
+            OfflineVoiceProblem.EngineOutdated => SpeechAvailability.Unavailable(
+                Loc.Format(InfraStrings.Piper_EngineOutdated, ("size", MediaFormat.MegabyteNumber((_voices.Engine?.Archive.Size ?? 0) / 1_000_000.0))),
+                InfraStrings.Piper_UpdateHint) with { NeedsUpdate = true },
             OfflineVoiceProblem.LanguageNotSupported => SpeechAvailability.Unavailable(
                 Loc.Format(InfraStrings.Piper_LanguageNotSupported, ("language", UiLanguage.NativeName(code))),
                 Loc.Format(InfraStrings.Piper_LanguageHint, ("languages", string.Join(", ", PiperCatalog.Languages.Select(UiLanguage.NativeName))))),
