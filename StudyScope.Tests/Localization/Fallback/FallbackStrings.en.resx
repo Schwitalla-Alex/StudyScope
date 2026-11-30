@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Greeting" xml:space="preserve"><value>Hello</value></data>
+  <data name="OnlyEnglish" xml:space="preserve"><value>Only in English</value></data>
+  <data name="EmptyInFrench" xml:space="preserve"><value>Empty in French</value></data>
+  <data name="Slides" xml:space="preserve"><value>{count, plural, one {# slide} other {# slides}}</value></data>
+  <data name="Rank" xml:space="preserve"><value>{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}</value></data>
+  <data name="Nested" xml:space="preserve"><value>{who, select, a {{count, plural, one {one file} other {# files}}} other {nothing}}</value></data>
+  <data name="Quoted" xml:space="preserve"><value>Word '{one}' stays: {count, plural, one {# entry} other {# entries}}</value></data>
+</root>

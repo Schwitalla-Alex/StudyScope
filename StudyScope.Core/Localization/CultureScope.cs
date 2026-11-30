@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 
 namespace StudyScope.Core.Localization;
@@ -11,6 +12,11 @@ namespace StudyScope.Core.Localization;
 /// Format: Hat die Exportsprache dieselbe Sprache wie das bisherige Format des Benutzers (z. B. Export „de“, Format
 /// „de-CH“), bleibt dessen regionales Format; sonst gilt das Format der Exportsprache (englischer Export → englisches Datum).
 /// </para>
+/// <para>
+/// Texte: Gibt es für die Sprache keine Übersetzung (z. B. ein Ergebnis aus einer anderen App-Fassung in einer Sprache,
+/// die diese Fassung nicht kennt), gelten die englischen Texte (<see cref="TextCultureFor"/>) – Format, <c>lang</c> und
+/// Schreibrichtung bleiben die der Exportsprache.
+/// </para>
 /// <para>Nur für synchrone Abschnitte gedacht (die Kultur gilt je Thread bzw. asynchronem Ablauf).</para>
 /// </summary>
 public sealed class CultureScope : IDisposable
@@ -18,12 +24,13 @@ public sealed class CultureScope : IDisposable
     private readonly CultureInfo _previousUi;
     private readonly CultureInfo _previousFormat;
     private bool _disposed;
+    private static readonly ConcurrentDictionary<string, bool> HasTextsCache = new(StringComparer.OrdinalIgnoreCase);
 
     private CultureScope(CultureInfo culture)
     {
         _previousUi = CultureInfo.CurrentUICulture;
         _previousFormat = CultureInfo.CurrentCulture;
-        CultureInfo.CurrentUICulture = culture;
+        CultureInfo.CurrentUICulture = TextCultureFor(culture);
         CultureInfo.CurrentCulture = FormatCultureFor(culture, _previousFormat);
     }
 
@@ -38,6 +45,32 @@ public sealed class CultureScope : IDisposable
         string.Equals(exportCulture.TwoLetterISOLanguageName, currentFormat.TwoLetterISOLanguageName, StringComparison.OrdinalIgnoreCase)
             ? currentFormat
             : exportCulture;
+
+    /// <summary>
+    /// Sprache der Texte zur Exportsprache: diese selbst, wenn es Übersetzungen gibt (Satellitenassembly der Sprache neben
+    /// dem Programm; die neutrale Sprache hat immer Texte), sonst Englisch statt der neutralen deutschen Texte.
+    /// </summary>
+    public static CultureInfo TextCultureFor(CultureInfo culture)
+    {
+        if (culture.Name.Length == 0) return culture;
+        var language = culture.TwoLetterISOLanguageName;
+        var hasTexts = HasTextsCache.GetOrAdd(language, HasTexts);
+        return hasTexts ? culture : CultureInfo.GetCultureInfo(UiLanguage.FallbackLanguage);
+    }
+
+    private static bool HasTexts(string language)
+    {
+        if (string.Equals(language, UiLanguage.NeutralLanguage, StringComparison.OrdinalIgnoreCase)) return true;
+        try
+        {
+            typeof(CultureScope).Assembly.GetSatelliteAssembly(CultureInfo.GetCultureInfo(language));
+            return true;
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or FileLoadException or CultureNotFoundException)
+        {
+            return false;
+        }
+    }
 
     /// <summary>
     /// Sprachkennung für <c>lang</c>-Attribute in Office-Dateien: immer mit Region („de“ → „de-DE“, „en“ → „en-US“),

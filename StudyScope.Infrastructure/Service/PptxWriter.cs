@@ -107,7 +107,8 @@ public static class PptxWriter
     }
 
     /// <summary>Sprachkennung der Texte (Rechtschreibprüfung in PowerPoint) aus der Exportsprache des <see cref="CultureScope"/>.</summary>
-    private static string Lang => CultureScope.SpecificLanguageTag(CultureInfo.CurrentUICulture);
+    // Sprache des Inhalts = Formatkultur des Exports (die Textkultur kann bei fehlender Übersetzung Englisch sein)
+    private static string Lang => CultureScope.SpecificLanguageTag(CultureInfo.CurrentCulture);
 
     // ---------------- Paket-Teile ----------------
 
