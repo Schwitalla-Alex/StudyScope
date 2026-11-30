@@ -63,8 +63,9 @@ public static class PiperCatalog
     public static IReadOnlyList<PiperEngineInfo> Engines { get; } = new[]
     {
         new PiperEngineInfo(EngineVersion, "win-x64",
+            // Größe und SHA-256 aus SHA256SUMS.txt des veröffentlichten Releases (30.11.2026)
             new PiperFile(EngineDownloadBase + "piper-engine-" + EngineFileVersion + "-win-x64.zip",
-                0, "", "piper-engine-" + EngineFileVersion + "-win-x64.zip"),
+                5778254, "522bad869f0f48bcb1ba1d7593d610007d001c5839023e480859e9ed8b59358f", "piper-engine-" + EngineFileVersion + "-win-x64.zip"),
             "piper_exe.exe")
     };
 

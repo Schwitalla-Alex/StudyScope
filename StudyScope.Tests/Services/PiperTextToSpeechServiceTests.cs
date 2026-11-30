@@ -335,6 +335,25 @@ public class PiperTextToSpeechServiceTests
     }
 
     [Test]
+    public async Task StaleWorkFolders_AreRemoved_RecentOnesStay()
+    {
+        var stale = Path.Combine(_root, "work", "alt");
+        var recent = Path.Combine(_root, "work", "laufend");
+        Directory.CreateDirectory(stale);
+        Directory.CreateDirectory(recent);
+        await File.WriteAllTextAsync(Path.Combine(stale, "seg_0000.wav"), "x");
+        await File.WriteAllTextAsync(Path.Combine(recent, "seg_0000.wav"), "x");
+        var old = DateTime.UtcNow - TimeSpan.FromHours(2);
+        File.SetLastWriteTimeUtc(Path.Combine(stale, "seg_0000.wav"), old);
+        Directory.SetLastWriteTimeUtc(stale, old);
+
+        PiperTextToSpeechService.CleanupStaleWork(_root, PiperTextToSpeechService.StaleWorkAge);
+
+        Assert.That(Directory.Exists(stale), Is.False, "verwaist (z. B. App während der Erzeugung geschlossen)");
+        Assert.That(Directory.Exists(recent), Is.True, "eine laufende Erzeugung bleibt unberührt");
+    }
+
+    [Test]
     public void CleanForInput_RemovesLineBreaksAndControlCharacters()
     {
         Assert.That(PiperTextToSpeechService.CleanForInput("  Eins\r\nZwei\tDrei\u0007  "), Is.EqualTo("Eins Zwei Drei"));

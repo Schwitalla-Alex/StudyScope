@@ -134,6 +134,7 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
             throw new LlmServiceException(InfraStrings.Tts_EmptyScript, ProviderName);
 
         var root = _voices.RootDirectory;
+        CleanupStaleWork(root, StaleWorkAge);
         var workName = $"work/{Guid.NewGuid():N}";
         var workDirectory = Path.Combine(root, "work", Path.GetFileName(workName));
         Directory.CreateDirectory(workDirectory);
@@ -248,6 +249,32 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
             return new LlmServiceException(InfraStrings.Piper_RuntimeFailed, ProviderName, null, $"0x{code:X8} {run.ErrorTail}".Trim());
         var text = run.ExitCode < 0 ? $"0x{code:X8}" : run.ExitCode.ToString(CultureInfo.InvariantCulture);
         return new LlmServiceException(Loc.Format(InfraStrings.Piper_Failed, ("code", text)), ProviderName, null, run.ErrorTail);
+    }
+
+    /// <summary>Ab diesem Alter gilt ein Arbeitsordner als verwaist (z. B. App während der Erzeugung geschlossen).</summary>
+    public static readonly TimeSpan StaleWorkAge = TimeSpan.FromMinutes(30);
+
+    /// <summary>
+    /// Entfernt verwaiste Arbeitsordner unter <c>work/</c>, die länger als <paramref name="maxAge"/> nicht geändert
+    /// wurden – laufende Erzeugungen schreiben laufend Dateien und bleiben unberührt.
+    /// </summary>
+    public static void CleanupStaleWork(string root, TimeSpan maxAge)
+    {
+        var work = Path.Combine(root, "work");
+        if (!Directory.Exists(work)) return;
+        var limit = DateTime.UtcNow - maxAge;
+        foreach (var dir in Directory.EnumerateDirectories(work))
+        {
+            try
+            {
+                var newest = Directory.EnumerateFiles(dir).Select(File.GetLastWriteTimeUtc)
+                    .Append(Directory.GetLastWriteTimeUtc(dir)).Max();
+                if (newest < limit)
+                    Directory.Delete(dir, recursive: true);
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
     }
 
     private static string Relative(string root, string path) => Path.GetRelativePath(root, path).Replace('\\', '/');

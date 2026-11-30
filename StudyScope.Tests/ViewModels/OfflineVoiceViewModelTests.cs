@@ -180,7 +180,7 @@ public class OfflineVoiceViewModelTests
 
         Assert.That(manager.Calls, Is.EqualTo(new[] { "engine", "de_DE-thorsten-medium" }));
         Assert.That(vm.IsError, Is.False);
-        Assert.That(vm.StatusMessage, Does.Contain("heruntergeladen und geprüft"));
+        Assert.That(vm.StatusMessage, Is.EqualTo("Programm und Stimme „Thorsten“ wurden heruntergeladen und geprüft."));
         Assert.That(vm.Voices.Single(v => v.Key == "de_DE-thorsten-medium").IsInstalled, Is.True);
         Assert.That(vm.Downloading, Is.Null);
         Assert.That(changed, Is.EqualTo(1));

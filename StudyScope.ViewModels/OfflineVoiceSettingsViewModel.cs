@@ -195,7 +195,9 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
                 await _manager.InstallVoiceAsync(plan.Voice.Key, report, token);
 
             IsError = false;
-            StatusMessage = Loc.Format(VmStrings.OfflineVoice_Done, ("item", plan.Item));
+            StatusMessage = plan.WithEngine && plan.Voice != null
+                ? Loc.Format(VmStrings.OfflineVoice_DoneBoth, ("voice", plan.Voice.Name))
+                : Loc.Format(VmStrings.OfflineVoice_Done, ("item", plan.Item));
         }
         catch (OperationCanceledException)
         {
