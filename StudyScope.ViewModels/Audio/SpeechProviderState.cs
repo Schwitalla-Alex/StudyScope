@@ -18,7 +18,12 @@ public sealed class SpeechProviderState
 
     public static string GeminiPrivacyHint => VmStrings.Speech_PrivacyHint;
 
-    public static string NoFileExportHint => VmStrings.Speech_NoFileExportHint;
+    /// <summary>
+    /// „Kein Dateiexport mit der Systemstimme“: nennt die Offline-Stimme nur, wenn sie auf diesem System angeboten wird,
+    /// sonst nur Gemini TTS.
+    /// </summary>
+    public static string NoFileExportHintFor(bool offlineVoiceAvailable) =>
+        offlineVoiceAvailable ? VmStrings.Speech_NoFileExportHintOffline : VmStrings.Speech_NoFileExportHint;
 
     private readonly IStorageService _storage;
     private readonly IReadOnlyList<ITextToSpeechService> _services;
@@ -92,6 +97,12 @@ public sealed class SpeechProviderState
 
     /// <summary>Alle Anbieter (auch nicht verfügbare – sie werden ausgegraut angezeigt).</summary>
     public IReadOnlyList<ITextToSpeechService> Services => _services;
+
+    /// <summary>Die Offline-Stimme ist registriert (nur, wenn es für dieses System ein Programm gibt).</summary>
+    public bool OffersOfflineVoice => _services.Any(s => s.Provider == SpeechProviderType.Piper);
+
+    /// <summary>Hinweis zum Dateiexport mit der Systemstimme, passend zu den angebotenen Sprachausgaben.</summary>
+    public string NoFileExportHint => NoFileExportHintFor(OffersOfflineVoice);
 
     public SpeechProviderType SelectedProvider => Settings.Provider;
     public ITextToSpeechService? CurrentService => _services.FirstOrDefault(s => s.Provider == SelectedProvider);

@@ -70,7 +70,7 @@ public sealed class BrowserSpeechService : ILiveSpeechService, IDisposable
             return SpeechAvailability.Checking();
 
         var (supported, voices) = await CheckAsync();
-        return SystemVoiceRules.Evaluate(supported, voices, OperatingSystem.IsLinux(), context.Language);
+        return SystemVoiceRules.Evaluate(supported, voices, OperatingSystem.IsLinux(), context.Language, PiperCatalog.IsSupportedOnThisPlatform);
     }
 
     public async Task<IReadOnlyList<SpeechVoice>> GetVoicesAsync(CancellationToken cancellationToken = default)

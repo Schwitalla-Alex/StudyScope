@@ -89,6 +89,38 @@ public class OfflineVoiceViewModelTests
         Assert.That(vm.AvailabilityOf(SpeechProviderType.Piper).Hint, Does.Contain("Einstellungen › Sprachausgabe"));
     }
 
+    /// <summary>
+    /// „Kein Dateiexport mit der Systemstimme“ nennt die Offline-Stimme nur, wenn sie registriert ist (Program.cs
+    /// registriert sie nur bei einem Programm für das System) – sonst nur Gemini TTS. Gilt für Audio und Video.
+    /// </summary>
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task NoFileExportHint_NamesOfflineVoice_OnlyWhenOffered(bool offered)
+    {
+        var storage = new JsonStorageService(_tempDir);
+        var voices = new PiperTextToSpeechServiceTests.FakeVoices(Path.Combine(_tempDir, "Piper"));
+        var services = offered
+            ? new ITextToSpeechService[] { new PiperTextToSpeechService(voices, new PiperTextToSpeechServiceTests.FakeRunner()), new GeminiTextToSpeechService() }
+            : new ITextToSpeechService[] { new GeminiTextToSpeechService() };
+        var state = new StudyScope.ViewModels.Audio.SpeechProviderState(storage, services);
+        var audio = new AudioViewModel(new AudioScriptService(new FakeLlmService(), _tempDir), new FakeDocuments(), storage, services, new FakePlayer());
+        await audio.LoadForProfileAsync(Profile);
+
+        Assert.That(state.OffersOfflineVoice, Is.EqualTo(offered));
+        foreach (var hint in new[] { state.NoFileExportHint, audio.NoFileExportHint })
+        {
+            Assert.That(hint, Does.Contain("Gemini TTS"));
+            Assert.That(hint.Contains("Offline-Stimme"), Is.EqualTo(offered), hint);
+        }
+    }
+
+    [Test, SetUICulture("en")]
+    public void NoFileExportHint_InEnglish()
+    {
+        Assert.That(StudyScope.ViewModels.Audio.SpeechProviderState.NoFileExportHintFor(true), Does.Contain("offline voice"));
+        Assert.That(StudyScope.ViewModels.Audio.SpeechProviderState.NoFileExportHintFor(false), Does.Not.Contain("offline"));
+    }
+
     [Test]
     public async Task Audio_Gemini_ShowsPrivacyHint_AndCosts()
     {

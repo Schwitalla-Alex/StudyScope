@@ -752,6 +752,9 @@ public partial class VideoViewModel : INotifyPropertyChanged
 
     public bool CanGenerateAudio => GenerateAudioDisabledReason == null;
 
+    /// <summary>Hinweis zum Dateiexport mit der Systemstimme (Offline-Stimme nur, wenn angeboten).</summary>
+    public string NoFileExportHint => _speech.NoFileExportHint;
+
     public string? GenerateAudioDisabledReason
     {
         get
@@ -760,7 +763,7 @@ public partial class VideoViewModel : INotifyPropertyChanged
             if (IsBusy) return VmStrings.Media_Busy;
             var service = CurrentSpeechService;
             if (service == null) return VmStrings.Media_SpeechUnavailable;
-            if (!service.SupportsFileExport || service is not IAudioFileSpeechService) return SpeechProviderState.NoFileExportHint;
+            if (!service.SupportsFileExport || service is not IAudioFileSpeechService) return NoFileExportHint;
             if (SelectedVideo!.Scenes.All(s => !s.HasNarration)) return VmStrings.Video_NoNarration;
             return SpeechProviderState.AvailabilityReason(CurrentAvailability);
         }

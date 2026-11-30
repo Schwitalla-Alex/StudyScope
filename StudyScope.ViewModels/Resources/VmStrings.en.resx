@@ -300,7 +300,8 @@
   <data name="SpeechProvider_System" xml:space="preserve"><value>System voice (free, offline)</value></data>
   <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (cloud, audio file)</value></data>
   <data name="Speech_LocalAiHint" xml:space="preserve"><value>Your local AI writes the script. To read it aloud, use the system voice (offline) or Gemini TTS (audio file, podcast with two voices).</value></data>
-  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>The system voice cannot export files – it only reads aloud directly. For an audio file (WAV), choose the offline voice or Gemini TTS.</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>The system voice cannot export files – it only reads aloud directly. For an audio file (WAV), choose Gemini TTS.</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>The system voice cannot export files – it only reads aloud directly. For an audio file (WAV), choose the offline voice or Gemini TTS.</value></data>
   <data name="Speech_NotIncluded" xml:space="preserve"><value>This text-to-speech option is not included in this version.</value></data>
   <data name="Speech_CheckFailed" xml:space="preserve"><value>Check failed: {error}</value></data>
   <data name="Speech_Checking" xml:space="preserve"><value>Text-to-speech is still being checked…</value></data>
@@ -417,9 +418,11 @@
   <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ The video from the report no longer exists (deleted or in another profile).</value></data>
   <data name="Speech_Recheck" xml:space="preserve"><value>↻ Check again</value></data>
   <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>Install {language, select, de {a German voice} en {an English voice} other {a voice for the language}} on Windows: Settings › Time &amp; language › Language &amp; region › {language, select, de {German} en {English} other {the language}} (if it is missing, “Add a language” first) › Language options › download “Text-to-speech” (Windows 11 alternatively: Time &amp; language › Speech › Manage voices › Add voices). Then restart StudyScope.</value></data>
-  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>On Linux, the built-in browser component (WebKitGTK) often does not support text-to-speech. Use the offline voice or Gemini TTS instead – they also create an audio file.</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>On Linux, the built-in browser component (WebKitGTK) often does not support text-to-speech. Use Gemini TTS instead – it also creates an audio file.</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>On Linux, the built-in browser component (WebKitGTK) often does not support text-to-speech. Use the offline voice or Gemini TTS instead – they also create an audio file.</value></data>
   <data name="Voice_NotSupported" xml:space="preserve"><value>Your system does not provide text-to-speech.</value></data>
   <data name="Voice_UseGemini" xml:space="preserve"><value>Use Gemini TTS to generate the episode as an audio file.</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>Use the offline voice or Gemini TTS to create the summary as an audio file.</value></data>
   <data name="Voice_NoneInstalled" xml:space="preserve"><value>No voice is installed.</value></data>
   <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>Ready – but no {language, select, de {German} en {English} other {matching}} voice was found; the text is read aloud with a voice for another language.</value></data>
   <data name="Voice_OnlyOnline" xml:space="preserve"><value>Ready – {count, plural, one {# {language, select, de {German} en {English} other {matching}} online voice} other {# {language, select, de {German} en {English} other {matching}} online voices}}. Online voices send the text to the vendor (Microsoft); no {language, select, de {German} en {English} other {matching}} offline voice is installed.</value></data>

@@ -23,6 +23,41 @@ public class SystemVoiceRulesTests
         Assert.That(result.Hint, Does.Contain("WebKitGTK").And.Contain("Gemini TTS"));
     }
 
+    /// <summary>
+    /// Die Offline-Stimme wird nur genannt, wenn es für das System ein Programm gibt (sonst z. B. Linux ARM: nur Gemini).
+    /// </summary>
+    [TestCase(true, true)]
+    [TestCase(true, false)]
+    [TestCase(false, true)]
+    [TestCase(false, false)]
+    public void Evaluate_NotSupported_NamesOfflineVoice_OnlyWhenAvailable(bool isLinux, bool offline)
+    {
+        var result = SystemVoiceRules.Evaluate(false, Array.Empty<SpeechVoice>(), isLinux, "de", offline);
+
+        Assert.That(result.Hint, Does.Contain("Gemini TTS"));
+        if (offline)
+            Assert.That(result.Hint, Does.Contain("Offline-Stimme"));
+        else
+            Assert.That(result.Hint, Does.Not.Contain("Offline"));
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void Evaluate_NoVoices_OnLinux_NamesOfflineVoice_OnlyWhenAvailable(bool offline)
+    {
+        var hint = SystemVoiceRules.Evaluate(true, Array.Empty<SpeechVoice>(), isLinux: true, "de", offline).Hint;
+
+        Assert.That(hint, Does.Contain("WebKitGTK"));
+        Assert.That(hint!.Contains("Offline-Stimme"), Is.EqualTo(offline));
+    }
+
+    [Test, SetUICulture("en")]
+    public void Evaluate_NotSupported_InEnglish()
+    {
+        Assert.That(SystemVoiceRules.Evaluate(false, Array.Empty<SpeechVoice>(), isLinux: true, "en", true).Hint, Does.Contain("offline voice"));
+        Assert.That(SystemVoiceRules.Evaluate(false, Array.Empty<SpeechVoice>(), isLinux: true, "en", false).Hint, Does.Not.Contain("offline"));
+    }
+
     [Test]
     public void Evaluate_NoVoices_OnWindows_ExplainsInstallation()
     {
