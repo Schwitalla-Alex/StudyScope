@@ -67,6 +67,8 @@ public class GeminiTextToSpeechService : IAudioFileSpeechService
     public string DisplayName => InfraStrings.Tts_DisplayName;
     public bool SupportsLivePlayback => false;
     public bool SupportsFileExport => true;
+    public bool SendsTextToCloud => true;
+    public bool HasCosts => true;
 
     /// <summary>Woher der Schlüssel stammt.</summary>
     public enum KeySource

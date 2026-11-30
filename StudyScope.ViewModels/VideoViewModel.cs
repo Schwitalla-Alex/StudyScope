@@ -393,6 +393,9 @@ public partial class VideoViewModel : INotifyPropertyChanged
     public SpeechAvailability CurrentAvailability => _speech.CurrentAvailability;
     public bool CanSelectProvider(SpeechProviderType provider) => _speech.CanSelectProvider(provider);
     public bool ShowPrivacyHint => _speech.ShowPrivacyHint;
+
+    /// <summary>Lokale Sprachausgabe mit Datei (Offline-Stimme): Hinweis „bleibt auf diesem Computer“.</summary>
+    public bool TextStaysLocal => _speech.TextStaysLocal;
     public IReadOnlyList<SpeechVoice> SystemVoices => _speech.SystemVoices;
     public double Rate => _speech.Settings.Rate;
 
@@ -792,6 +795,17 @@ public partial class VideoViewModel : INotifyPropertyChanged
     /// <summary>„3 von 8 Szenen · ca. 1 Min. Audio · ca. 2,9 MB (WAV) · geschätzt …“</summary>
     public string? EstimateText(bool all)
     {
+        if (SelectedVideo is { } offlineVideo && SelectedProvider == SpeechProviderType.Piper)
+        {
+            var offlineScenes = all ? offlineVideo.Scenes.Where(s => s.HasNarration).ToList() : ScenesNeedingAudio.ToList();
+            if (offlineScenes.Count == 0) return null;
+            var offlineTotal = offlineVideo.Scenes.Count(s => s.HasNarration);
+            var offlineText = offlineScenes.Count == offlineTotal
+                ? Loc.Format(VmStrings.Video_SceneCount, ("count", offlineScenes.Count))
+                : Loc.Format(VmStrings.Video_ScenesOfTotal, ("count", offlineScenes.Count), ("total", offlineTotal));
+            return Loc.Format(VmStrings.Video_EstimateScenes, ("scenes", offlineText),
+                ("estimate", MediaTexts.OfflineEstimate(offlineScenes.Sum(s => AudioScriptFormats.CountWords(s.Narration)))));
+        }
         if (SelectedVideo is not { } video || EstimateFor(all) is not { } e) return null;
         var count = all ? video.Scenes.Count(s => s.HasNarration) : ScenesNeedingAudio.Count;
         var total = video.Scenes.Count(s => s.HasNarration);
@@ -1422,6 +1436,7 @@ public partial class VideoViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(CurrentSpeechService));
         OnPropertyChanged(nameof(CurrentAvailability));
         OnPropertyChanged(nameof(ShowPrivacyHint));
+        OnPropertyChanged(nameof(TextStaysLocal));
         OnPropertyChanged(nameof(IsLocalChatAi));
         OnPropertyChanged(nameof(SystemVoices));
         OnPropertyChanged(nameof(NarratorVoice));

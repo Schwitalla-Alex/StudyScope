@@ -102,6 +102,7 @@ public sealed class PlatformServices
 
         public string DefaultInstallDirectory => Path.Combine(_root, "Programme", "StudyScope");
         public string UserDataDirectory => Path.Combine(_root, "Benutzerdaten", "StudyScope");
+        public string LocalDataDirectory => Path.Combine(_root, "Benutzerdaten", "StudyScope", "local");
         public IReadOnlyList<string> AppCacheDirectories => Array.Empty<string>();
         public string AppExecutableName => _inner.AppExecutableName;
         public string SetupExecutableName => _inner.SetupExecutableName;

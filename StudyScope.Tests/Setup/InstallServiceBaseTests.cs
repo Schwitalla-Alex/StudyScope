@@ -282,6 +282,27 @@ public class InstallServiceBaseTests
         Assert.That(Directory.Exists(_env.UserDataDirectory), Is.False);
     }
 
+    /// <summary>Offline-Stimme (Programm und Stimmen im lokalen Datenordner) nur mit „Profile und Einstellungen mitlöschen“.</summary>
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task UninstallAsync_OfflineStimme_NurMitBenutzerdaten(bool deleteUserData)
+    {
+        var voice = Path.Combine(_env.LocalDataDirectory, "Piper", "voices", "de_DE-thorsten-medium", "de_DE-thorsten-medium.onnx");
+        var other = Path.Combine(_env.LocalDataDirectory, "Andere", "bleibt.txt");
+        Directory.CreateDirectory(Path.GetDirectoryName(voice)!);
+        Directory.CreateDirectory(Path.GetDirectoryName(other)!);
+        File.WriteAllText(voice, "stimme");
+        File.WriteAllText(other, "x");
+        var service = CreateService();
+        await service.InstallAsync(Options());
+
+        Assert.That(File.Exists(voice), Is.True, "Installation fasst den lokalen Datenordner nicht an");
+        await service.UninstallAsync(new UninstallOptions { InstallDirectory = _env.InstallDirectory, DeleteUserData = deleteUserData });
+
+        Assert.That(File.Exists(voice), Is.EqualTo(!deleteUserData));
+        Assert.That(File.Exists(other), Is.True, "nur der Ordner der Offline-Stimme wird entfernt");
+    }
+
     [Test]
     public async Task UninstallAsync_MitBenutzerdaten_EntferntAuchDenSchluesselbundEintragDiesesOrdners()
     {

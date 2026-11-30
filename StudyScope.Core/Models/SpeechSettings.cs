@@ -7,7 +7,13 @@ public enum SpeechProviderType
     SystemVoice,
 
     /// <summary>Google Gemini TTS (Cloud, Audiodatei, Podcast mit zwei Stimmen).</summary>
-    GeminiTts
+    GeminiTts,
+
+    /// <summary>
+    /// Offline-Stimme mit Piper (lokal, kostenlos, Audiodatei). Programm und Stimmen lädt der Benutzer bei Bedarf in den
+    /// lokalen Datenordner (<see cref="Common.AppPaths.LocalDataDirectory"/>); siehe <see cref="PiperCatalog"/>.
+    /// </summary>
+    Piper
 }
 
 /// <summary>

@@ -1,0 +1,333 @@
+using StudyScope.Core.Common;
+using StudyScope.Core.Interfaces;
+using StudyScope.Core.Models;
+using StudyScope.Infrastructure.AI;
+using StudyScope.Infrastructure.Services;
+using StudyScope.Tests.Services;
+using StudyScope.ViewModels;
+
+namespace StudyScope.Tests.ViewModels;
+
+/// <summary>
+/// Offline-Stimme in den ViewModels: Audio-Reiter (Schätzung ohne Kosten, Hinweis „bleibt auf diesem Computer“,
+/// kein Datenschutzhinweis, Erzeugen über den echten Dienst mit Prozess-Attrappe) und Einstellungsbereich
+/// (Download nur nach Bestätigung, Programm wird mitgeladen, Fortschritt, Abbruch, Fehler, Entfernen, Laufzeit-Link).
+/// </summary>
+[TestFixture]
+public class OfflineVoiceViewModelTests
+{
+    private const string Profile = "Testprofil";
+    private string _tempDir = null!;
+
+    [SetUp]
+    public void SetUp()
+    {
+        _tempDir = Path.Combine(Path.GetTempPath(), "StudyScopeOfflineVm_" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(_tempDir);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        if (Directory.Exists(_tempDir))
+            Directory.Delete(_tempDir, recursive: true);
+    }
+
+    // ---------------- Audio-Reiter ----------------
+
+    private async Task<(AudioViewModel Vm, PiperTextToSpeechServiceTests.FakeVoices Voices)> AudioWithPiperAsync(OfflineVoiceProblem problem)
+    {
+        var storage = new JsonStorageService(_tempDir);
+        var voices = new PiperTextToSpeechServiceTests.FakeVoices(Path.Combine(_tempDir, "Piper")) { Problem = problem };
+        var piper = new PiperTextToSpeechService(voices, new PiperTextToSpeechServiceTests.FakeRunner());
+        var audioService = new AudioScriptService(new FakeLlmService(), _tempDir);
+        var vm = new AudioViewModel(audioService, new FakeDocuments(), storage, new ITextToSpeechService[] { piper, new GeminiTextToSpeechService() },
+            new FakePlayer());
+        await storage.SaveSpeechSettingsAsync(Profile, new SpeechSettings { Provider = SpeechProviderType.Piper });
+        await vm.LoadForProfileAsync(Profile);
+        await vm.GenerateAsync(new[] { new DocumentItem { FileName = "skript.txt", FilePath = "skript.txt", IsSelected = true } });
+        Assert.That(vm.IsError, Is.False, vm.StatusMessage);
+        await vm.RefreshAvailabilityAsync();
+        return (vm, voices);
+    }
+
+    [Test]
+    public async Task Audio_OfflineVoice_FreeEstimate_TextStaysLocal_NoPrivacyHint()
+    {
+        var (vm, _) = await AudioWithPiperAsync(OfflineVoiceProblem.None);
+
+        Assert.That(vm.SelectedProvider, Is.EqualTo(SpeechProviderType.Piper));
+        Assert.That(vm.AudioEstimate, Is.Null, "keine Kostenschätzung");
+        Assert.That(vm.AudioEstimateText, Does.Contain("kostenlos, ohne Internet").And.Contain("MB (WAV)"));
+        Assert.That(vm.TextStaysLocal, Is.True);
+        Assert.That(vm.ShowPrivacyHint, Is.False);
+        Assert.That(vm.CanGenerateAudio, Is.True, vm.GenerateAudioDisabledReason);
+    }
+
+    [Test]
+    public async Task Audio_OfflineVoice_GeneratesFile()
+    {
+        var (vm, _) = await AudioWithPiperAsync(OfflineVoiceProblem.None);
+
+        await vm.GenerateAudioAsync();
+
+        Assert.That(vm.IsError, Is.False, vm.StatusMessage);
+        Assert.That(vm.SelectedSummary!.AudioCreatedWith, Is.EqualTo("Piper (de_DE-thorsten-medium)"));
+        Assert.That(vm.SelectedAudioFilePath, Is.Not.Null);
+        Assert.That(vm.SelectedSummary.AudioSegmentStarts, Has.Count.EqualTo(vm.SelectedSummary.Segments.Count));
+        Assert.That(vm.UsesFilePlayback, Is.True);
+    }
+
+    [Test]
+    public async Task Audio_OfflineVoiceNotSetUp_DisabledWithReason_ProviderNotSelectable()
+    {
+        var (vm, _) = await AudioWithPiperAsync(OfflineVoiceProblem.EngineMissing);
+
+        Assert.That(vm.CanGenerateAudio, Is.False);
+        Assert.That(vm.GenerateAudioDisabledReason, Does.Contain("Noch nicht eingerichtet"));
+        Assert.That(vm.AvailabilityOf(SpeechProviderType.Piper).Status, Is.EqualTo(SpeechAvailabilityStatus.Unavailable));
+        Assert.That(vm.AvailabilityOf(SpeechProviderType.Piper).Hint, Does.Contain("Einstellungen › Sprachausgabe"));
+    }
+
+    [Test]
+    public async Task Audio_Gemini_ShowsPrivacyHint_AndCosts()
+    {
+        var storage = new JsonStorageService(_tempDir);
+        var vm = new AudioViewModel(new AudioScriptService(new FakeLlmService(), _tempDir), new FakeDocuments(), storage,
+            new ITextToSpeechService[] { new GeminiTextToSpeechService() }, new FakePlayer());
+        await storage.SaveSpeechSettingsAsync(Profile, new SpeechSettings { Provider = SpeechProviderType.GeminiTts, GeminiApiKey = "DUMMY_TEST_KEY_GEMINI" });
+        await vm.LoadForProfileAsync(Profile);
+        await vm.GenerateAsync(new[] { new DocumentItem { FileName = "skript.txt", FilePath = "skript.txt", IsSelected = true } });
+
+        Assert.That(vm.ShowPrivacyHint, Is.True);
+        Assert.That(vm.TextStaysLocal, Is.False);
+        Assert.That(vm.AudioEstimateText, Does.Contain("US-Dollar"));
+    }
+
+    [Test]
+    public void ProviderName_OfflineVoice() =>
+        Assert.That(MediaTexts.ProviderName(SpeechProviderType.Piper), Is.EqualTo("Offline-Stimme (kostenlos, lokal, Audiodatei)"));
+
+    // ---------------- Einstellungsbereich ----------------
+
+    private sealed class FakeManager : IOfflineVoiceManager
+    {
+        public bool Runtime { get; set; } = true;
+        public bool EngineInstalled { get; set; }
+        public HashSet<string> InstalledVoices { get; } = new();
+        public List<string> Calls { get; } = new();
+        public Exception? Fail { get; set; }
+        public bool WaitForCancel { get; set; }
+        public PiperEngineInfo? EngineInfo { get; set; } = new("1.8.0+d82a3ca", "win-x64",
+            new PiperFile("https://example.org/engine.zip", 6_000_000, new string('a', 64), "engine.zip"), "piper_exe.exe");
+
+        public string RootDirectory => "C:/Piper";
+        public PiperEngineInfo? Engine => EngineInfo;
+        public bool IsRuntimeAvailable => Runtime;
+        public string RuntimeDownloadUrl => VcRuntimeCheck.DownloadUrl;
+        public bool IsEngineInstalled => EngineInstalled;
+        public bool IsVoiceInstalled(string voiceKey) => InstalledVoices.Contains(voiceKey);
+        public PiperVoiceInfo? InstalledVoiceFor(string? language) =>
+            PiperCatalog.VoicesFor(language).Select(v => v.Voice).FirstOrDefault(v => InstalledVoices.Contains(v.Key));
+        public OfflineVoiceProblem ProblemFor(string? language) =>
+            !Runtime ? OfflineVoiceProblem.RuntimeMissing : !EngineInstalled ? OfflineVoiceProblem.EngineMissing
+            : InstalledVoiceFor(language) == null ? OfflineVoiceProblem.VoiceMissing : OfflineVoiceProblem.None;
+        public string EngineExecutablePath => "C:/Piper/piper_exe.exe";
+        public string EspeakDataPath => "C:/Piper/espeak-ng-data";
+        public string VoiceModelPath(PiperVoiceInfo voice) => "C:/Piper/" + voice.Key;
+
+        public async Task InstallEngineAsync(IProgress<OfflineDownloadProgress>? progress = null, CancellationToken cancellationToken = default)
+        {
+            Calls.Add("engine");
+            if (WaitForCancel) await Task.Delay(Timeout.Infinite, cancellationToken);
+            if (Fail != null) throw Fail;
+            progress?.Report(new OfflineDownloadProgress(3_000_000, 6_000_000));
+            EngineInstalled = true;
+        }
+
+        public Task InstallVoiceAsync(string voiceKey, IProgress<OfflineDownloadProgress>? progress = null, CancellationToken cancellationToken = default)
+        {
+            Calls.Add(voiceKey);
+            InstalledVoices.Add(voiceKey);
+            return Task.CompletedTask;
+        }
+
+        public void RemoveVoice(string voiceKey) { Calls.Add("remove " + voiceKey); InstalledVoices.Remove(voiceKey); }
+        public void RemoveEngine() { Calls.Add("remove engine"); EngineInstalled = false; }
+        public event Action? Changed { add { } remove { } }
+    }
+
+    private sealed class FakeLinks : IExternalLinkOpener
+    {
+        public List<string> Opened { get; } = new();
+        public bool OpenUrl(string url) { Opened.Add(url); return true; }
+    }
+
+    [Test]
+    public async Task Settings_DownloadOnlyAfterConfirmation_ProgramComesAlong()
+    {
+        var manager = new FakeManager();
+        var vm = new OfflineVoiceSettingsViewModel(manager);
+        var changed = 0;
+        vm.Changed += () => changed++;
+
+        vm.AskDownload("de_DE-thorsten-medium");
+        Assert.That(manager.Calls, Is.Empty, "erst nach Bestätigung");
+        Assert.That(vm.ConfirmText, Does.Contain("Programm und Stimme „Thorsten“").And.Contain("GitHub und Hugging Face")
+            .And.Contain("keine Texte ins Netz"));
+
+        await vm.ConfirmDownloadAsync();
+
+        Assert.That(manager.Calls, Is.EqualTo(new[] { "engine", "de_DE-thorsten-medium" }));
+        Assert.That(vm.IsError, Is.False);
+        Assert.That(vm.StatusMessage, Is.EqualTo("Programm und Stimme „Thorsten“ wurden heruntergeladen und geprüft."));
+        Assert.That(vm.Voices.Single(v => v.Key == "de_DE-thorsten-medium").IsInstalled, Is.True);
+        Assert.That(vm.Downloading, Is.Null);
+        Assert.That(changed, Is.EqualTo(1));
+    }
+
+    [Test]
+    public async Task Settings_VoiceWithInstalledProgram_OnlyVoice()
+    {
+        var manager = new FakeManager { EngineInstalled = true };
+        var vm = new OfflineVoiceSettingsViewModel(manager);
+
+        vm.AskDownload("en_US-joe-medium");
+        Assert.That(vm.ConfirmText, Does.StartWith("Stimme „Joe“").And.Contain("Hugging Face"));
+        await vm.ConfirmDownloadAsync();
+
+        Assert.That(manager.Calls, Is.EqualTo(new[] { "en_US-joe-medium" }));
+    }
+
+    [Test]
+    public async Task Settings_CancelConfirmation_DownloadsNothing()
+    {
+        var manager = new FakeManager();
+        var vm = new OfflineVoiceSettingsViewModel(manager);
+
+        vm.AskDownload(OfflineVoiceSettingsViewModel.EngineKey);
+        vm.CancelConfirmation();
+        await vm.ConfirmDownloadAsync();
+
+        Assert.That(manager.Calls, Is.Empty);
+    }
+
+    [Test]
+    public async Task Settings_CancelRunningDownload()
+    {
+        var manager = new FakeManager { WaitForCancel = true };
+        var vm = new OfflineVoiceSettingsViewModel(manager);
+        vm.AskDownload(OfflineVoiceSettingsViewModel.EngineKey);
+
+        var running = vm.ConfirmDownloadAsync();
+        Assert.That(vm.Downloading, Is.EqualTo(OfflineVoiceSettingsViewModel.EngineKey));
+        Assert.That(vm.IsBusy, Is.True);
+        Assert.That(vm.CanDownload("de_DE-thorsten-medium"), Is.False, "nur ein Download gleichzeitig");
+        vm.CancelDownload();
+        await running;
+
+        Assert.That(vm.StatusMessage, Does.Contain("abgebrochen"));
+        Assert.That(vm.IsError, Is.False);
+        Assert.That(vm.IsEngineInstalled, Is.False);
+        Assert.That(vm.IsBusy, Is.False);
+    }
+
+    [Test]
+    public async Task Settings_DownloadError_ShowsMessageAndDetail()
+    {
+        var manager = new FakeManager { Fail = new OfflineVoiceException("Der Download ist fehlgeschlagen (HTTP 503).", "https://example.org/engine.zip: 503") };
+        var vm = new OfflineVoiceSettingsViewModel(manager);
+        vm.AskDownload(OfflineVoiceSettingsViewModel.EngineKey);
+
+        await vm.ConfirmDownloadAsync();
+
+        Assert.That(vm.IsError, Is.True);
+        Assert.That(vm.StatusMessage, Does.Contain("HTTP 503"));
+        Assert.That(vm.StatusDetail, Does.Contain("engine.zip"));
+    }
+
+    [Test]
+    public void Settings_RemoveOnlyAfterConfirmation()
+    {
+        var manager = new FakeManager { EngineInstalled = true };
+        manager.InstalledVoices.Add("de_DE-thorsten-medium");
+        var vm = new OfflineVoiceSettingsViewModel(manager);
+
+        vm.AskRemove("de_DE-thorsten-medium");
+        Assert.That(manager.Calls, Is.Empty);
+        vm.ConfirmRemove();
+
+        Assert.That(manager.Calls, Is.EqualTo(new[] { "remove de_DE-thorsten-medium" }));
+        Assert.That(vm.StatusMessage, Does.Contain("Stimme „Thorsten“ wurde entfernt"));
+    }
+
+    [Test]
+    public void Settings_RuntimeMissing_LinkToOfficialInstaller()
+    {
+        var links = new FakeLinks();
+        var vm = new OfflineVoiceSettingsViewModel(new FakeManager { Runtime = false }, links);
+
+        Assert.That(vm.IsRuntimeAvailable, Is.False);
+        vm.OpenRuntimeDownload();
+
+        Assert.That(links.Opened, Is.EqualTo(new[] { "https://aka.ms/vc14/vc_redist.x64.exe" }));
+    }
+
+    [Test]
+    public void Settings_BlockedWithoutPlatformOrPublishedProgram()
+    {
+        var none = new OfflineVoiceSettingsViewModel(new FakeManager { EngineInfo = null });
+        Assert.That(none.BlockingHint, Does.Contain("Windows (64 Bit)"));
+        Assert.That(none.CanDownload("de_DE-thorsten-medium"), Is.False);
+
+        var unpublished = new OfflineVoiceSettingsViewModel(new FakeManager
+        {
+            EngineInfo = new PiperEngineInfo("1.8.0+d82a3ca", "win-x64", new PiperFile("https://example.org/engine.zip", 0, "", "engine.zip"), "piper_exe.exe")
+        });
+        Assert.That(unpublished.BlockingHint, Does.Contain("noch nicht hinterlegt"));
+        Assert.That(unpublished.CanDownload(OfflineVoiceSettingsViewModel.EngineKey), Is.False);
+        Assert.That(unpublished.CanDownload("de_DE-thorsten-medium"), Is.False);
+
+        // Programm schon vorhanden: Stimmen lassen sich trotzdem laden
+        var installed = new OfflineVoiceSettingsViewModel(new FakeManager
+        {
+            EngineInstalled = true,
+            EngineInfo = new PiperEngineInfo("1.8.0+d82a3ca", "win-x64", new PiperFile("https://example.org/engine.zip", 0, "", "engine.zip"), "piper_exe.exe")
+        });
+        Assert.That(installed.BlockingHint, Is.Null);
+        Assert.That(installed.CanDownload("de_DE-thorsten-medium"), Is.True);
+    }
+
+    [Test]
+    public void Settings_ListsCatalogVoicesWithLicense()
+    {
+        var vm = new OfflineVoiceSettingsViewModel(new FakeManager());
+
+        Assert.That(vm.Voices.Select(v => (v.Key, v.LanguageName, v.GenderText, v.License)), Is.EqualTo(new[]
+        {
+            ("de_DE-thorsten-medium", "Deutsch", "männlich", "CC0"),
+            ("en_US-joe-medium", "English", "männlich", "CC0")
+        }));
+        Assert.That(vm.Voices.All(v => v.SizeText.StartsWith("ca. 63")), Is.True);
+    }
+
+    // ---------------- Hilfsklassen ----------------
+
+    private sealed class FakeDocuments : IDocumentService
+    {
+        public Task<int> GetChunkCountAsync(string filePath) => Task.FromResult(2);
+        public Task<List<string>> ExtractChunksAsync(string filePath, int maxWordsPerChunk = 250) =>
+            Task.FromResult(new List<string> { "Die Zelle ist die kleinste Einheit des Lebens.", "Mitochondrien erzeugen Energie." });
+    }
+
+    private sealed class FakePlayer : IAudioFilePlayer
+    {
+        public bool IsReady => true;
+        public Task PlayAsync(string filePath, double startSeconds, double rate) => Task.CompletedTask;
+        public Task PauseAsync() => Task.CompletedTask;
+        public Task ResumeAsync() => Task.CompletedTask;
+        public Task StopAsync() => Task.CompletedTask;
+        public Task SetRateAsync(double rate) => Task.CompletedTask;
+        public event Action<double, bool>? PositionChanged { add { } remove { } }
+    }
+}

@@ -17,6 +17,8 @@ public sealed class WindowsPathProvider : IPathProvider
 
     public string UserDataDirectory => AppPaths.UserDataDirectory;
 
+    public string LocalDataDirectory => AppPaths.LocalDataDirectory;
+
     /// <summary>
     /// Leer: Photino legt die WebView2-Daten in %LOCALAPPDATA%\Photino ab – ein Ordner, den sich alle
     /// Photino-Anwendungen teilen. Er wird deshalb bewusst nicht gelöscht.

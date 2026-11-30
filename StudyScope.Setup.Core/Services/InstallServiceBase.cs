@@ -348,6 +348,9 @@ public abstract class InstallServiceBase : IInstallService
         {
             progress?.Report(new InstallProgress(92, SetupCoreStrings.Progress_RemovingUserData));
             TryDeleteDirectory(Paths.UserDataDirectory);
+            // Offline-Stimme (Programm und Stimmen, wiederherstellbar per Download); übrige lokale Daten bleiben
+            TryDeleteDirectory(Path.Combine(Paths.LocalDataDirectory, "Piper"));
+            TryDeleteEmptyDirectory(Paths.LocalDataDirectory);
             KeyringEntryKept = !RemoveStoredSecrets(Paths.UserDataDirectory);
         }
 

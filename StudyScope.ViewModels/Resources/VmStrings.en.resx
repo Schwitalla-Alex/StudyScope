@@ -467,4 +467,29 @@
   <data name="KeyProtection_Locked" xml:space="preserve"><value>The saved key is in the locked keyring. It is kept and will be unlocked when you save or test the connection.</value></data>
   <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ The keyring stayed locked – the saved key isn't available. Please unlock it when StudyScope asks.</value></data>
   <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 Waiting for the keyring to be unlocked … Please confirm in the keyring window.</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>Offline voice (free, local, audio file)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} of audio · approx. {size} MB (WAV) · free, no internet</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Program (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Program and voice "{voice}"</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Voice "{voice}"</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>Downloaded</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Not downloaded</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>female</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>male</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>approx. {size} MB</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>Download {item}? Approx. {size} MB from {source}. No text leaves your computer – only the files are fetched. Each file is verified against its checksum.</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (StudyScope release)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub and Hugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {percent}% of {size} MB</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>{item} was downloaded and verified.</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>Download cancelled – incomplete files were removed.</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>{item} was removed.</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>{item} could not be removed completely (file in use?). Finish running generations and try again.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>The offline voice is currently available for Windows (64-bit); Linux will follow.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>The offline voice needs the Microsoft Visual C++ runtime (x64), which is missing. StudyScope does not ship it – install it with Microsoft's official installer, then check again.</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>The offline voice program is not available for this version of StudyScope yet.</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>The address could not be opened: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>The program is only needed together with the voices; remove it if you no longer use the offline voice.</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>The program and the voice "{voice}" were downloaded and verified.</value></data>
 </root>

@@ -13,6 +13,7 @@ public sealed class SetupTestEnvironment : IDisposable
 
     public string InstallDirectory => Path.Combine(Root, "Programme", "StudyScope");
     public string UserDataDirectory => Path.Combine(Root, "Benutzerdaten", "StudyScope");
+    public string LocalDataDirectory => Path.Combine(Root, "Lokal", "StudyScope");
     public string CacheDirectory => Path.Combine(Root, "Cache", "StudyScope.UI");
     public string SetupExecutable => Path.Combine(Root, "Download", "StudyScope.Setup.exe");
 
@@ -41,6 +42,7 @@ public sealed class FakePathProvider : IPathProvider
 
     public string DefaultInstallDirectory => _env.InstallDirectory;
     public string UserDataDirectory => _env.UserDataDirectory;
+    public string LocalDataDirectory => _env.LocalDataDirectory;
     public IReadOnlyList<string> AppCacheDirectories => new[] { _env.CacheDirectory };
     public string AppExecutableName => "StudyScope.UI.exe";
     public string SetupExecutableName => "StudyScope.Setup.exe";

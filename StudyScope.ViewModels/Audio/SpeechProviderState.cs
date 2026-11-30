@@ -102,7 +102,11 @@ public sealed class SpeechProviderState
     /// <summary>Chat-KI des Profils ist lokal (Ollama/LM Studio).</summary>
     public bool IsLocalChatAi => ChatConfig?.SelectedProvider is AiProviderType.OllamaLocal or AiProviderType.LmStudioLocal;
 
-    public bool ShowPrivacyHint => SelectedProvider == SpeechProviderType.GeminiTts;
+    /// <summary>Datenschutzhinweis nur, wenn die gewählte Sprachausgabe den Text an einen Cloud-Dienst schickt.</summary>
+    public bool ShowPrivacyHint => CurrentService?.SendsTextToCloud == true;
+
+    /// <summary>Die gewählte Sprachausgabe arbeitet lokal und erzeugt eine Datei (Offline-Stimme): Text bleibt auf dem Gerät.</summary>
+    public bool TextStaysLocal => CurrentService is { SendsTextToCloud: false, SupportsFileExport: true };
 
     /// <summary>Lädt Einstellungen der Sprachausgabe, Chat-KI und Ergebnissprache des Profils.</summary>
     public async Task LoadAsync(string profileName, string? outputSetting = null)

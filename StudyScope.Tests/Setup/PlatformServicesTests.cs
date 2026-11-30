@@ -250,6 +250,7 @@ public class LinuxServicesTests
         public FakePathProviderLinux(SetupTestEnvironment env) => _env = env;
         public string DefaultInstallDirectory => _env.InstallDirectory;
         public string UserDataDirectory => _env.UserDataDirectory;
+        public string LocalDataDirectory => _env.LocalDataDirectory;
         public IReadOnlyList<string> AppCacheDirectories => Array.Empty<string>();
         public string AppExecutableName => "StudyScope.UI";
         public string SetupExecutableName => "StudyScope.Setup";

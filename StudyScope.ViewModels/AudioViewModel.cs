@@ -261,6 +261,9 @@ public partial class AudioViewModel : INotifyPropertyChanged
 
     public bool ShowPrivacyHint => _speech.ShowPrivacyHint;
 
+    /// <summary>Lokale Sprachausgabe mit Datei (Offline-Stimme): Hinweis „bleibt auf diesem Computer“ statt „wird an Google gesendet“.</summary>
+    public bool TextStaysLocal => _speech.TextStaysLocal;
+
     /// <summary>Stimmen der Systemstimme (Stimmen der Vorlesesprache und Offline-Stimmen zuerst).</summary>
     public IReadOnlyList<SpeechVoice> SystemVoices => _speech.SystemVoices;
 
@@ -684,7 +687,10 @@ public partial class AudioViewModel : INotifyPropertyChanged
     {
         get
         {
-            return AudioEstimate is { } e ? MediaTexts.GeminiEstimate(e) : null;
+            if (AudioEstimate is { } e) return MediaTexts.GeminiEstimate(e);
+            return SelectedSummary is { } summary && SelectedProvider == SpeechProviderType.Piper
+                ? MediaTexts.OfflineEstimate(summary.WordCount)
+                : null;
         }
     }
 
@@ -1170,6 +1176,7 @@ public partial class AudioViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(CurrentSpeechService));
         OnPropertyChanged(nameof(CurrentAvailability));
         OnPropertyChanged(nameof(ShowPrivacyHint));
+        OnPropertyChanged(nameof(TextStaysLocal));
         OnPropertyChanged(nameof(IsLocalChatAi));
         OnPropertyChanged(nameof(Rate));
         OnPropertyChanged(nameof(VoiceAssignmentHint));

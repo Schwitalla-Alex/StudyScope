@@ -44,6 +44,7 @@ public static class MediaTexts
     public static string ProviderName(SpeechProviderType provider) => provider switch
     {
         SpeechProviderType.GeminiTts => VmStrings.SpeechProvider_Gemini,
+        SpeechProviderType.Piper => VmStrings.SpeechProvider_Piper,
         _ => VmStrings.SpeechProvider_System
     };
 
@@ -68,6 +69,18 @@ public static class MediaTexts
             ("minutes", Minutes(estimate.Seconds / 60)),
             ("size", MegabyteNumber(estimate.Megabytes)),
             ("usd", Usd(estimate.Usd)));
+
+    /// <summary>Offline-Stimme (Piper, 22.050 Hz, 16 Bit mono): Dauer nach Wortzahl und Größe der WAV-Datei, ohne Kosten.</summary>
+    public static string OfflineEstimate(int words)
+    {
+        var seconds = Math.Max(1, words) / AudioScriptFormats.WordsPerMinute * 60;
+        return Loc.Format(VmStrings.Media_OfflineEstimate,
+            ("minutes", Minutes(seconds / 60)),
+            ("size", MegabyteNumber(seconds * OfflineWavBytesPerSecond / 1_000_000.0)));
+    }
+
+    /// <summary>WAV der Offline-Stimme: 22.050 Hz, 16 Bit, mono.</summary>
+    public const double OfflineWavBytesPerSecond = 22050 * 2;
 
     /// <summary>Exportdauer: „unter 1 Min.“ bzw. „ca. 3 Min.“ (aufgerundet, wie <c>Mp4ExportEstimate.ExportTimeText</c>).</summary>
     public static string ExportTime(double seconds) => MediaFormat.MinutesRoundedUp(seconds);

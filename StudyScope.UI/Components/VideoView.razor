@@ -279,7 +279,7 @@
                                     {
                                         <span class="vd-meta" style="color: var(--ss-link); font-weight: 600;">@(VdVm.IsPaused ? UiStrings.Audio_PausedBadge : UiStrings.Video_Running)</span>
                                     }
-                                    @if (VdVm.SelectedProvider == SpeechProviderType.GeminiTts && scene.HasNarration)
+                                    @if (VdVm.CurrentSpeechService is { SupportsFileExport: true } && scene.HasNarration)
                                     {
                                         <span class="vd-meta" title="@UiStrings.Video_SceneAudioTitle">@(scene.NeedsAudio ? (scene.HasAudio ? UiStrings.Video_SceneAudioOutdated : UiStrings.Video_SceneNoAudio) : UiStrings.Video_SceneAudioCurrent)</span>
                                     }
@@ -629,7 +629,7 @@
                     <button type="button" class="vd-provider @(VdVm.SelectedProvider == provider ? "active" : "")" disabled="@(!selectable)"
                             title="@(selectable ? MediaTexts.ProviderName(provider) : Loc.Format(UiStrings.Speech_NotAvailableTitle, ("message", availability.Message), ("hint", availability.Hint ?? "")))"
                             @onclick="() => VdVm.SetProviderAsync(provider)">
-                        <span style="font-size: 16px;">@(provider == SpeechProviderType.SystemVoice ? "🖥️" : "☁️")</span>
+                        <span style="font-size: 16px;">@(provider switch { SpeechProviderType.SystemVoice => "🖥️", SpeechProviderType.Piper => "💻", _ => "☁️" })</span>
                         <span>
                             <b>@MediaTexts.ProviderName(provider)</b>
                             <span class="vd-avail @css">@icon @availability.Message</span>
@@ -643,6 +643,10 @@
             @if (!string.IsNullOrWhiteSpace(current.Hint))
             {
                 <div class="vd-note @(current.Status == SpeechAvailabilityStatus.Unavailable ? "warn" : "info")">💡 @current.Hint</div>
+            }
+            @if (VdVm.SpeechServices.Any(s => s.Provider == SpeechProviderType.Piper) && VdVm.AvailabilityOf(SpeechProviderType.Piper).Status == SpeechAvailabilityStatus.Unavailable)
+            {
+                <button type="button" class="vd-link" style="margin-top: 6px;" @onclick="() => OnOpenSpeechSettings.InvokeAsync()">@UiStrings.Speech_SetupOffline</button>
             }
             @if (VdVm.AvailabilityOf(SpeechProviderType.GeminiTts).Status == SpeechAvailabilityStatus.Unavailable)
             {
@@ -675,6 +679,17 @@
                         @(VdVm.IsTestingConnection ? UiStrings.Speech_Testing : UiStrings.Speech_Test)
                     </button>
                     <button type="button" class="vd-btn" style="background: var(--ss-secondary);" title="@UiStrings.Speech_SettingsTitle" @onclick="() => OnOpenSpeechSettings.InvokeAsync()">@UiStrings.Speech_Settings</button>
+                </div>
+            }
+            else if (VdVm.SelectedProvider == SpeechProviderType.Piper)
+            {
+                <div class="vd-note info">@UiStrings.Video_PiperNote</div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+                    <button type="button" class="vd-btn" style="background: var(--ss-info);" disabled="@(!VdVm.CurrentAvailability.IsAvailable || VdVm.IsTestingConnection)"
+                            title="@UiStrings.Offline_TestTitle" @onclick="VdVm.TestSpeechConnectionAsync">
+                        @(VdVm.IsTestingConnection ? UiStrings.Speech_Testing : UiStrings.Offline_Test)
+                    </button>
+                    <button type="button" class="vd-btn" style="background: var(--ss-secondary);" title="@UiStrings.Speech_ManageOfflineTitle" @onclick="() => OnOpenSpeechSettings.InvokeAsync()">@UiStrings.Speech_ManageOffline</button>
                 </div>
             }
 
@@ -749,7 +764,7 @@
                             {
                                 <div class="vd-meta" style="margin-top: 3px; font-size: 12px;">@UiStrings.Video_OnlyAssemble</div>
                             }
-                            <div class="vd-meta" style="margin-top: 3px;">@UiStrings.Video_SentToGoogle</div>
+                            <div class="vd-meta" style="margin-top: 3px;">@(VdVm.TextStaysLocal ? UiStrings.Video_StaysLocal : UiStrings.Video_SentToGoogle)</div>
                             <div style="display: flex; gap: 6px; margin-top: 8px;">
                                 <button type="button" class="vd-btn" style="background: var(--ss-success);" @onclick="GenerateAudioAsync">@UiStrings.Common_GenerateNow</button>
                                 <button type="button" class="vd-link" @onclick="() => confirmGenerateAudio = false">@UiStrings.Common_Cancel</button>

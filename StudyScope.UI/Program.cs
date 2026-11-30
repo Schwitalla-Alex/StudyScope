@@ -82,9 +82,12 @@ class Program
         appBuilder.Services.AddSingleton<ExportSettingsViewModel>(sp => new ExportSettingsViewModel(
             sp.GetRequiredService<IStorageService>(), sp.GetRequiredService<IFfmpegService>()));
 
-        // Sprachausgabe: Systemstimme (Web Speech API der WebView) und Gemini TTS, im Reiter „Audio“ je Profil wählbar
+        // Sprachausgabe: Systemstimme (Web Speech API der WebView), Offline-Stimme (Piper als eigener Prozess, Programm und
+        // Stimmen auf Wunsch im lokalen Datenordner) und Gemini TTS, im Reiter „Audio“/„Video“ je Profil wählbar
         appBuilder.Services.AddSingleton<BrowserSpeechService>();
+        appBuilder.Services.AddSingleton<IOfflineVoiceManager>(_ => new PiperVoiceManager());
         appBuilder.Services.AddSingleton<ITextToSpeechService>(sp => sp.GetRequiredService<BrowserSpeechService>());
+        appBuilder.Services.AddSingleton<ITextToSpeechService>(sp => new PiperTextToSpeechService(sp.GetRequiredService<IOfflineVoiceManager>()));
         appBuilder.Services.AddSingleton<ITextToSpeechService>(_ => new GeminiTextToSpeechService());
         appBuilder.Services.AddSingleton<BrowserAudioPlayer>();
         appBuilder.Services.AddSingleton<IAudioFilePlayer>(sp => sp.GetRequiredService<BrowserAudioPlayer>());
@@ -139,6 +142,10 @@ class Program
             transcoder: sp.GetService<IAudioTranscoder>(),
             mp4: sp.GetService<IVideoMp4Exporter>(),
             outputLanguage: sp.GetRequiredService<IOutputLanguageProvider>()) { KeyAccess = sp.GetRequiredService<IKeyAccess>() });
+        appBuilder.Services.AddSingleton<OfflineVoiceSettingsViewModel>(sp => new OfflineVoiceSettingsViewModel(
+            sp.GetRequiredService<IOfflineVoiceManager>(),
+            sp.GetRequiredService<IExternalLinkOpener>(),
+            sp.GetServices<ITextToSpeechService>()));
         appBuilder.Services.AddSingleton<SpeechSettingsViewModel>(sp => new SpeechSettingsViewModel(
             sp.GetRequiredService<IStorageService>(),
             sp.GetServices<ITextToSpeechService>(),
