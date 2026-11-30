@@ -5,21 +5,32 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 <!-- Der Abschnitt einer Version beginnt mit „## [x.y.z]“ und reicht bis zum nächsten „## [“.
      Der Release-Workflow übernimmt genau diesen Abschnitt als Text des GitHub-Releases. -->
 
-## [Unveröffentlicht]
+## [1.4.0] – 2026-11-30
+
+StudyScope schützt Ihre API-Schlüssel jetzt auch unter Linux – über den Schlüsselbund Ihres Linux-Kontos – und druckt unter Linux sauber.
 
 ### Sicherheit
-- **API-Schlüssel unter Linux im Schlüsselbund geschützt:** Unter Linux speichert StudyScope die Schlüssel für KI-Anbieter, Gemini TTS und Tavily jetzt verschlüsselt; den Schlüssel dazu verwahrt der Schlüsselbund Ihres Linux-Kontos (GNOME-Schlüsselbund, KWallet o. Ä.). Bisher waren sie unter Linux nur verschleiert. Vorhandene Schlüssel werden beim Start neu geschützt, sobald der Schlüsselbund ohne Rückfrage bereitsteht – mit Sicherung `Backup\keys-1.2-<Datum>.zip`, die nach 30 Tagen gelöscht wird.
+- **API-Schlüssel unter Linux im Schlüsselbund geschützt:** Unter Linux speichert StudyScope die Schlüssel für KI-Anbieter, Gemini TTS und Tavily jetzt verschlüsselt; den Schlüssel dazu verwahrt der Schlüsselbund Ihres Linux-Kontos (GNOME-Schlüsselbund, KWallet o. Ä.). Bisher waren sie unter Linux nur verschleiert. Vorhandene Schlüssel werden beim Start neu geschützt, sobald der Schlüsselbund ohne Rückfrage bereitsteht – mit Sicherung `~/.config/StudyScope/Backup/keys-1.2-<Datum>.zip`, die nach 30 Tagen gelöscht wird. „1.2“ im Dateinamen steht für das bisherige Schlüsselformat (aus 1.2), nicht für die App-Version – die Sicherung heißt auch beim Update von 1.3.0 so.
   - Beim Start fragt StudyScope nie nach dem Entsperren. Ist der Schlüsselbund gesperrt, bleiben die Schlüssel erhalten und die Einstellungen sagen das; entsperrt wird erst, wenn Sie speichern, eine Frage stellen bzw. etwas erzeugen oder die Verbindung testen.
-  - Während StudyScope auf das Entsperren wartet, steht oben „Warte auf Entsperren des Schlüsselbunds …“ mit „Abbrechen“.
+  - Während StudyScope auf das Entsperren wartet, steht oben „Warte auf Entsperren des Schlüsselbunds …“. Abbrechen können Sie im Entsperr-Fenster des Schlüsselbunds; ohne Eingabe gibt StudyScope nach 2 Minuten auf. Erscheint kein Entsperr-Fenster, bricht „Abbrechen“ in der Anzeige das Warten ab.
   - Bleibt der Schlüsselbund beim Speichern gesperrt, wird ein neuer Schlüssel nicht gespeichert – mit klarer Meldung, nie schwächer geschützt. Die übrigen Einstellungen werden gespeichert.
   - Ohne Schlüsselbund-Dienst oder ohne Standard-Schlüsselbund bleibt es beim bisherigen Verfahren; die Einstellungen nennen den Grund.
-  - Zurück auf 1.3.0: Dort sind die neu geschützten Schlüssel nicht lesbar und müssen neu eingetragen werden.
-  - Deinstallation mit „Profile und Einstellungen mitlöschen“ entfernt auch den Eintrag im Schlüsselbund.
+  - Deinstallation mit „Profile und Einstellungen mitlöschen“ entfernt auch den Eintrag im Schlüsselbund. Ist der Schlüsselbund dabei gesperrt, bleibt der Eintrag stehen; das Setup weist darauf hin.
 
 ### Behoben
-- **Drucken unter Linux:** Mindmap und Karteikarten druckten unter Linux eine große graue Fläche mit, die Mindmap zusätzlich eine leere zweite Seite; die Folien der Präsentation liefen ohne Seitenumbruch ineinander. Jetzt druckt jede Ansicht nur ihren Inhalt, eine Folie je Seite. Unter Windows bleibt der Druck unverändert.
+- **Drucken unter Linux:** Mindmap und Karteikarten druckten unter Linux eine große graue Fläche mit, die Mindmap zusätzlich eine leere zweite Seite; die Folien der Präsentation liefen ohne Seitenumbruch ineinander. Jetzt drucken Mindmap, Präsentation, Datentabelle und Karteikarten nur ihren Inhalt, eine Folie je Seite. Unter Windows bleibt der Druck unverändert.
 - **Einstellungen:** Die Reiter brachen bei manchen Zoomstufen unsauber um; jetzt brechen sie bei Bedarf ordentlich in eine weitere Zeile um.
 - **Statusleiste:** Bleibt auch im schmalen Fenster oder bei großem Zoom einzeilig – weniger wichtige Angaben (Textstellen, Dokumentzahl) treten dann zurück, KI-Modell und Profil werden gekürzt und stehen vollständig im Tooltip.
+
+### Bekannte Einschränkung
+- **Drucken im Querformat unter Linux:** Wählt man im Druckdialog unter Linux „Querformat“, druckt die Linux-Anzeigekomponente (WebKitGTK) leere Seiten. Die README nennt das; bitte unter Linux im Hochformat drucken – alle Ansichten passen darauf.
+
+### Intern
+- Die Art eines KI-Auftrags, die Websuche im Chat und die Ergebnissprache werden der KI-Anbindung jetzt als eigene Angaben übergeben statt im Text der Anfrage; was an die KI geht, bleibt bis auf eine entfallene interne Markierung im Web-Chat gleich. Ein ungenutztes Paket wurde entfernt.
+
+### Hinweis zum Update
+- Profile, Dokumente, Inhalte und Einstellungen bleiben erhalten. Unter Windows einfach das neue Setup über die bestehende Installation ausführen, unter Linux das neue Paket wie gewohnt installieren.
+- **Zurück auf 1.3.0:** Unter Windows ohne Einschränkung. Unter Linux kann 1.3.0 die über den Schlüsselbund geschützten Schlüssel nicht lesen – die Einstellungen sagen „Bitte tragen Sie ihn neu ein“, der gespeicherte Wert bleibt erhalten. Tragen Sie die Schlüssel dort neu ein oder kopieren Sie innerhalb von 30 Tagen `config.json` und den Ordner `Profiles` aus der Sicherung `~/.config/StudyScope/Backup/keys-1.2-<Datum>.zip` nach `~/.config/StudyScope/` zurück; was Sie seit dem Update an Einstellungen und Dokumentlisten geändert haben, geht dabei verloren.
 
 ## [1.3.0] – 2026-11-27
 
