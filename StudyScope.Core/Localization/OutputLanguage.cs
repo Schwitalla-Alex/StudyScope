@@ -115,25 +115,13 @@ public static partial class OutputLanguage
 
     private static string? Neutral(string cultureName) => TryGetCulture(cultureName)?.TwoLetterISOLanguageName;
 
-    /// <summary>Deutscher Name der Sprache („Englisch“), unabhängig von der Oberflächensprache.</summary>
-    private static string GermanName(CultureInfo culture)
-    {
-        // .NET liefert DisplayName in der Sprache der Installation; für den Prompt braucht es verlässlich Deutsch
-        return culture.TwoLetterISOLanguageName switch
-        {
-            "de" => "Deutsch",
-            "en" => "Englisch",
-            "fr" => "Französisch",
-            "es" => "Spanisch",
-            "it" => "Italienisch",
-            "pt" => "Portugiesisch",
-            "nl" => "Niederländisch",
-            "pl" => "Polnisch",
-            "tr" => "Türkisch",
-            "ar" => "Arabisch",
-            _ => culture.EnglishName
-        };
-    }
+    /// <summary>
+    /// Deutscher Name der Sprache („Englisch“), unabhängig von der Oberflächensprache – aus
+    /// <c>Languages/&lt;sprache&gt;/language.txt</c> (<c>german = …</c>), sonst der englische Name von .NET.
+    /// .NET liefert <c>DisplayName</c> in der Sprache der Installation; für den Prompt braucht es verlässlich Deutsch.
+    /// </summary>
+    private static string GermanName(CultureInfo culture) =>
+        LanguageData.Info(culture.TwoLetterISOLanguageName, "german") ?? culture.EnglishName;
 
     private static CultureInfo? TryGetCulture(string name)
     {

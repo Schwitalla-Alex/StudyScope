@@ -7,8 +7,11 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Verbessert
+- **Datentabellen sortieren mehr Datumsangaben richtig:** Monatsnamen weiterer Sprachen (z. B. „14 juillet 1789“, „14 lipca 1789“) und englische Angaben wie „19th century“ oder „c. 1800“ werden als Datum erkannt; französisch formatierte Zahlen mit schmalem Leerzeichen („1 234,5“) als Zahl.
+
 ### Intern
-- **Vorbereitung weiterer Sprachen:** Fehlt in einer künftigen Sprache eine Übersetzung, zeigt StudyScope den englischen Text statt des deutschen (auch im Installationsprogramm und in Exporten); die Mehrzahl bleibt dabei richtig. Für Übersetzer listet ein Bericht die noch fehlenden Texte auf. Für Deutsch und Englisch ändert sich nichts.
+- **Vorbereitung weiterer Sprachen:** Fehlt in einer künftigen Sprache eine Übersetzung, zeigt StudyScope den englischen Text statt des deutschen (auch im Installationsprogramm und in Exporten); die Mehrzahl bleibt dabei richtig. Für Übersetzer listet ein Bericht die noch fehlenden Texte auf. Für Deutsch und Englisch ändert sich nichts. Außerdem: Sprachnamen für die KI-Anweisung stehen in Sprachdateien, die Fake-KI antwortet in anderen Sprachen als Deutsch englisch, und ein Test prüft die Mehrzahlformen jeder Sprache nach CLDR.
 
 ## [1.7.0] – 2026-11-30
 

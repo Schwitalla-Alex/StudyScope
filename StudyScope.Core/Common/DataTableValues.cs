@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
+using StudyScope.Core.Localization;
 
 namespace StudyScope.Core.Common;
 
@@ -12,8 +13,11 @@ public enum DataTableColumnKind
 }
 
 /// <summary>
-/// Erkennt Zahlen und Datumsangaben in Tabellenzellen (deutsche und englische Schreibweise),
-/// gemeinsam für die Sortierung der Ansicht, den Excel-Export und die HTML-Berichte.
+/// Erkennt Zahlen und Datumsangaben in Tabellenzellen, gemeinsam für die Sortierung der Ansicht, den Excel-Export und
+/// die HTML-Berichte. Zahlen: Dezimalkomma oder -punkt, Tausendergruppen mit Punkt, Komma, Apostroph oder (schmalem)
+/// Leerzeichen. Monatsnamen: Deutsch und Englisch fest, dazu die Namen der Sprachen unter <c>Core/Languages</c> aus
+/// <see cref="CultureInfo"/> (mehrdeutige Namen wie „listopad“ – cs November, hr Oktober – entfallen). Zeitwörter
+/// („v. Chr.“, „Jh.“, „um“, „bis“) stehen je Sprache in <c>Languages/&lt;sprache&gt;/dates.txt</c> und gelten gemeinsam.
 /// </summary>
 public static partial class DataTableValues
 {
@@ -39,8 +43,117 @@ public static partial class DataTableValues
         lookup["sept"] = 9;
         foreach (var (name, month) in new[] { ("january", 1), ("february", 2), ("march", 3), ("may", 5), ("june", 6), ("july", 7), ("october", 10), ("december", 12), ("mar", 3), ("oct", 10), ("dec", 12) })
             lookup[name] = month;
+
+        // Weitere Sprachen: Monatsnamen (auch Genitiv wie polnisch „lipca“) und Abkürzungen aus der Kultur. Deutsch und
+        // Englisch haben Vorrang; ein Name, der in zwei Sprachen verschiedene Monate meint, wird nicht erkannt.
+        var fixedNames = new HashSet<string>(lookup.Keys, StringComparer.OrdinalIgnoreCase);
+        var ambiguous = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var language in LanguageData.Languages(LanguageData.InfoFileName))
+        {
+            if (language is "de" or "en") continue;
+            foreach (var (name, month) in CultureMonthNames(language))
+            {
+                if (fixedNames.Contains(name) || ambiguous.Contains(name)) continue;
+                if (lookup.TryGetValue(name, out var known) && known != month)
+                {
+                    lookup.Remove(name);
+                    ambiguous.Add(name);
+                    continue;
+                }
+                lookup[name] = month;
+            }
+        }
         return lookup;
     }
+
+    private static IEnumerable<(string Name, int Month)> CultureMonthNames(string language)
+    {
+        DateTimeFormatInfo format;
+        try
+        {
+            format = CultureInfo.GetCultureInfo(language).DateTimeFormat;
+        }
+        catch (CultureNotFoundException)
+        {
+            yield break;
+        }
+        // Ohne Kulturdaten (Globalisierung invariant) liefert .NET englische Namen – dann nichts übernehmen
+        if (format.MonthNames.SequenceEqual(CultureInfo.InvariantCulture.DateTimeFormat.MonthNames)) yield break;
+
+        foreach (var names in new[] { format.MonthNames, format.MonthGenitiveNames, format.AbbreviatedMonthNames, format.AbbreviatedMonthGenitiveNames })
+        {
+            for (var i = 0; i < 12 && i < names.Length; i++)
+            {
+                var name = names[i].Trim().TrimEnd('.').ToLowerInvariant();
+                if (name.Length >= 3 && name.All(char.IsLetter))
+                    yield return (name, i + 1);
+            }
+        }
+    }
+
+    // ---------------- Zeitwörter aus Languages/<sprache>/dates.txt ----------------
+
+    /// <summary>Datei mit den Zeitwörtern je Sprache.</summary>
+    public const string DateWordsFileName = "dates.txt";
+
+    private static readonly Dictionary<string, List<string>> DateWords = LoadDateWords();
+
+    private static Dictionary<string, List<string>> LoadDateWords()
+    {
+        var words = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var language in LanguageData.Languages(DateWordsFileName))
+        {
+            foreach (var line in LanguageData.ReadLines(language, DateWordsFileName))
+            {
+                var eq = line.IndexOf('=');
+                if (eq <= 0) continue;
+                var key = line[..eq].Trim();
+                if (!words.TryGetValue(key, out var list)) words[key] = list = new List<string>();
+                foreach (var entry in line[(eq + 1)..].Split('|'))
+                {
+                    var word = entry.Trim().ToLowerInvariant();
+                    if (word.Length > 0 && !list.Contains(word)) list.Add(word);
+                }
+            }
+        }
+        return words;
+    }
+
+    /// <summary>
+    /// Alternative der Wörter einer Art als Regex: Leerzeichen → beliebiger Leerraum, Punkt am Ende optional,
+    /// Wortgrenze an Buchstaben-Enden; längere Wörter zuerst. Ohne Wörter ein Muster, das nie trifft.
+    /// </summary>
+    private static string WordPattern(string kind)
+    {
+        if (!DateWords.TryGetValue(kind, out var list) || list.Count == 0) return "(?!)";
+        return "(?:" + string.Join("|", list.OrderByDescending(w => w.Length).Select(w =>
+        {
+            var pattern = Regex.Escape(w).Replace(@"\ ", @"\s*");
+            if (pattern.EndsWith(@"\.", StringComparison.Ordinal)) pattern += "?";
+            if (char.IsLetter(w[0])) pattern = @"\b" + pattern;
+            if (char.IsLetter(w[^1])) pattern += @"\b";
+            return pattern;
+        })) + ")";
+    }
+
+    private const RegexOptions DateOptions = RegexOptions.CultureInvariant;
+
+    private static readonly Regex BeforeChristRegex = new(WordPattern("before"), DateOptions);
+    private static readonly Regex AfterChristRegex = new(WordPattern("after"), DateOptions);
+    private static readonly Regex DatePrefixRegex = new($@"^(?:{WordPattern("prefix")}\s+)+", DateOptions);
+    private static readonly Regex CenturyRegex = new($@"^(?<c>\d{{1,2}})(?:\.|\p{{L}}{{1,3}}\.?)?\s*{WordPattern("century")}", DateOptions);
+    // Jahreszahl allein, optional mit Zeitraum dahinter („1914–1918“, „1914 bis 1918“)
+    private static readonly Regex YearOnlyRegex = new($@"^(?<y>\d{{1,4}})\s*(?:(?:[-–—]|{WordPattern("range")})\s*\d{{1,4}}\s*)?$", DateOptions);
+    // „14. Juli 1789“, „14 juillet 1789“, „14 de julio de 1789“, „Juli 1789“
+    private static readonly Regex MonthNameDateRegex = new(
+        $@"^(?:(?<d>\d{{1,2}})\.?\s*)?(?:{WordPattern("filler")}\s+)?(?<mon>\p{{L}}{{3,12}}\.?)\s+(?:{WordPattern("filler")}\s+)?(?<y>\d{{1,4}})\b", DateOptions);
+
+    private static Regex BeforeChrist() => BeforeChristRegex;
+    private static Regex AfterChrist() => AfterChristRegex;
+    private static Regex DatePrefix() => DatePrefixRegex;
+    private static Regex Century() => CenturyRegex;
+    private static Regex YearOnly() => YearOnlyRegex;
+    private static Regex MonthNameDate() => MonthNameDateRegex;
 
     /// <summary>
     /// Art einer Spalte: Zahl, wenn alle nicht leeren Werte Zahlen sind (auch mit Einheit/Prozent);
@@ -104,7 +217,7 @@ public static partial class DataTableValues
     public static bool TryParseSortNumber(string? text, out double value)
     {
         value = 0;
-        var t = (text ?? string.Empty).Trim().Replace('−', '-').Replace(' ', ' ');
+        var t = (text ?? string.Empty).Trim().Replace('−', '-').Replace(' ', ' ').Replace(' ', ' ');
         if (t.Length == 0)
             return false;
 
@@ -177,7 +290,7 @@ public static partial class DataTableValues
     public static bool TryParseDateKey(string? text, out double key)
     {
         key = 0;
-        var t = (text ?? string.Empty).Trim().Replace(' ', ' ').ToLowerInvariant();
+        var t = (text ?? string.Empty).Trim().Replace(' ', ' ').Replace(' ', ' ').ToLowerInvariant();
         if (t.Length == 0 || t.Length > 60)
             return false;
 
@@ -264,14 +377,8 @@ public static partial class DataTableValues
     [GeneratedRegex(@"^(?:[€$£]\s*)?(?<num>[-+]?\d[\d.,'’ ]*)(?<rest>.*)$")]
     private static partial Regex LenientNumber();
 
-    [GeneratedRegex(@"v\.\s*chr\.?|vor christus|v\.\s*u\.\s*z\.?|\bbc\b|\bbce\b")]
-    private static partial Regex BeforeChrist();
 
-    [GeneratedRegex(@"n\.\s*chr\.?|nach christus|\bad\b|\bce\b")]
-    private static partial Regex AfterChrist();
 
-    [GeneratedRegex(@"^(?:(?:um|ca\.?|circa|etwa|ab|seit|bis|vor|nach|im|in|jahr|anfang|mitte|ende|frühjahr|sommer|herbst|winter|spätestens|frühestens)\s+)+")]
-    private static partial Regex DatePrefix();
 
     [GeneratedRegex(@"^(?<d>\d{1,2})\.\s*(?<m>\d{1,2})\.\s*(?<y>\d{3,4})\b")]
     private static partial Regex NumericDate();
@@ -279,16 +386,9 @@ public static partial class DataTableValues
     [GeneratedRegex(@"^(?<y>\d{4})-(?<m>\d{1,2})-(?<d>\d{1,2})\b")]
     private static partial Regex IsoDate();
 
-    [GeneratedRegex(@"^(?:(?<d>\d{1,2})\.\s*)?(?<mon>[a-zäöü]{3,9}\.?)\s+(?<y>\d{1,4})\b")]
-    private static partial Regex MonthNameDate();
 
     [GeneratedRegex(@"^(?<m>\d{1,2})[./](?<y>\d{4})\b")]
     private static partial Regex MonthYear();
 
-    [GeneratedRegex(@"^(?<c>\d{1,2})\.\s*(?:jh\.?|jhd\.?|jahrhundert)")]
-    private static partial Regex Century();
 
-    // Jahreszahl allein, optional mit Zeitraum dahinter („1914–1918“, „1914 bis 1918“)
-    [GeneratedRegex(@"^(?<y>\d{1,4})\s*(?:(?:[-–—]|bis)\s*\d{1,4}\s*)?$")]
-    private static partial Regex YearOnly();
 }

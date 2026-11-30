@@ -4,14 +4,17 @@ using StudyScope.Core.Localization;
 namespace StudyScope.Infrastructure.AI;
 
 /// <summary>
-/// Sprache der Fake-KI-Antworten: Englisch, wenn die Ergebnissprache des Requests
-/// (<see cref="StudyScope.Core.Models.LlmRequest.OutputLanguage"/>) Englisch ist, sonst Deutsch. So lassen sich Oberfläche
+/// Sprache der Fake-KI-Antworten: Deutsch, wenn die Ergebnissprache des Requests
+/// (<see cref="StudyScope.Core.Models.LlmRequest.OutputLanguage"/>) Deutsch ist oder fehlt, sonst Englisch – auch für
+/// Französisch, Arabisch usw., damit Prüfläufe in einer weiteren Sprache nicht deutsch antworten (Fake-Texte gibt es nur
+/// auf Deutsch und Englisch). So lassen sich Oberfläche
 /// und Ergebnissprache ohne echte KI prüfen. Die Antworten werten weiterhin deutsche Merkmale des Prompts aus
 /// (z. B. „Erstelle 5 Quizfragen“), nie die Art der Anfrage.
 /// </summary>
 public static class FakeLanguage
 {
-    public static bool IsEnglish(System.Globalization.CultureInfo? language) => language?.TwoLetterISOLanguageName == "en";
+    public static bool IsEnglish(System.Globalization.CultureInfo? language) =>
+        language is { Name.Length: > 0 } && language.TwoLetterISOLanguageName != UiLanguage.NeutralLanguage;
 
     /// <summary>Text je nach Sprache.</summary>
     public static string T(bool english, string german, string englishText) => english ? englishText : german;

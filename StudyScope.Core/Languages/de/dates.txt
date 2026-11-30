@@ -1,0 +1,11 @@
+# Zeitwörter für die Erkennung von Datumsangaben in Datentabellen (Sortierung, Excel-Export), Kleinschreibung.
+# Eine Zeile je Art: Art = Wort | Wort | …  Leerzeichen erlauben beliebig viel (auch keinen) Leerraum,
+# ein Punkt am Ende ist optional („v. chr.“ trifft „v.Chr“). Alle Sprachen gelten gemeinsam.
+# before: vor unserer Zeitrechnung · after: nach unserer Zeitrechnung · prefix: Wörter vor der Angabe („um 1800“)
+# century: Jahrhundert nach einer Zahl („19. Jh.“) · range: Zeitraum zwischen zwei Jahren („1914 bis 1918“)
+# filler: Füllwort zwischen Tag, Monat und Jahr (z. B. spanisch „de“)
+before = v. chr. | vor christus | v. u. z.
+after = n. chr. | nach christus
+prefix = um | ca. | circa | etwa | ab | seit | bis | vor | nach | im | in | jahr | anfang | mitte | ende | frühjahr | sommer | herbst | winter | spätestens | frühestens
+century = jh. | jhd. | jahrhundert
+range = bis
