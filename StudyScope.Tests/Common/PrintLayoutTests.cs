@@ -105,5 +105,12 @@ public class PrintLayoutTests
         int Breakpoint(string cls) => int.Parse(Regex.Match(razor, @"@@container \(max-width: (\d+)px\) \{ \." + cls + " { display: none; } }").Groups[1].Value);
         Assert.That(Breakpoint("sb-chunks"), Is.GreaterThan(Breakpoint("sb-docs")), "zuerst fallen die Textstellen weg, dann die Dokumentzahl");
         Assert.That(Regex.Matches(razor, "class=\"sb-fit\" title=").Count, Is.EqualTo(2), "KI-Modell und Profil gekürzt mit Tooltip");
+
+        // WebKitGTK rechnet Container-Abfragen ohne Seitenzoom: Dokumentzahl und Textstellen kürzen dann mit „…“
+        Assert.That(Regex.Match(razor, @"\.sb-left > span \{[^}]*\}").Value, Does.Contain("text-overflow: ellipsis").And.Contain("min-width: 0"));
+        int Shrink(string cls) => int.Parse(Regex.Match(razor, @"\." + cls + @" \{ flex: 0 (\d+) auto;").Groups[1].Value);
+        Assert.That(Shrink("sb-chunks"), Is.GreaterThan(Shrink("sb-docs")), "zuerst kürzen die Textstellen");
+        Assert.That(Shrink("sb-left"), Is.GreaterThan(1), "Details kürzen vor KI-Modell und Profil");
+        Assert.That(razor, Does.Contain("class=\"sb-docs\" title=").And.Contain("class=\"sb-chunks\" title="), "voller Text im Tooltip");
     }
 }

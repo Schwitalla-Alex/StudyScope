@@ -631,6 +631,55 @@ public class KeyringProtectionTests
     }
 
     [Test]
+    public async Task Websuche_NeuerSchluesselBeiGesperrtemSchluesselbund_WirdNichtImNetzGeprueft()
+    {
+        var access = new CountingAccess { Answer = false };
+        var storage = new Mock<IStorageService>();
+        storage.Setup(s => s.LoadWebSearchSettingsAsync()).ReturnsAsync(new WebSearchSettings { Provider = WebSearchProviderType.Tavily, TavilyApiKeyLocked = true });
+        WebSearchSettings? saved = null;
+        storage.Setup(s => s.SaveWebSearchSettingsAsync(It.IsAny<WebSearchSettings>())).Callback<WebSearchSettings>(s => saved = s).Returns(Task.CompletedTask);
+        var search = new Mock<IWebSearchService>(MockBehavior.Strict);
+        var vm = new WebSearchSettingsViewModel(storage.Object, search.Object, keyAccess: access);
+        await vm.LoadAsync();
+        vm.TavilyApiKey = NewKey;
+        vm.MaxResults = 3;
+
+        Assert.That(await vm.SaveAsync(), Is.False);
+
+        search.Verify(s => s.VerifyAsync(It.IsAny<WebSearchSettings>(), It.IsAny<CancellationToken>()), Times.Never, "erst entsperren, dann prüfen");
+        Assert.That(access.StoreCalls, Is.EqualTo(1), "nur einmal zum Entsperren auffordern");
+        Assert.That(vm.StatusMessage, Does.Contain("nicht gespeichert").And.Contain("Schlüsselbund"));
+        Assert.That(saved, Is.Not.Null, "übrige Angaben werden gespeichert");
+        Assert.That(saved!.MaxResults, Is.EqualTo(3));
+        Assert.That(saved.TavilyApiKey, Is.Empty);
+        Assert.That(saved.TavilyApiKeyLocked, Is.True, "bisheriger Schlüssel bleibt stehen");
+    }
+
+    [Test]
+    public async Task Websuche_NeuerSchluesselNachEntsperren_WirdGeprueftUndGespeichert_MitEinerAbfrage()
+    {
+        var access = new CountingAccess { Answer = true };
+        var storage = new Mock<IStorageService>();
+        storage.Setup(s => s.LoadWebSearchSettingsAsync()).ReturnsAsync(new WebSearchSettings { Provider = WebSearchProviderType.Tavily });
+        WebSearchSettings? saved = null;
+        storage.Setup(s => s.SaveWebSearchSettingsAsync(It.IsAny<WebSearchSettings>())).Callback<WebSearchSettings>(s => saved = s).Returns(Task.CompletedTask);
+        var calls = new List<string>();
+        access.OnStore = () => calls.Add("entsperren");
+        var search = new Mock<IWebSearchService>();
+        search.Setup(s => s.VerifyAsync(It.IsAny<WebSearchSettings>(), It.IsAny<CancellationToken>()))
+            .Callback(() => calls.Add("prüfen"))
+            .ReturnsAsync(new WebSearchVerification(WebSearchVerificationStatus.Ok));
+        var vm = new WebSearchSettingsViewModel(storage.Object, search.Object, keyAccess: access);
+        await vm.LoadAsync();
+        vm.TavilyApiKey = NewKey;
+
+        Assert.That(await vm.SaveAsync(), Is.True);
+
+        Assert.That(calls, Is.EqualTo(new[] { "entsperren", "prüfen" }));
+        Assert.That(saved!.TavilyApiKey, Is.EqualTo(NewKey));
+    }
+
+    [Test]
     public async Task Sprachausgabe_NeuerSchluesselBeiGesperrtemSchluesselbund_NichtGespeichert()
     {
         var access = new CountingAccess { Answer = false };
@@ -770,9 +819,12 @@ public class KeyringProtectionTests
             return Task.FromResult(Answer);
         }
 
+        public Action? OnStore { get; set; }
+
         public Task<bool> EnsureCanStoreAsync(CancellationToken cancellationToken = default)
         {
             StoreCalls++;
+            OnStore?.Invoke();
             return Task.FromResult(Answer);
         }
     }

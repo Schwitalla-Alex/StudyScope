@@ -5,6 +5,14 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 <!-- Der Abschnitt einer Version beginnt mit „## [x.y.z]“ und reicht bis zum nächsten „## [“.
      Der Release-Workflow übernimmt genau diesen Abschnitt als Text des GitHub-Releases. -->
 
+## [Unveröffentlicht]
+
+### Behoben
+- **Websuche speichern bei gesperrtem Schlüsselbund (Linux):** Ein neuer Tavily-Schlüssel wird jetzt erst nach dem Entsperren des Schlüsselbunds bei Tavily geprüft. Bleibt der Schlüsselbund gesperrt, geht der Schlüssel nicht mehr ins Netz; gespeichert werden wie bisher nur die übrigen Angaben, mit klarer Meldung.
+- **Doppelte Web-Treffer:** Treffer, die auf dieselbe Seite zeigen, erscheinen im Chat nur noch einmal – auch wenn eine davon über den Google-Übersetzer verlinkt ist (`….translate.goog`, `translate.google.com/translate?u=…`) oder sich nur in http/https, Groß-/Kleinschreibung des Hosts, einem Abschnitt (`#…`) oder einem abschließenden `/` unterscheidet. Angezeigt und verlinkt wird die Originaladresse.
+- **Statusleiste unter Linux bei Zoom:** Dokumentzahl und „Geladene Textstellen“ werden bei wenig Platz mit „…“ gekürzt statt abgeschnitten; der volle Text steht im Tooltip.
+- **Einstellungsdialog:** Die Reiter stehen etwas enger und passen unter Linux auch bei 90–150 % Zoom in eine Zeile.
+
 ## [1.4.0] – 2026-11-30
 
 StudyScope schützt Ihre API-Schlüssel jetzt auch unter Linux – über den Schlüsselbund Ihres Linux-Kontos – und druckt unter Linux sauber.

@@ -6,13 +6,15 @@
 @implements IDisposable
 
 <!-- Immer einzeilig: bei wenig Platz fallen zuerst die Textstellen, dann die Dokumentzahl weg (Container-Abfragen),
-     KI-Modell und Profil werden gekürzt (voller Text im Tooltip); Wiedergabe und Zoom bleiben sichtbar. -->
+     KI-Modell und Profil werden gekürzt (voller Text im Tooltip); Wiedergabe und Zoom bleiben sichtbar.
+     WebKitGTK rechnet Container-Abfragen ohne Seitenzoom (blendet bei Zoom zu spät aus) – dann kürzen
+     Textstellen und Dokumentzahl mit „…“ (voller Text im Tooltip), zuerst die Textstellen. -->
 <div class="sb-bar">
 <div class="sb-inner">
     <!-- Linker Bereich: Dokumente & Textstellen -->
     <div class="sb-left">
-        <span class="sb-docs">@LocHtml.Format(UiStrings.Status_Documents, ("total", DocVm.TotalDocumentCount), ("active", DocVm.ActiveDocumentCount))</span>
-        <span class="sb-chunks">@LocHtml.Format(UiStrings.Status_Chunks, ("count", DocVm.TotalChunkCount))</span>
+        <span class="sb-docs" title="@LocHtml.PlainText(DocsText)">@DocsText</span>
+        <span class="sb-chunks" title="@LocHtml.PlainText(ChunksText)">@ChunksText</span>
     </div>
 
     <!-- Rechter Bereich: laufende Wiedergabe, aktives KI-Modell & Profil -->
@@ -52,7 +54,13 @@
     .sb-bar { container-type: inline-size; background: var(--ss-panel); border-top: 1px solid var(--ss-border); padding: 4px 15px; font-size: 12px; color: var(--ss-text-2); user-select: none; }
     .sb-inner { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 20px; white-space: nowrap; min-width: 0; }
     .sb-left, .sb-right { display: flex; flex-wrap: nowrap; align-items: center; gap: 20px; min-width: 0; }
-    .sb-left { flex: 0 1 auto; overflow: hidden; }
+    /* Schrumpfen nacheinander statt anteilig: sehr große flex-shrink-Werte, damit die übrigen Angaben nicht um
+       Bruchteile eines Pixels mitschrumpfen (sonst stünde schon dort „…“) – zuerst die Textstellen, dann die
+       Dokumentzahl, erst danach KI-Modell und Profil */
+    .sb-left { flex: 0 1000000 auto; overflow: hidden; }
+    .sb-left > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .sb-docs { flex: 0 1 auto; }
+    .sb-chunks { flex: 0 1000000 auto; }
     .sb-right { flex: 0 1 auto; justify-content: flex-end; }
     .sb-right > * { flex: 0 0 auto; }
     .sb-right > .sb-fit { flex: 0 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; }
@@ -68,6 +76,9 @@
 </style>
 
 @code {
+    private MarkupString DocsText => LocHtml.Format(UiStrings.Status_Documents, ("total", DocVm.TotalDocumentCount), ("active", DocVm.ActiveDocumentCount));
+    private MarkupString ChunksText => LocHtml.Format(UiStrings.Status_Chunks, ("count", DocVm.TotalChunkCount));
+
     protected override void OnInitialized()
     {
         DocVm.PropertyChanged += OnDocVmPropertyChanged;

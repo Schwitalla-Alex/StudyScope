@@ -404,6 +404,55 @@ public class WebSearchServiceTests
         Assert.That(cleaned[0].Snippet, Does.EndWith(" …"));
     }
 
+    [TestCase("https://my--site-example-com.translate.goog/pfad?_x_tr_sl=en&_x_tr_tl=de&_x_tr_hl=de", "https://my-site.example.com/pfad")]
+    [TestCase("https://de-m-wikipedia-org.translate.goog/wiki/Rubisco?_x_tr_sl=de&_x_tr_tl=en", "https://de.m.wikipedia.org/wiki/Rubisco")]
+    [TestCase("https://a---b-example-org.translate.goog/?q=1&_x_tr_sl=en", "https://a-.b.example.org/?q=1")]
+    [TestCase("https://example-org.translate.goog/seite?id=7&_x_tr_pto=wapp#teil", "https://example.org/seite?id=7#teil")]
+    [TestCase("https://translate.google.com/translate?sl=en&tl=de&u=https%3A%2F%2Fexample.org%2Fartikel%3Fa%3D1", "https://example.org/artikel?a=1")]
+    [TestCase("https://translate.google.de/website?u=https://example.org/x&hl=de", "https://example.org/x")]
+    [TestCase("https://translate.google.co.uk/translate?u=http://example.org/y", "http://example.org/y")]
+    [TestCase("https://example.org/wiki/Rubisco", "https://example.org/wiki/Rubisco")]
+    [TestCase("https://translate.google.com/translate?u=javascript:alert(1)", "https://translate.google.com/translate?u=javascript:alert(1)")]
+    [TestCase("https://translate.google.com/translate?u=https://nutzer:pw@example.org/", "https://translate.google.com/translate?u=https://nutzer:pw@example.org/")]
+    [TestCase("https://notgoogle.com/translate?u=https://example.org/", "https://notgoogle.com/translate?u=https://example.org/")]
+    public void TargetAddress_FollowsGoogleTranslateBackToTheOriginal(string url, string expected)
+    {
+        Assert.That(ExternalUrl.TryParse(url, out var uri), Is.True);
+        Assert.That(WebSearchHttp.TargetAddress(uri).AbsoluteUri, Is.EqualTo(new Uri(expected).AbsoluteUri));
+    }
+
+    [Test]
+    public void Clean_MergesHitsWithTheSameTarget_KeepsTheFirst_WithTheOriginalAddress()
+    {
+        var cleaned = WebSearchHttp.Clean(new[]
+        {
+            new WebSearchResult("Übersetzt", "https://de-wikipedia-org.translate.goog/wiki/Rubisco?_x_tr_sl=de&_x_tr_tl=en", "Ausschnitt 1"),
+            new WebSearchResult("Original", "https://de.wikipedia.org/wiki/Rubisco", "Ausschnitt 2"),
+            new WebSearchResult("Groß, http, Schrägstrich, Fragment", "http://DE.Wikipedia.ORG/wiki/Rubisco/#Aufbau", "Ausschnitt 3"),
+            new WebSearchResult("Über translate.google", "https://translate.google.com/translate?u=https%3A%2F%2Fde.wikipedia.org%2Fwiki%2FRubisco", "Ausschnitt 4"),
+            new WebSearchResult("Andere Seite", "https://my--site-example-com.translate.goog/a?_x_tr_sl=en", "Ausschnitt 5"),
+            new WebSearchResult("Andere Abfrage", "https://de.wikipedia.org/wiki/Rubisco?action=history", "Ausschnitt 6"),
+        }, 10);
+
+        Assert.That(cleaned.Select(r => r.Title), Is.EqualTo(new[] { "Übersetzt", "Andere Seite", "Andere Abfrage" }));
+        Assert.That(cleaned[0].Url, Is.EqualTo("https://de.wikipedia.org/wiki/Rubisco"));
+        Assert.That(cleaned[0].Snippet, Is.EqualTo("Ausschnitt 1"));
+        Assert.That(cleaned[1].Url, Is.EqualTo("https://my-site.example.com/a"));
+        Assert.That(cleaned[1].Domain, Is.EqualTo("my-site.example.com"));
+    }
+
+    [Test]
+    public void Clean_DuplicatesDoNotCountTowardsTheLimit()
+    {
+        var cleaned = WebSearchHttp.Clean(new[]
+        {
+            new WebSearchResult("A", "https://example.org/a", "1"),
+            new WebSearchResult("A doppelt", "https://example-org.translate.goog/a?_x_tr_sl=en", "2"),
+            new WebSearchResult("B", "https://example.org/b", "3"),
+        }, 2);
+        Assert.That(cleaned.Select(r => r.Title), Is.EqualTo(new[] { "A", "B" }));
+    }
+
     /// <summary>Simulierter HTTP-Dienst: feste Antwort, Ausnahme oder Verzögerung; merkt sich die letzte Anfrage.</summary>
     private sealed class FakeHandler : HttpMessageHandler
     {

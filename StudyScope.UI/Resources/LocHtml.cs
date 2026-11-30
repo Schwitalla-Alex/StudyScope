@@ -17,4 +17,8 @@ public static class LocHtml
             .ToArray();
         return new MarkupString(Loc.Format(pattern, encoded));
     }
+
+    /// <summary>Derselbe Text ohne Markup, z. B. für einen Tooltip (<c>title</c>).</summary>
+    public static string PlainText(MarkupString markup) =>
+        WebUtility.HtmlDecode(System.Text.RegularExpressions.Regex.Replace(markup.Value, "<[^>]*>", string.Empty));
 }
