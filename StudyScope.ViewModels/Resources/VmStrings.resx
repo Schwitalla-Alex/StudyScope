@@ -467,4 +467,28 @@
   <data name="KeyProtection_Locked" xml:space="preserve"><value>Der gespeicherte Schlüssel liegt im gesperrten Schlüsselbund. Er bleibt erhalten und wird beim Speichern oder beim Testen der Verbindung entsperrt.</value></data>
   <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ Der Schlüsselbund blieb gesperrt – der gespeicherte Schlüssel ist nicht verfügbar. Bitte entsperren Sie ihn, wenn StudyScope danach fragt.</value></data>
   <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 Warte auf Entsperren des Schlüsselbunds … Bitte bestätigen Sie im Fenster des Schlüsselbunds.</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>Offline-Stimme (kostenlos, lokal, Audiodatei)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} Audio · ca. {size} MB (WAV) · kostenlos, ohne Internet</value><comment>{minutes} = MediaFormat.Minutes (z. B. „ca. 7 Min.“)</comment></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Programm (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Programm und Stimme „{voice}“</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Stimme „{voice}“</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>Heruntergeladen</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Nicht heruntergeladen</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>weiblich</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>männlich</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>ca. {size} MB</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>{item} herunterladen? Ca. {size} MB von {source}. Es gehen keine Texte ins Netz – nur der Abruf der Dateien. Jede Datei wird anhand ihrer Prüfsumme kontrolliert.</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (Release von StudyScope)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub und Hugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {percent} % von {size} MB</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>{item} wurde heruntergeladen und geprüft.</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>Download abgebrochen – unvollständige Dateien wurden entfernt.</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>{item} wurde entfernt.</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>{item} konnte nicht vollständig entfernt werden (Datei in Benutzung?). Schließen Sie laufende Erzeugungen und versuchen Sie es erneut.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>Die Offline-Stimme gibt es zurzeit für Windows (64 Bit); Linux folgt.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>Für die Offline-Stimme fehlt die Microsoft-Visual-C++-Laufzeit (x64). StudyScope liefert sie nicht mit – installieren Sie sie über den offiziellen Installer von Microsoft und prüfen Sie danach erneut.</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>Das Programm der Offline-Stimme ist für diese Version von StudyScope noch nicht hinterlegt.</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>Die Adresse konnte nicht geöffnet werden: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>Das Programm wird nur zusammen mit den Stimmen gebraucht; entfernen Sie es, wenn Sie die Offline-Stimme nicht mehr nutzen.</value></data>
 </root>

@@ -61,6 +61,12 @@ public interface ITextToSpeechService
     /// <summary>Kann eine Audiodatei erzeugen (Export)?</summary>
     bool SupportsFileExport { get; }
 
+    /// <summary>Der Text geht zum Erzeugen an einen Cloud-Dienst (Datenschutzhinweis, „wird an … übertragen“).</summary>
+    bool SendsTextToCloud => false;
+
+    /// <summary>Das Erzeugen kann Kosten verursachen (Kostenschätzung vor dem Erzeugen).</summary>
+    bool HasCosts => false;
+
     Task<SpeechAvailability> GetAvailabilityAsync(SpeechContext context, CancellationToken cancellationToken = default);
 
     /// <summary>Verfügbare Stimmen (alle Sprachen; die Reihenfolge je Sprache bestimmt <c>SystemVoiceRules.Order</c>).</summary>

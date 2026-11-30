@@ -62,4 +62,32 @@ public class AppPathsTests
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), AppPaths.AppFolderName);
         Assert.That(AppPaths.UserDataDirectory, Is.EqualTo(expected));
     }
+
+    [Test]
+    public void LocalDataDirectory_MitVariable_LiegtImSandboxOrdner()
+    {
+        var sandbox = Path.Combine(Path.GetTempPath(), "StudyScope_Testschalter", "data");
+        Environment.SetEnvironmentVariable(AppPaths.UserDataDirectoryVariable, sandbox);
+
+        Assert.That(AppPaths.LocalDataDirectory, Is.EqualTo(Path.Combine(Path.GetFullPath(sandbox), "local")));
+        Assert.That(AppPaths.PiperDirectory, Is.EqualTo(Path.Combine(Path.GetFullPath(sandbox), "local", "Piper")));
+    }
+
+    [Test]
+    public void LocalDataDirectory_OhneVariable_NichtImRoamingProfilUndNichtImInstallationsordner()
+    {
+        Environment.SetEnvironmentVariable(AppPaths.UserDataDirectoryVariable, null);
+
+        Assert.That(AppPaths.LocalDataDirectory, Is.Not.EqualTo(AppPaths.UserDataDirectory));
+        if (OperatingSystem.IsWindows())
+        {
+            Assert.That(AppPaths.LocalDataDirectory, Is.EqualTo(Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppPaths.AppFolderName)));
+        }
+        else
+        {
+            // Unter Linux installiert das Setup nach ~/.local/share/StudyScope – die Daten liegen daneben
+            Assert.That(Path.GetFileName(AppPaths.LocalDataDirectory), Is.EqualTo("StudyScope-data"));
+        }
+    }
 }

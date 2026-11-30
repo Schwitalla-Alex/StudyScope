@@ -1,0 +1,134 @@
+using System.Text.RegularExpressions;
+using StudyScope.Core.Common;
+using StudyScope.Core.Localization;
+using StudyScope.Core.Models;
+using StudyScope.Infrastructure.Services;
+
+namespace StudyScope.Tests.Models;
+
+/// <summary>
+/// Katalog der Offline-Stimme: feste Adressen mit Größe und SHA-256, nur erlaubte Lizenzen, Sprachdateien passen zum
+/// Katalog, Engine-Stand passt zum Workflow, der das Release baut.
+/// </summary>
+[TestFixture]
+public class PiperCatalogTests
+{
+    private static string RepositoryRoot
+    {
+        get
+        {
+            var dir = new DirectoryInfo(AppContext.BaseDirectory);
+            while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "StudyScope.slnx"))) dir = dir.Parent;
+            Assert.That(dir, Is.Not.Null, "Repository-Wurzel (StudyScope.slnx) nicht gefunden");
+            return dir!.FullName;
+        }
+    }
+
+    [Test]
+    public void Voices_HaveFixedHttpsAddresses_SizesAndSha256()
+    {
+        Assert.That(PiperCatalog.Voices, Is.Not.Empty);
+        foreach (var voice in PiperCatalog.Voices)
+        {
+            foreach (var file in voice.Files)
+            {
+                Assert.That(ExternalUrl.TryParse(file.Url, out _, httpsOnly: true), Is.True, file.Url);
+                Assert.That(file.Url, Does.StartWith("https://huggingface.co/rhasspy/piper-voices/resolve/" + PiperCatalog.VoicesCommit + "/"),
+                    "nur die feste Commit-Fassung, nie „main“");
+                Assert.That(file.Size, Is.GreaterThan(0), file.Url);
+                Assert.That(PiperVoiceManager.IsSha256(file.Sha256), Is.True, $"SHA-256 fehlt/ungültig: {file.Url}");
+                Assert.That(file.FileName, Does.Not.Contain("/").And.Not.Contain("\\").And.Not.Contain(".."));
+            }
+            Assert.That(voice.Model.FileName, Is.EqualTo(voice.Key + ".onnx"));
+            Assert.That(voice.Config.FileName, Is.EqualTo(voice.Key + ".onnx.json"));
+            Assert.That(voice.SampleRate, Is.EqualTo(22050), "nur medium (Entscheidung D)");
+            Assert.That(voice.Key, Does.EndWith("-medium"));
+        }
+    }
+
+    [Test]
+    public void Voices_OnlyAllowedLicenses_WithAttribution()
+    {
+        foreach (var voice in PiperCatalog.Voices)
+        {
+            Assert.That(PiperCatalog.AllowedLicenses, Does.Contain(voice.License), voice.Key);
+            Assert.That(voice.Attribution, Is.Not.Empty, voice.Key);
+            Assert.That(voice.SourceUrl, Does.StartWith("https://huggingface.co/rhasspy/piper-voices/tree/" + PiperCatalog.VoicesCommit + "/"));
+        }
+        // Ausgeschlossen wegen Lizenz (Plan 7, C): Forschungs-/NC-Lizenzen und lessac-Erben
+        var excluded = new[] { "lessac", "ryan", "hfc_female", "hfc_male", "pavoque", "semaine", "amy", "libritts_r", "thorsten_emotional" };
+        Assert.That(PiperCatalog.Voices.Where(v => excluded.Any(e => v.Key.Contains("-" + e + "-"))), Is.Empty);
+    }
+
+    [Test]
+    public void LanguageFiles_ReferOnlyToCatalogVoices_AndMatchTheirLanguage()
+    {
+        var languages = LanguageData.Languages(PiperCatalog.LanguageFileName);
+        Assert.That(languages, Is.EquivalentTo(new[] { "de", "en" }));
+        foreach (var language in languages)
+        {
+            foreach (var line in LanguageData.ReadLines(language, PiperCatalog.LanguageFileName))
+            {
+                var parts = line.Split('=', 2, StringSplitOptions.TrimEntries);
+                Assert.That(parts, Has.Length.EqualTo(2), $"{language}: „{line}“ (Schlüssel = female|male)");
+                Assert.That(parts[1], Is.EqualTo("female").Or.EqualTo("male"), $"{language}: „{line}“");
+                var voice = PiperCatalog.Voice(parts[0]);
+                Assert.That(voice, Is.Not.Null, $"{language}: {parts[0]} fehlt im Katalog");
+                Assert.That(voice!.Language, Is.EqualTo(language));
+            }
+            Assert.That(PiperCatalog.VoicesFor(language), Is.Not.Empty);
+        }
+    }
+
+    [Test]
+    public void EveryCatalogVoice_IsListedForItsLanguage()
+    {
+        foreach (var voice in PiperCatalog.Voices)
+            Assert.That(PiperCatalog.VoicesFor(voice.Language).Select(v => v.Voice.Key), Does.Contain(voice.Key));
+    }
+
+    [Test]
+    public void ChosenVoices_ThorstenForGerman_JoeForEnglish()
+    {
+        Assert.That(PiperCatalog.VoicesFor("de").First().Voice.Key, Is.EqualTo("de_DE-thorsten-medium"));
+        Assert.That(PiperCatalog.VoicesFor("de-AT").First().Voice.Key, Is.EqualTo("de_DE-thorsten-medium"));
+        Assert.That(PiperCatalog.VoicesFor("en").First().Voice.Key, Is.EqualTo("en_US-joe-medium"));
+        Assert.That(PiperCatalog.VoicesFor("fr"), Is.Empty);
+        Assert.That(PiperCatalog.VoicesFor(null), Is.Empty);
+    }
+
+    [Test]
+    public void Engine_MatchesTheReleaseWorkflow()
+    {
+        var workflow = File.ReadAllText(Path.Combine(RepositoryRoot, ".github", "workflows", "piper-engine.yml"));
+        string Env(string name) => Regex.Match(workflow, $@"^\s*{name}:\s*""([^""]+)""", RegexOptions.Multiline).Groups[1].Value;
+
+        Assert.That(Env("PIPER_RELEASE"), Is.EqualTo(PiperCatalog.EngineVersion));
+        Assert.That(Env("PIPER_FILE_VERSION"), Is.EqualTo(PiperCatalog.EngineFileVersion));
+        Assert.That("https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-" + Uri.EscapeDataString(Env("PIPER_RELEASE")),
+            Is.EqualTo(PiperCatalog.EngineReleaseUrl));
+
+        var windows = PiperCatalog.EngineFor("win-x64");
+        Assert.That(windows, Is.Not.Null);
+        Assert.That(windows!.ExecutableName, Is.EqualTo("piper_exe.exe"));
+        Assert.That(windows.Archive.Url, Is.EqualTo(
+            "https://github.com/Schwitalla-Alex/StudyScope/releases/download/piper-engine-" + Uri.EscapeDataString(PiperCatalog.EngineVersion)
+            + "/piper-engine-" + PiperCatalog.EngineFileVersion + "-win-x64.zip"));
+        Assert.That(PiperCatalog.EngineFor("linux-arm64"), Is.Null);
+        Assert.That(PiperCatalog.EngineFor(null), Is.Null);
+    }
+
+    /// <summary>
+    /// Adresse, Größe und SHA-256 des Programms stammen aus dem veröffentlichten Release (SHA256SUMS.txt) – ohne sie
+    /// kann niemand die Offline-Stimme einrichten.
+    /// </summary>
+    [Test]
+    public void Engine_HasPublishedSizeAndSha256()
+    {
+        foreach (var engine in PiperCatalog.Engines)
+        {
+            Assert.That(engine.Archive.Size, Is.GreaterThan(1_000_000), $"{engine.Rid}: Größe aus dem Release eintragen");
+            Assert.That(PiperVoiceManager.IsSha256(engine.Archive.Sha256), Is.True, $"{engine.Rid}: SHA-256 aus SHA256SUMS.txt eintragen");
+        }
+    }
+}

@@ -1,0 +1,277 @@
+using System.ComponentModel;
+using System.Globalization;
+using System.Text;
+using System.Text.Json;
+using StudyScope.Core.Common;
+using StudyScope.Core.Interfaces;
+using StudyScope.Core.Localization;
+using StudyScope.Core.Models;
+using StudyScope.Infrastructure.Resources;
+
+namespace StudyScope.Infrastructure.Services;
+
+/// <summary>
+/// Offline-Stimme mit Piper: erzeugt die Audiodatei lokal und kostenlos, nichts geht ins Netz. Das Programm
+/// (<c>piper_exe</c>, piper1-gpl) läuft als eigener Prozess – nie als Bibliothek im Prozess von StudyScope (GPL-3.0).
+/// <para>
+/// Ein Aufruf je Audiodatei mit <c>--json-input</c>: jede Zeile ist ein Abschnitt mit eigener Ausgabedatei, die CLI
+/// meldet jede fertige Datei auf der Standardausgabe (Fortschritt). Danach werden die Abschnitte (32-Bit-Float-WAV)
+/// in 16-Bit-PCM umgewandelt und mit kurzen Pausen zu einer WAV-Datei zusammengesetzt – mit exakten Startzeiten.
+/// Alle Pfade gehen relativ zum Ordner der Offline-Stimme an das Programm (Arbeitsordner), damit Umlaute im
+/// Benutzernamen nicht über die Codepage der Kommandozeile verloren gehen.
+/// </para>
+/// </summary>
+public sealed class PiperTextToSpeechService : IAudioFileSpeechService
+{
+    public const string ProviderName = "Piper";
+
+    /// <summary>Pause zwischen zwei Abschnitten desselben Sprechers.</summary>
+    public const double PauseBetweenSegmentsSeconds = 0.35;
+
+    /// <summary>Pause bei Sprecherwechsel (Podcast).</summary>
+    public const double PauseOnSpeakerChangeSeconds = 0.5;
+
+    private readonly IOfflineVoiceManager _voices;
+    private readonly IProcessRunner _runner;
+
+    public PiperTextToSpeechService(IOfflineVoiceManager voices, IProcessRunner? runner = null)
+    {
+        _voices = voices;
+        _runner = runner ?? new ProcessRunner();
+    }
+
+    public SpeechProviderType Provider => SpeechProviderType.Piper;
+    public string DisplayName => InfraStrings.Piper_DisplayName;
+    public bool SupportsLivePlayback => false;
+    public bool SupportsFileExport => true;
+    public bool SendsTextToCloud => false;
+    public bool HasCosts => false;
+
+    /// <summary>Zeitlimit eines Programmlaufs: 2 Minuten plus 6 Sekunden je 100 Zeichen (Piper ist etwa zehnmal schneller als Echtzeit).</summary>
+    public static TimeSpan TimeoutFor(int characters) => TimeSpan.FromMinutes(2) + TimeSpan.FromSeconds(characters * 0.06);
+
+    // ---------------- Verfügbarkeit ----------------
+
+    public Task<SpeechAvailability> GetAvailabilityAsync(SpeechContext context, CancellationToken cancellationToken = default) =>
+        Task.FromResult(AvailabilityFor(context.Language));
+
+    private SpeechAvailability AvailabilityFor(string? language)
+    {
+        var code = SpeechLanguage.Code(language) ?? SpeechLanguage.Default;
+        return _voices.ProblemFor(code) switch
+        {
+            OfflineVoiceProblem.None => SpeechAvailability.Ready(Loc.Format(InfraStrings.Piper_Ready, ("voice", _voices.InstalledVoiceFor(code)!.Name))),
+            OfflineVoiceProblem.PlatformNotSupported => SpeechAvailability.Unavailable(InfraStrings.Piper_PlatformNotSupported, InfraStrings.Piper_PlatformHint),
+            OfflineVoiceProblem.RuntimeMissing => SpeechAvailability.Unavailable(InfraStrings.Piper_RuntimeMissing, InfraStrings.Piper_RuntimeHint),
+            OfflineVoiceProblem.EngineMissing => SpeechAvailability.Unavailable(InfraStrings.Piper_EngineMissing, InfraStrings.Piper_SetupHint),
+            OfflineVoiceProblem.LanguageNotSupported => SpeechAvailability.Unavailable(
+                Loc.Format(InfraStrings.Piper_LanguageNotSupported, ("language", UiLanguage.NativeName(code))),
+                Loc.Format(InfraStrings.Piper_LanguageHint, ("languages", string.Join(", ", PiperCatalog.Languages.Select(UiLanguage.NativeName))))),
+            _ => SpeechAvailability.Unavailable(
+                Loc.Format(InfraStrings.Piper_VoiceMissing, ("language", UiLanguage.NativeName(code))), InfraStrings.Piper_SetupHint)
+        };
+    }
+
+    public Task<IReadOnlyList<SpeechVoice>> GetVoicesAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<SpeechVoice>>(PiperCatalog.Voices
+            .Where(v => _voices.IsVoiceInstalled(v.Key))
+            .Select(v => new SpeechVoice(v.Key, v.Name, v.Language, IsLocal: true))
+            .ToList());
+
+    // ---------------- Probe ----------------
+
+    /// <summary>Spricht einen kurzen Probesatz in der Sprache des Inhalts (ohne Netz) und meldet die Länge.</summary>
+    public async Task<string> TestConnectionAsync(SpeechContext context, CancellationToken cancellationToken = default)
+    {
+        var code = SpeechLanguage.Code(context.Language) ?? SpeechLanguage.Default;
+        var sentence = ResultLanguage.Content(CultureInfo.GetCultureInfo(code), () => ContentStrings.Content_OfflineVoiceTest);
+        var summary = new AudioSummary { Language = code, Segments = { new AudioSegment { Speaker = AudioScriptFormats.NarratorName, Text = sentence } } };
+        var path = Path.Combine(Path.GetTempPath(), $"StudyScope_piper_probe_{Guid.NewGuid():N}.wav");
+        try
+        {
+            var result = await SynthesizeToFileAsync(summary, context, path, null, cancellationToken);
+            var voice = _voices.InstalledVoiceFor(code)!;
+            return Loc.Format(InfraStrings.Piper_TestSuccess, ("voice", voice.Name),
+                ("seconds", result.DurationSeconds.ToString("0.0", CultureInfo.CurrentCulture)));
+        }
+        finally
+        {
+            TryDelete(path);
+        }
+    }
+
+    // ---------------- Audiodatei erzeugen ----------------
+
+    /// <summary>Eine Zeile für <c>--json-input</c>: Text und relative Ausgabedatei (Sonderzeichen als JSON maskiert).</summary>
+    public static string JsonLine(string text, string outputFile) =>
+        JsonSerializer.Serialize(new Dictionary<string, string> { ["text"] = text, ["output_file"] = outputFile });
+
+    /// <summary>Text eines Abschnitts für das Programm: Zeilenumbrüche und Steuerzeichen werden zu Leerzeichen (eine Zeile je Abschnitt).</summary>
+    public static string CleanForInput(string? text)
+    {
+        var builder = new StringBuilder((text ?? string.Empty).Length);
+        foreach (var c in text ?? string.Empty)
+            builder.Append(char.IsControl(c) ? ' ' : c);
+        return string.Join(' ', builder.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries));
+    }
+
+    public async Task<AudioFileResult> SynthesizeToFileAsync(AudioSummary summary, SpeechContext context, string filePath,
+        IProgress<SpeechSynthesisProgress>? progress = null, CancellationToken cancellationToken = default)
+    {
+        var language = SpeechLanguage.Code(summary.Language) ?? SpeechLanguage.Code(context.Language) ?? SpeechLanguage.Default;
+        if (_voices.ProblemFor(language) != OfflineVoiceProblem.None)
+        {
+            var availability = AvailabilityFor(language);
+            throw new LlmServiceException($"{availability.Message} {availability.Hint}".Trim(), ProviderName);
+        }
+
+        var voice = _voices.InstalledVoiceFor(language)!;
+        var segments = summary.Segments
+            .Select((s, i) => (Index: i, Text: CleanForInput(s.Text), Slot: AudioScriptFormats.SpeakerSlot(summary, s.Speaker)))
+            .Where(s => s.Text.Length > 0)
+            .ToList();
+        if (segments.Count == 0)
+            throw new LlmServiceException(InfraStrings.Tts_EmptyScript, ProviderName);
+
+        var root = _voices.RootDirectory;
+        var workName = $"work/{Guid.NewGuid():N}";
+        var workDirectory = Path.Combine(root, "work", Path.GetFileName(workName));
+        Directory.CreateDirectory(workDirectory);
+
+        var directory = Path.GetDirectoryName(filePath);
+        if (!string.IsNullOrEmpty(directory))
+            Directory.CreateDirectory(directory);
+        var tempPath = filePath + ".part";
+        TryDelete(tempPath);
+
+        try
+        {
+            var input = new StringBuilder();
+            for (var i = 0; i < segments.Count; i++)
+                input.Append(JsonLine(segments[i].Text, $"{workName}/seg_{i:D4}.wav")).Append('\n');
+
+            var arguments = new List<string>
+            {
+                "--espeak_data", Relative(root, _voices.EspeakDataPath),
+                "-m", Relative(root, _voices.VoiceModelPath(voice)),
+                "--noise_scale", voice.NoiseScale.ToString(CultureInfo.InvariantCulture),
+                "--noise_w", voice.NoiseW.ToString(CultureInfo.InvariantCulture),
+                "--json-input"
+            };
+
+            var finished = 0;
+            progress?.Report(new SpeechSynthesisProgress(0, segments.Count + 1));
+            ProcessRunResult run;
+            try
+            {
+                run = await _runner.RunAsync(_voices.EngineExecutablePath, arguments, root, input.ToString(),
+                    _ => progress?.Report(new SpeechSynthesisProgress(Math.Min(Interlocked.Increment(ref finished), segments.Count), segments.Count + 1)),
+                    TimeoutFor(segments.Sum(s => s.Text.Length)), cancellationToken);
+            }
+            catch (Win32Exception ex)
+            {
+                throw new LlmServiceException(InfraStrings.Piper_StartFailed, ProviderName, null, ex.Message, ex);
+            }
+            catch (TimeoutException)
+            {
+                var minutes = (int)Math.Ceiling(TimeoutFor(segments.Sum(s => s.Text.Length)).TotalMinutes);
+                throw new LlmServiceException(Loc.Format(InfraStrings.Piper_Timeout, ("minutes", minutes)), ProviderName);
+            }
+
+            if (run.ExitCode != 0)
+                throw ErrorForExitCode(run);
+
+            var starts = Enumerable.Repeat(double.NaN, summary.Segments.Count).ToArray();
+            double duration;
+            using (var writer = new WavFileWriter(tempPath))
+            {
+                for (var i = 0; i < segments.Count; i++)
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    var segmentFile = Path.Combine(workDirectory, $"seg_{i:D4}.wav");
+                    PcmAudio audio;
+                    try
+                    {
+                        audio = WavAudio.Decode(await File.ReadAllBytesAsync(segmentFile, cancellationToken));
+                    }
+                    catch (Exception ex) when (ex is IOException or InvalidDataException)
+                    {
+                        throw new LlmServiceException(Loc.Format(InfraStrings.Piper_NoAudio, ("number", segments[i].Index + 1)),
+                            ProviderName, null, ex.Message, ex);
+                    }
+                    if (audio.Samples.Length == 0)
+                        throw new LlmServiceException(Loc.Format(InfraStrings.Piper_NoAudio, ("number", segments[i].Index + 1)), ProviderName);
+
+                    if (i > 0)
+                        writer.AppendSilence(segments[i].Slot == segments[i - 1].Slot ? PauseBetweenSegmentsSeconds : PauseOnSpeakerChangeSeconds);
+                    starts[segments[i].Index] = Math.Round(writer.DurationSeconds, 2);
+                    writer.Append(audio);
+                }
+
+                duration = writer.DurationSeconds;
+                writer.Complete();
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+            File.Move(tempPath, filePath, overwrite: true);
+            progress?.Report(new SpeechSynthesisProgress(segments.Count + 1, segments.Count + 1));
+
+            // Leere Abschnitte bekommen die Startzeit des vorherigen
+            var last = 0.0;
+            for (var i = 0; i < starts.Length; i++)
+            {
+                if (double.IsNaN(starts[i])) starts[i] = last;
+                last = starts[i];
+            }
+
+            return new AudioFileResult(Math.Round(duration, 2), starts, $"Piper ({voice.Key})");
+        }
+        catch
+        {
+            TryDelete(tempPath);
+            throw;
+        }
+        finally
+        {
+            TryDeleteDirectory(workDirectory);
+        }
+    }
+
+    /// <summary>
+    /// Fehler des Programms: 0xC0000135 (DLL nicht gefunden) bzw. 0xC000007B heißt unter Windows fast immer, dass die
+    /// Visual-C++-Laufzeit fehlt; sonst allgemeine Meldung mit Rückgabewert, Fehlerausgabe in <c>Detail</c>.
+    /// </summary>
+    public static LlmServiceException ErrorForExitCode(ProcessRunResult run)
+    {
+        var code = unchecked((uint)run.ExitCode);
+        if (code is 0xC0000135 or 0xC000007B)
+            return new LlmServiceException(InfraStrings.Piper_RuntimeFailed, ProviderName, null, $"0x{code:X8} {run.ErrorTail}".Trim());
+        var text = run.ExitCode < 0 ? $"0x{code:X8}" : run.ExitCode.ToString(CultureInfo.InvariantCulture);
+        return new LlmServiceException(Loc.Format(InfraStrings.Piper_Failed, ("code", text)), ProviderName, null, run.ErrorTail);
+    }
+
+    private static string Relative(string root, string path) => Path.GetRelativePath(root, path).Replace('\\', '/');
+
+    private static void TryDelete(string path)
+    {
+        try
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+    }
+
+    private static void TryDeleteDirectory(string path)
+    {
+        try
+        {
+            if (Directory.Exists(path)) Directory.Delete(path, recursive: true);
+            var parent = Path.GetDirectoryName(path);
+            if (parent != null && Directory.Exists(parent) && !Directory.EnumerateFileSystemEntries(parent).Any())
+                Directory.Delete(parent);
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+    }
+}

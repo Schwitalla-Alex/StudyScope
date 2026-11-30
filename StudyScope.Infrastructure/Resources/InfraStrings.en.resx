@@ -69,4 +69,28 @@
   <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>The SearXNG instance rejects requests in JSON format (HTTP 403). The JSON format must be enabled in the instance (search › formats: json in settings.yml).</value></data>
   <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>The SearXNG instance did not return JSON. Check the address and whether the JSON format is enabled in the instance.</value></data>
   <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Ready – the key is in the locked keyring and will be unlocked when you generate audio.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Offline voice (Piper, local, audio file)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Ready – voice {voice}, offline and free</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Not available on this system yet.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>The offline voice is currently available for Windows (64-bit); Linux will follow.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>The Microsoft Visual C++ runtime is missing.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Install it from ⚙️ Settings › Text-to-speech using the button for Microsoft's official installer, then check again.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Not set up yet.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Download the program and the voice once from ⚙️ Settings › Text-to-speech (free; works without internet afterwards).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>No offline voice for {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Offline voices are currently available for {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>The voice for {language} has not been downloaded yet.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>The offline voice could not create the audio file (error code {code}). Check in ⚙️ Settings › Text-to-speech that the program and the voice are complete and download them again if necessary.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>The offline voice program could not be started. Download it again from ⚙️ Settings › Text-to-speech.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>The offline voice program needs the Microsoft Visual C++ runtime. Install it from ⚙️ Settings › Text-to-speech and try again.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>The offline voice did not finish within {minutes, plural, one {# minute} other {# minutes}} and was stopped. Try again; split very long scripts into smaller parts.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>The offline voice returned no audio for segment {number}. Please try again.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>The offline voice works: {voice}, test with {seconds} s of speech.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>The download failed (HTTP {status}). Check your internet connection and try again later.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>The download server cannot be reached. Check your internet connection and try again.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>The downloaded file "{file}" does not match the stored checksum and was deleted. Try again; if it happens again, please report it.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>The offline voice program package is invalid and was not extracted.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>The offline voice program is not available for this version of StudyScope yet.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>The offline voice files could not be saved: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>This voice is not in StudyScope's catalog.</value></data>
 </root>

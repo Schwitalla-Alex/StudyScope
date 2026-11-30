@@ -69,4 +69,28 @@
   <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>Die SearXNG-Instanz lehnt Anfragen im JSON-Format ab (HTTP 403). In der Instanz muss das JSON-Format freigeschaltet sein (search › formats: json in settings.yml).</value><comment>„search › formats: json“ und settings.yml nicht übersetzen</comment></data>
   <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>Die SearXNG-Instanz hat kein JSON geliefert. Bitte die Adresse prüfen und ob das JSON-Format in der Instanz freigeschaltet ist.</value></data>
   <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Bereit – der Schlüssel liegt im gesperrten Schlüsselbund und wird beim Erzeugen entsperrt.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Offline-Stimme (Piper, lokal, Audiodatei)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Bereit – Stimme {voice}, offline und kostenlos</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Auf diesem System noch nicht verfügbar.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Die Offline-Stimme gibt es zurzeit für Windows (64 Bit); Linux folgt.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Die Microsoft-Visual-C++-Laufzeit fehlt.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Installieren Sie sie unter ⚙️ Einstellungen › Sprachausgabe über den Knopf zum offiziellen Installer von Microsoft und prüfen Sie danach erneut.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Noch nicht eingerichtet.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Laden Sie Programm und Stimme einmalig unter ⚙️ Einstellungen › Sprachausgabe herunter (kostenlos, danach ohne Internet nutzbar).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Keine Offline-Stimme für {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Offline-Stimmen gibt es zurzeit für {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>Die Stimme für {language} ist noch nicht heruntergeladen.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>Die Offline-Stimme konnte die Audiodatei nicht erzeugen (Fehlercode {code}). Prüfen Sie unter ⚙️ Einstellungen › Sprachausgabe, ob Programm und Stimme vollständig sind, und laden Sie sie bei Bedarf neu herunter.</value><comment>{code} = Rückgabewert des Programms</comment></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Das Programm der Offline-Stimme ließ sich nicht starten. Laden Sie es unter ⚙️ Einstellungen › Sprachausgabe neu herunter.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Das Programm der Offline-Stimme braucht die Microsoft-Visual-C++-Laufzeit. Installieren Sie sie unter ⚙️ Einstellungen › Sprachausgabe und versuchen Sie es erneut.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>Die Offline-Stimme ist nach {minutes, plural, one {# Minute} other {# Minuten}} nicht fertig geworden und wurde abgebrochen. Versuchen Sie es erneut, bei sehr langen Skripten in kleineren Teilen.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>Die Offline-Stimme hat für Abschnitt {number} keine Audiodaten geliefert. Bitte erneut versuchen.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>Die Offline-Stimme funktioniert: {voice}, Probe mit {seconds} s Sprache.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Der Download ist fehlgeschlagen (HTTP {status}). Prüfen Sie die Internetverbindung und versuchen Sie es später erneut.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>Der Download-Server ist nicht erreichbar. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Die heruntergeladene Datei „{file}“ stimmt nicht mit der hinterlegten Prüfsumme überein und wurde gelöscht. Versuchen Sie es erneut; tritt das wieder auf, melden Sie es bitte.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Das Programmpaket der Offline-Stimme ist ungültig und wurde nicht entpackt.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Das Programm der Offline-Stimme ist für diese Version von StudyScope noch nicht hinterlegt.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Die Dateien der Offline-Stimme konnten nicht gespeichert werden: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Diese Stimme steht nicht im Katalog von StudyScope.</value></data>
 </root>

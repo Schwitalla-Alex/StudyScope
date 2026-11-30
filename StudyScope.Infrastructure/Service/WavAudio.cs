@@ -54,6 +54,7 @@ public static class WavAudio
     private static PcmAudio DecodeWav(byte[] data)
     {
         int? rate = null, channels = null, bits = null;
+        var isFloat = false;
         byte[]? samples = null;
         var pos = 12;
         while (pos + 8 <= data.Length)
@@ -68,11 +69,12 @@ public static class WavAudio
             if (id == "fmt " && size >= 16)
             {
                 var format = BinaryPrimitives.ReadInt16LittleEndian(data.AsSpan(start, 2));
-                if (format != 1 && format != -2) // 1 = PCM, 0xFFFE = Extensible
+                if (format != 1 && format != 3 && format != -2) // 1 = PCM, 3 = IEEE-Float (Piper), 0xFFFE = Extensible
                     throw new InvalidDataException(Loc.Format(InfraStrings.Wav_Compressed, ("format", format.ToString(System.Globalization.CultureInfo.InvariantCulture))));
                 channels = BinaryPrimitives.ReadInt16LittleEndian(data.AsSpan(start + 2, 2));
                 rate = BinaryPrimitives.ReadInt32LittleEndian(data.AsSpan(start + 4, 4));
                 bits = BinaryPrimitives.ReadInt16LittleEndian(data.AsSpan(start + 14, 2));
+                isFloat = format == 3;
             }
             else if (id == "data")
             {
@@ -84,10 +86,30 @@ public static class WavAudio
 
         if (samples == null)
             throw new InvalidDataException(InfraStrings.Wav_NoData);
+        if (isFloat && bits == 32)
+            return new PcmAudio(FloatToPcm16(samples), rate ?? DefaultSampleRate, channels ?? 1, 16);
         if (bits is not null and not 16)
             throw new InvalidDataException(Loc.Format(InfraStrings.Wav_UnsupportedBits, ("bits", bits.Value.ToString(System.Globalization.CultureInfo.InvariantCulture))));
 
         return new PcmAudio(samples, rate ?? DefaultSampleRate, channels ?? 1, 16);
+    }
+
+    /// <summary>
+    /// Wandelt 32-Bit-Float-Samples (−1…1, little endian; so schreibt Piper seine WAV-Dateien) in 16-Bit-PCM um.
+    /// Werte außerhalb werden begrenzt, ein unvollständiges letztes Sample entfällt.
+    /// </summary>
+    public static byte[] FloatToPcm16(ReadOnlySpan<byte> floats)
+    {
+        var count = floats.Length / 4;
+        var result = new byte[count * 2];
+        for (var i = 0; i < count; i++)
+        {
+            var value = BinaryPrimitives.ReadSingleLittleEndian(floats.Slice(i * 4, 4));
+            if (float.IsNaN(value)) value = 0;
+            var sample = (short)Math.Round(Math.Clamp(value, -1f, 1f) * short.MaxValue);
+            BinaryPrimitives.WriteInt16LittleEndian(result.AsSpan(i * 2, 2), sample);
+        }
+        return result;
     }
 
     /// <summary>Stille in derselben Form wie <paramref name="format"/>.</summary>

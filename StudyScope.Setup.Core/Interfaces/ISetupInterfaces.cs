@@ -11,6 +11,12 @@ public interface IPathProvider
     /// <summary>Profile und Einstellungen (AppPaths.UserDataDirectory) – bei Installation und Update tabu.</summary>
     string UserDataDirectory { get; }
 
+    /// <summary>
+    /// Große, wiederherstellbare Daten (AppPaths.LocalDataDirectory, z. B. Offline-Stimme) – bei Installation und Update
+    /// tabu, bei „Profile und Einstellungen mitlöschen“ wird der Unterordner der Offline-Stimme entfernt.
+    /// </summary>
+    string LocalDataDirectory { get; }
+
     /// <summary>Caches, die nur StudyScope gehören und bei der Deinstallation mit entfernt werden (Linux: WebKit-Daten).</summary>
     IReadOnlyList<string> AppCacheDirectories { get; }
 

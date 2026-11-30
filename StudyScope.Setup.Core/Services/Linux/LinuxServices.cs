@@ -27,6 +27,8 @@ public sealed class LinuxPathProvider : IPathProvider
 
     public string UserDataDirectory => AppPaths.UserDataDirectory;
 
+    public string LocalDataDirectory => AppPaths.LocalDataDirectory;
+
     /// <summary>WebKitGTK legt pro Programmname eigene Daten an (in WSL nachgewiesen) – sie gehören nur StudyScope.</summary>
     public IReadOnlyList<string> AppCacheDirectories =>
         new[] { Path.Combine(CacheHome, "StudyScope.UI"), Path.Combine(DataHome, "StudyScope.UI") };

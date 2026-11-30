@@ -1,0 +1,163 @@
+@using StudyScope.ViewModels
+@inject OfflineVoiceSettingsViewModel OfflineVm
+@implements IDisposable
+
+<div class="ov-section">
+    <h4 class="ov-title">@UiStrings.Offline_Title</h4>
+    <div class="ov-intro">@UiStrings.Offline_Intro</div>
+
+    @if (OfflineVm.BlockingHint is { } blocking)
+    {
+        <div class="ov-note warn">💡 @blocking</div>
+    }
+    else
+    {
+        @if (!OfflineVm.IsRuntimeAvailable)
+        {
+            <div class="ov-note warn">
+                ⚠️ @VmStrings.OfflineVoice_RuntimeMissing
+                <div class="ov-actions">
+                    <button type="button" class="ov-btn" style="background: var(--ss-info);" @onclick="OfflineVm.OpenRuntimeDownload">@UiStrings.Offline_InstallRuntime</button>
+                    <button type="button" class="ov-link" @onclick="OfflineVm.Refresh">@UiStrings.Offline_Recheck</button>
+                </div>
+            </div>
+        }
+
+        <div class="ov-row">
+            <div class="ov-main">
+                <b>@UiStrings.Offline_Program</b>
+                <span class="ov-meta">@Loc.Format(UiStrings.Offline_ProgramVersion, ("version", OfflineVm.EngineVersion)) ·
+                    @if (OfflineVm.EngineSizeText is { } engineSize) { <span>@engineSize · </span> }
+                    <span class="@(OfflineVm.IsEngineInstalled ? "ov-ok" : "ov-muted")">@(OfflineVm.IsEngineInstalled ? VmStrings.OfflineVoice_Installed : VmStrings.OfflineVoice_NotInstalled)</span>
+                </span>
+            </div>
+            @RowButtons(OfflineVoiceSettingsViewModel.EngineKey, OfflineVm.IsEngineInstalled)
+        </div>
+        @RowConfirm(OfflineVoiceSettingsViewModel.EngineKey)
+
+        <div class="ov-subtitle">@UiStrings.Offline_Voices</div>
+        @foreach (var voice in OfflineVm.Voices)
+        {
+            <div class="ov-row">
+                <div class="ov-main">
+                    <b>@voice.Name</b>
+                    <span class="ov-meta">@voice.LanguageName · @voice.GenderText · @voice.SizeText ·
+                        <span class="@(voice.IsInstalled ? "ov-ok" : "ov-muted")">@(voice.IsInstalled ? VmStrings.OfflineVoice_Installed : VmStrings.OfflineVoice_NotInstalled)</span>
+                    </span>
+                    <span class="ov-meta ov-small">
+                        @Loc.Format(UiStrings.Offline_License, ("license", voice.License), ("attribution", voice.Attribution))
+                        <button type="button" class="ss-link-btn" @onclick="() => OfflineVm.OpenSource(voice.SourceUrl)">↗</button>
+                    </span>
+                </div>
+                @if (voice.IsInstalled)
+                {
+                    <button type="button" class="ov-btn" style="background: var(--ss-info);" disabled="@(!OfflineVm.CanTest(voice.Language))"
+                            title="@UiStrings.Offline_TestTitle" @onclick="() => OfflineVm.TestAsync(voice.Language)">@UiStrings.Offline_Test</button>
+                }
+                @RowButtons(voice.Key, voice.IsInstalled)
+            </div>
+            @RowConfirm(voice.Key)
+        }
+
+        @if (OfflineVm.Downloading != null)
+        {
+            <div class="ov-progress-row">
+                <div class="ov-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@((int)(OfflineVm.Progress * 100))">
+                    <div class="ov-progress-bar" style="width: @((OfflineVm.Progress * 100).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%;"></div>
+                </div>
+                <span class="ov-meta">@OfflineVm.ProgressText</span>
+                <button type="button" class="ov-link" @onclick="OfflineVm.CancelDownload">@UiStrings.Common_Cancel</button>
+            </div>
+        }
+
+        <div class="ov-meta ov-small">@Loc.Format(UiStrings.Offline_Folder, ("path", OfflineVm.RootDirectory))</div>
+        <div class="ov-meta ov-small">
+            @Loc.Format(UiStrings.Offline_Notice, ("version", OfflineVm.EngineVersion))
+            <button type="button" class="ss-link-btn" @onclick="() => OfflineVm.OpenSource(OfflineVm.EngineReleaseUrl)">↗</button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(OfflineVm.StatusMessage))
+    {
+        <div class="ov-note @(OfflineVm.IsError ? "error" : "success")" role="status">
+            @OfflineVm.StatusMessage
+            @if (!string.IsNullOrWhiteSpace(OfflineVm.StatusDetail))
+            {
+                <details class="ov-small"><summary>@UiStrings.Common_TechnicalDetails</summary><pre class="ov-detail">@OfflineVm.StatusDetail</pre></details>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .ov-section { display: flex; flex-direction: column; gap: 8px; padding-block-end: 12px; border-block-end: 1px solid var(--ss-border-light); }
+    .ov-title { margin: 0; font-size: 14px; }
+    .ov-subtitle { font-size: 12.5px; font-weight: bold; color: var(--ss-text-2); margin-block-start: 4px; }
+    .ov-intro { font-size: 12px; color: var(--ss-text-2); line-height: 1.5; }
+    .ov-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 8px; border: 1px solid var(--ss-border-light); border-radius: 4px; background: var(--ss-surface); }
+    .ov-main { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 200px; font-size: 13px; }
+    .ov-meta { font-size: 12px; color: var(--ss-text-muted); }
+    .ov-small { font-size: 11.5px; }
+    .ov-ok { color: var(--ss-success-fg); font-weight: 600; }
+    .ov-muted { color: var(--ss-text-muted); }
+    .ov-btn { padding: 5px 10px; color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer; font-size: 12.5px; font-weight: bold; white-space: nowrap; }
+    .ov-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .ov-link { background: none; border: none; color: var(--ss-link); cursor: pointer; font-size: 12.5px; padding: 2px 4px; }
+    .ov-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-block-start: 6px; }
+    .ov-note { font-size: 12px; padding: 7px 10px; border-radius: 4px; line-height: 1.45; }
+    .ov-note.warn { background: var(--ss-warning-bg); color: var(--ss-warning-text); border: 1px solid var(--ss-warning-border); }
+    .ov-note.error { background: var(--ss-danger-bg); color: var(--ss-danger-text); border: 1px solid var(--ss-danger-border); }
+    .ov-note.success { background: var(--ss-success-bg); color: var(--ss-success-text); border: 1px solid var(--ss-success-border); }
+    .ov-note.confirm { background: var(--ss-info-bg); color: var(--ss-info-text); border: 1px solid var(--ss-info-border); }
+    .ov-progress-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ov-progress { flex: 1; min-width: 160px; height: 8px; background: var(--ss-border-light); border-radius: 4px; overflow: hidden; }
+    .ov-progress-bar { height: 100%; background: var(--ss-primary); }
+    .ov-detail { white-space: pre-wrap; font-size: 11px; margin: 4px 0 0; }
+</style>
+
+@code {
+    private RenderFragment RowButtons(string key, bool installed) => __builder =>
+    {
+        if (installed)
+        {
+            <button type="button" class="ov-btn" style="background: var(--ss-secondary);" disabled="@OfflineVm.IsBusy" @onclick="() => OfflineVm.AskRemove(key)">@UiStrings.Offline_Remove</button>
+        }
+        else
+        {
+            <button type="button" class="ov-btn" style="background: var(--ss-primary);" disabled="@(!OfflineVm.CanDownload(key))" @onclick="() => OfflineVm.AskDownload(key)">@UiStrings.Offline_Download</button>
+        }
+    };
+
+    private RenderFragment RowConfirm(string key) => __builder =>
+    {
+        if (OfflineVm.PendingDownload == key && OfflineVm.ConfirmText is { } text)
+        {
+            <div class="ov-note confirm">
+                @text
+                <div class="ov-actions">
+                    <button type="button" class="ov-btn" style="background: var(--ss-success);" @onclick="OfflineVm.ConfirmDownloadAsync">@UiStrings.Offline_DownloadNow</button>
+                    <button type="button" class="ov-link" @onclick="OfflineVm.CancelConfirmation">@UiStrings.Common_Cancel</button>
+                </div>
+            </div>
+        }
+        else if (OfflineVm.PendingRemove == key)
+        {
+            <div class="ov-note warn">
+                @if (key == OfflineVoiceSettingsViewModel.EngineKey)
+                {
+                    @VmStrings.OfflineVoice_RemoveVoicesFirst
+                }
+                <div class="ov-actions">
+                    <button type="button" class="ov-btn" style="background: var(--ss-danger);" @onclick="OfflineVm.ConfirmRemove">@UiStrings.Offline_RemoveConfirm</button>
+                    <button type="button" class="ov-link" @onclick="OfflineVm.CancelConfirmation">@UiStrings.Common_Cancel</button>
+                </div>
+            </div>
+        }
+    };
+
+    protected override void OnInitialized() => OfflineVm.PropertyChanged += OnChanged;
+
+    private void OnChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => OfflineVm.PropertyChanged -= OnChanged;
+}
