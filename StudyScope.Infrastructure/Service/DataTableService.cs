@@ -13,7 +13,7 @@ namespace StudyScope.Infrastructure.Services;
 /// Datentabellen per KI nach Vorlage (Begriffe, Vergleich, Zeitleiste, Personen, Formeln, eigene Vorgabe),
 /// Ergänzen weiterer Zeilen, Speicherung aller Tabellen eines Profils unter <c>DataTables/&lt;Profil&gt;.json</c> und Exporte.
 /// </summary>
-public class DataTableService : IDataTableService
+public partial class DataTableService : IDataTableService
 {
     /// <summary>Höchstzahl an Textstellen je KI-Aufruf (Kontextgröße lokaler Modelle).</summary>
     public const int MaxChunks = 16;
@@ -58,6 +58,7 @@ public class DataTableService : IDataTableService
         string topic,
         string fallbackTitle,
         string? outputLanguage = null,
+        IReadOnlyList<WebSearchResult>? webResults = null,
         CancellationToken cancellationToken = default)
     {
         var all = chunks.ToList();
@@ -65,14 +66,15 @@ public class DataTableService : IDataTableService
         if (selected.Count == 0)
             return new DataTableGenerationResult { FailureReason = MindmapFailureReason.NoContent };
 
+        var web = webResults is { Count: > 0 } ? webResults : null;
         var language = ResultLanguage.Resolve(outputLanguage, selected.Select(c => c.Text));
         var columns = NormalizeColumnNames(customColumns);
-        var prompt = ResultLanguage.ApplyToPrompt(BuildPrompt(template, customInstruction, columns, topic), language);
-        var raw = await _llmService.AskAsync(LlmRequest.ForTask(TaskKind.DataTable, prompt, selected.Select(LabelChunk), language), cancellationToken);
+        var prompt = ResultLanguage.ApplyToPrompt(BuildPrompt(template, customInstruction, columns, topic, withWeb: web != null), language);
+        var raw = await _llmService.AskAsync(BuildRequest(prompt, selected, web, language), cancellationToken);
 
         var sources = all.Select(c => c.SourceDocument).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         var fallback = string.IsNullOrWhiteSpace(fallbackTitle) ? ResultLanguage.Content(language, () => ContentStrings.Content_DataTableTitle) : fallbackTitle;
-        var parsed = AnalyzeResponse(raw, fallback, sources, columns.Count > 0 ? columns : null);
+        var parsed = AnalyzeResponse(raw, fallback, sources, columns.Count > 0 ? columns : null, web, DateTime.Now, selected.Select(c => c.Text));
 
         if (parsed.Value != null)
         {
@@ -100,6 +102,7 @@ public class DataTableService : IDataTableService
         IEnumerable<SourceChunk> chunks,
         int maxNewRows,
         string? outputLanguage = null,
+        IReadOnlyList<WebSearchResult>? webResults = null,
         CancellationToken cancellationToken = default)
     {
         var all = chunks.ToList();
@@ -109,11 +112,12 @@ public class DataTableService : IDataTableService
 
         // Neue Zeilen in der Sprache der vorhandenen Tabelle (ältere Tabellen ohne Angabe: Einstellung)
         var language = ResultLanguage.FromCode(table.Language) ?? ResultLanguage.Resolve(outputLanguage, selected.Select(c => c.Text));
-        var prompt = ResultLanguage.ApplyToPrompt(BuildMoreRowsPrompt(table), language);
-        var raw = await _llmService.AskAsync(LlmRequest.ForTask(TaskKind.DataTable, prompt, selected.Select(LabelChunk), language), cancellationToken);
+        var web = webResults is { Count: > 0 } ? webResults : null;
+        var prompt = ResultLanguage.ApplyToPrompt(BuildMoreRowsPrompt(table, withWeb: web != null), language);
+        var raw = await _llmService.AskAsync(BuildRequest(prompt, selected, web, language), cancellationToken);
 
         var sources = all.Select(c => c.SourceDocument).Concat(table.SourceDocuments).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-        var parsed = AnalyzeResponse(raw, table.Title, sources, table.Columns);
+        var parsed = AnalyzeResponse(raw, table.Title, sources, table.Columns, web, DateTime.Now, selected.Select(c => c.Text));
         if (parsed.Value == null)
         {
             return new DataTableRowsResult
@@ -147,6 +151,15 @@ public class DataTableService : IDataTableService
         return ChunkSelector.SelectByKeywords(chunks, topic ?? string.Empty, batchIndex, MaxChunks, c => c.Text);
     }
 
+    /// <summary>
+    /// Anfrage an die KI: ohne Web-Treffer genau wie bisher (<see cref="LlmRequest.ForTask"/>), mit Treffern zusätzlich
+    /// die bereinigten Web-Auszüge „[W1] Internet: …“ hinter den Unterlagen und <see cref="LlmRequest.WebSearch"/>.
+    /// </summary>
+    public static LlmRequest BuildRequest(string prompt, IReadOnlyList<SourceChunk> selected, IReadOnlyList<WebSearchResult>? web, CultureInfo language) =>
+        web is { Count: > 0 }
+            ? LlmRequest.ForTaskWithWeb(TaskKind.DataTable, prompt, selected.Select(LabelChunk).Concat(WebContextPrompt.WebChunks(web)), language)
+            : LlmRequest.ForTask(TaskKind.DataTable, prompt, selected.Select(LabelChunk), language);
+
     /// <summary>Textstelle mit vorangestellter Quellenangabe, damit die KI jeder Zeile ihr Dokument zuordnen kann.</summary>
     public static string LabelChunk(SourceChunk chunk) => $"[Quelle: {chunk.SourceDocument}]\n{chunk.Text}";
 
@@ -154,7 +167,7 @@ public class DataTableService : IDataTableService
     /// Prompt für eine neue Tabelle. Beginnt mit „Erstelle eine Datentabelle“ (Erkennung der Fake-KI) und verlangt ein
     /// JSON-Array mit genau einem Objekt (der Dispatcher gibt bei „JSON-Array“ für einige Provider den JSON-Modus vor).
     /// </summary>
-    public static string BuildPrompt(DataTableTemplate template, string customInstruction, IReadOnlyList<string> customColumns, string? topic)
+    public static string BuildPrompt(DataTableTemplate template, string customInstruction, IReadOnlyList<string> customColumns, string? topic, bool withWeb = false)
     {
         var sb = new StringBuilder();
         sb.Append("Erstelle eine Datentabelle aus den bereitgestellten Textauszügen.\n");
@@ -174,20 +187,20 @@ public class DataTableService : IDataTableService
                 sb.Append("Spalten: Wähle 2 bis 6 passende Spalten.\n");
         }
 
-        AppendFormatRules(sb);
+        AppendFormatRules(sb, withWeb);
         sb.Append("- Höchstens 30 Zeilen, jede Zeile nur einmal.\n");
         return sb.ToString();
     }
 
     /// <summary>Prompt für „Weitere Zeilen ergänzen“: feste Spalten, vorhandene Zeilen werden genannt.</summary>
-    public static string BuildMoreRowsPrompt(DataTableDocument table)
+    public static string BuildMoreRowsPrompt(DataTableDocument table, bool withWeb = false)
     {
         var sb = new StringBuilder();
         sb.Append("Erstelle eine Datentabelle: Ergänze weitere Zeilen für die vorhandene Tabelle „").Append(table.Title).Append("“ aus den bereitgestellten Textauszügen.\n");
         sb.Append("Art der Tabelle: ").Append(TemplateInstruction(table.Template, table.CustomInstruction)).Append('\n');
         AppendTopic(sb, table.Topic);
         sb.Append("Spalten (verbindlich, genau diese in dieser Reihenfolge): ").Append(string.Join(" | ", table.Columns)).Append('\n');
-        AppendFormatRules(sb);
+        AppendFormatRules(sb, withWeb);
         sb.Append("- Höchstens 20 neue Zeilen.\n");
 
         var existing = table.Rows
@@ -212,7 +225,7 @@ public class DataTableService : IDataTableService
             sb.Append("Thema: Nimm nur Angaben zum Thema „").Append(topic.Trim()).Append("“ auf.\n");
     }
 
-    private static void AppendFormatRules(StringBuilder sb)
+    private static void AppendFormatRules(StringBuilder sb, bool withWeb)
     {
         sb.Append("Antworte AUSSCHLIESSLICH als gültiges JSON-Array mit genau EINEM Objekt, ohne Einleitung, ohne Markdown und ohne Schlusssatz.\n");
         sb.Append("Schema:\n");
@@ -220,6 +233,11 @@ public class DataTableService : IDataTableService
         sb.Append("\"rows\": [{\"cells\": [\"Wert zu Spalte 1\", \"Wert zu Spalte 2\"], \"source\": \"Dateiname\"}]}]\n");
         sb.Append("Regeln:\n");
         sb.Append("- Jeder Textauszug beginnt mit [Quelle: Dateiname]. Gib in \"source\" den Dateinamen des Auszugs an, aus dem die Zeile stammt.\n");
+        if (withWeb)
+        {
+            sb.Append("- Auszüge mit [W1], [W2] … stammen aus einer Websuche. Stammt eine Zeile aus dem Internet, gib in \"source\" nur die Marke an (z. B. \"W2\"); ");
+            sb.Append("stützt sie sich auf eine Unterlage und das Internet, beides (z. B. \"Dateiname; W2\"). Keine Webadressen oder Links in Zellen oder Quelle.\n");
+        }
         sb.Append("- \"cells\" hat genau so viele Einträge wie \"columns\", in derselben Reihenfolge. Keine eigene Spalte für die Quelle.\n");
         sb.Append("- Verwende NUR Angaben, die in den Auszügen stehen. Steht eine Angabe nicht im Text, lass die Zelle leer (\"\") – nichts erfinden, nichts schätzen.\n");
         sb.Append("- Zellen kurz und sachlich (Stichworte oder ein Satz). Sprache: Deutsch.\n");
@@ -245,12 +263,56 @@ public class DataTableService : IDataTableService
     /// Ist <paramref name="targetColumns"/> gesetzt, werden die Zellen diesen Spalten zugeordnet (über den Namen,
     /// sonst über die Position).
     /// </summary>
+    /// <param name="webResults">Treffer der Websuche dieses Aufrufs (Marken „W1“ … in der Quelle); null = ohne Websuche.</param>
+    /// <param name="retrievedAt">Zeitpunkt der Suche für <see cref="WebSource.RetrievedAt"/>.</param>
+    /// <param name="documentTexts">Texte der an die KI gegebenen Auszüge aus den Unterlagen: Webadressen daraus bleiben
+    /// in den Zellen stehen (nur mit Websuche von Bedeutung).</param>
     public static LenientJson.Result<DataTableDocument> AnalyzeResponse(
         string? rawResponse,
         string fallbackTitle,
         IReadOnlyList<string>? knownSources = null,
-        IReadOnlyList<string>? targetColumns = null) =>
-        LenientJson.Analyze(rawResponse, element => BuildTable(element, fallbackTitle, knownSources ?? Array.Empty<string>(), targetColumns));
+        IReadOnlyList<string>? targetColumns = null,
+        IReadOnlyList<WebSearchResult>? webResults = null,
+        DateTime? retrievedAt = null,
+        IEnumerable<string>? documentTexts = null)
+    {
+        var web = webResults is { Count: > 0 }
+            ? new WebContext(webResults, retrievedAt ?? DateTime.Now, KnownAddresses(documentTexts, webResults))
+            : null;
+        return LenientJson.Analyze(rawResponse, element => BuildTable(element, fallbackTitle, knownSources ?? Array.Empty<string>(), targetColumns, web));
+    }
+
+    /// <summary>Treffer der Websuche eines Aufrufs samt Zeitpunkt und den Adressen, die in Zellen stehen bleiben dürfen.</summary>
+    private sealed record WebContext(IReadOnlyList<WebSearchResult> Results, DateTime RetrievedAt, IReadOnlySet<string> KnownAddresses);
+
+    /// <summary>
+    /// Adressen, die tatsächlich vorliegen: aus den Auszügen der Unterlagen und die Adressen der Treffer
+    /// (verglichen über <see cref="AddressKey"/>).
+    /// </summary>
+    private static HashSet<string> KnownAddresses(IEnumerable<string>? documentTexts, IReadOnlyList<WebSearchResult> webResults)
+    {
+        var known = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var text in documentTexts ?? Enumerable.Empty<string>())
+            foreach (System.Text.RegularExpressions.Match m in WebAddressRegex().Matches(text ?? string.Empty))
+                known.Add(AddressKey(m.Value));
+        foreach (var result in webResults)
+            if (!string.IsNullOrWhiteSpace(result.Url))
+                known.Add(AddressKey(result.Url));
+        return known;
+    }
+
+    /// <summary>
+    /// Vergleichsschlüssel einer Adresse: ohne Satzzeichen am Ende, „www.…“ wie „http://www.…“, danach wie
+    /// <see cref="WebSearchHttp.DuplicateKey"/> (Host ohne Groß-/Kleinschreibung, http/https gleich, ohne Fragment und „/“ am Ende).
+    /// </summary>
+    internal static string AddressKey(string address)
+    {
+        var trimmed = address.Trim().TrimEnd('.', ',', ';', ':', '!', '?', '\'', '"');
+        var absolute = trimmed.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ? "http://" + trimmed : trimmed;
+        return Uri.TryCreate(absolute, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https"
+            ? WebSearchHttp.DuplicateKey(uri)
+            : trimmed.ToLowerInvariant();
+    }
 
     private static bool IsTable(JsonElement element) =>
         element.ValueKind == JsonValueKind.Object && LenientJson.GetProperty(element, RowsKeys) is { ValueKind: JsonValueKind.Array };
@@ -259,7 +321,7 @@ public class DataTableService : IDataTableService
         element.ValueKind == JsonValueKind.Object && !IsTable(element) &&
         element.EnumerateObject().Any(p => p.Value.ValueKind is JsonValueKind.String or JsonValueKind.Number or JsonValueKind.Array);
 
-    private static DataTableDocument? BuildTable(JsonElement element, string fallbackTitle, IReadOnlyList<string> knownSources, IReadOnlyList<string>? targetColumns)
+    private static DataTableDocument? BuildTable(JsonElement element, string fallbackTitle, IReadOnlyList<string> knownSources, IReadOnlyList<string>? targetColumns, WebContext? web)
     {
         // Hülle aus dem JSON-Modus (z. B. {"tabelle": {...}} oder {"items": [...]}) auspacken
         element = LenientJson.Unwrap(element, e => IsTable(e) || LenientJson.IsArrayOf(e, IsTable));
@@ -279,7 +341,7 @@ public class DataTableService : IDataTableService
             {
                 // Direkt eine Liste von Zeilen (Objekte oder Arrays)
                 rowsElement = element;
-                return Finish(title, null, rowsElement, fallbackTitle, knownSources, targetColumns);
+                return Finish(title, null, rowsElement, fallbackTitle, knownSources, targetColumns, web);
             }
         }
 
@@ -293,14 +355,14 @@ public class DataTableService : IDataTableService
                 .Select(p => p.Value)
                 .FirstOrDefault(v => v.ValueKind == JsonValueKind.Array && v.EnumerateArray().Any(r => IsRowObject(r) || r.ValueKind == JsonValueKind.Array));
             return list.ValueKind == JsonValueKind.Array
-                ? Finish(string.Empty, null, list, fallbackTitle, knownSources, targetColumns)
+                ? Finish(string.Empty, null, list, fallbackTitle, knownSources, targetColumns, web)
                 : null;
         }
 
         title = LenientJson.GetString(element, TitleKeys);
         columnsElement = LenientJson.GetProperty(element, ColumnsKeys);
         rowsElement = rows;
-        return Finish(title, columnsElement, rowsElement, fallbackTitle, knownSources, targetColumns);
+        return Finish(title, columnsElement, rowsElement, fallbackTitle, knownSources, targetColumns, web);
     }
 
     private static DataTableDocument? Finish(
@@ -309,7 +371,8 @@ public class DataTableService : IDataTableService
         JsonElement rowsElement,
         string fallbackTitle,
         IReadOnlyList<string> knownSources,
-        IReadOnlyList<string>? targetColumns)
+        IReadOnlyList<string>? targetColumns,
+        WebContext? web)
     {
         var columns = ReadColumnNames(columnsElement);
 
@@ -362,20 +425,16 @@ public class DataTableService : IDataTableService
         if (targetColumns is { Count: > 0 })
         {
             var map = MapColumns(columns, targetColumns);
-            rows = rawRows.Select(r => new DataTableRow
-            {
-                Cells = map.Select(i => i >= 0 && i < r.Cells.Count ? r.Cells[i] : string.Empty).ToList(),
-                Source = ResolveSource(r.Source, knownSources)
-            }).ToList();
+            rows = rawRows.Select(r => MakeRow(
+                map.Select(i => i >= 0 && i < r.Cells.Count ? r.Cells[i] : string.Empty).ToList(),
+                r.Source, knownSources, web)).ToList();
             columns = targetColumns.ToList();
         }
         else
         {
-            rows = rawRows.Select(r => new DataTableRow
-            {
-                Cells = Enumerable.Range(0, columns.Count).Select(i => i < r.Cells.Count ? r.Cells[i] : string.Empty).ToList(),
-                Source = ResolveSource(r.Source, knownSources)
-            }).ToList();
+            rows = rawRows.Select(r => MakeRow(
+                Enumerable.Range(0, columns.Count).Select(i => i < r.Cells.Count ? r.Cells[i] : string.Empty).ToList(),
+                r.Source, knownSources, web)).ToList();
         }
 
         rows = rows.Where(r => r.Cells.Any(c => c.Length > 0)).ToList();
@@ -530,6 +589,89 @@ public class DataTableService : IDataTableService
         return knownSources.Count == 1 ? knownSources[0] : string.Empty;
     }
 
+    /// <summary>
+    /// Zeile aus den Zellen und der Quellenangabe der KI. Ohne Websuche genau wie bisher (<see cref="ResolveSource"/>).
+    /// Mit Websuche werden Marken „W n“ den Treffern zugeordnet (Titel und Adresse nur aus den Treffern) und Webadressen
+    /// aus den Zellen entfernt, die weder in den Auszügen der Unterlagen noch unter den Treffern vorkommen – eine von der
+    /// KI erfundene Adresse erscheint so weder in der Ansicht noch im Export, eine Adresse aus den Unterlagen bleibt.
+    /// </summary>
+    private static DataTableRow MakeRow(List<string> cells, string rawSource, IReadOnlyList<string> knownSources, WebContext? web)
+    {
+        if (web == null)
+            return new DataTableRow { Cells = cells, Source = ResolveSource(rawSource, knownSources) };
+
+        var (document, webSources) = ResolveSources(rawSource, knownSources, web.Results, web.RetrievedAt);
+        return new DataTableRow
+        {
+            Cells = cells.Select(c => RemoveWebAddresses(c, web.KnownAddresses)).ToList(),
+            Source = document,
+            WebSources = webSources.Count > 0 ? webSources : null
+        };
+    }
+
+    /// <summary>
+    /// Quellenangabe der KI bei einer Tabelle mit Websuche: Marken „W2“/„[W2]“ (auch „Web: W2“) werden den Treffern
+    /// zugeordnet – unbekannte Marken entfallen, gleiche Adresse nur einmal. Der Rest wird wie bisher einem Dateinamen
+    /// zugeordnet (<see cref="ResolveSource"/>); stützt sich die Zeile nur auf das Internet, bleibt die Unterlage leer.
+    /// Titel und Adresse stammen ausschließlich aus <paramref name="webResults"/>, nie aus dem Text der KI.
+    /// </summary>
+    public static (string Document, List<WebSource> Web) ResolveSources(
+        string? source, IReadOnlyList<string> knownSources, IReadOnlyList<WebSearchResult> webResults, DateTime retrievedAt)
+    {
+        var text = source ?? string.Empty;
+        var web = new List<WebSource>();
+        var rest = WebMarkerRegex().Replace(text, m =>
+        {
+            var index = int.Parse(m.Groups["n"].Value, CultureInfo.InvariantCulture) - 1;
+            if (index >= 0 && index < webResults.Count)
+            {
+                var found = WebSource.From(webResults[index], retrievedAt);
+                if (!web.Any(w => w.SameUrl(found)))
+                    web.Add(found);
+            }
+            return " ";
+        });
+
+        // Webadressen der KI nie als Quelle übernehmen; Vorsätze und Trenner übrig gebliebener Teile entfernen
+        rest = RemoveWebAddresses(rest);
+        rest = WebWordRegex().Replace(rest, " ");
+        rest = rest.Trim().Trim(';', ',', '/', '|', '+', '&', '-', '–', ':').Trim();
+
+        if (rest.Length == 0)
+            return (web.Count > 0 ? string.Empty : ResolveSource(string.Empty, knownSources), web);
+
+        var document = ResolveSource(rest, knownSources);
+        return (document, web);
+    }
+
+    /// <summary>Entfernt Webadressen (http/https bzw. „www.…“) aus einem KI-Text.</summary>
+    public static string RemoveWebAddresses(string? text) => RemoveWebAddresses(text, null);
+
+    /// <summary>
+    /// Entfernt Webadressen aus einem KI-Text, außer denen in <paramref name="keep"/> (Schlüssel über <see cref="AddressKey"/>).
+    /// </summary>
+    private static string RemoveWebAddresses(string? text, IReadOnlySet<string>? keep)
+    {
+        if (string.IsNullOrEmpty(text)) return string.Empty;
+        var cleaned = WebAddressRegex().Replace(text, m => keep != null && keep.Contains(AddressKey(m.Value)) ? m.Value : string.Empty);
+        if (cleaned.Length == text.Length) return text;
+        return MultiSpaceRegex().Replace(cleaned, " ").Replace(" ,", ",").Replace("()", string.Empty).Replace("[]", string.Empty).Trim();
+    }
+
+    /// <summary>Marke eines Web-Treffers in der Quelle: „W2“, „[W2]“, „w 2“ (nicht als Teil eines Wortes).</summary>
+    [System.Text.RegularExpressions.GeneratedRegex(@"\[?\s*(?<![\p{L}\p{N}])[Ww]\s?(?<n>\d{1,3})(?![\p{L}\p{N}])\s*\]?")]
+    private static partial System.Text.RegularExpressions.Regex WebMarkerRegex();
+
+    /// <summary>Vorsätze „Web:“, „Internet:“, „Websuche“ vor bzw. ohne Marke.</summary>
+    [System.Text.RegularExpressions.GeneratedRegex(@"(?<![\p{L}\p{N}])(Websuche|Web|Internet)(?![\p{L}\p{N}])\s*:?", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex WebWordRegex();
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"(https?://|www\.)[^\s<>""\]\)]+", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex WebAddressRegex();
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"[ \t]{2,}")]
+    private static partial System.Text.RegularExpressions.Regex MultiSpaceRegex();
+
     // ---------------- Wiederholungen ----------------
 
     /// <summary>
@@ -636,6 +778,8 @@ public class DataTableService : IDataTableService
                 {
                     row.Cells ??= new List<string>();
                     row.Source ??= string.Empty;
+                    row.WebSources?.RemoveAll(w => w == null || string.IsNullOrWhiteSpace(w.Url));
+                    if (row.WebSources is { Count: 0 }) row.WebSources = null;
                     for (var i = 0; i < row.Cells.Count; i++)
                         row.Cells[i] ??= string.Empty;
 

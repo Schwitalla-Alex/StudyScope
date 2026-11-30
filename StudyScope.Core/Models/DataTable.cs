@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json.Serialization;
 using StudyScope.Core.Localization;
 using StudyScope.Core.Resources;
 
@@ -34,8 +35,51 @@ public class DataTableRow
     /// <summary>Zellen in der Reihenfolge von <see cref="DataTableDocument.Columns"/>; leere Zellen sind leere Texte.</summary>
     public List<string> Cells { get; set; } = new();
 
-    /// <summary>Dateiname des Dokuments, aus dem die Angaben stammen (leer, wenn unbekannt).</summary>
+    /// <summary>Dateiname des Dokuments, aus dem die Angaben stammen (leer, wenn unbekannt oder nur aus dem Internet).</summary>
     public string Source { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Web-Quellen der Zeile (Titel, Adresse, Abrufdatum aus den Treffern der Suche, nie aus KI-Text); null = keine
+    /// (ältere Tabellen, ohne Websuche erstellt).
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<WebSource>? WebSources { get; set; }
+
+    /// <summary>Die Zeile stützt sich (auch) auf eine Web-Quelle.</summary>
+    [JsonIgnore]
+    public bool HasWebSources => WebSources is { Count: > 0 };
+}
+
+/// <summary>
+/// Text der Quellspalte: Unterlage und Web-Quellen, getrennt durch „; “ (z. B. „skript.pdf; Web: Titel“). Gespeichert
+/// werden nur <see cref="DataTableRow.Source"/> und <see cref="DataTableRow.WebSources"/>; Titel und Adresse kommen nur
+/// aus den gespeicherten Treffern.
+/// </summary>
+public static class DataTableSources
+{
+    /// <summary>Trenner zwischen den Quellen einer Zeile.</summary>
+    public const string Separator = "; ";
+
+    /// <summary>Vorsatz einer Web-Quelle („Web: Titel“), in allen Sprachen gleich.</summary>
+    public const string WebPrefix = "Web: ";
+
+    /// <summary>Anzeige (Ansicht, Sortierung, Filter): „skript.pdf; Web: Titel“.</summary>
+    public static string Display(DataTableRow row) =>
+        Join(row, w => WebPrefix + w.DisplayTitle);
+
+    /// <summary>Exporte (CSV, Excel, Markdown, Text, Bericht): „skript.pdf; Web: Titel (https://…)“.</summary>
+    public static string Export(DataTableRow row) =>
+        Join(row, w => string.IsNullOrWhiteSpace(w.Url) || w.DisplayTitle == w.Url
+            ? WebPrefix + w.DisplayTitle
+            : $"{WebPrefix}{w.DisplayTitle} ({w.Url})");
+
+    private static string Join(DataTableRow row, Func<WebSource, string> web)
+    {
+        var parts = new List<string>();
+        if (!string.IsNullOrWhiteSpace(row.Source)) parts.Add(row.Source.Trim());
+        if (row.WebSources != null) parts.AddRange(row.WebSources.Select(web));
+        return string.Join(Separator, parts);
+    }
 }
 
 /// <summary>Eine gespeicherte Datentabelle.</summary>
@@ -112,6 +156,17 @@ public class DataTableDocument
 
     /// <summary>Wie oft schon „Weitere Zeilen ergänzen“ lief (wechselt den Textausschnitt).</summary>
     public int AppendCount { get; set; }
+
+    /// <summary>
+    /// Suchtext, den der Benutzer für die Websuche eingegeben hat (Vorbelegung beim Ergänzen); null = nie im Internet
+    /// gesucht. Gespeichert wird nur dieser selbst eingegebene Text, nie Treffer-Ausschnitte.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? WebQuery { get; set; }
+
+    /// <summary>Mindestens eine Zeile stützt sich auf eine Web-Quelle.</summary>
+    [JsonIgnore]
+    public bool HasWebSources => Rows.Any(r => r.HasWebSources);
 }
 
 /// <summary>Alle Datentabellen eines Profils.</summary>

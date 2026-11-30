@@ -63,12 +63,13 @@
   <data name="Sidebar_WebSearchTitle" xml:space="preserve"><value>Beantwortet Chatfragen zusätzlich mit einer Websuche. Ins Internet geht nur Ihre selbst eingegebene Frage, nie Ihre Dokumente.</value></data>
   <data name="Sidebar_WebSearchSetupTitle" xml:space="preserve"><value>Kein Suchdienst eingerichtet – ein Klick öffnet Einstellungen › Websuche.</value></data>
   <data name="WebNotice_Title" xml:space="preserve"><value>Websuche einschalten?</value></data>
-  <data name="WebNotice_Question" xml:space="preserve"><value>Bei jeder Chatfrage geht &lt;b&gt;nur Ihre selbst eingegebene Frage&lt;/b&gt; an den Suchdienst &lt;b&gt;{provider}&lt;/b&gt;. Ihre Dokumente, Auszüge daraus und Dateinamen bleiben auf diesem Gerät.</value><comment>Enthält HTML; {provider} = Name des Suchdienstes</comment></data>
+  <data name="WebNotice_Question" xml:space="preserve"><value>Ins Internet geht &lt;b&gt;nur Text, den Sie selbst eingeben&lt;/b&gt; – Ihre Chatfrage bzw. der Suchtext beim Erstellen einer Datentabelle – an den Suchdienst &lt;b&gt;{provider}&lt;/b&gt;. Ihre Dokumente, Auszüge daraus und Dateinamen bleiben auf diesem Gerät.</value><comment>Enthält HTML; {provider} = Name des Suchdienstes</comment></data>
   <data name="WebNotice_Storage" xml:space="preserve"><value>Der Suchdienst kann Ihre Anfragen speichern und auswerten.</value></data>
   <data name="WebNotice_Tavily" xml:space="preserve"><value>Tavily nutzt Anfragen laut Datenschutzerklärung auch zur Verbesserung des Dienstes und kann sie an Suchindizes Dritter (z. B. Google) weitergeben.</value></data>
   <data name="WebNotice_LocalAi" xml:space="preserve"><value>Ihre Chat-KI läuft lokal. Mit Websuche entsteht die Antwort nicht mehr vollständig offline.</value></data>
   <data name="WebNotice_Mindmap" xml:space="preserve"><value>Fragen, die aus der Mindmap kommen, suchen nie im Internet.</value></data>
   <data name="WebNotice_Profile" xml:space="preserve"><value>Die Einstellung gilt nur für das Profil &lt;b&gt;{profile}&lt;/b&gt; und lässt sich jederzeit wieder ausschalten.</value><comment>Enthält HTML; {profile} = Anzeigename des Profils</comment></data>
+  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>Die Bestätigung gilt für das Profil &lt;b&gt;{profile}&lt;/b&gt;. Das Häkchen „Auch im Internet suchen“ im Chat bleibt unverändert.</value><comment>Enthält HTML; {profile} = Anzeigename des Profils</comment></data>
   <data name="WebNotice_Accept" xml:space="preserve"><value>Verstanden, einschalten</value></data>
   <data name="Sidebar_SelectAll" xml:space="preserve"><value>✓ Alle an</value></data>
   <data name="Sidebar_DeselectAllTitle" xml:space="preserve"><value>Alle Dokumente deaktivieren</value></data>
@@ -385,6 +386,13 @@
   <data name="DataTable_ColumnsHint" xml:space="preserve"><value>Leer lassen, dann schlägt die KI passende Spalten vor. Die Spalte „{source}“ kommt immer automatisch dazu.</value><comment>{source} = Name der Quellspalte</comment></data>
   <data name="DataTable_TopicPlaceholder" xml:space="preserve"><value>z. B. Photosynthese</value></data>
   <data name="DataTable_TopicHint" xml:space="preserve"><value>Grenzt die Tabelle auf passende Textstellen ein; sonst wird das ganze Material berücksichtigt.</value></data>
+  <data name="DataTable_WebSearchTitle" xml:space="preserve"><value>Sucht beim Erstellen zusätzlich im Internet. Ins Netz geht nur der Suchtext, den Sie unten eingeben – nie Ihre Dokumente.</value></data>
+  <data name="DataTable_AppendWebSearch" xml:space="preserve"><value>🌐 Beim Ergänzen auch im Internet suchen</value></data>
+  <data name="DataTable_WebQueryLabel" xml:space="preserve"><value>Im Internet suchen nach</value></data>
+  <data name="DataTable_WebQueryPlaceholder" xml:space="preserve"><value>z. B. Kennzahlen Photosynthese C4-Pflanzen</value></data>
+  <data name="DataTable_WebQueryMeta" xml:space="preserve"><value>Websuche: „{query}“</value><comment>{query} = selbst eingegebener Suchtext</comment></data>
+  <data name="DataTable_WebBadgeTitle" xml:space="preserve"><value>Enthält Angaben aus dem Internet</value></data>
+  <data name="DataTable_BusySearchingWeb" xml:space="preserve"><value>🌐 Suche im Internet …</value></data>
   <data name="DataTable_Saved" xml:space="preserve"><value>📊 Gespeicherte Tabellen</value></data>
   <data name="DataTable_ItemMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# Zeile} other {# Zeilen}} · {date}</value></data>
   <data name="DataTable_DeleteTable" xml:space="preserve"><value>Tabelle löschen</value></data>

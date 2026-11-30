@@ -4,6 +4,7 @@
 @inject DataTableViewModel DtVm
 @inject DocumentListViewModel DocVm
 @inject IJSRuntime JSRuntime
+@inject StudyScope.Core.Interfaces.IExternalLinkOpener LinkOpener
 @implements IDisposable
 
 <div class="dt-root">
@@ -27,7 +28,9 @@
     {
         <div class="dt-info">
             <div style="font-weight: 600; font-size: 13px;">
-                @(DtVm.IsAppending
+                @(DtVm.IsSearchingWeb
+                    ? UiStrings.DataTable_BusySearchingWeb
+                    : DtVm.IsAppending
                     ? UiStrings.DataTable_BusyAppending
                     : Loc.Format(UiStrings.DataTable_BusyGenerating, ("template", TemplateTexts.Name(DtVm.Template))))
             </div>
@@ -63,6 +66,10 @@
                         <summary style="cursor: pointer; font-size: 11px; opacity: 0.85;">@UiStrings.Common_TechnicalDetailsAi</summary>
                         <pre class="dt-details-raw">@DtVm.StatusDetails</pre>
                     </details>
+                }
+                @if (DtVm.StatusOpensWebSettings && OnOpenWebSearchSettings.HasDelegate)
+                {
+                    <button type="button" class="ss-chat-action" style="margin-top: 6px;" @onclick="() => OnOpenWebSearchSettings.InvokeAsync()">@UiStrings.Chat_OpenWebSearchSettings</button>
                 }
             </div>
             <button style="background: none; border: none; cursor: pointer; color: inherit; font-weight: bold; font-size: 14px; align-self: flex-start;" title="@UiStrings.Common_Dismiss" aria-label="@UiStrings.Common_Dismiss" @onclick="DtVm.ClearStatus">✕</button>
@@ -110,6 +117,11 @@
                     <input class="dt-input" placeholder="@UiStrings.DataTable_TopicPlaceholder" @bind="DtVm.Topic" @bind:event="oninput" />
                     <div class="dt-meta" style="margin-top: 3px;">@UiStrings.DataTable_TopicHint</div>
 
+                    @if (DtVm.IsWebSearchAvailable)
+                    {
+                        @WebSearchOption(DataTableWebTarget.NewTable, DtVm.UseWebSearch, DtVm.WebQuery, v => DtVm.WebQuery = v)
+                    }
+
                     <label class="dt-label">@UiStrings.Common_TitleLabel <span style="font-weight: normal; color: var(--ss-text-muted);">@UiStrings.Common_TitleOptionalHint</span></label>
                     <input class="dt-input" @bind="DtVm.CustomTitle" @bind:event="oninput" />
 
@@ -148,7 +160,13 @@
                                 {
                                     <div class="dt-item-title" title="@t.Title"><LanguageBadge Code="@t.Language" />@t.Title</div>
                                 }
-                                <div class="dt-meta">@Loc.Format(UiStrings.DataTable_ItemMeta, ("template", TemplateTexts.Name(t.Template)), ("rows", t.Rows.Count), ("date", t.CreatedAt.ToString("g")))</div>
+                                <div class="dt-meta">
+                                    @Loc.Format(UiStrings.DataTable_ItemMeta, ("template", TemplateTexts.Name(t.Template)), ("rows", t.Rows.Count), ("date", t.CreatedAt.ToString("g")))
+                                    @if (t.HasWebSources)
+                                    {
+                                        <span class="dt-web-badge" title="@UiStrings.DataTable_WebBadgeTitle">🌐</span>
+                                    }
+                                </div>
                             </div>
                             <div style="display: flex; gap: 2px; flex-shrink: 0;" @onclick:stopPropagation="true">
                                 @if (renameId == t.Id)
@@ -196,6 +214,10 @@
                                 {
                                     <span> · @Loc.Format(UiStrings.DataTable_SourcesMeta, ("sources", string.Join(", ", selected.SourceDocuments)))</span>
                                 }
+                                @if (!string.IsNullOrWhiteSpace(selected.WebQuery))
+                                {
+                                    <span> · @Loc.Format(UiStrings.DataTable_WebQueryMeta, ("query", selected.WebQuery))</span>
+                                }
                             </div>
                             </div>
                         </div>
@@ -207,6 +229,13 @@
                             <button type="button" class="dt-btn" style="background: var(--ss-primary);" disabled="@(DtVm.IsBusy || selected.Columns.Count >= DataTableDocument.MaxColumns)" title="@UiStrings.DataTable_AddColumnTitle" @onclick="StartAddColumn">@UiStrings.DataTable_AddColumn</button>
                         </div>
                     </div>
+
+                    @if (DtVm.IsWebSearchAvailable && !DtVm.IsAtRowLimit)
+                    {
+                        <div class="dt-append-web">
+                            @WebSearchOption(DataTableWebTarget.MoreRows, DtVm.AppendUseWebSearch, DtVm.AppendWebQuery, v => DtVm.AppendWebQuery = v)
+                        </div>
+                    }
 
                     @if (DtVm.IsAtRowLimit)
                     {
@@ -352,6 +381,12 @@
         </div>
     </div>
 
+    @if (DtVm.IsWebNoticeOpen)
+    {
+        <WebSearchNoticeDialog ProviderName="@DtVm.WebSearchProviderName" ProfileName="@DocVm.CurrentProfileDisplayName" IsLocalAi="DtVm.IsLocalChatAi"
+                               ForChat="false" OnAccept="DtVm.AcceptWebNoticeAsync" OnCancel="DtVm.CancelWebNotice" />
+    }
+
     <style>
         .dt-root { flex: 1; display: flex; flex-direction: column; background: var(--ss-panel-light); padding: 20px; height: 100%; min-height: 0; box-sizing: border-box; }
         .dt-toolbar { display: flex; justify-content: space-between; align-items: center; background: var(--ss-surface); padding: 12px 18px; border-radius: 8px; border: 1px solid var(--ss-border-light); flex-wrap: wrap; gap: 12px; }
@@ -405,6 +440,12 @@
         .dt-th-tools { display: inline-flex; opacity: 0.35; flex-shrink: 0; }
         .dt-table th:hover .dt-th-tools { opacity: 1; }
         .dt-empty-row { text-align: center; color: var(--ss-text-muted); padding: 20px !important; cursor: default !important; }
+        .dt-web { margin-top: 12px; padding: 8px 10px; border: 1px solid var(--ss-border-light); border-radius: 6px; background: var(--ss-panel-light); }
+        .dt-web .dt-label { margin-top: 8px; }
+        .dt-append-web { margin-top: 8px; max-width: 520px; }
+        .dt-append-web .dt-web { margin-top: 0; }
+        .dt-web-badge { margin-inline-start: 4px; }
+        .dt-web-source { font-size: 11.5px; }
         .dt-empty { margin: auto; text-align: center; color: var(--ss-text-muted); max-width: 480px; background: var(--ss-surface); padding: 30px; border-radius: 8px; border: 1px dashed var(--ss-border); }
 
         /* Druck / PDF (gemeinsamer Druckweg, Druckbereich .dt-print-area): Windows A4 quer, WebKitGTK (Linux) beachtet
@@ -471,9 +512,78 @@
         }
         else
         {
-            <td class="@(isSource ? "dt-source" : "")" title="@(isSource ? UiStrings.DataTable_SourceCellTitle : null)" @ondblclick="() => StartEdit(row, column)">@value</td>
+            if (isSource && row.HasWebSources)
+            {
+                <td class="dt-source" title="@UiStrings.DataTable_SourceCellTitle" @ondblclick="() => StartEdit(row, column)">@SourceCell(row)</td>
+            }
+            else
+            {
+                <td class="@(isSource ? "dt-source" : "")" title="@(isSource ? UiStrings.DataTable_SourceCellTitle : null)" @ondblclick="() => StartEdit(row, column)">@value</td>
+            }
         }
     };
+
+    /// <summary>Quelle mit Web-Quellen: „skript.pdf; Web: Titel“, der Titel als Knopf (öffnet die gespeicherte Adresse im Browser).</summary>
+    private RenderFragment SourceCell(DataTableRow row) => __builder =>
+    {
+        var first = true;
+        if (!string.IsNullOrWhiteSpace(row.Source))
+        {
+            @row.Source
+            first = false;
+        }
+        foreach (var web in row.WebSources!)
+        {
+            var w = web;
+            if (!first)
+            {
+                @DataTableSources.Separator
+            }
+            first = false;
+            @DataTableSources.WebPrefix
+            <button type="button" class="ss-link-btn dt-web-source" title="@Loc.Format(UiStrings.Chat_SourceOpenTitle, ("url", w.Url))"
+                    @onclick="() => OpenWebSource(w)" @ondblclick:stopPropagation="true">@w.DisplayTitle</button>
+        }
+    };
+
+    /// <summary>Häkchen „Auch im Internet suchen“ mit Suchfeld (Formular bzw. Ergänzen).</summary>
+    private RenderFragment WebSearchOption(DataTableWebTarget target, bool on, string query, Action<string> setQuery) => __builder =>
+    {
+        var inputId = target == DataTableWebTarget.NewTable ? "dt-webquery" : "dt-webquery-more";
+        <div class="dt-web">
+            <label class="dt-check" title="@UiStrings.DataTable_WebSearchTitle">
+                <input type="checkbox" checked="@on" disabled="@DtVm.IsBusy"
+                       @onclick="() => ToggleWebSearchAsync(target, !on)" @onclick:preventDefault="true" />
+                <span>@(target == DataTableWebTarget.NewTable ? UiStrings.Sidebar_WebSearch : UiStrings.DataTable_AppendWebSearch)</span>
+            </label>
+            @if (on)
+            {
+                <label class="dt-label" for="@inputId">@UiStrings.DataTable_WebQueryLabel</label>
+                <input id="@inputId" class="dt-input" placeholder="@UiStrings.DataTable_WebQueryPlaceholder" value="@query" disabled="@DtVm.IsBusy"
+                       @oninput="e => setQuery(e.Value?.ToString() ?? string.Empty)" />
+                <div class="dt-meta" style="margin-top: 3px;">@DtVm.WebSearchCostHint</div>
+            }
+        </div>
+    };
+
+    private async Task ToggleWebSearchAsync(DataTableWebTarget target, bool enable)
+    {
+        var result = await DtVm.RequestWebSearchAsync(target, enable);
+        if (result == WebSearchToggleResult.NotConfigured && OnOpenWebSearchSettings.HasDelegate)
+            await OnOpenWebSearchSettings.InvokeAsync();
+        else if (result == WebSearchToggleResult.Enabled)
+            focusElementId = target == DataTableWebTarget.NewTable ? "dt-webquery" : "dt-webquery-more";
+    }
+
+    private void OpenWebSource(WebSource source)
+    {
+        // Nur http/https-Adressen aus den gespeicherten Treffern (IExternalLinkOpener prüft über ExternalUrl)
+        if (!string.IsNullOrEmpty(source.Url))
+            LinkOpener.OpenUrl(source.Url);
+    }
+
+    /// <summary>Öffnet Einstellungen › Websuche (kein Suchdienst eingerichtet, Schlüssel abgelehnt).</summary>
+    [Parameter] public EventCallback OnOpenWebSearchSettings { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
@@ -552,7 +662,8 @@
     {
         editRowId = row.Id;
         editColumn = column;
-        editText = DataTableSorting.CellValue(row, column);
+        // Die Quelle bearbeitet nur die Unterlage; Web-Quellen bleiben (Titel und Adresse nur aus den Treffern)
+        editText = column == DataTableSorting.SourceColumn ? row.Source ?? string.Empty : DataTableSorting.CellValue(row, column);
         focusEditor = true;
     }
 

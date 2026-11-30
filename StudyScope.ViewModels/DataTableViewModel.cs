@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using StudyScope.Core.Common;
 using StudyScope.Core.Interfaces;
 using StudyScope.Core.Models;
 using StudyScope.ViewModels.DataTable;
@@ -8,6 +9,13 @@ using StudyScope.Core.Localization;
 using StudyScope.ViewModels.Resources;
 
 namespace StudyScope.ViewModels;
+
+/// <summary>Wo das Häkchen „Auch im Internet suchen“ sitzt: Formular „Neue Tabelle“ bzw. „Weitere Zeilen ergänzen“.</summary>
+public enum DataTableWebTarget
+{
+    NewTable,
+    MoreRows
+}
 
 /// <summary>Exportformate einer Datentabelle (PDF läuft über den Druckdialog der Oberfläche).</summary>
 public enum DataTableExportFormat
@@ -20,7 +28,8 @@ public enum DataTableExportFormat
 /// <summary>
 /// Steuert den Reiter „Datentabelle“: Tabelle nach Vorlage aus den aktivierten Dokumenten erstellen, mehrere Tabellen
 /// je Profil verwalten, sortieren, filtern, Zellen/Zeilen/Spalten bearbeiten (sofort gespeichert), weitere Zeilen per KI
-/// ergänzen und als CSV, Excel oder Markdown exportieren.
+/// ergänzen und als CSV, Excel oder Markdown exportieren. Auf Wunsch je Erzeugung zusätzlich mit Websuche (eigenes
+/// Häkchen, nur mit selbst eingegebenem Suchtext, siehe <see cref="WebSearch"/>).
 /// </summary>
 public class DataTableViewModel : INotifyPropertyChanged
 {
@@ -45,6 +54,13 @@ public class DataTableViewModel : INotifyPropertyChanged
         _documentService = documentService;
     }
 
+    /// <summary>
+    /// Websuche je Erzeugung (fehlt in Tests bzw. ohne Dienst → Häkchen ausgeblendet). Ins Netz geht nur der selbst
+    /// eingegebene Suchtext (<see cref="WebQuery"/> bzw. <see cref="AppendWebQuery"/>), nie Thema-Ableitungen, Vorlagen,
+    /// Spalten, Titel, Dateinamen oder Auszüge.
+    /// </summary>
+    public WebSearchConsent? WebSearch { get; set; }
+
     // ---------------- Tabellen ----------------
 
     /// <summary>Alle Tabellen des Profils, neueste zuerst.</summary>
@@ -68,7 +84,11 @@ public class DataTableViewModel : INotifyPropertyChanged
             _sortDescending = false;
             _filterText = string.Empty;
             _exportFilteredOnly = false;
+            _appendUseWebSearch = false;
+            _appendWebQuery = string.Empty;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(AppendUseWebSearch));
+            OnPropertyChanged(nameof(AppendWebQuery));
             OnPropertyChanged(nameof(SourceColumnLabel));
             OnTableContentChanged();
             OnPropertyChanged(nameof(SortColumn));
@@ -101,6 +121,187 @@ public class DataTableViewModel : INotifyPropertyChanged
     private string _customTitle = string.Empty;
     /// <summary>Optionaler eigener Titel (sonst wählt die KI einen).</summary>
     public string CustomTitle { get => _customTitle; set { _customTitle = value; OnPropertyChanged(); } }
+
+    // ---------------- Websuche (je Erzeugung, Standard aus) ----------------
+
+    /// <summary>Häkchen „Auch im Internet suchen“ wird angeboten (Suchdienst im Programm vorhanden).</summary>
+    public bool IsWebSearchAvailable => WebSearch != null;
+
+    private bool _useWebSearch;
+    /// <summary>Häkchen im Formular „Neue Tabelle“ – nur über <see cref="RequestWebSearchAsync"/> einschaltbar.</summary>
+    public bool UseWebSearch { get => _useWebSearch; private set { _useWebSearch = value; OnPropertyChanged(); } }
+
+    private string _webQuery = string.Empty;
+    /// <summary>Suchtext des Formulars – der einzige Text, der ins Internet geht (beim Einschalten mit dem Thema vorbelegt).</summary>
+    public string WebQuery { get => _webQuery; set { _webQuery = value ?? string.Empty; OnPropertyChanged(); } }
+
+    private bool _appendUseWebSearch;
+    /// <summary>Häkchen bei „Weitere Zeilen ergänzen“ (Standard aus).</summary>
+    public bool AppendUseWebSearch { get => _appendUseWebSearch; private set { _appendUseWebSearch = value; OnPropertyChanged(); } }
+
+    private string _appendWebQuery = string.Empty;
+    /// <summary>Suchtext beim Ergänzen (vorbelegt mit dem gespeicherten, selbst eingegebenen Suchtext der Tabelle).</summary>
+    public string AppendWebQuery { get => _appendWebQuery; set { _appendWebQuery = value ?? string.Empty; OnPropertyChanged(); } }
+
+    /// <summary>Suchdienst, an den der Suchtext ginge (für Hinweis und Kostenangabe).</summary>
+    public string WebSearchProviderName { get; private set; } = string.Empty;
+
+    /// <summary>Die Chat-KI des Profils läuft lokal (Hinweisdialog).</summary>
+    public bool IsLocalChatAi { get; private set; }
+
+    private DataTableWebTarget? _pendingNotice;
+    /// <summary>Der Hinweis vor dem ersten Suchen ist offen (Dialog anzeigen).</summary>
+    public bool IsWebNoticeOpen => _pendingNotice != null;
+
+    /// <summary>Hinweis unter dem Suchfeld: wohin der Text geht, bei Tavily mit Kosten.</summary>
+    public string WebSearchCostHint => string.Equals(WebSearchProviderName, "Tavily", StringComparison.Ordinal)
+        ? VmStrings.DataTable_WebHintTavily
+        : Loc.Format(VmStrings.DataTable_WebHint, ("provider", WebSearchProviderName));
+
+    private bool _isSearchingWeb;
+    /// <summary>Die Websuche läuft gerade (vor der KI).</summary>
+    public bool IsSearchingWeb { get => _isSearchingWeb; private set { _isSearchingWeb = value; OnPropertyChanged(); } }
+
+    private bool _statusOpensWebSettings;
+    /// <summary>Die Statusmeldung bietet „Einstellungen öffnen“ an (Schlüssel bzw. Dienst prüfen).</summary>
+    public bool StatusOpensWebSettings { get => _statusOpensWebSettings; private set { _statusOpensWebSettings = value; OnPropertyChanged(); } }
+
+    /// <summary>
+    /// Häkchen „Auch im Internet suchen“ (Formular bzw. Ergänzen): Ausschalten sofort; Einschalten nur mit eingerichtetem
+    /// Dienst (<see cref="WebSearchToggleResult.NotConfigured"/> → Einstellungen öffnen) und bestätigtem Hinweis
+    /// (<see cref="WebSearchToggleResult.NeedsNotice"/> → <see cref="IsWebNoticeOpen"/>). Nichts wird gesucht.
+    /// </summary>
+    public async Task<WebSearchToggleResult> RequestWebSearchAsync(DataTableWebTarget target, bool enable)
+    {
+        if (!enable)
+        {
+            SetWebTarget(target, false);
+            return WebSearchToggleResult.Disabled;
+        }
+
+        if (WebSearch == null)
+            return WebSearchToggleResult.NotConfigured;
+
+        var check = await WebSearch.CheckAsync(_profileName);
+        WebSearchProviderName = check.ProviderName;
+        IsLocalChatAi = check.IsLocalChatAi;
+        OnPropertyChanged(nameof(WebSearchProviderName));
+        OnPropertyChanged(nameof(WebSearchCostHint));
+
+        switch (check.Result)
+        {
+            case WebSearchToggleResult.Enabled:
+                SetWebTarget(target, true);
+                return WebSearchToggleResult.Enabled;
+            case WebSearchToggleResult.NeedsNotice:
+                _pendingNotice = target;
+                OnPropertyChanged(nameof(IsWebNoticeOpen));
+                return WebSearchToggleResult.NeedsNotice;
+            default:
+                SetWebTarget(target, false);
+                return WebSearchToggleResult.NotConfigured;
+        }
+    }
+
+    /// <summary>„Verstanden, einschalten“: merkt den Hinweis für den angezeigten Dienst (Chat-Häkchen unverändert) und setzt das Häkchen.</summary>
+    public async Task AcceptWebNoticeAsync()
+    {
+        var target = _pendingNotice;
+        _pendingNotice = null;
+        OnPropertyChanged(nameof(IsWebNoticeOpen));
+        if (target == null || WebSearch == null || string.IsNullOrEmpty(WebSearchProviderName))
+            return;
+
+        await WebSearch.AcceptNoticeAsync(_profileName, WebSearchProviderName);
+        SetWebTarget(target.Value, true);
+    }
+
+    /// <summary>Abbrechen/Esc im Hinweis: Häkchen bleibt aus.</summary>
+    public void CancelWebNotice()
+    {
+        _pendingNotice = null;
+        OnPropertyChanged(nameof(IsWebNoticeOpen));
+    }
+
+    private void SetWebTarget(DataTableWebTarget target, bool on)
+    {
+        if (target == DataTableWebTarget.NewTable)
+        {
+            UseWebSearch = on;
+            // Vorbelegung nur mit Text, den der Benutzer selbst eingegeben hat (Thema)
+            if (on && string.IsNullOrWhiteSpace(WebQuery))
+                WebQuery = Topic.Trim();
+        }
+        else
+        {
+            AppendUseWebSearch = on;
+            if (on && string.IsNullOrWhiteSpace(AppendWebQuery))
+                AppendWebQuery = SelectedTable?.WebQuery?.Trim() ?? string.Empty;
+        }
+    }
+
+    /// <summary>Ergebnis der Websuche vor der KI: Treffer (null = ohne Web) bzw. Hinweis, warum nur die Unterlagen zählen.</summary>
+    private sealed record WebOutcome(IReadOnlyList<WebSearchResult>? Results, string? Warning, bool OpensSettings, bool Abort);
+
+    /// <summary>
+    /// Sucht mit dem selbst eingegebenen Suchtext (einziger Weg: <see cref="WebSearchQuery.FromUserQuestion"/>). Prüft vorher
+    /// erneut Dienst und Hinweis (der Dienst kann inzwischen gewechselt haben – dann nicht suchen, Häkchen erneut setzen).
+    /// Fehler und fehlende Treffer werden nie still übergangen: Die Tabelle entsteht dann nur aus den Unterlagen, mit Hinweis.
+    /// </summary>
+    private async Task<WebOutcome> SearchWebAsync(DataTableWebTarget target, string queryText, string? outputLanguage, IEnumerable<string> texts, CancellationToken token)
+    {
+        var check = await WebSearch!.CheckAsync(_profileName);
+        if (check.Result == WebSearchToggleResult.NeedsNotice)
+        {
+            SetWebTarget(target, false);
+            return new WebOutcome(null, VmStrings.DataTable_WebNoticeAgain, false, Abort: true);
+        }
+
+        if (check.Result == WebSearchToggleResult.NotConfigured)
+        {
+            var notConfigured = WebSearchException.NotConfigured();
+            return new WebOutcome(null, Loc.Format(VmStrings.DataTable_WebUnavailable, ("error", notConfigured.Message)), true, Abort: false);
+        }
+
+        IsSearchingWeb = true;
+        try
+        {
+            var language = OutputLanguage.Resolve(outputLanguage, texts);
+            var results = await WebSearch.Search.SearchAsync(WebSearchQuery.FromUserQuestion(queryText), language, token);
+            token.ThrowIfCancellationRequested();
+            return results.Count == 0
+                ? new WebOutcome(null, VmStrings.DataTable_WebNoResults, false, Abort: false)
+                : new WebOutcome(results, null, false, Abort: false);
+        }
+        catch (WebSearchException ex)
+        {
+            return new WebOutcome(null, Loc.Format(VmStrings.DataTable_WebUnavailable, ("error", ex.Message)), ex.SettingsCanHelp, Abort: false);
+        }
+        finally
+        {
+            IsSearchingWeb = false;
+        }
+    }
+
+    /// <summary>Hängt an eine Erfolgsmeldung an, wie viele Zeilen sich auf das Internet stützen bzw. warum ohne Web.</summary>
+    private void ShowResult(string message, bool warning, WebOutcome? web, IEnumerable<DataTableRow> rows, IReadOnlyList<string>? tips = null)
+    {
+        if (web == null)
+        {
+            ShowStatus(message, isError: false, tips, isWarning: warning);
+            return;
+        }
+
+        if (web.Results != null)
+        {
+            var count = rows.Count(r => r.HasWebSources);
+            ShowStatus(message + " " + Loc.Format(VmStrings.DataTable_WebRows, ("count", count)), isError: false, tips, isWarning: warning);
+            return;
+        }
+
+        ShowStatus(message + " " + web.Warning, isError: false, tips, isWarning: true);
+        StatusOpensWebSettings = web.OpensSettings;
+    }
 
     // ---------------- Sortierung und Filter ----------------
 
@@ -206,6 +407,7 @@ public class DataTableViewModel : INotifyPropertyChanged
 
     public void ShowStatus(string message, bool isError, IReadOnlyList<string>? tips = null, string? details = null, bool isWarning = false)
     {
+        StatusOpensWebSettings = false;
         IsError = isError;
         IsWarning = !isError && isWarning;
         StatusTips = tips ?? Array.Empty<string>();
@@ -216,6 +418,7 @@ public class DataTableViewModel : INotifyPropertyChanged
     public void ClearStatus()
     {
         StatusMessage = null;
+        StatusOpensWebSettings = false;
         StatusTips = Array.Empty<string>();
         StatusDetails = null;
         IsError = false;
@@ -233,6 +436,9 @@ public class DataTableViewModel : INotifyPropertyChanged
         ClearStatus();
 
         _library = await _dataTableService.LoadLibraryAsync(profileName);
+        UseWebSearch = false;
+        WebQuery = string.Empty;
+        CancelWebNotice();
         IsFormOpen = _library.Tables.Count == 0;
         OnPropertyChanged(nameof(Tables));
         SelectedTable = Tables.FirstOrDefault();
@@ -257,6 +463,14 @@ public class DataTableViewModel : INotifyPropertyChanged
             return;
         }
 
+        // Ohne eigenen Suchtext keine Websuche – und keine still erzeugte Tabelle ohne Web
+        var webQueryText = UseWebSearch && WebSearch != null ? WebQuery.Trim() : null;
+        if (webQueryText is { Length: 0 })
+        {
+            ShowStatus(VmStrings.DataTable_WebQueryMissing, isError: true);
+            return;
+        }
+
         IsBusy = true;
         IsAppending = false;
         ClearStatus();
@@ -272,7 +486,18 @@ public class DataTableViewModel : INotifyPropertyChanged
                 () => TemplateTexts.Name(template), selectedDocs, _profileName);
             var columns = ParseColumns(CustomColumns);
 
-            var result = await _dataTableService.GenerateAsync(chunks, Template, CustomInstruction, columns, Topic, fallbackTitle, outputLanguage, token);
+            WebOutcome? web = null;
+            if (webQueryText != null)
+            {
+                web = await SearchWebAsync(DataTableWebTarget.NewTable, webQueryText, outputLanguage, chunks.Select(c => c.Text), token);
+                if (web.Abort)
+                {
+                    ShowStatus(web.Warning!, isError: true);
+                    return;
+                }
+            }
+
+            var result = await _dataTableService.GenerateAsync(chunks, Template, CustomInstruction, columns, Topic, fallbackTitle, outputLanguage, web?.Results, token);
             if (token.IsCancellationRequested)
             {
                 ShowStatus(VmStrings.DataTable_Cancelled, isError: false);
@@ -291,6 +516,7 @@ public class DataTableViewModel : INotifyPropertyChanged
                 table.Title = CustomTitle.Trim();
             table.CreatedAt = DateTime.Now;
             table.SourceDocuments = selectedDocs.Select(d => d.FileName).ToList();
+            table.WebQuery = webQueryText;
             if (table.Rows.Count > DataTableDocument.MaxRows)
                 table.Rows = table.Rows.Take(DataTableDocument.MaxRows).ToList();
 
@@ -298,15 +524,17 @@ public class DataTableViewModel : INotifyPropertyChanged
             await SaveAsync();
 
             CustomTitle = string.Empty;
+            UseWebSearch = false;
+            WebQuery = string.Empty;
             IsFormOpen = false;
             OnPropertyChanged(nameof(Tables));
             SelectedTable = table;
 
             if (result.WasRepaired)
-                ShowStatus(Loc.Format(VmStrings.DataTable_CreatedRepaired, ("count", table.Rows.Count)), isError: false,
-                    new[] { Loc.Format(VmStrings.DataTable_TipCompleteWithMore, ("button", VmStrings.DataTable_AddMoreRows)), VmStrings.DataTable_TipTopicShorter }, isWarning: true);
+                ShowResult(Loc.Format(VmStrings.DataTable_CreatedRepaired, ("count", table.Rows.Count)), warning: true, web, table.Rows,
+                    new[] { Loc.Format(VmStrings.DataTable_TipCompleteWithMore, ("button", VmStrings.DataTable_AddMoreRows)), VmStrings.DataTable_TipTopicShorter });
             else
-                ShowStatus(Loc.Format(VmStrings.DataTable_Created, ("title", table.Title), ("rows", table.Rows.Count), ("columns", table.Columns.Count)), isError: false);
+                ShowResult(Loc.Format(VmStrings.DataTable_Created, ("title", table.Title), ("rows", table.Rows.Count), ("columns", table.Columns.Count)), warning: false, web, table.Rows);
         }
         catch (OperationCanceledException)
         {
@@ -349,6 +577,13 @@ public class DataTableViewModel : INotifyPropertyChanged
             return;
         }
 
+        var webQueryText = AppendUseWebSearch && WebSearch != null ? AppendWebQuery.Trim() : null;
+        if (webQueryText is { Length: 0 })
+        {
+            ShowStatus(VmStrings.DataTable_WebQueryMissing, isError: true);
+            return;
+        }
+
         IsBusy = true;
         IsAppending = true;
         ClearStatus();
@@ -359,7 +594,20 @@ public class DataTableViewModel : INotifyPropertyChanged
         {
             var chunks = await LoadChunksAsync(docs);
             var remaining = DataTableDocument.MaxRows - table.Rows.Count;
-            var result = await _dataTableService.GenerateMoreRowsAsync(table, chunks, remaining, await OutputLanguageSettingAsync(_profileName), token);
+            var outputLanguage = await OutputLanguageSettingAsync(_profileName);
+
+            WebOutcome? web = null;
+            if (webQueryText != null)
+            {
+                web = await SearchWebAsync(DataTableWebTarget.MoreRows, webQueryText, outputLanguage, chunks.Select(c => c.Text), token);
+                if (web.Abort)
+                {
+                    ShowStatus(web.Warning!, isError: true);
+                    return;
+                }
+            }
+
+            var result = await _dataTableService.GenerateMoreRowsAsync(table, chunks, remaining, outputLanguage, web?.Results, token);
             if (token.IsCancellationRequested)
             {
                 ShowStatus(VmStrings.DataTable_AppendCancelled, isError: false);
@@ -374,18 +622,19 @@ public class DataTableViewModel : INotifyPropertyChanged
             }
 
             table.AppendCount++;
+            if (webQueryText != null)
+                table.WebQuery = webQueryText;
             foreach (var doc in docs.Where(d => !table.SourceDocuments.Contains(d.FileName, StringComparer.OrdinalIgnoreCase)))
                 table.SourceDocuments.Add(doc.FileName);
 
             if (result.Rows.Count == 0)
             {
                 await SaveAsync();
-                ShowStatus(result.DuplicatesSkipped > 0
+                ShowResult(result.DuplicatesSkipped > 0
                         ? Loc.Format(VmStrings.DataTable_OnlyDuplicates, ("count", result.DuplicatesSkipped))
                         : VmStrings.DataTable_NoNewRows,
-                    isError: false,
-                    new[] { VmStrings.DataTable_TipRetryOtherExcerpt, VmStrings.DataTable_TipMoreDocuments },
-                    isWarning: true);
+                    warning: true, web is { Results: null } ? web : null, result.Rows,
+                    new[] { VmStrings.DataTable_TipRetryOtherExcerpt, VmStrings.DataTable_TipMoreDocuments });
                 return;
             }
 
@@ -397,9 +646,9 @@ public class DataTableViewModel : INotifyPropertyChanged
                 ? Loc.Format(VmStrings.DataTable_RowsAddedWithDuplicates, ("count", result.Rows.Count), ("duplicates", result.DuplicatesSkipped))
                 : Loc.Format(VmStrings.DataTable_RowsAdded, ("count", result.Rows.Count));
             if (IsAtRowLimit)
-                ShowStatus(message + " " + RowLimitHint, isError: false, isWarning: true);
+                ShowResult(message + " " + RowLimitHint, warning: true, web, result.Rows);
             else
-                ShowStatus(message, isError: false);
+                ShowResult(message, warning: false, web, result.Rows);
         }
         catch (OperationCanceledException)
         {

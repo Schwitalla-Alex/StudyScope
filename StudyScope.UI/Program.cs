@@ -117,7 +117,8 @@ class Program
         appBuilder.Services.AddSingleton<QuizViewModel>(sp => new QuizViewModel(sp.GetRequiredService<IQuizService>(), sp.GetRequiredService<IDocumentService>(),
             outputLanguage: sp.GetRequiredService<IOutputLanguageProvider>()));
         appBuilder.Services.AddSingleton<DataTableViewModel>(sp => new DataTableViewModel(sp.GetRequiredService<IDataTableService>(), sp.GetRequiredService<IDocumentService>(),
-            sp.GetRequiredService<IOutputLanguageProvider>()));
+            sp.GetRequiredService<IOutputLanguageProvider>())
+        { WebSearch = new WebSearchConsent(sp.GetRequiredService<IWebSearchService>(), sp.GetRequiredService<IStorageService>()) });
         appBuilder.Services.AddSingleton<AudioViewModel>(sp => new AudioViewModel(
             sp.GetRequiredService<IAudioScriptService>(),
             sp.GetRequiredService<IDocumentService>(),

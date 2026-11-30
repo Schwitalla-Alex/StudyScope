@@ -7,6 +7,14 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Websuche in der Datentabelle:** Beim Erstellen einer Datentabelle kann StudyScope zusätzlich im Internet suchen – mit dem eigenen Häkchen **„🌐 Auch im Internet suchen“** im Formular, jedes Mal ausdrücklich (Standard aus, unabhängig vom Häkchen im Chat). Ins Internet geht nur der Text im Feld **„Im Internet suchen nach“** (vorbelegt mit Ihrem Thema) – nie Ihre Dokumente, Auszüge, Dateinamen, Titel oder Vorlagen. Ohne Suchtext erstellt StudyScope die Tabelle nicht.
+  - Die Spalte „Quelle“ trennt Unterlagen und Internet: „skript.pdf; Web: Titel“. Web-Quellen öffnen sich per Klick im Browser; Titel und Adresse stammen immer aus den Treffern des Suchdienstes, nie aus dem Text der KI. Exporte (Excel, CSV, Markdown, Bericht) nennen „Web: Titel (Adresse)“.
+  - **„Weitere Zeilen ergänzen“** sucht standardmäßig nicht im Internet; mit eigenem Häkchen sucht es mit Ihrem zuletzt eingegebenen Suchtext (änderbar).
+  - Vor dem ersten Suchen erscheint derselbe Datenschutzhinweis wie im Chat; die Bestätigung gilt je Profil und Suchdienst und schaltet die Websuche im Chat nicht ein.
+  - Ist der Suchdienst nicht erreichbar oder findet er nichts, entsteht die Tabelle nur aus den Unterlagen – mit Hinweis. Bei Tavily kostet jedes Erstellen bzw. Ergänzen mit Häkchen 1 Credit.
+  - Gespeichert werden nur Titel, Adresse und Abrufdatum der verwendeten Treffer sowie Ihr Suchtext, nie Ausschnitte von Webseiten.
+
 ### Behoben
 - **Websuche speichern bei gesperrtem Schlüsselbund (Linux):** Ein neuer Tavily-Schlüssel wird jetzt erst nach dem Entsperren des Schlüsselbunds bei Tavily geprüft. Bleibt der Schlüsselbund gesperrt, geht der Schlüssel nicht mehr ins Netz; gespeichert werden wie bisher nur die übrigen Angaben, mit klarer Meldung.
 - **Doppelte Web-Treffer:** Treffer, die auf dieselbe Seite zeigen, erscheinen im Chat nur noch einmal – auch wenn eine davon über den Google-Übersetzer verlinkt ist (`….translate.goog`, `translate.google.com/translate?u=…`) oder sich nur in http/https, Groß-/Kleinschreibung des Hosts, einem Abschnitt (`#…`) oder einem abschließenden `/` unterscheidet. Angezeigt und verlinkt wird die Originaladresse.

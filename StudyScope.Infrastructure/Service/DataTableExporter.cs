@@ -21,7 +21,7 @@ public static class DataTableExporter
     public static List<string> Values(DataTableDocument table, DataTableRow row) =>
         Enumerable.Range(0, table.Columns.Count)
             .Select(i => i < row.Cells.Count ? row.Cells[i] ?? string.Empty : string.Empty)
-            .Append(row.Source ?? string.Empty)
+            .Append(DataTableSources.Export(row))
             .ToList();
 
     // ---------------- CSV ----------------

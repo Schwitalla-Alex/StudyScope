@@ -124,6 +124,35 @@ public sealed record WebSearchResult(string Title, string Url, string Snippet, D
 }
 
 /// <summary>
+/// Gespeicherte Web-Quelle eines Ergebnisses (Zeile einer Datentabelle, später Bericht): nur Titel, Adresse und
+/// Abrufdatum eines tatsächlich verwendeten Treffers – nie der Ausschnitt. Titel und Adresse stammen ausschließlich aus
+/// dem <see cref="WebSearchResult"/> des Suchdienstes, nie aus dem Text der KI (die KI liefert nur Marken wie „W1“).
+/// </summary>
+public sealed class WebSource
+{
+    public string Title { get; set; } = string.Empty;
+    public string Url { get; set; } = string.Empty;
+
+    /// <summary>Zeitpunkt der Suche („abgerufen am …“).</summary>
+    public DateTime RetrievedAt { get; set; }
+
+    /// <summary>Host ohne „www.“ (leer bei ungültiger Adresse).</summary>
+    [JsonIgnore]
+    public string Domain => new WebSearchResult(Title, Url, string.Empty).Domain;
+
+    /// <summary>Anzeigename: Titel, ohne Titel die Domain bzw. die Adresse.</summary>
+    [JsonIgnore]
+    public string DisplayTitle => !string.IsNullOrWhiteSpace(Title) ? Title.Trim() : Domain.Length > 0 ? Domain : Url;
+
+    /// <summary>Quelle aus einem Treffer des Suchdienstes.</summary>
+    public static WebSource From(WebSearchResult result, DateTime retrievedAt) =>
+        new() { Title = result.Title?.Trim() ?? string.Empty, Url = result.Url?.Trim() ?? string.Empty, RetrievedAt = retrievedAt };
+
+    /// <summary>Gleiche Zieladresse (ohne Groß-/Kleinschreibung).</summary>
+    public bool SameUrl(WebSource other) => string.Equals(Url, other.Url, StringComparison.OrdinalIgnoreCase);
+}
+
+/// <summary>
 /// Suchanfrage, die ins Internet geht. Grundsatz: Ins Netz geht nur Text, den der Benutzer selbst eingegeben hat –
 /// nie Auszüge, Dateinamen, Profilnamen, Knotentitel oder andere von App bzw. KI erzeugte Texte. Deshalb gibt es nur
 /// zwei Wege zu einer Anfrage: <see cref="FromUserQuestion"/> (die selbst eingegebene Frage) und
@@ -143,7 +172,8 @@ public sealed class WebSearchQuery
     public string Text { get; }
 
     /// <summary>
-    /// Anfrage aus der Frage, die der Benutzer selbst eingegeben hat (vor dem Anhängen der Sprachzeile).
+    /// Anfrage aus der Frage bzw. dem Suchtext, den der Benutzer selbst eingegeben hat (Chatfrage vor dem Anhängen der
+    /// Sprachzeile; Feld „Im Internet suchen nach“ der Datentabelle).
     /// Zeilenumbrüche und Steuerzeichen werden zu Leerzeichen, mehrfache Leerzeichen zusammengefasst, die Länge auf
     /// <see cref="MaxLength"/> Zeichen an einer Wortgrenze gekürzt.
     /// </summary>
