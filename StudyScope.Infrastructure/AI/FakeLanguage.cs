@@ -4,22 +4,22 @@ using StudyScope.Core.Localization;
 namespace StudyScope.Infrastructure.AI;
 
 /// <summary>
-/// Sprache der Fake-KI-Antworten: Englisch, wenn die Sprachzeile des Prompts Englisch verlangt
-/// (<see cref="OutputLanguage.PromptLine"/>), sonst Deutsch. So lassen sich Oberfläche und Ergebnissprache ohne echte
-/// KI prüfen. Erkannt werden die Aufträge weiterhin an den deutschen Merkmalen des Prompts.
+/// Sprache der Fake-KI-Antworten: Englisch, wenn die Ergebnissprache des Requests
+/// (<see cref="StudyScope.Core.Models.LlmRequest.OutputLanguage"/>) Englisch ist, sonst Deutsch. So lassen sich Oberfläche
+/// und Ergebnissprache ohne echte KI prüfen. Die Antworten werten weiterhin deutsche Merkmale des Prompts aus
+/// (z. B. „Erstelle 5 Quizfragen“), nie die Art der Anfrage.
 /// </summary>
 public static class FakeLanguage
 {
-    public static bool IsEnglish(string? prompt) =>
-        OutputLanguage.TryParse(prompt)?.TwoLetterISOLanguageName == "en";
+    public static bool IsEnglish(System.Globalization.CultureInfo? language) => language?.TwoLetterISOLanguageName == "en";
 
     /// <summary>Text je nach Sprache.</summary>
     public static string T(bool english, string german, string englishText) => english ? englishText : german;
 
     /// <summary>Karteikarten-Antwort (Prompt mit „Lernkarteikarten“ bzw. „JSON“), gemeinsam für Dispatcher und <see cref="FakeLlmService"/>.</summary>
-    public static string Flashcards(string prompt, IReadOnlyList<string> chunks)
+    public static string Flashcards(string prompt, IReadOnlyList<string> chunks, bool english = false)
     {
-        var en = IsEnglish(prompt);
+        var en = english;
         var snippet = chunks.FirstOrDefault() ?? T(en, "Beispielinhalt", "Sample content");
         var preview = snippet.Substring(0, Math.Min(40, snippet.Length)).Replace("\"", "'");
         var q1 = T(en, "Was besagt der Textauszug?", "What does the excerpt say?");
@@ -35,14 +35,14 @@ public static class FakeLanguage
     }
 
     /// <summary>
-    /// Chat-Antwort der Fake-KI mit Websuche (Frage mit <see cref="WebContextPrompt.MarkerLine"/>): nennt Unterlagen [D…]
+    /// Chat-Antwort der Fake-KI mit Websuche (<see cref="StudyScope.Core.Models.LlmRequest.WebSearch"/>): nennt Unterlagen [D…]
     /// und Web-Treffer [W…] getrennt mit Quellmarken, in der Ergebnissprache. Die Auszüge werden nur gezählt, nie als
     /// Auftrag gelesen.
     /// </summary>
-    public static string WebChat(string prompt, IReadOnlyList<string> chunks)
+    public static string WebChat(string prompt, IReadOnlyList<string> chunks, bool english = false)
     {
-        var en = IsEnglish(prompt);
-        var question = WebContextPrompt.WithoutMarker(OutputLanguage.WithoutLine(prompt));
+        var en = english;
+        var question = WebContextPrompt.WithoutWebInstruction(OutputLanguage.WithoutLine(prompt));
         var documents = chunks.Count(c => c.StartsWith("[D", StringComparison.Ordinal));
         var web = chunks.Count(c => c.StartsWith("[W", StringComparison.Ordinal));
         // Einzahl/Mehrzahl über ICU in der Sprache der Antwort (nicht der Oberfläche) – wie alle Fake-Texte ohne .resx
@@ -66,9 +66,9 @@ public static class FakeLanguage
     }
 
     /// <summary>Chat-Antwort der Fake-KI (Frage ohne Sprachzeile wiedergegeben).</summary>
-    public static string Chat(string prompt, IReadOnlyList<string> chunks)
+    public static string Chat(string prompt, IReadOnlyList<string> chunks, bool english = false)
     {
-        var en = IsEnglish(prompt);
+        var en = english;
         var question = OutputLanguage.WithoutLine(prompt);
         if (chunks.Count == 0)
             return T(en, $"[Testmodus] Keine Dokumentinhalte aktiv. Ihre Frage war: '{question}'",

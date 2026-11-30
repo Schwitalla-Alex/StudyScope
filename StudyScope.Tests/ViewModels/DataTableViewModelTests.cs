@@ -406,12 +406,12 @@ public class DataTableViewModelTests
         public int CallCount { get; private set; }
         public string LastPrompt { get; private set; } = string.Empty;
 
-        public Task<string> AskQuestionAsync(string prompt, IEnumerable<string> contextChunks, CancellationToken cancellationToken = default)
+        public Task<string> AskAsync(LlmRequest request, CancellationToken cancellationToken = default)
         {
             CallCount++;
-            LastPrompt = prompt;
+            LastPrompt = request.Prompt;
             if (Throw != null) throw Throw;
-            return Response == null ? _fake.AskQuestionAsync(prompt, contextChunks, cancellationToken) : Task.FromResult(Response);
+            return Response == null ? _fake.AskAsync(request, cancellationToken) : Task.FromResult(Response);
         }
 
         public Task<bool> ValidateConnectionAsync(AiConfig? config = null) => Task.FromResult(true);

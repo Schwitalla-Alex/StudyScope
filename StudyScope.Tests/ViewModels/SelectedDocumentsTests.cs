@@ -270,10 +270,10 @@ public class SelectedDocumentsTests
         private readonly FakeLlmService _inner = new();
         public List<string> LastChunks { get; private set; } = new();
         public Task<bool> ValidateConnectionAsync(AiConfig? config = null) => Task.FromResult(true);
-        public Task<string> AskQuestionAsync(string prompt, IEnumerable<string> contextChunks, CancellationToken cancellationToken = default)
+        public Task<string> AskAsync(LlmRequest request, CancellationToken cancellationToken = default)
         {
-            LastChunks = contextChunks.ToList();
-            return _inner.AskQuestionAsync(prompt, LastChunks, cancellationToken);
+            LastChunks = request.Chunks.ToList();
+            return _inner.AskAsync(request, cancellationToken);
         }
     }
 }

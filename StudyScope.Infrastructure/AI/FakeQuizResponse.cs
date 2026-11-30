@@ -22,9 +22,9 @@ public static class FakeQuizResponse
         return JsonSerializer.Serialize(topics);
     }
 
-    public static string CreateQuestions(string prompt, IReadOnlyList<string> chunks)
+    public static string CreateQuestions(string prompt, IReadOnlyList<string> chunks, bool english = false)
     {
-        var en = FakeLanguage.IsEnglish(prompt);
+        var en = english;
         var match = CountPattern.Match(prompt);
         var count = match.Success ? Math.Clamp(int.Parse(match.Groups[1].Value), 1, 50) : 5;
         var words = chunks.SelectMany(Words).Distinct(StringComparer.OrdinalIgnoreCase).ToList();

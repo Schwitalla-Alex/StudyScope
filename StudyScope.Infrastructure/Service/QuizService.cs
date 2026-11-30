@@ -73,8 +73,9 @@ public class QuizService : IQuizService
             "- 3 bis 8 Themen, die sich inhaltlich klar unterscheiden.\n" +
             "- Nur Themen, zu denen die Auszüge genug Inhalt für mehrere Quizfragen liefern. Sprache: Deutsch.";
 
-        prompt = ResultLanguage.ApplyToPrompt(prompt, ResultLanguage.Resolve(outputLanguage, chunks));
-        var raw = await _llmService.AskQuestionAsync(TaskPrompt.Mark(TaskKind.QuizTopics, prompt), chunks, cancellationToken);
+        var language = ResultLanguage.Resolve(outputLanguage, chunks);
+        prompt = ResultLanguage.ApplyToPrompt(prompt, language);
+        var raw = await _llmService.AskAsync(LlmRequest.ForTask(TaskKind.QuizTopics, prompt, chunks, language), cancellationToken);
         var parsed = LenientJson.Analyze(raw, ParseTopicSuggestions);
 
         return new QuizTopicSuggestionResult
@@ -136,9 +137,9 @@ public class QuizService : IQuizService
         // Vorhandene Fragen des Themas geben die Sprache vor (keine gemischten Themen aus Versehen)
         var existingLanguage = topic.Questions.Select(q => q.Language).FirstOrDefault(l => !string.IsNullOrWhiteSpace(l));
         var language = ResultLanguage.FromCode(existingLanguage) ?? ResultLanguage.Resolve(outputLanguage, chunks);
-        var prompt = TaskPrompt.Mark(TaskKind.QuizQuestions, ResultLanguage.ApplyToPrompt(BuildQuestionPrompt(topic, number, types), language));
+        var prompt = ResultLanguage.ApplyToPrompt(BuildQuestionPrompt(topic, number, types), language);
 
-        var raw = await _llmService.AskQuestionAsync(prompt, chunks, cancellationToken);
+        var raw = await _llmService.AskAsync(LlmRequest.ForTask(TaskKind.QuizQuestions, prompt, chunks, language), cancellationToken);
         var existing = topic.Questions.Select(q => q.Text);
         var parsed = LenientJson.Analyze(raw, element => ParseQuestions(element, types, existing));
         if (parsed.Value != null)

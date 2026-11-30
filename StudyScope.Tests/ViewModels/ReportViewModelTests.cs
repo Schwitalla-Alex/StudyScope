@@ -499,10 +499,10 @@ public class ReportViewModelTests
         public string? Response { get; set; }
         public int CallCount { get; private set; }
 
-        public Task<string> AskQuestionAsync(string prompt, IEnumerable<string> contextChunks, CancellationToken cancellationToken = default)
+        public Task<string> AskAsync(LlmRequest request, CancellationToken cancellationToken = default)
         {
             CallCount++;
-            return Response == null ? _fake.AskQuestionAsync(prompt, contextChunks, cancellationToken) : Task.FromResult(Response);
+            return Response == null ? _fake.AskAsync(request, cancellationToken) : Task.FromResult(Response);
         }
 
         public Task<bool> ValidateConnectionAsync(AiConfig? config = null) => Task.FromResult(true);

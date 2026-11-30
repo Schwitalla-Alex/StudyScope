@@ -75,7 +75,11 @@ public static partial class OutputLanguage
         "Fachbegriffe aus den Auszügen in den in dieser Sprache üblichen Fachbegriff übersetzen, nicht unverändert übernehmen und nicht zusätzlich in der Sprache der Auszüge in Klammern nennen. " +
         "Unverändert bleiben nur Eigennamen, Formeln, Einheiten und feste Abkürzungen.";
 
-    /// <summary>Sprache aus der Sprachzeile eines Prompts (der Eigenname bzw. Code in Klammern) oder null.</summary>
+    /// <summary>
+    /// Sprache aus der Sprachzeile eines Prompts (der Eigenname bzw. Code in Klammern) oder null. Nur zum Prüfen der
+    /// erzeugten Prompts in Tests – Produktivcode liest die Sprache nie aus Text, sondern aus
+    /// <see cref="Models.LlmRequest.OutputLanguage"/> (<c>TaskRecognitionTests.ProductionCode_NeverReadsKindOrLanguageFromText</c>).
+    /// </summary>
     public static CultureInfo? TryParse(string? prompt)
     {
         if (string.IsNullOrEmpty(prompt)) return null;

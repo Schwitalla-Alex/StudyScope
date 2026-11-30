@@ -9,8 +9,8 @@ using StudyScope.Infrastructure.Services;
 namespace StudyScope.Tests.Localization;
 
 /// <summary>
-/// Die Prompts an die KI bleiben in jeder Oberflächensprache deutsch und Zeichen für Zeichen gleich: Die Fake-KI und
-/// die Dienste erkennen Aufträge an deutschen Merkmalen („JSON-Array“, „Lernkarteikarten“, „Erstelle eine Datentabelle“,
+/// Die Prompts an die KI bleiben in jeder Oberflächensprache deutsch und Zeichen für Zeichen gleich (samt Art und
+/// Sprache im Request): Die Antworten der Fake-KI werten deutsche Merkmale aus („Erstelle eine Datentabelle“,
 /// „Format: Podcast-Gespräch“ …). Wer einen Anzeigetext in einen Prompt übernimmt, bekommt hier einen Fehler.
 /// Die Sprache der KI-Ergebnisse steht nur in der Sprachzeile (Phase 3c); hier ist sie ausdrücklich Deutsch, damit die
 /// Oberflächensprache keinen Einfluss hat (Standard „wie Oberfläche“ prüft OutputLanguageTests).
@@ -38,8 +38,8 @@ public class PromptCultureTests
         {
             var other = BuildAll(culture);
             Assert.That(other.Keys, Is.EquivalentTo(german.Keys), culture);
-            foreach (var (name, prompt) in german)
-                Assert.That(other[name], Is.EqualTo(prompt), $"Prompt „{name}“ weicht unter {culture} ab");
+            foreach (var (name, request) in german)
+                Assert.That(Describe(other[name]), Is.EqualTo(Describe(request)), $"Prompt „{name}“ weicht unter {culture} ab");
         }
     }
 
@@ -62,14 +62,15 @@ public class PromptCultureTests
         var prompts = BuildAll("en-US");
         Assert.Multiple(() =>
         {
-            Assert.That(prompts["Audio Podcast Medium"], Does.Contain("Format: Podcast-Gespräch"));
-            Assert.That(prompts["Audio Briefing Short"], Does.Contain("Format: Kurz-Briefing"));
-            Assert.That(prompts.Where(p => p.Key.StartsWith("Datentabelle")).Select(p => TaskPrompt.Body(p.Value)), Has.All.StartWith("Erstelle eine Datentabelle"));
-            Assert.That(prompts.Where(p => p.Key.StartsWith("Bericht")).Select(p => TaskPrompt.Body(p.Value)), Has.All.StartWith("Erstelle einen Bericht"));
-            Assert.That(TaskPrompt.Body(prompts["Video"]), Does.StartWith("Erstelle ein Video-Skript"));
-            Assert.That(TaskPrompt.Body(prompts["Quizfragen"]), Does.StartWith("Erstelle 5 Quizfragen"));
-            // Jeder Auftrag trägt seine Kennzeile (die Fake-KI und der Dispatcher erkennen ihn nur daran)
-            Assert.That(prompts.Where(p => !p.Key.StartsWith("Web-")).Select(p => TaskPrompt.IsTask(p.Value)), Has.All.True);
+            Assert.That(prompts["Audio Podcast Medium"].Prompt, Does.Contain("Format: Podcast-Gespräch"));
+            Assert.That(prompts["Audio Briefing Short"].Prompt, Does.Contain("Format: Kurz-Briefing"));
+            Assert.That(prompts.Where(p => p.Key.StartsWith("Datentabelle")).Select(p => p.Value.Prompt), Has.All.StartWith("Erstelle eine Datentabelle"));
+            Assert.That(prompts.Where(p => p.Key.StartsWith("Bericht")).Select(p => p.Value.Prompt), Has.All.StartWith("Erstelle einen Bericht"));
+            Assert.That(prompts["Video"].Prompt, Does.StartWith("Erstelle ein Video-Skript"));
+            Assert.That(prompts["Quizfragen"].Prompt, Does.StartWith("Erstelle 5 Quizfragen"));
+            // Jeder Auftrag trägt seine Art im Request (die Fake-KI und der Dispatcher erkennen ihn nur daran), kein Text eine Kennzeile
+            Assert.That(prompts.Where(p => !p.Key.StartsWith("Web-")).Select(p => p.Value.Task), Has.None.Null);
+            Assert.That(prompts.Values.Select(r => r.Prompt), Has.None.Contains("[StudyScope-"));
         });
     }
 
@@ -79,12 +80,12 @@ public class PromptCultureTests
             var fake = new FakeLlmService();
             // Die Fake-KI nummeriert Quizfragen zufällig („[Testmodus #4505]“) – die Nummer zählt nicht
             return BuildAll(culture).ToDictionary(p => p.Key,
-                p => RandomTag.Replace(fake.AskQuestionAsync(p.Value, Chunks).GetAwaiter().GetResult(), "#N"));
+                p => RandomTag.Replace(fake.AskAsync(p.Value).GetAwaiter().GetResult(), "#N"));
         });
 
-    private static Dictionary<string, string> BuildAll(string culture) => WithCulture(culture, () =>
+    private static Dictionary<string, LlmRequest> BuildAll(string culture) => WithCulture(culture, () =>
     {
-        var prompts = new Dictionary<string, string>();
+        var prompts = new Dictionary<string, LlmRequest>();
 
         foreach (var format in Enum.GetValues<AudioScriptFormat>())
             foreach (var length in Enum.GetValues<AudioScriptLength>())
@@ -119,26 +120,30 @@ public class PromptCultureTests
         prompts["Präsentation"] = Capture(llm => new PresentationService(llm).GenerateFromDocumentsAsync(Chunks, "Energie", 6, "de"));
         prompts["Quiz-Themen"] = Capture(llm => new QuizService(llm).SuggestTopicsAsync(Chunks, "de"));
 
-        // Chat mit Websuche (4-2): Frage mit Markierung, beschriftete Auszüge, Systemanweisungen
-        prompts["Web-Chat"] = StudyScope.Core.Common.WebContextPrompt.WithMarker("Was ist ATP?");
-        prompts["Web-Auszug"] = StudyScope.Core.Common.WebContextPrompt.WebChunk("W1", new WebSearchResult("Titel", "https://example.org/a", "Ausschnitt"));
-        prompts["Web-Systemanweisung"] = LlmServiceDispatcher.RagWebSystemPromptFor(null);
-        prompts["Web-Systemanweisung en"] = LlmServiceDispatcher.RagWebSystemPromptFor(CultureInfo.GetCultureInfo("en"));
+        // Chat mit Websuche (4-2): Frage mit Anweisung, beschriftete Auszüge, Systemanweisungen
+        prompts["Web-Chat"] = LlmRequest.Chat(WebContextPrompt.WithWebInstruction("Was ist ATP?"), Chunks) with { WebSearch = true };
+        prompts["Web-Auszug"] = LlmRequest.Chat(WebContextPrompt.WebChunk("W1", new WebSearchResult("Titel", "https://example.org/a", "Ausschnitt")), Chunks);
+        prompts["Web-Systemanweisung"] = LlmRequest.Chat(LlmServiceDispatcher.RagWebSystemPromptFor(null), Chunks);
+        prompts["Web-Systemanweisung en"] = LlmRequest.Chat(LlmServiceDispatcher.RagWebSystemPromptFor(CultureInfo.GetCultureInfo("en")), Chunks);
         return prompts;
     });
 
-    private static string Marked(TaskKind kind, string prompt) => TaskPrompt.Mark(kind, prompt);
+    private static LlmRequest Marked(TaskKind kind, string prompt) => LlmRequest.ForTask(kind, prompt, Chunks, null);
 
-    private static string Capture(Func<ILlmService, Task> run)
+    /// <summary>Vergleichbare Beschreibung eines Requests (Art, Web, Sprache, Text).</summary>
+    private static string Describe(LlmRequest request) =>
+        $"{request.Task}|{request.WebSearch}|{request.OutputLanguage?.Name}|{request.Prompt}";
+
+    private static LlmRequest Capture(Func<ILlmService, Task> run)
     {
-        string? prompt = null;
+        LlmRequest? request = null;
         var llm = new Mock<ILlmService>();
-        llm.Setup(m => m.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
-            .Callback<string, IEnumerable<string>, CancellationToken>((p, _, _) => prompt ??= p)
+        llm.Setup(m => m.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<LlmRequest, CancellationToken>((r, _) => request ??= r)
             .ReturnsAsync("[]");
         run(llm.Object).GetAwaiter().GetResult();
-        Assert.That(prompt, Is.Not.Null, "kein Prompt abgefangen");
-        return prompt!;
+        Assert.That(request, Is.Not.Null, "kein Prompt abgefangen");
+        return request!;
     }
 
     private static T WithCulture<T>(string name, Func<T> action)

@@ -276,8 +276,8 @@ public class DataTableServiceTests
     {
         var llm = new Mock<ILlmService>();
         List<string>? sent = null;
-        llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
-            .Callback<string, IEnumerable<string>, CancellationToken>((_, c, _) => sent = c.ToList())
+        llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<LlmRequest, CancellationToken>((r, _) => sent = r.Chunks.ToList())
             .ReturnsAsync("""[{"columns": ["A"], "rows": [["x"]]}]""");
         var service = new DataTableService(llm.Object, _tempDir);
 
@@ -312,7 +312,7 @@ public class DataTableServiceTests
         var table = Table(DataTableTemplate.Terms, new[] { "Begriff", "Definition" }, ("Enzym", "Biokatalysator"));
         table.SourceDocuments.Add("notizen.txt");
         var llm = new Mock<ILlmService>();
-        llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
+        llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync("""[{"columns": ["Begriff", "Definition", "Extra"], "rows": [["ENZYM", "doppelt", "x"], ["Hormon", "Botenstoff", "y"], ["Vitamin", "", ""]]}]""");
         var service = new DataTableService(llm.Object, _tempDir);
 
@@ -335,14 +335,13 @@ public class DataTableServiceTests
         storage.Setup(s => s.LoadAiConfigForProfileAsync("Testprofil")).ReturnsAsync(new AiConfig { SelectedProvider = AiProviderType.FakeAi });
         var dispatcher = new LlmServiceDispatcher(storage.Object, new HttpClient());
 
-        // Eigene Vorgabe mit Wörtern anderer Bereiche: entscheidend ist nur die Kennzeile
-        var prompt = StudyScope.Core.Common.TaskPrompt.Mark(StudyScope.Core.Common.TaskKind.DataTable,
-            DataTableService.BuildPrompt(DataTableTemplate.Custom, "Mindmap, Quiz-Themen, Erstelle eine Präsentation, Lernkarteikarten", new[] { "Begriff", "Erklärung" }, null));
+        // Eigene Vorgabe mit Wörtern anderer Bereiche: entscheidend ist nur die Art im Request
+        var prompt = DataTableService.BuildPrompt(DataTableTemplate.Custom, "Mindmap, Quiz-Themen, Erstelle eine Präsentation, Lernkarteikarten", new[] { "Begriff", "Erklärung" }, null);
         var chunks = new List<string> { "[Quelle: a.txt]\nOsmose bezeichnet die Diffusion von Wasser durch eine Membran." };
 
         foreach (var llm in new ILlmService[] { dispatcher, new FakeLlmService() })
         {
-            var raw = await llm.AskQuestionAsync(prompt, chunks);
+            var raw = await llm.AskAsync(LlmRequest.ForTask(StudyScope.Core.Common.TaskKind.DataTable, prompt, chunks, null));
             var table = DataTableService.AnalyzeResponse(raw, "x", new[] { "a.txt" }).Value;
 
             Assert.That(table, Is.Not.Null, raw);

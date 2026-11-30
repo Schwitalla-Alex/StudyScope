@@ -18,8 +18,8 @@ public class LlmServiceDispatcherHttpTests
 {
     private const string FlashcardPromptBody = "Erstelle genau 3 Lernkarteikarten. Antworte AUSSCHLIESSLICH als gültiges JSON-Array von Objekten.";
 
-    // Auftrag eines Dienstes: mit Kennzeile (TaskPrompt), wie ihn FlashcardService sendet
-    private static readonly string FlashcardPrompt = TaskPrompt.Mark(TaskKind.Flashcards, FlashcardPromptBody);
+    // Auftrag eines Dienstes, wie ihn FlashcardService sendet (die Art reist im Request)
+    private static LlmRequest FlashcardRequest(IEnumerable<string> chunks) => LlmRequest.ForTask(TaskKind.Flashcards, FlashcardPromptBody, chunks, null);
 
     private Mock<IStorageService> _storageMock = null!;
     private FakeHandler _handler = null!;
@@ -59,7 +59,7 @@ public class LlmServiceDispatcherHttpTests
     {
         _handler.Respond((HttpStatusCode)status, "{\"object\":\"error\",\"message\":\"Service unavailable.\"}");
 
-        var ex = Assert.ThrowsAsync<LlmServiceException>(() => CreateDispatcher().AskQuestionAsync(FlashcardPrompt, new[] { "Text" }));
+        var ex = Assert.ThrowsAsync<LlmServiceException>(() => CreateDispatcher().AskAsync(FlashcardRequest(new[] { "Text" })));
 
         Assert.That(ex!.StatusCode, Is.EqualTo(status));
         Assert.That(ex.ProviderName, Is.EqualTo("Mistral AI"));
@@ -72,7 +72,7 @@ public class LlmServiceDispatcherHttpTests
     {
         _handler.Throw(new HttpRequestException("Host nicht gefunden"));
 
-        var ex = Assert.ThrowsAsync<LlmServiceException>(() => CreateDispatcher().AskQuestionAsync("Frage", new[] { "Text" }));
+        var ex = Assert.ThrowsAsync<LlmServiceException>(() => CreateDispatcher().AskAsync(LlmRequest.Chat("Frage", new[] { "Text" })));
 
         Assert.That(ex!.Message, Does.Contain("nicht erreichbar"));
     }
@@ -83,7 +83,7 @@ public class LlmServiceDispatcherHttpTests
         _handler.Delay = TimeSpan.FromSeconds(5);
 
         var ex = Assert.ThrowsAsync<LlmServiceException>(() =>
-            CreateDispatcher(TimeSpan.FromMilliseconds(100)).AskQuestionAsync("Frage", new[] { "Text" }));
+            CreateDispatcher(TimeSpan.FromMilliseconds(100)).AskAsync(LlmRequest.Chat("Frage", new[] { "Text" })));
 
         Assert.That(ex!.Message, Does.Contain("Zeitüberschreitung"));
     }
@@ -94,7 +94,7 @@ public class LlmServiceDispatcherHttpTests
         _handler.Delay = TimeSpan.FromSeconds(5);
         using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));
 
-        var answer = await CreateDispatcher().AskQuestionAsync("Frage", new[] { "Text" }, cts.Token);
+        var answer = await CreateDispatcher().AskAsync(LlmRequest.Chat("Frage", new[] { "Text" }), cts.Token);
 
         Assert.That(answer, Is.EqualTo(LlmServiceDispatcher.CancelledResponse));
     }
@@ -104,7 +104,7 @@ public class LlmServiceDispatcherHttpTests
     {
         _handler.Respond(HttpStatusCode.OK, ChatCompletion("{\"items\": [{\"question\": \"F\", \"answer\": \"A\"}]}"));
 
-        var answer = await CreateDispatcher().AskQuestionAsync(FlashcardPrompt, new[] { "Text" });
+        var answer = await CreateDispatcher().AskAsync(FlashcardRequest(new[] { "Text" }));
 
         Assert.That(answer, Is.EqualTo("[{\"question\": \"F\", \"answer\": \"A\"}]"));
         using var body = JsonDocument.Parse(_handler.LastRequestBody!);
@@ -117,7 +117,7 @@ public class LlmServiceDispatcherHttpTests
     {
         _handler.Respond(HttpStatusCode.OK, ChatCompletion("Dazu enthalten Ihre Unterlagen keine Angaben."));
 
-        var answer = await CreateDispatcher().AskQuestionAsync("Wie deinstalliere ich das Programm?", new[] { "Text" });
+        var answer = await CreateDispatcher().AskAsync(LlmRequest.Chat("Wie deinstalliere ich das Programm?", new[] { "Text" }));
 
         Assert.That(answer, Does.Contain("keine Angaben"));
         using var body = JsonDocument.Parse(_handler.LastRequestBody!);
@@ -132,7 +132,7 @@ public class LlmServiceDispatcherHttpTests
         UseProvider(AiProviderType.LmStudioLocal);
         _handler.Respond(HttpStatusCode.OK, ChatCompletion("[]"));
 
-        await CreateDispatcher().AskQuestionAsync(FlashcardPrompt, new[] { "Text" });
+        await CreateDispatcher().AskAsync(FlashcardRequest(new[] { "Text" }));
 
         using var body = JsonDocument.Parse(_handler.LastRequestBody!);
         Assert.That(body.RootElement.TryGetProperty("response_format", out _), Is.False, "lokale Server unterstützen den JSON-Modus nicht zuverlässig");
@@ -144,7 +144,7 @@ public class LlmServiceDispatcherHttpTests
         UseProvider(AiProviderType.OllamaLocal);
         _handler.Respond(HttpStatusCode.NotFound, "{\"error\":\"model not found\"}");
 
-        var ex = Assert.ThrowsAsync<LlmServiceException>(() => CreateDispatcher().AskQuestionAsync("Frage", new[] { "Text" }));
+        var ex = Assert.ThrowsAsync<LlmServiceException>(() => CreateDispatcher().AskAsync(LlmRequest.Chat("Frage", new[] { "Text" })));
 
         Assert.That(ex!.ProviderName, Is.EqualTo("Ollama"));
         Assert.That(ex.StatusCode, Is.EqualTo(404));
@@ -159,7 +159,7 @@ public class LlmServiceDispatcherHttpTests
             candidates = new[] { new { content = new { parts = new[] { new { text = "Antwort" } } } } }
         }));
 
-        var answer = await CreateDispatcher().AskQuestionAsync("Frage", new[] { "Text" });
+        var answer = await CreateDispatcher().AskAsync(LlmRequest.Chat("Frage", new[] { "Text" }));
 
         Assert.That(answer, Is.EqualTo("Antwort"));
         Assert.That(_handler.LastRequestUri!.Query, Does.Not.Contain("DUMMY_TEST_KEY"));
@@ -176,14 +176,15 @@ public class LlmServiceDispatcherHttpTests
         Assert.That(LlmServiceDispatcher.UnwrapJsonItems(content), Is.EqualTo(expected));
     }
 
-    [TestCase("[StudyScope-Auftrag: Flashcards]\nAntworte AUSSCHLIESSLICH als gültiges JSON-Array.", true)]
-    [TestCase("[StudyScope-Auftrag: Mindmap]\nErstelle eine Mindmap ohne JSON.", false)]
-    [TestCase("Antworte AUSSCHLIESSLICH als gültiges JSON-Array.", false)]
-    [TestCase("Wie speichere ich ein JSON-Objekt?", false)]
-    [TestCase("Was ist ein JSON-Array? [StudyScope-Auftrag: Flashcards]", false)]
-    public void IsStructuredJsonPrompt_ErkenntNurAuftraegeDerDienste(string prompt, bool expected)
+    [TestCase("Erstelle eine Mindmap als JSON-Array.")]
+    [TestCase("[StudyScope-Auftrag: Flashcards]\nErstelle Lernkarteikarten als JSON-Array.")]
+    [TestCase("Antworte AUSSCHLIESSLICH als gültiges JSON-Array.")]
+    [TestCase("Wie speichere ich ein JSON-Objekt?")]
+    public void IsStructuredJsonRequest_NurAuftraegeDerDienste_NieEineChatfrage(string prompt)
     {
-        Assert.That(LlmServiceDispatcher.IsStructuredJsonPrompt(prompt), Is.EqualTo(expected));
+        // Gleich welcher Text: Eine Chatfrage läuft nie im JSON-Modus, ein Auftrag immer
+        Assert.That(LlmServiceDispatcher.IsStructuredJsonRequest(LlmRequest.Chat(prompt, Array.Empty<string>())), Is.False);
+        Assert.That(LlmServiceDispatcher.IsStructuredJsonRequest(LlmRequest.ForTask(TaskKind.Mindmap, prompt, Array.Empty<string>(), null)), Is.True);
     }
 
     // ---------------- Verbindungsprüfung („Speichern & Verbinden“) ----------------

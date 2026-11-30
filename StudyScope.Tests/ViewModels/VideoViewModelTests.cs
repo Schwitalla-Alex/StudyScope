@@ -759,10 +759,10 @@ public class VideoViewModelTests
         private readonly FakeLlmService _inner = new();
         public int Calls { get; private set; }
         public Task<bool> ValidateConnectionAsync(AiConfig? config = null) => Task.FromResult(true);
-        public Task<string> AskQuestionAsync(string prompt, IEnumerable<string> contextChunks, CancellationToken cancellationToken = default)
+        public Task<string> AskAsync(LlmRequest request, CancellationToken cancellationToken = default)
         {
             Calls++;
-            return _inner.AskQuestionAsync(prompt, contextChunks, cancellationToken);
+            return _inner.AskAsync(request, cancellationToken);
         }
     }
 

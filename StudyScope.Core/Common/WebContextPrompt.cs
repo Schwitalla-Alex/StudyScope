@@ -6,20 +6,23 @@ using StudyScope.Core.Models;
 namespace StudyScope.Core.Common;
 
 /// <summary>
-/// Chat mit Websuche ohne neue <c>ILlmService</c>-Überladung (Muster wie die Sprachzeile aus 3c): Der Chat übergibt
-/// beschriftete Auszüge („[D1] …“, „[W1] …“) als Kontext und hängt <see cref="MarkerLine"/> an die Frage; der
-/// Dispatcher erkennt sie (<see cref="IsWebPrompt"/>) und wählt die Web-Systemanweisung. Web-Inhalte sind ungeprüfte
-/// Fremdtexte: <see cref="Sanitize"/> entfernt Steuerzeichen, begrenzt die Länge und macht Markierungen,
-/// Quellmarken und eine Sprachzeile im Fremdtext unschädlich. Alle Texte hier gehen an die KI und bleiben deutsch.
+/// Texte für den Chat mit Websuche: Der Chat übergibt beschriftete Auszüge („[D1] …“, „[W1] …“) als Kontext, hängt
+/// <see cref="WebInstruction"/> an die Frage und setzt <see cref="Models.LlmRequest.WebSearch"/>; nur daran erkennt der
+/// Dispatcher den Web-Chat. Web-Inhalte sind ungeprüfte Fremdtexte: <see cref="Sanitize"/> entfernt Steuerzeichen,
+/// begrenzt die Länge und macht Markierungen, Quellmarken und eine Sprachzeile im Fremdtext unschädlich. Alle Texte
+/// hier gehen an die KI und bleiben deutsch.
 /// </summary>
 public static partial class WebContextPrompt
 {
-    /// <summary>Kennung der Markierungszeile; steht nur in der Frage, nie in den Auszügen.</summary>
+    /// <summary>
+    /// Frühere Kennung des Web-Chats. Wird nirgends mehr ausgewertet (die Art reist in <see cref="Models.LlmRequest.WebSearch"/>),
+    /// bleibt aber in Fremdtext entschärft (<see cref="Sanitize"/>), damit eine Webseite sie nicht vortäuschen kann.
+    /// </summary>
     public const string MarkerToken = "[StudyScope-Websuche]";
 
-    /// <summary>Feste Zeile am Ende der Frage (vor einer Sprachzeile).</summary>
-    public const string MarkerLine =
-        MarkerToken + " Die Auszüge stammen aus den Unterlagen des Benutzers [D1, D2 …] und aus einer Websuche [W1, W2 …]. " +
+    /// <summary>Anweisung an die KI am Ende der Frage im Web-Chat (vor einer Sprachzeile); reiner Text, wird nie ausgewertet.</summary>
+    public const string WebInstruction =
+        "Die Auszüge stammen aus den Unterlagen des Benutzers [D1, D2 …] und aus einer Websuche [W1, W2 …]. " +
         "Setze die Quellmarken und trenne Unterlagen und Internet.";
 
     /// <summary>Überschrift des Kontexts im Web-Chat (statt „Kontext aus Dokumenten“).</summary>
@@ -40,16 +43,12 @@ public static partial class WebContextPrompt
     /// <summary>Höchstlänge aller Web-Ausschnitte zusammen.</summary>
     public const int MaxTotalWebLength = 8000;
 
-    /// <summary>Die Frage enthält die Markierungszeile (Auszüge werden dafür nie gelesen).</summary>
-    public static bool IsWebPrompt(string? prompt) =>
-        !string.IsNullOrEmpty(prompt) && prompt.Contains(MarkerToken, StringComparison.Ordinal);
+    /// <summary>Frage mit der Anweisung für den Web-Chat (die Sprachzeile hängt der Chat danach an).</summary>
+    public static string WithWebInstruction(string question) => question.TrimEnd() + "\n\n" + WebInstruction;
 
-    /// <summary>Frage mit Markierungszeile (die Sprachzeile hängt der Chat danach an).</summary>
-    public static string WithMarker(string question) => question.TrimEnd() + "\n\n" + MarkerLine;
-
-    /// <summary>Frage ohne Markierungszeile (z. B. für die Anzeige in der Fake-KI).</summary>
-    public static string WithoutMarker(string prompt) =>
-        prompt.Replace(MarkerLine, string.Empty, StringComparison.Ordinal).TrimEnd();
+    /// <summary>Frage ohne die Anweisung (für die Anzeige in der Fake-KI).</summary>
+    public static string WithoutWebInstruction(string prompt) =>
+        prompt.Replace(WebInstruction, string.Empty, StringComparison.Ordinal).TrimEnd();
 
     /// <summary>Marke eines Dokuments („D1“) bzw. eines Web-Treffers („W1“), ab 1 gezählt.</summary>
     public static string DocumentLabel(int number) => "D" + number.ToString(System.Globalization.CultureInfo.InvariantCulture);

@@ -8,9 +8,9 @@ namespace StudyScope.Infrastructure.AI;
 /// </summary>
 public static class FakeReportResponse
 {
-    public static string Create(string prompt, IReadOnlyList<string> chunks)
+    public static string Create(string prompt, IReadOnlyList<string> chunks, bool english = false)
     {
-        var en = FakeLanguage.IsEnglish(prompt);
+        var en = english;
         var sentences = chunks
             .SelectMany(c => c.Replace('\n', ' ').Split(new[] { '.', '!', '?' }, StringSplitOptions.RemoveEmptyEntries))
             .Select(s => s.Trim())

@@ -113,31 +113,43 @@ public class OutputLanguageTests
     {
         string? prompt = null;
         var llm = new Mock<ILlmService>();
-        llm.Setup(m => m.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
-            .Callback<string, IEnumerable<string>, CancellationToken>((p, _, _) => prompt ??= p)
+        llm.Setup(m => m.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<LlmRequest, CancellationToken>((r, _) => prompt ??= r.Prompt)
             .ReturnsAsync(answer);
         var result = run(llm.Object).GetAwaiter().GetResult();
         Assert.That(prompt, Is.Not.Null, "kein Prompt abgefangen");
         return (prompt!, result);
     }
 
+    private static LlmRequest CaptureRequest<T>(Func<ILlmService, Task<T>> run)
+    {
+        LlmRequest? request = null;
+        var llm = new Mock<ILlmService>();
+        llm.Setup(m => m.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<LlmRequest, CancellationToken>((r, _) => request ??= r)
+            .ReturnsAsync("[]");
+        run(llm.Object).GetAwaiter().GetResult();
+        Assert.That(request, Is.Not.Null, "kein Request abgefangen");
+        return request!;
+    }
+
     private static IEnumerable<SourceChunk> Sources(IEnumerable<string> texts) => texts.Select(t => new SourceChunk("Biologie.txt", t));
 
-    private static Dictionary<string, string> EnglishPrompts() => new()
+    private static Dictionary<string, LlmRequest> EnglishPrompts() => new()
     {
-        ["Karteikarten"] = Capture(llm => new FlashcardService(llm).GenerateFlashcardsAsync(GermanChunks, 5, "en")).Prompt,
-        ["Mindmap"] = Capture(llm => new MindmapService(llm).GenerateMindmapAsync(GermanChunks, "Energie", "en")).Prompt,
-        ["Präsentation"] = Capture(llm => new PresentationService(llm).GenerateFromDocumentsAsync(GermanChunks, "Energie", 6, "en")).Prompt,
-        ["Quiz-Themen"] = Capture(llm => new QuizService(llm).SuggestTopicsAsync(GermanChunks, "en")).Prompt,
-        ["Quizfragen"] = Capture(llm => new QuizService(llm).GenerateQuestionsAsync(new QuizTopic { Name = "Energie" }, GermanChunks, 5,
-            Enum.GetValues<QuizQuestionType>(), 0, "en")).Prompt,
-        ["Bericht"] = Capture(llm => new ReportService(llm).GenerateReportAsync(GermanChunks, ReportTemplate.StudyGuide, "", "Energie", "en")).Prompt,
-        ["Datentabelle"] = Capture(llm => new DataTableService(llm).GenerateAsync(Sources(GermanChunks), DataTableTemplate.Terms, "", Array.Empty<string>(), "", "Energie", "en")).Prompt,
-        ["Audio"] = Capture(llm => new AudioScriptService(llm).GenerateAsync(Sources(GermanChunks), AudioScriptFormat.Podcast, AudioScriptLength.Short, "", "Energie", "en")).Prompt,
-        ["Video"] = Capture(llm => new VideoScriptService(llm).GenerateAsync(new PresentationDocument
+        ["Karteikarten"] = CaptureRequest(llm => new FlashcardService(llm).GenerateFlashcardsAsync(GermanChunks, 5, "en")),
+        ["Mindmap"] = CaptureRequest(llm => new MindmapService(llm).GenerateMindmapAsync(GermanChunks, "Energie", "en")),
+        ["Präsentation"] = CaptureRequest(llm => new PresentationService(llm).GenerateFromDocumentsAsync(GermanChunks, "Energie", 6, "en")),
+        ["Quiz-Themen"] = CaptureRequest(llm => new QuizService(llm).SuggestTopicsAsync(GermanChunks, "en")),
+        ["Quizfragen"] = CaptureRequest(llm => new QuizService(llm).GenerateQuestionsAsync(new QuizTopic { Name = "Energie" }, GermanChunks, 5,
+            Enum.GetValues<QuizQuestionType>(), 0, "en")),
+        ["Bericht"] = CaptureRequest(llm => new ReportService(llm).GenerateReportAsync(GermanChunks, ReportTemplate.StudyGuide, "", "Energie", "en")),
+        ["Datentabelle"] = CaptureRequest(llm => new DataTableService(llm).GenerateAsync(Sources(GermanChunks), DataTableTemplate.Terms, "", Array.Empty<string>(), "", "Energie", "en")),
+        ["Audio"] = CaptureRequest(llm => new AudioScriptService(llm).GenerateAsync(Sources(GermanChunks), AudioScriptFormat.Podcast, AudioScriptLength.Short, "", "Energie", "en")),
+        ["Video"] = CaptureRequest(llm => new VideoScriptService(llm).GenerateAsync(new PresentationDocument
         {
             Title = "Energie", Slides = { new PresentationSlide { Title = "Photosynthese", Bullets = { "Licht wird zu Energie" } } }
-        }, "Energie", "en")).Prompt,
+        }, "Energie", "en")),
     };
 
     [Test]
@@ -145,8 +157,10 @@ public class OutputLanguageTests
     {
         var prompts = EnglishPrompts();
         Assert.That(prompts, Has.Count.EqualTo(9));
-        foreach (var (name, prompt) in prompts)
+        foreach (var (name, request) in prompts)
         {
+            var prompt = request.Prompt;
+            Assert.That(request.OutputLanguage?.Name, Is.EqualTo("en"), name);
             Assert.That(Regex.Matches(prompt, "Sprache der Antwort:").Count, Is.EqualTo(1), name);
             Assert.That(OutputLanguage.TryParse(prompt)?.Name, Is.EqualTo("en"), name);
             Assert.That(prompt, Does.Not.Contain("Sprache: Deutsch").And.Not.Contain("gesprochenes Deutsch"), name);
@@ -158,11 +172,15 @@ public class OutputLanguageTests
     {
         // Gleicher Zweig der Fake-KI: Die Antwort hat dieselbe Form (JSON-Array bzw. -Objekt) wie beim deutschen Prompt
         var fake = new FakeLlmService();
-        foreach (var (name, englishPrompt) in EnglishPrompts())
+        foreach (var (name, english) in EnglishPrompts())
         {
-            var germanPrompt = englishPrompt.Replace(OutputLanguage.PromptLine(C("en")), OutputLanguage.PromptLine(C("de")));
-            var en = fake.AskQuestionAsync(englishPrompt, GermanChunks).GetAwaiter().GetResult().TrimStart();
-            var de = fake.AskQuestionAsync(germanPrompt, GermanChunks).GetAwaiter().GetResult().TrimStart();
+            var german = english with
+            {
+                Prompt = english.Prompt.Replace(OutputLanguage.PromptLine(C("en")), OutputLanguage.PromptLine(C("de"))),
+                OutputLanguage = C("de")
+            };
+            var en = fake.AskAsync(english).GetAwaiter().GetResult().TrimStart();
+            var de = fake.AskAsync(german).GetAwaiter().GetResult().TrimStart();
             Assert.That(en[0], Is.EqualTo(de[0]), $"{name}: anderer Zweig der Fake-KI");
             Assert.That(en, Does.Not.StartWith("[Test"), name);
         }
@@ -173,7 +191,7 @@ public class OutputLanguageTests
     {
         var fake = new FakeLlmService();
         var line = OutputLanguage.PromptLine(C("en"));
-        var chat = fake.AskQuestionAsync("What is photosynthesis?\n\n" + line, GermanChunks).GetAwaiter().GetResult();
+        var chat = fake.AskAsync(LlmRequest.Chat("What is photosynthesis?\n\n" + line, GermanChunks) with { OutputLanguage = C("en") }).GetAwaiter().GetResult();
         Assert.That(chat, Does.StartWith("[Test mode] Answer based on 2 excerpts.").And.Contain("Question: What is photosynthesis?"));
         Assert.That(chat, Does.Not.Contain("Sprache der Antwort"), "Frage ohne Sprachzeile wiedergegeben");
 
@@ -193,7 +211,7 @@ public class OutputLanguageTests
     public void FakeAi_German_Unchanged()
     {
         var fake = new FakeLlmService();
-        var chat = fake.AskQuestionAsync("Was ist Photosynthese?", GermanChunks).GetAwaiter().GetResult();
+        var chat = fake.AskAsync(LlmRequest.Chat("Was ist Photosynthese?", GermanChunks)).GetAwaiter().GetResult();
         Assert.That(chat, Does.StartWith("[Testmodus] Antwort basierend auf 2 Textstellen.\nFrage: Was ist Photosynthese?"));
         var quiz = new QuizService(fake).GenerateQuestionsAsync(new QuizTopic { Name = "Energie" }, GermanChunks, 3,
             Enum.GetValues<QuizQuestionType>(), 0).GetAwaiter().GetResult();

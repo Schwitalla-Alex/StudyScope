@@ -424,13 +424,15 @@ public class MindmapServiceTests
 
         public int CallCount { get; private set; }
         public string LastPrompt { get; private set; } = string.Empty;
+        public LlmRequest? LastRequest { get; private set; }
         public List<string> LastChunks { get; private set; } = new();
 
-        public Task<string> AskQuestionAsync(string prompt, IEnumerable<string> contextChunks, CancellationToken cancellationToken = default)
+        public Task<string> AskAsync(LlmRequest request, CancellationToken cancellationToken = default)
         {
             CallCount++;
-            LastPrompt = prompt;
-            LastChunks = contextChunks.ToList();
+            LastPrompt = request.Prompt;
+            LastRequest = request;
+            LastChunks = request.Chunks.ToList();
             return Task.FromResult(_response);
         }
 

@@ -9,9 +9,9 @@ namespace StudyScope.Infrastructure.AI;
 /// </summary>
 public static partial class FakeVideoScriptResponse
 {
-    public static string Create(string prompt, IReadOnlyList<string> chunks)
+    public static string Create(string prompt, IReadOnlyList<string> chunks, bool english = false)
     {
-        var en = FakeLanguage.IsEnglish(prompt);
+        var en = english;
         var scenes = new List<object>();
         foreach (var chunk in chunks)
         {

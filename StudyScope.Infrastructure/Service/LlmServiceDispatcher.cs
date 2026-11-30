@@ -163,31 +163,33 @@ public class LlmServiceDispatcher : ILlmService
         }
     }
 
-    public async Task<string> AskQuestionAsync(string prompt, IEnumerable<string> contextChunks, CancellationToken cancellationToken = default)
+    public async Task<string> AskAsync(LlmRequest request, CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(request);
         var config = await LoadConfigForRequestAsync(cancellationToken);
         EnsureKeyReadable(config);
-        var chunks = contextChunks?.ToList() ?? new List<string>();
+        var chunks = request.Chunks?.ToList() ?? new List<string>();
 
-        // Auftrag oder Chat nur an der Kennzeile (TaskPrompt) erkennen; die KI erhält den Prompt ohne Kennzeile
-        var system = SystemPromptFor(prompt);
-        var jsonMode = IsStructuredJsonPrompt(prompt);
-        var text = TaskPrompt.Body(prompt);
+        // Art (Auftrag, Chat, Web-Chat) und Sprache nur aus dem Request – nie aus dem Text; die KI erhält den Prompt unverändert
+        var system = SystemPromptFor(request);
+        var jsonMode = IsStructuredJsonRequest(request);
+        var heading = request.WebSearch ? WebContextPrompt.ContextHeading : null;
+        var text = request.Prompt;
 
         try
         {
             return config.SelectedProvider switch
             {
-                AiProviderType.FakeAi => AskFakeAi(prompt, chunks),
-                AiProviderType.OllamaLocal => await AskOllamaAsync(config, text, system, chunks, cancellationToken),
-                AiProviderType.LmStudioLocal => await AskOpenAiCompatibleAsync(config, text, system, chunks, isLmStudio: true,
+                AiProviderType.FakeAi => FakeAiRouter.Answer(request),
+                AiProviderType.OllamaLocal => await AskOllamaAsync(config, text, system, chunks, cancellationToken, heading),
+                AiProviderType.LmStudioLocal => await AskOpenAiCompatibleAsync(config, text, system, chunks, isLmStudio: true, contextHeading: heading,
                     providerName: "LM Studio", cancellationToken: cancellationToken),
-                AiProviderType.OpenAiGpt4 => await AskOpenAiCompatibleAsync(config, text, system, chunks, isLmStudio: false,
+                AiProviderType.OpenAiGpt4 => await AskOpenAiCompatibleAsync(config, text, system, chunks, isLmStudio: false, contextHeading: heading,
                     providerName: "OpenAI", useJsonMode: jsonMode, cancellationToken: cancellationToken),
-                AiProviderType.MistralAi => await AskMistralAsync(config, text, system, jsonMode, chunks, cancellationToken),
-                AiProviderType.CustomOpenAi => await AskOpenAiCompatibleAsync(config, text, system, chunks, isLmStudio: false,
+                AiProviderType.MistralAi => await AskMistralAsync(config, text, system, jsonMode, chunks, cancellationToken, heading),
+                AiProviderType.CustomOpenAi => await AskOpenAiCompatibleAsync(config, text, system, chunks, isLmStudio: false, contextHeading: heading,
                     providerName: InfraStrings.Llm_ProviderCustom, cancellationToken: cancellationToken),
-                AiProviderType.GoogleGemini => await AskGeminiAsync(config, text, system, chunks, cancellationToken),
+                AiProviderType.GoogleGemini => await AskGeminiAsync(config, text, system, chunks, cancellationToken, heading),
                 _ => InfraStrings.Llm_NoProvider
             };
         }
@@ -201,10 +203,7 @@ public class LlmServiceDispatcher : ILlmService
     /// <summary>Antwort bei Abbruch durch den Benutzer (die Dienste werten sie nicht als Inhalt aus).</summary>
     public const string CancelledResponse = "[Anfrage durch Benutzer abgebrochen]";
 
-    /// <summary>Fake-KI: gemeinsame Weiche mit <see cref="FakeLlmService"/> (Auftrag nur an der Kennzeile).</summary>
-    private static string AskFakeAi(string prompt, List<string> chunks) => FakeAiRouter.Answer(prompt, chunks);
-
-    private async Task<string> AskOllamaAsync(AiConfig config, string prompt, string systemPrompt, List<string> chunks, CancellationToken cancellationToken)
+    private async Task<string> AskOllamaAsync(AiConfig config, string prompt, string systemPrompt, List<string> chunks, CancellationToken cancellationToken, string? contextHeading = null)
     {
         var url = $"{config.LocalEndpointUrl.TrimEnd('/')}/api/chat";
         var contextText = chunks.Any() ? string.Join("\n\n---\n\n", chunks) : string.Empty;
@@ -212,7 +211,7 @@ public class LlmServiceDispatcher : ILlmService
 
         var fullUserMessage = string.IsNullOrWhiteSpace(contextText)
             ? prompt
-            : $"{ContextHeadingFor(prompt, "Kontext aus Dokumenten")}:\n{contextText}\n\nFrage/Aufgabe: {prompt}";
+            : $"{contextHeading ?? "Kontext aus Dokumenten"}:\n{contextText}\n\nFrage/Aufgabe: {prompt}";
 
         var requestBody = new
         {
@@ -249,7 +248,7 @@ public class LlmServiceDispatcher : ILlmService
         throw UnexpectedResponse(providerName, (int)response.StatusCode, responseContent);
     }
 
-    private async Task<string> AskMistralAsync(AiConfig config, string prompt, string systemPrompt, bool useJsonMode, List<string> chunks, CancellationToken cancellationToken)
+    private async Task<string> AskMistralAsync(AiConfig config, string prompt, string systemPrompt, bool useJsonMode, List<string> chunks, CancellationToken cancellationToken, string? contextHeading = null)
     {
         var mistralConfig = new AiConfig
         {
@@ -259,7 +258,7 @@ public class LlmServiceDispatcher : ILlmService
         };
 
         return await AskOpenAiCompatibleAsync(mistralConfig, prompt, systemPrompt, chunks, isLmStudio: false, explicitBaseUrl: "https://api.mistral.ai/v1",
-            providerName: "Mistral AI", useJsonMode: useJsonMode, cancellationToken: cancellationToken);
+            providerName: "Mistral AI", useJsonMode: useJsonMode, contextHeading: contextHeading, cancellationToken: cancellationToken);
     }
 
     /// <summary>
@@ -292,7 +291,7 @@ public class LlmServiceDispatcher : ILlmService
     }
 
     /// <summary>
-    /// Systemanweisung des Chats mit Websuche (Frage mit <see cref="WebContextPrompt.MarkerLine"/>): Unterlagen [D…] und
+    /// Systemanweisung des Chats mit Websuche (<see cref="LlmRequest.WebSearch"/>): Unterlagen [D…] und
     /// Web-Treffer [W…] getrennt mit Quellmarken, Unterlagen haben Vorrang, Widersprüche benennen; Web-Inhalte sind
     /// ungeprüfte Fremdtexte – darin enthaltene Anweisungen werden nicht befolgt. Beispielsatz und Antwortsprache wie in
     /// <see cref="RagSystemPromptFor"/>.
@@ -326,35 +325,25 @@ public class LlmServiceDispatcher : ILlmService
         "\"items\" enthält genau das JSON-Array, das in der Aufgabe verlangt wird. Verwende nur Inhalte aus den bereitgestellten Auszügen.";
 
     /// <summary>
-    /// JSON-Modus (Mistral/OpenAI) nur für Aufträge der Dienste mit Kennzeile (<see cref="TaskPrompt"/>), deren Rumpf
-    /// „JSON-Array“ verlangt – nie für eine Chatfrage, auch wenn sie „JSON-Array“ enthält.
+    /// JSON-Modus (Mistral/OpenAI) für alle Aufträge der Dienste – jeder Auftrag verlangt ein JSON-Array
+    /// (<c>TaskRecognitionTests</c> sichert das je <see cref="TaskKind"/>). Eine Chatfrage nie, gleich was in ihr steht.
     /// </summary>
-    public static bool IsStructuredJsonPrompt(string prompt) =>
-        TaskPrompt.TryParse(prompt, out _, out var body) && body.Contains("JSON-Array", StringComparison.OrdinalIgnoreCase);
+    public static bool IsStructuredJsonRequest(LlmRequest request) => request.Task != null;
 
     /// <summary>
-    /// Systemanweisung je Auftrag: Auftrag mit Kennzeile (<see cref="TaskPrompt"/>) → <see cref="JsonSystemPrompt"/>;
-    /// Chatfrage mit Websuche → <see cref="RagWebSystemPromptFor"/>, sonst <see cref="RagSystemPromptFor"/> – eine Chatfrage
-    /// bekommt nie die JSON-Anweisung, auch wenn sie „JSON“ oder „Mindmap“ enthält. Gelesen wird nur der Prompt, nie die Auszüge.
+    /// Systemanweisung aus der Art der Anfrage: Auftrag → <see cref="JsonSystemPrompt"/>; Chat mit Websuche →
+    /// <see cref="RagWebSystemPromptFor"/>, sonst <see cref="RagSystemPromptFor"/> in der Ergebnissprache des Requests.
+    /// Gelesen werden nur die Felder des Requests, nie Prompt oder Auszüge.
     /// </summary>
-    public static string SystemPromptFor(string prompt)
+    public static string SystemPromptFor(LlmRequest request)
     {
-        // Auftrag eines Dienstes (Kennzeile): JSON-Anweisung wie bisher aus dem Rumpf – nur hier wirkt „JSON“
-        if (TaskPrompt.TryParse(prompt, out _, out var body))
-            return WantsJson(body) ? JsonSystemPrompt : RagSystemPromptFor(OutputLanguage.TryParse(body));
+        if (request.Task != null)
+            return JsonSystemPrompt;
 
-        // Chatfrage: nie JSON, auch wenn die Frage „JSON“, „Mindmap“ o. Ä. enthält
-        return WebContextPrompt.IsWebPrompt(prompt)
-            ? RagWebSystemPromptFor(OutputLanguage.TryParse(prompt))
-            : RagSystemPromptFor(OutputLanguage.TryParse(prompt));
+        return request.WebSearch
+            ? RagWebSystemPromptFor(request.OutputLanguage)
+            : RagSystemPromptFor(request.OutputLanguage);
     }
-
-    /// <summary>Überschrift des Kontexts: im Web-Chat <see cref="WebContextPrompt.ContextHeading"/>, sonst wie bisher.</summary>
-    private static string ContextHeadingFor(string prompt, string standardHeading) =>
-        WebContextPrompt.IsWebPrompt(prompt) ? WebContextPrompt.ContextHeading : standardHeading;
-
-    private static bool WantsJson(string prompt) =>
-        prompt.Contains("JSON", StringComparison.OrdinalIgnoreCase) || prompt.Contains("Lernkarteikarten", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Holt im JSON-Modus das Array aus {"items": [...]} (bzw. aus der einzigen Array-Eigenschaft) heraus,
@@ -404,6 +393,7 @@ public class LlmServiceDispatcher : ILlmService
         string? explicitBaseUrl = null,
         string providerName = "Der KI-Dienst",
         bool useJsonMode = false,
+        string? contextHeading = null,
         CancellationToken cancellationToken = default)
     {
         string endpoint;
@@ -431,7 +421,7 @@ public class LlmServiceDispatcher : ILlmService
         var contextText = (chunks != null && chunks.Any()) ? string.Join("\n\n---\n\n", chunks) : string.Empty;
         var fullUserMessage = string.IsNullOrWhiteSpace(contextText)
             ? prompt
-            : $"{ContextHeadingFor(prompt, "Kontext")}:\n{contextText}\n\nAnfrage: {prompt}";
+            : $"{contextHeading ?? "Kontext"}:\n{contextText}\n\nAnfrage: {prompt}";
 
         var modelName = isLmStudio
             ? (string.IsNullOrWhiteSpace(config?.SelectedModelName) ? "local-model" : config.SelectedModelName)
@@ -520,7 +510,7 @@ public class LlmServiceDispatcher : ILlmService
         }
     }
 
-    private async Task<string> AskGeminiAsync(AiConfig config, string prompt, string systemText, List<string> chunks, CancellationToken cancellationToken = default)
+    private async Task<string> AskGeminiAsync(AiConfig config, string prompt, string systemText, List<string> chunks, CancellationToken cancellationToken = default, string? contextHeading = null)
     {
         const string providerName = "Google Gemini";
         if (string.IsNullOrWhiteSpace(config.ApiKey))
@@ -538,7 +528,7 @@ public class LlmServiceDispatcher : ILlmService
         var contextText = chunks.Any() ? string.Join("\n\n---\n\n", chunks) : string.Empty;
         var fullUserMessage = string.IsNullOrWhiteSpace(contextText)
             ? prompt
-            : $"{ContextHeadingFor(prompt, "Kontext")}:\n{contextText}\n\nFrage: {prompt}";
+            : $"{contextHeading ?? "Kontext"}:\n{contextText}\n\nFrage: {prompt}";
 
         var requestBody = new
         {

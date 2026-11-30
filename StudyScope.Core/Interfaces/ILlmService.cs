@@ -11,7 +11,11 @@ namespace StudyScope.Core.Interfaces;
 /// </summary>
 public interface ILlmService
 {
-    Task<string> AskQuestionAsync(string prompt,IEnumerable<string> contextChunks,CancellationToken cancellationToken = default);
+    /// <summary>
+    /// Stellt eine Anfrage an die KI des aktiven Profils. Die Art (Auftrag, Chat, Web-Chat) und die Ergebnissprache
+    /// stehen in <paramref name="request"/>, nie im Text. Fehler kommen als <see cref="StudyScope.Core.Common.LlmServiceException"/>.
+    /// </summary>
+    Task<string> AskAsync(LlmRequest request, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Prüft die Verbindung. Ohne Argument wird die Konfiguration des aktiven Profils geprüft,

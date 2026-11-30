@@ -40,7 +40,7 @@ public class ChatViewModelProfileTests
     [Test]
     public async Task Profilwechsel_ZeigtNurDenVerlaufDesAktivenProfils()
     {
-        _llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
+        _llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync("Antwort");
         await AskAsync("Frage im Profil A");
         Assert.That(_chat.Messages, Has.Count.EqualTo(2));
@@ -59,7 +59,7 @@ public class ChatViewModelProfileTests
     public async Task AntwortNachProfilwechsel_LandetImUrspruenglichenProfil()
     {
         var pending = new TaskCompletionSource<string>();
-        _llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
+        _llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
             .Returns(pending.Task);
 
         var sending = AskAsync("Langsame Frage");
@@ -75,7 +75,7 @@ public class ChatViewModelProfileTests
     [Test]
     public async Task DienstFehler_ErscheintAlsVerstaendlicheSystemmeldung()
     {
-        _llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
+        _llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(LlmServiceException.FromHttpStatus("Mistral AI", 503, "{}"));
 
         await AskAsync("Frage");
@@ -88,8 +88,8 @@ public class ChatViewModelProfileTests
     [Test]
     public async Task Abbruch_AlsTextVomDienst_WirdAlsSystemmeldungAngezeigt()
     {
-        _llm.Setup(l => l.AskQuestionAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(), It.IsAny<CancellationToken>()))
-            .Returns<string, IEnumerable<string>, CancellationToken>(async (_, _, token) =>
+        _llm.Setup(l => l.AskAsync(It.IsAny<LlmRequest>(), It.IsAny<CancellationToken>()))
+            .Returns<LlmRequest, CancellationToken>(async (_, token) =>
             {
                 try { await Task.Delay(TimeSpan.FromSeconds(5), token); }
                 catch (OperationCanceledException) { }
