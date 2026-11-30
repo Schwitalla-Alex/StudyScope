@@ -5,7 +5,11 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 <!-- Der Abschnitt einer Version beginnt mit „## [x.y.z]“ und reicht bis zum nächsten „## [“.
      Der Release-Workflow übernimmt genau diesen Abschnitt als Text des GitHub-Releases. -->
 
-## [Unveröffentlicht]
+## [1.5.0] – 2026-11-30
+
+Datentabellen und Berichte können sich auf Wunsch zusätzlich auf das Internet stützen – mit klar getrennten Quellen und nur mit dem Suchtext, den Sie selbst eingeben.
+
+*English summary:* Data tables and reports can now optionally include web search results. Tick **“🌐 Also search the web”** in the form and enter your own search text – only that text is sent to the search provider, never your documents. Web sources are listed separately from your documents (data table: “Web: title” in the source column; report: markers **[W1]** in the text and a section **“Sources from the web”**); titles and addresses always come from the search results, never from the AI. With **Tavily**, each data table, “Add more rows” or report with web search costs **1 credit**. With **local models** (Ollama, LM Studio), the web excerpts make the request up to 8,000 characters longer, so generating takes a little more time. Existing tables and reports stay unchanged.
 
 ### Neu
 - **Websuche in der Datentabelle:** Beim Erstellen einer Datentabelle kann StudyScope zusätzlich im Internet suchen – mit dem eigenen Häkchen **„🌐 Auch im Internet suchen“** im Formular, jedes Mal ausdrücklich (Standard aus, unabhängig vom Häkchen im Chat). Ins Internet geht nur der Text im Feld **„Im Internet suchen nach“** (vorbelegt mit Ihrem Thema) – nie Ihre Dokumente, Auszüge, Dateinamen, Titel oder Vorlagen. Ohne Suchtext erstellt StudyScope die Tabelle nicht.
@@ -19,11 +23,19 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
   - In der App öffnet ein Klick auf eine Quelle die Seite im Browser; Word-Export mit Links, Markdown, Text und HTML ebenso mit Quellenliste.
   - Wie bei der Datentabelle: derselbe Datenschutzhinweis, Warnung statt Abbruch, wenn die Suche nichts findet oder nicht erreichbar ist, bei Tavily 1 Credit je Bericht. Vorhandene Berichte bleiben unverändert.
 
+### Gut zu wissen
+- **Kosten bei Tavily:** Jede Erstellung mit Häkchen – Datentabelle, „Weitere Zeilen ergänzen“ oder Bericht – ist eine Suche und kostet **1 Credit** (Tarif „basic“). Ohne Häkchen sucht StudyScope nie; mit SearXNG fallen keine Kosten an. Ihren Verbrauch sehen Sie im Tavily-Dashboard (Tavily verbucht Suchen mit Verzögerung).
+- **Lokale Modelle (Ollama, LM Studio):** Mit Websuche gehen zusätzlich bis zu 8.000 Zeichen aus den Treffern an das Modell. Der Auftrag wird dadurch länger und braucht etwas mehr Zeit; kleine Modelle mit kurzem Kontextfenster können Teile davon abschneiden. Ihre Dokumente verlassen das Gerät dabei weiterhin nicht – ins Internet geht nur Ihr Suchtext.
+
 ### Behoben
 - **Websuche speichern bei gesperrtem Schlüsselbund (Linux):** Ein neuer Tavily-Schlüssel wird jetzt erst nach dem Entsperren des Schlüsselbunds bei Tavily geprüft. Bleibt der Schlüsselbund gesperrt, geht der Schlüssel nicht mehr ins Netz; gespeichert werden wie bisher nur die übrigen Angaben, mit klarer Meldung.
 - **Doppelte Web-Treffer:** Treffer, die auf dieselbe Seite zeigen, erscheinen im Chat nur noch einmal – auch wenn eine davon über den Google-Übersetzer verlinkt ist (`….translate.goog`, `translate.google.com/translate?u=…`) oder sich nur in http/https, Groß-/Kleinschreibung des Hosts, einem Abschnitt (`#…`) oder einem abschließenden `/` unterscheidet. Angezeigt und verlinkt wird die Originaladresse.
 - **Statusleiste unter Linux bei Zoom:** Dokumentzahl und „Geladene Textstellen“ werden bei wenig Platz mit „…“ gekürzt statt abgeschnitten; der volle Text steht im Tooltip.
 - **Einstellungsdialog:** Die Reiter stehen etwas enger und passen unter Linux auch bei 90–150 % Zoom in eine Zeile.
+
+### Hinweis zum Update
+- Profile, Dokumente, Inhalte und Einstellungen bleiben erhalten; an gespeicherten Daten kommen nur Angaben hinzu (Suchtext und Web-Quellen bei Tabellen und Berichten mit Websuche). Unter Windows einfach das neue Setup über die bestehende Installation ausführen, unter Linux das neue Paket wie gewohnt installieren.
+- **Zurück auf 1.4.0:** möglich. 1.4.0 öffnet Tabellen und Berichte mit Websuche, zeigt aber die Web-Quellen nicht an (in Berichten bleiben die Marken [W1] … im Text stehen). Sobald 1.4.0 die Datentabellen bzw. Berichte eines Profils speichert – etwa beim Erstellen, Bearbeiten, Umbenennen oder Löschen einer davon –, gehen Web-Quellen und Suchtexte aller Tabellen bzw. Berichte dieses Profils verloren; die Inhalte selbst bleiben.
 
 ## [1.4.0] – 2026-11-30
 
