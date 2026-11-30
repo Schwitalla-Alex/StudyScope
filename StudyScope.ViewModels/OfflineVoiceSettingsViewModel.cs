@@ -51,6 +51,15 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
 
     public bool IsEngineInstalled => _manager.IsEngineInstalled;
 
+    /// <summary>Installiert ist nur ein älterer Programmstand (z. B. aus StudyScope 1.6.0) – „Aktualisieren“ statt „Herunterladen“.</summary>
+    public bool IsEngineOutdated => !IsEngineInstalled && _manager.OutdatedEngineVersion != null;
+
+    /// <summary>Zustand des Programms in der Zeile: „Heruntergeladen“, „Programm-Update verfügbar (ca. … MB)“ oder „Nicht heruntergeladen“.</summary>
+    public string EngineStateText =>
+        IsEngineInstalled ? VmStrings.OfflineVoice_Installed
+        : IsEngineOutdated ? Loc.Format(VmStrings.OfflineVoice_UpdateAvailable, ("size", Megabytes(_manager.Engine?.Archive.Size ?? 0)))
+        : VmStrings.OfflineVoice_NotInstalled;
+
     /// <summary>Das Programm ist im Katalog mit Adresse und Prüfsumme hinterlegt (sonst kein Download möglich).</summary>
     public bool IsEnginePublished => _manager.Engine is { Archive.Size: > 0 } engine && engine.Archive.Sha256.Length == 64;
 
@@ -131,7 +140,8 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
     {
         var engineSize = _manager.Engine?.Archive.Size ?? 0;
         if (key == EngineKey)
-            return (VmStrings.OfflineVoice_ProgramItem, engineSize, VmStrings.OfflineVoice_SourceGitHub, true, null);
+            return (IsEngineOutdated ? Loc.Format(VmStrings.OfflineVoice_UpdateItem, ("version", EngineVersion)) : VmStrings.OfflineVoice_ProgramItem,
+                engineSize, VmStrings.OfflineVoice_SourceGitHub, true, null);
 
         var voice = PiperCatalog.Voice(key);
         if (voice == null)
@@ -149,6 +159,9 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
         {
             if (PendingDownload is not { } key) return null;
             var plan = Plan(key);
+            if (key == EngineKey && _manager.OutdatedEngineVersion is { } old && !IsEngineInstalled)
+                return Loc.Format(VmStrings.OfflineVoice_ConfirmUpdate, ("item", plan.Item), ("size", Megabytes(plan.Size)),
+                    ("source", plan.Source), ("old", old));
             return Loc.Format(VmStrings.OfflineVoice_ConfirmDownload, ("item", plan.Item), ("size", Megabytes(plan.Size)), ("source", plan.Source));
         }
     }
@@ -173,6 +186,7 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
         if (PendingDownload is not { } key || IsBusy) return;
         PendingDownload = null;
         var plan = Plan(key);
+        var isUpdate = key == EngineKey && IsEngineOutdated;
         Downloading = key;
         Progress = 0;
         ProgressText = Loc.Format(VmStrings.OfflineVoice_Progress, ("item", plan.Item), ("percent", 0), ("size", Megabytes(plan.Size)));
@@ -201,7 +215,8 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
                 await _manager.InstallVoiceAsync(plan.Voice.Key, report, token);
 
             IsError = false;
-            StatusMessage = plan.WithEngine && plan.Voice != null
+            StatusMessage = isUpdate ? Loc.Format(VmStrings.OfflineVoice_Updated, ("version", EngineVersion))
+                : plan.WithEngine && plan.Voice != null
                 ? Loc.Format(VmStrings.OfflineVoice_DoneBoth, ("voice", plan.Voice.Name))
                 : Loc.Format(VmStrings.OfflineVoice_Done, ("item", plan.Item));
         }

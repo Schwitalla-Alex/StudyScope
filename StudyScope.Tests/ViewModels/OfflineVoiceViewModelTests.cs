@@ -146,6 +146,8 @@ public class OfflineVoiceViewModelTests
     {
         public bool Runtime { get; set; } = true;
         public bool EngineInstalled { get; set; }
+        public string? Outdated { get; set; }
+        public string? OutdatedEngineVersion => EngineInstalled ? null : Outdated;
         public HashSet<string> InstalledVoices { get; } = new();
         public List<string> Calls { get; } = new();
         public Exception? Fail { get; set; }
@@ -163,7 +165,8 @@ public class OfflineVoiceViewModelTests
         public PiperVoiceInfo? InstalledVoiceFor(string? language) =>
             PiperCatalog.VoicesFor(language).Select(v => v.Voice).FirstOrDefault(v => InstalledVoices.Contains(v.Key));
         public OfflineVoiceProblem ProblemFor(string? language) =>
-            !Runtime ? OfflineVoiceProblem.RuntimeMissing : !EngineInstalled ? OfflineVoiceProblem.EngineMissing
+            !Runtime ? OfflineVoiceProblem.RuntimeMissing
+            : !EngineInstalled ? (Outdated != null ? OfflineVoiceProblem.EngineOutdated : OfflineVoiceProblem.EngineMissing)
             : InstalledVoiceFor(language) == null ? OfflineVoiceProblem.VoiceMissing : OfflineVoiceProblem.None;
         public string EngineExecutablePath => "C:/Piper/piper_exe.exe";
         public string EspeakDataPath => "C:/Piper/espeak-ng-data";
@@ -176,6 +179,7 @@ public class OfflineVoiceViewModelTests
             if (Fail != null) throw Fail;
             progress?.Report(new OfflineDownloadProgress(3_000_000, 6_000_000));
             EngineInstalled = true;
+            Outdated = null;
         }
 
         public Task InstallVoiceAsync(string voiceKey, IProgress<OfflineDownloadProgress>? progress = null, CancellationToken cancellationToken = default)
@@ -217,6 +221,77 @@ public class OfflineVoiceViewModelTests
         Assert.That(vm.Voices.Single(v => v.Key == "de_DE-thorsten-medium").IsInstalled, Is.True);
         Assert.That(vm.Downloading, Is.Null);
         Assert.That(changed, Is.EqualTo(1));
+    }
+
+    // ---------------- Älterer Programmstand (Update 1.6.0 → 1.7.0) ----------------
+
+    [Test]
+    [SetCulture("de-DE")]
+    public async Task Settings_OutdatedProgram_ShowsUpdate_ConfirmsAndKeepsVoices()
+    {
+        var manager = new FakeManager { Outdated = "1.0.0+alt" };
+        manager.InstalledVoices.Add("de_DE-thorsten-medium");
+        var vm = new OfflineVoiceSettingsViewModel(manager);
+
+        Assert.That(vm.IsEngineOutdated, Is.True);
+        Assert.That(vm.EngineStateText, Is.EqualTo("Programm-Update verfügbar (ca. 6,0 MB)"));
+        Assert.That(vm.CanDownload(OfflineVoiceSettingsViewModel.EngineKey), Is.True);
+
+        vm.AskDownload(OfflineVoiceSettingsViewModel.EngineKey);
+        Assert.That(manager.Calls, Is.Empty, "erst nach Bestätigung");
+        Assert.That(vm.ConfirmText, Does.StartWith("Programm-Update (Piper " + PiperCatalog.EngineVersion + ") herunterladen?")
+            .And.Contain("Prüfsumme").And.Contain("keine Texte ins Netz")
+            .And.Contain("Der bisherige Stand (Piper 1.0.0+alt) wird erst nach erfolgreichem Abschluss entfernt")
+            .And.Contain("Stimmen bleiben erhalten"));
+
+        await vm.ConfirmDownloadAsync();
+
+        Assert.That(manager.Calls, Is.EqualTo(new[] { "engine" }), "nur das Programm, keine Stimme");
+        Assert.That(vm.IsError, Is.False);
+        Assert.That(vm.StatusMessage, Is.EqualTo("Das Programm wurde aktualisiert (Piper " + PiperCatalog.EngineVersion + ") und geprüft. Ihre Stimmen bleiben erhalten."));
+        Assert.That(vm.IsEngineOutdated, Is.False);
+        Assert.That(vm.EngineStateText, Is.EqualTo("Heruntergeladen"));
+        Assert.That(manager.InstalledVoices, Does.Contain("de_DE-thorsten-medium"));
+    }
+
+    [Test]
+    public async Task Settings_OutdatedProgram_FailedUpdate_StaysOutdated()
+    {
+        var manager = new FakeManager { Outdated = "1.0.0+alt", Fail = new OfflineVoiceException("Der Download ist fehlgeschlagen (HTTP 503).") };
+        var vm = new OfflineVoiceSettingsViewModel(manager);
+        vm.AskDownload(OfflineVoiceSettingsViewModel.EngineKey);
+
+        await vm.ConfirmDownloadAsync();
+
+        Assert.That(vm.IsError, Is.True);
+        Assert.That(vm.IsEngineOutdated, Is.True);
+        Assert.That(vm.EngineStateText, Does.StartWith("Programm-Update verfügbar"));
+    }
+
+    [Test]
+    [SetUICulture("en")]
+    public void Settings_OutdatedProgram_English()
+    {
+        var vm = new OfflineVoiceSettingsViewModel(new FakeManager { Outdated = "1.0.0+alt" });
+        vm.AskDownload(OfflineVoiceSettingsViewModel.EngineKey);
+
+        Assert.That(vm.EngineStateText, Does.StartWith("Program update available (approx."));
+        Assert.That(vm.ConfirmText, Does.StartWith("Download Program update (Piper").And.Contain("your voices are kept"));
+    }
+
+    [Test]
+    [SetCulture("de-DE")]
+    public async Task Audio_OutdatedProgram_ClearHint_NotSilentlyBlocked()
+    {
+        var (vm, _) = await AudioWithPiperAsync(OfflineVoiceProblem.EngineOutdated);
+
+        var availability = vm.AvailabilityOf(SpeechProviderType.Piper);
+        Assert.That(availability.Status, Is.EqualTo(SpeechAvailabilityStatus.Unavailable));
+        Assert.That(availability.NeedsUpdate, Is.True);
+        Assert.That(availability.Message, Does.StartWith("Programm-Update verfügbar (ca. 5,8 MB)"));
+        Assert.That(availability.Hint, Does.Contain("Einstellungen › Sprachausgabe › Offline-Stimme").And.Contain("Stimmen bleiben erhalten"));
+        Assert.That(vm.CanGenerateAudio, Is.False);
+        Assert.That(vm.GenerateAudioDisabledReason, Does.Contain("Programm-Update verfügbar").And.Contain("Aktualisieren Sie"));
     }
 
     [Test]

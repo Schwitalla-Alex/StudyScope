@@ -29,7 +29,13 @@ public enum OfflineVoiceProblem
     LanguageNotSupported,
 
     /// <summary>Die Stimme der Sprache ist nicht heruntergeladen.</summary>
-    VoiceMissing
+    VoiceMissing,
+
+    /// <summary>
+    /// Ein älterer Stand des Programms ist installiert (z. B. aus StudyScope 1.6.0), diese Version braucht den aus dem
+    /// Katalog – ein Update ist nötig (<see cref="IOfflineVoiceManager.OutdatedEngineVersion"/>), die Stimmen bleiben.
+    /// </summary>
+    EngineOutdated
 }
 
 /// <summary>
@@ -56,6 +62,12 @@ public interface IOfflineVoiceManager
 
     bool IsEngineInstalled { get; }
 
+    /// <summary>
+    /// Version eines vollständig installierten, aber anderen Programmstands für diese Plattform (z. B. „1.8.0+d82a3ca“),
+    /// solange der Stand aus dem Katalog fehlt; sonst null.
+    /// </summary>
+    string? OutdatedEngineVersion => null;
+
     bool IsVoiceInstalled(string voiceKey);
 
     /// <summary>Erste installierte Stimme der Sprache (Reihenfolge aus <c>piper-voices.txt</c>), sonst null.</summary>
@@ -72,7 +84,7 @@ public interface IOfflineVoiceManager
 
     string VoiceModelPath(PiperVoiceInfo voice);
 
-    /// <summary>Lädt das Programm herunter und entpackt es. Fehler als <see cref="Common.OfflineVoiceException"/>.</summary>
+    /// <summary>Lädt das Programm herunter und entpackt es; ein älterer Stand wird erst danach entfernt. Fehler als <see cref="Common.OfflineVoiceException"/>.</summary>
     Task InstallEngineAsync(IProgress<OfflineDownloadProgress>? progress = null, CancellationToken cancellationToken = default);
 
     /// <summary>Lädt eine Stimme herunter (Modell, Konfiguration, Modellkarte). Fehler als <see cref="Common.OfflineVoiceException"/>.</summary>
