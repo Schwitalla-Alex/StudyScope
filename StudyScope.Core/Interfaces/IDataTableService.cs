@@ -14,6 +14,10 @@ public interface IDataTableService
     /// <param name="customColumns">Gewünschte Spalten (verbindlich); leer = Vorschlag der Vorlage bzw. der KI.</param>
     /// <param name="topic">Optionales Thema/Suchbegriff zur Eingrenzung.</param>
     /// <param name="fallbackTitle">Titel, falls die KI keinen liefert.</param>
+    /// <param name="webResults">
+    /// Treffer einer Websuche mit dem selbst eingegebenen Suchtext (null/leer = ohne Websuche, Prompt und Anfrage wie
+    /// ohne diese Funktion). Die KI nennt Web-Quellen nur als Marke „W n“; Titel und Adresse der Zeile kommen aus diesen Treffern.
+    /// </param>
     Task<DataTableGenerationResult> GenerateAsync(
         IEnumerable<SourceChunk> chunks,
         DataTableTemplate template,
@@ -22,6 +26,7 @@ public interface IDataTableService
         string topic,
         string fallbackTitle,
         string? outputLanguage = null,
+        IReadOnlyList<WebSearchResult>? webResults = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>Lässt die KI weitere Zeilen für die vorhandenen Spalten suchen; Wiederholungen werden verworfen.</summary>
@@ -31,6 +36,7 @@ public interface IDataTableService
         IEnumerable<SourceChunk> chunks,
         int maxNewRows,
         string? outputLanguage = null,
+        IReadOnlyList<WebSearchResult>? webResults = null,
         CancellationToken cancellationToken = default);
 
     Task<DataTableLibrary> LoadLibraryAsync(string profileName);

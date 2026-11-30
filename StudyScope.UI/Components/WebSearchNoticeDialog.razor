@@ -2,7 +2,7 @@
 @using StudyScope.UI.Services
 @inject IJSRuntime JS
 
-<!-- Hinweis vor dem ersten Einschalten der Websuche (je Profil und Suchdienst). Esc/Abbrechen lässt das Häkchen aus. -->
+<!-- Hinweis vor dem ersten Einschalten der Websuche (je Profil und Suchdienst; Chat und Datentabelle). Esc/Abbrechen lässt das Häkchen aus. -->
 <div class="ss-dialog-overlay" data-ss-dialog @onclick="CancelAsync">
     <div class="ss-dialog" style="width: 480px; padding: 0; overflow: hidden;" role="dialog" aria-modal="true" aria-labelledby="ss-webnotice-title"
          @onclick:stopPropagation="true">
@@ -26,7 +26,7 @@
                 </div>
             }
             <p style="margin: 0; font-size: 12px; color: var(--ss-text-muted);">@UiStrings.WebNotice_Mindmap</p>
-            <p style="margin: 0; font-size: 12px; color: var(--ss-text-muted);">@LocHtml.Format(UiStrings.WebNotice_Profile, ("profile", ProfileName))</p>
+            <p style="margin: 0; font-size: 12px; color: var(--ss-text-muted);">@LocHtml.Format(ForChat ? UiStrings.WebNotice_Profile : UiStrings.WebNotice_ProfileForm, ("profile", ProfileName))</p>
         </div>
 
         <div style="padding: 10px 18px; border-top: 1px solid var(--ss-border-light); display: flex; justify-content: flex-end; gap: 8px; background: var(--ss-panel-light);">
@@ -45,6 +45,12 @@
 
     /// <summary>Anzeigename des Profils.</summary>
     [Parameter] public string ProfileName { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Aus dem Chat-Häkchen (Standard) bzw. aus einem Formular (Datentabelle): Dort gilt die Bestätigung für das Profil,
+    /// das Chat-Häkchen bleibt unverändert.
+    /// </summary>
+    [Parameter] public bool ForChat { get; set; } = true;
 
     /// <summary>Chat-KI läuft lokal (Ollama, LM Studio).</summary>
     [Parameter] public bool IsLocalAi { get; set; }

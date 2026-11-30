@@ -334,6 +334,11 @@ Verbindliche Begriffe und Regeln für die Übersetzung der Oberfläche. Die deut
 | Diesen Monat verbraucht laut Tavily: 3 von 1.000 Credits | Used this month according to Tavily: 3 of 1,000 credits | Verbrauch aus Tavily /usage (zählt neue Suchen verzögert); Mehrzahl über ICU |
 | Einstellungen der Websuche | Web search settings | ⚙ in der Seitenleiste |
 | ⚙ Einstellungen öffnen | ⚙ Open settings | Knopf am Hinweis „Websuche nicht verfügbar“ |
+| Im Internet suchen nach | Search the web for | Suchfeld der Datentabelle (6-1) – der einzige Text, der ins Netz geht |
+| Suchtext | search text | selbst eingegebener Text für die Websuche (nicht „query“) |
+| Beim Ergänzen auch im Internet suchen | Also search the web when adding rows | Häkchen bei „Weitere Zeilen ergänzen“ |
+| Web: Titel | Web: title | Quellspalte der Datentabelle; „Web:“ in allen Sprachen gleich |
+| … stützt sich auf das Internet | … is based on the web | Meldung nach dem Erstellen |
 
 ## Schlüssel in den `.resx`-Dateien
 

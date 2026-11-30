@@ -16,7 +16,7 @@ public static class DataTableSorting
     /// <summary>Text einer Zelle; <see cref="SourceColumn"/> liefert die Quelle.</summary>
     public static string CellValue(DataTableRow row, int column) =>
         column == SourceColumn
-            ? row.Source ?? string.Empty
+            ? DataTableSources.Display(row)
             : column >= 0 && column < row.Cells.Count ? row.Cells[column] ?? string.Empty : string.Empty;
 
     /// <summary>
@@ -77,7 +77,7 @@ public static class DataTableSorting
 
         return rows.Where(row =>
         {
-            var haystack = string.Join("\n", row.Cells.Append(row.Source ?? string.Empty));
+            var haystack = string.Join("\n", row.Cells.Append(DataTableSources.Display(row)));
             return terms.All(t => haystack.Contains(t, StringComparison.CurrentCultureIgnoreCase));
         }).ToList();
     }
