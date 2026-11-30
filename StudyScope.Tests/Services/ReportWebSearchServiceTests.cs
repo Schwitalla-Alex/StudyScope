@@ -256,6 +256,41 @@ public class ReportWebSearchServiceTests
         Assert.That(export, Does.Contain("<span class=\"web-title\">Unsicher</span>"));
     }
 
+    [TestCase("javascript:alert(1)")]
+    [TestCase("file:///C:/Windows/win.ini")]
+    [TestCase("ftp://example.org/datei")]
+    [TestCase("https://nutzer:geheim@example.org/x")]
+    [TestCase("data:text/html,<b>x</b>")]
+    public async Task Exports_LinkOnlyHttpAndHttps(string url)
+    {
+        var report = new Report
+        {
+            Title = "T",
+            Sections = { new ReportSection { Paragraphs = { "Satz [W1]. Zweiter [W2]." } } },
+            WebSources = new List<WebSource>
+            {
+                new() { Title = "Unsicher", Url = url, RetrievedAt = DateTime.Now },
+                new() { Title = "Sicher", Url = "https://example.org/ok", RetrievedAt = DateTime.Now }
+            }
+        };
+        var path = Path.Combine(_dir, "unsicher.docx");
+        await Service(Answer).ExportToDocxAsync(report, ReportStudioContent.Empty, path, TestCultures.De);
+        using var zip = ZipFile.OpenRead(path);
+        var rels = new StreamReader(zip.GetEntry("word/_rels/document.xml.rels")!.Open()).ReadToEnd();
+        var markdown = ReportTextExporter.ToMarkdown(report, ReportStudioContent.Empty, TestCultures.De);
+        var html = ReportHtmlExporter.Export(report, ReportStudioContent.Empty, TestCultures.De);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(System.Text.RegularExpressions.Regex.Matches(rels, "TargetMode=\"External\"").Count, Is.EqualTo(1), "Word: nur die https-Adresse als Link");
+            Assert.That(rels, Does.Contain("Target=\"https://example.org/ok\""));
+            Assert.That(markdown, Does.Contain("- [W1] Unsicher –"), "Markdown: Titel ohne Link");
+            Assert.That(markdown, Does.Contain("[Sicher](<https://example.org/ok>)"));
+            Assert.That(System.Text.RegularExpressions.Regex.Matches(html, "<a class=\"web-title\" href=").Count, Is.EqualTo(1), "HTML: nur die https-Adresse als Link");
+            Assert.That(html, Does.Contain("href=\"https://example.org/ok\" target=\"_blank\" rel=\"noopener noreferrer\""));
+        });
+    }
+
     [Test]
     public async Task Docx_HasExternalHyperlinksToStoredAddresses()
     {
