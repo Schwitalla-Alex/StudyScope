@@ -33,15 +33,44 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public WebSearchSettingsViewModel(IStorageService storage, IWebSearchService webSearch, IExternalLinkOpener? linkOpener = null,
-        IKeyProtectionInfo? keyProtection = null)
+        IKeyProtectionInfo? keyProtection = null, IKeyAccess? keyAccess = null)
     {
         _storage = storage;
         _webSearch = webSearch;
         _linkOpener = linkOpener;
         _keyProtection = keyProtection;
+        _keyAccess = keyAccess ?? NoKeyring.Instance;
     }
 
     private readonly IKeyProtectionInfo? _keyProtection;
+    private readonly IKeyAccess _keyAccess;
+    private bool _tavilyKeyLocked;
+
+    /// <summary>Der gespeicherte Tavily-Schlüssel liegt im gesperrten Linux-Schlüsselbund (bleibt erhalten) und es wurde kein neuer eingetragen.</summary>
+    public bool TavilyKeyIsLocked => _tavilyKeyLocked && string.IsNullOrWhiteSpace(TavilyApiKey);
+
+    /// <summary>
+    /// Vor einer aktiven Aktion (Test, Prüfung): Liegt der Schlüssel im gesperrten Schlüsselbund, wird zum Entsperren
+    /// aufgefordert und der Schlüssel ins leere Feld übernommen. false = gesperrt geblieben.
+    /// </summary>
+    private async Task<bool> UnlockStoredKeyAsync()
+    {
+        if (!IsTavily || !TavilyKeyIsLocked)
+            return true;
+        if (!await _keyAccess.EnsureUnlockedAsync())
+            return false;
+
+        var stored = await _storage.LoadWebSearchSettingsAsync();
+        if (stored.TavilyApiKeyLocked)
+            return false;
+
+        _tavilyKeyLocked = false;
+        _saved.TavilyApiKey = stored.TavilyApiKey;
+        _saved.TavilyApiKeyLocked = false;
+        TavilyApiKey = stored.TavilyApiKey;
+        OnPropertyChanged(nameof(TavilyKeyIsLocked));
+        return true;
+    }
 
     private WebSearchProviderType _provider = WebSearchProviderType.None;
     public WebSearchProviderType Provider
@@ -86,6 +115,7 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
             if (KeyFormatWarning != null && FormatWarningFor(newValue) == null) KeyFormatWarning = null;
             OnPropertyChanged();
             OnPropertyChanged(nameof(TavilyKeyNeedsReentry));
+            OnPropertyChanged(nameof(TavilyKeyIsLocked));
         }
     }
 
@@ -182,7 +212,9 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
 
         Provider = settings.Provider;
         _tavilyKeyUnreadable = settings.TavilyApiKeyUnreadable;
+        _tavilyKeyLocked = settings.TavilyApiKeyLocked;
         TavilyApiKey = settings.TavilyApiKey;
+        OnPropertyChanged(nameof(TavilyKeyIsLocked));
         OnPropertyChanged(nameof(TavilyKeyNeedsReentry));
         SearxngUrl = settings.SearxngUrl;
         MaxResults = settings.MaxResults;
@@ -196,6 +228,8 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
     {
         Provider = Provider,
         TavilyApiKey = TavilyApiKey.Trim(),
+        // Gesperrt geladener Schlüssel ohne neue Eingabe: bleibt beim Speichern erhalten
+        TavilyApiKeyLocked = TavilyKeyIsLocked,
         SearxngUrl = SearxngUrl.Trim(),
         MaxResults = MaxResults
     };
@@ -207,6 +241,12 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
     public async Task TestAsync()
     {
         if (!CanTest) return;
+        if (!await UnlockStoredKeyAsync())
+        {
+            ShowMessage(KeyProtectionTexts.UnlockFailed, success: false, warning: true);
+            return;
+        }
+
         var settings = ToSettings();
         if (Validate(settings) is { } problem)
         {
@@ -272,6 +312,17 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
         if (!NeedsVerification(settings))
             return await StoreAsync(settings, VmStrings.WebSearch_Saved, warning: false, keepOpen: false);
 
+        // Prüfung = aktive Aktion: ein gesperrt gespeicherter Schlüssel wird jetzt entsperrt und geprüft
+        if (settings.TavilyApiKeyLocked)
+        {
+            if (!await UnlockStoredKeyAsync())
+            {
+                ShowMessage(KeyProtectionTexts.UnlockFailed, success: false, warning: true);
+                return false;
+            }
+            settings = ToSettings();
+        }
+
         ResetVerificationOffers();
         using var cts = new CancellationTokenSource();
         _verifyCts = cts;
@@ -334,9 +385,32 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
     {
         try
         {
-            await _storage.SaveWebSearchSettingsAsync(settings);
-            _saved = settings.Clone();
+            // Neuer Schlüssel unter Linux nur geschützt im Schlüsselbund: bleibt er gesperrt, wird nur der Schlüssel
+            // nicht gespeichert (der bisherige bleibt), die übrigen Angaben schon – mit klarer Meldung
+            var keyNotSaved = !string.IsNullOrWhiteSpace(settings.TavilyApiKey) && !await _keyAccess.EnsureCanStoreAsync();
+            if (keyNotSaved)
+                KeepStoredKey(settings);
+
+            try
+            {
+                await _storage.SaveWebSearchSettingsAsync(settings);
+            }
+            catch (KeyringLockedException)
+            {
+                KeepStoredKey(settings);
+                await _storage.SaveWebSearchSettingsAsync(settings);
+                keyNotSaved = true;
+            }
+
             ResetVerificationOffers();
+            if (keyNotSaved)
+            {
+                ShowMessage(KeyProtectionTexts.NotSavedLocked, success: false, warning: true);
+                KeepOpenAfterSave = true;
+                return false;
+            }
+
+            _saved = settings.Clone();
             ShowMessage(message, success: !warning, warning: warning);
             KeepOpenAfterSave = keepOpen;
             return true;
@@ -397,10 +471,16 @@ public class WebSearchSettingsViewModel : INotifyPropertyChanged
     /// <summary>Fehlende Angabe für den gewählten Dienst, sonst null. „Kein Suchdienst“ ist immer gültig.</summary>
     public static string? Validate(WebSearchSettings settings) => settings.Provider switch
     {
-        WebSearchProviderType.Tavily when string.IsNullOrWhiteSpace(settings.TavilyApiKey) => VmStrings.WebSearch_KeyMissing,
+        WebSearchProviderType.Tavily when string.IsNullOrWhiteSpace(settings.TavilyApiKey) && !settings.TavilyApiKeyLocked => VmStrings.WebSearch_KeyMissing,
         WebSearchProviderType.Searxng when !WebSearchSettings.IsValidSearxngUrl(settings.SearxngUrl) => VmStrings.WebSearch_UrlInvalid,
         _ => null
     };
+
+    private static void KeepStoredKey(WebSearchSettings settings)
+    {
+        settings.TavilyApiKey = string.Empty;
+        settings.TavilyApiKeyLocked = true;
+    }
 
     private void ShowMessage(string message, bool success, bool warning = false, bool progress = false)
     {

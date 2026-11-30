@@ -15,12 +15,37 @@ public class LlmServiceDispatcher : ILlmService
 {
     private readonly IStorageService _storageService;
     private readonly HttpClient _httpClient;
+    private readonly IKeyAccess _keyAccess;
 
-    public LlmServiceDispatcher(IStorageService storageService, HttpClient? httpClient = null)
+    public LlmServiceDispatcher(IStorageService storageService, HttpClient? httpClient = null, IKeyAccess? keyAccess = null)
     {
         _storageService = storageService;
         _httpClient = httpClient ?? new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
+        _keyAccess = keyAccess ?? NoKeyring.Instance;
     }
+
+    /// <summary>
+    /// Konfiguration für eine Anfrage (aktive Aktion): Liegt der Schlüssel im gesperrten Linux-Schlüsselbund, wird
+    /// hier – und nur hier – zum Entsperren aufgefordert und danach neu gelesen. Lokale Dienste ohne Schlüssel
+    /// fragen nie.
+    /// </summary>
+    private async Task<AiConfig> LoadConfigForRequestAsync(CancellationToken cancellationToken)
+    {
+        var config = await LoadActiveConfigAsync();
+        if (config.ApiKeyIsLocked && ProviderNameForKey(config) != null && await _keyAccess.EnsureUnlockedAsync(cancellationToken))
+            config = await LoadActiveConfigAsync();
+        return config;
+    }
+
+    /// <summary>Anbietername für Meldungen zum Schlüssel; null für Dienste ohne Schlüssel (Fake-KI, lokal).</summary>
+    private static string? ProviderNameForKey(AiConfig config) => config.SelectedProvider switch
+    {
+        AiProviderType.GoogleGemini => "Google Gemini",
+        AiProviderType.OpenAiGpt4 => "OpenAI",
+        AiProviderType.MistralAi => "Mistral AI",
+        AiProviderType.CustomOpenAi => InfraStrings.Llm_ProviderCustom,
+        _ => null
+    };
 
     /// <summary>
     /// Lädt die KI-Konfiguration des aktiven Profils (so wie sie auch die Statusleiste anzeigt).
@@ -40,29 +65,27 @@ public class LlmServiceDispatcher : ILlmService
     }
 
     /// <summary>
-    /// Ein gespeicherter Schlüssel, der hier nicht lesbar ist (anderer Computer oder anderes Konto), wird als klare
-    /// Meldung gemeldet – statt ohne Schlüssel anzufragen und eine Ablehnung des Dienstes zu zeigen.
+    /// Ein gespeicherter Schlüssel, der hier nicht lesbar ist (anderer Computer oder anderes Konto) bzw. im gesperrten
+    /// Schlüsselbund liegt, wird als klare Meldung gemeldet – statt ohne Schlüssel anzufragen und eine Ablehnung des
+    /// Dienstes zu zeigen.
     /// </summary>
     private static void EnsureKeyReadable(AiConfig config)
     {
-        if (!config.ApiKeyNeedsReentry)
+        if (!config.ApiKeyNeedsReentry && !config.ApiKeyIsLocked)
             return;
 
-        var providerName = config.SelectedProvider switch
-        {
-            AiProviderType.GoogleGemini => "Google Gemini",
-            AiProviderType.OpenAiGpt4 => "OpenAI",
-            AiProviderType.MistralAi => "Mistral AI",
-            AiProviderType.CustomOpenAi => InfraStrings.Llm_ProviderCustom,
-            _ => null // Fake-KI und lokale Dienste brauchen keinen Schlüssel
-        };
-        if (providerName != null)
-            throw new LlmServiceException(Loc.Format(CoreStrings.Secret_KeyUnreadable, ("provider", providerName)), providerName);
+        // Fake-KI und lokale Dienste brauchen keinen Schlüssel
+        if (ProviderNameForKey(config) is not { } providerName)
+            return;
+
+        throw new LlmServiceException(config.ApiKeyNeedsReentry
+            ? Loc.Format(CoreStrings.Secret_KeyUnreadable, ("provider", providerName))
+            : Loc.Format(CoreStrings.Secret_KeyLocked, ("provider", providerName)), providerName);
     }
 
     public async Task<bool> ValidateConnectionAsync(AiConfig? config = null)
     {
-        config ??= await LoadActiveConfigAsync();
+        config ??= await LoadConfigForRequestAsync(CancellationToken.None);
         EnsureKeyReadable(config);
 
         return config.SelectedProvider switch
@@ -142,7 +165,7 @@ public class LlmServiceDispatcher : ILlmService
 
     public async Task<string> AskQuestionAsync(string prompt, IEnumerable<string> contextChunks, CancellationToken cancellationToken = default)
     {
-        var config = await LoadActiveConfigAsync();
+        var config = await LoadConfigForRequestAsync(cancellationToken);
         EnsureKeyReadable(config);
         var chunks = contextChunks?.ToList() ?? new List<string>();
 

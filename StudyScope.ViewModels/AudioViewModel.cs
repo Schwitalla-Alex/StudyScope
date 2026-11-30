@@ -33,6 +33,9 @@ public partial class AudioViewModel : INotifyPropertyChanged
     private readonly IAudioScriptService _audioService;
     private readonly IDocumentService _documentService;
     private readonly SpeechProviderState _speech;
+
+    /// <summary>Zugang zum Linux-Schlüsselbund für Gemini TTS (entsperrt nur vor Erzeugen bzw. „Verbindung testen“).</summary>
+    public IKeyAccess KeyAccess { get => _speech.KeyAccess; set => _speech.KeyAccess = value; }
     private readonly IAudioFilePlayer? _filePlayer;
     private readonly PlaybackCoordinator? _coordinator;
     private CancellationTokenSource? _audioCts;
@@ -734,6 +737,7 @@ public partial class AudioViewModel : INotifyPropertyChanged
             });
 
             var oldPath = SelectedAudioFilePath;
+            await _speech.EnsureKeyUnlockedAsync(token);
             var result = await service.SynthesizeToFileAsync(summary, _speech.Context, path, progress, token);
 
             if (oldPath != null && !string.Equals(Path.GetFullPath(oldPath), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase))
@@ -793,6 +797,7 @@ public partial class AudioViewModel : INotifyPropertyChanged
         IsTestingConnection = true;
         try
         {
+            await _speech.EnsureKeyUnlockedAsync();
             var message = await service.TestConnectionAsync(_speech.Context);
             ShowStatus(message, isError: false);
         }

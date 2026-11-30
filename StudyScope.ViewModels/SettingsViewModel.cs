@@ -30,9 +30,11 @@ public class SettingsViewModel : INotifyPropertyChanged
     private readonly ILocalLlmDiscoveryService _discoveryService;
     private readonly IUiLanguageService? _uiLanguage;
     private readonly IKeyProtectionInfo? _keyProtection;
+    private readonly IKeyAccess _keyAccess;
 
     private string _apiKey = string.Empty;
     private bool _apiKeyUnreadable;
+    private bool _apiKeyLocked;
     private AiProviderType _selectedProvider = AiProviderType.FakeAi;
     private string _localEndpointUrl = "http://localhost:11434";
     private string _selectedModelName = string.Empty;
@@ -48,13 +50,15 @@ public class SettingsViewModel : INotifyPropertyChanged
         ILlmService llmService,
         ILocalLlmDiscoveryService discoveryService,
         IUiLanguageService? uiLanguage = null,
-        IKeyProtectionInfo? keyProtection = null)
+        IKeyProtectionInfo? keyProtection = null,
+        IKeyAccess? keyAccess = null)
     {
         _storageService = storageService;
         _llmService = llmService;
         _discoveryService = discoveryService;
         _uiLanguage = uiLanguage;
         _keyProtection = keyProtection;
+        _keyAccess = keyAccess ?? NoKeyring.Instance;
     }
 
     // ---------- Schutz des Schlüssels ----------
@@ -67,6 +71,31 @@ public class SettingsViewModel : INotifyPropertyChanged
 
     /// <summary>Der gespeicherte Schlüssel ist hier nicht lesbar und es wurde noch kein neuer eingetragen.</summary>
     public bool ApiKeyNeedsReentry => _apiKeyUnreadable && string.IsNullOrWhiteSpace(ApiKey);
+
+    /// <summary>Der gespeicherte Schlüssel liegt im gesperrten Linux-Schlüsselbund (bleibt erhalten) und es wurde kein neuer eingetragen.</summary>
+    public bool ApiKeyIsLocked => _apiKeyLocked && string.IsNullOrWhiteSpace(ApiKey);
+
+    /// <summary>
+    /// Vor einer aktiven Aktion: Liegt der gespeicherte Schlüssel im gesperrten Schlüsselbund, wird zum Entsperren
+    /// aufgefordert und der Schlüssel ins (leere) Feld übernommen. false = gesperrt geblieben.
+    /// </summary>
+    private async Task<bool> UnlockStoredKeyAsync()
+    {
+        if (!ApiKeyIsLocked)
+            return true;
+        if (!await _keyAccess.EnsureUnlockedAsync())
+            return false;
+
+        var activeProfile = await _storageService.GetLastActiveProfileNameAsync() ?? "Standard";
+        var config = await _storageService.LoadAiConfigForProfileAsync(activeProfile);
+        if (config == null || config.ApiKeyLocked)
+            return false;
+
+        _apiKeyLocked = false;
+        ApiKey = config.ApiKey ?? string.Empty;
+        OnPropertyChanged(nameof(ApiKeyIsLocked));
+        return true;
+    }
 
     /// <summary>Entfernt den nicht lesbaren gespeicherten Schlüssel (Profil und global); lesbare bleiben.</summary>
     public async Task DiscardUnreadableApiKeyAsync()
@@ -212,6 +241,7 @@ public class SettingsViewModel : INotifyPropertyChanged
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(CanSaveAndConnect));
                 OnPropertyChanged(nameof(ApiKeyNeedsReentry));
+                OnPropertyChanged(nameof(ApiKeyIsLocked));
             }
         }
     }
@@ -234,8 +264,9 @@ public class SettingsViewModel : INotifyPropertyChanged
                     AvailableModels.Contains(SelectedModelName),
 
                 // Cloud-KIs: API-Schlüssel muss da sein und ein Online-Modell gewählt sein
+                // (ein Schlüssel im gesperrten Schlüsselbund zählt – entsperrt wird beim Speichern)
                 AiProviderType.GoogleGemini or AiProviderType.OpenAiGpt4 or AiProviderType.MistralAi =>
-                    !string.IsNullOrWhiteSpace(ApiKey) &&
+                    (!string.IsNullOrWhiteSpace(ApiKey) || ApiKeyIsLocked) &&
                     !string.IsNullOrWhiteSpace(SelectedModelName) &&
                     AvailableModels.Contains(SelectedModelName),
 
@@ -315,6 +346,7 @@ public class SettingsViewModel : INotifyPropertyChanged
     {
         ApiKey = string.Empty;
         _apiKeyUnreadable = false;
+        _apiKeyLocked = false;
         LocalEndpointUrl = string.Empty;
         SelectedModelName = string.Empty;
         AvailableModels.Clear();
@@ -447,10 +479,12 @@ public class SettingsViewModel : INotifyPropertyChanged
         // 3. Profilspezifische Config laden
         var config = await _storageService.LoadAiConfigForProfileAsync(activeProfile);
         _apiKeyUnreadable = config?.ApiKeyUnreadable == true;
+        _apiKeyLocked = config?.ApiKeyLocked == true;
         OnPropertyChanged(nameof(ApiKeyNeedsReentry));
+        OnPropertyChanged(nameof(ApiKeyIsLocked));
 
         // 4. Wenn keine Konfiguration existiert oder kein Modell/Key hinterlegt ist: Maske bleibt leer
-        if (config == null || (string.IsNullOrWhiteSpace(config.SelectedModelName) && string.IsNullOrWhiteSpace(config.ModelName) && string.IsNullOrWhiteSpace(config.ApiKey)))
+        if (config == null || (string.IsNullOrWhiteSpace(config.SelectedModelName) && string.IsNullOrWhiteSpace(config.ModelName) && string.IsNullOrWhiteSpace(config.ApiKey) && !config.ApiKeyLocked))
         {
             return;
         }
@@ -490,6 +524,14 @@ public class SettingsViewModel : INotifyPropertyChanged
 
         try
         {
+            // 0. Gespeicherter Schlüssel im gesperrten Schlüsselbund: jetzt (aktive Aktion) entsperren
+            if (IsApiKeyRequired && !await UnlockStoredKeyAsync())
+            {
+                ConnectionSuccess = false;
+                ConnectionStatusMessage = KeyProtectionTexts.UnlockFailed;
+                return false;
+            }
+
             // 1. Konfiguration aus den Formularwerten bilden
             var config = new AiConfig
             {
@@ -512,12 +554,33 @@ public class SettingsViewModel : INotifyPropertyChanged
             // 3. ERST BEI ERFOLG im Profil (maßgeblich) und global (Rückfall) speichern:
 
             var activeProfile = await _storageService.GetLastActiveProfileNameAsync() ?? "Standard";
-            await _storageService.SaveAiConfigForProfileAsync(activeProfile, config);
-            await _storageService.SaveAiConfigAsync(config);
 
-            ConnectionSuccess = true;
-            ConnectionStatusMessage = VmStrings.Settings_ConnectedSaved;
-            return true;
+            // Neuer Schlüssel unter Linux nur geschützt im Schlüsselbund: bleibt er gesperrt, wird der Schlüssel nicht
+            // gespeichert (der bisherige bleibt), die übrigen Angaben schon – mit klarer Meldung
+            var keyNotSaved = !string.IsNullOrWhiteSpace(config.ApiKey) && !await _keyAccess.EnsureCanStoreAsync();
+            if (keyNotSaved)
+            {
+                config.ApiKey = string.Empty;
+                config.ApiKeyLocked = true;
+            }
+
+            try
+            {
+                await _storageService.SaveAiConfigForProfileAsync(activeProfile, config);
+                await _storageService.SaveAiConfigAsync(config);
+            }
+            catch (KeyringLockedException)
+            {
+                config.ApiKey = string.Empty;
+                config.ApiKeyLocked = true;
+                await _storageService.SaveAiConfigForProfileAsync(activeProfile, config);
+                await _storageService.SaveAiConfigAsync(config);
+                keyNotSaved = true;
+            }
+
+            ConnectionSuccess = !keyNotSaved;
+            ConnectionStatusMessage = keyNotSaved ? KeyProtectionTexts.NotSavedLocked : VmStrings.Settings_ConnectedSaved;
+            return !keyNotSaved;
         }
         catch (Exception ex)
         {
@@ -535,6 +598,15 @@ public class SettingsViewModel : INotifyPropertyChanged
     {
         IsTestingConnection = true;
         ConnectionStatusMessage = string.Empty;
+
+        // Schlüssel im gesperrten Schlüsselbund: das Abrufen der Modelle ist eine aktive Aktion → jetzt entsperren
+        if (IsApiKeyRequired && !await UnlockStoredKeyAsync())
+        {
+            ConnectionSuccess = false;
+            ConnectionStatusMessage = KeyProtectionTexts.UnlockFailed;
+            IsTestingConnection = false;
+            return;
+        }
 
         // Vorherige Modellauswahl merken!
         var previousModel = SelectedModelName;

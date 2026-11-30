@@ -43,6 +43,29 @@ public static class SecretMigration
         JsonStorageService.ProfileAiKeyPath, JsonStorageService.ProfileGeminiKeyPath
     };
 
+    /// <summary>
+    /// Gibt es Schlüssel in einem älteren Format? Unter Linux legt der Start erst dann einen Datenschlüssel im
+    /// Schlüsselbund an (ohne Abfrage), damit Benutzer ohne gespeicherte Schlüssel keinen Eintrag bekommen.
+    /// </summary>
+    public static bool HasPendingUpgrades(string baseDirectory, ISecretProtector protector)
+    {
+        foreach (var (path, keyPaths) in CandidateFiles(baseDirectory))
+        {
+            try
+            {
+                if (JsonNode.Parse(File.ReadAllText(path)) is not JsonObject root)
+                    continue;
+                if (keyPaths.Any(k => protector.Unprotect(JsonStorageService.StoredSecret(root, k)).Status == SecretReadStatus.NeedsUpgrade))
+                    return true;
+            }
+            catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
+            {
+                // beschädigte Datei: wie in Run übergehen
+            }
+        }
+        return false;
+    }
+
     public static SecretMigrationResult Run(string baseDirectory, ISecretProtector protector, TimeProvider? time = null)
     {
         time ??= TimeProvider.System;
@@ -122,7 +145,10 @@ public static class SecretMigration
         if (read.Status != SecretReadStatus.NeedsUpgrade)
             return false;
 
-        var protectedValue = protector.Protect(read.Value);
+        // Linux-Schlüsselbund gesperrt bzw. ohne Datenschlüssel: nichts ändern, der alte Wert bleibt lesbar
+        if (!protector.TryProtect(read.Value, out var protectedValue))
+            return false;
+
         var check = protector.Unprotect(protectedValue);
         if (check.Status != SecretReadStatus.Ok || check.Value != read.Value)
             return false;

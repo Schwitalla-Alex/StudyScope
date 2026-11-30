@@ -110,6 +110,10 @@ public class WebSearchException : Exception
     public static WebSearchException KeyUnreadable(string providerName) =>
         new(Loc.Format(CoreStrings.Secret_KeyUnreadable, ("provider", providerName)), providerName, kind: WebSearchErrorKind.NotConfigured);
 
+    /// <summary>Schlüssel liegt im gesperrten Linux-Schlüsselbund (Entsperren abgebrochen); die Einstellungen helfen hier nicht.</summary>
+    public static WebSearchException KeyLocked(string providerName) =>
+        new(Loc.Format(CoreStrings.Secret_KeyLocked, ("provider", providerName)), providerName, kind: WebSearchErrorKind.Unexpected);
+
     private static string Shorten(string? text)
     {
         var value = text?.Trim() ?? string.Empty;

@@ -65,6 +65,9 @@ public partial class VideoViewModel : INotifyPropertyChanged
     private readonly IPresentationService _presentationService;
     private readonly IDocumentService _documentService;
     private readonly SpeechProviderState _speech;
+
+    /// <summary>Zugang zum Linux-Schlüsselbund für Gemini TTS (entsperrt nur vor Erzeugen bzw. „Verbindung testen“).</summary>
+    public IKeyAccess KeyAccess { get => _speech.KeyAccess; set => _speech.KeyAccess = value; }
     private readonly IAudioFilePlayer? _filePlayer;
     private readonly PlaybackCoordinator? _coordinator;
     private readonly TimeProvider _time;
@@ -461,6 +464,7 @@ public partial class VideoViewModel : INotifyPropertyChanged
         IsTestingConnection = true;
         try
         {
+            await _speech.EnsureKeyUnlockedAsync();
             ShowStatus(await service.TestConnectionAsync(_speech.Context), isError: false);
         }
         catch (LlmServiceException ex)
@@ -839,6 +843,9 @@ public partial class VideoViewModel : INotifyPropertyChanged
 
         try
         {
+            if (todo.Count > 0)
+                await _speech.EnsureKeyUnlockedAsync(token);
+
             foreach (var scene in todo)
             {
                 token.ThrowIfCancellationRequested();

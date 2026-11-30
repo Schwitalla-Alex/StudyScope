@@ -59,6 +59,10 @@
             <p class="lead" id="uninstall-done">
                 @(Vm.UserDataDeleted ? SetupStrings.Uninstall_DoneWithData : SetupStrings.Uninstall_DoneKeptData)
             </p>
+            @if (Vm.KeyringEntryKept)
+            {
+                <p class="hint" id="uninstall-keyring-kept">@SetupStrings.Uninstall_KeyringKept</p>
+            }
         }
     </main>
 

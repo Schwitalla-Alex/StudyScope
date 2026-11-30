@@ -33,6 +33,14 @@ public class SpeechSettings
     [System.Text.Json.Serialization.JsonIgnore]
     public bool GeminiApiKeyNeedsReentry => GeminiApiKeyUnreadable && string.IsNullOrWhiteSpace(GeminiApiKey);
 
+    /// <summary>Nur im Speicher: gespeicherter Gemini-Schlüssel liegt im gesperrten Schlüsselbund, siehe <see cref="AiConfig.ApiKeyLocked"/>.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool GeminiApiKeyLocked { get; set; }
+
+    /// <summary>Gemini-Schlüssel vorhanden, aber zurzeit gesperrt.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool GeminiApiKeyIsLocked => GeminiApiKeyLocked && string.IsNullOrWhiteSpace(GeminiApiKey);
+
     /// <summary>Gemini-Modell für die Sprachausgabe (änderbar, weil Vorschau-Modelle umbenannt werden).</summary>
     public string GeminiModel { get; set; } = GeminiTtsInfo.DefaultModel;
 

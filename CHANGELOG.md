@@ -7,6 +7,15 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Sicherheit
+- **API-Schlüssel unter Linux im Schlüsselbund geschützt:** Unter Linux speichert StudyScope die Schlüssel für KI-Anbieter, Gemini TTS und Tavily jetzt verschlüsselt; den Schlüssel dazu verwahrt der Schlüsselbund Ihres Linux-Kontos (GNOME-Schlüsselbund, KWallet o. Ä.). Bisher waren sie unter Linux nur verschleiert. Vorhandene Schlüssel werden beim Start neu geschützt, sobald der Schlüsselbund ohne Rückfrage bereitsteht – mit Sicherung `Backup\keys-1.2-<Datum>.zip`, die nach 30 Tagen gelöscht wird.
+  - Beim Start fragt StudyScope nie nach dem Entsperren. Ist der Schlüsselbund gesperrt, bleiben die Schlüssel erhalten und die Einstellungen sagen das; entsperrt wird erst, wenn Sie speichern, eine Frage stellen bzw. etwas erzeugen oder die Verbindung testen.
+  - Während StudyScope auf das Entsperren wartet, steht oben „Warte auf Entsperren des Schlüsselbunds …“ mit „Abbrechen“.
+  - Bleibt der Schlüsselbund beim Speichern gesperrt, wird ein neuer Schlüssel nicht gespeichert – mit klarer Meldung, nie schwächer geschützt. Die übrigen Einstellungen werden gespeichert.
+  - Ohne Schlüsselbund-Dienst oder ohne Standard-Schlüsselbund bleibt es beim bisherigen Verfahren; die Einstellungen nennen den Grund.
+  - Zurück auf 1.3.0: Dort sind die neu geschützten Schlüssel nicht lesbar und müssen neu eingetragen werden.
+  - Deinstallation mit „Profile und Einstellungen mitlöschen“ entfernt auch den Eintrag im Schlüsselbund.
+
 ### Behoben
 - **Drucken unter Linux:** Mindmap und Karteikarten druckten unter Linux eine große graue Fläche mit, die Mindmap zusätzlich eine leere zweite Seite; die Folien der Präsentation liefen ohne Seitenumbruch ineinander. Jetzt druckt jede Ansicht nur ihren Inhalt, eine Folie je Seite. Unter Windows bleibt der Druck unverändert.
 - **Einstellungen:** Die Reiter brachen bei manchen Zoomstufen unsauber um; jetzt brechen sie bei Bedarf ordentlich in eine weitere Zeile um.

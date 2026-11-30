@@ -26,16 +26,18 @@ class Program
         var languageService = new UiLanguageService();
         UiLanguage.ApplyDefaults(languageService.Resolve(startupUi?.Language));
 
-        // API-Schlüssel: Schutz des Betriebssystems (Windows DPAPI, sonst Rückfall wie 1.2.0). Ältere Formate werden vor
-        // dem ersten Zugriff neu geschützt (mit Sicherung Backup/keys-1.2-*.zip, die nach 30 Tagen gelöscht wird).
-        var secretProtector = SecretProtector.ForCurrentPlatform();
-        MigrateStoredKeys(secretProtector);
+        // API-Schlüssel: Schutz des Betriebssystems (Windows DPAPI, Linux Schlüsselbund, sonst Rückfall wie 1.2.0). Ältere
+        // Formate werden vor dem ersten Zugriff neu geschützt (mit Sicherung Backup/keys-1.2-*.zip, nach 30 Tagen gelöscht).
+        var (secretProtector, keyAccess) = CreateKeyProtection();
+        MigrateStoredKeys(secretProtector, keyAccess as KeyringDataKey);
 
         var appBuilder = PhotinoBlazorAppBuilder.CreateDefault(args);
 
         // Services registrieren
         appBuilder.Services.AddSingleton<ISecretProtector>(secretProtector);
         appBuilder.Services.AddSingleton<IKeyProtectionInfo>(secretProtector);
+        appBuilder.Services.AddSingleton<IKeyAccess>(keyAccess);
+        appBuilder.Services.AddSingleton<KeyringUnlockViewModel>();
         appBuilder.Services.AddSingleton<IStorageService>(_ => new JsonStorageService(null, secretProtector));
         appBuilder.Services.AddSingleton<IDocumentService, DocumentService>();
 
@@ -46,7 +48,7 @@ class Program
             {
                 Timeout = TimeSpan.FromMinutes(10) // Timeout auf 10 Minuten erhöhen
             };
-            return new LlmServiceDispatcher(sp.GetRequiredService<IStorageService>(), httpClient);
+            return new LlmServiceDispatcher(sp.GetRequiredService<IStorageService>(), httpClient, sp.GetRequiredService<IKeyAccess>());
         });
 
         appBuilder.Services.AddSingleton<IFileOpenerService, FileOpenerService>();
@@ -59,10 +61,10 @@ class Program
 
         // Websuche (nur nach Einschalten je Profil): eigener HttpClient, Zeitlimit je Anfrage im Dienst (15 s)
         appBuilder.Services.AddSingleton<IWebSearchService>(sp =>
-            new WebSearchDispatcher(sp.GetRequiredService<IStorageService>(), new HttpClient { Timeout = TimeSpan.FromSeconds(60) }));
+            new WebSearchDispatcher(sp.GetRequiredService<IStorageService>(), new HttpClient { Timeout = TimeSpan.FromSeconds(60) }, keyAccess: sp.GetRequiredService<IKeyAccess>()));
         appBuilder.Services.AddSingleton<WebSearchSettingsViewModel>(sp => new WebSearchSettingsViewModel(
             sp.GetRequiredService<IStorageService>(), sp.GetRequiredService<IWebSearchService>(), sp.GetRequiredService<IExternalLinkOpener>(),
-            sp.GetRequiredService<IKeyProtectionInfo>()));
+            sp.GetRequiredService<IKeyProtectionInfo>(), sp.GetRequiredService<IKeyAccess>()));
         appBuilder.Services.AddSingleton<IFlashcardService, FlashcardService>();
         appBuilder.Services.AddSingleton<IMindmapService>(sp => new MindmapService(sp.GetRequiredService<ILlmService>()));
         appBuilder.Services.AddSingleton<IPresentationService>(sp => new PresentationService(sp.GetRequiredService<ILlmService>()));
@@ -107,6 +109,7 @@ class Program
             sp.GetRequiredService<DocumentListViewModel>()
         ) { OutputLanguageProvider = sp.GetRequiredService<IOutputLanguageProvider>(), WebSearch = sp.GetRequiredService<IWebSearchService>() });
 
+        // IUiLanguageService, IKeyProtectionInfo und IKeyAccess löst der Container über die optionalen Parameter auf
         appBuilder.Services.AddSingleton<SettingsViewModel>();
         appBuilder.Services.AddSingleton<FlashcardViewModel>();
         appBuilder.Services.AddSingleton<MindmapViewModel>();
@@ -123,7 +126,7 @@ class Program
             sp.GetRequiredService<IAudioFilePlayer>(),
             sp.GetRequiredService<PlaybackCoordinator>(),
             sp.GetService<IAudioTranscoder>(),
-            sp.GetRequiredService<IOutputLanguageProvider>()));
+            sp.GetRequiredService<IOutputLanguageProvider>()) { KeyAccess = sp.GetRequiredService<IKeyAccess>() });
         appBuilder.Services.AddSingleton<VideoViewModel>(sp => new VideoViewModel(
             sp.GetRequiredService<IVideoScriptService>(),
             sp.GetRequiredService<IPresentationService>(),
@@ -134,11 +137,12 @@ class Program
             sp.GetRequiredService<PlaybackCoordinator>(),
             transcoder: sp.GetService<IAudioTranscoder>(),
             mp4: sp.GetService<IVideoMp4Exporter>(),
-            outputLanguage: sp.GetRequiredService<IOutputLanguageProvider>()));
+            outputLanguage: sp.GetRequiredService<IOutputLanguageProvider>()) { KeyAccess = sp.GetRequiredService<IKeyAccess>() });
         appBuilder.Services.AddSingleton<SpeechSettingsViewModel>(sp => new SpeechSettingsViewModel(
             sp.GetRequiredService<IStorageService>(),
             sp.GetServices<ITextToSpeechService>(),
-            sp.GetRequiredService<IKeyProtectionInfo>()));
+            sp.GetRequiredService<IKeyProtectionInfo>(),
+            sp.GetRequiredService<IKeyAccess>()));
         appBuilder.Services.AddSingleton<ReportViewModel>(sp => new ReportViewModel(
             sp.GetRequiredService<IReportService>(),
             sp.GetRequiredService<IDocumentService>(),
@@ -203,11 +207,37 @@ class Program
         app.Run();
     }
 
+    /// <summary>
+    /// Schutz der Schlüssel: unter Linux über den Schlüsselbund, sofern ein Standard-Schlüsselbund erreichbar ist –
+    /// beim Start ohne jede Abfrage (gesperrt → Status „gesperrt“, entsperrt wird erst bei einer aktiven Aktion).
+    /// </summary>
+    private static (SecretProtector Protector, IKeyAccess Access) CreateKeyProtection()
+    {
+        if (!OperatingSystem.IsLinux())
+            return (SecretProtector.ForCurrentPlatform(), NoKeyring.Instance);
+
+        var keyring = KeyringDataKey.ForUserDataDirectory(AppPaths.UserDataDirectory);
+        try
+        {
+            keyring.TryLoadAsync().WaitAsync(TimeSpan.FromSeconds(10)).GetAwaiter().GetResult();
+        }
+        catch (Exception ex)
+        {
+            // Nie den Start abbrechen: ohne Antwort gilt der Rückfall
+            System.Diagnostics.Debug.WriteLine($"Schlüsselbund: {ex.Message}");
+        }
+        return (SecretProtector.ForKeyring(keyring), keyring);
+    }
+
     /// <summary>Schützt API-Schlüssel in älteren Formaten neu (siehe <see cref="SecretMigration"/>); Fehler brechen den Start nie ab.</summary>
-    private static void MigrateStoredKeys(ISecretProtector protector)
+    private static void MigrateStoredKeys(ISecretProtector protector, KeyringDataKey? keyring)
     {
         try
         {
+            // Unter Linux braucht die Migration einen Datenschlüssel; angelegt wird er nur, wenn das ohne Abfrage geht
+            if (keyring is { State: KeyringState.Ready, HasKey: false } && SecretMigration.HasPendingUpgrades(AppPaths.UserDataDirectory, protector))
+                keyring.TryCreateQuietlyAsync().WaitAsync(TimeSpan.FromSeconds(10)).GetAwaiter().GetResult();
+
             var result = SecretMigration.Run(AppPaths.UserDataDirectory, protector);
             foreach (var error in result.Errors)
                 System.Diagnostics.Debug.WriteLine($"Schlüssel-Migration: {error}");

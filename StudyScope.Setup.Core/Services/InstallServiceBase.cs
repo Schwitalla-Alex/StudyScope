@@ -56,6 +56,14 @@ public abstract class InstallServiceBase : IInstallService
     /// <summary>Dateien, die während der Deinstallation gesperrt sind (Windows: das laufende Deinstallationsprogramm).</summary>
     protected virtual void HandleLockedFiles(string installDirectory, IReadOnlyList<string> lockedFiles) { }
 
+    /// <summary>
+    /// Entfernt geschützt gespeicherte Daten außerhalb des Benutzerdaten-Ordners (Linux: Eintrag im Schlüsselbund),
+    /// ohne Abfrage. false = Eintrag ist stehen geblieben.
+    /// </summary>
+    protected virtual bool RemoveStoredSecrets(string userDataDirectory) => true;
+
+    public bool KeyringEntryKept { get; private set; }
+
     // ------------------------------------------------------------------ Vorhandene Installation
 
     public ExistingInstallation? FindExistingInstallation()
@@ -335,10 +343,12 @@ public abstract class InstallServiceBase : IInstallService
         foreach (var cache in Paths.AppCacheDirectories)
             TryDeleteDirectory(cache);
 
+        KeyringEntryKept = false;
         if (options.DeleteUserData)
         {
             progress?.Report(new InstallProgress(92, SetupCoreStrings.Progress_RemovingUserData));
             TryDeleteDirectory(Paths.UserDataDirectory);
+            KeyringEntryKept = !RemoveStoredSecrets(Paths.UserDataDirectory);
         }
 
         if (locked.Count > 0)

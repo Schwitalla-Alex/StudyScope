@@ -142,4 +142,9 @@ public sealed class TestInstallService : InstallServiceBase
     protected override void RegisterInstallation(InstallManifest manifest) { Calls.Add("Register"); RegisteredDirectory = manifest.InstallDirectory; }
     protected override void UnregisterInstallation(string installDirectory) { Calls.Add("Unregister"); RegisteredDirectory = null; }
     protected override void HandleLockedFiles(string installDirectory, IReadOnlyList<string> lockedFiles) => LockedFiles.AddRange(lockedFiles);
+
+    /// <summary>Ergebnis des Entfernens geschützter Daten (Linux: Schlüsselbund-Eintrag); protokolliert den Ordner.</summary>
+    public bool SecretsRemovable { get; set; } = true;
+    public List<string> SecretDirectories { get; } = new();
+    protected override bool RemoveStoredSecrets(string userDataDirectory) { SecretDirectories.Add(userDataDirectory); return SecretsRemovable; }
 }
