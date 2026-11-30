@@ -59,6 +59,8 @@ $changelog
   ``````
 - **Optional – ffmpeg:** Nur für den Export von Videos als **MP4** und von Audio als **MP3** nötig, alles andere funktioniert ohne. Windows: ``winget install Gyan.FFmpeg`` · Linux: ``sudo apt install ffmpeg``.
 
+*Installation in English:* **Windows** – download and run ``$setup`` (requires the WebView2 runtime, preinstalled on Windows 11). The setup is not digitally signed; if SmartScreen shows “Windows protected your PC”, click **More info** and then **Run anyway**. **Linux (x86_64)** – requires **WebKitGTK 4.1**; unpack the archive and run ``bash install.sh`` in the folder ``$folder`` (commands above). **ffmpeg** is optional and only needed for MP4/MP3 export.
+
 ### Prüfsummen (SHA-256)
 | Datei | Größe | SHA-256 |
 |---|---|---|
