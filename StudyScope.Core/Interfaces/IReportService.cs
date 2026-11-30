@@ -11,12 +11,15 @@ public interface IReportService
 {
     /// <param name="customInstruction">Nur bei <see cref="ReportTemplate.Custom"/>: Vorgabe des Benutzers.</param>
     /// <param name="fallbackTitle">Titel, falls die KI keinen liefert.</param>
+    /// <param name="webResults">Treffer der Websuche mit dem selbst eingegebenen Suchtext (null/leer = ohne Websuche,
+    /// alles wie bisher). Die KI zitiert sie nur als Marke „[W n]“.</param>
     Task<ReportGenerationResult> GenerateReportAsync(
         IEnumerable<string> contextChunks,
         ReportTemplate template,
         string customInstruction,
         string fallbackTitle,
         string? outputLanguage = null,
+        IReadOnlyList<WebSearchResult>? webResults = null,
         CancellationToken cancellationToken = default);
 
     Task<ReportLibrary> LoadLibraryAsync(string profileName);

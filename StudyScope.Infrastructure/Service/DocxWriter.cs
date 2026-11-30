@@ -3,6 +3,7 @@ using System.IO.Compression;
 using System.Security;
 using System.Text;
 using System.Xml;
+using StudyScope.Core.Common;
 using StudyScope.Core.Localization;
 using StudyScope.Core.Models;
 using StudyScope.Infrastructure.Resources;
@@ -57,10 +58,21 @@ public static class DocxWriter
             ("rId2", "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties", "docProps/core.xml"),
             ("rId3", $"{RelBase}/extended-properties", "docProps/app.xml")));
 
-        Add(zip, "word/_rels/document.xml.rels", Relationships(
+        // Hyperlinks der Web-Quellen brauchen eigene Beziehungen (rId4 …, extern)
+        var links = new List<string>();
+        var document = Document(report, studio, links);
+        var rels = Relationships(
             ("rId1", $"{RelBase}/styles", "styles.xml"),
             ("rId2", $"{RelBase}/numbering", "numbering.xml"),
-            ("rId3", $"{RelBase}/settings", "settings.xml")));
+            ("rId3", $"{RelBase}/settings", "settings.xml"));
+        if (links.Count > 0)
+        {
+            var external = new StringBuilder();
+            for (var i = 0; i < links.Count; i++)
+                external.Append($"<Relationship Id=\"{HyperlinkId(i)}\" Type=\"{RelBase}/hyperlink\" Target=\"{Esc(links[i])}\" TargetMode=\"External\"/>");
+            rels = rels.Replace("</Relationships>", external + "</Relationships>");
+        }
+        Add(zip, "word/_rels/document.xml.rels", rels);
 
         var created = report.CreatedAt.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture);
         Add(zip, "docProps/core.xml",
@@ -75,12 +87,14 @@ public static class DocxWriter
         Add(zip, "word/settings.xml", $"<w:settings xmlns:w=\"{NsW}\"><w:defaultTabStop w:val=\"708\"/><w:characterSpacingControl w:val=\"doNotCompress\"/></w:settings>");
         Add(zip, "word/styles.xml", Styles(language, culture.TextInfo.IsRightToLeft));
         Add(zip, "word/numbering.xml", Numbering());
-        Add(zip, "word/document.xml", Document(report, studio));
+        Add(zip, "word/document.xml", document);
     }
+
+    private static string HyperlinkId(int index) => "rIdLink" + (index + 1).ToString(CultureInfo.InvariantCulture);
 
     // ---------------- Inhalt ----------------
 
-    private static string Document(Report report, ReportStudioContent studio)
+    private static string Document(Report report, ReportStudioContent studio, List<string> links)
     {
         var body = new StringBuilder();
 
@@ -116,12 +130,44 @@ public static class DocxWriter
                 body.Append(Paragraph("Takeaway", Run(ExportStrings.Report_Takeaway + " ", bold: true) + Text(section.Takeaway)));
         }
 
+        AppendWebSources(body, report, links);
         AppendStudio(body, studio);
 
         body.Append($"<w:sectPr><w:pgSz w:w=\"{PageWidth}\" w:h=\"{PageHeight}\"/>" +
                     $"<w:pgMar w:top=\"{Margin}\" w:right=\"{Margin}\" w:bottom=\"{Margin}\" w:left=\"{Margin}\" w:header=\"708\" w:footer=\"708\" w:gutter=\"0\"/></w:sectPr>");
 
         return $"<w:document xmlns:w=\"{NsW}\" xmlns:r=\"{NsR}\"><w:body>{body}</w:body></w:document>";
+    }
+
+    /// <summary>
+    /// Abschnitt „Quellen aus dem Internet“: Marke, Titel als Hyperlink (nur gespeicherte http/https-Adressen der Treffer),
+    /// Adresse und Abrufdatum.
+    /// </summary>
+    private static void AppendWebSources(StringBuilder body, Report report, List<string> links)
+    {
+        if (!report.HasWebSources) return;
+        body.Append(Paragraph("Heading1", Run(ExportStrings.Report_WebSources)));
+        if (!string.IsNullOrWhiteSpace(report.WebQuery))
+            body.Append(Paragraph(null, Run(ReportTextExporter.WebQueryLine(report), color: ColorMuted)));
+
+        for (var i = 0; i < report.WebSources!.Count; i++)
+        {
+            var source = report.WebSources[i];
+            string title;
+            if (ExternalUrl.TryParse(source.Url, out _))
+            {
+                links.Add(source.Url);
+                title = $"<w:hyperlink r:id=\"{HyperlinkId(links.Count - 1)}\" w:history=\"1\"><w:r><w:rPr><w:color w:val=\"0563C1\"/><w:u w:val=\"single\"/></w:rPr>" +
+                        $"<w:t xml:space=\"preserve\">{Esc(source.DisplayTitle)}</w:t></w:r></w:hyperlink>";
+            }
+            else
+            {
+                title = Run(source.DisplayTitle);
+            }
+
+            body.Append(Paragraph(null, Run(ReportTextExporter.WebSourceMarker(i) + " ", bold: true) + title +
+                Run($" – {source.Url} · {ReportTextExporter.WebRetrieved(source)}", color: ColorMuted)));
+        }
     }
 
     private static void AppendStudio(StringBuilder body, ReportStudioContent studio)

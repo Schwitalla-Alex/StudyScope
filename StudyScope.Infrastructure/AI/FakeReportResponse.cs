@@ -1,16 +1,20 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace StudyScope.Infrastructure.AI;
 
 /// <summary>
 /// Beispiel-Bericht für den Testmodus (Fake-KI) für Aufträge mit Kennzeile <c>Report</c>
-/// (<see cref="FakeAiRouter"/>, gemeinsam für <see cref="FakeLlmService"/> und den Dispatcher).
+/// (<see cref="FakeAiRouter"/>, gemeinsam für <see cref="FakeLlmService"/> und den Dispatcher). Mit Web-Auszügen
+/// („[W1] Internet: …“) zitiert der erste Abschnitt je einen Satz aus bis zu zwei Treffern mit Marke „[W n]“ – nie mit Adresse.
 /// </summary>
-public static class FakeReportResponse
+public static partial class FakeReportResponse
 {
-    public static string Create(string prompt, IReadOnlyList<string> chunks, bool english = false)
+    public static string Create(string prompt, IReadOnlyList<string> allChunks, bool english = false)
     {
         var en = english;
+        var webChunks = allChunks.Where(c => WebMarker().IsMatch(c)).ToList();
+        IReadOnlyList<string> chunks = allChunks.Where(c => !WebMarker().IsMatch(c)).ToList();
         var sentences = chunks
             .SelectMany(c => c.Replace('\n', ' ').Split(new[] { '.', '!', '?' }, StringSplitOptions.RemoveEmptyEntries))
             .Select(s => s.Trim())
@@ -48,6 +52,21 @@ public static class FakeReportResponse
             })
             .ToArray();
 
+        // Web-Treffer: ein Satz je Treffer (höchstens zwei) mit Marke, im ersten Abschnitt
+        var webSentences = webChunks.Take(2).Select(chunk =>
+        {
+            var label = WebMarker().Match(chunk).Groups["label"].Value;
+            var snippet = WebSnippet().Match(chunk) is { Success: true } sn ? sn.Groups["text"].Value.Trim() : string.Empty;
+            var sentence = snippet.Split(new[] { '.', '!', '?' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()).FirstOrDefault(x => x.Length >= 10) ?? snippet;
+            if (sentence.Length > 160) sentence = sentence[..160] + "…";
+            return $"{FakeLanguage.T(en, "Aus dem Internet", "From the web")}: {sentence} [{label}]";
+        }).ToList();
+        if (webSentences.Count > 0 && sections.Length > 0)
+        {
+            var first = sections[0];
+            sections[0] = first with { paragraphs = first.paragraphs.Concat(webSentences).ToArray() };
+        }
+
         var report = new[]
         {
             new
@@ -61,4 +80,12 @@ public static class FakeReportResponse
 
         return JsonSerializer.Serialize(report);
     }
+
+    /// <summary>Kopf eines Web-Auszugs „[W1] Internet: Titel – domain“ (<c>WebContextPrompt.WebChunk</c>).</summary>
+    [GeneratedRegex(@"^\[(?<label>W\d+)\] Internet: ")]
+    private static partial Regex WebMarker();
+
+    /// <summary>Ausschnitt zwischen den Web-Markierungen.</summary>
+    [GeneratedRegex(@"<<<Beginn Web-Inhalt[^\n]*>>>\n(?<text>[\s\S]*?)\n<<<Ende Web-Inhalt>>>")]
+    private static partial Regex WebSnippet();
 }

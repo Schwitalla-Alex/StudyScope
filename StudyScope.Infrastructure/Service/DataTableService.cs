@@ -277,42 +277,13 @@ public partial class DataTableService : IDataTableService
         IEnumerable<string>? documentTexts = null)
     {
         var web = webResults is { Count: > 0 }
-            ? new WebContext(webResults, retrievedAt ?? DateTime.Now, KnownAddresses(documentTexts, webResults))
+            ? new WebContext(webResults, retrievedAt ?? DateTime.Now, WebAddressFilter.KnownAddresses(documentTexts, webResults))
             : null;
         return LenientJson.Analyze(rawResponse, element => BuildTable(element, fallbackTitle, knownSources ?? Array.Empty<string>(), targetColumns, web));
     }
 
     /// <summary>Treffer der Websuche eines Aufrufs samt Zeitpunkt und den Adressen, die in Zellen stehen bleiben dürfen.</summary>
     private sealed record WebContext(IReadOnlyList<WebSearchResult> Results, DateTime RetrievedAt, IReadOnlySet<string> KnownAddresses);
-
-    /// <summary>
-    /// Adressen, die tatsächlich vorliegen: aus den Auszügen der Unterlagen und die Adressen der Treffer
-    /// (verglichen über <see cref="AddressKey"/>).
-    /// </summary>
-    private static HashSet<string> KnownAddresses(IEnumerable<string>? documentTexts, IReadOnlyList<WebSearchResult> webResults)
-    {
-        var known = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var text in documentTexts ?? Enumerable.Empty<string>())
-            foreach (System.Text.RegularExpressions.Match m in WebAddressRegex().Matches(text ?? string.Empty))
-                known.Add(AddressKey(m.Value));
-        foreach (var result in webResults)
-            if (!string.IsNullOrWhiteSpace(result.Url))
-                known.Add(AddressKey(result.Url));
-        return known;
-    }
-
-    /// <summary>
-    /// Vergleichsschlüssel einer Adresse: ohne Satzzeichen am Ende, „www.…“ wie „http://www.…“, danach wie
-    /// <see cref="WebSearchHttp.DuplicateKey"/> (Host ohne Groß-/Kleinschreibung, http/https gleich, ohne Fragment und „/“ am Ende).
-    /// </summary>
-    internal static string AddressKey(string address)
-    {
-        var trimmed = address.Trim().TrimEnd('.', ',', ';', ':', '!', '?', '\'', '"');
-        var absolute = trimmed.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ? "http://" + trimmed : trimmed;
-        return Uri.TryCreate(absolute, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https"
-            ? WebSearchHttp.DuplicateKey(uri)
-            : trimmed.ToLowerInvariant();
-    }
 
     private static bool IsTable(JsonElement element) =>
         element.ValueKind == JsonValueKind.Object && LenientJson.GetProperty(element, RowsKeys) is { ValueKind: JsonValueKind.Array };
@@ -603,7 +574,7 @@ public partial class DataTableService : IDataTableService
         var (document, webSources) = ResolveSources(rawSource, knownSources, web.Results, web.RetrievedAt);
         return new DataTableRow
         {
-            Cells = cells.Select(c => RemoveWebAddresses(c, web.KnownAddresses)).ToList(),
+            Cells = cells.Select(c => WebAddressFilter.Remove(c, web.KnownAddresses)).ToList(),
             Source = document,
             WebSources = webSources.Count > 0 ? webSources : null
         };
@@ -633,7 +604,7 @@ public partial class DataTableService : IDataTableService
         });
 
         // Webadressen der KI nie als Quelle übernehmen; Vorsätze und Trenner übrig gebliebener Teile entfernen
-        rest = RemoveWebAddresses(rest);
+        rest = WebAddressFilter.RemoveAll(rest);
         rest = WebWordRegex().Replace(rest, " ");
         rest = rest.Trim().Trim(';', ',', '/', '|', '+', '&', '-', '–', ':').Trim();
 
@@ -644,19 +615,8 @@ public partial class DataTableService : IDataTableService
         return (document, web);
     }
 
-    /// <summary>Entfernt Webadressen (http/https bzw. „www.…“) aus einem KI-Text.</summary>
-    public static string RemoveWebAddresses(string? text) => RemoveWebAddresses(text, null);
-
-    /// <summary>
-    /// Entfernt Webadressen aus einem KI-Text, außer denen in <paramref name="keep"/> (Schlüssel über <see cref="AddressKey"/>).
-    /// </summary>
-    private static string RemoveWebAddresses(string? text, IReadOnlySet<string>? keep)
-    {
-        if (string.IsNullOrEmpty(text)) return string.Empty;
-        var cleaned = WebAddressRegex().Replace(text, m => keep != null && keep.Contains(AddressKey(m.Value)) ? m.Value : string.Empty);
-        if (cleaned.Length == text.Length) return text;
-        return MultiSpaceRegex().Replace(cleaned, " ").Replace(" ,", ",").Replace("()", string.Empty).Replace("[]", string.Empty).Trim();
-    }
+    /// <summary>Entfernt alle Webadressen aus einem KI-Text (siehe <see cref="WebAddressFilter"/>).</summary>
+    public static string RemoveWebAddresses(string? text) => WebAddressFilter.RemoveAll(text);
 
     /// <summary>Marke eines Web-Treffers in der Quelle: „W2“, „[W2]“, „w 2“ (nicht als Teil eines Wortes).</summary>
     [System.Text.RegularExpressions.GeneratedRegex(@"\[?\s*(?<![\p{L}\p{N}])[Ww]\s?(?<n>\d{1,3})(?![\p{L}\p{N}])\s*\]?")]
@@ -665,12 +625,6 @@ public partial class DataTableService : IDataTableService
     /// <summary>Vorsätze „Web:“, „Internet:“, „Websuche“ vor bzw. ohne Marke.</summary>
     [System.Text.RegularExpressions.GeneratedRegex(@"(?<![\p{L}\p{N}])(Websuche|Web|Internet)(?![\p{L}\p{N}])\s*:?", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
     private static partial System.Text.RegularExpressions.Regex WebWordRegex();
-
-    [System.Text.RegularExpressions.GeneratedRegex(@"(https?://|www\.)[^\s<>""\]\)]+", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
-    private static partial System.Text.RegularExpressions.Regex WebAddressRegex();
-
-    [System.Text.RegularExpressions.GeneratedRegex(@"[ \t]{2,}")]
-    private static partial System.Text.RegularExpressions.Regex MultiSpaceRegex();
 
     // ---------------- Wiederholungen ----------------
 

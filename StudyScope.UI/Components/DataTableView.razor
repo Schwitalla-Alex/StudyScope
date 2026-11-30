@@ -29,7 +29,7 @@
         <div class="dt-info">
             <div style="font-weight: 600; font-size: 13px;">
                 @(DtVm.IsSearchingWeb
-                    ? UiStrings.DataTable_BusySearchingWeb
+                    ? UiStrings.WebForm_Busy
                     : DtVm.IsAppending
                     ? UiStrings.DataTable_BusyAppending
                     : Loc.Format(UiStrings.DataTable_BusyGenerating, ("template", TemplateTexts.Name(DtVm.Template))))
@@ -164,7 +164,7 @@
                                     @Loc.Format(UiStrings.DataTable_ItemMeta, ("template", TemplateTexts.Name(t.Template)), ("rows", t.Rows.Count), ("date", t.CreatedAt.ToString("g")))
                                     @if (t.HasWebSources)
                                     {
-                                        <span class="dt-web-badge" title="@UiStrings.DataTable_WebBadgeTitle">🌐</span>
+                                        <span class="dt-web-badge" title="@UiStrings.WebForm_BadgeTitle">🌐</span>
                                     }
                                 </div>
                             </div>
@@ -216,7 +216,7 @@
                                 }
                                 @if (!string.IsNullOrWhiteSpace(selected.WebQuery))
                                 {
-                                    <span> · @Loc.Format(UiStrings.DataTable_WebQueryMeta, ("query", selected.WebQuery))</span>
+                                    <span> · @Loc.Format(UiStrings.WebForm_QueryMeta, ("query", selected.WebQuery))</span>
                                 }
                             </div>
                             </div>
@@ -551,15 +551,15 @@
     {
         var inputId = target == DataTableWebTarget.NewTable ? "dt-webquery" : "dt-webquery-more";
         <div class="dt-web">
-            <label class="dt-check" title="@UiStrings.DataTable_WebSearchTitle">
+            <label class="dt-check" title="@UiStrings.WebForm_Title">
                 <input type="checkbox" checked="@on" disabled="@DtVm.IsBusy"
                        @onclick="() => ToggleWebSearchAsync(target, !on)" @onclick:preventDefault="true" />
                 <span>@(target == DataTableWebTarget.NewTable ? UiStrings.Sidebar_WebSearch : UiStrings.DataTable_AppendWebSearch)</span>
             </label>
             @if (on)
             {
-                <label class="dt-label" for="@inputId">@UiStrings.DataTable_WebQueryLabel</label>
-                <input id="@inputId" class="dt-input" placeholder="@UiStrings.DataTable_WebQueryPlaceholder" value="@query" disabled="@DtVm.IsBusy"
+                <label class="dt-label" for="@inputId">@UiStrings.WebForm_QueryLabel</label>
+                <input id="@inputId" class="dt-input" placeholder="@UiStrings.WebForm_QueryPlaceholder" value="@query" disabled="@DtVm.IsBusy"
                        @oninput="e => setQuery(e.Value?.ToString() ?? string.Empty)" />
                 <div class="dt-meta" style="margin-top: 3px;">@DtVm.WebSearchCostHint</div>
             }

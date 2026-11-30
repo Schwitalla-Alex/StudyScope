@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using StudyScope.Core.Common;
 using StudyScope.Core.Localization;
 using StudyScope.Core.Models;
 using StudyScope.Infrastructure.Resources;
@@ -75,9 +76,34 @@ public static class ReportTextExporter
             }
         }
 
+        AppendWebSourcesMarkdown(sb, report);
         AppendStudioMarkdown(sb, studio);
         return sb.ToString().TrimEnd() + Environment.NewLine;
     }
+
+    private static void AppendWebSourcesMarkdown(StringBuilder sb, Report report)
+    {
+        if (!report.HasWebSources) return;
+        sb.AppendLine($"## 🌐 {ExportStrings.Report_WebSources}");
+        sb.AppendLine();
+        if (!string.IsNullOrWhiteSpace(report.WebQuery))
+        {
+            sb.AppendLine($"*{WebQueryLine(report)}*");
+            sb.AppendLine();
+        }
+        for (var i = 0; i < report.WebSources!.Count; i++)
+        {
+            var source = report.WebSources[i];
+            var title = MarkdownText(source.DisplayTitle);
+            var link = ExternalUrl.TryParse(source.Url, out _) ? $"[{title}](<{source.Url.Replace(">", "%3E").Replace(" ", "%20")}>)" : title;
+            sb.AppendLine($"- {WebSourceMarker(i)} {link} – {WebRetrieved(source)}");
+        }
+        sb.AppendLine();
+    }
+
+    /// <summary>Eckige Klammern und Sternchen im Titel maskieren (Markdown-Link).</summary>
+    private static string MarkdownText(string text) =>
+        text.Replace("\\", "\\\\").Replace("[", "\\[").Replace("]", "\\]").Replace("*", "\\*");
 
     private static void AppendStudioMarkdown(StringBuilder sb, ReportStudioContent studio)
     {
@@ -236,6 +262,19 @@ public static class ReportTextExporter
             }
         }
 
+        if (report.HasWebSources)
+        {
+            Heading(sb, ExportStrings.Report_WebSources);
+            if (!string.IsNullOrWhiteSpace(report.WebQuery))
+                sb.AppendLine(WebQueryLine(report));
+            for (var i = 0; i < report.WebSources!.Count; i++)
+            {
+                var source = report.WebSources[i];
+                sb.AppendLine($"{WebSourceMarker(i)} {source.DisplayTitle} – {source.Url} ({WebRetrieved(source)})");
+            }
+            sb.AppendLine();
+        }
+
         if (studio.Mindmap != null)
         {
             Heading(sb, ExportStrings.Report_Mindmap);
@@ -392,6 +431,15 @@ public static class ReportTextExporter
         parts.Add(Loc.Format(ExportStrings.Export_VideoInApp, ("title", video.Title)));
         return string.Join(" · ", parts);
     }
+
+    /// <summary>Marke eines Eintrags in „Quellen aus dem Internet“ (Index ab 0): „[W1]“.</summary>
+    public static string WebSourceMarker(int index) => WebSourceMarkers.Format(new[] { index + 1 });
+
+    /// <summary>„abgerufen am 30.11.2026“ in der Exportsprache.</summary>
+    public static string WebRetrieved(WebSource source) => Loc.Format(ExportStrings.Report_WebRetrieved, ("date", ExportNames.Date(source.RetrievedAt)));
+
+    /// <summary>„Websuche nach „…““ mit dem selbst eingegebenen Suchtext.</summary>
+    public static string WebQueryLine(Report report) => Loc.Format(ExportStrings.Report_WebQuery, ("query", report.WebQuery ?? string.Empty));
 
     public static string Letter(int index) => ((char)('A' + index)).ToString();
 

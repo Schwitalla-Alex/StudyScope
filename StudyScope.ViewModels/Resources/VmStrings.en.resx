@@ -210,12 +210,14 @@
   <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ Select at least one document on the left – the table is generated from it.</value></data>
   <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ For “{custom}”, describe what the table should contain or enter the columns you want.</value></data>
   <data name="DataTable_Cancelled" xml:space="preserve"><value>Generating the table was canceled.</value></data>
-  <data name="DataTable_WebQueryMissing" xml:space="preserve"><value>Please enter what to search the web for – or clear the “Also search the web” checkbox.</value></data>
-  <data name="DataTable_WebNoticeAgain" xml:space="preserve"><value>The search provider has changed. Please tick “Also search the web” again and confirm the notice.</value></data>
-  <data name="DataTable_WebUnavailable" xml:space="preserve"><value>Web search not available: {error} Only your documents were used.</value></data>
-  <data name="DataTable_WebNoResults" xml:space="preserve"><value>The web search found no results. Only your documents were used.</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>Please enter what to search the web for – or clear the “Also search the web” checkbox.</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>The search provider has changed. Please tick “Also search the web” again and confirm the notice.</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>Web search not available: {error} Only your documents were used.</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>The web search found no results. Only your documents were used.</value></data>
   <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, =0 {No row is based on the web.} one {# row is based on the web.} other {# rows are based on the web.}}</value></data>
-  <data name="DataTable_WebHint" xml:space="preserve"><value>Only this search text is sent to {provider} – no excerpts, file names or titles.</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>Only this search text is sent to {provider} – no excerpts, file names or titles.</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>Only this search text is sent to Tavily – no excerpts, file names or titles. Costs 1 credit per report.</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, =0 {The AI did not use any information from the web.} one {# web source cited.} other {# web sources cited.}}</value></data>
   <data name="DataTable_WebHintTavily" xml:space="preserve"><value>Only this search text is sent to Tavily – no excerpts, file names or titles. Costs 1 credit per create or add.</value></data>
   <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ Table with {count, plural, one {# row} other {# rows}} generated. However, the AI response was incomplete, so some rows may be missing.</value></data>
   <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>Use “{button}” to complete the table.</value></data>

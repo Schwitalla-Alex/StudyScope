@@ -63,7 +63,7 @@
   <data name="Sidebar_WebSearchTitle" xml:space="preserve"><value>Also answers chat questions with a web search. Only the question you type is sent to the internet, never your documents.</value></data>
   <data name="Sidebar_WebSearchSetupTitle" xml:space="preserve"><value>No search provider set up – click to open Settings › Web search.</value></data>
   <data name="WebNotice_Title" xml:space="preserve"><value>Turn on web search?</value></data>
-  <data name="WebNotice_Question" xml:space="preserve"><value>&lt;b&gt;Only text you type yourself&lt;/b&gt; – your chat question or the search text when creating a data table – is sent to the search provider &lt;b&gt;{provider}&lt;/b&gt;. Your documents, excerpts from them and file names stay on this device.</value></data>
+  <data name="WebNotice_Question" xml:space="preserve"><value>&lt;b&gt;Only text you type yourself&lt;/b&gt; – your chat question or the search text when creating a data table or report – is sent to the search provider &lt;b&gt;{provider}&lt;/b&gt;. Your documents, excerpts from them and file names stay on this device.</value></data>
   <data name="WebNotice_Storage" xml:space="preserve"><value>The search provider may store and analyse your queries.</value></data>
   <data name="WebNotice_Tavily" xml:space="preserve"><value>According to its privacy policy, Tavily also uses queries to improve its service and may pass them on to third-party search indexes (e.g. Google).</value></data>
   <data name="WebNotice_LocalAi" xml:space="preserve"><value>Your chat AI runs locally. With web search, answers are no longer created entirely offline.</value></data>
@@ -386,13 +386,14 @@
   <data name="DataTable_ColumnsHint" xml:space="preserve"><value>Leave empty and the AI suggests suitable columns. The “{source}” column is always added automatically.</value></data>
   <data name="DataTable_TopicPlaceholder" xml:space="preserve"><value>e.g. Photosynthesis</value></data>
   <data name="DataTable_TopicHint" xml:space="preserve"><value>Limits the table to matching passages; otherwise all of the material is used.</value></data>
-  <data name="DataTable_WebSearchTitle" xml:space="preserve"><value>Also searches the web when creating the table. Only the search text you enter below is sent – never your documents.</value></data>
+  <data name="Report_WebQueryPlaceholder" xml:space="preserve"><value>e.g. current research on C4 plants</value></data>
+  <data name="WebForm_Title" xml:space="preserve"><value>Also searches the web when creating it. Only the search text you enter below is sent – never your documents.</value></data>
   <data name="DataTable_AppendWebSearch" xml:space="preserve"><value>🌐 Also search the web when adding rows</value></data>
-  <data name="DataTable_WebQueryLabel" xml:space="preserve"><value>Search the web for</value></data>
-  <data name="DataTable_WebQueryPlaceholder" xml:space="preserve"><value>e.g. photosynthesis key figures C4 plants</value></data>
-  <data name="DataTable_WebQueryMeta" xml:space="preserve"><value>Web search: “{query}”</value></data>
-  <data name="DataTable_WebBadgeTitle" xml:space="preserve"><value>Contains information from the web</value></data>
-  <data name="DataTable_BusySearchingWeb" xml:space="preserve"><value>🌐 Searching the web…</value></data>
+  <data name="WebForm_QueryLabel" xml:space="preserve"><value>Search the web for</value></data>
+  <data name="WebForm_QueryPlaceholder" xml:space="preserve"><value>e.g. photosynthesis key figures C4 plants</value></data>
+  <data name="WebForm_QueryMeta" xml:space="preserve"><value>Web search: “{query}”</value></data>
+  <data name="WebForm_BadgeTitle" xml:space="preserve"><value>Contains information from the web</value></data>
+  <data name="WebForm_Busy" xml:space="preserve"><value>🌐 Searching the web…</value></data>
   <data name="DataTable_Saved" xml:space="preserve"><value>📊 Saved tables</value></data>
   <data name="DataTable_ItemMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# row} other {# rows}} · {date}</value></data>
   <data name="DataTable_DeleteTable" xml:space="preserve"><value>Delete table</value></data>

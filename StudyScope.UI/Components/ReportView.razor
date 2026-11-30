@@ -25,7 +25,7 @@
     @if (RepVm.IsBusy)
     {
         <div class="rp-info">
-            <div style="font-weight: 600; font-size: 13px;">@Loc.Format(UiStrings.Report_Busy, ("template", TemplateTexts.Name(RepVm.Template)))</div>
+            <div style="font-weight: 600; font-size: 13px;">@(RepVm.IsSearchingWeb ? UiStrings.WebForm_Busy : Loc.Format(UiStrings.Report_Busy, ("template", TemplateTexts.Name(RepVm.Template))))</div>
             <div class="rp-progress"><div class="rp-progress-bar"></div></div>
             <div style="display: flex; justify-content: center; gap: 10px; align-items: center; margin-top: 6px;">
                 <span style="font-size: 11px; color: var(--ss-text-muted);">@UiStrings.Common_GenerationWait</span>
@@ -58,6 +58,10 @@
                         <summary style="cursor: pointer; font-size: 11px; opacity: 0.85;">@UiStrings.Common_TechnicalDetailsAi</summary>
                         <pre class="rp-details-raw">@RepVm.StatusDetails</pre>
                     </details>
+                }
+                @if (RepVm.StatusOpensWebSettings && OnOpenWebSearchSettings.HasDelegate)
+                {
+                    <button type="button" class="ss-chat-action" style="margin-top: 6px;" @onclick="() => OnOpenWebSearchSettings.InvokeAsync()">@UiStrings.Chat_OpenWebSearchSettings</button>
                 }
             </div>
             <button style="background: none; border: none; cursor: pointer; color: inherit; font-weight: bold; font-size: 14px; align-self: flex-start;" title="@UiStrings.Common_Dismiss" aria-label="@UiStrings.Common_Dismiss" @onclick="RepVm.ClearStatus">✕</button>
@@ -95,6 +99,24 @@
 
                     <label class="rp-label">@UiStrings.Common_TitleLabel <span style="font-weight: normal; color: var(--ss-text-muted);">@UiStrings.Common_TitleOptionalHint</span></label>
                     <input class="rp-input" @bind="RepVm.CustomTitle" @bind:event="oninput" />
+
+                    @if (RepVm.IsWebSearchAvailable)
+                    {
+                        <div class="rp-web">
+                            <label class="rp-check" title="@UiStrings.WebForm_Title">
+                                <input type="checkbox" checked="@RepVm.UseWebSearch" disabled="@RepVm.IsBusy"
+                                       @onclick="() => ToggleWebSearchAsync(!RepVm.UseWebSearch)" @onclick:preventDefault="true" />
+                                <span>@UiStrings.Sidebar_WebSearch</span>
+                            </label>
+                            @if (RepVm.UseWebSearch)
+                            {
+                                <label class="rp-label" for="rp-webquery">@UiStrings.WebForm_QueryLabel</label>
+                                <input id="rp-webquery" class="rp-input" placeholder="@UiStrings.Report_WebQueryPlaceholder" value="@RepVm.WebQuery" disabled="@RepVm.IsBusy"
+                                       @oninput="e => RepVm.WebQuery = e.Value?.ToString() ?? string.Empty" />
+                                <div class="rp-meta" style="margin-top: 3px;">@RepVm.WebSearchCostHint</div>
+                            }
+                        </div>
+                    }
 
                     <label class="rp-label">@UiStrings.Report_EmbedTitle</label>
                     @EmbedCheckbox("mindmap", UiStrings.Report_EmbedMindmapFull, RepVm.NewEmbeds.Mindmap, RepVm.HasMindmap, RepVm.HasMindmap ? UiStrings.Report_MindmapPresent : UiStrings.Report_MindmapMissing, true)
@@ -140,6 +162,10 @@
                                 else
                                 {
                                     <div class="rp-item-title" title="@r.Title"><LanguageBadge Code="@r.Language" />@r.Title</div>
+                                }
+                                @if (r.HasWebSources)
+                                {
+                                    <span class="rp-web-badge" title="@UiStrings.WebForm_BadgeTitle">🌐</span>
                                 }
                                 <div class="rp-meta">@Loc.Format(UiStrings.Report_ItemMeta, ("template", TemplateTexts.Name(r.Template)), ("date", r.CreatedAt.ToString("g")))</div>
                             </div>
@@ -227,6 +253,12 @@
         </div>
     </div>
 
+    @if (RepVm.IsWebNoticeOpen)
+    {
+        <WebSearchNoticeDialog ProviderName="@RepVm.WebSearchProviderName" ProfileName="@DocVm.CurrentProfileDisplayName" IsLocalAi="RepVm.IsLocalChatAi"
+                               ForChat="false" OnAccept="RepVm.AcceptWebNoticeAsync" OnCancel="RepVm.CancelWebNotice" />
+    }
+
     <style>
         .rp-root { flex: 1; display: flex; flex-direction: column; background: var(--ss-panel-light); padding: 20px; height: 100%; min-height: 0; box-sizing: border-box; }
         .rp-toolbar { display: flex; justify-content: space-between; align-items: center; background: var(--ss-surface); padding: 12px 18px; border-radius: 8px; border: 1px solid var(--ss-border-light); flex-wrap: wrap; gap: 12px; }
@@ -265,6 +297,9 @@
         .rp-item.active { background: var(--ss-selected-bg); border-color: var(--ss-selected-border); }
         .rp-item-title { font-size: 13px; font-weight: 600; color: var(--ss-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .rp-frame { flex: 1; min-height: 300px; width: 100%; border: 1px solid var(--ss-border-light); border-radius: 8px; background: var(--ss-hover); }
+        .rp-web { margin-top: 12px; padding: 8px 10px; border: 1px solid var(--ss-border-light); border-radius: 6px; background: var(--ss-panel-light); }
+        .rp-web .rp-label { margin-top: 8px; }
+        .rp-web-badge { font-size: 12px; float: inline-end; }
         .rp-empty { margin: auto; text-align: center; color: var(--ss-text-muted); max-width: 480px; background: var(--ss-surface); padding: 30px; border-radius: 8px; border: 1px dashed var(--ss-border); }
     </style>
 </div>
@@ -309,6 +344,23 @@
 
     [JSInvokable]
     public Task PlayVideoFromReport(string videoId) => InvokeAsync(() => OnPlayVideo.InvokeAsync(videoId));
+
+    /// <summary>
+    /// Web-Quelle im Bericht angeklickt: Der Rahmen meldet nur die Nummer der Marke; geöffnet wird die gespeicherte
+    /// http/https-Adresse des Treffers im Browser des Systems (<see cref="ReportViewModel.OpenWebSource"/>).
+    /// </summary>
+    [JSInvokable]
+    public Task OpenWebSourceFromReport(int marker) => InvokeAsync(() => RepVm.OpenWebSource(marker));
+
+    /// <summary>Öffnet Einstellungen › Websuche (kein Suchdienst eingerichtet, Schlüssel abgelehnt).</summary>
+    [Parameter] public EventCallback OnOpenWebSearchSettings { get; set; }
+
+    private async Task ToggleWebSearchAsync(bool enable)
+    {
+        var result = await RepVm.RequestWebSearchAsync(enable);
+        if (result == WebSearchToggleResult.NotConfigured && OnOpenWebSearchSettings.HasDelegate)
+            await OnOpenWebSearchSettings.InvokeAsync();
+    }
 
     protected override async Task OnInitializedAsync()
     {
