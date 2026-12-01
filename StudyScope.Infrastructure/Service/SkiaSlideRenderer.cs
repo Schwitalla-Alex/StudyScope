@@ -1,6 +1,8 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text;
+using HarfBuzzSharp;
 using SkiaSharp;
+using SkiaSharp.HarfBuzz;
 using StudyScope.Infrastructure.Resources;
 
 namespace StudyScope.Infrastructure.Services;
@@ -11,8 +13,10 @@ namespace StudyScope.Infrastructure.Services;
 /// Liberation Sans (Linux), sonst die Standardschrift. Emojis und andere Zeichen, die die Hauptschrift nicht hat, kommen
 /// aus einer Ersatzschrift (<c>SKFontManager.MatchCharacter</c>, z. B. Segoe UI Emoji, Noto Color Emoji); findet sich
 /// keine, wird das Zeichen weggelassen – ein fehlendes Symbol ist besser als ein leeres Kästchen im Video. Verbundene
-/// Emoji-Folgen (ZWJ, Hautfarben, Variantenwähler) werden in Einzelzeichen zerlegt, weil ohne Text-Shaping keine
-/// zusammengesetzten Glyphen entstehen.
+/// Emoji-Folgen (ZWJ, Hautfarben, Variantenwähler) werden weiter in Einzelzeichen zerlegt (die Emoji-Ersatzschrift wird
+/// je Zeichen gewählt). Gemessen und gezeichnet wird mit Text-Shaping (HarfBuzz über SkiaSharp.HarfBuzz, MIT): arabische
+/// Buchstaben verbunden in ihrer Form am Wortanfang/-ende, Ligaturen; die Reihenfolge gemischter Texte (Arabisch mit
+/// lateinischen Begriffen und Zahlen) kommt aus <see cref="BidiText"/>, gespiegelte Klammern aus HarfBuzz.
 /// </summary>
 public sealed class SkiaSlideRenderer : ISlideTextMeasurer, IDisposable
 {
@@ -23,6 +27,7 @@ public sealed class SkiaSlideRenderer : ISlideTextMeasurer, IDisposable
     private readonly SKTypeface _bold;
     private readonly Dictionary<(int CodePoint, bool Bold), SKTypeface?> _fallbacks = new();
     private readonly Dictionary<string, string> _cleaned = new();
+    private readonly Dictionary<SKTypeface, SKShaper> _shapers = new(ReferenceEqualityComparer.Instance);
 
     public string FontFamily { get; }
 
@@ -59,15 +64,52 @@ public sealed class SkiaSlideRenderer : ISlideTextMeasurer, IDisposable
         return font.Metrics.Descent;
     }
 
-    public double Width(string text, double sizePx, bool bold)
+    public double Width(string text, double sizePx, bool bold) => Width(text, sizePx, bold, rightToLeft: false);
+
+    /// <summary>Breite mit Shaping je Abschnitt (Richtung und Schrift); unabhängig von der Anzeigereihenfolge.</summary>
+    public double Width(string text, double sizePx, bool bold, bool rightToLeft)
     {
         double width = 0;
-        foreach (var (run, typeface) in Runs(text, bold))
-        {
-            using var font = Font(typeface, sizePx);
-            width += font.MeasureText(run);
-        }
+        text ??= string.Empty;
+        foreach (var bidi in BidiText.VisualRuns(text, rightToLeft))
+            foreach (var (run, typeface) in Runs(text.Substring(bidi.Start, bidi.Length), bold))
+                width += Shape(run, typeface, sizePx, bidi.RightToLeft, 0, 0).Width;
         return width;
+    }
+
+    /// <summary>
+    /// Formt einen Abschnitt mit einer Schrift und einer Richtung (HarfBuzz). Die Glyphen kommen in Anzeigereihenfolge
+    /// von links nach rechts zurück, bei rechts nach links mit gespiegelten Zeichen („(“ → „)“).
+    /// </summary>
+    internal SKShaper.Result Shape(string text, SKTypeface typeface, double size, bool rightToLeft, float x, float y)
+    {
+        using var font = Font(typeface, size);
+        using var buffer = new HarfBuzzSharp.Buffer();
+        buffer.AddUtf16(text);
+        buffer.Direction = rightToLeft ? Direction.RightToLeft : Direction.LeftToRight;
+        buffer.GuessSegmentProperties();
+        return ShaperFor(typeface).Shape(buffer, x, y, font);
+    }
+
+    /// <summary>Glyphen einer Zeile in Anzeigereihenfolge (für Tests: verbundene Formen, Spiegelung).</summary>
+    internal uint[] Glyphs(string text, bool rightToLeft, bool bold = false)
+    {
+        var glyphs = new List<uint>();
+        foreach (var bidi in BidiText.VisualRuns(text ?? string.Empty, rightToLeft))
+        {
+            var pieces = Runs(text!.Substring(bidi.Start, bidi.Length), bold);
+            if (bidi.RightToLeft) pieces.Reverse();
+            foreach (var (run, typeface) in pieces)
+                glyphs.AddRange(Shape(run, typeface, 40, bidi.RightToLeft, 0, 0).Codepoints);
+        }
+        return glyphs.ToArray();
+    }
+
+    private SKShaper ShaperFor(SKTypeface typeface)
+    {
+        if (!_shapers.TryGetValue(typeface, out var shaper))
+            _shapers[typeface] = shaper = new SKShaper(typeface);
+        return shaper;
     }
 
     /// <summary>Entfernt Zeichen ohne passende Schrift sowie Steuerzeichen von Emoji-Folgen.</summary>
@@ -185,21 +227,46 @@ public sealed class SkiaSlideRenderer : ISlideTextMeasurer, IDisposable
             var dy = (1 - progress) * layout.RevealOffsetPx;
             var color = new SKColor(line.Color);
             if (progress < 1) color = color.WithAlpha((byte)Math.Round(color.Alpha * progress));
-            DrawText(canvas, line.Text, line.X, line.Baseline + dy, line.Size, line.Bold, color, line.AlignRight);
+            DrawText(canvas, line.Text, line.X, line.Baseline + dy, line.Size, line.Bold, color, line.AlignRight, line.RightToLeft);
         }
     }
 
-    private void DrawText(SKCanvas canvas, string text, double x, double baseline, double size, bool bold, SKColor color, bool alignRight)
+    /// <summary>
+    /// Zeichnet eine Zeile: Abschnitte gleicher Richtung in Anzeigereihenfolge (<see cref="BidiText"/>), darin je Schrift
+    /// geformt; in rechts-nach-links-Abschnitten stehen die Schrift-Abschnitte von rechts nach links.
+    /// </summary>
+    private void DrawText(SKCanvas canvas, string text, double x, double baseline, double size, bool bold, SKColor color,
+        bool alignRight, bool rightToLeft)
     {
-        var runs = Runs(text, bold);
+        text ??= string.Empty;
         if (alignRight)
-            x -= runs.Sum(r => { using var f = Font(r.Typeface, size); return (double)f.MeasureText(r.Run); });
+            x -= Width(text, size, bold, rightToLeft);
         using var paint = new SKPaint { Color = color, IsAntialias = true };
-        foreach (var (run, typeface) in runs)
+        var cursor = (float)x;
+        foreach (var bidi in BidiText.VisualRuns(text, rightToLeft))
         {
-            using var font = Font(typeface, size);
-            canvas.DrawText(run, (float)x, (float)baseline, SKTextAlign.Left, font, paint);
-            x += font.MeasureText(run);
+            var pieces = Runs(text.Substring(bidi.Start, bidi.Length), bold);
+            if (bidi.RightToLeft) pieces.Reverse();
+            foreach (var (run, typeface) in pieces)
+            {
+                var shaped = Shape(run, typeface, size, bidi.RightToLeft, cursor, (float)baseline);
+                if (shaped.Codepoints.Length > 0)
+                {
+                    using var font = Font(typeface, size);
+                    using var builder = new SKTextBlobBuilder();
+                    var buffer = builder.AllocatePositionedRun(font, shaped.Codepoints.Length);
+                    var glyphs = buffer.Glyphs;
+                    var positions = buffer.Positions;
+                    for (var g = 0; g < shaped.Codepoints.Length; g++)
+                    {
+                        glyphs[g] = (ushort)shaped.Codepoints[g];
+                        positions[g] = shaped.Points[g];
+                    }
+                    using var blob = builder.Build();
+                    if (blob != null) canvas.DrawText(blob, 0, 0, paint);
+                }
+                cursor += shaped.Width;
+            }
         }
     }
 
@@ -217,6 +284,8 @@ public sealed class SkiaSlideRenderer : ISlideTextMeasurer, IDisposable
 
     public void Dispose()
     {
+        foreach (var shaper in _shapers.Values) shaper.Dispose();
+        _shapers.Clear();
         foreach (var typeface in _fallbacks.Values.Where(t => t != null).Distinct())
             if (!ReferenceEquals(typeface, _regular) && !ReferenceEquals(typeface, _bold)) typeface!.Dispose();
         _regular.Dispose();
@@ -272,6 +341,10 @@ public static class SlideRasterizerLoader
         using var bitmap = new SKBitmap(2, 2);
         using var canvas = new SKCanvas(bitmap);
         canvas.Clear(SKColors.White);
+        // HarfBuzz (libHarfBuzzSharp) gehört zum MP4-Export dazu: fehlt es, ist MP4 mit Hinweis gesperrt
+        using var shaper = new SKShaper(SKTypeface.Default);
+        using var font = new SKFont(SKTypeface.Default, 12);
+        shaper.Shape("StudyScope", font);
         return (true, null);
     }
 
