@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Window_SetupTitle" xml:space="preserve"><value>Инсталиране на StudyScope</value></data>
+  <data name="Window_UninstallTitle" xml:space="preserve"><value>Деинсталиране на StudyScope</value></data>
+  <data name="Header_Version" xml:space="preserve"><value>Версия {version}</value></data>
+  <data name="Header_Sandbox" xml:space="preserve"><value>Пясъчник</value></data>
+  <data name="Step_Welcome" xml:space="preserve"><value>Добре дошли</value></data>
+  <data name="Step_Folder" xml:space="preserve"><value>Папка</value></data>
+  <data name="Step_Options" xml:space="preserve"><value>Опции</value></data>
+  <data name="Step_Installation" xml:space="preserve"><value>Инсталиране</value></data>
+  <data name="Step_Finished" xml:space="preserve"><value>Готово</value></data>
+  <data name="Step_Label" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Отказ</value></data>
+  <data name="Button_Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Button_Next" xml:space="preserve"><value>Напред</value></data>
+  <data name="Button_Install" xml:space="preserve"><value>Инсталирай</value></data>
+  <data name="Button_Update" xml:space="preserve"><value>Актуализирай</value></data>
+  <data name="Button_Retry" xml:space="preserve"><value>Опитай отново</value></data>
+  <data name="Button_Finish" xml:space="preserve"><value>Готово</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Затвори</value></data>
+  <data name="Button_Uninstall" xml:space="preserve"><value>Деинсталирай</value></data>
+  <data name="Button_Browse" xml:space="preserve"><value>Преглед…</value></data>
+  <data name="Button_ConfirmDelete" xml:space="preserve"><value>Изтрий окончателно</value></data>
+  <data name="Hint_ClickToContinue" xml:space="preserve"><value>Щракнете върху „{button}“, за да продължите.</value></data>
+  <data name="Hint_ClickToStart" xml:space="preserve"><value>Щракнете върху „{button}“, за да започнете.</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Добре дошли</value></data>
+  <data name="Welcome_Lead" xml:space="preserve"><value>Този съветник инсталира &lt;strong&gt;StudyScope {version}&lt;/strong&gt; на вашия компютър – софтуер за учене с чат по вашите документи и флаш карти с помощта на ИИ. От вашите материали StudyScope създава също мисловни карти, презентации, тестове, таблици с данни, доклади, аудио резюмета за слушане и озвучени обяснителни видеа.</value></data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve"><value>Не е включен инсталационен пакет.</value></data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve"><value>Тази инсталационна програма е създадена без програмните файлове на StudyScope (версия за разработчици). Използвайте инсталационната програма, създадена от скрипта за компилиране.</value></data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve"><value>StudyScope {version} вече е инсталиран.</value></data>
+  <data name="Welcome_UpdateText" xml:space="preserve"><value>Инсталационната програма актуализира инсталацията в &lt;code&gt;{folder}&lt;/code&gt; до версия {version}.</value></data>
+  <data name="Welcome_PerUser" xml:space="preserve"><value>Инсталиране само за вашия потребителски акаунт – не са нужни администраторски права</value></data>
+  <data name="Welcome_KeepsData" xml:space="preserve"><value>Вашите профили и настройки се запазват при актуализации</value></data>
+  <data name="Welcome_Uninstall" xml:space="preserve"><value>Деинсталирането е възможно по всяко време чрез инсталационната програма</value></data>
+  <data name="Welcome_Ffmpeg" xml:space="preserve"><value>По избор: с безплатната програма ffmpeg StudyScope експортира видеа в MP4 и аудио в MP3 (не се инсталира заедно със StudyScope)</value></data>
+  <data name="Folder_Title" xml:space="preserve"><value>Папка за инсталиране</value></data>
+  <data name="Folder_LeadUpdate" xml:space="preserve"><value>Актуализацията се записва в папката на съществуващата инсталация.</value></data>
+  <data name="Folder_LeadNew" xml:space="preserve"><value>Изберете къде да се инсталира StudyScope.</value></data>
+  <data name="Folder_Label" xml:space="preserve"><value>Целева папка</value></data>
+  <data name="Folder_UseDefault" xml:space="preserve"><value>Използвай папката по подразбиране ({folder})</value></data>
+  <data name="Folder_DataSeparateTitle" xml:space="preserve"><value>Вашите данни остават отделно.</value></data>
+  <data name="Folder_DataSeparateText" xml:space="preserve"><value>Профилите, списъците с документи и настройките на ИИ се съхраняват в &lt;code&gt;{folder}&lt;/code&gt; и не се променят при инсталиране и актуализации.</value></data>
+  <data name="Folder_PickerTitle" xml:space="preserve"><value>Избор на папка за инсталиране</value></data>
+  <data name="Options_Title" xml:space="preserve"><value>Опции</value></data>
+  <data name="Options_Lead" xml:space="preserve"><value>Изберете кои преки пътища да бъдат създадени.</value></data>
+  <data name="Options_DesktopShortcut" xml:space="preserve"><value>Пряк път на работния плот</value></data>
+  <data name="Options_Summary" xml:space="preserve"><value>Обобщение</value></data>
+  <data name="Options_Action" xml:space="preserve"><value>Действие</value></data>
+  <data name="Options_ActionUpdate" xml:space="preserve"><value>Актуализация от {from} до {to}</value></data>
+  <data name="Options_ActionNew" xml:space="preserve"><value>Нова инсталация на версия {version}</value></data>
+  <data name="Options_UserData" xml:space="preserve"><value>Потребителски данни</value></data>
+  <data name="Options_UserDataKept" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; (запазват се)</value></data>
+  <data name="Progress_TitleInstall" xml:space="preserve"><value>Инсталиране на StudyScope</value></data>
+  <data name="Progress_TitleUpdate" xml:space="preserve"><value>Актуализиране на StudyScope</value></data>
+  <data name="Progress_PleaseWait" xml:space="preserve"><value>Изчакайте, докато всички файлове бъдат копирани.</value></data>
+  <data name="Progress_ErrorTitle" xml:space="preserve"><value>Инсталирането не можа да бъде завършено.</value></data>
+  <data name="Progress_Percent" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Finish_TitleInstall" xml:space="preserve"><value>Инсталирането е завършено</value></data>
+  <data name="Finish_TitleUpdate" xml:space="preserve"><value>Актуализацията е завършена</value></data>
+  <data name="Finish_LeadInstall" xml:space="preserve"><value>StudyScope {version} е инсталиран успешно.</value></data>
+  <data name="Finish_LeadUpdate" xml:space="preserve"><value>StudyScope {version} е актуализиран успешно.</value></data>
+  <data name="Finish_InstalledIn" xml:space="preserve"><value>Инсталиран в</value></data>
+  <data name="Finish_Uninstall" xml:space="preserve"><value>Деинсталиране</value></data>
+  <data name="Finish_UninstallHintWindows" xml:space="preserve"><value>Чрез Настройки → Приложения → Инсталирани приложения → StudyScope</value></data>
+  <data name="Finish_UninstallHintLinux" xml:space="preserve"><value>Чрез записа в менюто (десен бутон → „{action}“) или „bash install.sh --uninstall“</value></data>
+  <data name="Finish_Launch" xml:space="preserve"><value>Стартирай StudyScope сега</value></data>
+  <data name="Uninstall_HeaderVersion" xml:space="preserve"><value>Инсталирана версия {version}</value></data>
+  <data name="Uninstall_NotFoundTitle" xml:space="preserve"><value>Не е намерена инсталация</value></data>
+  <data name="Uninstall_NotFoundText" xml:space="preserve"><value>На този компютър не е намерена инсталация на StudyScope за вашия потребителски акаунт.</value></data>
+  <data name="Uninstall_ConfirmTitle" xml:space="preserve"><value>Да се премахне ли StudyScope?</value></data>
+  <data name="Uninstall_ConfirmLead" xml:space="preserve"><value>Програмните файлове и преките пътища на StudyScope ще бъдат премахнати.</value></data>
+  <data name="Uninstall_Version" xml:space="preserve"><value>Версия</value></data>
+  <data name="Uninstall_DeleteUserData" xml:space="preserve"><value>Изтрий и моите профили и настройки</value></data>
+  <data name="Uninstall_KeepHint" xml:space="preserve"><value>Ако не е отметнато, вашите данни се запазват и ще бъдат отново налични след нова инсталация.</value></data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve"><value>Премахване на StudyScope</value></data>
+  <data name="Uninstall_DoneTitle" xml:space="preserve"><value>StudyScope е премахнат</value></data>
+  <data name="Uninstall_DoneWithData" xml:space="preserve"><value>Програмните файлове, преките пътища и вашите профили и настройки са изтрити.</value></data>
+  <data name="Uninstall_DoneKeptData" xml:space="preserve"><value>Програмните файлове и преките пътища са премахнати. Вашите профили и настройки са запазени.</value></data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve"><value>Да се изтрият ли окончателно профилите и настройките?</value></data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve"><value>Всички профили, списъци с документи, настройки на ИИ и записани API ключове в &lt;code&gt;{folder}&lt;/code&gt; ще бъдат изтрити безвъзвратно.</value></data>
+  <data name="Uninstall_OwnDocumentsKept" xml:space="preserve"><value>Вашите собствени документи (PDF, TXT, CSV) не се засягат.</value></data>
+  <data name="Platform_NotSupported" xml:space="preserve"><value>Инсталационната програма на StudyScope поддържа Windows и Linux.</value></data>
+  <data name="Native_OpenDownloadPage" xml:space="preserve"><value>{message}
+
+Да се отвори ли страницата за изтегляне в браузъра сега?
+{url}</value></data>
+  <data name="Uninstall_KeyringKept" xml:space="preserve"><value>Записът „StudyScope – Schutz gespeicherter API-Schlüssel“ в ключодържателя не можа да бъде премахнат, защото ключодържателят беше заключен или недостъпен. Без изтритите настройки той е безполезен; можете да го изтриете в програмата за управление на ключодържателя на системата.</value></data>
+</root>

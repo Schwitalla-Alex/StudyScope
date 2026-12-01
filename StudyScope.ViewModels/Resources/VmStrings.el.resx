@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Chat" xml:space="preserve"><value>Συνομιλία</value></data>
+  <data name="Tab_Cards" xml:space="preserve"><value>Κάρτες μελέτης</value></data>
+  <data name="Tab_Mindmap" xml:space="preserve"><value>Νοητικός χάρτης</value></data>
+  <data name="Tab_Presentation" xml:space="preserve"><value>Παρουσίαση</value></data>
+  <data name="Tab_Quiz" xml:space="preserve"><value>Κουίζ</value></data>
+  <data name="Tab_Tables" xml:space="preserve"><value>Πίνακας δεδομένων</value></data>
+  <data name="Tab_Audio" xml:space="preserve"><value>Ήχος</value></data>
+  <data name="Tab_Video" xml:space="preserve"><value>Βίντεο</value></data>
+  <data name="Tab_Reports" xml:space="preserve"><value>Αναφορές</value></data>
+  <data name="Menu_SettingsAi" xml:space="preserve"><value>Μοντέλο ΤΝ</value></data>
+  <data name="Menu_SettingsSpeech" xml:space="preserve"><value>Εκφώνηση</value></data>
+  <data name="Menu_SettingsExport" xml:space="preserve"><value>Εξαγωγή</value></data>
+  <data name="Menu_SettingsAppearance" xml:space="preserve"><value>Εμφάνιση</value></data>
+  <data name="Menu_About" xml:space="preserve"><value>Πληροφορίες για το StudyScope</value></data>
+  <data name="Menu_Support" xml:space="preserve"><value>Υποστήριξη του StudyScope ❤</value></data>
+  <data name="Menu_OpenFile" xml:space="preserve"><value>Άνοιγμα αρχείου…</value></data>
+  <data name="Menu_NewProfile" xml:space="preserve"><value>Νέο προφίλ…</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>Ρυθμίσεις</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Βοήθεια</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Έξοδος</value></data>
+  <data name="Layout_ShowSidebarAuto" xml:space="preserve"><value>Εμφάνιση πλαϊνής γραμμής (Ctrl+B) – αποκρύπτεται αυτόματα σε στενό παράθυρο</value></data>
+  <data name="Layout_ShowSidebar" xml:space="preserve"><value>Εμφάνιση πλαϊνής γραμμής (Ctrl+B)</value></data>
+  <data name="Layout_HideSidebar" xml:space="preserve"><value>Απόκρυψη πλαϊνής γραμμής (Ctrl+B)</value></data>
+  <data name="Layout_Badge_Profile" xml:space="preserve"><value>Προφίλ: {profile}</value></data>
+  <data name="Layout_Badge_NoDocuments" xml:space="preserve"><value>Δεν έχουν φορτωθεί έγγραφα</value></data>
+  <data name="Layout_Badge_NoneActive" xml:space="preserve"><value>{total, plural, one {Το μοναδικό έγγραφο δεν είναι ενεργό} other {Κανένα από τα # έγγραφα δεν είναι ενεργό}}</value></data>
+  <data name="Layout_Badge_Active" xml:space="preserve"><value>Ενεργά ({active} από {total}):</value></data>
+  <data name="Layout_Badge_More" xml:space="preserve"><value>… και {count} ακόμη</value></data>
+  <data name="Layout_Badge_ClickToShow" xml:space="preserve"><value>Κάντε κλικ για εμφάνιση</value></data>
+  <data name="Layout_Badge_WebOn" xml:space="preserve"><value>🌐 Αναζήτηση στο web ενεργή στη συνομιλία</value></data>
+  <data name="Docs_LoadingModel" xml:space="preserve"><value>Φόρτωση μοντέλου…</value></data>
+  <data name="Docs_NoAiConfigured" xml:space="preserve"><value>Δεν έχει ρυθμιστεί ΤΝ</value></data>
+  <data name="Docs_ProfileExists" xml:space="preserve"><value>Υπάρχει ήδη προφίλ με το όνομα «{name}». Επιλέξτε το από τη λίστα επάνω ή δώστε άλλο όνομα.</value></data>
+  <data name="Appearance_System" xml:space="preserve"><value>Όπως το σύστημα</value></data>
+  <data name="Appearance_System_Hint" xml:space="preserve"><value>Ακολουθεί τη ρύθμιση των Windows ή του Linux, ακόμη και όταν αλλάζει.</value></data>
+  <data name="Appearance_Light" xml:space="preserve"><value>Ανοιχτό</value></data>
+  <data name="Appearance_Light_Hint" xml:space="preserve"><value>Πάντα ανοιχτόχρωμη εμφάνιση.</value></data>
+  <data name="Appearance_Dark" xml:space="preserve"><value>Σκούρο</value></data>
+  <data name="Appearance_Dark_Hint" xml:space="preserve"><value>Πάντα σκουρόχρωμη εμφάνιση.</value></data>
+  <data name="Appearance_Saved" xml:space="preserve"><value>Η εμφάνιση αποθηκεύτηκε.</value></data>
+  <data name="Export_CheckFailed" xml:space="preserve"><value>⚠️ Ο έλεγχος απέτυχε: {error}</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>✓ Αποθηκεύτηκε. {status}</value></data>
+  <data name="Export_SavedNotFound" xml:space="preserve"><value>Αποθηκεύτηκε – αλλά το ffmpeg δεν βρέθηκε.</value></data>
+  <data name="Common_SaveFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η αποθήκευση: {error}</value></data>
+  <data name="Speech_VoiceFemale" xml:space="preserve"><value>{voice} (γυναικεία)</value></data>
+  <data name="Speech_VoiceMale" xml:space="preserve"><value>{voice} (ανδρική)</value></data>
+  <data name="Speech_KeyFromChat" xml:space="preserve"><value>Χρησιμοποιείται το κλειδί Gemini από τις ρυθμίσεις ΤΝ αυτού του προφίλ. Δεν χρειάζεται ξεχωριστό κλειδί.</value></data>
+  <data name="Speech_NoKey" xml:space="preserve"><value>Δεν υπάρχει ακόμη κλειδί – το Gemini TTS είναι απενεργοποιημένο στην καρτέλα «Ήχος». Μπορείτε να πάρετε δωρεάν κλειδί στο Google AI Studio.</value></data>
+  <data name="Speech_OwnKey" xml:space="preserve"><value>Χρησιμοποιείται αυτό το ξεχωριστό κλειδί (αποθηκευμένο κρυπτογραφημένα στο προφίλ). Η ΤΝ συνομιλίας παραμένει αμετάβλητη.</value></data>
+  <data name="Speech_Saved" xml:space="preserve"><value>✓ Η εκφώνηση αποθηκεύτηκε για το προφίλ «{profile}».</value></data>
+  <data name="Speech_TestFailed" xml:space="preserve"><value>⚠️ Η δοκιμή σύνδεσης απέτυχε: {error}</value></data>
+  <data name="Provider_FakeAi" xml:space="preserve"><value>Εικονική ΤΝ (λειτουργία δοκιμής)</value></data>
+  <data name="Provider_Ollama" xml:space="preserve"><value>Ollama (τοπικά)</value></data>
+  <data name="Provider_LmStudio" xml:space="preserve"><value>LM Studio (τοπικά)</value></data>
+  <data name="Provider_OpenAi" xml:space="preserve"><value>OpenAI (GPT-4)</value></data>
+  <data name="Provider_Gemini" xml:space="preserve"><value>Google Gemini</value></data>
+  <data name="Provider_Mistral" xml:space="preserve"><value>Mistral AI</value></data>
+  <data name="Provider_Custom" xml:space="preserve"><value>Προσαρμοσμένο</value></data>
+  <data name="Provider_Unknown" xml:space="preserve"><value>Άγνωστο</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Έλεγχος σύνδεσης…</value></data>
+  <data name="Settings_ConnectFailed" xml:space="preserve"><value>Σφάλμα: η σύνδεση απέτυχε. Ελέγξτε τις ρυθμίσεις.</value></data>
+  <data name="Settings_ConnectedSaved" xml:space="preserve"><value>Συνδέθηκε και αποθηκεύτηκε.</value></data>
+  <data name="Settings_ConnectFailedDetail" xml:space="preserve"><value>Η σύνδεση απέτυχε: {error}</value></data>
+  <data name="Settings_ModelsFound" xml:space="preserve"><value>{count, plural, one {✓ Συνδέθηκε. Βρέθηκε # μοντέλο.} other {✓ Συνδέθηκε. Βρέθηκαν # μοντέλα.}}</value></data>
+  <data name="Settings_NoModels" xml:space="preserve"><value>⚠️ Δεν βρέθηκαν μοντέλα. Ελέγξτε το κλειδί API ή τη διεύθυνση διακομιστή.</value></data>
+  <data name="Common_WarningDetail" xml:space="preserve"><value>⚠️ {message}</value></data>
+  <data name="Common_ErrorDetail" xml:space="preserve"><value>Σφάλμα: {message}</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>Δεν ελήφθη απάντηση από το γλωσσικό μοντέλο.</value></data>
+  <data name="Chat_Cancelled" xml:space="preserve"><value>Το αίτημα ακυρώθηκε από τον χρήστη.</value></data>
+  <data name="Chat_RequestFailed" xml:space="preserve"><value>Το αίτημα απέτυχε: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Σημείωση: δεν υπάρχει ακόμη ιστορικό συνομιλίας για εξαγωγή.</value></data>
+  <data name="Chat_LogFilePrefix" xml:space="preserve"><value>ΑρχείοΣυνομιλίας</value></data>
+  <data name="Chat_LogSaved" xml:space="preserve"><value>Το αρχείο συνομιλίας αποθηκεύτηκε στο:
+{path}</value></data>
+  <data name="Chat_SaveFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση: {error}</value></data>
+  <data name="Chat_Log_Title" xml:space="preserve"><value>STUDYSCOPE – ΑΡΧΕΙΟ ΣΥΝΟΜΙΛΙΑΣ</value></data>
+  <data name="Chat_Log_Created" xml:space="preserve"><value>Δημιουργία: {date}</value></data>
+  <data name="Chat_Log_Messages" xml:space="preserve"><value>Μηνύματα: {count}</value></data>
+  <data name="Chat_Log_User" xml:space="preserve"><value>ΧΡΗΣΤΗΣ</value></data>
+  <data name="Chat_Log_Assistant" xml:space="preserve"><value>ΒΟΗΘΟΣ (ΤΝ)</value></data>
+  <data name="Chat_Log_System" xml:space="preserve"><value>ΣΥΣΤΗΜΑ</value></data>
+  <data name="Chat_Log_Liked" xml:space="preserve"><value>👍 Χρήσιμο / καλό</value></data>
+  <data name="Chat_Log_Disliked" xml:space="preserve"><value>👎 Μη χρήσιμο / χρειάζεται βελτίωση</value></data>
+  <data name="Chat_Log_Unrated" xml:space="preserve"><value>— Χωρίς αξιολόγηση</value></data>
+  <data name="Chat_Log_Rating" xml:space="preserve"><value>[Αξιολόγηση: {rating}]</value></data>
+  <data name="Chat_Log_Sources" xml:space="preserve"><value>Πηγές:</value></data>
+  <data name="Chat_Web_SkippedMindmap" xml:space="preserve"><value>Χωρίς αναζήτηση στο web, επειδή η ερώτηση προέρχεται από τον νοητικό χάρτη. Για αναζήτηση στο web, πληκτρολογήστε την ερώτηση μόνοι σας.</value></data>
+  <data name="Chat_Web_NoResults" xml:space="preserve"><value>Κανένα αποτέλεσμα web – η απάντηση βασίζεται μόνο στο υλικό σας.</value></data>
+  <data name="Chat_Web_Unavailable" xml:space="preserve"><value>Η αναζήτηση στο web δεν είναι διαθέσιμη: {error} Η απάντηση βασίζεται μόνο στο υλικό σας.</value></data>
+  <data name="Speech_PrivacyHint" xml:space="preserve"><value>Απόρρητο: με το Gemini TTS, το κείμενο του σεναρίου αποστέλλεται στην Google. Στη δωρεάν βαθμίδα, η Google μπορεί να χρησιμοποιεί τα δεδομένα εισόδου για τη βελτίωση των υπηρεσιών της.</value></data>
+  <data name="Common_Regenerate" xml:space="preserve"><value>Αναδημιουργία</value></data>
+  <data name="GenStatus_TipFewerDocuments" xml:space="preserve"><value>Επιλέξτε λιγότερα έγγραφα ταυτόχρονα, ώστε η απάντηση να είναι συντομότερη.</value></data>
+  <data name="GenStatus_TipOtherModel" xml:space="preserve"><value>Επιλέξτε στις Ρυθμίσεις ένα μεγαλύτερο ή διαφορετικό μοντέλο. Τα μικρά τοπικά μοντέλα συχνά κόβουν τις μεγάλες απαντήσεις.</value></data>
+  <data name="GenStatus_TipCheckSettings" xml:space="preserve"><value>Ελέγξτε στις Ρυθμίσεις τη σύνδεση, το μοντέλο και, αν χρειάζεται, το κλειδί API («Αποθήκευση και σύνδεση»).</value></data>
+  <data name="GenStatus_TipRetry" xml:space="preserve"><value>Κάντε ξανά κλικ στο «{button}» – η ΤΝ απαντά κάθε φορά λίγο διαφορετικά.</value></data>
+  <data name="GenStatus_NoContent" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η ανάγνωση κειμένου από τα επιλεγμένα έγγραφα.</value></data>
+  <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>Ελέγξτε αν τα αρχεία υπάρχουν ακόμη και περιέχουν κείμενο (τα σαρωμένα PDF χωρίς αναγνώριση κειμένου περιέχουν μόνο εικόνες).</value></data>
+  <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ Η ΤΝ δεν επέστρεψε απάντηση.</value></data>
+  <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>Για τοπικά μοντέλα: εκτελείται το Ollama ή το LM Studio και έχει φορτωθεί το μοντέλο;</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ Η υπηρεσία ΤΝ ανέφερε σφάλμα, επομένως δεν ήταν δυνατή η δημιουργία {subject, select, mindmap {νοητικού χάρτη} presentation {παρουσίασης} topicList {λίστας θεμάτων} quiz {κουίζ} audioScript {σεναρίου ήχου} dataTable {πίνακα δεδομένων} newRows {νέων γραμμών} report {αναφοράς} videoScript {σεναρίου βίντεο} other {αποτελέσματος}}.</value></data>
+  <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>Μήνυμα της υπηρεσίας: «{message}»</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ Η ΤΝ απάντησε με απλό κείμενο αντί για {subject, select, mindmap {νοητικό χάρτη} presentation {παρουσίαση} topicList {λίστα θεμάτων} quiz {κουίζ} audioScript {σενάριο ήχου} dataTable {πίνακα δεδομένων} newRows {νέες γραμμές} report {αναφορά} videoScript {σενάριο βίντεο} other {το αναμενόμενο αποτέλεσμα}}.</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ Η ΤΝ δεν βρήκε στα έγγραφα θέματα για {subject, select, mindmap {νοητικό χάρτη} presentation {παρουσίαση} topicList {λίστα θεμάτων} quiz {κουίζ} audioScript {σενάριο ήχου} dataTable {πίνακα δεδομένων} newRows {νέες γραμμές} report {αναφορά} videoScript {σενάριο βίντεο} other {αποτέλεσμα}}.</value></data>
+  <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>Χρησιμοποιήστε έγγραφα με περισσότερο συνεχές κείμενο.</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ Η απάντηση της ΤΝ ήταν ελλιπής ή μη έγκυρη, επομένως δεν ήταν δυνατή η δημιουργία {subject, select, mindmap {νοητικού χάρτη} presentation {παρουσίασης} topicList {λίστας θεμάτων} quiz {κουίζ} audioScript {σεναρίου ήχου} dataTable {πίνακα δεδομένων} newRows {νέων γραμμών} report {αναφοράς} videoScript {σεναρίου βίντεο} other {αποτελέσματος}}.</value></data>
+  <data name="Mindmap_Create" xml:space="preserve"><value>Δημιουργία νοητικού χάρτη</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ Δημιουργήθηκε νοητικός χάρτης με {count, plural, one {# θέμα} other {# θέματα}}. Κάντε κλικ σε ένα θέμα για λεπτομέρειες.</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ Δημιουργήθηκε νοητικός χάρτης με {count, plural, one {# θέμα} other {# θέματα}}. Ωστόσο, η απάντηση της ΤΝ ήταν ελλιπής ή μη έγκυρη, οπότε ίσως λείπουν κάποια θέματα.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>Για πλήρη νοητικό χάρτη, κάντε κλικ στο «{button}» – η ΤΝ απαντά κάθε φορά λίγο διαφορετικά.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>Μόνο για πολύ εκτενές υλικό: επιλέξτε λιγότερα έγγραφα, ώστε η απάντηση να είναι συντομότερη.</value></data>
+  <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ Επιλέξτε τουλάχιστον ένα έγγραφο στα αριστερά για να δημιουργήσετε νοητικό χάρτη.</value></data>
+  <data name="Mindmap_Cancelled" xml:space="preserve"><value>Η δημιουργία του νοητικού χάρτη ακυρώθηκε.</value></data>
+  <data name="Mindmap_Error" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η δημιουργία του νοητικού χάρτη: {error}</value></data>
+  <data name="Mindmap_Deleted" xml:space="preserve"><value>✓ Ο νοητικός χάρτης αυτού του προφίλ διαγράφηκε.</value></data>
+  <data name="Mindmap_SourceInfo" xml:space="preserve"><value>Δημιουργήθηκε στις {date}</value></data>
+  <data name="Mindmap_SourceInfoWithSources" xml:space="preserve"><value>Δημιουργήθηκε στις {date} από: {sources}</value></data>
+  <data name="Mindmap_Zoom" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Mindmap_QuestionOverview" xml:space="preserve"><value>Δώσε μου μια επισκόπηση του θέματος «{topic}» βάσει του υλικού μου.</value></data>
+  <data name="Mindmap_QuestionInContext" xml:space="preserve"><value>Εξήγησέ μου το «{topic}» σε σχέση με το «{parent}» βάσει του υλικού μου.</value></data>
+  <data name="Presentation_GenerateAi" xml:space="preserve"><value>Δημιουργία με ΤΝ</value></data>
+  <data name="Presentation_Present" xml:space="preserve"><value>▶ Παρουσίαση</value></data>
+  <data name="Presentation_DefaultFileName" xml:space="preserve"><value>Παρουσίαση</value></data>
+  <data name="Presentation_SourceInfo" xml:space="preserve"><value>{count, plural, one {# διαφάνεια} other {# διαφάνειες}} · δημιουργία στις {date} {origin, select, mindmap {από τον νοητικό χάρτη} other {από την ΤΝ}}</value></data>
+  <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, one {# διαφάνεια} other {# διαφάνειες}} · δημιουργία στις {date} {origin, select, mindmap {από τον νοητικό χάρτη} other {από την ΤΝ}} – πηγές: {sources}</value></data>
+  <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ Επιλέξτε τουλάχιστον ένα έγγραφο στα αριστερά για να δημιουργήσετε παρουσίαση.</value></data>
+  <data name="Presentation_Cancelled" xml:space="preserve"><value>Η δημιουργία της παρουσίασης ακυρώθηκε.</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ Δημιουργήθηκε παρουσίαση με {count, plural, one {# διαφάνεια} other {# διαφάνειες}}. Κάντε κλικ στο «{button}» για να ξεκινήσει η λειτουργία παρουσίασης.</value></data>
+  <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ Δημιουργήθηκε παρουσίαση με {count, plural, one {# διαφάνεια} other {# διαφάνειες}}. Ωστόσο, η απάντηση της ΤΝ ήταν ελλιπής ή μη έγκυρη, οπότε ίσως λείπουν κάποιες διαφάνειες.</value></data>
+  <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>Για πλήρη παρουσίαση, δημιουργήστε την ξανά ή επιλέξτε λιγότερες διαφάνειες ή έγγραφα.</value></data>
+  <data name="Presentation_Error" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η δημιουργία της παρουσίασης: {error}</value></data>
+  <data name="Presentation_NoMindmap" xml:space="preserve"><value>⚠️ Δεν υπάρχει ακόμη νοητικός χάρτης για αυτό το προφίλ.</value></data>
+  <data name="Presentation_NoMindmap_TipCreate" xml:space="preserve"><value>Δημιουργήστε πρώτα νοητικό χάρτη στην καρτέλα «🧠 {tab}».</value></data>
+  <data name="Presentation_NoMindmap_TipAi" xml:space="preserve"><value>Ή κάντε κλικ στο «✨ {button}» για να δημιουργηθεί η παρουσίαση απευθείας από τα έγγραφα.</value></data>
+  <data name="Presentation_FromMindmapDone" xml:space="preserve"><value>✓ Δημιουργήθηκε παρουσίαση με {count, plural, one {# διαφάνεια} other {# διαφάνειες}} από τον νοητικό χάρτη.</value></data>
+  <data name="Presentation_Deleted" xml:space="preserve"><value>✓ Η παρουσίαση αυτού του προφίλ διαγράφηκε.</value></data>
+  <data name="Presentation_PptxExported" xml:space="preserve"><value>✓ Έγινε εξαγωγή σε PowerPoint: {file}</value></data>
+  <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η εξαγωγή σε PowerPoint: {error}</value></data>
+  <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>Είναι το αρχείο ακόμη ανοιχτό στο PowerPoint; Κλείστε το και κάντε ξανά εξαγωγή.</value></data>
+  <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ Νέο θέμα</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ Πρόταση θεμάτων</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>▶ Έναρξη κουίζ</value></data>
+  <data name="Quiz_FormNameMissing" xml:space="preserve"><value>Πληκτρολογήστε ένα όνομα για το θέμα.</value></data>
+  <data name="Quiz_FormNameExists" xml:space="preserve"><value>Υπάρχει ήδη θέμα με το όνομα «{name}».</value></data>
+  <data name="Quiz_FormNoDocuments" xml:space="preserve"><value>Επιλέξτε τουλάχιστον ένα έγγραφο από το οποίο θα προέρχονται οι ερωτήσεις.</value></data>
+  <data name="Quiz_TopicSaved" xml:space="preserve"><value>✓ Το θέμα «{name}» αποθηκεύτηκε.</value></data>
+  <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ Το θέμα «{name}» δημιουργήθηκε. Οι ερωτήσεις θα δημιουργηθούν στο πρώτο κουίζ.</value></data>
+  <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ Το θέμα «{name}» διαγράφηκε.</value></data>
+  <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ Οι ερωτήσεις για το «{name}» απορρίφθηκαν. Στο επόμενο κουίζ θα δημιουργηθούν νέες.</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ Επιλέξτε τουλάχιστον ένα έγγραφο στα αριστερά, ώστε η ΤΝ να μπορεί να προτείνει θέματα.</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 Η ΤΝ διαβάζει τα έγγραφα και αναζητά θέματα…</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>Η αναζήτηση θεμάτων ακυρώθηκε.</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>Η ΤΝ βρήκε μόνο θέματα που υπάρχουν ήδη.</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η αναζήτηση θεμάτων: {error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ {count, plural, one {Προστέθηκε # θέμα και επιλέχθηκε} other {Προστέθηκαν # θέματα και επιλέχθηκαν}} για το επόμενο κουίζ.</value></data>
+  <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ Επιλέξτε τουλάχιστον ένα θέμα για το κουίζ.</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>Δημιουργήστε ένα θέμα με το «{newTopic}» ή αφήστε την ΤΝ να δημιουργήσει θέματα με το «{suggest}».</value></data>
+  <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ Επιλέξτε τουλάχιστον έναν τύπο ερώτησης.</value></data>
+  <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ Η ΤΝ δημιουργεί ερωτήσεις για το «{topic}»… ({done} από {total} νέες ερωτήσεις)</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ Δεν υπάρχουν ερωτήσεις για τα επιλεγμένα θέματα και τύπους ερωτήσεων.</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>Επιλέξτε περισσότερους τύπους ερωτήσεων ή θέματα.</value></data>
+  <data name="Quiz_Partial" xml:space="preserve"><value>Μόνο {count} από {requested} ερωτήσεις δημιουργήθηκαν – το κουίζ ξεκινά με αυτές.</value></data>
+  <data name="Quiz_Partial_Tip" xml:space="preserve"><value>Για περισσότερες ερωτήσεις: προσθέστε κι άλλα έγγραφα στο θέμα ή επιλέξτε μεγαλύτερο μοντέλο.</value></data>
+  <data name="Quiz_RunningNote" xml:space="preserve"><value>Το κουίζ εκτελείται. Σημείωση:</value></data>
+  <data name="Quiz_RepairedNote" xml:space="preserve"><value>Μια απάντηση της ΤΝ ήταν ελλιπής ή μη έγκυρη· κρατήθηκαν μόνο οι πλήρεις ερωτήσεις.</value></data>
+  <data name="Quiz_GenerateCancelled" xml:space="preserve"><value>Η δημιουργία ερωτήσεων ακυρώθηκε. Οι ερωτήσεις που έχουν ήδη δημιουργηθεί παραμένουν στη δεξαμενή ερωτήσεων.</value></data>
+  <data name="Quiz_StartError" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η έναρξη του κουίζ: {error}</value></data>
+  <data name="Quiz_MissingDocuments" xml:space="preserve"><value>Δεν βρέθηκαν (μετακινήθηκαν ή διαγράφηκαν;): {files}. Προσαρμόστε τα έγγραφα του θέματος με το ✏️.</value></data>
+  <data name="Quiz_NoWrongQuestions" xml:space="preserve"><value>Δεν υπάρχουν λάθος απαντημένες ερωτήσεις για επανάληψη.</value></data>
+  <data name="Quiz_HistoryCleared" xml:space="preserve"><value>✓ Το ιστορικό διαγράφηκε.</value></data>
+  <data name="Quiz_Verdict_Excellent" xml:space="preserve"><value>Εξαιρετικά! 🎉</value></data>
+  <data name="Quiz_Verdict_VeryGood" xml:space="preserve"><value>Πολύ καλή δουλειά! 👍</value></data>
+  <data name="Quiz_Verdict_Good" xml:space="preserve"><value>Καλά – με λίγη επανάληψη θα το εμπεδώσετε σύντομα. 💪</value></data>
+  <data name="Quiz_Verdict_KeepGoing" xml:space="preserve"><value>Μπορείτε και καλύτερα – επαναλάβετε τις λάθος ερωτήσεις. 📚</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>Όροι και ορισμοί</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>Σύγκριση</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>Χρονολόγιο</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>Πρόσωπα και συνεισφορές</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>Τύποι και βασικά μεγέθη</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>Προσαρμοσμένες οδηγίες</value></data>
+  <data name="DtTemplate_Terms_Desc" xml:space="preserve"><value>Ειδικοί όροι με σύντομο ορισμό και παράδειγμα.</value></data>
+  <data name="DtTemplate_Comparison_Desc" xml:space="preserve"><value>Θεωρίες, μέθοδοι ή μοντέλα σε σύγκριση βάσει των χαρακτηριστικών τους.</value></data>
+  <data name="DtTemplate_Timeline_Desc" xml:space="preserve"><value>Γεγονότα με ημερομηνία και σημασία σε χρονολογική σειρά.</value></data>
+  <data name="DtTemplate_People_Desc" xml:space="preserve"><value>Πρόσωπα με τις συνεισφορές, τα έργα και την εποχή τους.</value></data>
+  <data name="DtTemplate_Formulas_Desc" xml:space="preserve"><value>Τύποι, βασικά μεγέθη και ποσότητες με σημασία και μονάδα.</value></data>
+  <data name="DtTemplate_Custom_Desc" xml:space="preserve"><value>Περιγράφετε εσείς τι πρέπει να περιέχει ο πίνακας – προαιρετικά με στήλες.</value></data>
+  <data name="DtTemplate_Terms_Columns" xml:space="preserve"><value>Όρος, Ορισμός, Παράδειγμα</value></data>
+  <data name="DtTemplate_Comparison_Columns" xml:space="preserve"><value>Αντικείμενο, Βασική ιδέα, Χαρακτηριστικά, Πλεονεκτήματα, Μειονεκτήματα</value></data>
+  <data name="DtTemplate_Timeline_Columns" xml:space="preserve"><value>Ημερομηνία, Γεγονός, Σημασία</value></data>
+  <data name="DtTemplate_People_Columns" xml:space="preserve"><value>Πρόσωπο, Χρονολογίες ζωής, Συνεισφορά, Έργο / Γνωστό για</value></data>
+  <data name="DtTemplate_Formulas_Columns" xml:space="preserve"><value>Ονομασία, Τύπος / Τιμή, Σημασία, Μονάδα</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>Οδηγός μελέτης</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>Σύνοψη / ενημέρωση</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>Γλωσσάριο</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>Συχνές ερωτήσεις</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>Προσαρμοσμένες οδηγίες</value></data>
+  <data name="ReportTemplate_StudyGuide_Desc" xml:space="preserve"><value>Συνοψίζει βασικές έννοιες με όρους, σημεία για να θυμάστε και ερωτήσεις επανάληψης – ιδανικό για μελέτη.</value></data>
+  <data name="ReportTemplate_Briefing_Desc" xml:space="preserve"><value>Τα βασικά σημεία συνοπτικά για γρήγορη επισκόπηση, με συμπέρασμα.</value></data>
+  <data name="ReportTemplate_Glossary_Desc" xml:space="preserve"><value>Οι σημαντικοί ειδικοί όροι με κατανοητή επεξήγηση, ομαδοποιημένοι ανά θέμα.</value></data>
+  <data name="ReportTemplate_Faq_Desc" xml:space="preserve"><value>Συχνές ερωτήσεις για την ύλη με αναλυτικές απαντήσεις.</value></data>
+  <data name="ReportTemplate_Custom_Desc" xml:space="preserve"><value>Περιγράφετε εσείς τι πρέπει να περιέχει η αναφορά.</value></data>
+  <data name="DataTable_Generate" xml:space="preserve"><value>✨ Δημιουργία πίνακα</value></data>
+  <data name="DataTable_AddMoreRows" xml:space="preserve"><value>✨ Προσθήκη γραμμών</value></data>
+  <data name="DataTable_RowLimitHint" xml:space="preserve"><value>Ο πίνακας έφτασε το μέγιστο των {max} γραμμών. Διαγράψτε γραμμές ή δημιουργήστε νέο πίνακα (π.χ. περιορισμένο σε ένα θέμα).</value></data>
+  <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ Επιλέξτε τουλάχιστον ένα έγγραφο στα αριστερά – από αυτό δημιουργείται ο πίνακας.</value></data>
+  <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ Για το «{custom}», περιγράψτε τι πρέπει να περιέχει ο πίνακας ή καταχωρίστε τις στήλες που θέλετε.</value></data>
+  <data name="DataTable_Cancelled" xml:space="preserve"><value>Η δημιουργία του πίνακα ακυρώθηκε.</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>Πληκτρολογήστε τι να αναζητηθεί στο web – ή καταργήστε την επιλογή «Αναζήτηση και στο web».</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>Η υπηρεσία αναζήτησης άλλαξε. Επιλέξτε ξανά το «Αναζήτηση και στο web» και επιβεβαιώστε τη σημείωση.</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>Η αναζήτηση στο web δεν είναι διαθέσιμη: {error} Χρησιμοποιήθηκε μόνο το υλικό σας.</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>Η αναζήτηση στο web δεν βρήκε αποτελέσματα. Χρησιμοποιήθηκε μόνο το υλικό σας.</value></data>
+  <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, =0 {Καμία γραμμή δεν βασίζεται στο web.} one {# γραμμή βασίζεται στο web.} other {# γραμμές βασίζονται στο web.}}</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>Μόνο αυτό το κείμενο αναζήτησης αποστέλλεται στο {provider} – χωρίς αποσπάσματα, ονόματα αρχείων ή τίτλους.</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>Μόνο αυτό το κείμενο αναζήτησης αποστέλλεται στο Tavily – χωρίς αποσπάσματα, ονόματα αρχείων ή τίτλους. Κοστίζει 1 credit ανά αναφορά.</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, =0 {Η ΤΝ δεν χρησιμοποίησε πληροφορίες από το web.} one {Παρατέθηκε # πηγή από το web.} other {Παρατέθηκαν # πηγές από το web.}}</value></data>
+  <data name="DataTable_WebHintTavily" xml:space="preserve"><value>Μόνο αυτό το κείμενο αναζήτησης αποστέλλεται στο Tavily – χωρίς αποσπάσματα, ονόματα αρχείων ή τίτλους. Κοστίζει 1 credit ανά δημιουργία ή προσθήκη.</value></data>
+  <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ Δημιουργήθηκε πίνακας με {count, plural, one {# γραμμή} other {# γραμμές}}. Ωστόσο, η απάντηση της ΤΝ ήταν ελλιπής, οπότε ίσως λείπουν κάποιες γραμμές.</value></data>
+  <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>Με το «{button}» μπορείτε να συμπληρώσετε τον πίνακα.</value></data>
+  <data name="DataTable_TipTopicShorter" xml:space="preserve"><value>Για πολύ εκτενές υλικό: καταχωρίστε ένα θέμα, ώστε η απάντηση να είναι συντομότερη.</value></data>
+  <data name="DataTable_Created" xml:space="preserve"><value>✓ Δημιουργήθηκε ο πίνακας «{title}» με {rows, plural, one {# γραμμή} other {# γραμμές}} και {columns, plural, one {# στήλη} other {# στήλες}}.</value></data>
+  <data name="DataTable_GenerateFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η δημιουργία του πίνακα: {error}</value></data>
+  <data name="DataTable_SourcesMissing" xml:space="preserve"><value>⚠️ Τα έγγραφα προέλευσης του πίνακα δεν υπάρχουν πλέον. Ενεργοποιήστε έγγραφα στα αριστερά.</value></data>
+  <data name="DataTable_AppendCancelled" xml:space="preserve"><value>Η προσθήκη γραμμών ακυρώθηκε.</value></data>
+  <data name="DataTable_OnlyDuplicates" xml:space="preserve"><value>Η ΤΝ επέστρεψε μόνο γραμμές που υπάρχουν ήδη στον πίνακα ({count}). Ο πίνακας παραμένει αμετάβλητος.</value></data>
+  <data name="DataTable_NoNewRows" xml:space="preserve"><value>Η ΤΝ δεν βρήκε νέες γραμμές. Ο πίνακας παραμένει αμετάβλητος.</value></data>
+  <data name="DataTable_TipRetryOtherExcerpt" xml:space="preserve"><value>Δοκιμάστε ξανά – κάθε εκτέλεση διαβάζει διαφορετικό απόσπασμα των εγγράφων.</value></data>
+  <data name="DataTable_TipMoreDocuments" xml:space="preserve"><value>Ενεργοποιήστε περισσότερα έγγραφα ή δημιουργήστε νέο πίνακα με άλλο θέμα.</value></data>
+  <data name="DataTable_RowsAdded" xml:space="preserve"><value>✓ {count, plural, one {Προστέθηκε # νέα γραμμή} other {Προστέθηκαν # νέες γραμμές}}.</value></data>
+  <data name="DataTable_RowsAddedWithDuplicates" xml:space="preserve"><value>✓ {count, plural, one {Προστέθηκε # νέα γραμμή} other {Προστέθηκαν # νέες γραμμές}} ({duplicates, plural, one {παραλείφθηκε # διπλότυπο} other {παραλείφθηκαν # διπλότυπα}}).</value></data>
+  <data name="DataTable_AppendFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η προσθήκη γραμμών στον πίνακα: {error}</value></data>
+  <data name="DataTable_Deleted" xml:space="preserve"><value>✓ Ο πίνακας «{title}» διαγράφηκε.</value></data>
+  <data name="DataTable_ColumnNameEmpty" xml:space="preserve"><value>Πληκτρολογήστε ένα όνομα στήλης.</value></data>
+  <data name="DataTable_ColumnNameTooLong" xml:space="preserve"><value>Το όνομα της στήλης είναι πολύ μεγάλο (έως {max} χαρακτήρες).</value></data>
+  <data name="DataTable_ColumnNameReserved" xml:space="preserve"><value>Το «{name}» είναι δεσμευμένο για τη στήλη πηγής.</value></data>
+  <data name="DataTable_ColumnNameExists" xml:space="preserve"><value>Υπάρχει ήδη στήλη με το όνομα «{name}».</value></data>
+  <data name="DataTable_MaxColumns" xml:space="preserve"><value>⚠️ Ένας πίνακας μπορεί να έχει έως {max} στήλες.</value></data>
+  <data name="DataTable_LastColumn" xml:space="preserve"><value>⚠️ Η τελευταία στήλη δεν μπορεί να διαγραφεί.</value></data>
+  <data name="DataTable_FormatCsv" xml:space="preserve"><value>CSV για Excel (*.csv)</value></data>
+  <data name="DataTable_FormatExcel" xml:space="preserve"><value>Βιβλίο εργασίας Excel (*.xlsx)</value></data>
+  <data name="DataTable_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="DataTable_Exported" xml:space="preserve"><value>✓ Εξαγωγή ως {format}: {file} – {rows, plural, one {# γραμμή} other {# γραμμές}}</value></data>
+  <data name="DataTable_ExportedFiltered" xml:space="preserve"><value>✓ Εξαγωγή ως {format}: {file} – {rows} από {total, plural, one {# γραμμή} other {# γραμμές}} (φιλτραρισμένα)</value></data>
+  <data name="DataTable_ExportFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η εξαγωγή: {error}</value></data>
+  <data name="DataTable_TipFileOpenExcel" xml:space="preserve"><value>Είναι το αρχείο ακόμη ανοιχτό σε άλλο πρόγραμμα (π.χ. Excel); Κλείστε το και κάντε ξανά εξαγωγή.</value></data>
+  <data name="Report_Generate" xml:space="preserve"><value>✨ Δημιουργία αναφοράς</value></data>
+  <data name="Report_SelectDocument" xml:space="preserve"><value>⚠️ Επιλέξτε τουλάχιστον ένα έγγραφο στα αριστερά – από αυτό δημιουργείται η αναφορά.</value></data>
+  <data name="Report_CustomMissing" xml:space="preserve"><value>⚠️ Για το «{custom}», περιγράψτε τι πρέπει να περιέχει η αναφορά.</value></data>
+  <data name="Report_Cancelled" xml:space="preserve"><value>Η δημιουργία της αναφοράς ακυρώθηκε.</value></data>
+  <data name="Report_CreatedRepaired" xml:space="preserve"><value>✓ Η αναφορά δημιουργήθηκε. Ωστόσο, η απάντηση της ΤΝ ήταν ελλιπής ή μη έγκυρη, οπότε ίσως λείπουν κάποιες ενότητες.</value></data>
+  <data name="Report_TipRegenerate" xml:space="preserve"><value>Δημιουργήστε την ξανά – η ΤΝ απαντά κάθε φορά λίγο διαφορετικά.</value></data>
+  <data name="Report_TipFewerDocuments" xml:space="preserve"><value>Μόνο για πολύ εκτενές υλικό: ενεργοποιήστε λιγότερα έγγραφα, ώστε η απάντηση να είναι συντομότερη.</value></data>
+  <data name="Report_Created" xml:space="preserve"><value>✓ Δημιουργήθηκε η αναφορά «{title}» με {sections, plural, one {# ενότητα} other {# ενότητες}}.</value></data>
+  <data name="Report_GenerateFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η δημιουργία της αναφοράς: {error}</value></data>
+  <data name="Report_Deleted" xml:space="preserve"><value>✓ Η αναφορά «{title}» διαγράφηκε.</value></data>
+  <data name="Report_VideoCount" xml:space="preserve"><value>{count, plural, one {# βίντεο} other {# βίντεο}}</value></data>
+  <data name="Report_AudioNone" xml:space="preserve"><value>χωρίς ήχο (σταθερός ρυθμός)</value></data>
+  <data name="Report_AudioAll" xml:space="preserve"><value>με ήχο ({format})</value></data>
+  <data name="Report_AudioMixed" xml:space="preserve"><value>{withAudio} με ήχο ({format}), {silent} χωρίς ήχο (σταθερός ρυθμός)</value></data>
+  <data name="Report_PlayersEstimate" xml:space="preserve"><value>Αρχείο HTML {size} · {videos} {audio}</value></data>
+  <data name="Report_FormatWord" xml:space="preserve"><value>Έγγραφο Word (*.docx)</value></data>
+  <data name="Report_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Report_FormatText" xml:space="preserve"><value>Αρχείο κειμένου (*.txt)</value></data>
+  <data name="Report_FormatHtml" xml:space="preserve"><value>Διαδραστική ιστοσελίδα (*.html)</value></data>
+  <data name="Report_Exported" xml:space="preserve"><value>✓ Εξαγωγή ως {format}: {file}</value></data>
+  <data name="Report_ExportFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η εξαγωγή: {error}</value></data>
+  <data name="Report_TipFileOpen" xml:space="preserve"><value>Είναι το αρχείο ακόμη ανοιχτό σε άλλο πρόγραμμα; Κλείστε το και κάντε ξανά εξαγωγή.</value></data>
+  <data name="Media_GeminiEstimate" xml:space="preserve"><value>{minutes} ήχου · περ. {size} MB (WAV) · εκτίμηση {usd} δολάρια ΗΠΑ με επί πληρωμή χρήση. Η δωρεάν βαθμίδα του Google AI Studio δεν έχει κόστος (ημερήσια όρια).</value></data>
+  <data name="Media_SettingSaveFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η αποθήκευση της ρύθμισης εκφώνησης: {error}</value></data>
+  <data name="Media_Busy" xml:space="preserve"><value>Περιμένετε να ολοκληρωθεί η τρέχουσα δημιουργία.</value></data>
+  <data name="Media_BusyOperation" xml:space="preserve"><value>Περιμένετε να ολοκληρωθεί η τρέχουσα εργασία.</value></data>
+  <data name="Media_SpeechUnavailable" xml:space="preserve"><value>Η επιλεγμένη επιλογή εκφώνησης δεν είναι διαθέσιμη.</value></data>
+  <data name="Media_PlayerUnavailable" xml:space="preserve"><value>Το πρόγραμμα αναπαραγωγής ήχου δεν είναι διαθέσιμο σε αυτό το περιβάλλον.</value></data>
+  <data name="Media_PlayerLoading" xml:space="preserve"><value>Το πρόγραμμα αναπαραγωγής ήχου φορτώνεται ακόμη…</value></data>
+  <data name="Media_FilePlaybackFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η αναπαραγωγή του αρχείου ήχου: {error}</value></data>
+  <data name="Media_FfmpegSearching" xml:space="preserve"><value>Αναζήτηση ffmpeg…</value></data>
+  <data name="Media_Mp3Unavailable" xml:space="preserve"><value>Η εξαγωγή MP3 δεν είναι διαθέσιμη σε αυτό το περιβάλλον.</value></data>
+  <data name="Media_FfmpegCheckFailed" xml:space="preserve"><value>Δεν ήταν δυνατός ο έλεγχος του ffmpeg: {error}</value></data>
+  <data name="Media_NoHalfFile" xml:space="preserve"><value>Δεν αποθηκεύτηκε μισό αρχείο.</value></data>
+  <data name="Media_FileOpenTip" xml:space="preserve"><value>Είναι το αρχείο ακόμη ανοιχτό σε άλλο πρόγραμμα; Κλείστε το και κάντε ξανά εξαγωγή.</value></data>
+  <data name="Media_ExportFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η εξαγωγή: {error}</value></data>
+  <data name="Media_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Media_FormatText" xml:space="preserve"><value>Αρχείο κειμένου (*.txt)</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>Σύνοψη</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>Συζήτηση podcast</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>Σύντομη ενημέρωση</value></data>
+  <data name="AudioFormat_Summary_Desc" xml:space="preserve"><value>Μια αφηγήτρια συνοψίζει το υλικό με σαφήνεια και συνοχή.</value></data>
+  <data name="AudioFormat_Podcast_Desc" xml:space="preserve"><value>Δύο φωνές: μια παρουσιάστρια κάνει ερωτήσεις, ένας ειδικός εξηγεί – σε χαλαρό διάλογο.</value></data>
+  <data name="AudioFormat_Briefing_Desc" xml:space="preserve"><value>Τα βασικά συνοπτικά: κύρια σημεία και σημεία για να θυμάστε, ιδανικό για επανάληψη.</value></data>
+  <data name="AudioLength_Short" xml:space="preserve"><value>σύντομο (περ. 3 λεπ.)</value></data>
+  <data name="AudioLength_Medium" xml:space="preserve"><value>μεσαίο (περ. 8 λεπ.)</value></data>
+  <data name="AudioLength_Long" xml:space="preserve"><value>μεγάλο (περ. 15 λεπ.)</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>Αφηγήτρια</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>Παρουσιάστρια</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>Ειδικός</value></data>
+  <data name="SpeechProvider_System" xml:space="preserve"><value>Φωνή συστήματος (δωρεάν, εκτός σύνδεσης)</value></data>
+  <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (cloud, αρχείο ήχου)</value></data>
+  <data name="Speech_LocalAiHint" xml:space="preserve"><value>Το σενάριο το γράφει η τοπική σας ΤΝ. Για ανάγνωση χρησιμοποιήστε τη φωνή συστήματος (εκτός σύνδεσης) ή το Gemini TTS (αρχείο ήχου, podcast με δύο φωνές).</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>Με τη φωνή συστήματος δεν είναι δυνατή η εξαγωγή αρχείου – διαβάζει μόνο απευθείας. Για αρχείο ήχου (WAV), επιλέξτε το Gemini TTS.</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>Με τη φωνή συστήματος δεν είναι δυνατή η εξαγωγή αρχείου – διαβάζει μόνο απευθείας. Για αρχείο ήχου (WAV), επιλέξτε τη φωνή εκτός σύνδεσης ή το Gemini TTS.</value></data>
+  <data name="Speech_NotIncluded" xml:space="preserve"><value>Αυτή η επιλογή εκφώνησης δεν περιλαμβάνεται σε αυτήν την έκδοση.</value></data>
+  <data name="Speech_CheckFailed" xml:space="preserve"><value>Ο έλεγχος απέτυχε: {error}</value></data>
+  <data name="Speech_Checking" xml:space="preserve"><value>Η εκφώνηση ελέγχεται ακόμη…</value></data>
+  <data name="Audio_GenerateScript" xml:space="preserve"><value>✨ Δημιουργία σεναρίου</value></data>
+  <data name="Audio_GenerateFile" xml:space="preserve"><value>🎙️ Δημιουργία αρχείου ήχου</value></data>
+  <data name="Audio_NoScript" xml:space="preserve"><value>Δημιουργήστε ή επιλέξτε πρώτα ένα σενάριο.</value></data>
+  <data name="Audio_NoLivePlayback" xml:space="preserve"><value>{provider}: χωρίς άμεση ανάγνωση – δημιουργήστε πρώτα το αρχείο ήχου («{button}») ή επιλέξτε τη φωνή συστήματος.</value></data>
+  <data name="Audio_SegmentCount" xml:space="preserve"><value>{count, plural, one {# τμήμα} other {# τμήματα}}</value></data>
+  <data name="Audio_SegmentPosition" xml:space="preserve"><value>Τμήμα {number} από {total}</value></data>
+  <data name="Audio_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {segments} · αρχείο ήχου</value></data>
+  <data name="Audio_ProgressLive" xml:space="preserve"><value>{segments} · {minutes}</value></data>
+  <data name="Audio_ProgressLiveRemaining" xml:space="preserve"><value>{segments} · απομένουν {minutes}</value></data>
+  <data name="Audio_FilePreparing" xml:space="preserve"><value>Προετοιμασία αρχείου ήχου…</value></data>
+  <data name="Audio_FilePart" xml:space="preserve"><value>Δημιουργία τμήματος {number} από {total}…</value></data>
+  <data name="Audio_FileSaving" xml:space="preserve"><value>Αποθήκευση αρχείου ήχου…</value></data>
+  <data name="Audio_FileCreated" xml:space="preserve"><value>✓ Το αρχείο ήχου δημιουργήθηκε ({duration} λεπ., {size} MB). Αναπαραγωγή με ▶ ή εξαγωγή ως WAV.</value></data>
+  <data name="Audio_FileCancelled" xml:space="preserve"><value>Η δημιουργία του αρχείου ήχου ακυρώθηκε. Δεν αποθηκεύτηκε αρχείο· ένα υπάρχον αρχείο ήχου παραμένει αμετάβλητο.</value></data>
+  <data name="Audio_FileUnchangedTip" xml:space="preserve"><value>Δεν αποθηκεύτηκε μισό αρχείο· ένα υπάρχον αρχείο ήχου παραμένει αμετάβλητο.</value></data>
+  <data name="Audio_FileFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η δημιουργία του αρχείου ήχου: {error}</value></data>
+  <data name="Audio_FileDeleteFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η διαγραφή του αρχείου ήχου (χρησιμοποιείται ακόμη). Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="Audio_FileDeleted" xml:space="preserve"><value>✓ Το αρχείο ήχου διαγράφηκε. Το σενάριο διατηρείται.</value></data>
+  <data name="Audio_FileExported" xml:space="preserve"><value>✓ Έγινε εξαγωγή του αρχείου ήχου: {file}</value></data>
+  <data name="Audio_FileExportFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η εξαγωγή του αρχείου ήχου: {error}</value></data>
+  <data name="Audio_SelectDocument" xml:space="preserve"><value>⚠️ Επιλέξτε τουλάχιστον ένα έγγραφο στα αριστερά – από αυτό δημιουργείται το επεισόδιο ήχου.</value></data>
+  <data name="Audio_ScriptCancelled" xml:space="preserve"><value>Η δημιουργία του σεναρίου ακυρώθηκε.</value></data>
+  <data name="Audio_ScriptInfo" xml:space="preserve"><value>{segments}, {minutes}</value></data>
+  <data name="Audio_ScriptCreatedRepaired" xml:space="preserve"><value>✓ Το σενάριο δημιουργήθηκε ({info}). Ωστόσο, η απάντηση της ΤΝ ήταν ελλιπής – ίσως λείπει το τέλος.</value></data>
+  <data name="Audio_TipEditScript" xml:space="preserve"><value>Μπορείτε να επεξεργαστείτε και να συμπληρώσετε το σενάριο απευθείας.</value></data>
+  <data name="Audio_TipShorter" xml:space="preserve"><value>Για πλήρεις απαντήσεις, επιλέξτε μικρότερη διάρκεια ή καταχωρίστε μια εστίαση.</value></data>
+  <data name="Audio_ScriptCreatedPlain" xml:space="preserve"><value>✓ Το σενάριο δημιουργήθηκε ({info}). Η ΤΝ επέστρεψε απλό κείμενο· χωρίστηκε σε τμήματα.</value></data>
+  <data name="Audio_TipCheckSpeakers" xml:space="preserve"><value>Ελέγξτε τους ομιλητές και τα τμήματα και προσαρμόστε τα αν χρειάζεται.</value></data>
+  <data name="Audio_ScriptCreated" xml:space="preserve"><value>✓ Δημιουργήθηκε το σενάριο «{title}» ({info}).</value></data>
+  <data name="Audio_ScriptFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η δημιουργία του σεναρίου: {error}</value></data>
+  <data name="Audio_Deleted" xml:space="preserve"><value>✓ Το επεισόδιο «{title}» διαγράφηκε.</value></data>
+  <data name="Audio_NewSegmentText" xml:space="preserve"><value>Νέο τμήμα.</value></data>
+  <data name="Audio_SaveFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η αποθήκευση: {error}</value></data>
+  <data name="Audio_ScriptExported" xml:space="preserve"><value>✓ Εξαγωγή σεναρίου ως {format}: {file}</value></data>
+  <data name="Audio_Mp3NeedsFile" xml:space="preserve"><value>Δημιουργήστε πρώτα ένα αρχείο ήχου (Gemini TTS).</value></data>
+  <data name="Audio_Mp3Estimate" xml:space="preserve"><value>περ. {size} MB (MP3, {kbps} kbit/s μονοφωνικό)</value></data>
+  <data name="Audio_Mp3Exported" xml:space="preserve"><value>✓ Έγινε εξαγωγή MP3: {file}</value></data>
+  <data name="Audio_Mp3Cancelled" xml:space="preserve"><value>Η εξαγωγή MP3 ακυρώθηκε. Δεν αποθηκεύτηκε μισό αρχείο.</value></data>
+  <data name="Audio_Mp3Failed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η εξαγωγή MP3: {error}</value></data>
+  <data name="Video_Generate" xml:space="preserve"><value>🎬 Δημιουργία βίντεο</value></data>
+  <data name="Video_GenerateAudio" xml:space="preserve"><value>🎙️ Δημιουργία ήχου</value></data>
+  <data name="Video_AssembleAudio" xml:space="preserve"><value>Συνένωση ήχου</value></data>
+  <data name="Video_SourcesUnknown" xml:space="preserve"><value>Δεν έχει αποθηκευτεί από ποια έγγραφα δημιουργήθηκε η παρουσίαση (παλαιότερη παρουσίαση). Ελέγξτε τις διαφάνειες πριν από τη δημιουργία.</value></data>
+  <data name="Video_SourcesMatch" xml:space="preserve"><value>Δημιουργήθηκε από: {sources}</value></data>
+  <data name="Video_SourcesMismatch" xml:space="preserve"><value>Η παρουσίαση προέρχεται από: {sources}. Επιλεγμένα: {selected}.</value></data>
+  <data name="Video_NoDocumentChecked" xml:space="preserve"><value>κανένα έγγραφο</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ Αυτό το προφίλ δεν έχει ακόμη παρουσίαση. Δημιουργήστε μία στην καρτέλα «Παρουσίαση» ή δημιουργήστε εδώ νέες διαφάνειες.</value></data>
+  <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ Επιλέξτε τουλάχιστον ένα έγγραφο στα αριστερά για να δημιουργήσετε νέες διαφάνειες.</value></data>
+  <data name="Video_BusySlides" xml:space="preserve"><value>Η ΤΝ οργανώνει το περιεχόμενο και γράφει τις διαφάνειες…</value></data>
+  <data name="Video_BusyNarration" xml:space="preserve"><value>Η ΤΝ γράφει τα κείμενα αφήγησης για τις διαφάνειες…</value></data>
+  <data name="Video_SceneCount" xml:space="preserve"><value>{count, plural, one {# σκηνή} other {# σκηνές}}</value></data>
+  <data name="Video_CreatedInfo" xml:space="preserve"><value>{scenes}, {minutes}</value></data>
+  <data name="Video_FilledFromNotes" xml:space="preserve"><value>Για {count, plural, one {# διαφάνεια} other {# διαφάνειες}} η ΤΝ δεν επέστρεψε κείμενο· εκεί χρησιμοποιείται το κείμενο από τις σημειώσεις ομιλητή ή τις κουκκίδες.</value></data>
+  <data name="Video_ResponseIncomplete" xml:space="preserve"><value>Ωστόσο, η απάντηση της ΤΝ ήταν ελλιπής.</value></data>
+  <data name="Video_CreatedWithNote" xml:space="preserve"><value>✓ Δημιουργήθηκε το βίντεο «{title}» ({info}). {note}</value></data>
+  <data name="Video_TipEditNarration" xml:space="preserve"><value>Μπορείτε να επεξεργαστείτε το κείμενο αφήγησης κάθε σκηνής με διπλό κλικ.</value></data>
+  <data name="Video_Created" xml:space="preserve"><value>✓ Δημιουργήθηκε το βίντεο «{title}» ({info}). Αναπαραγωγή με ▶.</value></data>
+  <data name="Video_Cancelled" xml:space="preserve"><value>Η δημιουργία του βίντεο ακυρώθηκε.</value></data>
+  <data name="Video_Failed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η δημιουργία του βίντεο: {error}</value></data>
+  <data name="Video_SlidesRefreshed" xml:space="preserve"><value>✓ Οι διαφάνειες ενημερώθηκαν ({count, plural, one {# διαφάνεια} other {# διαφάνειες}}). Οι νέες διαφάνειες χρησιμοποιούν το κείμενο από τις σημειώσεις ομιλητή· τα υπάρχοντα κείμενα αφήγησης διατηρούνται.</value></data>
+  <data name="Video_Deleted" xml:space="preserve"><value>✓ Το βίντεο «{title}» διαγράφηκε.</value></data>
+  <data name="Video_FormatMarkdown" xml:space="preserve"><value>Αρχείο Markdown (*.md)</value></data>
+  <data name="Video_ScriptExported" xml:space="preserve"><value>✓ Έγινε εξαγωγή των κειμένων αφήγησης: {file}</value></data>
+  <data name="Video_NoVideo" xml:space="preserve"><value>Δημιουργήστε ή επιλέξτε πρώτα ένα βίντεο.</value></data>
+  <data name="Video_AudioOutdated" xml:space="preserve"><value>Τα κείμενα αφήγησης ή οι διαφάνειες άλλαξαν – δημιουργήστε ξανά τον ήχο (υπολογίζονται μόνο οι σκηνές που άλλαξαν) ή επιλέξτε τη φωνή συστήματος.</value></data>
+  <data name="Video_NoLivePlayback" xml:space="preserve"><value>{provider}: χωρίς άμεση ανάγνωση – δημιουργήστε πρώτα τον ήχο («{button}») ή επιλέξτε τη φωνή συστήματος.</value></data>
+  <data name="Video_NoNarration" xml:space="preserve"><value>Καμία σκηνή δεν έχει κείμενο αφήγησης.</value></data>
+  <data name="Video_EstimateScenes" xml:space="preserve"><value>{scenes} · {estimate}</value></data>
+  <data name="Video_ScenesOfTotal" xml:space="preserve"><value>{count} από {total, plural, one {# σκηνή} other {# σκηνές}}</value></data>
+  <data name="Video_AudioAssembling" xml:space="preserve"><value>Συνένωση ήχου…</value></data>
+  <data name="Video_AudioPreparing" xml:space="preserve"><value>Προετοιμασία ήχου…</value></data>
+  <data name="Video_AudioSceneProgress" xml:space="preserve"><value>Δημιουργία σκηνής {number} από {total} (διαφάνεια {slide})…</value></data>
+  <data name="Video_AudioNothingNew" xml:space="preserve"><value>Καμία σκηνή δεν χρειάστηκε νέο υπολογισμό.</value></data>
+  <data name="Video_AudioScenesNew" xml:space="preserve"><value>{count, plural, one {Δημιουργήθηκε ξανά # σκηνή.} other {Δημιουργήθηκαν ξανά # σκηνές.}}</value></data>
+  <data name="Video_AudioDone" xml:space="preserve"><value>✓ Ο ήχος είναι έτοιμος ({duration} λεπ.). {fresh} Αναπαραγωγή με ▶.</value></data>
+  <data name="Video_AudioCancelled" xml:space="preserve"><value>Η δημιουργία ακυρώθηκε. {done} από {total, plural, one {# σκηνή είναι έτοιμη} other {# σκηνές είναι έτοιμες}} και παραμένουν αποθηκευμένες – την επόμενη φορά θα υπολογιστούν μόνο οι υπόλοιπες. Δεν αποθηκεύτηκε μισό αρχείο.</value></data>
+  <data name="Video_AudioPartialTip" xml:space="preserve"><value>{done} από {total, plural, one {# σκηνή είναι έτοιμη} other {# σκηνές είναι έτοιμες}} και παραμένουν αποθηκευμένες· δεν αποθηκεύτηκε μισό αρχείο.</value></data>
+  <data name="Video_AudioFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η δημιουργία του ήχου: {error}</value></data>
+  <data name="Video_AudioUnchangedTip" xml:space="preserve"><value>Δεν αποθηκεύτηκε μισό αρχείο· τα υπάρχοντα αρχεία ήχου παραμένουν αμετάβλητα.</value></data>
+  <data name="Video_AudioDeleteFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η διαγραφή των αρχείων ήχου (χρησιμοποιούνται ακόμη). Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="Video_AudioDeleted" xml:space="preserve"><value>✓ Ο ήχος διαγράφηκε. Τα κείμενα αφήγησης διατηρούνται.</value></data>
+  <data name="Video_SlideCount" xml:space="preserve"><value>{count, plural, one {# διαφάνεια} other {# διαφάνειες}}</value></data>
+  <data name="Video_SlidePosition" xml:space="preserve"><value>Διαφάνεια {number} από {total}</value></data>
+  <data name="Video_Progress" xml:space="preserve"><value>{position} / {duration} · {scene}</value></data>
+  <data name="Video_ProgressApprox" xml:space="preserve"><value>{position} / περ. {duration} · {scene}</value></data>
+  <data name="Video_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {scene} · αρχείο ήχου</value></data>
+  <data name="Video_HtmlEstimateAssemble" xml:space="preserve"><value>{size} · με ήχο ({format}) · ο ήχος συνενώνεται πρώτα δωρεάν</value></data>
+  <data name="Video_HtmlEstimateAudio" xml:space="preserve"><value>{size} · με ήχο ({format})</value></data>
+  <data name="Video_HtmlEstimateSilent" xml:space="preserve"><value>{size} · χωρίς ήχο</value></data>
+  <data name="Video_HtmlBusy" xml:space="preserve"><value>Δημιουργία αρχείου HTML…</value></data>
+  <data name="Video_HtmlMp3Busy" xml:space="preserve"><value>Μετατροπή ήχου σε MP3…</value></data>
+  <data name="Video_HtmlWriting" xml:space="preserve"><value>Εγγραφή αρχείου HTML…</value></data>
+  <data name="Video_HtmlSavedAudio" xml:space="preserve"><value>✓ Το αρχείο HTML αποθηκεύτηκε ({size} MB, με ήχο ως {format}): {file}</value></data>
+  <data name="Video_HtmlSavedSilent" xml:space="preserve"><value>✓ Το αρχείο HTML αποθηκεύτηκε ({size} MB, χωρίς ήχο – οι διαφάνειες προχωρούν με σταθερό ρυθμό): {file}</value></data>
+  <data name="Video_HtmlFailed" xml:space="preserve"><value>⚠️ Δεν ήταν δυνατή η εξαγωγή HTML: {error}</value></data>
+  <data name="Video_Mp4Unavailable" xml:space="preserve"><value>Η εξαγωγή MP4 δεν είναι διαθέσιμη σε αυτό το περιβάλλον.</value></data>
+  <data name="Video_Mp4CheckFailed" xml:space="preserve"><value>Δεν ήταν δυνατός ο έλεγχος των προϋποθέσεων για MP4: {error}</value></data>
+  <data name="Video_Mp4Estimate" xml:space="preserve"><value>{slides} · {duration} λεπ. · αρχείο {size} · διάρκεια εξαγωγής {time} · {audio}</value></data>
+  <data name="Video_Mp4WithAudio" xml:space="preserve"><value>με ήχο (AAC)</value></data>
+  <data name="Video_Mp4Silent" xml:space="preserve"><value>χωρίς ήχο, σταθερός ρυθμός</value></data>
+  <data name="Video_Mp4SavedAudio" xml:space="preserve"><value>✓ Το MP4 αποθηκεύτηκε ({size} MB, με ήχο): {file}</value></data>
+  <data name="Video_Mp4SavedSilent" xml:space="preserve"><value>✓ Το MP4 αποθηκεύτηκε ({size} MB, χωρίς ήχο – οι διαφάνειες προχωρούν με σταθερό ρυθμό): {file}</value></data>
+  <data name="Video_Mp4Busy" xml:space="preserve"><value>Δημιουργία αρχείου MP4…</value></data>
+  <data name="Video_SelectVideo" xml:space="preserve"><value>Επιλέξτε πρώτα ένα βίντεο.</value></data>
+  <data name="Video_AssembleFirst" xml:space="preserve"><value>Χρησιμοποιήστε πρώτα το «{button}».</value></data>
+  <data name="Video_GenerateAudioFirst" xml:space="preserve"><value>Δημιουργήστε πρώτα τον ήχο με το Gemini TTS.</value></data>
+  <data name="Video_Mp3TrackProgress" xml:space="preserve"><value>Μετατροπή κομματιού ήχου ({percent}%)…</value></data>
+  <data name="Video_Mp3TrackSaved" xml:space="preserve"><value>✓ Το κομμάτι ήχου αποθηκεύτηκε ως MP3: {file}</value></data>
+  <data name="Video_Mp3TrackBusy" xml:space="preserve"><value>Αποθήκευση κομματιού ήχου ως MP3…</value></data>
+  <data name="Video_ExportCancelled" xml:space="preserve"><value>Η εξαγωγή ακυρώθηκε. Δεν αποθηκεύτηκε μισό αρχείο· τα προσωρινά αρχεία διαγράφηκαν.</value></data>
+  <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ Το βίντεο της αναφοράς δεν υπάρχει πλέον (διαγράφηκε ή βρίσκεται σε άλλο προφίλ).</value></data>
+  <data name="Speech_Recheck" xml:space="preserve"><value>↻ Επανέλεγχος</value></data>
+  <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>Εγκατάσταση {language, select, de {γερμανικής φωνής} en {αγγλικής φωνής} fr {γαλλικής φωνής} es {ισπανικής φωνής} it {ιταλικής φωνής} pt {πορτογαλικής φωνής} nl {ολλανδικής φωνής} pl {πολωνικής φωνής} sv {σουηδικής φωνής} da {δανικής φωνής} nb {νορβηγικής φωνής} fi {φινλανδικής φωνής} cs {τσεχικής φωνής} sk {σλοβακικής φωνής} hu {ουγγρικής φωνής} ro {ρουμανικής φωνής} el {ελληνικής φωνής} bg {βουλγαρικής φωνής} hr {κροατικής φωνής} sl {σλοβενικής φωνής} uk {ουκρανικής φωνής} ru {ρωσικής φωνής} other {φωνής για τη γλώσσα}} στα Windows: Ρυθμίσεις › Ώρα και γλώσσα › Γλώσσα και περιοχή › {language, select, de {Γερμανικά} en {Αγγλικά} fr {Γαλλικά} es {Ισπανικά} it {Ιταλικά} pt {Πορτογαλικά} nl {Ολλανδικά} pl {Πολωνικά} sv {Σουηδικά} da {Δανικά} nb {Νορβηγικά (Bokmål)} fi {Φινλανδικά} cs {Τσεχικά} sk {Σλοβακικά} hu {Ουγγρικά} ro {Ρουμανικά} el {Ελληνικά} bg {Βουλγαρικά} hr {Κροατικά} sl {Σλοβενικά} uk {Ουκρανικά} ru {Ρωσικά} other {τη γλώσσα}} (αν λείπει, πρώτα «Προσθήκη γλώσσας») › Επιλογές γλώσσας › λήψη στο «Κείμενο σε ομιλία» (εναλλακτικά στα Windows 11: Ώρα και γλώσσα › Ομιλία › Διαχείριση φωνών › Προσθήκη φωνών). Στη συνέχεια, επανεκκινήστε το StudyScope.</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>Στο Linux, το ενσωματωμένο στοιχείο προγράμματος περιήγησης (WebKitGTK) συχνά δεν υποστηρίζει εκφώνηση. Χρησιμοποιήστε αντί γι’ αυτό το Gemini TTS – δημιουργεί ταυτόχρονα και αρχείο ήχου.</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>Στο Linux, το ενσωματωμένο στοιχείο προγράμματος περιήγησης (WebKitGTK) συχνά δεν υποστηρίζει εκφώνηση. Χρησιμοποιήστε αντί γι’ αυτό τη φωνή εκτός σύνδεσης ή το Gemini TTS – δημιουργούν ταυτόχρονα και αρχείο ήχου.</value></data>
+  <data name="Voice_NotSupported" xml:space="preserve"><value>Το σύστημά σας δεν παρέχει εκφώνηση.</value></data>
+  <data name="Voice_UseGemini" xml:space="preserve"><value>Χρησιμοποιήστε το Gemini TTS για να δημιουργήσετε το επεισόδιο ως αρχείο ήχου.</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>Χρησιμοποιήστε τη φωνή εκτός σύνδεσης ή το Gemini TTS για να δημιουργήσετε το επεισόδιο ως αρχείο ήχου.</value></data>
+  <data name="Voice_NoneInstalled" xml:space="preserve"><value>Δεν είναι εγκατεστημένη καμία φωνή.</value></data>
+  <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>Έτοιμο – αλλά δεν βρέθηκε {language, select, de {γερμανική} en {αγγλική} fr {γαλλική} es {ισπανική} it {ιταλική} pt {πορτογαλική} nl {ολλανδική} pl {πολωνική} sv {σουηδική} da {δανική} nb {νορβηγική} fi {φινλανδική} cs {τσεχική} sk {σλοβακική} hu {ουγγρική} ro {ρουμανική} el {ελληνική} bg {βουλγαρική} hr {κροατική} sl {σλοβενική} uk {ουκρανική} ru {ρωσική} other {κατάλληλη}} φωνή· το κείμενο διαβάζεται με φωνή άλλης γλώσσας.</value></data>
+  <data name="Voice_OnlyOnline" xml:space="preserve"><value>Έτοιμο – {count, plural, one {# {language, select, de {γερμανική} en {αγγλική} fr {γαλλική} es {ισπανική} it {ιταλική} pt {πορτογαλική} nl {ολλανδική} pl {πολωνική} sv {σουηδική} da {δανική} nb {νορβηγική} fi {φινλανδική} cs {τσεχική} sk {σλοβακική} hu {ουγγρική} ro {ρουμανική} el {ελληνική} bg {βουλγαρική} hr {κροατική} sl {σλοβενική} uk {ουκρανική} ru {ρωσική} other {κατάλληλη}} online φωνή} other {# {language, select, de {γερμανικές} en {αγγλικές} fr {γαλλικές} es {ισπανικές} it {ιταλικές} pt {πορτογαλικές} nl {ολλανδικές} pl {πολωνικές} sv {σουηδικές} da {δανικές} nb {νορβηγικές} fi {φινλανδικές} cs {τσεχικές} sk {σλοβακικές} hu {ουγγρικές} ro {ρουμανικές} el {ελληνικές} bg {βουλγαρικές} hr {κροατικές} sl {σλοβενικές} uk {ουκρανικές} ru {ρωσικές} other {κατάλληλες}} online φωνές}}. Οι online φωνές στέλνουν το κείμενο στον κατασκευαστή (Microsoft)· δεν είναι εγκατεστημένη καμία {language, select, de {γερμανική} en {αγγλική} fr {γαλλική} es {ισπανική} it {ιταλική} pt {πορτογαλική} nl {ολλανδική} pl {πολωνική} sv {σουηδική} da {δανική} nb {νορβηγική} fi {φινλανδική} cs {τσεχική} sk {σλοβακική} hu {ουγγρική} ro {ρουμανική} el {ελληνική} bg {βουλγαρική} hr {κροατική} sl {σλοβενική} uk {ουκρανική} ru {ρωσική} other {κατάλληλη}} φωνή εκτός σύνδεσης.</value></data>
+  <data name="Voice_Ready" xml:space="preserve"><value>Έτοιμο – {count, plural, one {# {language, select, de {γερμανική} en {αγγλική} fr {γαλλική} es {ισπανική} it {ιταλική} pt {πορτογαλική} nl {ολλανδική} pl {πολωνική} sv {σουηδική} da {δανική} nb {νορβηγική} fi {φινλανδική} cs {τσεχική} sk {σλοβακική} hu {ουγγρική} ro {ρουμανική} el {ελληνική} bg {βουλγαρική} hr {κροατική} sl {σλοβενική} uk {ουκρανική} ru {ρωσική} other {κατάλληλη}} φωνή διαθέσιμη} other {# {language, select, de {γερμανικές} en {αγγλικές} fr {γαλλικές} es {ισπανικές} it {ιταλικές} pt {πορτογαλικές} nl {ολλανδικές} pl {πολωνικές} sv {σουηδικές} da {δανικές} nb {νορβηγικές} fi {φινλανδικές} cs {τσεχικές} sk {σλοβακικές} hu {ουγγρικές} ro {ρουμανικές} el {ελληνικές} bg {βουλγαρικές} hr {κροατικές} sl {σλοβενικές} uk {ουκρανικές} ru {ρωσικές} other {κατάλληλες}} φωνές διαθέσιμες}}.</value></data>
+  <data name="Voice_WindowsMoreVoices" xml:space="preserve"><value>Περισσότερες {language, select, de {γερμανικές φωνές (π.χ. «Stefan»)} en {αγγλικές φωνές (π.χ. «David»)} fr {γαλλικές φωνές} es {ισπανικές φωνές} it {ιταλικές φωνές} pt {πορτογαλικές φωνές} nl {ολλανδικές φωνές} pl {πολωνικές φωνές} sv {σουηδικές φωνές} da {δανικές φωνές} nb {νορβηγικές φωνές} fi {φινλανδικές φωνές} cs {τσεχικές φωνές} sk {σλοβακικές φωνές} hu {ουγγρικές φωνές} ro {ρουμανικές φωνές} el {ελληνικές φωνές} bg {βουλγαρικές φωνές} hr {κροατικές φωνές} sl {σλοβενικές φωνές} uk {ουκρανικές φωνές} ru {ρωσικές φωνές} other {φωνές για τη γλώσσα}} στα Windows: Ρυθμίσεις › Ώρα και γλώσσα › Γλώσσα και περιοχή › {language, select, de {Γερμανικά} en {Αγγλικά} fr {Γαλλικά} es {Ισπανικά} it {Ιταλικά} pt {Πορτογαλικά} nl {Ολλανδικά} pl {Πολωνικά} sv {Σουηδικά} da {Δανικά} nb {Νορβηγικά (Bokmål)} fi {Φινλανδικά} cs {Τσεχικά} sk {Σλοβακικά} hu {Ουγγρικά} ro {Ρουμανικά} el {Ελληνικά} bg {Βουλγαρικά} hr {Κροατικά} sl {Σλοβενικά} uk {Ουκρανικά} ru {Ρωσικά} other {τη γλώσσα}} › Επιλογές γλώσσας › λήψη στο «Κείμενο σε ομιλία». Στη συνέχεια, χρησιμοποιήστε εδώ το «{recheck}» ή επανεκκινήστε το StudyScope.</value></data>
+  <data name="Voice_OnlyOneVoice" xml:space="preserve"><value>Για δύο ομιλητές είναι εγκατεστημένη μόνο μία {language, select, de {γερμανική} en {αγγλική} fr {γαλλική} es {ισπανική} it {ιταλική} pt {πορτογαλική} nl {ολλανδική} pl {πολωνική} sv {σουηδική} da {δανική} nb {νορβηγική} fi {φινλανδική} cs {τσεχική} sk {σλοβακική} hu {ουγγρική} ro {ρουμανική} el {ελληνική} bg {βουλγαρική} hr {κροατική} sl {σλοβενική} uk {ουκρανική} ru {ρωσική} other {κατάλληλη}} φωνή – και οι δύο ακούγονται ίδιες.</value></data>
+  <data name="Voice_NoMatchingGender" xml:space="preserve"><value>Δεν είναι εγκατεστημένη {gender, select, male {ανδρική} other {γυναικεία}} {language, select, de {γερμανική} en {αγγλική} fr {γαλλική} es {ισπανική} it {ιταλική} pt {πορτογαλική} nl {ολλανδική} pl {πολωνική} sv {σουηδική} da {δανική} nb {νορβηγική} fi {φινλανδική} cs {τσεχική} sk {σλοβακική} hu {ουγγρική} ro {ρουμανική} el {ελληνική} bg {βουλγαρική} hr {κροατική} sl {σλοβενική} uk {ουκρανική} ru {ρωσική} other {κατάλληλη}} φωνή για «{role}» – χρησιμοποιείται η «{voice}».</value></data>
+  <data name="Appearance_LanguageSystem" xml:space="preserve"><value>Όπως το σύστημα</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>Προεπιλογή</value></data>
+  <data name="OutputLanguage_FollowUi" xml:space="preserve"><value>Όπως το περιβάλλον</value></data>
+  <data name="OutputLanguage_FollowDocuments" xml:space="preserve"><value>Όπως τα έγγραφα</value></data>
+  <data name="OutputLanguage_Hint" xml:space="preserve"><value>Ισχύει για νέα αποτελέσματα αυτού του προφίλ· στη συνομιλία από την επόμενη ερώτηση. Τα υπάρχοντα αποτελέσματα διατηρούν τη γλώσσα τους, ακόμη και όταν τα συμπληρώνετε.</value></data>
+  <data name="OutputLanguage_DocumentsHint" xml:space="preserve"><value>Προς το παρόν αναγνωρίζονται μόνο αυτές οι γλώσσες: {languages}. Αν η γλώσσα του υλικού σας δεν είναι σαφής, χρησιμοποιείται η γλώσσα του περιβάλλοντος.</value></data>
+  <data name="OutputLanguage_BadgeTooltip" xml:space="preserve"><value>Γλώσσα περιεχομένου: {language}</value></data>
+  <data name="Fallback_Titled" xml:space="preserve"><value>{kind}: {source}</value></data>
+  <data name="Fallback_Documents" xml:space="preserve"><value>Υλικό: {profile}</value></data>
+  <data name="Settings_NumberedLabel" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="OutputLanguage_Saved" xml:space="preserve"><value>✓ Αποθηκεύτηκε</value></data>
+  <data name="OutputLanguage_SaveFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση της γλώσσας: {error}</value></data>
+  <data name="Menu_SettingsWebSearch" xml:space="preserve"><value>Αναζήτηση στο web</value></data>
+  <data name="WebSearch_ProviderNone" xml:space="preserve"><value>Χωρίς υπηρεσία αναζήτησης</value></data>
+  <data name="WebSearch_TestOk" xml:space="preserve"><value>✓ Η σύνδεση με {provider} λειτουργεί ({count, plural, one {# αποτέλεσμα} other {# αποτελέσματα}} για «StudyScope»).</value></data>
+  <data name="WebSearch_TestFailed" xml:space="preserve"><value>Η δοκιμή απέτυχε: {error}</value></data>
+  <data name="WebSearch_Saved" xml:space="preserve"><value>✓ Οι ρυθμίσεις αναζήτησης στο web αποθηκεύτηκαν.</value></data>
+  <data name="WebSearch_KeyMissing" xml:space="preserve"><value>Καταχωρίστε το κλειδί API του Tavily.</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>Καταχωρίστε μια έγκυρη διεύθυνση της παρουσίας SearXNG (http ή https, π.χ. http://localhost:8888).</value></data>
+  <data name="WebSearch_Verifying" xml:space="preserve"><value>Έλεγχος πρόσβασης σε {provider}…</value></data>
+  <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ Η πρόσβαση σε {provider} ελέγχθηκε, οι ρυθμίσεις αποθηκεύτηκαν.</value></data>
+  <data name="WebSearch_Usage" xml:space="preserve"><value>Χρήση αυτόν τον μήνα σύμφωνα με το Tavily: {used} από {limitCount, plural, one {{limit} credit} other {{limit} credits}}. Το Tavily μπορεί να καταμετρά τις νέες αναζητήσεις αργότερα.</value></data>
+  <data name="WebSearch_UsageNoLimit" xml:space="preserve"><value>Χρήση αυτόν τον μήνα σύμφωνα με το Tavily: {usedCount, plural, one {{used} credit} other {{used} credits}}. Το Tavily μπορεί να καταμετρά τις νέες αναζητήσεις αργότερα.</value></data>
+  <data name="WebSearch_CheckUsedCredit" xml:space="preserve"><value>Ο έλεγχος χωρίς αναζήτηση δεν ήταν διαθέσιμος – για τον έλεγχο χρειάστηκε μία αναζήτηση (1 credit).</value></data>
+  <data name="WebSearch_VerifyRejected" xml:space="preserve"><value>Δεν αποθηκεύτηκε: {error}</value></data>
+  <data name="WebSearch_VerifyUnreachable" xml:space="preserve"><value>Δεν ήταν δυνατός ο έλεγχος της πρόσβασης: {error} Μπορείτε παρ’ όλα αυτά να αποθηκεύσετε τις ρυθμίσεις.</value></data>
+  <data name="WebSearch_SavedLimit" xml:space="preserve"><value>Αποθηκεύτηκε – η πρόσβαση είναι έγκυρη, αλλά: {error}</value></data>
+  <data name="WebSearch_SavedUnverified" xml:space="preserve"><value>Αποθηκεύτηκε, αλλά δεν ελέγχθηκε. Η επόμενη αναζήτηση στο web θα δείξει αν λειτουργεί η πρόσβαση.</value></data>
+  <data name="WebSearch_KeyFormatWarning" xml:space="preserve"><value>Τα κλειδιά Tavily συνήθως ξεκινούν με «tvly-». Ελέγξτε αν επικολλήθηκε ολόκληρο το κλειδί.</value></data>
+  <data name="KeyProtection_WindowsAccount" xml:space="preserve"><value>🔒 Το κλειδί αποθηκεύεται κρυπτογραφημένο και συνδεδεμένο με τον λογαριασμό σας στα Windows.</value></data>
+  <data name="KeyProtection_Fallback" xml:space="preserve"><value>Σε αυτό το σύστημα τα κλειδιά αποθηκεύονται μόνο συγκαλυμμένα, χωρίς προστασία από το λειτουργικό σύστημα. Όποιος αντιγράψει τα δεδομένα χρήστη σας μπορεί να τα διαβάσει.</value></data>
+  <data name="KeyProtection_Unreadable" xml:space="preserve"><value>Το αποθηκευμένο κλειδί δεν μπορεί να διαβαστεί εδώ, επειδή αποθηκεύτηκε σε άλλον υπολογιστή ή σε άλλον λογαριασμό χρήστη. Καταχωρίστε το ξανά.</value></data>
+  <data name="KeyProtection_Discard" xml:space="preserve"><value>Κατάργηση αποθηκευμένου κλειδιού</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 Το κλειδί αποθηκεύεται κρυπτογραφημένο· το κλειδί αποκρυπτογράφησης φυλάσσεται στην κλειδοθήκη του λογαριασμού σας στο Linux.</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 Προστατεύεται μέσω της κλειδοθήκης του λογαριασμού σας στο Linux (προς το παρόν κλειδωμένη).</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>Δεν βρέθηκε υπηρεσία κλειδοθήκης (π.χ. GNOME Keyring ή KWallet): τα κλειδιά αποθηκεύονται μόνο συγκαλυμμένα. Όποιος αντιγράψει τα δεδομένα χρήστη σας μπορεί να τα διαβάσει.</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>Δεν έχει ρυθμιστεί προεπιλεγμένη κλειδοθήκη (π.χ. χωρίς σύνδεση στην επιφάνεια εργασίας): τα κλειδιά αποθηκεύονται μόνο συγκαλυμμένα. Όποιος αντιγράψει τα δεδομένα χρήστη σας μπορεί να τα διαβάσει.</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>Το αποθηκευμένο κλειδί βρίσκεται στην κλειδωμένη κλειδοθήκη. Διατηρείται και θα ξεκλειδωθεί όταν αποθηκεύσετε ή δοκιμάσετε τη σύνδεση.</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ Η κλειδοθήκη παρέμεινε κλειδωμένη – το αποθηκευμένο κλειδί δεν είναι διαθέσιμο. Ξεκλειδώστε την όταν σας το ζητήσει το StudyScope.</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 Αναμονή για ξεκλείδωμα της κλειδοθήκης… Επιβεβαιώστε στο παράθυρο της κλειδοθήκης.</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>Φωνή εκτός σύνδεσης (δωρεάν, τοπικά, αρχείο ήχου)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} ήχου · περ. {size} MB (WAV) · δωρεάν, χωρίς Internet</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Πρόγραμμα (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Πρόγραμμα και φωνή «{voice}»</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Φωνή «{voice}»</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>Έγινε λήψη</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Δεν έγινε λήψη</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>γυναικεία</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>ανδρική</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>περ. {size} MB</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>Λήψη: {item}; Περ. {size} MB από {source}. Δεν αποστέλλεται κανένα κείμενο στο δίκτυο – γίνεται μόνο λήψη των αρχείων. Κάθε αρχείο ελέγχεται με βάση το άθροισμα ελέγχου του.</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (έκδοση του StudyScope)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub και Hugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {percent}% από {size} MB</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>{item}: η λήψη και ο έλεγχος ολοκληρώθηκαν.</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>Η λήψη ακυρώθηκε – τα ελλιπή αρχεία καταργήθηκαν.</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>{item}: η κατάργηση ολοκληρώθηκε.</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>{item}: δεν ήταν δυνατή η πλήρης κατάργηση (αρχείο σε χρήση;). Ολοκληρώστε τις δημιουργίες που εκτελούνται και δοκιμάστε ξανά.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>Η φωνή εκτός σύνδεσης (αρχεία ήχου που δημιουργούνται τοπικά και δωρεάν) διατίθεται για Windows και Linux (64 bit, x64). Σε αυτό το σύστημα μπορείτε να χρησιμοποιήσετε τη φωνή συστήματος ή το Gemini TTS.</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>Αυτό το Linux είναι πολύ παλιό για τη φωνή εκτός σύνδεσης (glibc {found}, απαιτείται {required} ή νεότερο). Λειτουργεί σε Ubuntu 22.04, Debian 12, Fedora 35 ή νεότερα – μέχρι τότε μπορείτε να χρησιμοποιείτε τη φωνή συστήματος ή το Gemini TTS.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>Η φωνή εκτός σύνδεσης χρειάζεται τον χρόνο εκτέλεσης Microsoft Visual C++ (x64), ο οποίος λείπει. Το StudyScope δεν τον περιλαμβάνει – εγκαταστήστε τον με το επίσημο πρόγραμμα εγκατάστασης της Microsoft και, στη συνέχεια, ελέγξτε ξανά.</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>Το πρόγραμμα της φωνής εκτός σύνδεσης δεν είναι ακόμη διαθέσιμο για αυτήν την έκδοση του StudyScope.</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>Δεν ήταν δυνατό το άνοιγμα της διεύθυνσης: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>Το πρόγραμμα χρειάζεται μόνο μαζί με τις φωνές· καταργήστε το αν δεν χρησιμοποιείτε πλέον τη φωνή εκτός σύνδεσης.</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>Η λήψη και ο έλεγχος του προγράμματος και της φωνής «{voice}» ολοκληρώθηκαν.</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>Διαθέσιμη ενημέρωση προγράμματος (περ. {size} MB)</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>Ενημέρωση προγράμματος (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>Λήψη: {item}; Περ. {size} MB από {source}. Δεν αποστέλλεται κανένα κείμενο στο δίκτυο – γίνεται μόνο λήψη των αρχείων. Κάθε αρχείο ελέγχεται με βάση το άθροισμα ελέγχου του. Η προηγούμενη έκδοση (Piper {old}) καταργείται μόνο αφού ολοκληρωθεί επιτυχώς η ενημέρωση· οι φωνές σας διατηρούνται.</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>Το πρόγραμμα ενημερώθηκε (Piper {version}) και ελέγχθηκε. Οι φωνές σας διατηρούνται.</value></data>
+  <data name="Menu_ReportTranslation" xml:space="preserve"><value>Αναφορά σφάλματος μετάφρασης</value></data>
+</root>

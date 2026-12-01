@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>Az egyéni MI-szolgáltatás</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider}: nem érkezett válasz időben (időtúllépés). Ellenőrizze az internetkapcsolatot, és próbálja újra.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider}: nem érkezett válasz időben (időtúllépés {seconds} mp után). Próbálja újra, vagy jelöljön be kevesebb dokumentumot.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Nincs érvényes MI-szolgáltató beállítva.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider}: váratlan válasz érkezett. Ellenőrizze a modellt és a kiszolgáló címét a beállításokban.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Nincs mentve API-kulcs a Google Geminihez. Adjon meg egyet a beállításokban.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (felhő, hangfájl)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Adjon meg Gemini API-kulcsot a ⚙️ Beállítások › Felolvasás részen (ingyenesen beszerezhető a Google AI Studióban). A profil csevegő MI-je maradhat a régi.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>kulcs a profil MI-beállításaiból (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>külön felolvasási kulcs</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>nincs kulcs</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Kész – kulcs a profil MI-beállításaiból (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Kész – külön felolvasási kulcs.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Nincs API-kulcs a Gemini TTS-hez.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Nincs API-kulcs a Gemini TTS-hez. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>többnyelvű</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider}: nem érkezett válasz időben (időtúllépés {seconds} mp után). Ellenőrizze az internetkapcsolatot, és próbálja újra.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ A kapcsolat a Gemini TTS-sel sikeres – a modell elérhető: „{model}” ({source}). A teszt nem járt költséggel.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>A forgatókönyv üres – nincs mit felolvasni.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider}: váratlan formátumú hang érkezett. Próbálja újra.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider}: váratlan formátumú hang érkezett ({mime}). Próbálja újra.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider}: nem érkezett válasz időben (időtúllépés {minutes, plural, one {# perc} other {# perc}} után). Próbálja újra; nagyon hosszú szakaszoknál rövidítse a szöveget.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider}: váratlan válasz érkezett. Próbálja újra.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider}: nem érkeztek hangadatok. Lehet, hogy a tartalomszűrő blokkolta a szöveget, vagy a modell nem állít elő beszédet. Próbálja újra, fogalmazza át a szakaszt, vagy ellenőrizze a modell nevét a ⚙️ Beállítások › Felolvasás részen.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>A Gemini API-kulcs el lett utasítva (érvénytelen vagy lejárt). Ellenőrizze a kulcsot a ⚙️ Beállítások › Felolvasás részen vagy az MI-beállításokban – új kulcsot ingyen kaphat a Google AI Studióban.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>A Gemini API-kulcs nem fér hozzá a felolvasáshoz (HTTP {status}). Ellenőrizze a Google AI Studióban, hogy a kulcs aktív-e, és engedélyezve van-e a Gemini API a projektben.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>A modell nem található a Gemininél: „{model}”. Ellenőrizze a modell nevét a ⚙️ Beállítások › Felolvasás részen (alapértelmezett: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Elfogyott a Gemini TTS kvótája, vagy túl sok kérés érkezett (HTTP 429). Az ingyenes csomagnak percenkénti és napi korlátai vannak: várjon egy kicsit (vagy holnapig), és próbálja újra, vagy kapcsolja be a számlázást a Google AI Studióban.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>A Gemini TTS ezzel a kulccsal nem érhető el az Ön régiójában (HTTP 400). Ellenőrizze az elérhetőséget a Google AI Studióban.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>A Gemini elutasította a kérést (HTTP 400). Lehet, hogy a modell nem állít elő beszédet: „{model}” – ellenőrizze a modell nevét a ⚙️ Beállítások › Felolvasás részen (alapértelmezett: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>A Gemini TTS jelenleg túlterhelt vagy nem működik (HTTP {status}). Próbálja újra néhány perc múlva.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>A megadott elérési út nem működik: „{path}” – az automatikusan megtalált ffmpeg lesz használva.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>ffmpeg {version} megtalálva: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>Ebből az ffmpegből hiányzik: {codecs}. Telepítsen teljes buildet – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>Az ffmpeg nem található itt, vagy nem indul el: „{path}” – és máshol sem ezen a számítógépen.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>Az ffmpeg nem található ezen a számítógépen (PATH, WinGet-mappa).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>Az ffmpeg nem található ezen a számítógépen (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>Nem sikerült elindítani az ffmpeget: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>Az ffmpeg hibával leállt (kód: {code}). Részleges fájl nem lett mentve. Ellenőrizze a szabad lemezterületet és az írási engedélyeket a célmappában; a technikai üzenet a részletek között található.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>Ebből az ffmpegből hiányzik az MP3-kódoló (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Ez az ffmpeg nem tud H.264 és AAC kódolású MP4-et írni.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>Linuxon az MP4-exportáláshoz szükség van a fontconfig könyvtárra: „sudo apt install libfontconfig1”, majd indítsa újra a StudyScope alkalmazást.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Telepítse újra a StudyScope alkalmazást (a libSkiaSharp fájl hiányzik vagy sérült).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>A diaképek grafikus könyvtára (SkiaSharp) nem tölthető be: {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>A SkiaSharp le van tiltva (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Kész – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>A videónak nincsenek diái.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Diaképek rajzolása ({done}/{total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Videó kódolása…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Videó kódolása ({percent}%)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Kész.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Hang nélkül: a Gemini-hangfájl elavult (a narráció vagy a diák módosultak). A diák a becsült beszédidő alapján állandó ütemben váltanak ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Hang nélkül: nincs Gemini-hangfájl (a rendszerhang nem rögzíthető). A diák a becsült beszédidő alapján állandó ütemben váltanak ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Hiányzik a dia aktuális hangfájlja ({number}. dia). Hozza létre újra a hangfájlt.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>A videó nem tartalmaz narrációt – nincs mit összefűzni.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Nem támogatott hangformátum: „{mime}”.</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>A WAV-fájl tömörített (formátum: {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>A WAV-adatok nem tartalmaznak hangadat-blokkot.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Nem támogatott bitmélység ({bits} bit).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>A hangrészek formátuma eltér ({rate} Hz/{channels} csatorna, illetve {otherRate} Hz/{otherChannels} csatorna).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>Hiányzik a Tavily API-kulcsa. Adja meg a Beállítások › Webes keresés részen.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>A SearXNG-példány címe érvénytelen. Csak http- és https-címek engedélyezettek, például http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>A SearXNG-példány elutasítja a JSON formátumú kéréseket (HTTP 403). A JSON formátumot engedélyezni kell a példányban (search › formats: json a settings.yml fájlban).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>A SearXNG-példány nem JSON-t adott vissza. Ellenőrizze a címet, és hogy engedélyezve van-e a JSON formátum a példányban.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Kész – a kulcs a zárolt kulcstartóban van, és hanglétrehozáskor oldódik fel.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Offline hang (Piper, helyi, hangfájl)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Kész – hang: {voice}, offline és ingyenes</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Ezen a rendszeren nem érhető el.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Az offline hang Windowson és Linuxon érhető el (64 bites, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Ez a Linux-rendszer túl régi az offline hanghoz (glibc {found}, szükséges: {required} vagy újabb).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Ubuntu 22.04, Debian 12, Fedora 35 vagy újabb rendszeren fut. Addig használhatja a rendszerhangot vagy a Gemini TTS-t.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Az offline hang programja nem futtatható ezen a Linux-rendszeren, mert egy rendszerkönyvtár túl régi ({requirement}). Az offline hanghoz Ubuntu 22.04, Debian 12, Fedora 35 vagy újabb szükséges.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Az offline hang programjából hiányzik egy könyvtár ({library}). Ha rendszerkönyvtár, telepítse a csomagkezelővel; különben távolítsa el a programot a ⚙️ Beállítások › Felolvasás részen, és töltse le újra.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Az offline hang programja nem futtatható. A saját mappája „noexec” beállítással csatolt meghajtón van? Ha nem, távolítsa el a programot a ⚙️ Beállítások › Felolvasás részen, és töltse le újra.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Az offline hang programja nem illik ehhez a rendszerhez. Linux (x64) és glibc szükséges, például Ubuntu, Debian vagy Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>A rendszer leállította az offline hang programját (jelzés: {signal}), például memóriahiány miatt. Zárjon be más programokat, és próbálja újra.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Az offline hang programja nem válaszolt a próbafuttatás során, ezért nem lett beállítva. Próbálja újra.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Hiányzik a Microsoft Visual C++ futtatókörnyezet.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Telepítse a ⚙️ Beállítások › Felolvasás részen a Microsoft hivatalos telepítőjének gombjával, majd ellenőrizze újra.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Még nincs beállítva.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Töltse le egyszer a programot és a hangot a ⚙️ Beállítások › Felolvasás részen (ingyenes; utána internet nélkül is működik).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Nincs offline hang ehhez a nyelvhez: {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Offline hangok jelenleg ezekhez a nyelvekhez érhetők el: {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>A hang még nincs letöltve ehhez a nyelvhez: {language}.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>Az offline hang nem tudta létrehozni a hangfájlt (hibakód: {code}). Ellenőrizze a ⚙️ Beállítások › Felolvasás részen, hogy a program és a hang teljes-e, és szükség esetén töltse le újra őket.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Az offline hang programja nem indítható el. Töltse le újra a ⚙️ Beállítások › Felolvasás részen.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Az offline hang programjához szükség van a Microsoft Visual C++ futtatókörnyezetre. Telepítse a ⚙️ Beállítások › Felolvasás részen, és próbálja újra.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>Az offline hang nem végzett {minutes, plural, one {# perc} other {# perc}} alatt, ezért leállt. Próbálja újra; a nagyon hosszú forgatókönyveket ossza kisebb részekre.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>Az offline hang nem adott vissza hangot ({number}. szakasz). Próbálja újra.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>Az offline hang működik: {voice}, teszt {seconds} mp beszéddel.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>A letöltés sikertelen (HTTP {status}). Ellenőrizze az internetkapcsolatot, és próbálja újra később.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>A letöltési kiszolgáló nem érhető el. Ellenőrizze az internetkapcsolatot, és próbálja újra.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>A letöltött fájl nem egyezik a tárolt ellenőrzőösszeggel, ezért törlődött: „{file}”. Próbálja újra; ha ismét előfordul, kérjük, jelentse.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Az offline hang programcsomagja érvénytelen, ezért nem lett kicsomagolva.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Az offline hang programja még nem érhető el a StudyScope ezen verziójához.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Nem sikerült menteni az offline hang fájljait: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Ez a hang nem szerepel a StudyScope katalógusában.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>Programfrissítés érhető el (kb. {size} MB).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>A StudyScope ezen verziójához a program újabb verziója szükséges. Frissítse egyszer a ⚙️ Beállítások › Felolvasás › Offline hang részen – a hangjai megmaradnak.</value></data>
+</root>

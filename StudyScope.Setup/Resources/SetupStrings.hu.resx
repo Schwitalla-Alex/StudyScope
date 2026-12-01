@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Window_SetupTitle" xml:space="preserve"><value>StudyScope telepítő</value></data>
+  <data name="Window_UninstallTitle" xml:space="preserve"><value>A StudyScope eltávolítása</value></data>
+  <data name="Header_Version" xml:space="preserve"><value>Verzió: {version}</value></data>
+  <data name="Header_Sandbox" xml:space="preserve"><value>Sandbox</value></data>
+  <data name="Step_Welcome" xml:space="preserve"><value>Üdvözlés</value></data>
+  <data name="Step_Folder" xml:space="preserve"><value>Mappa</value></data>
+  <data name="Step_Options" xml:space="preserve"><value>Beállítások</value></data>
+  <data name="Step_Installation" xml:space="preserve"><value>Telepítés</value></data>
+  <data name="Step_Finished" xml:space="preserve"><value>Kész</value></data>
+  <data name="Step_Label" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="Button_Back" xml:space="preserve"><value>Vissza</value></data>
+  <data name="Button_Next" xml:space="preserve"><value>Tovább</value></data>
+  <data name="Button_Install" xml:space="preserve"><value>Telepítés</value></data>
+  <data name="Button_Update" xml:space="preserve"><value>Frissítés</value></data>
+  <data name="Button_Retry" xml:space="preserve"><value>Újra</value></data>
+  <data name="Button_Finish" xml:space="preserve"><value>Befejezés</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Bezárás</value></data>
+  <data name="Button_Uninstall" xml:space="preserve"><value>Eltávolítás</value></data>
+  <data name="Button_Browse" xml:space="preserve"><value>Tallózás…</value></data>
+  <data name="Button_ConfirmDelete" xml:space="preserve"><value>Végleges törlés</value></data>
+  <data name="Hint_ClickToContinue" xml:space="preserve"><value>A folytatáshoz kattintson a következő gombra: „{button}”.</value></data>
+  <data name="Hint_ClickToStart" xml:space="preserve"><value>A kezdéshez kattintson a következő gombra: „{button}”.</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Üdvözöljük</value></data>
+  <data name="Welcome_Lead" xml:space="preserve"><value>Ez a varázsló telepíti a számítógépére a &lt;strong&gt;StudyScope {version}&lt;/strong&gt; programot – a tanulószoftvert, amellyel MI segítségével csevegni lehet a dokumentumokkal, és tanulókártyákkal lehet tanulni. A StudyScope a dokumentumaiból gondolattérképeket, bemutatókat, kvízeket, adattáblákat, jelentéseket, meghallgatható hangos összefoglalókat és narrált magyarázó videókat is készít.</value></data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve"><value>Nincs benne telepítőcsomag.</value></data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve"><value>Ez a telepítő a StudyScope programfájljai nélkül készült (fejlesztői build). Használja a buildszkript által létrehozott telepítőt.</value></data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve"><value>A StudyScope {version} már telepítve van.</value></data>
+  <data name="Welcome_UpdateText" xml:space="preserve"><value>A telepítő frissíti a következő helyen lévő telepítést: &lt;code&gt;{folder}&lt;/code&gt;. Új verzió: {version}.</value></data>
+  <data name="Welcome_PerUser" xml:space="preserve"><value>Csak az Ön felhasználói fiókjára telepít – nincs szükség rendszergazdai jogokra</value></data>
+  <data name="Welcome_KeepsData" xml:space="preserve"><value>A profiljai és beállításai frissítéskor megmaradnak</value></data>
+  <data name="Welcome_Uninstall" xml:space="preserve"><value>Bármikor eltávolítható a telepítővel</value></data>
+  <data name="Welcome_Ffmpeg" xml:space="preserve"><value>Nem kötelező: az ingyenes ffmpeg programmal a StudyScope MP4-be exportálja a videókat és MP3-ba a hangot (nem települ a StudyScope-pal együtt)</value></data>
+  <data name="Folder_Title" xml:space="preserve"><value>Telepítési mappa</value></data>
+  <data name="Folder_LeadUpdate" xml:space="preserve"><value>A frissítés a meglévő telepítés mappájába kerül.</value></data>
+  <data name="Folder_LeadNew" xml:space="preserve"><value>Válassza ki, hová települjön a StudyScope.</value></data>
+  <data name="Folder_Label" xml:space="preserve"><value>Célmappa</value></data>
+  <data name="Folder_UseDefault" xml:space="preserve"><value>Alapértelmezett mappa használata ({folder})</value></data>
+  <data name="Folder_DataSeparateTitle" xml:space="preserve"><value>Az adatai külön maradnak.</value></data>
+  <data name="Folder_DataSeparateText" xml:space="preserve"><value>A profilok, dokumentumlisták és MI-beállítások tárolási helye: &lt;code&gt;{folder}&lt;/code&gt;. A telepítés és a frissítések nem módosítják őket.</value></data>
+  <data name="Folder_PickerTitle" xml:space="preserve"><value>Telepítési mappa kiválasztása</value></data>
+  <data name="Options_Title" xml:space="preserve"><value>Beállítások</value></data>
+  <data name="Options_Lead" xml:space="preserve"><value>Válassza ki, mely parancsikonok jöjjenek létre.</value></data>
+  <data name="Options_DesktopShortcut" xml:space="preserve"><value>Parancsikon az asztalon</value></data>
+  <data name="Options_Summary" xml:space="preserve"><value>Összegzés</value></data>
+  <data name="Options_Action" xml:space="preserve"><value>Művelet</value></data>
+  <data name="Options_ActionUpdate" xml:space="preserve"><value>Frissítés: {from} → {to}</value></data>
+  <data name="Options_ActionNew" xml:space="preserve"><value>Új telepítés, verzió: {version}</value></data>
+  <data name="Options_UserData" xml:space="preserve"><value>Felhasználói adatok</value></data>
+  <data name="Options_UserDataKept" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; (megmarad)</value></data>
+  <data name="Progress_TitleInstall" xml:space="preserve"><value>A StudyScope telepítése</value></data>
+  <data name="Progress_TitleUpdate" xml:space="preserve"><value>A StudyScope frissítése</value></data>
+  <data name="Progress_PleaseWait" xml:space="preserve"><value>Várjon, amíg az összes fájl átmásolódik.</value></data>
+  <data name="Progress_ErrorTitle" xml:space="preserve"><value>A telepítést nem sikerült befejezni.</value></data>
+  <data name="Progress_Percent" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Finish_TitleInstall" xml:space="preserve"><value>A telepítés befejeződött</value></data>
+  <data name="Finish_TitleUpdate" xml:space="preserve"><value>A frissítés befejeződött</value></data>
+  <data name="Finish_LeadInstall" xml:space="preserve"><value>A StudyScope {version} telepítése sikerült.</value></data>
+  <data name="Finish_LeadUpdate" xml:space="preserve"><value>A StudyScope {version} frissítése sikerült.</value></data>
+  <data name="Finish_InstalledIn" xml:space="preserve"><value>Telepítési hely</value></data>
+  <data name="Finish_Uninstall" xml:space="preserve"><value>Eltávolítás</value></data>
+  <data name="Finish_UninstallHintWindows" xml:space="preserve"><value>A Gépház → Alkalmazások → Telepített alkalmazások → StudyScope helyen</value></data>
+  <data name="Finish_UninstallHintLinux" xml:space="preserve"><value>A menübejegyzéssel (jobb gomb → „{action}”) vagy a „bash install.sh --uninstall” paranccsal</value></data>
+  <data name="Finish_Launch" xml:space="preserve"><value>A StudyScope indítása most</value></data>
+  <data name="Uninstall_HeaderVersion" xml:space="preserve"><value>Telepített verzió: {version}</value></data>
+  <data name="Uninstall_NotFoundTitle" xml:space="preserve"><value>Nem található telepítés</value></data>
+  <data name="Uninstall_NotFoundText" xml:space="preserve"><value>Ezen a számítógépen nem található StudyScope-telepítés az Ön felhasználói fiókjához.</value></data>
+  <data name="Uninstall_ConfirmTitle" xml:space="preserve"><value>Eltávolítja a StudyScope programot?</value></data>
+  <data name="Uninstall_ConfirmLead" xml:space="preserve"><value>A StudyScope programfájljai és parancsikonjai törlődnek.</value></data>
+  <data name="Uninstall_Version" xml:space="preserve"><value>Verzió</value></data>
+  <data name="Uninstall_DeleteUserData" xml:space="preserve"><value>A profiljaim és beállításaim törlése is</value></data>
+  <data name="Uninstall_KeepHint" xml:space="preserve"><value>Ha nincs bejelölve, az adatai megmaradnak, és újratelepítés után ismét elérhetők.</value></data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve"><value>A StudyScope eltávolítása</value></data>
+  <data name="Uninstall_DoneTitle" xml:space="preserve"><value>A StudyScope eltávolítva</value></data>
+  <data name="Uninstall_DoneWithData" xml:space="preserve"><value>A programfájlok, a parancsikonok, valamint a profiljai és beállításai törölve.</value></data>
+  <data name="Uninstall_DoneKeptData" xml:space="preserve"><value>A programfájlok és a parancsikonok eltávolítva. A profiljai és beállításai megmaradtak.</value></data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve"><value>Véglegesen törli a profilokat és beállításokat?</value></data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve"><value>A következő helyen lévő összes profil, dokumentumlista, MI-beállítás és mentett API-kulcs véglegesen törlődik: &lt;code&gt;{folder}&lt;/code&gt;.</value></data>
+  <data name="Uninstall_OwnDocumentsKept" xml:space="preserve"><value>A saját dokumentumait (PDF, TXT, CSV) ez nem érinti.</value></data>
+  <data name="Platform_NotSupported" xml:space="preserve"><value>A StudyScope telepítője Windowst és Linuxot támogat.</value></data>
+  <data name="Native_OpenDownloadPage" xml:space="preserve"><value>{message}
+
+Megnyitja most a letöltési oldalt a böngészőben?
+{url}</value></data>
+  <data name="Uninstall_KeyringKept" xml:space="preserve"><value>A „StudyScope – Schutz gespeicherter API-Schlüssel” kulcstartó-bejegyzést nem sikerült eltávolítani, mert a kulcstartó zárolva volt vagy nem volt elérhető. A törölt beállítások nélkül értéktelen; a rendszer kulcstartó-kezelőjében törölheti.</value></data>
+</root>

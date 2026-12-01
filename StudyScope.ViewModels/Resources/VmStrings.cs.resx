@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Chat" xml:space="preserve"><value>Chat a otázky</value></data>
+  <data name="Tab_Cards" xml:space="preserve"><value>Kartičky</value></data>
+  <data name="Tab_Mindmap" xml:space="preserve"><value>Myšlenková mapa</value></data>
+  <data name="Tab_Presentation" xml:space="preserve"><value>Prezentace</value></data>
+  <data name="Tab_Quiz" xml:space="preserve"><value>Kvíz</value></data>
+  <data name="Tab_Tables" xml:space="preserve"><value>Datová tabulka</value></data>
+  <data name="Tab_Audio" xml:space="preserve"><value>Audio</value></data>
+  <data name="Tab_Video" xml:space="preserve"><value>Video</value></data>
+  <data name="Tab_Reports" xml:space="preserve"><value>Zprávy</value></data>
+  <data name="Menu_SettingsAi" xml:space="preserve"><value>Model AI</value></data>
+  <data name="Menu_SettingsSpeech" xml:space="preserve"><value>Převod textu na řeč</value></data>
+  <data name="Menu_SettingsExport" xml:space="preserve"><value>Export</value></data>
+  <data name="Menu_SettingsAppearance" xml:space="preserve"><value>Vzhled</value></data>
+  <data name="Menu_About" xml:space="preserve"><value>O aplikaci StudyScope</value></data>
+  <data name="Menu_Support" xml:space="preserve"><value>Podpořit StudyScope ❤</value></data>
+  <data name="Menu_OpenFile" xml:space="preserve"><value>Otevřít soubor…</value></data>
+  <data name="Menu_NewProfile" xml:space="preserve"><value>Nový profil…</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Nápověda</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Ukončit</value></data>
+  <data name="Layout_ShowSidebarAuto" xml:space="preserve"><value>Zobrazit boční panel (Ctrl+B) – v úzkém okně se skrývá automaticky</value></data>
+  <data name="Layout_ShowSidebar" xml:space="preserve"><value>Zobrazit boční panel (Ctrl+B)</value></data>
+  <data name="Layout_HideSidebar" xml:space="preserve"><value>Skrýt boční panel (Ctrl+B)</value></data>
+  <data name="Layout_Badge_Profile" xml:space="preserve"><value>Profil: {profile}</value></data>
+  <data name="Layout_Badge_NoDocuments" xml:space="preserve"><value>Nejsou načteny žádné dokumenty</value></data>
+  <data name="Layout_Badge_NoneActive" xml:space="preserve"><value>{total, plural, one {Jediný dokument není aktivní} few {Žádný z # dokumentů není aktivní} many {Žádný z # dokumentu není aktivní} other {Žádný z # dokumentů není aktivní}}</value></data>
+  <data name="Layout_Badge_Active" xml:space="preserve"><value>Aktivní ({active} z {total}):</value></data>
+  <data name="Layout_Badge_More" xml:space="preserve"><value>… a další ({count})</value></data>
+  <data name="Layout_Badge_ClickToShow" xml:space="preserve"><value>Kliknutím zobrazíte</value></data>
+  <data name="Layout_Badge_WebOn" xml:space="preserve"><value>🌐 Vyhledávání na webu v chatu zapnuto</value></data>
+  <data name="Docs_LoadingModel" xml:space="preserve"><value>Načítání modelu…</value></data>
+  <data name="Docs_NoAiConfigured" xml:space="preserve"><value>Není nastavena žádná AI</value></data>
+  <data name="Docs_ProfileExists" xml:space="preserve"><value>Profil „{name}“ již existuje. Vyberte ho v seznamu nahoře nebo zvolte jiný název.</value></data>
+  <data name="Appearance_System" xml:space="preserve"><value>Podle systému</value></data>
+  <data name="Appearance_System_Hint" xml:space="preserve"><value>Řídí se nastavením Windows nebo Linuxu, i když se změní.</value></data>
+  <data name="Appearance_Light" xml:space="preserve"><value>Světlý</value></data>
+  <data name="Appearance_Light_Hint" xml:space="preserve"><value>Vždy světlý vzhled.</value></data>
+  <data name="Appearance_Dark" xml:space="preserve"><value>Tmavý</value></data>
+  <data name="Appearance_Dark_Hint" xml:space="preserve"><value>Vždy tmavý vzhled.</value></data>
+  <data name="Appearance_Saved" xml:space="preserve"><value>Vzhled byl uložen.</value></data>
+  <data name="Export_CheckFailed" xml:space="preserve"><value>⚠️ Kontrola se nezdařila: {error}</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>✓ Uloženo. {status}</value></data>
+  <data name="Export_SavedNotFound" xml:space="preserve"><value>Uloženo – ffmpeg ale nebyl nalezen.</value></data>
+  <data name="Common_SaveFailed" xml:space="preserve"><value>⚠️ Uložení se nezdařilo: {error}</value></data>
+  <data name="Speech_VoiceFemale" xml:space="preserve"><value>{voice} (ženský)</value></data>
+  <data name="Speech_VoiceMale" xml:space="preserve"><value>{voice} (mužský)</value></data>
+  <data name="Speech_KeyFromChat" xml:space="preserve"><value>Použije se klíč Gemini z nastavení AI tohoto profilu. Samostatný klíč není potřeba.</value></data>
+  <data name="Speech_NoKey" xml:space="preserve"><value>Zatím žádný klíč – Gemini TTS je na kartě Audio neaktivní. Klíč získáte zdarma v Google AI Studio.</value></data>
+  <data name="Speech_OwnKey" xml:space="preserve"><value>Použije se tento samostatný klíč (uložený v profilu šifrovaně). AI chatu zůstává beze změny.</value></data>
+  <data name="Speech_Saved" xml:space="preserve"><value>✓ Převod textu na řeč byl uložen pro profil „{profile}“.</value></data>
+  <data name="Speech_TestFailed" xml:space="preserve"><value>⚠️ Test připojení se nezdařil: {error}</value></data>
+  <data name="Provider_FakeAi" xml:space="preserve"><value>Simulovaná AI (testovací režim)</value></data>
+  <data name="Provider_Ollama" xml:space="preserve"><value>Ollama (lokálně)</value></data>
+  <data name="Provider_LmStudio" xml:space="preserve"><value>LM Studio (lokálně)</value></data>
+  <data name="Provider_OpenAi" xml:space="preserve"><value>OpenAI (GPT-4)</value></data>
+  <data name="Provider_Gemini" xml:space="preserve"><value>Google Gemini</value></data>
+  <data name="Provider_Mistral" xml:space="preserve"><value>Mistral AI</value></data>
+  <data name="Provider_Custom" xml:space="preserve"><value>Vlastní</value></data>
+  <data name="Provider_Unknown" xml:space="preserve"><value>Neznámý</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Ověřování připojení…</value></data>
+  <data name="Settings_ConnectFailed" xml:space="preserve"><value>Chyba: připojení se nezdařilo. Zkontrolujte nastavení.</value></data>
+  <data name="Settings_ConnectedSaved" xml:space="preserve"><value>Připojeno a uloženo.</value></data>
+  <data name="Settings_ConnectFailedDetail" xml:space="preserve"><value>Připojení se nezdařilo: {error}</value></data>
+  <data name="Settings_ModelsFound" xml:space="preserve"><value>{count, plural, one {✓ Připojeno. Nalezen # model.} few {✓ Připojeno. Nalezeny # modely.} many {✓ Připojeno. Nalezeno # modelu.} other {✓ Připojeno. Nalezeno # modelů.}}</value></data>
+  <data name="Settings_NoModels" xml:space="preserve"><value>⚠️ Nebyly nalezeny žádné modely. Zkontrolujte klíč API nebo adresu URL serveru.</value></data>
+  <data name="Common_WarningDetail" xml:space="preserve"><value>⚠️ {message}</value></data>
+  <data name="Common_ErrorDetail" xml:space="preserve"><value>Chyba: {message}</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>Od jazykového modelu nepřišla žádná odpověď.</value></data>
+  <data name="Chat_Cancelled" xml:space="preserve"><value>Požadavek byl zrušen uživatelem.</value></data>
+  <data name="Chat_RequestFailed" xml:space="preserve"><value>Požadavek se nezdařil: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Poznámka: zatím neexistuje žádná historie konverzace k exportu.</value></data>
+  <data name="Chat_LogFilePrefix" xml:space="preserve"><value>ZaznamChatu</value></data>
+  <data name="Chat_LogSaved" xml:space="preserve"><value>Záznam byl uložen do:
+{path}</value></data>
+  <data name="Chat_SaveFailed" xml:space="preserve"><value>Uložení se nezdařilo: {error}</value></data>
+  <data name="Chat_Log_Title" xml:space="preserve"><value>ZÁZNAM CHATU STUDYSCOPE</value></data>
+  <data name="Chat_Log_Created" xml:space="preserve"><value>Vytvořeno: {date}</value></data>
+  <data name="Chat_Log_Messages" xml:space="preserve"><value>Zprávy: {count}</value></data>
+  <data name="Chat_Log_User" xml:space="preserve"><value>UŽIVATEL</value></data>
+  <data name="Chat_Log_Assistant" xml:space="preserve"><value>ASISTENT (AI)</value></data>
+  <data name="Chat_Log_System" xml:space="preserve"><value>SYSTÉM</value></data>
+  <data name="Chat_Log_Liked" xml:space="preserve"><value>👍 Užitečné / dobré</value></data>
+  <data name="Chat_Log_Disliked" xml:space="preserve"><value>👎 Neužitečné / potřebuje zlepšit</value></data>
+  <data name="Chat_Log_Unrated" xml:space="preserve"><value>— Nehodnoceno</value></data>
+  <data name="Chat_Log_Rating" xml:space="preserve"><value>[Hodnocení: {rating}]</value></data>
+  <data name="Chat_Log_Sources" xml:space="preserve"><value>Zdroje:</value></data>
+  <data name="Chat_Web_SkippedMindmap" xml:space="preserve"><value>Bez vyhledávání na webu, protože otázka pochází z myšlenkové mapy. Chcete-li hledat na internetu, napište otázku sami.</value></data>
+  <data name="Chat_Web_NoResults" xml:space="preserve"><value>Žádné výsledky z webu – odpověď vychází jen z vašich podkladů.</value></data>
+  <data name="Chat_Web_Unavailable" xml:space="preserve"><value>Vyhledávání na webu není k dispozici: {error} Odpověď vychází jen z vašich podkladů.</value></data>
+  <data name="Speech_PrivacyHint" xml:space="preserve"><value>Ochrana soukromí: u Gemini TTS se text scénáře odesílá společnosti Google. V bezplatné úrovni může Google vstupy používat ke zlepšování svých služeb.</value></data>
+  <data name="Common_Regenerate" xml:space="preserve"><value>Vygenerovat znovu</value></data>
+  <data name="GenStatus_TipFewerDocuments" xml:space="preserve"><value>Vyberte najednou méně dokumentů, aby byla odpověď kratší.</value></data>
+  <data name="GenStatus_TipOtherModel" xml:space="preserve"><value>V nastavení zvolte větší nebo jiný model. Malé lokální modely dlouhé odpovědi často nedokončí.</value></data>
+  <data name="GenStatus_TipCheckSettings" xml:space="preserve"><value>V nastavení zkontrolujte připojení, model a případně klíč API („Uložit a připojit“).</value></data>
+  <data name="GenStatus_TipRetry" xml:space="preserve"><value>Klikněte znovu na „{button}“ – AI odpovídá pokaždé trochu jinak.</value></data>
+  <data name="GenStatus_NoContent" xml:space="preserve"><value>⚠️ Z vybraných dokumentů nelze přečíst žádný text.</value></data>
+  <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>Zkontrolujte, zda soubory stále existují a obsahují text (naskenované PDF bez rozpoznání textu obsahují jen obrázky).</value></data>
+  <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ AI nevrátila žádnou odpověď.</value></data>
+  <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>U lokálních modelů: Běží Ollama nebo LM Studio a je model načtený?</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ Služba AI nahlásila chybu, proto se nepodařilo vytvořit {subject, select, mindmap {myšlenkovou mapu} presentation {prezentaci} topicList {seznam témat} quiz {kvíz} audioScript {audio scénář} dataTable {datovou tabulku} newRows {nové řádky} report {zprávu} videoScript {video scénář} other {výsledek}}.</value></data>
+  <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>Zpráva služby: „{message}“</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ AI odpověděla běžným textem místo {subject, select, mindmap {myšlenkové mapy} presentation {prezentace} topicList {seznamu témat} quiz {kvízu} audioScript {audio scénáře} dataTable {datové tabulky} newRows {nových řádků} report {zprávy} videoScript {video scénáře} other {očekávaného výsledku}}.</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ AI v dokumentech nenašla žádná témata pro {subject, select, mindmap {myšlenkovou mapu} presentation {prezentaci} topicList {seznam témat} quiz {kvíz} audioScript {audio scénář} dataTable {datovou tabulku} newRows {nové řádky} report {zprávu} videoScript {video scénář} other {výsledek}}.</value></data>
+  <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>Použijte dokumenty s větším množstvím souvislého textu.</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ Odpověď AI byla neúplná nebo chybná, proto se nepodařilo vytvořit {subject, select, mindmap {myšlenkovou mapu} presentation {prezentaci} topicList {seznam témat} quiz {kvíz} audioScript {audio scénář} dataTable {datovou tabulku} newRows {nové řádky} report {zprávu} videoScript {video scénář} other {výsledek}}.</value></data>
+  <data name="Mindmap_Create" xml:space="preserve"><value>Vygenerovat myšlenkovou mapu</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ Myšlenková mapa s {count, plural, one {# tématem} few {# tématy} many {# tématu} other {# tématy}} byla vytvořena. Kliknutím na téma zobrazíte podrobnosti.</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ Myšlenková mapa s {count, plural, one {# tématem} few {# tématy} many {# tématu} other {# tématy}} byla vytvořena. Odpověď AI však byla neúplná nebo chybná, proto mohou některá témata chybět.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>Pro úplnou myšlenkovou mapu klikněte na „{button}“ – AI odpovídá pokaždé trochu jinak.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>Jen u velmi rozsáhlých podkladů: vyberte méně dokumentů, aby byla odpověď kratší.</value></data>
+  <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ Chcete-li vytvořit myšlenkovou mapu, vyberte vlevo alespoň jeden dokument.</value></data>
+  <data name="Mindmap_Cancelled" xml:space="preserve"><value>Vytváření myšlenkové mapy bylo zrušeno.</value></data>
+  <data name="Mindmap_Error" xml:space="preserve"><value>⚠️ Myšlenkovou mapu nelze vytvořit: {error}</value></data>
+  <data name="Mindmap_Deleted" xml:space="preserve"><value>✓ Myšlenková mapa tohoto profilu byla odstraněna.</value></data>
+  <data name="Mindmap_SourceInfo" xml:space="preserve"><value>Vytvořeno {date}</value></data>
+  <data name="Mindmap_SourceInfoWithSources" xml:space="preserve"><value>Vytvořeno {date} z: {sources}</value></data>
+  <data name="Mindmap_Zoom" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Mindmap_QuestionOverview" xml:space="preserve"><value>Podej mi přehled o tématu „{topic}“ na základě mých podkladů.</value></data>
+  <data name="Mindmap_QuestionInContext" xml:space="preserve"><value>Vysvětli mi „{topic}“ v souvislosti s tématem „{parent}“ na základě mých podkladů.</value></data>
+  <data name="Presentation_GenerateAi" xml:space="preserve"><value>Vygenerovat pomocí AI</value></data>
+  <data name="Presentation_Present" xml:space="preserve"><value>▶ Prezentovat</value></data>
+  <data name="Presentation_DefaultFileName" xml:space="preserve"><value>Prezentace</value></data>
+  <data name="Presentation_SourceInfo" xml:space="preserve"><value>{count, plural, one {# snímek} few {# snímky} many {# snímku} other {# snímků}}, vytvořeno {date} {origin, select, mindmap {z myšlenkové mapy} other {pomocí AI}}</value></data>
+  <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, one {# snímek} few {# snímky} many {# snímku} other {# snímků}}, vytvořeno {date} {origin, select, mindmap {z myšlenkové mapy} other {pomocí AI}} – zdroje: {sources}</value></data>
+  <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ Chcete-li vytvořit prezentaci, vyberte vlevo alespoň jeden dokument.</value></data>
+  <data name="Presentation_Cancelled" xml:space="preserve"><value>Vytváření prezentace bylo zrušeno.</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ Prezentace s {count, plural, one {# snímkem} few {# snímky} many {# snímku} other {# snímky}} byla vytvořena. Tlačítkem „{button}“ spustíte režim prezentace.</value></data>
+  <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ Prezentace s {count, plural, one {# snímkem} few {# snímky} many {# snímku} other {# snímky}} byla vytvořena. Odpověď AI však byla neúplná nebo chybná, proto mohou některé snímky chybět.</value></data>
+  <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>Pro úplnou prezentaci ji vygenerujte znovu nebo zvolte méně snímků či dokumentů.</value></data>
+  <data name="Presentation_Error" xml:space="preserve"><value>⚠️ Prezentaci nelze vytvořit: {error}</value></data>
+  <data name="Presentation_NoMindmap" xml:space="preserve"><value>⚠️ Pro tento profil zatím neexistuje žádná myšlenková mapa.</value></data>
+  <data name="Presentation_NoMindmap_TipCreate" xml:space="preserve"><value>Nejprve vytvořte myšlenkovou mapu na kartě „🧠 {tab}“.</value></data>
+  <data name="Presentation_NoMindmap_TipAi" xml:space="preserve"><value>Nebo nechte prezentaci vygenerovat přímo z dokumentů tlačítkem „✨ {button}“.</value></data>
+  <data name="Presentation_FromMindmapDone" xml:space="preserve"><value>✓ Z myšlenkové mapy byla vytvořena prezentace s {count, plural, one {# snímkem} few {# snímky} many {# snímku} other {# snímky}}.</value></data>
+  <data name="Presentation_Deleted" xml:space="preserve"><value>✓ Prezentace tohoto profilu byla odstraněna.</value></data>
+  <data name="Presentation_PptxExported" xml:space="preserve"><value>✓ Exportováno do PowerPointu: {file}</value></data>
+  <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ Export do PowerPointu se nezdařil: {error}</value></data>
+  <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>Je soubor stále otevřený v PowerPointu? Zavřete ho a exportujte znovu.</value></data>
+  <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ Nové téma</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ Navrhnout témata</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>▶ Spustit kvíz</value></data>
+  <data name="Quiz_FormNameMissing" xml:space="preserve"><value>Zadejte název tématu.</value></data>
+  <data name="Quiz_FormNameExists" xml:space="preserve"><value>Téma s názvem „{name}“ již existuje.</value></data>
+  <data name="Quiz_FormNoDocuments" xml:space="preserve"><value>Vyberte alespoň jeden dokument, ze kterého mají otázky pocházet.</value></data>
+  <data name="Quiz_TopicSaved" xml:space="preserve"><value>✓ Téma „{name}“ bylo uloženo.</value></data>
+  <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ Téma „{name}“ bylo vytvořeno. Otázky se vygenerují při prvním kvízu.</value></data>
+  <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ Téma „{name}“ bylo odstraněno.</value></data>
+  <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ Otázky k tématu „{name}“ byly zahozeny. Při příštím kvízu se vygenerují nové.</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ Vyberte vlevo alespoň jeden dokument, aby AI mohla navrhnout témata.</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 AI čte dokumenty a hledá témata…</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>Hledání témat bylo zrušeno.</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>AI našla jen témata, která už existují.</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ Hledání témat se nezdařilo: {error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>{count, plural, one {✓ # téma bylo přidáno a vybráno pro příští kvíz.} few {✓ # témata byla přidána a vybrána pro příští kvíz.} many {✓ # tématu bylo přidáno a vybráno pro příští kvíz.} other {✓ # témat bylo přidáno a vybráno pro příští kvíz.}}</value></data>
+  <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ Vyberte pro kvíz alespoň jedno téma.</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>Vytvořte téma tlačítkem „{newTopic}“ nebo nechte AI nějaká navrhnout tlačítkem „{suggest}“.</value></data>
+  <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ Vyberte alespoň jeden typ otázky.</value></data>
+  <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ AI generuje otázky k tématu „{topic}“… (nové otázky: {done} z {total})</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ Pro vybraná témata a typy otázek nejsou k dispozici žádné otázky.</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>Vyberte další typy otázek nebo témata.</value></data>
+  <data name="Quiz_Partial" xml:space="preserve"><value>Podařilo se vygenerovat jen {count} z {requested} otázek – kvíz začne s nimi.</value></data>
+  <data name="Quiz_Partial_Tip" xml:space="preserve"><value>Pro více otázek: přidejte k tématu další dokumenty nebo zvolte větší model.</value></data>
+  <data name="Quiz_RunningNote" xml:space="preserve"><value>Kvíz běží. Poznámka:</value></data>
+  <data name="Quiz_RepairedNote" xml:space="preserve"><value>Jedna odpověď AI byla neúplná nebo chybná; převzaty byly jen úplné otázky.</value></data>
+  <data name="Quiz_GenerateCancelled" xml:space="preserve"><value>Generování otázek bylo zrušeno. Již vygenerované otázky zůstávají v sadě otázek.</value></data>
+  <data name="Quiz_StartError" xml:space="preserve"><value>⚠️ Kvíz nelze spustit: {error}</value></data>
+  <data name="Quiz_MissingDocuments" xml:space="preserve"><value>Nenalezeno (přesunuto nebo odstraněno?): {files}. Upravte dokumenty tématu pomocí ✏️.</value></data>
+  <data name="Quiz_NoWrongQuestions" xml:space="preserve"><value>Nejsou žádné chybně zodpovězené otázky k opakování.</value></data>
+  <data name="Quiz_HistoryCleared" xml:space="preserve"><value>✓ Historie byla odstraněna.</value></data>
+  <data name="Quiz_Verdict_Excellent" xml:space="preserve"><value>Vynikající! 🎉</value></data>
+  <data name="Quiz_Verdict_VeryGood" xml:space="preserve"><value>Velmi dobrá práce! 👍</value></data>
+  <data name="Quiz_Verdict_Good" xml:space="preserve"><value>Dobře – s trochou opakování to brzy půjde samo. 💪</value></data>
+  <data name="Quiz_Verdict_KeepGoing" xml:space="preserve"><value>Ještě je co zlepšovat – zopakujte si chybné otázky. 📚</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>Pojmy a definice</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>Srovnání</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>Časová osa</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>Osobnosti a jejich přínos</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>Vzorce a ukazatele</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>Vlastní pokyny</value></data>
+  <data name="DtTemplate_Terms_Desc" xml:space="preserve"><value>Odborné pojmy s krátkou definicí a příkladem.</value></data>
+  <data name="DtTemplate_Comparison_Desc" xml:space="preserve"><value>Teorie, postupy nebo modely porovnané podle jejich vlastností.</value></data>
+  <data name="DtTemplate_Timeline_Desc" xml:space="preserve"><value>Události s datem a významem v chronologickém pořadí.</value></data>
+  <data name="DtTemplate_People_Desc" xml:space="preserve"><value>Osobnosti s jejich přínosem, díly a dobou.</value></data>
+  <data name="DtTemplate_Formulas_Desc" xml:space="preserve"><value>Vzorce, ukazatele a veličiny s významem a jednotkou.</value></data>
+  <data name="DtTemplate_Custom_Desc" xml:space="preserve"><value>Sami popíšete, co má tabulka obsahovat – volitelně i se sloupci.</value></data>
+  <data name="DtTemplate_Terms_Columns" xml:space="preserve"><value>Pojem, Definice, Příklad</value></data>
+  <data name="DtTemplate_Comparison_Columns" xml:space="preserve"><value>Předmět, Hlavní myšlenka, Vlastnosti, Výhody, Nevýhody</value></data>
+  <data name="DtTemplate_Timeline_Columns" xml:space="preserve"><value>Datum, Událost, Význam</value></data>
+  <data name="DtTemplate_People_Columns" xml:space="preserve"><value>Osobnost, Životní data, Přínos, Dílo / Známá díky</value></data>
+  <data name="DtTemplate_Formulas_Columns" xml:space="preserve"><value>Název, Vzorec / Hodnota, Význam, Jednotka</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>Studijní přehled</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>Shrnutí / brífink</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>Glosář</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>Časté dotazy</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>Vlastní pokyny</value></data>
+  <data name="ReportTemplate_StudyGuide_Desc" xml:space="preserve"><value>Shrnuje klíčové koncepty s pojmy, větami k zapamatování a opakovacími otázkami – ideální k učení.</value></data>
+  <data name="ReportTemplate_Briefing_Desc" xml:space="preserve"><value>Hlavní body stručně pro rychlý přehled, se závěrem.</value></data>
+  <data name="ReportTemplate_Glossary_Desc" xml:space="preserve"><value>Důležité odborné pojmy se srozumitelným vysvětlením, seskupené podle témat.</value></data>
+  <data name="ReportTemplate_Faq_Desc" xml:space="preserve"><value>Časté otázky k učivu s podrobnými odpověďmi.</value></data>
+  <data name="ReportTemplate_Custom_Desc" xml:space="preserve"><value>Sami popíšete, co má zpráva obsahovat.</value></data>
+  <data name="DataTable_Generate" xml:space="preserve"><value>✨ Vygenerovat tabulku</value></data>
+  <data name="DataTable_AddMoreRows" xml:space="preserve"><value>✨ Doplnit další řádky</value></data>
+  <data name="DataTable_RowLimitHint" xml:space="preserve"><value>Tabulka dosáhla maximálního počtu {max} řádků. Odstraňte řádky nebo vytvořte novou tabulku (např. zúženou na téma).</value></data>
+  <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ Vyberte vlevo alespoň jeden dokument – z něj tabulka vznikne.</value></data>
+  <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ U šablony „{custom}“ popište, co má tabulka obsahovat, nebo zadejte požadované sloupce.</value></data>
+  <data name="DataTable_Cancelled" xml:space="preserve"><value>Generování tabulky bylo zrušeno.</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>Zadejte, co se má hledat na internetu – nebo zrušte zaškrtnutí „Hledat i na internetu“.</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>Vyhledávací služba se změnila. Znovu zaškrtněte „Hledat i na internetu“ a potvrďte upozornění.</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>Vyhledávání na webu není k dispozici: {error} Použity byly jen vaše podklady.</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>Vyhledávání na webu nenašlo žádné výsledky. Použity byly jen vaše podklady.</value></data>
+  <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, =0 {Žádný řádek nevychází z internetu.} one {# řádek vychází z internetu.} few {# řádky vycházejí z internetu.} many {# řádku vychází z internetu.} other {# řádků vychází z internetu.}}</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>Službě {provider} se odešle jen tento hledaný text – žádné úryvky, názvy souborů ani nadpisy.</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>Službě Tavily se odešle jen tento hledaný text – žádné úryvky, názvy souborů ani nadpisy. Stojí 1 kredit za zprávu.</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, =0 {AI nepoužila žádné informace z internetu.} one {Citován # zdroj z internetu.} few {Citovány # zdroje z internetu.} many {Citováno # zdroje z internetu.} other {Citováno # zdrojů z internetu.}}</value></data>
+  <data name="DataTable_WebHintTavily" xml:space="preserve"><value>Službě Tavily se odešle jen tento hledaný text – žádné úryvky, názvy souborů ani nadpisy. Stojí 1 kredit za každé vytvoření nebo doplnění.</value></data>
+  <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ Tabulka s {count, plural, one {# řádkem} few {# řádky} many {# řádku} other {# řádky}} byla vytvořena. Odpověď AI však byla neúplná, proto mohou některé řádky chybět.</value></data>
+  <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>Tabulku můžete doplnit tlačítkem „{button}“.</value></data>
+  <data name="DataTable_TipTopicShorter" xml:space="preserve"><value>U velmi rozsáhlých podkladů: zadejte téma, aby byla odpověď kratší.</value></data>
+  <data name="DataTable_Created" xml:space="preserve"><value>✓ Tabulka „{title}“ s {rows, plural, one {# řádkem} few {# řádky} many {# řádku} other {# řádky}} a {columns, plural, one {# sloupcem} few {# sloupci} many {# sloupce} other {# sloupci}} byla vytvořena.</value></data>
+  <data name="DataTable_GenerateFailed" xml:space="preserve"><value>⚠️ Tabulku nelze vytvořit: {error}</value></data>
+  <data name="DataTable_SourcesMissing" xml:space="preserve"><value>⚠️ Zdrojové dokumenty tabulky již neexistují. Vyberte vlevo dokumenty.</value></data>
+  <data name="DataTable_AppendCancelled" xml:space="preserve"><value>Doplňování bylo zrušeno.</value></data>
+  <data name="DataTable_OnlyDuplicates" xml:space="preserve"><value>AI vrátila jen řádky, které už v tabulce jsou ({count}). Tabulka zůstává beze změny.</value></data>
+  <data name="DataTable_NoNewRows" xml:space="preserve"><value>AI nenašla žádné nové řádky. Tabulka zůstává beze změny.</value></data>
+  <data name="DataTable_TipRetryOtherExcerpt" xml:space="preserve"><value>Zkuste to znovu – každý průchod čte jiný úryvek dokumentů.</value></data>
+  <data name="DataTable_TipMoreDocuments" xml:space="preserve"><value>Vyberte další dokumenty nebo vytvořte novou tabulku s jiným tématem.</value></data>
+  <data name="DataTable_RowsAdded" xml:space="preserve"><value>✓ {count, plural, one {Přidán # nový řádek} few {Přidány # nové řádky} many {Přidáno # nového řádku} other {Přidáno # nových řádků}}.</value></data>
+  <data name="DataTable_RowsAddedWithDuplicates" xml:space="preserve"><value>✓ {count, plural, one {Přidán # nový řádek} few {Přidány # nové řádky} many {Přidáno # nového řádku} other {Přidáno # nových řádků}} ({duplicates, plural, one {# duplicita vynechána} few {# duplicity vynechány} many {# duplicity vynecháno} other {# duplicit vynecháno}}).</value></data>
+  <data name="DataTable_AppendFailed" xml:space="preserve"><value>⚠️ Řádky do tabulky nelze doplnit: {error}</value></data>
+  <data name="DataTable_Deleted" xml:space="preserve"><value>✓ Tabulka „{title}“ byla odstraněna.</value></data>
+  <data name="DataTable_ColumnNameEmpty" xml:space="preserve"><value>Zadejte název sloupce.</value></data>
+  <data name="DataTable_ColumnNameTooLong" xml:space="preserve"><value>Název sloupce je příliš dlouhý (nejvýše {max} znaků).</value></data>
+  <data name="DataTable_ColumnNameReserved" xml:space="preserve"><value>„{name}“ je vyhrazeno pro sloupec zdroje.</value></data>
+  <data name="DataTable_ColumnNameExists" xml:space="preserve"><value>Sloupec „{name}“ již existuje.</value></data>
+  <data name="DataTable_MaxColumns" xml:space="preserve"><value>⚠️ Tabulka může mít nejvýše {max} sloupců.</value></data>
+  <data name="DataTable_LastColumn" xml:space="preserve"><value>⚠️ Poslední sloupec nelze odstranit.</value></data>
+  <data name="DataTable_FormatCsv" xml:space="preserve"><value>CSV pro Excel (*.csv)</value></data>
+  <data name="DataTable_FormatExcel" xml:space="preserve"><value>Sešit Excelu (*.xlsx)</value></data>
+  <data name="DataTable_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="DataTable_Exported" xml:space="preserve"><value>✓ Exportováno jako {format}: {file} – {rows, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}</value></data>
+  <data name="DataTable_ExportedFiltered" xml:space="preserve"><value>✓ Exportováno jako {format}: {file} – {rows} z {total, plural, one {# řádku} few {# řádků} many {# řádku} other {# řádků}} (filtrováno)</value></data>
+  <data name="DataTable_ExportFailed" xml:space="preserve"><value>⚠️ Export se nezdařil: {error}</value></data>
+  <data name="DataTable_TipFileOpenExcel" xml:space="preserve"><value>Je soubor stále otevřený v jiném programu (např. v Excelu)? Zavřete ho a exportujte znovu.</value></data>
+  <data name="Report_Generate" xml:space="preserve"><value>✨ Vygenerovat zprávu</value></data>
+  <data name="Report_SelectDocument" xml:space="preserve"><value>⚠️ Vyberte vlevo alespoň jeden dokument – z něj zpráva vznikne.</value></data>
+  <data name="Report_CustomMissing" xml:space="preserve"><value>⚠️ U šablony „{custom}“ popište, co má zpráva obsahovat.</value></data>
+  <data name="Report_Cancelled" xml:space="preserve"><value>Generování zprávy bylo zrušeno.</value></data>
+  <data name="Report_CreatedRepaired" xml:space="preserve"><value>✓ Zpráva byla vytvořena. Odpověď AI však byla neúplná nebo chybná, proto mohou některé oddíly chybět.</value></data>
+  <data name="Report_TipRegenerate" xml:space="preserve"><value>Vygenerujte znovu – AI odpovídá pokaždé trochu jinak.</value></data>
+  <data name="Report_TipFewerDocuments" xml:space="preserve"><value>Jen u velmi rozsáhlých podkladů: vyberte méně dokumentů, aby byla odpověď kratší.</value></data>
+  <data name="Report_Created" xml:space="preserve"><value>✓ Zpráva „{title}“ s {sections, plural, one {# oddílem} few {# oddíly} many {# oddílu} other {# oddíly}} byla vytvořena.</value></data>
+  <data name="Report_GenerateFailed" xml:space="preserve"><value>⚠️ Zprávu nelze vytvořit: {error}</value></data>
+  <data name="Report_Deleted" xml:space="preserve"><value>✓ Zpráva „{title}“ byla odstraněna.</value></data>
+  <data name="Report_VideoCount" xml:space="preserve"><value>{count, plural, one {# video} few {# videa} many {# videa} other {# videí}}</value></data>
+  <data name="Report_AudioNone" xml:space="preserve"><value>bez zvuku (pevné tempo)</value></data>
+  <data name="Report_AudioAll" xml:space="preserve"><value>se zvukem ({format})</value></data>
+  <data name="Report_AudioMixed" xml:space="preserve"><value>{withAudio} se zvukem ({format}), {silent} bez zvuku (pevné tempo)</value></data>
+  <data name="Report_PlayersEstimate" xml:space="preserve"><value>Soubor HTML {size} · {videos} {audio}</value></data>
+  <data name="Report_FormatWord" xml:space="preserve"><value>Dokument Word (*.docx)</value></data>
+  <data name="Report_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Report_FormatText" xml:space="preserve"><value>Textový soubor (*.txt)</value></data>
+  <data name="Report_FormatHtml" xml:space="preserve"><value>Interaktivní webová stránka (*.html)</value></data>
+  <data name="Report_Exported" xml:space="preserve"><value>✓ Exportováno jako {format}: {file}</value></data>
+  <data name="Report_ExportFailed" xml:space="preserve"><value>⚠️ Export se nezdařil: {error}</value></data>
+  <data name="Report_TipFileOpen" xml:space="preserve"><value>Je soubor stále otevřený v jiném programu? Zavřete ho a exportujte znovu.</value></data>
+  <data name="Media_GeminiEstimate" xml:space="preserve"><value>{minutes} zvuku · asi {size} MB (WAV) · odhadem {usd} USD při placeném využití. V bezplatné úrovni Google AI Studio nevznikají žádné náklady (denní limity).</value></data>
+  <data name="Media_SettingSaveFailed" xml:space="preserve"><value>⚠️ Nastavení převodu textu na řeč nelze uložit: {error}</value></data>
+  <data name="Media_Busy" xml:space="preserve"><value>Počkejte, až se dokončí probíhající generování.</value></data>
+  <data name="Media_BusyOperation" xml:space="preserve"><value>Počkejte, až se dokončí probíhající operace.</value></data>
+  <data name="Media_SpeechUnavailable" xml:space="preserve"><value>Vybraný převod textu na řeč není k dispozici.</value></data>
+  <data name="Media_PlayerUnavailable" xml:space="preserve"><value>Zvukový přehrávač není v tomto prostředí k dispozici.</value></data>
+  <data name="Media_PlayerLoading" xml:space="preserve"><value>Zvukový přehrávač se ještě načítá…</value></data>
+  <data name="Media_FilePlaybackFailed" xml:space="preserve"><value>⚠️ Zvukový soubor nelze přehrát: {error}</value></data>
+  <data name="Media_FfmpegSearching" xml:space="preserve"><value>Hledání ffmpeg…</value></data>
+  <data name="Media_Mp3Unavailable" xml:space="preserve"><value>Export do MP3 není v tomto prostředí k dispozici.</value></data>
+  <data name="Media_FfmpegCheckFailed" xml:space="preserve"><value>ffmpeg nelze zkontrolovat: {error}</value></data>
+  <data name="Media_NoHalfFile" xml:space="preserve"><value>Neúplný soubor nebyl uložen.</value></data>
+  <data name="Media_FileOpenTip" xml:space="preserve"><value>Je soubor stále otevřený v jiném programu? Zavřete ho a exportujte znovu.</value></data>
+  <data name="Media_ExportFailed" xml:space="preserve"><value>⚠️ Export se nezdařil: {error}</value></data>
+  <data name="Media_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Media_FormatText" xml:space="preserve"><value>Textový soubor (*.txt)</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>Shrnutí</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>Podcastový rozhovor</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>Krátký brífink</value></data>
+  <data name="AudioFormat_Summary_Desc" xml:space="preserve"><value>Vypravěčka srozumitelně a souvisle shrne podklady.</value></data>
+  <data name="AudioFormat_Podcast_Desc" xml:space="preserve"><value>Dva hlasy: moderátorka se ptá, odborník vysvětluje – v uvolněném dialogu.</value></data>
+  <data name="AudioFormat_Briefing_Desc" xml:space="preserve"><value>To nejdůležitější stručně: hlavní body a věty k zapamatování, ideální k opakování.</value></data>
+  <data name="AudioLength_Short" xml:space="preserve"><value>krátká (asi 3 min)</value></data>
+  <data name="AudioLength_Medium" xml:space="preserve"><value>střední (asi 8 min)</value></data>
+  <data name="AudioLength_Long" xml:space="preserve"><value>dlouhá (asi 15 min)</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>Vypravěčka</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>Moderátorka</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>Odborník</value></data>
+  <data name="SpeechProvider_System" xml:space="preserve"><value>Systémový hlas (zdarma, offline)</value></data>
+  <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (cloud, zvukový soubor)</value></data>
+  <data name="Speech_LocalAiHint" xml:space="preserve"><value>Scénář píše vaše lokální AI. K předčítání použijte systémový hlas (offline) nebo Gemini TTS (zvukový soubor, podcast se dvěma hlasy).</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>Se systémovým hlasem nelze exportovat soubor – pouze přímo předčítá. Pro zvukový soubor (WAV) zvolte Gemini TTS.</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>Se systémovým hlasem nelze exportovat soubor – pouze přímo předčítá. Pro zvukový soubor (WAV) zvolte offline hlas nebo Gemini TTS.</value></data>
+  <data name="Speech_NotIncluded" xml:space="preserve"><value>Tento převod textu na řeč není v této verzi zahrnut.</value></data>
+  <data name="Speech_CheckFailed" xml:space="preserve"><value>Kontrola se nezdařila: {error}</value></data>
+  <data name="Speech_Checking" xml:space="preserve"><value>Převod textu na řeč se ještě kontroluje…</value></data>
+  <data name="Audio_GenerateScript" xml:space="preserve"><value>✨ Vygenerovat scénář</value></data>
+  <data name="Audio_GenerateFile" xml:space="preserve"><value>🎙️ Vygenerovat zvukový soubor</value></data>
+  <data name="Audio_NoScript" xml:space="preserve"><value>Nejprve vygenerujte nebo vyberte scénář.</value></data>
+  <data name="Audio_NoLivePlayback" xml:space="preserve"><value>{provider} nepředčítá přímo – nejprve vygenerujte zvukový soubor („{button}“) nebo zvolte systémový hlas.</value></data>
+  <data name="Audio_SegmentCount" xml:space="preserve"><value>{count, plural, one {# úsek} few {# úseky} many {# úseku} other {# úseků}}</value></data>
+  <data name="Audio_SegmentPosition" xml:space="preserve"><value>Úsek {number} z {total}</value></data>
+  <data name="Audio_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {segments} · zvukový soubor</value></data>
+  <data name="Audio_ProgressLive" xml:space="preserve"><value>{segments} · {minutes}</value></data>
+  <data name="Audio_ProgressLiveRemaining" xml:space="preserve"><value>{segments} · zbývá {minutes}</value></data>
+  <data name="Audio_FilePreparing" xml:space="preserve"><value>Příprava zvukového souboru…</value></data>
+  <data name="Audio_FilePart" xml:space="preserve"><value>Generování části {number} z {total}…</value></data>
+  <data name="Audio_FileSaving" xml:space="preserve"><value>Ukládání zvukového souboru…</value></data>
+  <data name="Audio_FileCreated" xml:space="preserve"><value>✓ Zvukový soubor byl vygenerován ({duration} min, {size} MB). Přehrajte ho tlačítkem ▶ nebo exportujte jako WAV.</value></data>
+  <data name="Audio_FileCancelled" xml:space="preserve"><value>Generování zvukového souboru bylo zrušeno. Žádný soubor nebyl uložen; stávající zvukový soubor zůstává beze změny.</value></data>
+  <data name="Audio_FileUnchangedTip" xml:space="preserve"><value>Neúplný soubor nebyl uložen; stávající zvukový soubor zůstává beze změny.</value></data>
+  <data name="Audio_FileFailed" xml:space="preserve"><value>⚠️ Zvukový soubor nelze vygenerovat: {error}</value></data>
+  <data name="Audio_FileDeleteFailed" xml:space="preserve"><value>⚠️ Zvukový soubor nelze odstranit (stále se používá). Zkuste to později znovu.</value></data>
+  <data name="Audio_FileDeleted" xml:space="preserve"><value>✓ Zvukový soubor byl odstraněn. Scénář zůstává zachován.</value></data>
+  <data name="Audio_FileExported" xml:space="preserve"><value>✓ Zvukový soubor byl exportován: {file}</value></data>
+  <data name="Audio_FileExportFailed" xml:space="preserve"><value>⚠️ Zvukový soubor nelze exportovat: {error}</value></data>
+  <data name="Audio_SelectDocument" xml:space="preserve"><value>⚠️ Vyberte vlevo alespoň jeden dokument – z něj audio díl vznikne.</value></data>
+  <data name="Audio_ScriptCancelled" xml:space="preserve"><value>Generování scénáře bylo zrušeno.</value></data>
+  <data name="Audio_ScriptInfo" xml:space="preserve"><value>{segments}, {minutes}</value></data>
+  <data name="Audio_ScriptCreatedRepaired" xml:space="preserve"><value>✓ Scénář byl vygenerován ({info}). Odpověď AI však byla neúplná – může chybět konec.</value></data>
+  <data name="Audio_TipEditScript" xml:space="preserve"><value>Scénář můžete přímo upravit a doplnit.</value></data>
+  <data name="Audio_TipShorter" xml:space="preserve"><value>Pro úplné odpovědi zvolte kratší délku nebo zadejte zaměření.</value></data>
+  <data name="Audio_ScriptCreatedPlain" xml:space="preserve"><value>✓ Scénář byl vygenerován ({info}). AI vrátila běžný text; byl rozdělen na úseky.</value></data>
+  <data name="Audio_TipCheckSpeakers" xml:space="preserve"><value>Zkontrolujte mluvčí a úseky a v případě potřeby je upravte.</value></data>
+  <data name="Audio_ScriptCreated" xml:space="preserve"><value>✓ Scénář „{title}“ byl vygenerován ({info}).</value></data>
+  <data name="Audio_ScriptFailed" xml:space="preserve"><value>⚠️ Scénář nelze vygenerovat: {error}</value></data>
+  <data name="Audio_Deleted" xml:space="preserve"><value>✓ Díl „{title}“ byl odstraněn.</value></data>
+  <data name="Audio_NewSegmentText" xml:space="preserve"><value>Nový úsek.</value></data>
+  <data name="Audio_SaveFailed" xml:space="preserve"><value>⚠️ Uložení se nezdařilo: {error}</value></data>
+  <data name="Audio_ScriptExported" xml:space="preserve"><value>✓ Scénář byl exportován jako {format}: {file}</value></data>
+  <data name="Audio_Mp3NeedsFile" xml:space="preserve"><value>Nejprve vygenerujte zvukový soubor (Gemini TTS).</value></data>
+  <data name="Audio_Mp3Estimate" xml:space="preserve"><value>asi {size} MB (MP3, {kbps} kbit/s mono)</value></data>
+  <data name="Audio_Mp3Exported" xml:space="preserve"><value>✓ MP3 bylo exportováno: {file}</value></data>
+  <data name="Audio_Mp3Cancelled" xml:space="preserve"><value>Export do MP3 byl zrušen. Neúplný soubor nebyl uložen.</value></data>
+  <data name="Audio_Mp3Failed" xml:space="preserve"><value>⚠️ Export do MP3 se nezdařil: {error}</value></data>
+  <data name="Video_Generate" xml:space="preserve"><value>🎬 Vygenerovat video</value></data>
+  <data name="Video_GenerateAudio" xml:space="preserve"><value>🎙️ Vygenerovat zvuk</value></data>
+  <data name="Video_AssembleAudio" xml:space="preserve"><value>Sloučit zvuk</value></data>
+  <data name="Video_SourcesUnknown" xml:space="preserve"><value>Není uloženo, z jakých dokumentů byla prezentace vytvořena (starší prezentace). Před generováním zkontrolujte snímky.</value></data>
+  <data name="Video_SourcesMatch" xml:space="preserve"><value>Vytvořeno z: {sources}</value></data>
+  <data name="Video_SourcesMismatch" xml:space="preserve"><value>Prezentace pochází z: {sources}. Zaškrtnuto: {selected}.</value></data>
+  <data name="Video_NoDocumentChecked" xml:space="preserve"><value>žádný dokument</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ Tento profil zatím nemá žádnou prezentaci. Vytvořte ji na kartě „Prezentace“ nebo nechte vygenerovat nové snímky zde.</value></data>
+  <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ Chcete-li vygenerovat nové snímky, vyberte vlevo alespoň jeden dokument.</value></data>
+  <data name="Video_BusySlides" xml:space="preserve"><value>AI třídí obsah a formuluje snímky…</value></data>
+  <data name="Video_BusyNarration" xml:space="preserve"><value>AI píše mluvený text ke snímkům…</value></data>
+  <data name="Video_SceneCount" xml:space="preserve"><value>{count, plural, one {# scéna} few {# scény} many {# scény} other {# scén}}</value></data>
+  <data name="Video_CreatedInfo" xml:space="preserve"><value>{scenes}, {minutes}</value></data>
+  <data name="Video_FilledFromNotes" xml:space="preserve"><value>U {count, plural, one {# snímku} few {# snímků} many {# snímku} other {# snímků}} AI nevrátila žádný text; použit je tam text z poznámek řečníka nebo odrážek.</value></data>
+  <data name="Video_ResponseIncomplete" xml:space="preserve"><value>Odpověď AI však byla neúplná.</value></data>
+  <data name="Video_CreatedWithNote" xml:space="preserve"><value>✓ Video „{title}“ bylo vygenerováno ({info}). {note}</value></data>
+  <data name="Video_TipEditNarration" xml:space="preserve"><value>Mluvený text každé scény můžete upravit poklikáním.</value></data>
+  <data name="Video_Created" xml:space="preserve"><value>✓ Video „{title}“ bylo vygenerováno ({info}). Přehrajte ho tlačítkem ▶.</value></data>
+  <data name="Video_Cancelled" xml:space="preserve"><value>Generování videa bylo zrušeno.</value></data>
+  <data name="Video_Failed" xml:space="preserve"><value>⚠️ Video nelze vygenerovat: {error}</value></data>
+  <data name="Video_SlidesRefreshed" xml:space="preserve"><value>✓ Snímky byly aktualizovány ({count, plural, one {# snímek} few {# snímky} many {# snímku} other {# snímků}}). Nové snímky používají text z poznámek řečníka; stávající mluvený text zůstává zachován.</value></data>
+  <data name="Video_Deleted" xml:space="preserve"><value>✓ Video „{title}“ bylo odstraněno.</value></data>
+  <data name="Video_FormatMarkdown" xml:space="preserve"><value>Soubor Markdown (*.md)</value></data>
+  <data name="Video_ScriptExported" xml:space="preserve"><value>✓ Mluvený text byl exportován: {file}</value></data>
+  <data name="Video_NoVideo" xml:space="preserve"><value>Nejprve vygenerujte nebo vyberte video.</value></data>
+  <data name="Video_AudioOutdated" xml:space="preserve"><value>Mluvený text nebo snímky se změnily – vygenerujte zvuk znovu (zpracují se jen změněné scény) nebo zvolte systémový hlas.</value></data>
+  <data name="Video_NoLivePlayback" xml:space="preserve"><value>{provider} nepředčítá přímo – nejprve vygenerujte zvuk („{button}“) nebo zvolte systémový hlas.</value></data>
+  <data name="Video_NoNarration" xml:space="preserve"><value>Žádná scéna nemá mluvený text.</value></data>
+  <data name="Video_EstimateScenes" xml:space="preserve"><value>{scenes} · {estimate}</value></data>
+  <data name="Video_ScenesOfTotal" xml:space="preserve"><value>{count} z {total, plural, one {# scény} few {# scén} many {# scény} other {# scén}}</value></data>
+  <data name="Video_AudioAssembling" xml:space="preserve"><value>Slučování zvuku…</value></data>
+  <data name="Video_AudioPreparing" xml:space="preserve"><value>Příprava zvuku…</value></data>
+  <data name="Video_AudioSceneProgress" xml:space="preserve"><value>Generování scény {number} z {total} (snímek {slide})…</value></data>
+  <data name="Video_AudioNothingNew" xml:space="preserve"><value>Žádnou scénu nebylo nutné generovat znovu.</value></data>
+  <data name="Video_AudioScenesNew" xml:space="preserve"><value>{count, plural, one {Znovu vygenerována # scéna.} few {Znovu vygenerovány # scény.} many {Znovu vygenerováno # scény.} other {Znovu vygenerováno # scén.}}</value></data>
+  <data name="Video_AudioDone" xml:space="preserve"><value>✓ Zvuk je hotový ({duration} min). {fresh} Přehrajte ho tlačítkem ▶.</value></data>
+  <data name="Video_AudioCancelled" xml:space="preserve"><value>Generování bylo zrušeno. Hotovo je {done} z {total, plural, one {# scény} few {# scén} many {# scény} other {# scén}} a zůstávají uloženy – příště se zpracují jen zbývající. Neúplný soubor nebyl uložen.</value></data>
+  <data name="Video_AudioPartialTip" xml:space="preserve"><value>Hotovo je {done} z {total, plural, one {# scény} few {# scén} many {# scény} other {# scén}} a zůstávají uloženy; neúplný soubor nebyl uložen.</value></data>
+  <data name="Video_AudioFailed" xml:space="preserve"><value>⚠️ Zvuk nelze vygenerovat: {error}</value></data>
+  <data name="Video_AudioUnchangedTip" xml:space="preserve"><value>Neúplný soubor nebyl uložen; stávající zvukové soubory zůstávají beze změny.</value></data>
+  <data name="Video_AudioDeleteFailed" xml:space="preserve"><value>⚠️ Zvukové soubory nelze odstranit (stále se používají). Zkuste to později znovu.</value></data>
+  <data name="Video_AudioDeleted" xml:space="preserve"><value>✓ Zvuk byl odstraněn. Mluvený text zůstává zachován.</value></data>
+  <data name="Video_SlideCount" xml:space="preserve"><value>{count, plural, one {# snímek} few {# snímky} many {# snímku} other {# snímků}}</value></data>
+  <data name="Video_SlidePosition" xml:space="preserve"><value>Snímek {number} z {total}</value></data>
+  <data name="Video_Progress" xml:space="preserve"><value>{position} / {duration} · {scene}</value></data>
+  <data name="Video_ProgressApprox" xml:space="preserve"><value>{position} / asi {duration} · {scene}</value></data>
+  <data name="Video_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {scene} · zvukový soubor</value></data>
+  <data name="Video_HtmlEstimateAssemble" xml:space="preserve"><value>{size} · se zvukem ({format}) · zvuk se předtím zdarma sloučí</value></data>
+  <data name="Video_HtmlEstimateAudio" xml:space="preserve"><value>{size} · se zvukem ({format})</value></data>
+  <data name="Video_HtmlEstimateSilent" xml:space="preserve"><value>{size} · bez zvuku</value></data>
+  <data name="Video_HtmlBusy" xml:space="preserve"><value>Vytváření souboru HTML…</value></data>
+  <data name="Video_HtmlMp3Busy" xml:space="preserve"><value>Převod zvuku do MP3…</value></data>
+  <data name="Video_HtmlWriting" xml:space="preserve"><value>Zápis souboru HTML…</value></data>
+  <data name="Video_HtmlSavedAudio" xml:space="preserve"><value>✓ Soubor HTML byl uložen ({size} MB, se zvukem jako {format}): {file}</value></data>
+  <data name="Video_HtmlSavedSilent" xml:space="preserve"><value>✓ Soubor HTML byl uložen ({size} MB, bez zvuku – snímky se střídají v pevném tempu): {file}</value></data>
+  <data name="Video_HtmlFailed" xml:space="preserve"><value>⚠️ Export do HTML se nezdařil: {error}</value></data>
+  <data name="Video_Mp4Unavailable" xml:space="preserve"><value>Export do MP4 není v tomto prostředí k dispozici.</value></data>
+  <data name="Video_Mp4CheckFailed" xml:space="preserve"><value>Požadavky pro MP4 nelze zkontrolovat: {error}</value></data>
+  <data name="Video_Mp4Estimate" xml:space="preserve"><value>{slides} · {duration} min · soubor {size} · export trvá {time} · {audio}</value></data>
+  <data name="Video_Mp4WithAudio" xml:space="preserve"><value>se zvukem (AAC)</value></data>
+  <data name="Video_Mp4Silent" xml:space="preserve"><value>bez zvuku, pevné tempo</value></data>
+  <data name="Video_Mp4SavedAudio" xml:space="preserve"><value>✓ MP4 bylo uloženo ({size} MB, se zvukem): {file}</value></data>
+  <data name="Video_Mp4SavedSilent" xml:space="preserve"><value>✓ MP4 bylo uloženo ({size} MB, bez zvuku – snímky se střídají v pevném tempu): {file}</value></data>
+  <data name="Video_Mp4Busy" xml:space="preserve"><value>Vytváření souboru MP4…</value></data>
+  <data name="Video_SelectVideo" xml:space="preserve"><value>Nejprve vyberte video.</value></data>
+  <data name="Video_AssembleFirst" xml:space="preserve"><value>Nejprve použijte „{button}“.</value></data>
+  <data name="Video_GenerateAudioFirst" xml:space="preserve"><value>Nejprve vygenerujte zvuk pomocí Gemini TTS.</value></data>
+  <data name="Video_Mp3TrackProgress" xml:space="preserve"><value>Převod zvukové stopy ({percent} %)…</value></data>
+  <data name="Video_Mp3TrackSaved" xml:space="preserve"><value>✓ Zvuková stopa byla uložena jako MP3: {file}</value></data>
+  <data name="Video_Mp3TrackBusy" xml:space="preserve"><value>Ukládání zvukové stopy jako MP3…</value></data>
+  <data name="Video_ExportCancelled" xml:space="preserve"><value>Export byl zrušen. Neúplný soubor nebyl uložen; dočasné soubory byly odstraněny.</value></data>
+  <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ Video ze zprávy už neexistuje (bylo odstraněno nebo je v jiném profilu).</value></data>
+  <data name="Speech_Recheck" xml:space="preserve"><value>↻ Zkontrolovat znovu</value></data>
+  <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>Nainstalujte ve Windows {language, select, de {německý hlas} en {anglický hlas} fr {francouzský hlas} es {španělský hlas} it {italský hlas} pt {portugalský hlas} nl {nizozemský hlas} pl {polský hlas} sv {švédský hlas} da {dánský hlas} nb {norský hlas} fi {finský hlas} cs {český hlas} sk {slovenský hlas} hu {maďarský hlas} ro {rumunský hlas} el {řecký hlas} bg {bulharský hlas} hr {chorvatský hlas} sl {slovinský hlas} uk {ukrajinský hlas} ru {ruský hlas} other {hlas pro daný jazyk}}: Nastavení › Čas a jazyk › Jazyk a oblast › {language, select, de {Němčina} en {Angličtina} fr {Francouzština} es {Španělština} it {Italština} pt {Portugalština} nl {Nizozemština} pl {Polština} sv {Švédština} da {Dánština} nb {Norština (bokmål)} fi {Finština} cs {Čeština} sk {Slovenština} hu {Maďarština} ro {Rumunština} el {Řečtina} bg {Bulharština} hr {Chorvatština} sl {Slovinština} uk {Ukrajinština} ru {Ruština} other {příslušný jazyk}} (pokud chybí, nejprve „Přidat jazyk“) › Možnosti jazyka › u položky „Převod textu na řeč“ stáhnout (ve Windows 11 také: Čas a jazyk › Řeč › Spravovat hlasy › Přidat hlasy). Potom restartujte StudyScope.</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>V Linuxu vestavěná komponenta prohlížeče (WebKitGTK) převod textu na řeč často nepodporuje. Použijte místo toho Gemini TTS – vznikne tím zároveň zvukový soubor.</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>V Linuxu vestavěná komponenta prohlížeče (WebKitGTK) převod textu na řeč často nepodporuje. Použijte místo toho offline hlas nebo Gemini TTS – vznikne tím zároveň zvukový soubor.</value></data>
+  <data name="Voice_NotSupported" xml:space="preserve"><value>Vaše systémové prostředí neposkytuje převod textu na řeč.</value></data>
+  <data name="Voice_UseGemini" xml:space="preserve"><value>Chcete-li díl vytvořit jako zvukový soubor, použijte Gemini TTS.</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>Chcete-li díl vytvořit jako zvukový soubor, použijte offline hlas nebo Gemini TTS.</value></data>
+  <data name="Voice_NoneInstalled" xml:space="preserve"><value>Není nainstalován žádný hlas.</value></data>
+  <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>Připraveno – ale nebyl nalezen žádný {language, select, de {německý} en {anglický} fr {francouzský} es {španělský} it {italský} pt {portugalský} nl {nizozemský} pl {polský} sv {švédský} da {dánský} nb {norský} fi {finský} cs {český} sk {slovenský} hu {maďarský} ro {rumunský} el {řecký} bg {bulharský} hr {chorvatský} sl {slovinský} uk {ukrajinský} ru {ruský} other {odpovídající}} hlas; text se přečte hlasem pro jiný jazyk.</value></data>
+  <data name="Voice_OnlyOnline" xml:space="preserve"><value>Připraveno – {count, plural, one {# {language, select, de {německý} en {anglický} fr {francouzský} es {španělský} it {italský} pt {portugalský} nl {nizozemský} pl {polský} sv {švédský} da {dánský} nb {norský} fi {finský} cs {český} sk {slovenský} hu {maďarský} ro {rumunský} el {řecký} bg {bulharský} hr {chorvatský} sl {slovinský} uk {ukrajinský} ru {ruský} other {odpovídající}} online hlas} few {# {language, select, de {německé} en {anglické} fr {francouzské} es {španělské} it {italské} pt {portugalské} nl {nizozemské} pl {polské} sv {švédské} da {dánské} nb {norské} fi {finské} cs {české} sk {slovenské} hu {maďarské} ro {rumunské} el {řecké} bg {bulharské} hr {chorvatské} sl {slovinské} uk {ukrajinské} ru {ruské} other {odpovídající}} online hlasy} many {# {language, select, de {německého} en {anglického} fr {francouzského} es {španělského} it {italského} pt {portugalského} nl {nizozemského} pl {polského} sv {švédského} da {dánského} nb {norského} fi {finského} cs {českého} sk {slovenského} hu {maďarského} ro {rumunského} el {řeckého} bg {bulharského} hr {chorvatského} sl {slovinského} uk {ukrajinského} ru {ruského} other {odpovídající}} online hlasu} other {# {language, select, de {německých} en {anglických} fr {francouzských} es {španělských} it {italských} pt {portugalských} nl {nizozemských} pl {polských} sv {švédských} da {dánských} nb {norských} fi {finských} cs {českých} sk {slovenských} hu {maďarských} ro {rumunských} el {řeckých} bg {bulharských} hr {chorvatských} sl {slovinských} uk {ukrajinských} ru {ruských} other {odpovídající}} online hlasů}}. Online hlasy odesílají text výrobci (Microsoft); offline není nainstalován žádný {language, select, de {německý} en {anglický} fr {francouzský} es {španělský} it {italský} pt {portugalský} nl {nizozemský} pl {polský} sv {švédský} da {dánský} nb {norský} fi {finský} cs {český} sk {slovenský} hu {maďarský} ro {rumunský} el {řecký} bg {bulharský} hr {chorvatský} sl {slovinský} uk {ukrajinský} ru {ruský} other {odpovídající}} hlas.</value></data>
+  <data name="Voice_Ready" xml:space="preserve"><value>Připraveno – {count, plural, one {k dispozici je # {language, select, de {německý} en {anglický} fr {francouzský} es {španělský} it {italský} pt {portugalský} nl {nizozemský} pl {polský} sv {švédský} da {dánský} nb {norský} fi {finský} cs {český} sk {slovenský} hu {maďarský} ro {rumunský} el {řecký} bg {bulharský} hr {chorvatský} sl {slovinský} uk {ukrajinský} ru {ruský} other {odpovídající}} hlas} few {k dispozici jsou # {language, select, de {německé} en {anglické} fr {francouzské} es {španělské} it {italské} pt {portugalské} nl {nizozemské} pl {polské} sv {švédské} da {dánské} nb {norské} fi {finské} cs {české} sk {slovenské} hu {maďarské} ro {rumunské} el {řecké} bg {bulharské} hr {chorvatské} sl {slovinské} uk {ukrajinské} ru {ruské} other {odpovídající}} hlasy} many {k dispozici je # {language, select, de {německého} en {anglického} fr {francouzského} es {španělského} it {italského} pt {portugalského} nl {nizozemského} pl {polského} sv {švédského} da {dánského} nb {norského} fi {finského} cs {českého} sk {slovenského} hu {maďarského} ro {rumunského} el {řeckého} bg {bulharského} hr {chorvatského} sl {slovinského} uk {ukrajinského} ru {ruského} other {odpovídající}} hlasu} other {k dispozici je # {language, select, de {německých} en {anglických} fr {francouzských} es {španělských} it {italských} pt {portugalských} nl {nizozemských} pl {polských} sv {švédských} da {dánských} nb {norských} fi {finských} cs {českých} sk {slovenských} hu {maďarských} ro {rumunských} el {řeckých} bg {bulharských} hr {chorvatských} sl {slovinských} uk {ukrajinských} ru {ruských} other {odpovídající}} hlasů}}.</value></data>
+  <data name="Voice_WindowsMoreVoices" xml:space="preserve"><value>Další {language, select, de {německé hlasy (např. „Stefan“)} en {anglické hlasy (např. „David“)} fr {francouzské hlasy} es {španělské hlasy} it {italské hlasy} pt {portugalské hlasy} nl {nizozemské hlasy} pl {polské hlasy} sv {švédské hlasy} da {dánské hlasy} nb {norské hlasy} fi {finské hlasy} cs {české hlasy} sk {slovenské hlasy} hu {maďarské hlasy} ro {rumunské hlasy} el {řecké hlasy} bg {bulharské hlasy} hr {chorvatské hlasy} sl {slovinské hlasy} uk {ukrajinské hlasy} ru {ruské hlasy} other {hlasy pro daný jazyk}} získáte ve Windows: Nastavení › Čas a jazyk › Jazyk a oblast › {language, select, de {Němčina} en {Angličtina} fr {Francouzština} es {Španělština} it {Italština} pt {Portugalština} nl {Nizozemština} pl {Polština} sv {Švédština} da {Dánština} nb {Norština (bokmål)} fi {Finština} cs {Čeština} sk {Slovenština} hu {Maďarština} ro {Rumunština} el {Řečtina} bg {Bulharština} hr {Chorvatština} sl {Slovinština} uk {Ukrajinština} ru {Ruština} other {příslušný jazyk}} › Možnosti jazyka › u položky „Převod textu na řeč“ stáhnout. Potom zde použijte „{recheck}“ nebo restartujte StudyScope.</value></data>
+  <data name="Voice_OnlyOneVoice" xml:space="preserve"><value>Pro dva mluvčí je nainstalován jen jeden {language, select, de {německý} en {anglický} fr {francouzský} es {španělský} it {italský} pt {portugalský} nl {nizozemský} pl {polský} sv {švédský} da {dánský} nb {norský} fi {finský} cs {český} sk {slovenský} hu {maďarský} ro {rumunský} el {řecký} bg {bulharský} hr {chorvatský} sl {slovinský} uk {ukrajinský} ru {ruský} other {odpovídající}} hlas – oba zní stejně.</value></data>
+  <data name="Voice_NoMatchingGender" xml:space="preserve"><value>Pro roli „{role}“ není nainstalován žádný {gender, select, male {mužský} other {ženský}} {language, select, de {německý} en {anglický} fr {francouzský} es {španělský} it {italský} pt {portugalský} nl {nizozemský} pl {polský} sv {švédský} da {dánský} nb {norský} fi {finský} cs {český} sk {slovenský} hu {maďarský} ro {rumunský} el {řecký} bg {bulharský} hr {chorvatský} sl {slovinský} uk {ukrajinský} ru {ruský} other {odpovídající}} hlas – použije se „{voice}“.</value></data>
+  <data name="Appearance_LanguageSystem" xml:space="preserve"><value>Podle systému</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>Výchozí</value></data>
+  <data name="OutputLanguage_FollowUi" xml:space="preserve"><value>Podle rozhraní</value></data>
+  <data name="OutputLanguage_FollowDocuments" xml:space="preserve"><value>Podle dokumentů</value></data>
+  <data name="OutputLanguage_Hint" xml:space="preserve"><value>Platí pro nové výsledky tohoto profilu, v chatu od další otázky. Stávající výsledky si zachovají svůj jazyk, i když je doplníte.</value></data>
+  <data name="OutputLanguage_DocumentsHint" xml:space="preserve"><value>Momentálně lze rozpoznat jen tyto jazyky: {languages}. Pokud jazyk podkladů není jednoznačný, použije se jazyk rozhraní.</value></data>
+  <data name="OutputLanguage_BadgeTooltip" xml:space="preserve"><value>Jazyk obsahu: {language}</value></data>
+  <data name="Fallback_Titled" xml:space="preserve"><value>{kind}: {source}</value></data>
+  <data name="Fallback_Documents" xml:space="preserve"><value>Podklady: {profile}</value></data>
+  <data name="Settings_NumberedLabel" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="OutputLanguage_Saved" xml:space="preserve"><value>✓ Uloženo</value></data>
+  <data name="OutputLanguage_SaveFailed" xml:space="preserve"><value>Jazyk nelze uložit: {error}</value></data>
+  <data name="Menu_SettingsWebSearch" xml:space="preserve"><value>Vyhledávání na webu</value></data>
+  <data name="WebSearch_ProviderNone" xml:space="preserve"><value>Žádná vyhledávací služba</value></data>
+  <data name="WebSearch_TestOk" xml:space="preserve"><value>✓ Připojení ke službě {provider} funguje ({count, plural, one {# výsledek} few {# výsledky} many {# výsledku} other {# výsledků}} pro „StudyScope“).</value></data>
+  <data name="WebSearch_TestFailed" xml:space="preserve"><value>Test se nezdařil: {error}</value></data>
+  <data name="WebSearch_Saved" xml:space="preserve"><value>✓ Nastavení vyhledávání na webu bylo uloženo.</value></data>
+  <data name="WebSearch_KeyMissing" xml:space="preserve"><value>Zadejte klíč API pro Tavily.</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>Zadejte platnou adresu instance SearXNG (http nebo https, například http://localhost:8888).</value></data>
+  <data name="WebSearch_Verifying" xml:space="preserve"><value>Ověřování přístupu ke službě {provider}…</value></data>
+  <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ Přístup ke službě {provider} byl ověřen, nastavení bylo uloženo.</value></data>
+  <data name="WebSearch_Usage" xml:space="preserve"><value>Tento měsíc spotřebováno podle Tavily: {used} z {limitCount, plural, one {{limit} kreditu} few {{limit} kreditů} many {{limit} kreditu} other {{limit} kreditů}}. Nová vyhledávání Tavily někdy započítá až později.</value></data>
+  <data name="WebSearch_UsageNoLimit" xml:space="preserve"><value>Tento měsíc spotřebováno podle Tavily: {usedCount, plural, one {{used} kredit} few {{used} kredity} many {{used} kreditu} other {{used} kreditů}}. Nová vyhledávání Tavily někdy započítá až později.</value></data>
+  <data name="WebSearch_CheckUsedCredit" xml:space="preserve"><value>Ověření bez vyhledávání nebylo k dispozici – k ověření bylo nutné jedno vyhledávání (1 kredit).</value></data>
+  <data name="WebSearch_VerifyRejected" xml:space="preserve"><value>Neuloženo: {error}</value></data>
+  <data name="WebSearch_VerifyUnreachable" xml:space="preserve"><value>Přístup nelze ověřit: {error} Nastavení můžete přesto uložit.</value></data>
+  <data name="WebSearch_SavedLimit" xml:space="preserve"><value>Uloženo – přístup je platný, ale: {error}</value></data>
+  <data name="WebSearch_SavedUnverified" xml:space="preserve"><value>Uloženo, ale neověřeno. Při příštím vyhledávání na webu se ukáže, zda přístup funguje.</value></data>
+  <data name="WebSearch_KeyFormatWarning" xml:space="preserve"><value>Klíče Tavily obvykle začínají na „tvly-“. Zkontrolujte, zda byl klíč vložen celý.</value></data>
+  <data name="KeyProtection_WindowsAccount" xml:space="preserve"><value>🔒 Klíč se ukládá šifrovaně a je vázán na váš účet Windows.</value></data>
+  <data name="KeyProtection_Fallback" xml:space="preserve"><value>V tomto systému se klíče ukládají jen zamaskované, nejsou chráněny operačním systémem. Kdo zkopíruje vaše uživatelská data, může je přečíst.</value></data>
+  <data name="KeyProtection_Unreadable" xml:space="preserve"><value>Uložený klíč zde nelze přečíst, protože byl uložen na jiném počítači nebo pod jiným uživatelským účtem. Zadejte ho znovu.</value></data>
+  <data name="KeyProtection_Discard" xml:space="preserve"><value>Odebrat uložený klíč</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 Klíč se ukládá šifrovaně; klíč k jeho dešifrování uchovává klíčenka vašeho účtu v Linuxu.</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 Chráněno klíčenkou vašeho účtu v Linuxu (momentálně zamčená).</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>Nebyla nalezena žádná služba klíčenky (např. GNOME Keyring nebo KWallet): klíče se ukládají jen zamaskované. Kdo zkopíruje vaše uživatelská data, může je přečíst.</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>Není nastavena žádná výchozí klíčenka (např. bez přihlášení k ploše): klíče se ukládají jen zamaskované. Kdo zkopíruje vaše uživatelská data, může je přečíst.</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>Uložený klíč je v zamčené klíčence. Zůstává zachován a odemkne se při ukládání nebo testu připojení.</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ Klíčenka zůstala zamčená – uložený klíč není k dispozici. Odemkněte ji, až o to StudyScope požádá.</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 Čekání na odemknutí klíčenky… Potvrďte to v okně klíčenky.</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>Offline hlas (zdarma, lokálně, zvukový soubor)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} zvuku · asi {size} MB (WAV) · zdarma, bez internetu</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Program (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Program a hlas „{voice}“</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Hlas „{voice}“</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>Staženo</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Nestaženo</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>ženský</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>mužský</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>asi {size} MB</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>Stáhnout položku: {item}? Asi {size} MB ze zdroje {source}. Do sítě se neodesílají žádné texty – pouze se stahují soubory. Každý soubor se ověří podle kontrolního součtu.</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (vydání StudyScope)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub a Hugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {percent} % z {size} MB</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>Staženo a ověřeno: {item}.</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>Stahování bylo zrušeno – neúplné soubory byly odebrány.</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>Odebráno: {item}.</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>Položku „{item}“ nelze zcela odebrat (soubor se používá?). Dokončete probíhající generování a zkuste to znovu.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>Offline hlas (zvukové soubory generované lokálně a zdarma) je k dispozici pro Windows a Linux (64bitové, x64). V tomto systému můžete použít systémový hlas nebo Gemini TTS.</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>Tento Linux je pro offline hlas příliš starý (glibc {found}, vyžaduje {required} nebo novější). Funguje v Ubuntu 22.04, Debianu 12, Fedoře 35 nebo novějších – do té doby můžete používat systémový hlas nebo Gemini TTS.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>Pro offline hlas chybí modul runtime Microsoft Visual C++ (x64). StudyScope ho nedodává – nainstalujte ho oficiálním instalačním programem Microsoftu a potom znovu proveďte kontrolu.</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>Program offline hlasu pro tuto verzi StudyScope zatím není k dispozici.</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>Adresu nelze otevřít: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>Program je potřeba jen spolu s hlasy; odeberte ho, pokud už offline hlas nepoužíváte.</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>Program a hlas „{voice}“ byly staženy a ověřeny.</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>K dispozici je aktualizace programu (asi {size} MB)</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>Aktualizace programu (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>Stáhnout položku: {item}? Asi {size} MB ze zdroje {source}. Do sítě se neodesílají žádné texty – pouze se stahují soubory. Každý soubor se ověří podle kontrolního součtu. Dosavadní verze (Piper {old}) se odebere až po úspěšném dokončení; vaše hlasy zůstanou zachovány.</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>Program byl aktualizován (Piper {version}) a ověřen. Vaše hlasy zůstávají zachovány.</value></data>
+  <data name="Menu_ReportTranslation" xml:space="preserve"><value>Nahlásit chybu v překladu</value></data>
+</root>

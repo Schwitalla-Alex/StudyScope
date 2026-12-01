@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>Προσαρμοσμένη υπηρεσία ΤΝ</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider}: καμία απάντηση εγκαίρως (λήξη χρονικού ορίου). Ελέγξτε τη σύνδεση στο Internet και δοκιμάστε ξανά.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider}: καμία απάντηση εγκαίρως (λήξη χρονικού ορίου μετά από {seconds} δευτ.). Δοκιμάστε ξανά ή ενεργοποιήστε λιγότερα έγγραφα.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Δεν έχει ρυθμιστεί έγκυρος πάροχος ΤΝ.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider}: μη αναμενόμενη απάντηση. Ελέγξτε το μοντέλο και τη διεύθυνση διακομιστή στις ρυθμίσεις.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Δεν έχει αποθηκευτεί κλειδί API για το Google Gemini. Καταχωρίστε ένα στις ρυθμίσεις.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (cloud, αρχείο ήχου)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Καταχωρίστε ένα κλειδί API του Gemini στις ⚙️ Ρυθμίσεις › Εκφώνηση (διατίθεται δωρεάν στο Google AI Studio). Η ΤΝ συνομιλίας του προφίλ μπορεί να μείνει ως έχει.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>κλειδί από τις ρυθμίσεις ΤΝ του προφίλ (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>ξεχωριστό κλειδί εκφώνησης</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>χωρίς κλειδί</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Έτοιμο – κλειδί από τις ρυθμίσεις ΤΝ του προφίλ (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Έτοιμο – ξεχωριστό κλειδί εκφώνησης.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Δεν υπάρχει κλειδί API για το Gemini TTS.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Δεν υπάρχει κλειδί API για το Gemini TTS. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>πολύγλωσση</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider}: καμία απάντηση εγκαίρως (λήξη χρονικού ορίου μετά από {seconds} δευτ.). Ελέγξτε τη σύνδεση στο Internet και δοκιμάστε ξανά.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Η σύνδεση με το Gemini TTS πέτυχε – το μοντέλο «{model}» είναι διαθέσιμο ({source}). Η δοκιμή δεν είχε κόστος.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>Το σενάριο είναι κενό – δεν υπάρχει τίποτα για ανάγνωση.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider}: ήχος σε μη αναμενόμενη μορφή. Δοκιμάστε ξανά.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider}: ήχος σε μη αναμενόμενη μορφή ({mime}). Δοκιμάστε ξανά.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider}: καμία απάντηση εγκαίρως (λήξη χρονικού ορίου μετά από {minutes, plural, one {# λεπτό} other {# λεπτά}}). Δοκιμάστε ξανά· για πολύ μεγάλα τμήματα, συντομεύστε το κείμενο.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider}: μη αναμενόμενη απάντηση. Δοκιμάστε ξανά.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider}: δεν επιστράφηκαν δεδομένα ήχου. Ίσως το κείμενο αποκλείστηκε από το φίλτρο περιεχομένου ή το μοντέλο δεν παράγει ομιλία. Δοκιμάστε ξανά, αναδιατυπώστε το τμήμα ή ελέγξτε το όνομα του μοντέλου στις ⚙️ Ρυθμίσεις › Εκφώνηση.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>Το κλειδί API του Gemini απορρίφθηκε (μη έγκυρο ή ληγμένο). Ελέγξτε το κλειδί στις ⚙️ Ρυθμίσεις › Εκφώνηση ή στις ρυθμίσεις ΤΝ – νέο κλειδί μπορείτε να πάρετε δωρεάν στο Google AI Studio.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>Το κλειδί API του Gemini δεν έχει πρόσβαση στην εκφώνηση (HTTP {status}). Ελέγξτε στο Google AI Studio αν το κλειδί είναι ενεργό και αν το Gemini API είναι ενεργοποιημένο για το έργο.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>Το μοντέλο «{model}» δεν βρέθηκε στο Gemini. Ελέγξτε το όνομα του μοντέλου στις ⚙️ Ρυθμίσεις › Εκφώνηση (προεπιλογή: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Το όριο χρήσης του Gemini TTS εξαντλήθηκε ή στάλθηκαν πάρα πολλά αιτήματα (HTTP 429). Η δωρεάν βαθμίδα έχει όρια ανά λεπτό και ανά ημέρα: περιμένετε λίγο (ή μέχρι αύριο) και δοκιμάστε ξανά ή ενεργοποιήστε τη χρέωση στο Google AI Studio.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>Το Gemini TTS δεν είναι διαθέσιμο στην περιοχή σας για αυτό το κλειδί (HTTP 400). Ελέγξτε τη διαθεσιμότητα στο Google AI Studio.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Το Gemini απέρριψε το αίτημα (HTTP 400). Ίσως το μοντέλο «{model}» δεν παράγει ομιλία – ελέγξτε το όνομα του μοντέλου στις ⚙️ Ρυθμίσεις › Εκφώνηση (προεπιλογή: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Το Gemini TTS είναι υπερφορτωμένο ή αντιμετωπίζει πρόβλημα (HTTP {status}). Δοκιμάστε ξανά σε λίγα λεπτά.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>Η διαδρομή «{path}» που καταχωρίσατε δεν λειτουργεί – χρησιμοποιείται το ffmpeg που βρέθηκε αυτόματα.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>Βρέθηκε το ffmpeg {version}: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>Σε αυτό το ffmpeg λείπει: {codecs}. Εγκαταστήστε μια πλήρη έκδοση – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>Το ffmpeg δεν βρέθηκε στο «{path}» ή δεν εκκινεί – ούτε και αλλού σε αυτόν τον υπολογιστή.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>Το ffmpeg δεν βρέθηκε σε αυτόν τον υπολογιστή (PATH, φάκελος WinGet).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>Το ffmpeg δεν βρέθηκε σε αυτόν τον υπολογιστή (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εκκίνηση του ffmpeg: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>Το ffmpeg σταμάτησε με σφάλμα (κωδικός {code}). Δεν αποθηκεύτηκε μισό αρχείο. Ελέγξτε τον ελεύθερο χώρο στον δίσκο και τα δικαιώματα εγγραφής στον φάκελο προορισμού· το τεχνικό μήνυμα υπάρχει στις λεπτομέρειες.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>Σε αυτό το ffmpeg λείπει ο κωδικοποιητής MP3 (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Αυτό το ffmpeg δεν μπορεί να γράψει MP4 με H.264 και AAC.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>Στο Linux, η εξαγωγή MP4 χρειάζεται τη βιβλιοθήκη fontconfig: «sudo apt install libfontconfig1» και μετά επανεκκίνηση του StudyScope.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Εγκαταστήστε ξανά το StudyScope (το αρχείο libSkiaSharp λείπει ή είναι κατεστραμμένο).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>Δεν είναι δυνατή η φόρτωση της βιβλιοθήκης γραφικών για τις εικόνες διαφανειών (SkiaSharp): {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>Το SkiaSharp είναι απενεργοποιημένο (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Έτοιμο – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>Το βίντεο δεν έχει διαφάνειες.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Σχεδίαση εικόνων διαφανειών ({done} από {total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Κωδικοποίηση βίντεο…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Κωδικοποίηση βίντεο ({percent}%)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Τέλος.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Χωρίς ήχο: το αρχείο ήχου του Gemini είναι παρωχημένο (άλλαξαν κείμενα αφήγησης ή διαφάνειες). Οι διαφάνειες προχωρούν με σταθερό ρυθμό βάσει της εκτιμώμενης διάρκειας ομιλίας ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Χωρίς ήχο: δεν υπάρχει αρχείο ήχου του Gemini (η φωνή συστήματος δεν μπορεί να ηχογραφηθεί). Οι διαφάνειες προχωρούν με σταθερό ρυθμό βάσει της εκτιμώμενης διάρκειας ομιλίας ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Λείπει το τρέχον αρχείο ήχου για τη διαφάνεια {number}. Δημιουργήστε ξανά το αρχείο ήχου.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>Το βίντεο δεν περιέχει κείμενο αφήγησης – δεν υπάρχει τίποτα για συνένωση.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Μη υποστηριζόμενη μορφή ήχου «{mime}».</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>Το αρχείο WAV είναι συμπιεσμένο (μορφή {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>Τα δεδομένα WAV δεν περιέχουν τμήμα ήχου.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Μη υποστηριζόμενο βάθος bit ({bits} bit).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>Τα τμήματα ήχου έχουν διαφορετικές μορφές ({rate} Hz/{channels} κανάλι έναντι {otherRate} Hz/{otherChannels} κανάλι).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>Λείπει το κλειδί API για το Tavily. Καταχωρίστε το στις Ρυθμίσεις › Αναζήτηση στο web.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>Η διεύθυνση της παρουσίας SearXNG δεν είναι έγκυρη. Επιτρέπονται μόνο διευθύνσεις http και https, π.χ. http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>Η παρουσία SearXNG απορρίπτει αιτήματα σε μορφή JSON (HTTP 403). Η μορφή JSON πρέπει να είναι ενεργοποιημένη στην παρουσία (search › formats: json στο settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>Η παρουσία SearXNG δεν επέστρεψε JSON. Ελέγξτε τη διεύθυνση και αν η μορφή JSON είναι ενεργοποιημένη στην παρουσία.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Έτοιμο – το κλειδί βρίσκεται στην κλειδωμένη κλειδοθήκη και θα ξεκλειδωθεί κατά τη δημιουργία.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Φωνή εκτός σύνδεσης (Piper, τοπικά, αρχείο ήχου)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Έτοιμο – φωνή {voice}, εκτός σύνδεσης και δωρεάν</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Μη διαθέσιμο σε αυτό το σύστημα.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Η φωνή εκτός σύνδεσης διατίθεται για Windows και Linux (64 bit, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Αυτό το Linux είναι πολύ παλιό για τη φωνή εκτός σύνδεσης (glibc {found}, απαιτείται {required} ή νεότερο).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Λειτουργεί σε Ubuntu 22.04, Debian 12, Fedora 35 ή νεότερα. Μέχρι τότε μπορείτε να χρησιμοποιείτε τη φωνή συστήματος ή το Gemini TTS.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Το πρόγραμμα της φωνής εκτός σύνδεσης δεν μπορεί να εκτελεστεί σε αυτό το Linux, επειδή μια βιβλιοθήκη συστήματος είναι πολύ παλιά ({requirement}). Η φωνή εκτός σύνδεσης απαιτεί Ubuntu 22.04, Debian 12, Fedora 35 ή νεότερα.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Στο πρόγραμμα της φωνής εκτός σύνδεσης λείπει μια βιβλιοθήκη ({library}). Αν είναι βιβλιοθήκη συστήματος, εγκαταστήστε την με τη διαχείριση πακέτων· διαφορετικά, καταργήστε το πρόγραμμα στις ⚙️ Ρυθμίσεις › Εκφώνηση και κάντε ξανά λήψη.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Το πρόγραμμα της φωνής εκτός σύνδεσης δεν επιτρέπεται να εκτελεστεί. Μήπως ο αρχικός σας φάκελος βρίσκεται σε μονάδα προσαρτημένη με «noexec»; Διαφορετικά, καταργήστε το πρόγραμμα στις ⚙️ Ρυθμίσεις › Εκφώνηση και κάντε ξανά λήψη.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Το πρόγραμμα της φωνής εκτός σύνδεσης δεν ταιριάζει σε αυτό το σύστημα. Απαιτεί Linux (x64) με glibc, π.χ. Ubuntu, Debian ή Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Το πρόγραμμα της φωνής εκτός σύνδεσης τερματίστηκε από το σύστημα (σήμα {signal}), π.χ. επειδή η μνήμη ήταν ανεπαρκής. Κλείστε άλλα προγράμματα και δοκιμάστε ξανά.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Το πρόγραμμα της φωνής εκτός σύνδεσης δεν απάντησε κατά τη δοκιμαστική εκτέλεση και δεν ρυθμίστηκε. Δοκιμάστε ξανά.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Λείπει ο χρόνος εκτέλεσης Microsoft Visual C++.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Εγκαταστήστε τον από τις ⚙️ Ρυθμίσεις › Εκφώνηση με το κουμπί για το επίσημο πρόγραμμα εγκατάστασης της Microsoft και, στη συνέχεια, ελέγξτε ξανά.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Δεν έχει ρυθμιστεί ακόμη.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Κάντε μία φορά λήψη του προγράμματος και της φωνής από τις ⚙️ Ρυθμίσεις › Εκφώνηση (δωρεάν· στη συνέχεια λειτουργεί χωρίς Internet).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Δεν υπάρχει φωνή εκτός σύνδεσης για: {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Φωνές εκτός σύνδεσης διατίθενται προς το παρόν για: {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>Δεν έχει γίνει ακόμη λήψη της φωνής για: {language}.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>Η φωνή εκτός σύνδεσης δεν μπόρεσε να δημιουργήσει το αρχείο ήχου (κωδικός σφάλματος {code}). Ελέγξτε στις ⚙️ Ρυθμίσεις › Εκφώνηση αν το πρόγραμμα και η φωνή είναι πλήρη και, αν χρειάζεται, κάντε ξανά λήψη.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εκκίνηση του προγράμματος της φωνής εκτός σύνδεσης. Κάντε ξανά λήψη από τις ⚙️ Ρυθμίσεις › Εκφώνηση.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Το πρόγραμμα της φωνής εκτός σύνδεσης χρειάζεται τον χρόνο εκτέλεσης Microsoft Visual C++. Εγκαταστήστε τον από τις ⚙️ Ρυθμίσεις › Εκφώνηση και δοκιμάστε ξανά.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>Η φωνή εκτός σύνδεσης δεν ολοκληρώθηκε μέσα σε {minutes, plural, one {# λεπτό} other {# λεπτά}} και διακόπηκε. Δοκιμάστε ξανά· χωρίστε τα πολύ μεγάλα σενάρια σε μικρότερα τμήματα.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>Η φωνή εκτός σύνδεσης δεν επέστρεψε ήχο για το τμήμα {number}. Δοκιμάστε ξανά.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>Η φωνή εκτός σύνδεσης λειτουργεί: {voice}, δοκιμή με {seconds} δευτ. ομιλίας.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Η λήψη απέτυχε (HTTP {status}). Ελέγξτε τη σύνδεση στο Internet και δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>Ο διακομιστής λήψης δεν είναι προσβάσιμος. Ελέγξτε τη σύνδεση στο Internet και δοκιμάστε ξανά.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Το αρχείο «{file}» που λήφθηκε δεν ταιριάζει με το αποθηκευμένο άθροισμα ελέγχου και διαγράφηκε. Δοκιμάστε ξανά· αν συμβεί πάλι, αναφέρετέ το.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Το πακέτο προγράμματος της φωνής εκτός σύνδεσης δεν είναι έγκυρο και δεν αποσυμπιέστηκε.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Το πρόγραμμα της φωνής εκτός σύνδεσης δεν είναι ακόμη διαθέσιμο για αυτήν την έκδοση του StudyScope.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η αποθήκευση των αρχείων της φωνής εκτός σύνδεσης: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Αυτή η φωνή δεν υπάρχει στον κατάλογο του StudyScope.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>Διαθέσιμη ενημέρωση προγράμματος (περ. {size} MB).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>Αυτή η έκδοση του StudyScope χρειάζεται νεότερη έκδοση του προγράμματος. Ενημερώστε το μία φορά στις ⚙️ Ρυθμίσεις › Εκφώνηση › Φωνή εκτός σύνδεσης – οι φωνές σας διατηρούνται.</value></data>
+</root>

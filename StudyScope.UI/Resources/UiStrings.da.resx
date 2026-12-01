@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu_Trigger" xml:space="preserve"><value>Menu</value></data>
+  <data name="Menu_TriggerTitle" xml:space="preserve"><value>Menu (fil, indstillinger, hjælp)</value></data>
+  <data name="Tabs_Label" xml:space="preserve"><value>Områder</value></data>
+  <data name="Tabs_More" xml:space="preserve"><value>» Mere</value></data>
+  <data name="Tabs_MoreLabel" xml:space="preserve"><value>Flere områder</value></data>
+  <data name="Status_Documents" xml:space="preserve"><value>Dokumenter: &lt;b&gt;{total}&lt;/b&gt; ({active} aktive)</value></data>
+  <data name="Status_Chunks" xml:space="preserve"><value>Indlæste tekststykker: &lt;b&gt;{count}&lt;/b&gt;</value></data>
+  <data name="Status_AudioTitle" xml:space="preserve"><value>Lydindslaget afspilles (fortsætter på alle faner)</value></data>
+  <data name="Status_AudioPaused" xml:space="preserve"><value>er sat på pause</value></data>
+  <data name="Status_AudioPlaying" xml:space="preserve"><value>afspilles</value></data>
+  <data name="Status_VideoTitle" xml:space="preserve"><value>Videoen afspilles (fortsætter på alle faner)</value></data>
+  <data name="Status_ZoomTitle" xml:space="preserve"><value>Zoom af brugerfladen: {percent}. Klik for at gendanne standardstørrelsen.</value></data>
+  <data name="Status_VideoPaused" xml:space="preserve"><value>er sat på pause</value></data>
+  <data name="Status_VideoPlaying" xml:space="preserve"><value>afspilles</value></data>
+  <data name="Status_Ai" xml:space="preserve"><value>AI:</value></data>
+  <data name="Status_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Status_WebOn" xml:space="preserve"><value>🌐 Web til</value></data>
+  <data name="Status_WebOnTitle" xml:space="preserve"><value>Websøgning i chatten er slået til for denne profil ({provider}).</value></data>
+  <data name="Common_Resume" xml:space="preserve"><value>Fortsæt</value></data>
+  <data name="Common_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Annuller</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Luk</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Gem</value></data>
+  <data name="Common_Create" xml:space="preserve"><value>Opret</value></data>
+  <data name="NewProfile_Title" xml:space="preserve"><value>Opret ny profil</value></data>
+  <data name="NewProfile_Prompt" xml:space="preserve"><value>Angiv et navn til det nye emneområde:</value></data>
+  <data name="NewProfile_Placeholder" xml:space="preserve"><value>f.eks. Civilret, Skatteret, Fysik…</value></data>
+  <data name="Support_Title" xml:space="preserve"><value>❤ Støt StudyScope</value></data>
+  <data name="Support_Text1" xml:space="preserve"><value>StudyScope er et frit open source-projekt under Apache License 2.0. Programmet forbliver gratis – uden reklamer, uden abonnement og uden funktioner, der først låses op efter en donation.</value></data>
+  <data name="Support_Text2" xml:space="preserve"><value>Hvis StudyScope hjælper dig med at lære, vil jeg sætte pris på et frivilligt bidrag. Det hjælper med at videreudvikle programmet og vedligeholde det til Windows og Linux.</value></data>
+  <data name="Support_Text3" xml:space="preserve"><value>Donationer håndteres af PayPal. Knappen åbner donationssiden i din browser; StudyScope sender ikke selv nogen data.</value></data>
+  <data name="Support_OpenFailed" xml:space="preserve"><value>Browseren kunne ikke åbnes. Du kan kopiere adressen:</value></data>
+  <data name="Support_Open" xml:space="preserve"><value>❤ Åbn i browseren</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Om StudyScope</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>Læringsprogram til computeren med understøttelse af lokale LLM’er.</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>Udvikler:</value></data>
+  <data name="About_DeveloperValue" xml:space="preserve"><value>Alexander Schwitalla (Forchheim, Øvre Franken, Tyskland)</value></data>
+  <data name="About_Formats" xml:space="preserve"><value>Understøttede formater:</value></data>
+  <data name="About_Architecture" xml:space="preserve"><value>Arkitektur:</value></data>
+  <data name="About_Description" xml:space="preserve"><value>Udviklet til målrettet videnssøgning i dit eget materiale – med dokumentchat, huskekort, mindmap, præsentation, quiz, datatabeller, rapporter, lydresuméer og forklaringsvideoer med speak.</value></data>
+  <data name="About_License" xml:space="preserve"><value>Licens:</value></data>
+  <data name="About_LicensedUnder" xml:space="preserve"><value>Licenseret under</value></data>
+  <data name="About_Source" xml:space="preserve"><value>Kildekode:</value></data>
+  <data name="About_Contact" xml:space="preserve"><value>Kontakt / feedback:</value></data>
+  <data name="Sidebar_ResizerLabel" xml:space="preserve"><value>Sidepanelets bredde</value></data>
+  <data name="Sidebar_ResizerTitle" xml:space="preserve"><value>Træk for at ændre bredden, dobbeltklik: standardbredde</value></data>
+  <data name="Sidebar_Show" xml:space="preserve"><value>Vis sidepanel</value></data>
+  <data name="Sidebar_Hide" xml:space="preserve"><value>Skjul sidepanel</value></data>
+  <data name="Sidebar_ActiveDocsShow" xml:space="preserve"><value>Aktive dokumenter – vis sidepanel</value></data>
+  <data name="Sidebar_ProfileLabel" xml:space="preserve"><value>Profil / emne:</value></data>
+  <data name="Sidebar_NewProfile" xml:space="preserve"><value>Opret ny profil</value></data>
+  <data name="Sidebar_DeleteProfile" xml:space="preserve"><value>Slet aktuel profil</value></data>
+  <data name="Sidebar_SearchPlaceholder" xml:space="preserve"><value>Søg i dokumenter…</value></data>
+  <data name="Sidebar_SelectAllTitle" xml:space="preserve"><value>Markér alle dokumenter til forespørgsler</value></data>
+  <data name="Sidebar_WebSearch" xml:space="preserve"><value>🌐 Søg også på nettet</value></data>
+  <data name="Sidebar_WebSearchTitle" xml:space="preserve"><value>Besvarer også chatspørgsmål med en websøgning. Kun det spørgsmål, du selv skriver, sendes til internettet – aldrig dine dokumenter.</value></data>
+  <data name="Sidebar_WebSearchSetupTitle" xml:space="preserve"><value>Ingen søgetjeneste konfigureret – klik for at åbne Indstillinger › Websøgning.</value></data>
+  <data name="WebNotice_Title" xml:space="preserve"><value>Slå websøgning til?</value></data>
+  <data name="WebNotice_Question" xml:space="preserve"><value>&lt;b&gt;Kun tekst, du selv skriver&lt;/b&gt; – dit chatspørgsmål eller søgeteksten, når du opretter en datatabel eller rapport – sendes til søgetjenesten &lt;b&gt;{provider}&lt;/b&gt;. Dine dokumenter, uddrag af dem og filnavne bliver på denne enhed.</value></data>
+  <data name="WebNotice_Storage" xml:space="preserve"><value>Søgetjenesten kan gemme og analysere dine forespørgsler.</value></data>
+  <data name="WebNotice_Tavily" xml:space="preserve"><value>Ifølge sin privatlivspolitik bruger Tavily også forespørgsler til at forbedre tjenesten og kan videregive dem til søgeindeks fra tredjeparter (f.eks. Google).</value></data>
+  <data name="WebNotice_LocalAi" xml:space="preserve"><value>Din chat-AI kører lokalt. Med websøgning oprettes svaret ikke længere helt offline.</value></data>
+  <data name="WebNotice_Mindmap" xml:space="preserve"><value>Spørgsmål, der kommer fra mindmappet, søger aldrig på nettet.</value></data>
+  <data name="WebNotice_Profile" xml:space="preserve"><value>Indstillingen gælder kun for profilen &lt;b&gt;{profile}&lt;/b&gt; og kan til enhver tid slås fra igen.</value></data>
+  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>Bekræftelsen gælder for profilen &lt;b&gt;{profile}&lt;/b&gt;. Fluebenet »Søg også på nettet« i chatten forbliver uændret.</value></data>
+  <data name="WebNotice_Accept" xml:space="preserve"><value>Forstået, slå til</value></data>
+  <data name="Sidebar_SelectAll" xml:space="preserve"><value>✓ Alle</value></data>
+  <data name="Sidebar_DeselectAllTitle" xml:space="preserve"><value>Fjern markering af alle dokumenter</value></data>
+  <data name="Sidebar_DeselectAll" xml:space="preserve"><value>✕ Ingen</value></data>
+  <data name="Sidebar_NoMatches" xml:space="preserve"><value>Ingen resultater for »{search}«</value></data>
+  <data name="Sidebar_NoDocuments" xml:space="preserve"><value>Ingen dokumenter indlæst</value></data>
+  <data name="Sidebar_OpenHint" xml:space="preserve"><value>Dobbeltklik for at åbne: {path}</value></data>
+  <data name="Sidebar_Remove" xml:space="preserve"><value>Fjern</value></data>
+  <data name="Sidebar_AddDocument" xml:space="preserve"><value>+ Tilføj dokument</value></data>
+  <data name="Sidebar_NewProfilePlaceholder" xml:space="preserve"><value>f.eks. Civilret, Skatteret, Projekt…</value></data>
+  <data name="Sidebar_CreateAndConfigure" xml:space="preserve"><value>Opret og konfigurer</value></data>
+  <data name="Chat_Header" xml:space="preserve"><value>{count, plural, one {Samtalehistorik (# besked)} other {Samtalehistorik (# beskeder)}}</value></data>
+  <data name="Chat_Clear" xml:space="preserve"><value>Ryd historik</value></data>
+  <data name="Chat_Export" xml:space="preserve"><value>Eksportér log</value></data>
+  <data name="Chat_Empty" xml:space="preserve"><value>Stil et spørgsmål om de markerede dokumenter…</value></data>
+  <data name="Chat_Role_User" xml:space="preserve"><value>Du</value></data>
+  <data name="Chat_Role_Assistant" xml:space="preserve"><value>Assistent (AI)</value></data>
+  <data name="Chat_Role_System" xml:space="preserve"><value>System</value></data>
+  <data name="Chat_CopyTitle" xml:space="preserve"><value>Kopiér til udklipsholder</value></data>
+  <data name="Chat_Copied" xml:space="preserve"><value>✓ Kopieret</value></data>
+  <data name="Chat_Copy" xml:space="preserve"><value>📋 Kopiér</value></data>
+  <data name="Chat_Helpful" xml:space="preserve"><value>Nyttigt</value></data>
+  <data name="Chat_NotHelpful" xml:space="preserve"><value>Ikke nyttigt</value></data>
+  <data name="Chat_RegenerateTitle" xml:space="preserve"><value>Generér igen</value></data>
+  <data name="Chat_Regenerate" xml:space="preserve"><value>↻ Generér igen</value></data>
+  <data name="Chat_SourcesDocuments" xml:space="preserve"><value>📄 Materiale:</value></data>
+  <data name="Chat_SourcesWeb" xml:space="preserve"><value>🌐 Web:</value></data>
+  <data name="Chat_SourceOpenTitle" xml:space="preserve"><value>Åbn i browseren: {url}</value></data>
+  <data name="Chat_SourceOpenFailed" xml:space="preserve"><value>Adressen kunne ikke åbnes: {url}</value></data>
+  <data name="Chat_Thinking" xml:space="preserve"><value>StudyScope tænker…</value></data>
+  <data name="Chat_CancelTitle" xml:space="preserve"><value>Annuller den aktuelle forespørgsel</value></data>
+  <data name="Chat_Cancel" xml:space="preserve"><value>✕ Annuller</value></data>
+  <data name="Chat_PlaceholderBusy" xml:space="preserve"><value>Vent, svaret genereres…</value></data>
+  <data name="Chat_Placeholder" xml:space="preserve"><value>Skriv dit spørgsmål til AI-chatbotten her…</value></data>
+  <data name="Chat_Answering" xml:space="preserve"><value>Svarer…</value></data>
+  <data name="Chat_Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Chat_CopyFailed" xml:space="preserve"><value>Kunne ikke kopiere: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Bemærk: Der er endnu ingen samtalehistorik at eksportere.</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>Luk meddelelsen</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>⚙️ Indstillinger</value></data>
+  <data name="Settings_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Settings_Tab_Ai" xml:space="preserve"><value>🤖 AI-model</value></data>
+  <data name="Settings_Tab_Speech" xml:space="preserve"><value>🔊 Oplæsning</value></data>
+  <data name="Settings_Tab_Export" xml:space="preserve"><value>🎞️ Eksport</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>🎨 Udseende</value></data>
+  <data name="Settings_Provider" xml:space="preserve"><value>AI-model / udbyder:</value></data>
+  <data name="Settings_Provider_FakeAi" xml:space="preserve"><value>Simuleret AI (testtilstand)</value></data>
+  <data name="Settings_Provider_Ollama" xml:space="preserve"><value>Ollama (lokal)</value></data>
+  <data name="Settings_Provider_LmStudio" xml:space="preserve"><value>LM Studio (lokal)</value></data>
+  <data name="Settings_Provider_Mistral" xml:space="preserve"><value>Mistral AI (cloud)</value></data>
+  <data name="Settings_Provider_Custom" xml:space="preserve"><value>Brugerdefineret (OpenAI-kompatibel)</value></data>
+  <data name="Settings_ServerCustom" xml:space="preserve"><value>Serveradresse (basis-URL, OpenAI-kompatibel):</value></data>
+  <data name="Settings_Server" xml:space="preserve"><value>Serveradresse (URL):</value></data>
+  <data name="Settings_ServerCustomPlaceholder" xml:space="preserve"><value>f.eks. https://api.groq.com/openai/v1</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Kontrollerer…</value></data>
+  <data name="Settings_FindModels" xml:space="preserve"><value>🔍 Find modeller</value></data>
+  <data name="Settings_ApiKeyOptional" xml:space="preserve"><value>API-nøgle (valgfri, f.eks. ikke nødvendig ved lokale servere):</value></data>
+  <data name="Settings_ApiKey" xml:space="preserve"><value>API-nøgle ({provider}):</value></data>
+  <data name="Settings_ApiKeyPlaceholder" xml:space="preserve"><value>Angiv API-nøglen her…</value></data>
+  <data name="Settings_FetchModels" xml:space="preserve"><value>🔄 Hent modeller online</value></data>
+  <data name="Settings_Model" xml:space="preserve"><value>Vælg model:</value></data>
+  <data name="Settings_ModelCustomPlaceholder" xml:space="preserve"><value>f.eks. llama-3.3-70b-versatile, deepseek-chat…</value></data>
+  <data name="Settings_LocalHint" xml:space="preserve"><value>ℹ️ Sørg for, at {provider} kører, og klik derefter på &lt;strong&gt;»Find modeller«&lt;/strong&gt; ovenfor.</value></data>
+  <data name="Settings_CloudHint" xml:space="preserve"><value>⚠️ Angiv først API-nøglen, og klik derefter på &lt;strong&gt;»Hent modeller online«&lt;/strong&gt; ovenfor.</value></data>
+  <data name="Settings_ResetTitle" xml:space="preserve"><value>Nulstil alle felter</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>🗑 Ryd formular</value></data>
+  <data name="Settings_Connecting" xml:space="preserve"><value>Forbinder…</value></data>
+  <data name="Settings_SaveConnect" xml:space="preserve"><value>Gem og forbind</value></data>
+  <data name="Appearance_ColorScheme" xml:space="preserve"><value>Farvetema</value></data>
+  <data name="Appearance_Currently" xml:space="preserve"><value>Aktuelt: &lt;b&gt;{scheme}&lt;/b&gt;.</value></data>
+  <data name="Appearance_CurrentDark" xml:space="preserve"><value>mørkt</value></data>
+  <data name="Appearance_CurrentLight" xml:space="preserve"><value>lyst</value></data>
+  <data name="Appearance_Note" xml:space="preserve"><value>Udseendet gælder for alle profiler. Dias, udskrift/PDF og alle eksporter (HTML, Word, PowerPoint, MP4) forbliver altid lyse.</value></data>
+  <data name="Speech_Intro" xml:space="preserve"><value>Gemini TTS opretter en lydfil (WAV) ud fra manuskriptet, ved en podcast med to stemmer. Selve manuskriptet skrives fortsat af AI’en fra »🤖 AI-model« – også en lokal AI. Du vælger, hvilken oplæsning der bruges, på fanen »🎧 Lyd«.</value></data>
+  <data name="Speech_KeyLabel" xml:space="preserve"><value>1. Gemini-API-nøgle til oplæsning:</value></data>
+  <data name="Speech_KeyNotNeeded" xml:space="preserve"><value>ikke nødvendig – chat-AI’ens nøgle bruges</value></data>
+  <data name="Speech_KeyPlaceholder" xml:space="preserve"><value>API-nøgle fra Google AI Studio…</value></data>
+  <data name="Speech_ModelLabel" xml:space="preserve"><value>2. Model:</value></data>
+  <data name="Speech_DefaultModelTitle" xml:space="preserve"><value>Brug standardmodellen</value></data>
+  <data name="Speech_Default" xml:space="preserve"><value>Standard</value></data>
+  <data name="Speech_DefaultHint" xml:space="preserve"><value>Standard: &lt;code&gt;{model}&lt;/code&gt;. Ændr kun navnet, hvis Google omdøber modellen.</value></data>
+  <data name="Speech_VoicesLabel" xml:space="preserve"><value>3. Stemmer:</value></data>
+  <data name="Speech_VoicePrimary" xml:space="preserve"><value>Fortæller / vært</value></data>
+  <data name="Speech_VoiceSecondary" xml:space="preserve"><value>Ekspert (podcast)</value></data>
+  <data name="Speech_TestTitle" xml:space="preserve"><value>Kontrollerer nøgle og model via den gratis modelforespørgsel – der genereres ingen tale</value></data>
+  <data name="Speech_Testing" xml:space="preserve"><value>Kontrollerer…</value></data>
+  <data name="Speech_Test" xml:space="preserve"><value>🔌 Test forbindelse</value></data>
+  <data name="Export_Searching" xml:space="preserve"><value>Søger efter ffmpeg…</value></data>
+  <data name="Export_PathLabel" xml:space="preserve"><value>Sti til ffmpeg (valgfri):</value></data>
+  <data name="Export_PathPlaceholderLinux" xml:space="preserve"><value>tom = søg automatisk (PATH, /usr/bin)</value></data>
+  <data name="Export_PathPlaceholderWindows" xml:space="preserve"><value>tom = søg automatisk (PATH, WinGet-mappe)</value></data>
+  <data name="Export_PathHint" xml:space="preserve"><value>Kun nødvendig, hvis ffmpeg ikke findes automatisk – f.eks. &lt;code&gt;{example}&lt;/code&gt; eller den mappe, ffmpeg ligger i.</value></data>
+  <data name="Export_InstallTitle" xml:space="preserve"><value>Installér ffmpeg</value></data>
+  <data name="Export_InstallWindows" xml:space="preserve"><value>Windows: Åbn kommandoprompten, og skriv &lt;code&gt;{command}&lt;/code&gt;, og genstart derefter StudyScope (eller brug »Find/test ffmpeg« her).</value></data>
+  <data name="Export_InstallLinux" xml:space="preserve"><value>Linux (Ubuntu/Debian): &lt;code&gt;{command}&lt;/code&gt;, Fedora: &lt;code&gt;sudo dnf install ffmpeg&lt;/code&gt;.</value></data>
+  <data name="Export_TestTitle" xml:space="preserve"><value>Søger efter ffmpeg med den angivne sti (tom = automatisk) og kontrollerer MP4/MP3 – uden at gemme</value></data>
+  <data name="Export_Testing" xml:space="preserve"><value>Søger…</value></data>
+  <data name="Export_Test" xml:space="preserve"><value>🔎 Find/test ffmpeg</value></data>
+  <data name="Dialog_MarkdownFiles" xml:space="preserve"><value>Markdown-filer (*.md)</value></data>
+  <data name="Dialog_ExportAs" xml:space="preserve"><value>Eksportér som…</value></data>
+  <data name="Dialog_AllFiles" xml:space="preserve"><value>Alle filer (*.*)</value></data>
+  <data name="Dialog_SupportedDocuments" xml:space="preserve"><value>Understøttede dokumenter (*.pdf, *.txt, *.csv)</value></data>
+  <data name="Dialog_PdfFiles" xml:space="preserve"><value>PDF-filer (*.pdf)</value></data>
+  <data name="Dialog_TextFiles" xml:space="preserve"><value>Tekstfiler (*.txt)</value></data>
+  <data name="Dialog_CsvFiles" xml:space="preserve"><value>CSV-filer (*.csv)</value></data>
+  <data name="Dialog_SelectDocument" xml:space="preserve"><value>Vælg dokument</value></data>
+  <data name="Common_PrintPdf" xml:space="preserve"><value>🖨️ Udskriv / PDF</value></data>
+  <data name="Common_ExportMd" xml:space="preserve"><value>📄 Eksport (.md)</value></data>
+  <data name="Common_ExportMdTitle" xml:space="preserve"><value>Eksportér som Markdown</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Tilbage</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>Næste</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Slet</value></data>
+  <data name="Common_WhatYouCanDo" xml:space="preserve"><value>Det kan du gøre:</value></data>
+  <data name="Common_Tip" xml:space="preserve"><value>Tip:</value></data>
+  <data name="Common_TechnicalDetailsAi" xml:space="preserve"><value>Tekniske detaljer (AI’ens svar)</value></data>
+  <data name="Common_PrintDialogFailed" xml:space="preserve"><value>⚠️ Udskriftsdialogen kunne ikke åbnes: {error}</value></data>
+  <data name="Common_Exported" xml:space="preserve"><value>✓ Eksporteret til: {file}</value></data>
+  <data name="Common_ExportFailed" xml:space="preserve"><value>⚠️ Kunne ikke eksportere: {error}</value></data>
+  <data name="Common_GenerationWait" xml:space="preserve"><value>Afhængigt af modellen og dokumenternes størrelse kan det tage et stykke tid.</value></data>
+  <data name="Flashcards_Title" xml:space="preserve"><value>Huskekort: {profile}</value></data>
+  <data name="Flashcards_Summary" xml:space="preserve"><value>{count, plural, one {# kort} other {# kort}} | Kort {progress}</value></data>
+  <data name="Flashcards_Count" xml:space="preserve"><value>Antal:</value></data>
+  <data name="Flashcards_Generating" xml:space="preserve"><value>Genererer…</value></data>
+  <data name="Flashcards_Generate" xml:space="preserve"><value>✨ Opret nye kort</value></data>
+  <data name="Flashcards_PrintTitle" xml:space="preserve"><value>Udskriv, eller gem som PDF</value></data>
+  <data name="Flashcards_DeleteAll" xml:space="preserve"><value>🗑️ Slet alle</value></data>
+  <data name="Flashcards_DeleteAllTitle" xml:space="preserve"><value>Slet alle kort i denne profil</value></data>
+  <data name="Flashcards_Mode_Title" xml:space="preserve"><value>Opret nye kort</value></data>
+  <data name="Flashcards_Mode_Question" xml:space="preserve"><value>Der {existing, plural, one {findes allerede # kort} other {findes allerede # kort}}. Hvordan skal de {count} nye kort tilføjes?</value></data>
+  <data name="Flashcards_Mode_Append" xml:space="preserve"><value>&lt;strong&gt;Føj til bunken&lt;/strong&gt; (anbefalet)</value></data>
+  <data name="Flashcards_Mode_AppendHint" xml:space="preserve"><value>Eksisterende kort og din læringsstatus bevares. Spørgsmål, der allerede findes, udelades.</value></data>
+  <data name="Flashcards_Mode_Replace" xml:space="preserve"><value>Erstat bunken</value></data>
+  <data name="Flashcards_Mode_ReplaceHint" xml:space="preserve"><value>Alle eksisterende kort erstattes af de nye.</value></data>
+  <data name="Flashcards_Mode_ReplaceWarning" xml:space="preserve"><value>⚠️ Advarsel: {count, plural, one {Det eksisterende kort} other {De # eksisterende kort}} slettes – inklusive læringsstatus ({known} lært, {difficult} til gentagelse). Det kan ikke fortrydes.</value></data>
+  <data name="Flashcards_Mode_AddCards" xml:space="preserve"><value>Tilføj kort</value></data>
+  <data name="Flashcards_GeneratingInfo" xml:space="preserve"><value>🧠 AI’en analyserer tekststykker og skriver huskekort…</value></data>
+  <data name="Flashcards_GeneratingWait" xml:space="preserve"><value>Afhængigt af hardware og kontekststørrelse kan det tage et par sekunder.</value></data>
+  <data name="Flashcards_Filter_All" xml:space="preserve"><value>Alle ({count})</value></data>
+  <data name="Flashcards_Filter_Difficult" xml:space="preserve"><value>🔴 Gentag ({count})</value></data>
+  <data name="Flashcards_Filter_New" xml:space="preserve"><value>⚪ Nye ({count})</value></data>
+  <data name="Flashcards_Filter_Known" xml:space="preserve"><value>🟢 Lært ({count})</value></data>
+  <data name="Flashcards_Empty" xml:space="preserve"><value>Ingen passende huskekort.</value></data>
+  <data name="Flashcards_EmptyHint" xml:space="preserve"><value>Markér mindst ét dokument til venstre, og klik på »✨ Opret nye kort« ovenfor.</value></data>
+  <data name="Flashcards_Answer" xml:space="preserve"><value>SVAR</value></data>
+  <data name="Flashcards_Question" xml:space="preserve"><value>SPØRGSMÅL</value></data>
+  <data name="Flashcards_Status" xml:space="preserve"><value>Status: {status}</value></data>
+  <data name="Flashcards_Status_Known" xml:space="preserve"><value>🟢 Lært</value></data>
+  <data name="Flashcards_Status_Difficult" xml:space="preserve"><value>🔴 Gentag</value></data>
+  <data name="Flashcards_Status_New" xml:space="preserve"><value>⚪ Ny</value></data>
+  <data name="Flashcards_FlipHint" xml:space="preserve"><value>Klik eller tryk på [Mellemrum] for at vende</value></data>
+  <data name="Flashcards_DidNotKnow" xml:space="preserve"><value>✕ Vidste det ikke [1]</value></data>
+  <data name="Flashcards_Knew" xml:space="preserve"><value>✓ Vidste det [2]</value></data>
+  <data name="Flashcards_Reveal" xml:space="preserve"><value>Vis svar [Mellemrum]</value></data>
+  <data name="Flashcards_KeyboardHelp" xml:space="preserve"><value>Tastaturnavigation aktiv: &lt;b&gt;Mellemrum&lt;/b&gt;: Vend | &lt;b&gt;← / →&lt;/b&gt;: Næste/Tilbage | &lt;b&gt;1&lt;/b&gt;: Vidste det ikke | &lt;b&gt;2&lt;/b&gt;: Vidste det</value></data>
+  <data name="Flashcards_PrintQuestion" xml:space="preserve"><value>Spørgsmål:</value></data>
+  <data name="Flashcards_PrintAnswer" xml:space="preserve"><value>Svar:</value></data>
+  <data name="Flashcards_NoDocuments" xml:space="preserve"><value>⚠️ Markér mindst ét dokument på listen til venstre for at oprette huskekort.</value></data>
+  <data name="Flashcards_SkippedDuplicates" xml:space="preserve"><value>{count, plural, one {# dublet blev} other {# dubletter blev}} udeladt.</value></data>
+  <data name="Flashcards_Replaced" xml:space="preserve"><value>✓ Bunken blev erstattet af {count, plural, one {# nyt huskekort} other {# nye huskekort}}.</value></data>
+  <data name="Flashcards_Added" xml:space="preserve"><value>✓ {count, plural, one {# nyt huskekort blev} other {# nye huskekort blev}} tilføjet.</value></data>
+  <data name="Flashcards_OnlyDuplicates" xml:space="preserve"><value>⚠️ AI’en returnerede kun spørgsmål, der allerede findes i bunken – intet blev tilføjet. Prøv igen, eller markér andre dokumenter.</value></data>
+  <data name="Flashcards_NothingUsable" xml:space="preserve"><value>⚠️ AI’en returnerede ingen brugbare huskekort. Klik på »Opret nye kort« igen.</value></data>
+  <data name="Flashcards_KeptExisting" xml:space="preserve"><value>Dine eksisterende kort er uændrede.</value></data>
+  <data name="Flashcards_Error" xml:space="preserve"><value>⚠️ Huskekortene kunne ikke oprettes: {error}</value></data>
+  <data name="Flashcards_ExportFileName" xml:space="preserve"><value>Huskekort_{profile}_{stamp}.md</value></data>
+  <data name="Flashcards_ExportTitle" xml:space="preserve"><value>Eksportér huskekort som…</value></data>
+  <data name="Flashcards_Cleared" xml:space="preserve"><value>✓ Alle huskekort i denne profil er slettet.</value></data>
+  <data name="Mindmap_Title" xml:space="preserve"><value>Mindmap: {name}</value></data>
+  <data name="Mindmap_NoneForProfile" xml:space="preserve"><value>Endnu intet mindmap til denne profil</value></data>
+  <data name="Mindmap_CreateTitle" xml:space="preserve"><value>Opret et mindmap ud fra de dokumenter, der er markeret til venstre</value></data>
+  <data name="Mindmap_ExpandAll" xml:space="preserve"><value>⊞ Udvid alle</value></data>
+  <data name="Mindmap_ExpandAllTitle" xml:space="preserve"><value>Udvid alle grene</value></data>
+  <data name="Mindmap_CollapseAll" xml:space="preserve"><value>⊟ Skjul alle</value></data>
+  <data name="Mindmap_CollapseAllTitle" xml:space="preserve"><value>Vis kun hovedgrene</value></data>
+  <data name="Mindmap_ZoomOut" xml:space="preserve"><value>Zoom ud</value></data>
+  <data name="Mindmap_ZoomReset" xml:space="preserve"><value>Nulstil zoom</value></data>
+  <data name="Mindmap_ZoomIn" xml:space="preserve"><value>Zoom ind</value></data>
+  <data name="Mindmap_PrintTitle" xml:space="preserve"><value>Udskriv mindmappet som grafik, eller gem det som PDF (den aktuelle visning udskrives – klik evt. først på »Udvid alle«)</value></data>
+  <data name="Mindmap_ExportTitle" xml:space="preserve"><value>Eksportér som Markdown-disposition</value></data>
+  <data name="Mindmap_DeleteTitle" xml:space="preserve"><value>Slet profilens mindmap</value></data>
+  <data name="Mindmap_GeneratingInfo" xml:space="preserve"><value>🧠 AI’en analyserer dokumenterne og ordner emnerne…</value></data>
+  <data name="Mindmap_Empty" xml:space="preserve"><value>Endnu intet mindmap.</value></data>
+  <data name="Mindmap_EmptyHint" xml:space="preserve"><value>Markér et eller flere dokumenter til venstre, og klik på »✨ {button}« ovenfor. AI’en ordner derefter indholdet som et emnetræ.</value></data>
+  <data name="Mindmap_PrintSource" xml:space="preserve"><value>{source} · Profil: {profile}</value></data>
+  <data name="Mindmap_Collapse" xml:space="preserve"><value>Skjul</value></data>
+  <data name="Mindmap_ExpandChildren" xml:space="preserve"><value>{count, plural, one {Udvid # underemne} other {Udvid # underemner}}</value></data>
+  <data name="Mindmap_NoSummary" xml:space="preserve"><value>Ingen kort beskrivelse.</value></data>
+  <data name="Mindmap_Subtopics" xml:space="preserve"><value>Underemner:</value></data>
+  <data name="Mindmap_AskInChat" xml:space="preserve"><value>💬 Forklar i chatten</value></data>
+  <data name="Mindmap_AskInChatTitle" xml:space="preserve"><value>Stil et spørgsmål om dette emne i chatten (med dit materiale som grundlag)</value></data>
+  <data name="Mindmap_DoubleClickTip" xml:space="preserve"><value>Tip: Dobbeltklik på et emne for at udvide eller skjule det.</value></data>
+  <data name="Mindmap_ExportFileName" xml:space="preserve"><value>Mindmap_{profile}_{stamp}.md</value></data>
+  <data name="Mindmap_ExportDialogTitle" xml:space="preserve"><value>Eksportér mindmap som…</value></data>
+  <data name="Presentation_Title" xml:space="preserve"><value>Præsentation: {profile}</value></data>
+  <data name="Presentation_NoneForProfile" xml:space="preserve"><value>Endnu ingen præsentation til denne profil</value></data>
+  <data name="Presentation_ReplaceWarning" xml:space="preserve"><value>Den eksisterende præsentation erstattes.</value></data>
+  <data name="Presentation_Replace" xml:space="preserve"><value>Erstat</value></data>
+  <data name="Presentation_Slides" xml:space="preserve"><value>Dias:</value></data>
+  <data name="Presentation_SlidesTitle" xml:space="preserve"><value>Antal indholdsdias ved »{button}«</value></data>
+  <data name="Presentation_GenerateTitle" xml:space="preserve"><value>AI’en opretter dias med punkter og noter ud fra de dokumenter, der er markeret til venstre</value></data>
+  <data name="Presentation_FromMindmap" xml:space="preserve"><value>🧠 Fra mindmap</value></data>
+  <data name="Presentation_FromMindmapTitle" xml:space="preserve"><value>Udled dias fra profilens mindmap (uden AI, med det samme)</value></data>
+  <data name="Presentation_PresentTitle" xml:space="preserve"><value>Start præsentationen fra første dias (Esc afslutter)</value></data>
+  <data name="Presentation_PrintTitle" xml:space="preserve"><value>Udskriv dias, eller gem som PDF (ét dias pr. side)</value></data>
+  <data name="Presentation_PptxTitle" xml:space="preserve"><value>Gem som PowerPoint-fil (.pptx) – med noter</value></data>
+  <data name="Presentation_DeleteTitle" xml:space="preserve"><value>Slet profilens præsentation</value></data>
+  <data name="Presentation_GeneratingInfo" xml:space="preserve"><value>📽️ AI’en strukturerer indholdet og skriver diasene…</value></data>
+  <data name="Presentation_Empty" xml:space="preserve"><value>Endnu ingen præsentation.</value></data>
+  <data name="Presentation_EmptyHint" xml:space="preserve"><value>&lt;b&gt;✨ {ai}:&lt;/b&gt; AI’en skriver dias med punkter og noter ud fra de dokumenter, der er markeret til venstre.&lt;br /&gt;&lt;b&gt;{mindmap}:&lt;/b&gt; Profilens mindmap omdannes straks til dias – hver hovedgren bliver til et dias.</value></data>
+  <data name="Presentation_SlideOf" xml:space="preserve"><value>Dias {progress}</value></data>
+  <data name="Presentation_PresentFromHere" xml:space="preserve"><value>▶ Præsentér herfra</value></data>
+  <data name="Presentation_PresentFromHereTitle" xml:space="preserve"><value>Start præsentationen fra dette dias</value></data>
+  <data name="Presentation_SpeakerNotes" xml:space="preserve"><value>Noter</value></data>
+  <data name="Presentation_NoNotes" xml:space="preserve"><value>Ingen noter til dette dias.</value></data>
+  <data name="Presentation_PresentHint" xml:space="preserve"><value>{progress} · → / klik: næste · ←: tilbage · Esc: afslut</value></data>
+  <data name="Presentation_PptxFilter" xml:space="preserve"><value>PowerPoint-præsentation (*.pptx)</value></data>
+  <data name="Presentation_SaveAs" xml:space="preserve"><value>Gem præsentation som…</value></data>
+  <data name="Quiz_Title" xml:space="preserve"><value>Quiz: {profile}</value></data>
+  <data name="Quiz_NoTopicsYet" xml:space="preserve"><value>Endnu ingen emner oprettet</value></data>
+  <data name="Quiz_Summary" xml:space="preserve"><value>{topics, plural, one {# emne} other {# emner}} · {questions, plural, one {# spørgsmål} other {# spørgsmål}} i banken · {runs, plural, one {# runde} other {# runder}} i historikken</value></data>
+  <data name="Quiz_NewTopicTitle" xml:space="preserve"><value>Opret dit eget emne med dokumenter</value></data>
+  <data name="Quiz_SuggestTitle" xml:space="preserve"><value>AI’en foreslår emner ud fra de dokumenter, der er markeret til venstre</value></data>
+  <data name="Quiz_BusyHint" xml:space="preserve"><value>Genererede spørgsmål gemmes og genbruges i senere quizrunder.</value></data>
+  <data name="Quiz_EditTopic" xml:space="preserve"><value>✏️ Rediger emne</value></data>
+  <data name="Quiz_Name" xml:space="preserve"><value>Navn</value></data>
+  <data name="Quiz_NamePlaceholder" xml:space="preserve"><value>f.eks. Fotosyntese</value></data>
+  <data name="Quiz_Description" xml:space="preserve"><value>Hvad handler det om?</value></data>
+  <data name="Quiz_DescriptionHint" xml:space="preserve"><value>(valgfrit – hjælper AI’en med at finde passende tekststykker)</value></data>
+  <data name="Quiz_DescriptionPlaceholder" xml:space="preserve"><value>f.eks. lysreaktioner, Calvin-cyklus og kloroplaster</value></data>
+  <data name="Quiz_Documents" xml:space="preserve"><value>Dokumenter, som spørgsmålene kommer fra</value></data>
+  <data name="Quiz_NoDocuments" xml:space="preserve"><value>Denne profil har endnu ingen dokumenter. Tilføj først dokumenter til venstre.</value></data>
+  <data name="Quiz_NotFound" xml:space="preserve"><value>(ikke fundet)</value></data>
+  <data name="Quiz_Suggestions" xml:space="preserve"><value>✨ Emneforslag fra AI’en</value></data>
+  <data name="Quiz_SuggestionsHint" xml:space="preserve"><value>Sæt flueben ved de emner, du vil tilføje. De bygger på de aktuelt markerede dokumenter.</value></data>
+  <data name="Quiz_AcceptSelected" xml:space="preserve"><value>Tilføj valgte</value></data>
+  <data name="Quiz_Dismiss" xml:space="preserve"><value>Kassér</value></data>
+  <data name="Quiz_Topics" xml:space="preserve"><value>📚 Emner</value></data>
+  <data name="Quiz_SelectAll" xml:space="preserve"><value>vælg alle</value></data>
+  <data name="Quiz_SelectNone" xml:space="preserve"><value>ingen</value></data>
+  <data name="Quiz_Empty" xml:space="preserve"><value>&lt;b&gt;Endnu ingen emner.&lt;/b&gt;&lt;br /&gt;Opret selv et emne med &lt;b&gt;{newTopic}&lt;/b&gt; (navn + dokumenter)&lt;br /&gt;eller lad AI’en finde emner i de dokumenter, der er markeret til venstre, med &lt;b&gt;{suggest}&lt;/b&gt;.</value></data>
+  <data name="Quiz_SelectForQuiz" xml:space="preserve"><value>Vælg til quizzen</value></data>
+  <data name="Quiz_AiBadge" xml:space="preserve"><value>AI</value></data>
+  <data name="Quiz_TopicPool" xml:space="preserve"><value>❓ {count, plural, one {# spørgsmål} other {# spørgsmål}} i banken</value></data>
+  <data name="Quiz_TopicStats" xml:space="preserve"><value>ud fra {count, plural, one {# svar} other {# svar}}</value></data>
+  <data name="Quiz_Percent" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Quiz_DeleteConfirm" xml:space="preserve"><value>Slet?</value></data>
+  <data name="Quiz_DontDelete" xml:space="preserve"><value>Slet ikke</value></data>
+  <data name="Quiz_EditTopicTitle" xml:space="preserve"><value>Rediger emne (navn, beskrivelse, dokumenter)</value></data>
+  <data name="Quiz_ResetQuestionsTitle" xml:space="preserve"><value>Kassér spørgsmålsbanken – AI’en genererer nye spørgsmål til næste quiz</value></data>
+  <data name="Quiz_DeleteTopicTitle" xml:space="preserve"><value>Slet emne</value></data>
+  <data name="Quiz_SelectedTopics" xml:space="preserve"><value>Valgte emner: &lt;b&gt;{selected}&lt;/b&gt; af {total}</value></data>
+  <data name="Quiz_QuestionCount" xml:space="preserve"><value>Antal spørgsmål ({min}–{max})</value></data>
+  <data name="Quiz_Mode" xml:space="preserve"><value>Tilstand</value></data>
+  <data name="Quiz_LearnMode" xml:space="preserve"><value>🎓 Øvetilstand</value></data>
+  <data name="Quiz_LearnModeHint" xml:space="preserve"><value>Feedback og forklaring efter hvert spørgsmål</value></data>
+  <data name="Quiz_ExamMode" xml:space="preserve"><value>📝 Eksamenstilstand</value></data>
+  <data name="Quiz_ExamModeHint" xml:space="preserve"><value>Besvar alle spørgsmål, resultat til sidst</value></data>
+  <data name="Quiz_QuestionTypes" xml:space="preserve"><value>Spørgsmålstyper</value></data>
+  <data name="Quiz_Type_Single" xml:space="preserve"><value>Multiple choice – ét rigtigt svar</value></data>
+  <data name="Quiz_Type_TrueFalse" xml:space="preserve"><value>Sandt / falsk</value></data>
+  <data name="Quiz_Type_Multiple" xml:space="preserve"><value>Flere rigtige svar</value></data>
+  <data name="Quiz_StartWithCount" xml:space="preserve"><value>▶ Start quiz med {count, plural, one {# spørgsmål} other {# spørgsmål}}</value></data>
+  <data name="Quiz_StartHint" xml:space="preserve"><value>AI’en genererer manglende spørgsmål automatisk (i pakker á 10). Genererede spørgsmål gemmes og genbruges – nye og senest forkert besvarede spørgsmål kommer først.</value></data>
+  <data name="Quiz_History" xml:space="preserve"><value>📈 Historik</value></data>
+  <data name="Quiz_ReallyDelete" xml:space="preserve"><value>Ja, slet</value></data>
+  <data name="Quiz_No" xml:space="preserve"><value>Nej</value></data>
+  <data name="Quiz_ClearHistory" xml:space="preserve"><value>Slet historik</value></data>
+  <data name="Quiz_NoHistory" xml:space="preserve"><value>Endnu ingen quizrunder spillet.</value></data>
+  <data name="Quiz_HistoryDateFormat" xml:space="preserve"><value>dd.MM HH:mm</value></data>
+  <data name="Quiz_ShowLess" xml:space="preserve"><value>vis færre</value></data>
+  <data name="Quiz_ShowAll" xml:space="preserve"><value>vis alle {count}</value></data>
+  <data name="Quiz_QuestionOf" xml:space="preserve"><value>Spørgsmål {number} af {total}</value></data>
+  <data name="Quiz_CorrectSoFar" xml:space="preserve"><value>{correct} af {checked} rigtige</value></data>
+  <data name="Quiz_AbortConfirm" xml:space="preserve"><value>Afbryd quizzen? Resultatet gemmes ikke.</value></data>
+  <data name="Quiz_AbortYes" xml:space="preserve"><value>Ja, afbryd</value></data>
+  <data name="Quiz_KeepPlaying" xml:space="preserve"><value>Spil videre</value></data>
+  <data name="Quiz_Abort" xml:space="preserve"><value>Afbryd quiz</value></data>
+  <data name="Quiz_DotTitle" xml:space="preserve"><value>Spørgsmål {number}</value></data>
+  <data name="Quiz_DotTitleAnswered" xml:space="preserve"><value>Spørgsmål {number} (besvaret)</value></data>
+  <data name="Quiz_Hint_TrueFalse" xml:space="preserve"><value>Er udsagnet sandt eller falsk?</value></data>
+  <data name="Quiz_Hint_Multiple" xml:space="preserve"><value>Flere svar er rigtige ({count}) – vælg alle de rigtige.</value></data>
+  <data name="Quiz_Hint_Single" xml:space="preserve"><value>Ét svar er rigtigt.</value></data>
+  <data name="Quiz_Correct" xml:space="preserve"><value>✓ Rigtigt!</value></data>
+  <data name="Quiz_Wrong" xml:space="preserve"><value>✗ Desværre forkert.</value></data>
+  <data name="Quiz_NotAnswered" xml:space="preserve"><value>✗ Ikke besvaret.</value></data>
+  <data name="Quiz_KeyboardLearn" xml:space="preserve"><value>Tastatur: {keys} for at vælge, Enter for at tjekke/fortsætte</value></data>
+  <data name="Quiz_KeyboardExam" xml:space="preserve"><value>Tastatur: {keys} for at vælge, Enter for at fortsætte</value></data>
+  <data name="Quiz_CheckAnswer" xml:space="preserve"><value>Tjek svar</value></data>
+  <data name="Quiz_ShowResult" xml:space="preserve"><value>Vis resultat</value></data>
+  <data name="Quiz_Unanswered" xml:space="preserve"><value>{count, plural, one {# spørgsmål ubesvaret – tæller} other {# spørgsmål ubesvaret – tæller}} som forkert.</value></data>
+  <data name="Quiz_SubmitAnyway" xml:space="preserve"><value>Aflever alligevel</value></data>
+  <data name="Quiz_Submit" xml:space="preserve"><value>✔ Aflever</value></data>
+  <data name="Quiz_ScoreOf" xml:space="preserve"><value>{correct} af {total}</value></data>
+  <data name="Quiz_RetryWrong" xml:space="preserve"><value>🔁 Gentag forkerte ({count})</value></data>
+  <data name="Quiz_BackToLibrary" xml:space="preserve"><value>Til oversigten / ny quiz</value></data>
+  <data name="Quiz_AllWithSolutions" xml:space="preserve"><value>Alle spørgsmål med løsning</value></data>
+  <data name="Quiz_OnlyWrong" xml:space="preserve"><value>vis kun forkerte</value></data>
+  <data name="Quiz_YourAnswer" xml:space="preserve"><value>← Dit svar</value></data>
+  <data name="Common_Apply" xml:space="preserve"><value>Anvend</value></data>
+  <data name="Common_Rename" xml:space="preserve"><value>Omdøb</value></data>
+  <data name="Common_DeleteConfirm" xml:space="preserve"><value>Slet?</value></data>
+  <data name="Common_DontDelete" xml:space="preserve"><value>Slet ikke</value></data>
+  <data name="Common_Template" xml:space="preserve"><value>Skabelon</value></data>
+  <data name="Common_YourInstructions" xml:space="preserve"><value>Dine instruktioner</value></data>
+  <data name="Common_ActivateDocument" xml:space="preserve"><value>Markér mindst ét dokument til venstre.</value></data>
+  <data name="DataTable_Title" xml:space="preserve"><value>Datatabeller: {profile}</value></data>
+  <data name="DataTable_New" xml:space="preserve"><value>➕ Ny tabel</value></data>
+  <data name="DataTable_BusyAppending" xml:space="preserve"><value>📊 AI’en søger efter flere rækker i dokumenterne…</value></data>
+  <data name="DataTable_BusyGenerating" xml:space="preserve"><value>📊 AI’en læser dokumenterne og sammensætter tabellen ({template})…</value></data>
+  <data name="DataTable_FormTitle" xml:space="preserve"><value>➕ Ny datatabel</value></data>
+  <data name="DataTable_ColumnsExample" xml:space="preserve"><value>Kolonner f.eks.: {columns}</value></data>
+  <data name="DataTable_CustomPlaceholder" xml:space="preserve"><value>f.eks. Alle skattetyper med skattesats, beregningsgrundlag og eksempel</value></data>
+  <data name="DataTable_ColumnsPlaceholder" xml:space="preserve"><value>f.eks. Skattetype, skattesats, eksempel</value></data>
+  <data name="DataTable_ColumnsHint" xml:space="preserve"><value>Lad feltet være tomt, så foreslår AI’en passende kolonner. Kolonnen »{source}« tilføjes altid automatisk.</value></data>
+  <data name="DataTable_TopicPlaceholder" xml:space="preserve"><value>f.eks. Fotosyntese</value></data>
+  <data name="DataTable_TopicHint" xml:space="preserve"><value>Afgrænser tabellen til passende tekststykker; ellers bruges hele materialet.</value></data>
+  <data name="Report_WebQueryPlaceholder" xml:space="preserve"><value>f.eks. aktuel forskning i C4-planter</value></data>
+  <data name="WebForm_Title" xml:space="preserve"><value>Søger også på nettet ved oprettelsen. Kun den søgetekst, du angiver nedenfor, sendes – aldrig dine dokumenter.</value></data>
+  <data name="DataTable_AppendWebSearch" xml:space="preserve"><value>🌐 Søg også på nettet ved tilføjelse</value></data>
+  <data name="WebForm_QueryLabel" xml:space="preserve"><value>Søg på nettet efter</value></data>
+  <data name="WebForm_QueryPlaceholder" xml:space="preserve"><value>f.eks. nøgletal fotosyntese C4-planter</value></data>
+  <data name="WebForm_QueryMeta" xml:space="preserve"><value>Websøgning: »{query}«</value></data>
+  <data name="WebForm_BadgeTitle" xml:space="preserve"><value>Indeholder oplysninger fra nettet</value></data>
+  <data name="WebForm_Busy" xml:space="preserve"><value>🌐 Søger på nettet…</value></data>
+  <data name="DataTable_Saved" xml:space="preserve"><value>📊 Gemte tabeller</value></data>
+  <data name="DataTable_ItemMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# række} other {# rækker}} · {date}</value></data>
+  <data name="DataTable_DeleteTable" xml:space="preserve"><value>Slet tabel</value></data>
+  <data name="DataTable_ShowList" xml:space="preserve"><value>Vis tabellisten</value></data>
+  <data name="DataTable_HideList" xml:space="preserve"><value>Skjul tabellisten – mere plads til tabellen</value></data>
+  <data name="DataTable_TopicMeta" xml:space="preserve"><value>Emne: {topic}</value></data>
+  <data name="DataTable_SizeMeta" xml:space="preserve"><value>{rows} / {max, plural, one {# række} other {# rækker}} · {columns, plural, one {# kolonne} other {# kolonner}}</value></data>
+  <data name="DataTable_SourcesMeta" xml:space="preserve"><value>Kilder: {sources}</value></data>
+  <data name="DataTable_AddMoreRowsTitle" xml:space="preserve"><value>AI’en søger efter flere rækker i dokumenterne; dubletter udelades</value></data>
+  <data name="DataTable_AddRow" xml:space="preserve"><value>➕ Række</value></data>
+  <data name="DataTable_AddRowTitle" xml:space="preserve"><value>Tilføj en tom række</value></data>
+  <data name="DataTable_AddColumn" xml:space="preserve"><value>➕ Kolonne</value></data>
+  <data name="DataTable_AddColumnTitle" xml:space="preserve"><value>Tilføj kolonne</value></data>
+  <data name="DataTable_NewColumnPlaceholder" xml:space="preserve"><value>Navn på den nye kolonne</value></data>
+  <data name="DataTable_Add" xml:space="preserve"><value>Tilføj</value></data>
+  <data name="DataTable_FilterPlaceholder" xml:space="preserve"><value>🔍 Filtrér (alle ord skal forekomme)</value></data>
+  <data name="DataTable_FilterCount" xml:space="preserve"><value>{visible} af {total, plural, one {# række} other {# rækker}}</value></data>
+  <data name="DataTable_ClearFilter" xml:space="preserve"><value>Ryd filter</value></data>
+  <data name="DataTable_ExportFilteredTitle" xml:space="preserve"><value>Ellers eksporteres alle rækker (i den aktuelle sortering)</value></data>
+  <data name="DataTable_ExportFilteredOnly" xml:space="preserve"><value>Eksportér kun filtrerede rækker</value></data>
+  <data name="DataTable_ClearSort" xml:space="preserve"><value>Fjern sortering</value></data>
+  <data name="DataTable_ExcelTitle" xml:space="preserve"><value>Gem som Excel-projektmappe</value></data>
+  <data name="DataTable_CsvTitle" xml:space="preserve"><value>Gem som CSV-fil (semikolon, til Excel)</value></data>
+  <data name="DataTable_MarkdownTitle" xml:space="preserve"><value>Gem som Markdown-tabel</value></data>
+  <data name="DataTable_PdfTitle" xml:space="preserve"><value>Udskriv, eller gem som PDF (aktuel visning)</value></data>
+  <data name="DataTable_PrintMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# række} other {# rækker}} · StudyScope, {date}</value></data>
+  <data name="DataTable_DeleteColumnConfirm" xml:space="preserve"><value>Slet »{name}«?</value></data>
+  <data name="DataTable_Sort" xml:space="preserve"><value>Sortér</value></data>
+  <data name="DataTable_RenameColumn" xml:space="preserve"><value>Omdøb kolonne</value></data>
+  <data name="DataTable_DeleteColumn" xml:space="preserve"><value>Slet kolonne</value></data>
+  <data name="DataTable_SortBySource" xml:space="preserve"><value>Sortér efter kilde</value></data>
+  <data name="DataTable_DeleteRow" xml:space="preserve"><value>Slet række</value></data>
+  <data name="DataTable_NoFilterMatch" xml:space="preserve"><value>Ingen rækker passer til filteret.</value></data>
+  <data name="DataTable_NoRows" xml:space="preserve"><value>Tabellen har endnu ingen rækker.</value></data>
+  <data name="DataTable_EditHint" xml:space="preserve"><value>Dobbeltklik på en celle for at redigere den – Enter anvender, Esc annullerer. Ændringer gemmes med det samme.</value></data>
+  <data name="DataTable_SourceCellTitle" xml:space="preserve"><value>Kildedokument – dobbeltklik for at ændre</value></data>
+  <data name="DataTable_EmptyTitle" xml:space="preserve"><value>Ingen tabel valgt endnu.</value></data>
+  <data name="DataTable_EmptyHint" xml:space="preserve"><value>Markér dokumenterne til venstre, vælg en skabelon, og klik på »{button}«. AI’en finder oplysningerne i dit materiale – hver række med sin kilde. Tabellen kan sorteres, filtreres, redigeres og gemmes som Excel, CSV, Markdown eller PDF.</value></data>
+  <data name="DataTable_PrintTip" xml:space="preserve"><value>Alternativ: Gem tabellen som »{button}«, og udskriv den der.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Rapporter: {profile}</value></data>
+  <data name="Report_New" xml:space="preserve"><value>➕ Ny rapport</value></data>
+  <data name="Report_Busy" xml:space="preserve"><value>📑 AI’en læser dokumenterne og skriver rapporten ({template})…</value></data>
+  <data name="Report_FormTitle" xml:space="preserve"><value>➕ Ny rapport</value></data>
+  <data name="Report_CustomPlaceholder" xml:space="preserve"><value>f.eks. Sammenlign skattetyperne i en oversigt med fordele og ulemper</value></data>
+  <data name="Report_EmbedTitle" xml:space="preserve"><value>Indlejr studieindhold</value></data>
+  <data name="Report_EmbedMindmapFull" xml:space="preserve"><value>🧠 Mindmap</value></data>
+  <data name="Report_EmbedFlashcardsFull" xml:space="preserve"><value>🎴 Huskekort</value></data>
+  <data name="Report_EmbedQuizFull" xml:space="preserve"><value>❓ Test dig selv (quizspørgsmål)</value></data>
+  <data name="Report_EmbedPresentationFull" xml:space="preserve"><value>📽️ Præsentation</value></data>
+  <data name="Report_EmbedDataTablesFull" xml:space="preserve"><value>📊 Datatabeller</value></data>
+  <data name="Report_EmbedAudioFull" xml:space="preserve"><value>🎧 Lydmanuskripter (tekst)</value></data>
+  <data name="Report_EmbedVideoFull" xml:space="preserve"><value>🎬 Videomanuskripter (tekst)</value></data>
+  <data name="Report_MindmapPresent" xml:space="preserve"><value>findes</value></data>
+  <data name="Report_MindmapMissing" xml:space="preserve"><value>endnu intet</value></data>
+  <data name="Report_SlideCount" xml:space="preserve"><value>{count, plural, one {# dias} other {# dias}}</value></data>
+  <data name="Report_EmbedHint" xml:space="preserve"><value>Manglende indhold opretter du på fanerne Mindmap, Huskekort, Quiz, Præsentation, Datatabel, Lyd og Video.</value></data>
+  <data name="Report_Saved" xml:space="preserve"><value>📑 Gemte rapporter</value></data>
+  <data name="Report_ItemMeta" xml:space="preserve"><value>{template} · {date}</value></data>
+  <data name="Report_DeleteReport" xml:space="preserve"><value>Slet rapport</value></data>
+  <data name="Report_Embedded" xml:space="preserve"><value>Indlejret:</value></data>
+  <data name="Report_EmbedMindmap" xml:space="preserve"><value>Mindmap</value></data>
+  <data name="Report_EmbedFlashcards" xml:space="preserve"><value>Huskekort</value></data>
+  <data name="Report_EmbedQuiz" xml:space="preserve"><value>Test dig selv</value></data>
+  <data name="Report_EmbedPresentation" xml:space="preserve"><value>Præsentation</value></data>
+  <data name="Report_EmbedDataTables" xml:space="preserve"><value>Datatabeller</value></data>
+  <data name="Report_EmbedAudio" xml:space="preserve"><value>Lydmanuskripter</value></data>
+  <data name="Report_EmbedVideo" xml:space="preserve"><value>Videomanuskripter</value></data>
+  <data name="Report_WordTitle" xml:space="preserve"><value>Gem som Word-dokument</value></data>
+  <data name="Report_PdfTitle" xml:space="preserve"><value>Udskriv, eller gem som PDF (alt udvidet, med løsninger)</value></data>
+  <data name="Report_MarkdownTitle" xml:space="preserve"><value>Gem som Markdown-fil</value></data>
+  <data name="Report_TextTitle" xml:space="preserve"><value>Gem som ren tekstfil</value></data>
+  <data name="Report_HtmlTitle" xml:space="preserve"><value>Gem som interaktiv webside – virker i browseren også uden StudyScope</value></data>
+  <data name="Report_EmbedPlayersTitle" xml:space="preserve"><value>Kun til »{button}«: én afspiller pr. video med dias, punkter og lyd. Kun lyd med en aktuel Gemini-lydfil, ellers lydløst i fast tempo.</value></data>
+  <data name="Report_EmbedPlayers" xml:space="preserve"><value>🎬 Indlejr videoer i HTML-rapporten (afspiller med dias og lyd)</value></data>
+  <data name="Report_UseMp3" xml:space="preserve"><value>Lyd som MP3 (mindre)</value></data>
+  <data name="Report_FrameTitle" xml:space="preserve"><value>Rapport</value></data>
+  <data name="Report_EmptyTitle" xml:space="preserve"><value>Ingen rapport valgt endnu.</value></data>
+  <data name="Report_EmptyHint" xml:space="preserve"><value>Markér dokumenterne til venstre, vælg en skabelon, og klik på »{button}«. Rapporten vises interaktivt – med mindmap, huskekort, test dig selv, dias og datatabeller – og kan gemmes som Word, PDF, Markdown, tekst eller HTML.</value></data>
+  <data name="Report_EmbedUnavailable" xml:space="preserve"><value>Findes endnu ikke – opret det på den tilsvarende fane</value></data>
+  <data name="Report_PrintTip" xml:space="preserve"><value>Alternativ: Gem rapporten som »{button}«, åbn den i browseren, og udskriv den eller gem den som PDF der.</value></data>
+  <data name="Report_HtmlButton" xml:space="preserve"><value>🌐 HTML</value></data>
+  <data name="DataTable_ExcelButton" xml:space="preserve"><value>📗 Excel</value></data>
+  <data name="Common_TitleLabel" xml:space="preserve"><value>Titel</value></data>
+  <data name="Common_TitleOptionalHint" xml:space="preserve"><value>(valgfrit – ellers vælger AI’en en)</value></data>
+  <data name="Common_OptionalHint" xml:space="preserve"><value>(valgfrit)</value></data>
+  <data name="Common_NoActiveDocument" xml:space="preserve"><value>intet dokument markeret</value></data>
+  <data name="Common_ActiveDocuments" xml:space="preserve"><value>{count, plural, one {# markeret dokument} other {# markerede dokumenter}}</value></data>
+  <data name="Common_BasedOn" xml:space="preserve"><value>{items} · Baseret på: {documents}</value></data>
+  <data name="DataTable_NoTables" xml:space="preserve"><value>Endnu ingen tabeller</value></data>
+  <data name="DataTable_TableCount" xml:space="preserve"><value>{count, plural, one {# tabel} other {# tabeller}}</value></data>
+  <data name="DataTable_ColumnsLabel" xml:space="preserve"><value>Kolonner</value></data>
+  <data name="DataTable_ColumnsLabelHint" xml:space="preserve"><value>(valgfrit – adskilt med komma)</value></data>
+  <data name="DataTable_TopicLabel" xml:space="preserve"><value>Emne / søgeord</value></data>
+  <data name="DataTable_SaveAsTitle" xml:space="preserve"><value>Gem datatabel som…</value></data>
+  <data name="Report_NoReports" xml:space="preserve"><value>Endnu ingen rapporter</value></data>
+  <data name="Report_ReportCount" xml:space="preserve"><value>{count, plural, one {# rapport} other {# rapporter}}</value></data>
+  <data name="Report_SaveAsTitle" xml:space="preserve"><value>Gem rapport som…</value></data>
+  <data name="Common_TechnicalDetails" xml:space="preserve"><value>Tekniske detaljer</value></data>
+  <data name="Common_Play" xml:space="preserve"><value>Afspil</value></data>
+  <data name="Common_Paused" xml:space="preserve"><value>sat på pause</value></data>
+  <data name="Common_Tempo" xml:space="preserve"><value>Hastighed</value></data>
+  <data name="Common_TempoTitle" xml:space="preserve"><value>Talehastighed</value></data>
+  <data name="Common_EditHintCtrlEnter" xml:space="preserve"><value>Ctrl+Enter anvender, Esc annullerer.</value></data>
+  <data name="Common_DoubleClickToEdit" xml:space="preserve"><value>Dobbeltklik for at redigere</value></data>
+  <data name="Common_SourcesMeta" xml:space="preserve"><value>Kilder: {sources}</value></data>
+  <data name="Common_CreatedOn" xml:space="preserve"><value>oprettet {date}</value></data>
+  <data name="Common_GenerateNow" xml:space="preserve"><value>Opret nu</value></data>
+  <data name="Common_EstimatePrefix" xml:space="preserve"><value>Anslået: {estimate}</value></data>
+  <data name="Speech_PanelTitle" xml:space="preserve"><value>🔊 Oplæsning</value></data>
+  <data name="Speech_RecheckTitle" xml:space="preserve"><value>Tjek tilgængelighed og stemmer igen (f.eks. efter installation af en stemme)</value></data>
+  <data name="Speech_NotAvailableTitle" xml:space="preserve"><value>Ikke tilgængelig: {message} {hint}</value></data>
+  <data name="Speech_Current" xml:space="preserve"><value>Aktuelt:</value></data>
+  <data name="Speech_SetupGemini" xml:space="preserve"><value>⚙️ Konfigurer Gemini TTS (Indstillinger › Oplæsning)</value></data>
+  <data name="Speech_Voice" xml:space="preserve"><value>Stemme</value></data>
+  <data name="Speech_VoiceFor" xml:space="preserve"><value>Stemme: {role}</value></data>
+  <data name="Speech_VoiceAuto" xml:space="preserve"><value>Automatisk ({voice})</value></data>
+  <data name="Speech_VoiceDefault" xml:space="preserve"><value>Standard</value></data>
+  <data name="Speech_VoiceOnline" xml:space="preserve"><value>online</value></data>
+  <data name="Speech_FileExport" xml:space="preserve"><value>💾 Fileksport: {hint}</value></data>
+  <data name="Speech_SettingsTitle" xml:space="preserve"><value>Skift nøgle, model og stemmer</value></data>
+  <data name="Speech_Settings" xml:space="preserve"><value>⚙️ Nøgle, model, stemmer</value></data>
+  <data name="Speech_LocalAiNote" xml:space="preserve"><value>ℹ️ {hint} Ollama og LM Studio kan ikke selv generere tale.</value></data>
+  <data name="Speech_SetupFfmpeg" xml:space="preserve"><value>⚙️ Konfigurer ffmpeg</value></data>
+  <data name="SystemVoice_NotReady" xml:space="preserve"><value>Oplæsningen er ikke klar endnu. Åbn fanen igen.</value></data>
+  <data name="SystemVoice_NotSupported" xml:space="preserve"><value>Dit system understøtter ikke oplæsning.</value></data>
+  <data name="SystemVoice_VoiceUnavailable" xml:space="preserve"><value>Den valgte stemme er ikke tilgængelig. Vælg en anden stemme.</value></data>
+  <data name="SystemVoice_LanguageUnavailable" xml:space="preserve"><value>Der er ikke installeret nogen stemme til sproget. Installér en stemme til indslagets sprog, eller vælg en anden stemme.</value></data>
+  <data name="SystemVoice_NoAudioDevice" xml:space="preserve"><value>Oplæsningen kunne ikke startes. Er en lydenhed tilsluttet og aktiveret?</value></data>
+  <data name="SystemVoice_Network" xml:space="preserve"><value>Den valgte onlinestemme kan ikke nås. Vælg en offlinestemme, eller tjek internetforbindelsen.</value></data>
+  <data name="SystemVoice_Blocked" xml:space="preserve"><value>Oplæsningen blev blokeret af systemet. Klik på »{button}« igen.</value></data>
+  <data name="SystemVoice_Failed" xml:space="preserve"><value>Oplæsningen mislykkedes ({code}).</value></data>
+  <data name="Audio_Title" xml:space="preserve"><value>Lydresumé: {profile}</value></data>
+  <data name="Audio_NoItems" xml:space="preserve"><value>Endnu ingen indslag</value></data>
+  <data name="Audio_ItemCount" xml:space="preserve"><value>{count, plural, one {# indslag} other {# indslag}}</value></data>
+  <data name="Audio_New" xml:space="preserve"><value>➕ Nyt indslag</value></data>
+  <data name="Audio_Mp3Saving" xml:space="preserve"><value>🎵 Gemmer MP3… {percent} %</value></data>
+  <data name="Audio_CancelNoHalfFile" xml:space="preserve"><value>Hvis du annullerer, efterlades der ingen halv fil.</value></data>
+  <data name="Audio_Generating" xml:space="preserve"><value>🎙️ {provider} opretter lydfilen… {progress}</value></data>
+  <data name="Audio_GeneratingHint" xml:space="preserve"><value>Lange manuskripter oprettes i flere dele. Hvis du annullerer, gemmes der ingen fil.</value></data>
+  <data name="Audio_BusyScript" xml:space="preserve"><value>🎧 AI’en læser dokumenterne og skriver manuskriptet ({format}, {length})…</value></data>
+  <data name="Audio_BusyHint" xml:space="preserve"><value>Afhængigt af modellen og længden kan det tage et stykke tid.</value></data>
+  <data name="Audio_FormTitle" xml:space="preserve"><value>➕ Nyt lydindslag</value></data>
+  <data name="Audio_Format" xml:space="preserve"><value>Format</value></data>
+  <data name="Audio_Length" xml:space="preserve"><value>Længde</value></data>
+  <data name="Audio_TopicLabel" xml:space="preserve"><value>Fokus / emne</value></data>
+  <data name="Audio_TopicPlaceholder" xml:space="preserve"><value>f.eks. Fotosyntese</value></data>
+  <data name="Audio_TopicHint" xml:space="preserve"><value>Afgrænser indslaget til passende tekststykker; ellers bruges hele materialet.</value></data>
+  <data name="Audio_FormHint" xml:space="preserve"><value>AI’en fra dine indstillinger skriver manuskriptet; det læses op med den valgte oplæsning.</value></data>
+  <data name="Audio_Saved" xml:space="preserve"><value>🎧 Gemte indslag</value></data>
+  <data name="Audio_ItemMeta" xml:space="preserve"><value>{format} · {minutes} · {date}</value></data>
+  <data name="Audio_DeleteItem" xml:space="preserve"><value>Slet indslag (inklusive lydfil)</value></data>
+  <data name="Audio_HeadMeta" xml:space="preserve"><value>{format} · {segments} · {words, plural, one {# ord} other {# ord}} · {minutes}</value></data>
+  <data name="Audio_FocusMeta" xml:space="preserve"><value>Fokus: {topic}</value></data>
+  <data name="Audio_ExportTextTitle" xml:space="preserve"><value>Gem manuskript som tekstfil</value></data>
+  <data name="Audio_ExportMarkdownTitle" xml:space="preserve"><value>Gem manuskript som Markdown</value></data>
+  <data name="Audio_PreviousSegment" xml:space="preserve"><value>Forrige segment</value></data>
+  <data name="Audio_NextSegment" xml:space="preserve"><value>Næste segment</value></data>
+  <data name="Audio_ChangeSpeaker" xml:space="preserve"><value>Skift taler</value></data>
+  <data name="Audio_PausedBadge" xml:space="preserve"><value>⏸ sat på pause</value></data>
+  <data name="Audio_Speaking" xml:space="preserve"><value>🔊 taler…</value></data>
+  <data name="Audio_PlayFromHere" xml:space="preserve"><value>Læs op herfra</value></data>
+  <data name="Audio_EditText" xml:space="preserve"><value>Rediger tekst</value></data>
+  <data name="Audio_InsertAfter" xml:space="preserve"><value>Indsæt segment efter</value></data>
+  <data name="Audio_DeleteSegment" xml:space="preserve"><value>Slet segment</value></data>
+  <data name="Audio_AppendSegment" xml:space="preserve"><value>➕ Tilføj segment til sidst</value></data>
+  <data name="Audio_Empty" xml:space="preserve"><value>Vælg et indslag til venstre, eller opret et nyt.</value></data>
+  <data name="Audio_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS opretter en lydfil (WAV), ved en podcast med to stemmer (fortæller/vært: &lt;b&gt;{primary}&lt;/b&gt;, ekspert: &lt;b&gt;{secondary}&lt;/b&gt;).</value></data>
+  <data name="Audio_FileLabel" xml:space="preserve"><value>🎵 Lydfil:</value></data>
+  <data name="Audio_FileDuration" xml:space="preserve"><value>{duration} min</value></data>
+  <data name="Audio_ExportWavTitle" xml:space="preserve"><value>Gem lydfil (WAV) som…</value></data>
+  <data name="Audio_ExportWav" xml:space="preserve"><value>💾 Eksportér WAV</value></data>
+  <data name="Audio_ExportMp3Title" xml:space="preserve"><value>Gem som MP3 – {estimate}</value></data>
+  <data name="Audio_ExportMp3" xml:space="preserve"><value>🎵 Eksportér MP3</value></data>
+  <data name="Audio_DeleteFileConfirm" xml:space="preserve"><value>Slet lydfil?</value></data>
+  <data name="Audio_DeleteFileTitle" xml:space="preserve"><value>Slet kun lydfilen (manuskriptet bevares)</value></data>
+  <data name="Audio_Mp3Reason" xml:space="preserve"><value>🎵 MP3: {reason}</value></data>
+  <data name="Audio_FileMissing" xml:space="preserve"><value>⚠️ Lydfilen blev ikke fundet (flyttet eller slettet). Opret den igen om nødvendigt.</value></data>
+  <data name="Audio_FileOutdated" xml:space="preserve"><value>✏️ Manuskriptet er ændret, efter lydfilen blev oprettet – lydfilen indeholder stadig den gamle version. Opret den igen, så lyd og tekst passer sammen.</value></data>
+  <data name="Audio_LiveWithSystemVoice" xml:space="preserve"><value>▶ læser op med systemstemmen. Vælg »Gemini TTS« ovenfor for at afspille lydfilen.</value></data>
+  <data name="Audio_ConfirmGenerate" xml:space="preserve"><value>🎙️ Opret lydfil med {provider}?</value></data>
+  <data name="Audio_ReplaceHint" xml:space="preserve"><value>Den eksisterende lydfil erstattes først, når den nye er helt færdig.</value></data>
+  <data name="Audio_SentToGoogle" xml:space="preserve"><value>🔒 Manuskriptets tekst sendes til Google til dette.</value></data>
+  <data name="Audio_GenerateFileTitle" xml:space="preserve"><value>Opret lydfil (pris og størrelse vises først)</value></data>
+  <data name="Audio_RegenerateFile" xml:space="preserve"><value>🎙️ Opret lydfil igen</value></data>
+  <data name="Audio_FormatWav" xml:space="preserve"><value>WAV-lydfil (*.wav)</value></data>
+  <data name="Audio_FormatMp3" xml:space="preserve"><value>MP3-lydfil (*.mp3)</value></data>
+  <data name="Audio_SaveWavTitle" xml:space="preserve"><value>Gem lydfil som…</value></data>
+  <data name="Audio_SaveMp3Title" xml:space="preserve"><value>Gem som MP3…</value></data>
+  <data name="Audio_SaveScriptTitle" xml:space="preserve"><value>Gem manuskript som…</value></data>
+  <data name="Video_Title" xml:space="preserve"><value>Videooversigt: {profile}</value></data>
+  <data name="Video_Subtitle" xml:space="preserve"><value>Forklaringsvideo med speak ud fra en præsentation – ét speak pr. dias, afspillet som en video.</value></data>
+  <data name="Video_New" xml:space="preserve"><value>➕ Ny video</value></data>
+  <data name="Video_ExportCancelHint" xml:space="preserve"><value>Hvis du annullerer, stoppes ffmpeg; der efterlades ingen halv fil, og midlertidige billeder slettes.</value></data>
+  <data name="Video_AudioCancelHint" xml:space="preserve"><value>Færdige scener bevares, hvis du annullerer; der efterlades ingen halv fil.</value></data>
+  <data name="Video_PleaseWait" xml:space="preserve"><value>Vent…</value></data>
+  <data name="Video_Videos" xml:space="preserve"><value>🎬 Videoer ({count})</value></data>
+  <data name="Video_ItemMeta" xml:space="preserve"><value>{slides} · {minutes} · {date}</value></data>
+  <data name="Video_SourcesTitle" xml:space="preserve"><value>Videoen blev oprettet ud fra disse dokumenter</value></data>
+  <data name="Video_SourceUnknown" xml:space="preserve"><value>Kilde ukendt</value></data>
+  <data name="Video_DeleteVideo" xml:space="preserve"><value>Slet video inklusive lydfiler</value></data>
+  <data name="Video_HeadMeta" xml:space="preserve"><value>{slides} · {words, plural, one {# ord} other {# ord}} · {minutes}</value></data>
+  <data name="Video_NarrationFromNotes" xml:space="preserve"><value>Speak fra noterne</value></data>
+  <data name="Video_NarrationFromAi" xml:space="preserve"><value>Speak fra AI’en</value></data>
+  <data name="Video_OwnSlides" xml:space="preserve"><value>egne dias</value></data>
+  <data name="Video_PresentationSlides" xml:space="preserve"><value>dias fra præsentationen</value></data>
+  <data name="Video_ExportTextTitle" xml:space="preserve"><value>Gem speak som tekstfil</value></data>
+  <data name="Video_ExportMarkdownTitle" xml:space="preserve"><value>Gem speak som Markdown</value></data>
+  <data name="Video_HtmlTitle" xml:space="preserve"><value>Gem som interaktiv webside – dias, punkter og lyd virker i browseren også uden StudyScope</value></data>
+  <data name="Video_Mp4Title" xml:space="preserve"><value>Gem som MP4-video (1920 × 1080, H.264) – kan afspilles på alle enheder og uploades</value></data>
+  <data name="Video_Mp4Reason" xml:space="preserve"><value>🎞️ MP4: {reason}</value></data>
+  <data name="Video_Mp4ConfirmTitle" xml:space="preserve"><value>🎞️ Gem video som MP4 (1920 × 1080)</value></data>
+  <data name="Video_NoAudioHint" xml:space="preserve"><value>🔇 {reason} Opret først lyden med Gemini TTS for at få lyd.</value></data>
+  <data name="Video_Mp4Explanation" xml:space="preserve"><value>Diasene ser ud som her på fanen; punkterne vises et ad gangen, og der tones over mellem diasene. Tids- og størrelsesangivelserne er estimater.</value></data>
+  <data name="Video_SaveMp4" xml:space="preserve"><value>💾 Gem MP4…</value></data>
+  <data name="Video_Mp3TrackTitle" xml:space="preserve"><value>Gem kun lydsporet som MP3 (64 kbit/s mono)</value></data>
+  <data name="Video_Mp3Track" xml:space="preserve"><value>🎵 Kun lydspor (MP3)…</value></data>
+  <data name="Video_HtmlConfirmTitle" xml:space="preserve"><value>🌐 Gem video som interaktiv HTML-fil</value></data>
+  <data name="Video_HtmlSize" xml:space="preserve"><value>Omtrentlig filstørrelse: &lt;b&gt;{size}&lt;/b&gt;</value></data>
+  <data name="Video_HtmlUseMp3" xml:space="preserve"><value>Indlejr lyd som MP3 (mindre fil, via ffmpeg)</value></data>
+  <data name="Video_HtmlWavHint" xml:space="preserve"><value>Lyden indlejres som WAV (≈ 3,9 MB pr. minut). Med ffmpeg ville MP3 være muligt (betydeligt mindre).</value></data>
+  <data name="Video_Save" xml:space="preserve"><value>💾 Gem…</value></data>
+  <data name="Video_PresentationChanged" xml:space="preserve"><value>📝 &lt;b&gt;Præsentationen er ændret.&lt;/b&gt; Videoen viser stadig diasene fra oprettelsen. »{button}« overtager de nye dias; eksisterende speak bevares, og nye dias får teksten fra noterne.</value></data>
+  <data name="Video_RefreshSlides" xml:space="preserve"><value>🔄 Opdater dias</value></data>
+  <data name="Video_PresentationMissing" xml:space="preserve"><value>ℹ️ Profilens præsentation er slettet – videoen bruger fortsat sin egen kopi af diasene.</value></data>
+  <data name="Video_ShowSlide" xml:space="preserve"><value>Vis dette dias</value></data>
+  <data name="Video_SceneHeading" xml:space="preserve"><value>Dias {number}: {title}</value></data>
+  <data name="Video_Running" xml:space="preserve"><value>🔊 afspilles…</value></data>
+  <data name="Video_SceneAudioTitle" xml:space="preserve"><value>Lyd til denne scene</value></data>
+  <data name="Video_SceneAudioOutdated" xml:space="preserve"><value>✏️ Lyd forældet</value></data>
+  <data name="Video_SceneNoAudio" xml:space="preserve"><value>○ endnu ingen lyd</value></data>
+  <data name="Video_SceneAudioCurrent" xml:space="preserve"><value>🎵 Lyd aktuel</value></data>
+  <data name="Video_PlayFromHere" xml:space="preserve"><value>Afspil herfra</value></data>
+  <data name="Video_EditNarration" xml:space="preserve"><value>Rediger speak</value></data>
+  <data name="Video_EditHint" xml:space="preserve"><value>Ctrl+Enter anvender, Esc annullerer. Tom = dias uden lyd (3 sekunder).</value></data>
+  <data name="Video_NoNarrationScene" xml:space="preserve"><value>(intet speak – diaset vises i 3 sekunder uden lyd)</value></data>
+  <data name="Video_Empty" xml:space="preserve"><value>Vælg en video til venstre, eller opret en ny.</value></data>
+  <data name="Video_HowTitle" xml:space="preserve"><value>Sådan bliver videooversigten til</value></data>
+  <data name="Video_HowSteps" xml:space="preserve"><value>1. Grundlaget er profilens præsentation – eller AI’en opretter nye dias kun til denne video.&lt;br /&gt;2. AI’en skriver et kort speak til hvert dias (eller noterne bruges direkte).&lt;br /&gt;3. Under afspilningen bliver hvert dias stående, så længe dets speak varer; punkterne vises et ad gangen.&lt;br /&gt;4. Der læses op med systemstemmen eller med Gemini TTS (lydfil, præcist afstemte diasskift).</value></data>
+  <data name="Video_PreviousSlide" xml:space="preserve"><value>Forrige dias (←)</value></data>
+  <data name="Video_PauseKey" xml:space="preserve"><value>Pause (Mellemrum)</value></data>
+  <data name="Video_PlayKey" xml:space="preserve"><value>Afspil (Mellemrum)</value></data>
+  <data name="Video_NextSlide" xml:space="preserve"><value>Næste dias (→)</value></data>
+  <data name="Video_SeekTitle" xml:space="preserve"><value>Klik eller træk for at springe</value></data>
+  <data name="Video_Ended" xml:space="preserve"><value>Slut</value></data>
+  <data name="Video_ExitFullScreenTitle" xml:space="preserve"><value>Afslut fuld skærm (Esc)</value></data>
+  <data name="Video_FullScreenTitle" xml:space="preserve"><value>Afspil i fuld skærm (Esc afslutter)</value></data>
+  <data name="Video_FullScreen" xml:space="preserve"><value>⛶ Fuld skærm</value></data>
+  <data name="Video_FormTitle" xml:space="preserve"><value>➕ Ny video</value></data>
+  <data name="Video_Slides" xml:space="preserve"><value>Dias</value></data>
+  <data name="Video_ProfilePresentation" xml:space="preserve"><value>Profilens præsentation</value></data>
+  <data name="Video_PresentationInfo" xml:space="preserve"><value>»{title}« · {slides} – videoen gemmer en kopi af diasene.</value></data>
+  <data name="Video_NoProfilePresentation" xml:space="preserve"><value>Endnu ingen præsentation (fanen »Præsentation«).</value></data>
+  <data name="Video_NewSlidesAi" xml:space="preserve"><value>Nye dias med AI</value></data>
+  <data name="Video_NewSlidesAiDesc" xml:space="preserve"><value>Ud fra de dokumenter, der er markeret til venstre – kun til denne video; profilens præsentation forbliver uændret.</value></data>
+  <data name="Video_MismatchTitle" xml:space="preserve"><value>⚠️ Andre dokumenter end de markerede</value></data>
+  <data name="Video_MismatchUsePresentation" xml:space="preserve"><value>Videoen ville bruge diasene fra den eksisterende præsentation.</value></data>
+  <data name="Video_MismatchRegenerate" xml:space="preserve"><value>✨ Opret i stedet ud fra de markerede dokumenter</value></data>
+  <data name="Video_MismatchNewSelected" xml:space="preserve"><value>Derfor er »{newSlides}« fra de markerede dokumenter valgt på forhånd. Vælg »{presentation}« ovenfor, hvis den eksisterende præsentation alligevel skal bruges.</value></data>
+  <data name="Video_ContentSlides" xml:space="preserve"><value>Indholdsdias:</value></data>
+  <data name="Video_ActiveDocuments" xml:space="preserve"><value>({count, plural, one {# markeret dokument} other {# markerede dokumenter}})</value></data>
+  <data name="Video_UseNotes" xml:space="preserve"><value>Brug noterne direkte</value></data>
+  <data name="Video_UseNotesDesc" xml:space="preserve"><value>Præsentationen har udførlige noter – de bruges som speak uden at kalde AI’en.</value></data>
+  <data name="Video_FormHint" xml:space="preserve"><value>AI’en fra dine indstillinger skriver speaken; der læses op med den valgte oplæsning.</value></data>
+  <data name="Video_SystemVoiceTiming" xml:space="preserve"><value>⏱️ Diasskiftene følger slutningen af hvert speak; den samlede varighed er i starten anslået.</value></data>
+  <data name="Video_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS opretter lyden på forhånd – én forespørgsel pr. dias, så diasskiftene passer præcist til lyden (stemme &lt;b&gt;{voice}&lt;/b&gt;). Efter ændringer oprettes kun de ændrede scener igen.</value></data>
+  <data name="Video_AudioLabel" xml:space="preserve"><value>🎵 Lyd:</value></data>
+  <data name="Video_DeleteAudioConfirm" xml:space="preserve"><value>Slet lyd?</value></data>
+  <data name="Video_DeleteAudioTitle" xml:space="preserve"><value>Slet alle lydfiler til denne video (speaken bevares)</value></data>
+  <data name="Video_AudioFileMissing" xml:space="preserve"><value>⚠️ Lydfilen blev ikke fundet (flyttet eller slettet). Opret lyden igen om nødvendigt.</value></data>
+  <data name="Video_AudioChangedScenes" xml:space="preserve"><value>✏️ Speak eller dias er ændret efter oprettelsen. {count, plural, one {# scene skal} other {# scener skal}} oprettes igen – resten bevares.</value></data>
+  <data name="Video_AudioChangedAssemble" xml:space="preserve"><value>✏️ Speak eller dias er ændret efter oprettelsen. Lyden skal kun sammensættes igen (gratis).</value></data>
+  <data name="Video_LiveWithSystemVoice" xml:space="preserve"><value>▶ læser op med systemstemmen. Vælg »Gemini TTS« ovenfor for at afspille Gemini-lyden.</value></data>
+  <data name="Video_ConfirmGenerate" xml:space="preserve"><value>🎙️ Opret lyd med {provider}?</value></data>
+  <data name="Video_ConfirmGenerateAll" xml:space="preserve"><value>🎙️ Opret lyd til alle scener igen med {provider}?</value></data>
+  <data name="Video_OnlyAssemble" xml:space="preserve"><value>Alle scener er aktuelle – lyden sammensættes kun igen (gratis).</value></data>
+  <data name="Video_SentToGoogle" xml:space="preserve"><value>🔒 Speaken sendes til Google til dette. Hver scene oprettes helt eller slet ikke.</value></data>
+  <data name="Video_GenerateAudioTitle" xml:space="preserve"><value>Opret lyd (pris og størrelse vises først)</value></data>
+  <data name="Video_RegenerateChanged" xml:space="preserve"><value>🎙️ Opret ændrede scener igen ({count})</value></data>
+  <data name="Video_AssembleButton" xml:space="preserve"><value>🎙️ {label}</value></data>
+  <data name="Video_AudioCurrent" xml:space="preserve"><value>✓ Lyden er aktuel.</value></data>
+  <data name="Video_RegenerateAllTitle" xml:space="preserve"><value>F.eks. efter skift af stemme eller model</value></data>
+  <data name="Video_RegenerateAll" xml:space="preserve"><value>Opret alle scener igen</value></data>
+  <data name="Video_SaveScriptTitle" xml:space="preserve"><value>Gem speak som…</value></data>
+  <data name="Video_FormatMp4" xml:space="preserve"><value>MP4-video (*.mp4)</value></data>
+  <data name="Video_SaveMp4Title" xml:space="preserve"><value>Gem video som MP4…</value></data>
+  <data name="Video_SaveMp3Title" xml:space="preserve"><value>Gem lydspor som MP3…</value></data>
+  <data name="Video_FormatHtml" xml:space="preserve"><value>Interaktiv webside (*.html)</value></data>
+  <data name="Video_SaveHtmlTitle" xml:space="preserve"><value>Gem video som HTML…</value></data>
+  <data name="Appearance_Language" xml:space="preserve"><value>Sprog</value></data>
+  <data name="Appearance_LanguageHint" xml:space="preserve"><value>Anvendes, når du klikker på »{button}«. Chat, dokumenter og en igangværende afspilning bevares; meddelelser, der allerede vises, forbliver på det tidligere sprog. Hvis systemsproget ikke understøttes, vises StudyScope på engelsk.</value></data>
+  <data name="Appearance_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Appearance_ZoomIn" xml:space="preserve"><value>Zoom ind</value></data>
+  <data name="Appearance_ZoomOut" xml:space="preserve"><value>Zoom ud</value></data>
+  <data name="Appearance_ZoomReset" xml:space="preserve"><value>Standardstørrelse</value></data>
+  <data name="Appearance_ZoomHint" xml:space="preserve"><value>Forstørrer eller formindsker hele brugerfladen og træder i kraft med det samme. Også med Ctrl + musehjul eller Ctrl + Plus / Ctrl + Minus; Ctrl + 0 gendanner standardstørrelsen.</value></data>
+  <data name="Appearance_LanguageOverride" xml:space="preserve"><value>Sproget er i øjeblikket sat til »{culture}« af miljøvariablen {variable}. Dit valg gemmes og gælder, så snart variablen ikke længere er angivet.</value></data>
+  <data name="Settings_OutputLanguage" xml:space="preserve"><value>Sprog for AI-resultater:</value></data>
+  <data name="Settings_Tab_WebSearch" xml:space="preserve"><value>🌐 Websøgning</value></data>
+  <data name="WebSearch_Intro" xml:space="preserve"><value>Websøgning supplerer svarene i chatten med resultater fra internettet. Den er slået fra i alle profiler, indtil du slår den til med »Søg også på nettet« i sidepanelet. Derefter sendes kun det spørgsmål, du selv skriver, til søgetjenesten – aldrig uddrag, filnavne eller indhold fra dine dokumenter.</value></data>
+  <data name="WebSearch_ProviderLabel" xml:space="preserve"><value>Søgetjeneste:</value></data>
+  <data name="WebSearch_NoneHint" xml:space="preserve"><value>Uden en søgetjeneste kan websøgning ikke slås til i nogen profil.</value></data>
+  <data name="WebSearch_TavilyKeyLabel" xml:space="preserve"><value>API-nøgle til Tavily:</value></data>
+  <data name="WebSearch_TavilyKeyPlaceholder" xml:space="preserve"><value>tvly-…</value></data>
+  <data name="WebSearch_TavilyHint" xml:space="preserve"><value>Tavily er en cloudtjeneste med en gratis månedlig kvote; hver søgning koster 1 credit. Du får nøglen, når du har tilmeldt dig hos Tavily. Den gælder for alle profiler.</value></data>
+  <data name="WebSearch_TavilySignup" xml:space="preserve"><value>Hent nøgle hos Tavily</value></data>
+  <data name="WebSearch_TavilyPrivacy" xml:space="preserve"><value>Tavily gemmer søgeforespørgsler og kan ifølge sin privatlivspolitik bruge dem til at forbedre tjenesten og videregive dem til søgeindeks fra tredjeparter.</value></data>
+  <data name="WebSearch_SearxngUrlLabel" xml:space="preserve"><value>Adresse på SearXNG-instansen:</value></data>
+  <data name="WebSearch_SearxngHint" xml:space="preserve"><value>SearXNG er en metasøgemaskine, som du selv driver, eller hvis operatør du stoler på. Den kræver ingen nøgle; JSON-formatet skal være aktiveret i instansen (&lt;code&gt;search › formats: json&lt;/code&gt; i &lt;code&gt;settings.yml&lt;/code&gt;). Instansen videresender spørgsmålet til de søgemaskiner, der er konfigureret der.</value></data>
+  <data name="WebSearch_MaxResultsLabel" xml:space="preserve"><value>Resultater pr. spørgsmål:</value></data>
+  <data name="WebSearch_MaxResultsHint" xml:space="preserve"><value>Flere resultater gør forespørgslen til AI’en længere – især med lokale modeller tager svaret så længere tid.</value></data>
+  <data name="WebSearch_Test" xml:space="preserve"><value>🔌 Test forbindelse</value></data>
+  <data name="WebSearch_Testing" xml:space="preserve"><value>Kontrollerer…</value></data>
+  <data name="WebSearch_TestTitle" xml:space="preserve"><value>Søger én gang efter »StudyScope« med de angivne værdier (1 credit hos Tavily). Der sendes intet spørgsmål og intet dokumentindhold.</value></data>
+  <data name="WebSearch_SaveAnyway" xml:space="preserve"><value>Gem alligevel</value></data>
+  <data name="WebSearch_TavilyAccount" xml:space="preserve"><value>Åbn Tavily-konto</value></data>
+  <data name="WebSearch_SaveTitle" xml:space="preserve"><value>Kontrollerer, at adgangen virker, før der gemmes (uden søgning hos Tavily).</value></data>
+  <data name="Sidebar_WebSearchSettings" xml:space="preserve"><value>Indstillinger for websøgning</value></data>
+  <data name="Chat_OpenWebSearchSettings" xml:space="preserve"><value>⚙ Åbn indstillinger</value></data>
+  <data name="Offline_Title" xml:space="preserve"><value>💻 Offlinestemme (Piper)</value></data>
+  <data name="Offline_Intro" xml:space="preserve"><value>Opretter lydfiler på denne computer – gratis og uden at tekst forlader enheden. Programmet og stemmerne downloades én gang; de er ikke en del af installationsprogrammet. Du vælger, hvilken oplæsning der bruges, på fanen »Lyd« eller »Video«.</value></data>
+  <data name="Offline_Program" xml:space="preserve"><value>Program</value></data>
+  <data name="Offline_Voices" xml:space="preserve"><value>Stemmer</value></data>
+  <data name="Offline_Download" xml:space="preserve"><value>⬇️ Download</value></data>
+  <data name="Offline_DownloadNow" xml:space="preserve"><value>Download nu</value></data>
+  <data name="Offline_Remove" xml:space="preserve"><value>Fjern</value></data>
+  <data name="Offline_RemoveConfirm" xml:space="preserve"><value>Ja, fjern</value></data>
+  <data name="Offline_Test" xml:space="preserve"><value>▶ Prøv</value></data>
+  <data name="Offline_TestTitle" xml:space="preserve"><value>Siger en kort sætning på denne computer og melder, om det virker (uden internet).</value></data>
+  <data name="Offline_InstallRuntime" xml:space="preserve"><value>Download Visual C++-runtime fra Microsoft</value></data>
+  <data name="Offline_Recheck" xml:space="preserve"><value>Tjek igen</value></data>
+  <data name="Offline_License" xml:space="preserve"><value>Licens: {license} · {attribution}</value></data>
+  <data name="Offline_Folder" xml:space="preserve"><value>Placering: {path}</value></data>
+  <data name="Offline_Notice" xml:space="preserve"><value>Piper (piper1-gpl, GPL-3.0) kører som et separat program; kildekode og licenstekster findes i StudyScopes release »piper-engine-{version}« på GitHub.</value></data>
+  <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
+  <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (cloud)</value></data>
+  <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Konfigurer offlinestemme (Indstillinger › Oplæsning)</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Offlinestemmen opretter lydfilen på denne computer (WAV). I en podcast bruger begge roller den samme stemme.</value></data>
+  <data name="Video_PiperNote" xml:space="preserve"><value>💻 Offlinestemmen opretter lyden på denne computer, scene for scene.</value></data>
+  <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Manuskriptets tekst bliver på denne computer.</value></data>
+  <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Speaken bliver på denne computer. Hver scene oprettes helt eller slet ikke.</value></data>
+  <data name="Speech_ManageOffline" xml:space="preserve"><value>⚙️ Administrer offlinestemme</value></data>
+  <data name="Speech_ManageOfflineTitle" xml:space="preserve"><value>Åbn Indstillinger › Oplæsning (download eller fjern program og stemmer)</value></data>
+  <data name="Offline_Update" xml:space="preserve"><value>🔄 Opdater</value></data>
+  <data name="Speech_UpdateOffline" xml:space="preserve"><value>⚙️ Opdater offlinestemme (Indstillinger › Oplæsning)</value></data>
+  <data name="Offline_UpdateNow" xml:space="preserve"><value>Opdater nu</value></data>
+  <data name="Common_FormatText" xml:space="preserve"><value>Tekst</value></data>
+  <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, RAG-pipeline</value></data>
+</root>

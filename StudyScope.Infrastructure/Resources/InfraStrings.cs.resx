@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>Vlastní služba AI</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>Služba {provider} neodpověděla včas (vypršel časový limit). Zkontrolujte připojení k internetu a zkuste to znovu.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>Služba {provider} neodpověděla včas (časový limit vypršel po {seconds} s). Zkuste to znovu nebo vyberte méně dokumentů.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Není nakonfigurován žádný platný poskytovatel AI.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>Služba {provider} vrátila neočekávanou odpověď. Zkontrolujte model a adresu URL serveru v nastavení.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Pro Google Gemini není uložen žádný klíč API. Zadejte ho v nastavení.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (cloud, zvukový soubor)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Zadejte klíč API pro Gemini v ⚙️ Nastavení › Převod textu na řeč (zdarma v Google AI Studio). AI chatu profilu může zůstat beze změny.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>klíč z nastavení AI profilu (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>samostatný klíč pro převod textu na řeč</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>žádný klíč</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Připraveno – klíč z nastavení AI profilu (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Připraveno – samostatný klíč pro převod textu na řeč.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Chybí klíč API pro Gemini TTS.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Chybí klíč API pro Gemini TTS. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>vícejazyčný</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>Služba {provider} neodpověděla včas (časový limit vypršel po {seconds} s). Zkontrolujte připojení k internetu a zkuste to znovu.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Připojení ke Gemini TTS bylo úspěšné – model „{model}“ je k dispozici ({source}). Test nebyl zpoplatněn.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>Scénář je prázdný – není co číst.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>Služba {provider} vrátila zvuk v neočekávaném formátu. Zkuste to znovu.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>Služba {provider} vrátila zvuk v neočekávaném formátu ({mime}). Zkuste to znovu.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>Služba {provider} neodpověděla včas (časový limit vypršel po {minutes, plural, one {# minutě} few {# minutách} many {# minuty} other {# minutách}}). Zkuste to znovu; u velmi dlouhých úseků text zkraťte.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>Služba {provider} vrátila neočekávanou odpověď. Zkuste to znovu.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>Služba {provider} nevrátila žádná zvuková data. Text mohl být zablokován filtrem obsahu nebo model negeneruje řeč. Zkuste to znovu, přeformulujte úsek nebo zkontrolujte název modelu v ⚙️ Nastavení › Převod textu na řeč.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>Klíč API pro Gemini byl odmítnut (neplatný nebo vypršel). Zkontrolujte klíč v ⚙️ Nastavení › Převod textu na řeč nebo v nastavení AI – nový klíč získáte zdarma v Google AI Studio.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>Klíč API pro Gemini nemá přístup k převodu textu na řeč (HTTP {status}). V Google AI Studio zkontrolujte, zda je klíč aktivní a zda je pro projekt povoleno Gemini API.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>Model „{model}“ nebyl u Gemini nalezen. Zkontrolujte název modelu v ⚙️ Nastavení › Převod textu na řeč (výchozí: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Kvóta pro Gemini TTS je vyčerpána nebo bylo odesláno příliš mnoho požadavků (HTTP 429). V bezplatné úrovni platí minutové a denní limity: chvíli počkejte (případně do zítřka) a zkuste to znovu, nebo v Google AI Studio aktivujte fakturaci.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>Gemini TTS není pro tento klíč ve vaší oblasti k dispozici (HTTP 400). Zkontrolujte dostupnost v Google AI Studio.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Gemini požadavek odmítlo (HTTP 400). Model „{model}“ možná negeneruje řeč – zkontrolujte název modelu v ⚙️ Nastavení › Převod textu na řeč (výchozí: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTS je momentálně přetížené nebo nedostupné (HTTP {status}). Zkuste to znovu za několik minut.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>Zadaná cesta „{path}“ nefunguje – použije se automaticky nalezený ffmpeg.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>Nalezen ffmpeg {version}: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>Tomuto ffmpeg chybí {codecs}. Nainstalujte úplné sestavení – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>ffmpeg nebyl nalezen v umístění „{path}“ nebo se nespustí – a ani jinde na tomto počítači.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>ffmpeg nebyl na tomto počítači nalezen (PATH, složka WinGet).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>ffmpeg nebyl na tomto počítači nalezen (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>ffmpeg nelze spustit: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpeg skončil s chybou (kód {code}). Neúplný soubor nebyl uložen. Zkontrolujte volné místo na disku a oprávnění k zápisu v cílové složce; technická zpráva je v podrobnostech.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>Tomuto ffmpeg chybí kodér MP3 (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Tento ffmpeg neumí zapsat MP4 s H.264 a AAC.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>V Linuxu potřebuje export MP4 knihovnu fontconfig: „sudo apt install libfontconfig1“, potom restartujte StudyScope.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Přeinstalujte StudyScope (soubor libSkiaSharp chybí nebo je poškozený).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>Grafickou knihovnu pro obrázky snímků (SkiaSharp) nelze načíst: {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharp je vypnutý (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Připraveno – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>Video nemá žádné snímky.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Vykreslování obrázků snímků ({done} z {total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Kódování videa…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Kódování videa ({percent} %)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Hotovo.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Bez zvuku: zvukový soubor Gemini je zastaralý (mluvený text nebo snímky se změnily). Snímky se střídají v pevném tempu podle odhadované délky řeči ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Bez zvuku: zvukový soubor Gemini neexistuje (systémový hlas nelze nahrát). Snímky se střídají v pevném tempu podle odhadované délky řeči ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Pro snímek {number} chybí aktuální zvukový soubor. Vygenerujte zvukový soubor znovu.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>Video neobsahuje žádný mluvený text – není co sloučit.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Nepodporovaný formát zvuku „{mime}“.</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>Soubor WAV je komprimovaný (formát {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>Data WAV neobsahují zvukovou část.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Nepodporovaná bitová hloubka ({bits} bitů).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>Zvukové části mají různé formáty ({rate} Hz/{channels} kan. oproti {otherRate} Hz/{otherChannels} kan.).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>Chybí klíč API pro Tavily. Zadejte ho v Nastavení › Vyhledávání na webu.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>Adresa instance SearXNG je neplatná. Povoleny jsou jen adresy http a https, například http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>Instance SearXNG odmítá požadavky ve formátu JSON (HTTP 403). V instanci musí být povolen formát JSON (search › formats: json v settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>Instance SearXNG nevrátila JSON. Zkontrolujte adresu a zda je v instanci povolen formát JSON.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Připraveno – klíč je v zamčené klíčence a při generování se odemkne.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Offline hlas (Piper, lokálně, zvukový soubor)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Připraveno – hlas {voice}, offline a zdarma</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>V tomto systému není k dispozici.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Offline hlas je k dispozici pro Windows a Linux (64bitové, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Tento Linux je pro offline hlas příliš starý (glibc {found}, vyžaduje {required} nebo novější).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Funguje v Ubuntu 22.04, Debianu 12, Fedoře 35 nebo novějších. Do té doby můžete používat systémový hlas nebo Gemini TTS.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Program offline hlasu v tomto Linuxu nelze spustit, protože systémová knihovna je příliš stará ({requirement}). Offline hlas vyžaduje Ubuntu 22.04, Debian 12, Fedoru 35 nebo novější.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Programu offline hlasu chybí knihovna ({library}). Jde-li o systémovou knihovnu, nainstalujte ji správcem balíčků; jinak program odeberte v ⚙️ Nastavení › Převod textu na řeč a stáhněte ho znovu.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Program offline hlasu nesmí být spuštěn. Je vaše domovská složka na jednotce připojené s volbou „noexec“? Jinak program odeberte v ⚙️ Nastavení › Převod textu na řeč a stáhněte ho znovu.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Program offline hlasu neodpovídá tomuto systému. Vyžaduje Linux (x64) s glibc, například Ubuntu, Debian nebo Fedoru.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Program offline hlasu byl ukončen systémem (signál {signal}), například kvůli nedostatku paměti. Zavřete jiné programy a zkuste to znovu.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Program offline hlasu při zkušebním spuštění neodpověděl a nebyl nastaven. Zkuste to znovu.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Chybí modul runtime Microsoft Visual C++.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Nainstalujte ho v ⚙️ Nastavení › Převod textu na řeč tlačítkem pro oficiální instalační program Microsoftu a potom znovu proveďte kontrolu.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Zatím nenastaveno.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Stáhněte program a hlas jednorázově v ⚙️ Nastavení › Převod textu na řeč (zdarma, potom funguje bez internetu).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Pro jazyk {language} není offline hlas.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Offline hlasy jsou momentálně k dispozici pro: {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>Hlas pro jazyk {language} zatím není stažený.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>Offline hlas nemohl vytvořit zvukový soubor (kód chyby {code}). V ⚙️ Nastavení › Převod textu na řeč zkontrolujte, zda jsou program a hlas úplné, a v případě potřeby je stáhněte znovu.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Program offline hlasu nelze spustit. Stáhněte ho znovu v ⚙️ Nastavení › Převod textu na řeč.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Program offline hlasu potřebuje modul runtime Microsoft Visual C++. Nainstalujte ho v ⚙️ Nastavení › Převod textu na řeč a zkuste to znovu.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>Offline hlas nedokončil práci do {minutes, plural, one {# minuty} few {# minut} many {# minuty} other {# minut}} a byl zastaven. Zkuste to znovu; velmi dlouhé scénáře rozdělte na menší části.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>Offline hlas nevrátil pro úsek {number} žádný zvuk. Zkuste to znovu.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>Offline hlas funguje: {voice}, ukázka s {seconds} s řeči.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Stahování se nezdařilo (HTTP {status}). Zkontrolujte připojení k internetu a zkuste to později znovu.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>Server pro stahování není dostupný. Zkontrolujte připojení k internetu a zkuste to znovu.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Stažený soubor „{file}“ neodpovídá uloženému kontrolnímu součtu a byl odstraněn. Zkuste to znovu; pokud se to bude opakovat, nahlaste to prosím.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Programový balíček offline hlasu je neplatný a nebyl rozbalen.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Program offline hlasu pro tuto verzi StudyScope zatím není k dispozici.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Soubory offline hlasu nelze uložit: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Tento hlas není v katalogu StudyScope.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>K dispozici je aktualizace programu (asi {size} MB).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>Tato verze StudyScope potřebuje novější verzi programu. Aktualizujte ho jednorázově v ⚙️ Nastavení › Převod textu na řeč › Offline hlas – vaše hlasy zůstanou zachovány.</value></data>
+</root>

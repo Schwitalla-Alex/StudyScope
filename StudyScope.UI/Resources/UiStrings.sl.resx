@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu_Trigger" xml:space="preserve"><value>Meni</value></data>
+  <data name="Menu_TriggerTitle" xml:space="preserve"><value>Meni (datoteka, nastavitve, pomoč)</value></data>
+  <data name="Tabs_Label" xml:space="preserve"><value>Področja</value></data>
+  <data name="Tabs_More" xml:space="preserve"><value>» Več</value></data>
+  <data name="Tabs_MoreLabel" xml:space="preserve"><value>Več področij</value></data>
+  <data name="Status_Documents" xml:space="preserve"><value>Dokumenti: &lt;b&gt;{total}&lt;/b&gt; (aktivni: {active})</value></data>
+  <data name="Status_Chunks" xml:space="preserve"><value>Naloženi odlomki: &lt;b&gt;{count}&lt;/b&gt;</value></data>
+  <data name="Status_AudioTitle" xml:space="preserve"><value>Zvočni prispevek se predvaja (predvajanje se nadaljuje na vseh zavihkih)</value></data>
+  <data name="Status_AudioPaused" xml:space="preserve"><value>je na premoru</value></data>
+  <data name="Status_AudioPlaying" xml:space="preserve"><value>se predvaja</value></data>
+  <data name="Status_VideoTitle" xml:space="preserve"><value>Video se predvaja (predvajanje se nadaljuje na vseh zavihkih)</value></data>
+  <data name="Status_ZoomTitle" xml:space="preserve"><value>Povečava vmesnika: {percent}. Klik obnovi privzeto velikost.</value></data>
+  <data name="Status_VideoPaused" xml:space="preserve"><value>je na premoru</value></data>
+  <data name="Status_VideoPlaying" xml:space="preserve"><value>se predvaja</value></data>
+  <data name="Status_Ai" xml:space="preserve"><value>UI:</value></data>
+  <data name="Status_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Status_WebOn" xml:space="preserve"><value>🌐 Splet vkl.</value></data>
+  <data name="Status_WebOnTitle" xml:space="preserve"><value>Spletno iskanje v klepetu je za ta profil vklopljeno ({provider}).</value></data>
+  <data name="Common_Resume" xml:space="preserve"><value>Nadaljuj</value></data>
+  <data name="Common_Pause" xml:space="preserve"><value>Premor</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>Ustavi</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Prekliči</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Zapri</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Shrani</value></data>
+  <data name="Common_Create" xml:space="preserve"><value>Ustvari</value></data>
+  <data name="NewProfile_Title" xml:space="preserve"><value>Ustvari nov profil</value></data>
+  <data name="NewProfile_Prompt" xml:space="preserve"><value>Vnesite ime novega področja:</value></data>
+  <data name="NewProfile_Placeholder" xml:space="preserve"><value>npr. Civilno pravo, Davčno pravo, Fizika …</value></data>
+  <data name="Support_Title" xml:space="preserve"><value>❤ Podprite StudyScope</value></data>
+  <data name="Support_Text1" xml:space="preserve"><value>StudyScope je prost odprtokodni projekt z licenco Apache License 2.0. Programska oprema ostaja brezplačna – brez oglasov, brez naročnine in brez funkcij, ki bi se odklenile šele po donaciji.</value></data>
+  <data name="Support_Text2" xml:space="preserve"><value>Če vam StudyScope pomaga pri učenju, bom vesel prostovoljne podpore. Pomaga pri nadaljnjem razvoju programa in njegovem vzdrževanju za Windows in Linux.</value></data>
+  <data name="Support_Text3" xml:space="preserve"><value>Donacija poteka prek PayPala. Gumb odpre stran za donacije v vašem brskalniku; StudyScope pri tem sam ne prenaša nobenih podatkov.</value></data>
+  <data name="Support_OpenFailed" xml:space="preserve"><value>Brskalnika ni bilo mogoče odpreti. Naslov lahko kopirate:</value></data>
+  <data name="Support_Open" xml:space="preserve"><value>❤ Odpri v brskalniku</value></data>
+  <data name="About_Title" xml:space="preserve"><value>O aplikaciji StudyScope</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>Namizna programska oprema za učenje s podporo za lokalne LLM.</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>Razvijalec:</value></data>
+  <data name="About_DeveloperValue" xml:space="preserve"><value>Alexander Schwitalla (Forchheim, Zgornja Frankovska, Nemčija)</value></data>
+  <data name="About_Formats" xml:space="preserve"><value>Podprte oblike:</value></data>
+  <data name="About_Architecture" xml:space="preserve"><value>Arhitektura:</value></data>
+  <data name="About_Description" xml:space="preserve"><value>Razvito za ciljno poizvedovanje po znanju na podlagi lastnih gradiv – s klepetom z dokumenti, učnimi karticami, miselnim vzorcem, predstavitvijo, kvizom, podatkovnimi tabelami, poročili, zvočnimi povzetki in ozvočenimi razlagalnimi videi.</value></data>
+  <data name="About_License" xml:space="preserve"><value>Licenca:</value></data>
+  <data name="About_LicensedUnder" xml:space="preserve"><value>Licencirano pod licenco</value></data>
+  <data name="About_Source" xml:space="preserve"><value>Izvorna koda:</value></data>
+  <data name="About_Contact" xml:space="preserve"><value>Stik / povratne informacije:</value></data>
+  <data name="Sidebar_ResizerLabel" xml:space="preserve"><value>Širina stranske vrstice</value></data>
+  <data name="Sidebar_ResizerTitle" xml:space="preserve"><value>Povlecite za spremembo širine, dvoklik: privzeta širina</value></data>
+  <data name="Sidebar_Show" xml:space="preserve"><value>Pokaži stransko vrstico</value></data>
+  <data name="Sidebar_Hide" xml:space="preserve"><value>Skrij stransko vrstico</value></data>
+  <data name="Sidebar_ActiveDocsShow" xml:space="preserve"><value>Aktivni dokumenti – pokaži stransko vrstico</value></data>
+  <data name="Sidebar_ProfileLabel" xml:space="preserve"><value>Profil / tema:</value></data>
+  <data name="Sidebar_NewProfile" xml:space="preserve"><value>Ustvari nov profil</value></data>
+  <data name="Sidebar_DeleteProfile" xml:space="preserve"><value>Izbriši trenutni profil</value></data>
+  <data name="Sidebar_SearchPlaceholder" xml:space="preserve"><value>Iskanje po dokumentih …</value></data>
+  <data name="Sidebar_SelectAllTitle" xml:space="preserve"><value>Izberi vse dokumente za poizvedbe</value></data>
+  <data name="Sidebar_WebSearch" xml:space="preserve"><value>🌐 Išči tudi v spletu</value></data>
+  <data name="Sidebar_WebSearchTitle" xml:space="preserve"><value>Na vprašanja v klepetu odgovori tudi s spletnim iskanjem. V internet se pošlje samo vprašanje, ki ga vnesete, nikoli vaši dokumenti.</value></data>
+  <data name="Sidebar_WebSearchSetupTitle" xml:space="preserve"><value>Iskalna storitev ni nastavljena – klik odpre Nastavitve › Spletno iskanje.</value></data>
+  <data name="WebNotice_Title" xml:space="preserve"><value>Želite vklopiti spletno iskanje?</value></data>
+  <data name="WebNotice_Question" xml:space="preserve"><value>V internet se pošlje &lt;b&gt;samo besedilo, ki ga vnesete sami&lt;/b&gt; – vaše vprašanje v klepetu oziroma iskalno besedilo pri ustvarjanju podatkovne tabele ali poročila – in sicer iskalni storitvi &lt;b&gt;{provider}&lt;/b&gt;. Vaši dokumenti, izvlečki iz njih in imena datotek ostanejo v tej napravi.</value></data>
+  <data name="WebNotice_Storage" xml:space="preserve"><value>Iskalna storitev lahko vaše poizvedbe shranjuje in analizira.</value></data>
+  <data name="WebNotice_Tavily" xml:space="preserve"><value>Tavily po svoji izjavi o zasebnosti poizvedbe uporablja tudi za izboljšanje storitve in jih lahko posreduje iskalnim indeksom tretjih oseb (npr. Google).</value></data>
+  <data name="WebNotice_LocalAi" xml:space="preserve"><value>Vaša UI za klepet deluje lokalno. S spletnim iskanjem odgovor ne nastane več povsem brez povezave.</value></data>
+  <data name="WebNotice_Mindmap" xml:space="preserve"><value>Vprašanja iz miselnega vzorca nikoli ne iščejo v spletu.</value></data>
+  <data name="WebNotice_Profile" xml:space="preserve"><value>Nastavitev velja samo za profil &lt;b&gt;{profile}&lt;/b&gt; in jo lahko kadar koli znova izklopite.</value></data>
+  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>Potrditev velja za profil &lt;b&gt;{profile}&lt;/b&gt;. Potrditveno polje „Išči tudi v spletu“ v klepetu ostane nespremenjeno.</value></data>
+  <data name="WebNotice_Accept" xml:space="preserve"><value>Razumem, vklopi</value></data>
+  <data name="Sidebar_SelectAll" xml:space="preserve"><value>✓ Vse</value></data>
+  <data name="Sidebar_DeselectAllTitle" xml:space="preserve"><value>Prekliči izbiro vseh dokumentov</value></data>
+  <data name="Sidebar_DeselectAll" xml:space="preserve"><value>✕ Nič</value></data>
+  <data name="Sidebar_NoMatches" xml:space="preserve"><value>Ni zadetkov za „{search}“</value></data>
+  <data name="Sidebar_NoDocuments" xml:space="preserve"><value>Ni naloženih dokumentov</value></data>
+  <data name="Sidebar_OpenHint" xml:space="preserve"><value>Dvokliknite za odpiranje: {path}</value></data>
+  <data name="Sidebar_Remove" xml:space="preserve"><value>Odstrani</value></data>
+  <data name="Sidebar_AddDocument" xml:space="preserve"><value>+ Dodaj dokument</value></data>
+  <data name="Sidebar_NewProfilePlaceholder" xml:space="preserve"><value>npr. Civilno pravo, Davčno pravo, Projekt …</value></data>
+  <data name="Sidebar_CreateAndConfigure" xml:space="preserve"><value>Ustvari in nastavi</value></data>
+  <data name="Chat_Header" xml:space="preserve"><value>{count, plural, one {Zgodovina pogovora (# sporočilo)} two {Zgodovina pogovora (# sporočili)} few {Zgodovina pogovora (# sporočila)} other {Zgodovina pogovora (# sporočil)}}</value></data>
+  <data name="Chat_Clear" xml:space="preserve"><value>Počisti zgodovino</value></data>
+  <data name="Chat_Export" xml:space="preserve"><value>Izvozi dnevnik</value></data>
+  <data name="Chat_Empty" xml:space="preserve"><value>Zastavite vprašanje o izbranih dokumentih …</value></data>
+  <data name="Chat_Role_User" xml:space="preserve"><value>Vi</value></data>
+  <data name="Chat_Role_Assistant" xml:space="preserve"><value>Pomočnik (UI)</value></data>
+  <data name="Chat_Role_System" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Chat_CopyTitle" xml:space="preserve"><value>Kopiraj v odložišče</value></data>
+  <data name="Chat_Copied" xml:space="preserve"><value>✓ Kopirano</value></data>
+  <data name="Chat_Copy" xml:space="preserve"><value>📋 Kopiraj</value></data>
+  <data name="Chat_Helpful" xml:space="preserve"><value>Koristno</value></data>
+  <data name="Chat_NotHelpful" xml:space="preserve"><value>Ni koristno</value></data>
+  <data name="Chat_RegenerateTitle" xml:space="preserve"><value>Ustvari znova</value></data>
+  <data name="Chat_Regenerate" xml:space="preserve"><value>↻ Ustvari znova</value></data>
+  <data name="Chat_SourcesDocuments" xml:space="preserve"><value>📄 Gradiva:</value></data>
+  <data name="Chat_SourcesWeb" xml:space="preserve"><value>🌐 Splet:</value></data>
+  <data name="Chat_SourceOpenTitle" xml:space="preserve"><value>Odpri v brskalniku: {url}</value></data>
+  <data name="Chat_SourceOpenFailed" xml:space="preserve"><value>Naslova ni bilo mogoče odpreti: {url}</value></data>
+  <data name="Chat_Thinking" xml:space="preserve"><value>StudyScope razmišlja …</value></data>
+  <data name="Chat_CancelTitle" xml:space="preserve"><value>Prekliči trenutno zahtevo</value></data>
+  <data name="Chat_Cancel" xml:space="preserve"><value>✕ Prekliči</value></data>
+  <data name="Chat_PlaceholderBusy" xml:space="preserve"><value>Počakajte, odgovor se ustvarja …</value></data>
+  <data name="Chat_Placeholder" xml:space="preserve"><value>Tukaj vnesite vprašanje za klepetalnik UI …</value></data>
+  <data name="Chat_Answering" xml:space="preserve"><value>Odgovarjanje …</value></data>
+  <data name="Chat_Send" xml:space="preserve"><value>Pošlji</value></data>
+  <data name="Chat_CopyFailed" xml:space="preserve"><value>Kopiranje ni uspelo: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Opomba: zgodovine pogovora, ki bi jo bilo mogoče izvoziti, še ni.</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>Zapri sporočilo</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>⚙️ Nastavitve</value></data>
+  <data name="Settings_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Settings_Tab_Ai" xml:space="preserve"><value>🤖 Model UI</value></data>
+  <data name="Settings_Tab_Speech" xml:space="preserve"><value>🔊 Branje besedila</value></data>
+  <data name="Settings_Tab_Export" xml:space="preserve"><value>🎞️ Izvoz</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>🎨 Videz</value></data>
+  <data name="Settings_Provider" xml:space="preserve"><value>Model UI / ponudnik:</value></data>
+  <data name="Settings_Provider_FakeAi" xml:space="preserve"><value>Simulirana UI (preizkusni način)</value></data>
+  <data name="Settings_Provider_Ollama" xml:space="preserve"><value>Ollama (lokalno)</value></data>
+  <data name="Settings_Provider_LmStudio" xml:space="preserve"><value>LM Studio (lokalno)</value></data>
+  <data name="Settings_Provider_Mistral" xml:space="preserve"><value>Mistral AI (oblak)</value></data>
+  <data name="Settings_Provider_Custom" xml:space="preserve"><value>Po meri (združljivo z OpenAI)</value></data>
+  <data name="Settings_ServerCustom" xml:space="preserve"><value>Naslov strežnika (osnovni URL, združljivo z OpenAI):</value></data>
+  <data name="Settings_Server" xml:space="preserve"><value>Naslov strežnika (URL):</value></data>
+  <data name="Settings_ServerCustomPlaceholder" xml:space="preserve"><value>npr. https://api.groq.com/openai/v1</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Preverjanje …</value></data>
+  <data name="Settings_FindModels" xml:space="preserve"><value>🔍 Poišči modele</value></data>
+  <data name="Settings_ApiKeyOptional" xml:space="preserve"><value>Ključ API (izbirno, npr. pri lokalnih strežnikih ni potreben):</value></data>
+  <data name="Settings_ApiKey" xml:space="preserve"><value>Ključ API ({provider}):</value></data>
+  <data name="Settings_ApiKeyPlaceholder" xml:space="preserve"><value>Tukaj vnesite ključ API …</value></data>
+  <data name="Settings_FetchModels" xml:space="preserve"><value>🔄 Pridobi modele prek spleta</value></data>
+  <data name="Settings_Model" xml:space="preserve"><value>Izberite model:</value></data>
+  <data name="Settings_ModelCustomPlaceholder" xml:space="preserve"><value>npr. llama-3.3-70b-versatile, deepseek-chat …</value></data>
+  <data name="Settings_LocalHint" xml:space="preserve"><value>ℹ️ Prepričajte se, da se {provider} izvaja, nato zgoraj kliknite &lt;strong&gt;„Poišči modele“&lt;/strong&gt;.</value></data>
+  <data name="Settings_CloudHint" xml:space="preserve"><value>⚠️ Najprej vnesite ključ API, nato zgoraj kliknite &lt;strong&gt;„Pridobi modele prek spleta“&lt;/strong&gt;.</value></data>
+  <data name="Settings_ResetTitle" xml:space="preserve"><value>Ponastavi vsa polja</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>🗑 Počisti obrazec</value></data>
+  <data name="Settings_Connecting" xml:space="preserve"><value>Povezovanje …</value></data>
+  <data name="Settings_SaveConnect" xml:space="preserve"><value>Shrani in poveži</value></data>
+  <data name="Appearance_ColorScheme" xml:space="preserve"><value>Barvna shema</value></data>
+  <data name="Appearance_Currently" xml:space="preserve"><value>Trenutno: &lt;b&gt;{scheme}&lt;/b&gt;.</value></data>
+  <data name="Appearance_CurrentDark" xml:space="preserve"><value>temna</value></data>
+  <data name="Appearance_CurrentLight" xml:space="preserve"><value>svetla</value></data>
+  <data name="Appearance_Note" xml:space="preserve"><value>Videz velja za vse profile. Prosojnice, tiskanje/PDF in vsi izvozi (HTML, Word, PowerPoint, MP4) ostanejo vedno svetli.</value></data>
+  <data name="Speech_Intro" xml:space="preserve"><value>Gemini TTS iz scenarija ustvari zvočno datoteko (WAV), pri podcastu z dvema glasovoma. Scenarij še naprej napiše UI iz razdelka „🤖 Model UI“ – tudi lokalna UI. Katero branje besedila se uporabi, izberete na zavihku „🎧 Zvok“.</value></data>
+  <data name="Speech_KeyLabel" xml:space="preserve"><value>1. Ključ API za Gemini za branje besedila:</value></data>
+  <data name="Speech_KeyNotNeeded" xml:space="preserve"><value>ni potreben – uporabljen je ključ UI za klepet</value></data>
+  <data name="Speech_KeyPlaceholder" xml:space="preserve"><value>Ključ API iz Google AI Studio …</value></data>
+  <data name="Speech_ModelLabel" xml:space="preserve"><value>2. Model:</value></data>
+  <data name="Speech_DefaultModelTitle" xml:space="preserve"><value>Vnesi privzeti model</value></data>
+  <data name="Speech_Default" xml:space="preserve"><value>Privzeto</value></data>
+  <data name="Speech_DefaultHint" xml:space="preserve"><value>Privzeto: &lt;code&gt;{model}&lt;/code&gt;. Ime spremenite samo, če Google model preimenuje.</value></data>
+  <data name="Speech_VoicesLabel" xml:space="preserve"><value>3. Glasovi:</value></data>
+  <data name="Speech_VoicePrimary" xml:space="preserve"><value>Pripovedovalka / voditeljica</value></data>
+  <data name="Speech_VoiceSecondary" xml:space="preserve"><value>Strokovnjak (podcast)</value></data>
+  <data name="Speech_TestTitle" xml:space="preserve"><value>Preveri ključ in model z brezplačno poizvedbo o modelu – govor se ne ustvari</value></data>
+  <data name="Speech_Testing" xml:space="preserve"><value>Preverjanje …</value></data>
+  <data name="Speech_Test" xml:space="preserve"><value>🔌 Preizkusi povezavo</value></data>
+  <data name="Export_Searching" xml:space="preserve"><value>Iskanje programa ffmpeg …</value></data>
+  <data name="Export_PathLabel" xml:space="preserve"><value>Pot do programa ffmpeg (izbirno):</value></data>
+  <data name="Export_PathPlaceholderLinux" xml:space="preserve"><value>prazno = samodejno iskanje (PATH, /usr/bin)</value></data>
+  <data name="Export_PathPlaceholderWindows" xml:space="preserve"><value>prazno = samodejno iskanje (PATH, mapa WinGet)</value></data>
+  <data name="Export_PathHint" xml:space="preserve"><value>Potrebno samo, če ffmpeg ni najden samodejno – npr. &lt;code&gt;{example}&lt;/code&gt; ali mapa, v kateri je ffmpeg.</value></data>
+  <data name="Export_InstallTitle" xml:space="preserve"><value>Namestitev programa ffmpeg</value></data>
+  <data name="Export_InstallWindows" xml:space="preserve"><value>Windows: odprite ukazni poziv in vnesite &lt;code&gt;{command}&lt;/code&gt;, nato znova zaženite StudyScope (ali tukaj uporabite „Poišči/preizkusi ffmpeg“).</value></data>
+  <data name="Export_InstallLinux" xml:space="preserve"><value>Linux (Ubuntu/Debian): &lt;code&gt;{command}&lt;/code&gt;, Fedora: &lt;code&gt;sudo dnf install ffmpeg&lt;/code&gt;.</value></data>
+  <data name="Export_TestTitle" xml:space="preserve"><value>Poišče ffmpeg z vneseno potjo (prazno = samodejno) in preveri MP4/MP3 – brez shranjevanja</value></data>
+  <data name="Export_Testing" xml:space="preserve"><value>Iskanje …</value></data>
+  <data name="Export_Test" xml:space="preserve"><value>🔎 Poišči/preizkusi ffmpeg</value></data>
+  <data name="Dialog_MarkdownFiles" xml:space="preserve"><value>Datoteke Markdown (*.md)</value></data>
+  <data name="Dialog_ExportAs" xml:space="preserve"><value>Izvozi kot …</value></data>
+  <data name="Dialog_AllFiles" xml:space="preserve"><value>Vse datoteke (*.*)</value></data>
+  <data name="Dialog_SupportedDocuments" xml:space="preserve"><value>Podprti dokumenti (*.pdf, *.txt, *.csv)</value></data>
+  <data name="Dialog_PdfFiles" xml:space="preserve"><value>Datoteke PDF (*.pdf)</value></data>
+  <data name="Dialog_TextFiles" xml:space="preserve"><value>Besedilne datoteke (*.txt)</value></data>
+  <data name="Dialog_CsvFiles" xml:space="preserve"><value>Datoteke CSV (*.csv)</value></data>
+  <data name="Dialog_SelectDocument" xml:space="preserve"><value>Izberite dokument</value></data>
+  <data name="Common_PrintPdf" xml:space="preserve"><value>🖨️ Natisni / PDF</value></data>
+  <data name="Common_ExportMd" xml:space="preserve"><value>📄 Izvoz (.md)</value></data>
+  <data name="Common_ExportMdTitle" xml:space="preserve"><value>Izvozi kot Markdown</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Nazaj</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>Naprej</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Izbriši</value></data>
+  <data name="Common_WhatYouCanDo" xml:space="preserve"><value>Kaj lahko storite:</value></data>
+  <data name="Common_Tip" xml:space="preserve"><value>Nasvet:</value></data>
+  <data name="Common_TechnicalDetailsAi" xml:space="preserve"><value>Tehnične podrobnosti (odgovor UI)</value></data>
+  <data name="Common_PrintDialogFailed" xml:space="preserve"><value>⚠️ Pogovornega okna za tiskanje ni bilo mogoče odpreti: {error}</value></data>
+  <data name="Common_Exported" xml:space="preserve"><value>✓ Izvoženo v: {file}</value></data>
+  <data name="Common_ExportFailed" xml:space="preserve"><value>⚠️ Izvoz ni uspel: {error}</value></data>
+  <data name="Common_GenerationWait" xml:space="preserve"><value>Glede na model in velikost dokumentov lahko to traja nekaj časa.</value></data>
+  <data name="Flashcards_Title" xml:space="preserve"><value>Učne kartice: {profile}</value></data>
+  <data name="Flashcards_Summary" xml:space="preserve"><value>{count, plural, one {# kartica} two {# kartici} few {# kartice} other {# kartic}} | kartica {progress}</value></data>
+  <data name="Flashcards_Count" xml:space="preserve"><value>Število:</value></data>
+  <data name="Flashcards_Generating" xml:space="preserve"><value>Ustvarjanje …</value></data>
+  <data name="Flashcards_Generate" xml:space="preserve"><value>✨ Ustvari nove kartice</value></data>
+  <data name="Flashcards_PrintTitle" xml:space="preserve"><value>Natisni ali shrani kot PDF</value></data>
+  <data name="Flashcards_DeleteAll" xml:space="preserve"><value>🗑️ Izbriši vse</value></data>
+  <data name="Flashcards_DeleteAllTitle" xml:space="preserve"><value>Izbriši vse kartice tega profila</value></data>
+  <data name="Flashcards_Mode_Title" xml:space="preserve"><value>Ustvari nove kartice</value></data>
+  <data name="Flashcards_Mode_Question" xml:space="preserve"><value>{existing, plural, one {Obstaja že # kartica} two {Obstajata že # kartici} few {Obstajajo že # kartice} other {Obstaja že # kartic}}. Kako naj se dodajo nove kartice ({count})?</value></data>
+  <data name="Flashcards_Mode_Append" xml:space="preserve"><value>&lt;strong&gt;Dodaj v komplet&lt;/strong&gt; (priporočeno)</value></data>
+  <data name="Flashcards_Mode_AppendHint" xml:space="preserve"><value>Obstoječe kartice in napredek učenja se ohranijo. Vprašanja, ki že obstajajo, so izpuščena.</value></data>
+  <data name="Flashcards_Mode_Replace" xml:space="preserve"><value>Zamenjaj komplet</value></data>
+  <data name="Flashcards_Mode_ReplaceHint" xml:space="preserve"><value>Vse obstoječe kartice se zamenjajo z novimi.</value></data>
+  <data name="Flashcards_Mode_ReplaceWarning" xml:space="preserve"><value>⚠️ Pozor: {count, plural, one {# obstoječa kartica bo izbrisana} two {# obstoječi kartici bosta izbrisani} few {# obstoječe kartice bodo izbrisane} other {# obstoječih kartic bo izbrisanih}} – skupaj z napredkom učenja (naučeno: {known}, za ponavljanje: {difficult}). Tega ni mogoče razveljaviti.</value></data>
+  <data name="Flashcards_Mode_AddCards" xml:space="preserve"><value>Dodaj kartice</value></data>
+  <data name="Flashcards_GeneratingInfo" xml:space="preserve"><value>🧠 UI analizira odlomke in oblikuje učne kartice …</value></data>
+  <data name="Flashcards_GeneratingWait" xml:space="preserve"><value>Glede na strojno opremo in velikost konteksta lahko to traja nekaj sekund.</value></data>
+  <data name="Flashcards_Filter_All" xml:space="preserve"><value>Vse ({count})</value></data>
+  <data name="Flashcards_Filter_Difficult" xml:space="preserve"><value>🔴 Ponoviti ({count})</value></data>
+  <data name="Flashcards_Filter_New" xml:space="preserve"><value>⚪ Nove ({count})</value></data>
+  <data name="Flashcards_Filter_Known" xml:space="preserve"><value>🟢 Naučene ({count})</value></data>
+  <data name="Flashcards_Empty" xml:space="preserve"><value>Ni ustreznih učnih kartic.</value></data>
+  <data name="Flashcards_EmptyHint" xml:space="preserve"><value>Na levi izberite vsaj en dokument in zgoraj kliknite „✨ Ustvari nove kartice“.</value></data>
+  <data name="Flashcards_Answer" xml:space="preserve"><value>ODGOVOR</value></data>
+  <data name="Flashcards_Question" xml:space="preserve"><value>VPRAŠANJE</value></data>
+  <data name="Flashcards_Status" xml:space="preserve"><value>Stanje: {status}</value></data>
+  <data name="Flashcards_Status_Known" xml:space="preserve"><value>🟢 Naučeno</value></data>
+  <data name="Flashcards_Status_Difficult" xml:space="preserve"><value>🔴 Ponoviti</value></data>
+  <data name="Flashcards_Status_New" xml:space="preserve"><value>⚪ Novo</value></data>
+  <data name="Flashcards_FlipHint" xml:space="preserve"><value>Klik ali [preslednica] za obračanje</value></data>
+  <data name="Flashcards_DidNotKnow" xml:space="preserve"><value>✕ Ne znam [1]</value></data>
+  <data name="Flashcards_Knew" xml:space="preserve"><value>✓ Znam [2]</value></data>
+  <data name="Flashcards_Reveal" xml:space="preserve"><value>Razkrij [preslednica]</value></data>
+  <data name="Flashcards_KeyboardHelp" xml:space="preserve"><value>Krmarjenje s tipkovnico je vklopljeno: &lt;b&gt;preslednica&lt;/b&gt;: obrni | &lt;b&gt;← / →&lt;/b&gt;: naprej/nazaj | &lt;b&gt;1&lt;/b&gt;: ne znam | &lt;b&gt;2&lt;/b&gt;: znam</value></data>
+  <data name="Flashcards_PrintQuestion" xml:space="preserve"><value>Vprašanje:</value></data>
+  <data name="Flashcards_PrintAnswer" xml:space="preserve"><value>Odgovor:</value></data>
+  <data name="Flashcards_NoDocuments" xml:space="preserve"><value>⚠️ Za ustvarjanje učnih kartic na seznamu na levi izberite vsaj en dokument.</value></data>
+  <data name="Flashcards_SkippedDuplicates" xml:space="preserve"><value>{count, plural, one {Izpuščeno je # podvojeno vprašanje.} two {Izpuščeni sta # podvojeni vprašanji.} few {Izpuščena so # podvojena vprašanja.} other {Izpuščenih je # podvojenih vprašanj.}}</value></data>
+  <data name="Flashcards_Replaced" xml:space="preserve"><value>✓ Komplet je zamenjan: {count, plural, one {# nova učna kartica} two {# novi učni kartici} few {# nove učne kartice} other {# novih učnih kartic}}.</value></data>
+  <data name="Flashcards_Added" xml:space="preserve"><value>✓ {count, plural, one {Dodana je # nova učna kartica.} two {Dodani sta # novi učni kartici.} few {Dodane so # nove učne kartice.} other {Dodanih je # novih učnih kartic.}}</value></data>
+  <data name="Flashcards_OnlyDuplicates" xml:space="preserve"><value>⚠️ UI je vrnila samo vprašanja, ki so že v kompletu – nič ni bilo dodano. Poskusite znova ali izberite druge dokumente.</value></data>
+  <data name="Flashcards_NothingUsable" xml:space="preserve"><value>⚠️ UI ni vrnila uporabnih učnih kartic. Znova kliknite „Ustvari nove kartice“.</value></data>
+  <data name="Flashcards_KeptExisting" xml:space="preserve"><value>Vaše obstoječe kartice ostanejo nespremenjene.</value></data>
+  <data name="Flashcards_Error" xml:space="preserve"><value>⚠️ Učnih kartic ni bilo mogoče ustvariti: {error}</value></data>
+  <data name="Flashcards_ExportFileName" xml:space="preserve"><value>UcneKartice_{profile}_{stamp}.md</value></data>
+  <data name="Flashcards_ExportTitle" xml:space="preserve"><value>Izvozi učne kartice kot …</value></data>
+  <data name="Flashcards_Cleared" xml:space="preserve"><value>✓ Vse učne kartice tega profila so izbrisane.</value></data>
+  <data name="Mindmap_Title" xml:space="preserve"><value>Miselni vzorec: {name}</value></data>
+  <data name="Mindmap_NoneForProfile" xml:space="preserve"><value>Za ta profil še ni miselnega vzorca</value></data>
+  <data name="Mindmap_CreateTitle" xml:space="preserve"><value>Ustvari miselni vzorec iz dokumentov, izbranih na levi</value></data>
+  <data name="Mindmap_ExpandAll" xml:space="preserve"><value>⊞ Razširi vse</value></data>
+  <data name="Mindmap_ExpandAllTitle" xml:space="preserve"><value>Razširi vse veje</value></data>
+  <data name="Mindmap_CollapseAll" xml:space="preserve"><value>⊟ Strni vse</value></data>
+  <data name="Mindmap_CollapseAllTitle" xml:space="preserve"><value>Pokaži samo glavne veje</value></data>
+  <data name="Mindmap_ZoomOut" xml:space="preserve"><value>Pomanjšaj</value></data>
+  <data name="Mindmap_ZoomReset" xml:space="preserve"><value>Ponastavi povečavo</value></data>
+  <data name="Mindmap_ZoomIn" xml:space="preserve"><value>Povečaj</value></data>
+  <data name="Mindmap_PrintTitle" xml:space="preserve"><value>Natisni miselni vzorec kot grafiko ali ga shrani kot PDF (natisne se trenutni pogled – po potrebi prej kliknite „Razširi vse“)</value></data>
+  <data name="Mindmap_ExportTitle" xml:space="preserve"><value>Izvozi kot oris v Markdownu</value></data>
+  <data name="Mindmap_DeleteTitle" xml:space="preserve"><value>Izbriši miselni vzorec tega profila</value></data>
+  <data name="Mindmap_GeneratingInfo" xml:space="preserve"><value>🧠 UI analizira dokumente in razvršča teme …</value></data>
+  <data name="Mindmap_Empty" xml:space="preserve"><value>Miselnega vzorca še ni.</value></data>
+  <data name="Mindmap_EmptyHint" xml:space="preserve"><value>Na levi izberite enega ali več dokumentov in zgoraj kliknite „✨ {button}“. UI bo vsebino nato razvrstila v drevo tem.</value></data>
+  <data name="Mindmap_PrintSource" xml:space="preserve"><value>{source} · Profil: {profile}</value></data>
+  <data name="Mindmap_Collapse" xml:space="preserve"><value>Strni</value></data>
+  <data name="Mindmap_ExpandChildren" xml:space="preserve"><value>{count, plural, one {Razširi # podtemo} two {Razširi # podtemi} few {Razširi # podteme} other {Razširi # podtem}}</value></data>
+  <data name="Mindmap_NoSummary" xml:space="preserve"><value>Kratkega opisa ni.</value></data>
+  <data name="Mindmap_Subtopics" xml:space="preserve"><value>Podteme:</value></data>
+  <data name="Mindmap_AskInChat" xml:space="preserve"><value>💬 Razloži v klepetu</value></data>
+  <data name="Mindmap_AskInChatTitle" xml:space="preserve"><value>Zastavi vprašanje o tej temi v klepetu (na podlagi vaših gradiv)</value></data>
+  <data name="Mindmap_DoubleClickTip" xml:space="preserve"><value>Nasvet: z dvoklikom temo razširite ali strnete.</value></data>
+  <data name="Mindmap_ExportFileName" xml:space="preserve"><value>MiselniVzorec_{profile}_{stamp}.md</value></data>
+  <data name="Mindmap_ExportDialogTitle" xml:space="preserve"><value>Izvozi miselni vzorec kot …</value></data>
+  <data name="Presentation_Title" xml:space="preserve"><value>Predstavitev: {profile}</value></data>
+  <data name="Presentation_NoneForProfile" xml:space="preserve"><value>Za ta profil še ni predstavitve</value></data>
+  <data name="Presentation_ReplaceWarning" xml:space="preserve"><value>Obstoječa predstavitev bo zamenjana.</value></data>
+  <data name="Presentation_Replace" xml:space="preserve"><value>Zamenjaj</value></data>
+  <data name="Presentation_Slides" xml:space="preserve"><value>Prosojnice:</value></data>
+  <data name="Presentation_SlidesTitle" xml:space="preserve"><value>Število vsebinskih prosojnic pri „{button}“</value></data>
+  <data name="Presentation_GenerateTitle" xml:space="preserve"><value>UI iz dokumentov, izbranih na levi, ustvari prosojnice z alinejami in opombami govornika</value></data>
+  <data name="Presentation_FromMindmap" xml:space="preserve"><value>🧠 Iz miselnega vzorca</value></data>
+  <data name="Presentation_FromMindmapTitle" xml:space="preserve"><value>Izpelji prosojnice iz miselnega vzorca tega profila (brez UI, takoj)</value></data>
+  <data name="Presentation_PresentTitle" xml:space="preserve"><value>Začni predstavitev od prve prosojnice (Esc konča)</value></data>
+  <data name="Presentation_PrintTitle" xml:space="preserve"><value>Natisni prosojnice ali jih shrani kot PDF (ena prosojnica na stran)</value></data>
+  <data name="Presentation_PptxTitle" xml:space="preserve"><value>Shrani kot datoteko PowerPoint (.pptx) – z opombami govornika</value></data>
+  <data name="Presentation_DeleteTitle" xml:space="preserve"><value>Izbriši predstavitev tega profila</value></data>
+  <data name="Presentation_GeneratingInfo" xml:space="preserve"><value>📽️ UI razčlenjuje vsebino in oblikuje prosojnice …</value></data>
+  <data name="Presentation_Empty" xml:space="preserve"><value>Predstavitve še ni.</value></data>
+  <data name="Presentation_EmptyHint" xml:space="preserve"><value>&lt;b&gt;✨ {ai}:&lt;/b&gt; UI iz dokumentov, izbranih na levi, oblikuje prosojnice z alinejami in opombami govornika.&lt;br /&gt;&lt;b&gt;{mindmap}:&lt;/b&gt; miselni vzorec tega profila se takoj pretvori v prosojnice – vsaka glavna veja postane prosojnica.</value></data>
+  <data name="Presentation_SlideOf" xml:space="preserve"><value>Prosojnica {progress}</value></data>
+  <data name="Presentation_PresentFromHere" xml:space="preserve"><value>▶ Predstavi od tu</value></data>
+  <data name="Presentation_PresentFromHereTitle" xml:space="preserve"><value>Začni predstavitev od te prosojnice</value></data>
+  <data name="Presentation_SpeakerNotes" xml:space="preserve"><value>Opombe govornika</value></data>
+  <data name="Presentation_NoNotes" xml:space="preserve"><value>Za to prosojnico ni opomb.</value></data>
+  <data name="Presentation_PresentHint" xml:space="preserve"><value>{progress} · → / klik: naprej · ←: nazaj · Esc: konec</value></data>
+  <data name="Presentation_PptxFilter" xml:space="preserve"><value>Predstavitev PowerPoint (*.pptx)</value></data>
+  <data name="Presentation_SaveAs" xml:space="preserve"><value>Shrani predstavitev kot …</value></data>
+  <data name="Quiz_Title" xml:space="preserve"><value>Kviz: {profile}</value></data>
+  <data name="Quiz_NoTopicsYet" xml:space="preserve"><value>Ni še ustvarjenih tem</value></data>
+  <data name="Quiz_Summary" xml:space="preserve"><value>{topics, plural, one {# tema} two {# temi} few {# teme} other {# tem}} · {questions, plural, one {# vprašanje} two {# vprašanji} few {# vprašanja} other {# vprašanj}} v naboru · {runs, plural, one {# krog} two {# kroga} few {# krogi} other {# krogov}} v zgodovini</value></data>
+  <data name="Quiz_NewTopicTitle" xml:space="preserve"><value>Ustvari lastno temo z dokumenti</value></data>
+  <data name="Quiz_SuggestTitle" xml:space="preserve"><value>UI predlaga teme iz dokumentov, izbranih na levi</value></data>
+  <data name="Quiz_BusyHint" xml:space="preserve"><value>Ustvarjena vprašanja se shranijo in ponovno uporabijo v poznejših krogih kviza.</value></data>
+  <data name="Quiz_EditTopic" xml:space="preserve"><value>✏️ Uredi temo</value></data>
+  <data name="Quiz_Name" xml:space="preserve"><value>Ime</value></data>
+  <data name="Quiz_NamePlaceholder" xml:space="preserve"><value>npr. Fotosinteza</value></data>
+  <data name="Quiz_Description" xml:space="preserve"><value>Za kaj gre?</value></data>
+  <data name="Quiz_DescriptionHint" xml:space="preserve"><value>(izbirno – UI pomaga najti ustrezne odlomke)</value></data>
+  <data name="Quiz_DescriptionPlaceholder" xml:space="preserve"><value>npr. svetlobne reakcije, Calvinov cikel in kloroplasti</value></data>
+  <data name="Quiz_Documents" xml:space="preserve"><value>Dokumenti, iz katerih so vprašanja</value></data>
+  <data name="Quiz_NoDocuments" xml:space="preserve"><value>Ta profil še nima dokumentov. Najprej dodajte dokumente na levi.</value></data>
+  <data name="Quiz_NotFound" xml:space="preserve"><value>(ni najdeno)</value></data>
+  <data name="Quiz_Suggestions" xml:space="preserve"><value>✨ Predlogi tem UI</value></data>
+  <data name="Quiz_SuggestionsHint" xml:space="preserve"><value>Označite teme, ki jih želite dodati. Temeljijo na trenutno izbranih dokumentih.</value></data>
+  <data name="Quiz_AcceptSelected" xml:space="preserve"><value>Dodaj izbrane</value></data>
+  <data name="Quiz_Dismiss" xml:space="preserve"><value>Zavrzi</value></data>
+  <data name="Quiz_Topics" xml:space="preserve"><value>📚 Teme</value></data>
+  <data name="Quiz_SelectAll" xml:space="preserve"><value>izberi vse</value></data>
+  <data name="Quiz_SelectNone" xml:space="preserve"><value>nobene</value></data>
+  <data name="Quiz_Empty" xml:space="preserve"><value>&lt;b&gt;Tem še ni.&lt;/b&gt;&lt;br /&gt;Z gumbom &lt;b&gt;{newTopic}&lt;/b&gt; sami ustvarite temo (ime + dokumenti)&lt;br /&gt;ali pa naj UI z gumbom &lt;b&gt;{suggest}&lt;/b&gt; najde teme v dokumentih, izbranih na levi.</value></data>
+  <data name="Quiz_SelectForQuiz" xml:space="preserve"><value>Izberi za kviz</value></data>
+  <data name="Quiz_AiBadge" xml:space="preserve"><value>UI</value></data>
+  <data name="Quiz_TopicPool" xml:space="preserve"><value>❓ {count, plural, one {# vprašanje} two {# vprašanji} few {# vprašanja} other {# vprašanj}} v naboru</value></data>
+  <data name="Quiz_TopicStats" xml:space="preserve"><value>iz {count, plural, one {# odgovora} two {# odgovorov} few {# odgovorov} other {# odgovorov}}</value></data>
+  <data name="Quiz_Percent" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Quiz_DeleteConfirm" xml:space="preserve"><value>Želite izbrisati?</value></data>
+  <data name="Quiz_DontDelete" xml:space="preserve"><value>Ne izbriši</value></data>
+  <data name="Quiz_EditTopicTitle" xml:space="preserve"><value>Uredi temo (ime, opis, dokumenti)</value></data>
+  <data name="Quiz_ResetQuestionsTitle" xml:space="preserve"><value>Zavrzi nabor vprašanj – ob naslednjem kvizu UI ustvari nova vprašanja</value></data>
+  <data name="Quiz_DeleteTopicTitle" xml:space="preserve"><value>Izbriši temo</value></data>
+  <data name="Quiz_SelectedTopics" xml:space="preserve"><value>Izbrane teme: &lt;b&gt;{selected}&lt;/b&gt; od {total}</value></data>
+  <data name="Quiz_QuestionCount" xml:space="preserve"><value>Število vprašanj ({min}–{max})</value></data>
+  <data name="Quiz_Mode" xml:space="preserve"><value>Način</value></data>
+  <data name="Quiz_LearnMode" xml:space="preserve"><value>🎓 Učni način</value></data>
+  <data name="Quiz_LearnModeHint" xml:space="preserve"><value>Povratna informacija in razlaga po vsakem vprašanju</value></data>
+  <data name="Quiz_ExamMode" xml:space="preserve"><value>📝 Izpitni način</value></data>
+  <data name="Quiz_ExamModeHint" xml:space="preserve"><value>Odgovorite na vsa vprašanja, ocena na koncu</value></data>
+  <data name="Quiz_QuestionTypes" xml:space="preserve"><value>Vrste vprašanj</value></data>
+  <data name="Quiz_Type_Single" xml:space="preserve"><value>Izbirno vprašanje – en pravilen odgovor</value></data>
+  <data name="Quiz_Type_TrueFalse" xml:space="preserve"><value>Drži / ne drži</value></data>
+  <data name="Quiz_Type_Multiple" xml:space="preserve"><value>Več pravilnih odgovorov</value></data>
+  <data name="Quiz_StartWithCount" xml:space="preserve"><value>▶ Začni kviz ({count, plural, one {# vprašanje} two {# vprašanji} few {# vprašanja} other {# vprašanj}})</value></data>
+  <data name="Quiz_StartHint" xml:space="preserve"><value>Manjkajoča vprašanja UI ustvari samodejno (v paketih po 10). Ustvarjena vprašanja se shranijo in ponovno uporabijo – nova in nazadnje napačno odgovorjena vprašanja so prva.</value></data>
+  <data name="Quiz_History" xml:space="preserve"><value>📈 Zgodovina</value></data>
+  <data name="Quiz_ReallyDelete" xml:space="preserve"><value>Res izbriši</value></data>
+  <data name="Quiz_No" xml:space="preserve"><value>Ne</value></data>
+  <data name="Quiz_ClearHistory" xml:space="preserve"><value>Izbriši zgodovino</value></data>
+  <data name="Quiz_NoHistory" xml:space="preserve"><value>Odigranih krogov kviza še ni.</value></data>
+  <data name="Quiz_HistoryDateFormat" xml:space="preserve"><value>d. M. HH:mm</value></data>
+  <data name="Quiz_ShowLess" xml:space="preserve"><value>pokaži manj</value></data>
+  <data name="Quiz_ShowAll" xml:space="preserve"><value>pokaži vse ({count})</value></data>
+  <data name="Quiz_QuestionOf" xml:space="preserve"><value>Vprašanje {number} od {total}</value></data>
+  <data name="Quiz_CorrectSoFar" xml:space="preserve"><value>Pravilno: {correct} od {checked}</value></data>
+  <data name="Quiz_AbortConfirm" xml:space="preserve"><value>Želite prekiniti kviz? Rezultat ne bo shranjen.</value></data>
+  <data name="Quiz_AbortYes" xml:space="preserve"><value>Da, prekini</value></data>
+  <data name="Quiz_KeepPlaying" xml:space="preserve"><value>Nadaljuj</value></data>
+  <data name="Quiz_Abort" xml:space="preserve"><value>Prekini kviz</value></data>
+  <data name="Quiz_DotTitle" xml:space="preserve"><value>Vprašanje {number}</value></data>
+  <data name="Quiz_DotTitleAnswered" xml:space="preserve"><value>Vprašanje {number} (odgovorjeno)</value></data>
+  <data name="Quiz_Hint_TrueFalse" xml:space="preserve"><value>Ali trditev drži ali ne drži?</value></data>
+  <data name="Quiz_Hint_Multiple" xml:space="preserve"><value>Pravilnih je več odgovorov ({count}) – izberite vse pravilne.</value></data>
+  <data name="Quiz_Hint_Single" xml:space="preserve"><value>En odgovor je pravilen.</value></data>
+  <data name="Quiz_Correct" xml:space="preserve"><value>✓ Pravilno!</value></data>
+  <data name="Quiz_Wrong" xml:space="preserve"><value>✗ Žal napačno.</value></data>
+  <data name="Quiz_NotAnswered" xml:space="preserve"><value>✗ Brez odgovora.</value></data>
+  <data name="Quiz_KeyboardLearn" xml:space="preserve"><value>Tipkovnica: {keys} izbira, Enter preveri/naprej</value></data>
+  <data name="Quiz_KeyboardExam" xml:space="preserve"><value>Tipkovnica: {keys} izbira, Enter naprej</value></data>
+  <data name="Quiz_CheckAnswer" xml:space="preserve"><value>Preveri odgovor</value></data>
+  <data name="Quiz_ShowResult" xml:space="preserve"><value>Pokaži rezultat</value></data>
+  <data name="Quiz_Unanswered" xml:space="preserve"><value>{count, plural, one {# vprašanje je brez odgovora – šteje kot napačno} two {# vprašanji sta brez odgovora – štejeta kot napačni} few {# vprašanja so brez odgovora – štejejo kot napačna} other {# vprašanj je brez odgovora – štejejo kot napačna}}.</value></data>
+  <data name="Quiz_SubmitAnyway" xml:space="preserve"><value>Vseeno oddaj</value></data>
+  <data name="Quiz_Submit" xml:space="preserve"><value>✔ Oddaj</value></data>
+  <data name="Quiz_ScoreOf" xml:space="preserve"><value>{correct} od {total}</value></data>
+  <data name="Quiz_RetryWrong" xml:space="preserve"><value>🔁 Ponovi napačne ({count})</value></data>
+  <data name="Quiz_BackToLibrary" xml:space="preserve"><value>Na pregled / nov kviz</value></data>
+  <data name="Quiz_AllWithSolutions" xml:space="preserve"><value>Vsa vprašanja z rešitvami</value></data>
+  <data name="Quiz_OnlyWrong" xml:space="preserve"><value>pokaži samo napačne</value></data>
+  <data name="Quiz_YourAnswer" xml:space="preserve"><value>← Vaš odgovor</value></data>
+  <data name="Common_Apply" xml:space="preserve"><value>Uporabi</value></data>
+  <data name="Common_Rename" xml:space="preserve"><value>Preimenuj</value></data>
+  <data name="Common_DeleteConfirm" xml:space="preserve"><value>Želite izbrisati?</value></data>
+  <data name="Common_DontDelete" xml:space="preserve"><value>Ne izbriši</value></data>
+  <data name="Common_Template" xml:space="preserve"><value>Predloga</value></data>
+  <data name="Common_YourInstructions" xml:space="preserve"><value>Vaša navodila</value></data>
+  <data name="Common_ActivateDocument" xml:space="preserve"><value>Na levi izberite vsaj en dokument.</value></data>
+  <data name="DataTable_Title" xml:space="preserve"><value>Podatkovne tabele: {profile}</value></data>
+  <data name="DataTable_New" xml:space="preserve"><value>➕ Nova tabela</value></data>
+  <data name="DataTable_BusyAppending" xml:space="preserve"><value>📊 UI v dokumentih išče dodatne vrstice …</value></data>
+  <data name="DataTable_BusyGenerating" xml:space="preserve"><value>📊 UI bere dokumente in sestavlja tabelo ({template}) …</value></data>
+  <data name="DataTable_FormTitle" xml:space="preserve"><value>➕ Nova podatkovna tabela</value></data>
+  <data name="DataTable_ColumnsExample" xml:space="preserve"><value>Stolpci, npr.: {columns}</value></data>
+  <data name="DataTable_CustomPlaceholder" xml:space="preserve"><value>npr. Vse vrste davkov z davčno stopnjo, davčno osnovo in primerom</value></data>
+  <data name="DataTable_ColumnsPlaceholder" xml:space="preserve"><value>npr. Vrsta davka, Davčna stopnja, Primer</value></data>
+  <data name="DataTable_ColumnsHint" xml:space="preserve"><value>Pustite prazno in UI bo predlagala ustrezne stolpce. Stolpec „{source}“ se vedno doda samodejno.</value></data>
+  <data name="DataTable_TopicPlaceholder" xml:space="preserve"><value>npr. Fotosinteza</value></data>
+  <data name="DataTable_TopicHint" xml:space="preserve"><value>Omeji tabelo na ustrezne odlomke; sicer se upošteva vse gradivo.</value></data>
+  <data name="Report_WebQueryPlaceholder" xml:space="preserve"><value>npr. aktualne raziskave rastlin C4</value></data>
+  <data name="WebForm_Title" xml:space="preserve"><value>Pri ustvarjanju išče tudi v spletu. V splet se pošlje samo iskalno besedilo, ki ga vnesete spodaj – nikoli vaši dokumenti.</value></data>
+  <data name="DataTable_AppendWebSearch" xml:space="preserve"><value>🌐 Pri dodajanju išči tudi v spletu</value></data>
+  <data name="WebForm_QueryLabel" xml:space="preserve"><value>Iskanje v spletu:</value></data>
+  <data name="WebForm_QueryPlaceholder" xml:space="preserve"><value>npr. ključni podatki fotosinteze rastline C4</value></data>
+  <data name="WebForm_QueryMeta" xml:space="preserve"><value>Spletno iskanje: „{query}“</value></data>
+  <data name="WebForm_BadgeTitle" xml:space="preserve"><value>Vsebuje podatke iz spleta</value></data>
+  <data name="WebForm_Busy" xml:space="preserve"><value>🌐 Iskanje v spletu …</value></data>
+  <data name="DataTable_Saved" xml:space="preserve"><value>📊 Shranjene tabele</value></data>
+  <data name="DataTable_ItemMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# vrstica} two {# vrstici} few {# vrstice} other {# vrstic}} · {date}</value></data>
+  <data name="DataTable_DeleteTable" xml:space="preserve"><value>Izbriši tabelo</value></data>
+  <data name="DataTable_ShowList" xml:space="preserve"><value>Pokaži seznam tabel</value></data>
+  <data name="DataTable_HideList" xml:space="preserve"><value>Skrij seznam tabel – več prostora za tabelo</value></data>
+  <data name="DataTable_TopicMeta" xml:space="preserve"><value>Tema: {topic}</value></data>
+  <data name="DataTable_SizeMeta" xml:space="preserve"><value>Vrstice: {rows}/{max, plural, one {#} two {#} few {#} other {#}} · {columns, plural, one {# stolpec} two {# stolpca} few {# stolpci} other {# stolpcev}}</value></data>
+  <data name="DataTable_SourcesMeta" xml:space="preserve"><value>Viri: {sources}</value></data>
+  <data name="DataTable_AddMoreRowsTitle" xml:space="preserve"><value>UI v dokumentih poišče dodatne vrstice; dvojniki so izpuščeni</value></data>
+  <data name="DataTable_AddRow" xml:space="preserve"><value>➕ Vrstica</value></data>
+  <data name="DataTable_AddRowTitle" xml:space="preserve"><value>Dodaj prazno vrstico</value></data>
+  <data name="DataTable_AddColumn" xml:space="preserve"><value>➕ Stolpec</value></data>
+  <data name="DataTable_AddColumnTitle" xml:space="preserve"><value>Dodaj stolpec</value></data>
+  <data name="DataTable_NewColumnPlaceholder" xml:space="preserve"><value>Ime novega stolpca</value></data>
+  <data name="DataTable_Add" xml:space="preserve"><value>Dodaj</value></data>
+  <data name="DataTable_FilterPlaceholder" xml:space="preserve"><value>🔍 Filtriraj (pojaviti se morajo vse besede)</value></data>
+  <data name="DataTable_FilterCount" xml:space="preserve"><value>{visible} od {total, plural, one {# vrstice} two {# vrstic} few {# vrstic} other {# vrstic}}</value></data>
+  <data name="DataTable_ClearFilter" xml:space="preserve"><value>Počisti filter</value></data>
+  <data name="DataTable_ExportFilteredTitle" xml:space="preserve"><value>Sicer se izvozijo vse vrstice (v trenutnem vrstnem redu)</value></data>
+  <data name="DataTable_ExportFilteredOnly" xml:space="preserve"><value>Izvozi samo filtrirane vrstice</value></data>
+  <data name="DataTable_ClearSort" xml:space="preserve"><value>Odstrani razvrščanje</value></data>
+  <data name="DataTable_ExcelTitle" xml:space="preserve"><value>Shrani kot delovni zvezek Excel</value></data>
+  <data name="DataTable_CsvTitle" xml:space="preserve"><value>Shrani kot datoteko CSV (podpičje, za Excel)</value></data>
+  <data name="DataTable_MarkdownTitle" xml:space="preserve"><value>Shrani kot tabelo Markdown</value></data>
+  <data name="DataTable_PdfTitle" xml:space="preserve"><value>Natisni ali shrani kot PDF (trenutni pogled)</value></data>
+  <data name="DataTable_PrintMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# vrstica} two {# vrstici} few {# vrstice} other {# vrstic}} · StudyScope, {date}</value></data>
+  <data name="DataTable_DeleteColumnConfirm" xml:space="preserve"><value>Želite izbrisati „{name}“?</value></data>
+  <data name="DataTable_Sort" xml:space="preserve"><value>Razvrsti</value></data>
+  <data name="DataTable_RenameColumn" xml:space="preserve"><value>Preimenuj stolpec</value></data>
+  <data name="DataTable_DeleteColumn" xml:space="preserve"><value>Izbriši stolpec</value></data>
+  <data name="DataTable_SortBySource" xml:space="preserve"><value>Razvrsti po viru</value></data>
+  <data name="DataTable_DeleteRow" xml:space="preserve"><value>Izbriši vrstico</value></data>
+  <data name="DataTable_NoFilterMatch" xml:space="preserve"><value>Nobena vrstica ne ustreza filtru.</value></data>
+  <data name="DataTable_NoRows" xml:space="preserve"><value>Tabela še nima vrstic.</value></data>
+  <data name="DataTable_EditHint" xml:space="preserve"><value>Za urejanje dvokliknite celico – Enter uporabi, Esc prekliče. Spremembe se shranijo takoj.</value></data>
+  <data name="DataTable_SourceCellTitle" xml:space="preserve"><value>Izvorni dokument – dvokliknite za spremembo</value></data>
+  <data name="DataTable_EmptyTitle" xml:space="preserve"><value>Nobena tabela še ni izbrana.</value></data>
+  <data name="DataTable_EmptyHint" xml:space="preserve"><value>Na levi izberite dokumente, izberite predlogo in kliknite „{button}“. UI iz vaših gradiv izlušči podatke – vsako vrstico z njenim virom. Tabelo lahko razvrščate, filtrirate, urejate in shranite kot Excel, CSV, Markdown ali PDF.</value></data>
+  <data name="DataTable_PrintTip" xml:space="preserve"><value>Druga možnost: tabelo shranite kot „{button}“ in jo natisnite tam.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Poročila: {profile}</value></data>
+  <data name="Report_New" xml:space="preserve"><value>➕ Novo poročilo</value></data>
+  <data name="Report_Busy" xml:space="preserve"><value>📑 UI bere dokumente in piše poročilo ({template}) …</value></data>
+  <data name="Report_FormTitle" xml:space="preserve"><value>➕ Novo poročilo</value></data>
+  <data name="Report_CustomPlaceholder" xml:space="preserve"><value>npr. Primerjaj vrste davkov v pregledu s prednostmi in slabostmi</value></data>
+  <data name="Report_EmbedTitle" xml:space="preserve"><value>Vdelaj vsebino studia</value></data>
+  <data name="Report_EmbedMindmapFull" xml:space="preserve"><value>🧠 Miselni vzorec</value></data>
+  <data name="Report_EmbedFlashcardsFull" xml:space="preserve"><value>🎴 Učne kartice</value></data>
+  <data name="Report_EmbedQuizFull" xml:space="preserve"><value>❓ Samopreverjanje (vprašanja kviza)</value></data>
+  <data name="Report_EmbedPresentationFull" xml:space="preserve"><value>📽️ Predstavitev</value></data>
+  <data name="Report_EmbedDataTablesFull" xml:space="preserve"><value>📊 Podatkovne tabele</value></data>
+  <data name="Report_EmbedAudioFull" xml:space="preserve"><value>🎧 Zvočni scenariji (besedilo)</value></data>
+  <data name="Report_EmbedVideoFull" xml:space="preserve"><value>🎬 Video scenariji (besedilo)</value></data>
+  <data name="Report_MindmapPresent" xml:space="preserve"><value>na voljo</value></data>
+  <data name="Report_MindmapMissing" xml:space="preserve"><value>še ni</value></data>
+  <data name="Report_SlideCount" xml:space="preserve"><value>{count, plural, one {# prosojnica} two {# prosojnici} few {# prosojnice} other {# prosojnic}}</value></data>
+  <data name="Report_EmbedHint" xml:space="preserve"><value>Manjkajočo vsebino ustvarite na zavihkih Miselni vzorec, Učne kartice, Kviz, Predstavitev, Podatkovna tabela, Zvok in Video.</value></data>
+  <data name="Report_Saved" xml:space="preserve"><value>📑 Shranjena poročila</value></data>
+  <data name="Report_ItemMeta" xml:space="preserve"><value>{template} · {date}</value></data>
+  <data name="Report_DeleteReport" xml:space="preserve"><value>Izbriši poročilo</value></data>
+  <data name="Report_Embedded" xml:space="preserve"><value>Vdelano:</value></data>
+  <data name="Report_EmbedMindmap" xml:space="preserve"><value>Miselni vzorec</value></data>
+  <data name="Report_EmbedFlashcards" xml:space="preserve"><value>Učne kartice</value></data>
+  <data name="Report_EmbedQuiz" xml:space="preserve"><value>Samopreverjanje</value></data>
+  <data name="Report_EmbedPresentation" xml:space="preserve"><value>Predstavitev</value></data>
+  <data name="Report_EmbedDataTables" xml:space="preserve"><value>Podatkovne tabele</value></data>
+  <data name="Report_EmbedAudio" xml:space="preserve"><value>Zvočni scenariji</value></data>
+  <data name="Report_EmbedVideo" xml:space="preserve"><value>Video scenariji</value></data>
+  <data name="Report_WordTitle" xml:space="preserve"><value>Shrani kot dokument Word</value></data>
+  <data name="Report_PdfTitle" xml:space="preserve"><value>Natisni ali shrani kot PDF (vse razširjeno, z rešitvami)</value></data>
+  <data name="Report_MarkdownTitle" xml:space="preserve"><value>Shrani kot datoteko Markdown</value></data>
+  <data name="Report_TextTitle" xml:space="preserve"><value>Shrani kot navadno besedilno datoteko</value></data>
+  <data name="Report_HtmlTitle" xml:space="preserve"><value>Shrani kot interaktivno spletno stran – deluje v brskalniku tudi brez aplikacije StudyScope</value></data>
+  <data name="Report_EmbedPlayersTitle" xml:space="preserve"><value>Samo za „{button}“: za vsak video predvajalnik s prosojnicami, alinejami in zvokom. Zvok samo z aktualno zvočno datoteko Gemini, sicer brez zvoka v stalnem ritmu.</value></data>
+  <data name="Report_EmbedPlayers" xml:space="preserve"><value>🎬 Vdelaj videe v poročilo HTML (predvajalnik s prosojnicami in zvokom)</value></data>
+  <data name="Report_UseMp3" xml:space="preserve"><value>Zvok kot MP3 (manjše)</value></data>
+  <data name="Report_FrameTitle" xml:space="preserve"><value>Poročilo</value></data>
+  <data name="Report_EmptyTitle" xml:space="preserve"><value>Nobeno poročilo še ni izbrano.</value></data>
+  <data name="Report_EmptyHint" xml:space="preserve"><value>Na levi izberite dokumente, izberite predlogo in kliknite „{button}“. Poročilo je prikazano interaktivno – z miselnim vzorcem, učnimi karticami, samopreverjanjem, prosojnicami in podatkovnimi tabelami – in ga lahko shranite kot Word, PDF, Markdown, besedilo ali HTML.</value></data>
+  <data name="Report_EmbedUnavailable" xml:space="preserve"><value>Še ni na voljo – ustvarite na ustreznem zavihku</value></data>
+  <data name="Report_PrintTip" xml:space="preserve"><value>Druga možnost: poročilo shranite kot „{button}“, ga odprite v brskalniku in ga tam natisnite oziroma shranite kot PDF.</value></data>
+  <data name="Report_HtmlButton" xml:space="preserve"><value>🌐 HTML</value></data>
+  <data name="DataTable_ExcelButton" xml:space="preserve"><value>📗 Excel</value></data>
+  <data name="Common_TitleLabel" xml:space="preserve"><value>Naslov</value></data>
+  <data name="Common_TitleOptionalHint" xml:space="preserve"><value>(izbirno – sicer ga izbere UI)</value></data>
+  <data name="Common_OptionalHint" xml:space="preserve"><value>(izbirno)</value></data>
+  <data name="Common_NoActiveDocument" xml:space="preserve"><value>ni izbranih dokumentov</value></data>
+  <data name="Common_ActiveDocuments" xml:space="preserve"><value>{count, plural, one {# izbran dokument} two {# izbrana dokumenta} few {# izbrani dokumenti} other {# izbranih dokumentov}}</value></data>
+  <data name="Common_BasedOn" xml:space="preserve"><value>{items} · Na podlagi: {documents}</value></data>
+  <data name="DataTable_NoTables" xml:space="preserve"><value>Tabel še ni</value></data>
+  <data name="DataTable_TableCount" xml:space="preserve"><value>{count, plural, one {# tabela} two {# tabeli} few {# tabele} other {# tabel}}</value></data>
+  <data name="DataTable_ColumnsLabel" xml:space="preserve"><value>Stolpci</value></data>
+  <data name="DataTable_ColumnsLabelHint" xml:space="preserve"><value>(izbirno – ločeni z vejico)</value></data>
+  <data name="DataTable_TopicLabel" xml:space="preserve"><value>Tema / iskalni izraz</value></data>
+  <data name="DataTable_SaveAsTitle" xml:space="preserve"><value>Shrani podatkovno tabelo kot …</value></data>
+  <data name="Report_NoReports" xml:space="preserve"><value>Poročil še ni</value></data>
+  <data name="Report_ReportCount" xml:space="preserve"><value>{count, plural, one {# poročilo} two {# poročili} few {# poročila} other {# poročil}}</value></data>
+  <data name="Report_SaveAsTitle" xml:space="preserve"><value>Shrani poročilo kot …</value></data>
+  <data name="Common_TechnicalDetails" xml:space="preserve"><value>Tehnične podrobnosti</value></data>
+  <data name="Common_Play" xml:space="preserve"><value>Predvajaj</value></data>
+  <data name="Common_Paused" xml:space="preserve"><value>na premoru</value></data>
+  <data name="Common_Tempo" xml:space="preserve"><value>Hitrost</value></data>
+  <data name="Common_TempoTitle" xml:space="preserve"><value>Hitrost govora</value></data>
+  <data name="Common_EditHintCtrlEnter" xml:space="preserve"><value>Ctrl+Enter uporabi, Esc prekliče.</value></data>
+  <data name="Common_DoubleClickToEdit" xml:space="preserve"><value>Dvokliknite za urejanje</value></data>
+  <data name="Common_SourcesMeta" xml:space="preserve"><value>Viri: {sources}</value></data>
+  <data name="Common_CreatedOn" xml:space="preserve"><value>ustvarjeno {date}</value></data>
+  <data name="Common_GenerateNow" xml:space="preserve"><value>Ustvari zdaj</value></data>
+  <data name="Common_EstimatePrefix" xml:space="preserve"><value>Ocena: {estimate}</value></data>
+  <data name="Speech_PanelTitle" xml:space="preserve"><value>🔊 Branje besedila</value></data>
+  <data name="Speech_RecheckTitle" xml:space="preserve"><value>Znova preveri razpoložljivost in glasove (npr. po namestitvi glasu)</value></data>
+  <data name="Speech_NotAvailableTitle" xml:space="preserve"><value>Ni na voljo: {message} {hint}</value></data>
+  <data name="Speech_Current" xml:space="preserve"><value>Trenutno:</value></data>
+  <data name="Speech_SetupGemini" xml:space="preserve"><value>⚙️ Nastavi Gemini TTS (Nastavitve › Branje besedila)</value></data>
+  <data name="Speech_Voice" xml:space="preserve"><value>Glas</value></data>
+  <data name="Speech_VoiceFor" xml:space="preserve"><value>Glas: {role}</value></data>
+  <data name="Speech_VoiceAuto" xml:space="preserve"><value>Samodejno ({voice})</value></data>
+  <data name="Speech_VoiceDefault" xml:space="preserve"><value>Privzeto</value></data>
+  <data name="Speech_VoiceOnline" xml:space="preserve"><value>v spletu</value></data>
+  <data name="Speech_FileExport" xml:space="preserve"><value>💾 Izvoz datoteke: {hint}</value></data>
+  <data name="Speech_SettingsTitle" xml:space="preserve"><value>Spremeni ključ, model in glasove</value></data>
+  <data name="Speech_Settings" xml:space="preserve"><value>⚙️ Ključ, model, glasovi</value></data>
+  <data name="Speech_LocalAiNote" xml:space="preserve"><value>ℹ️ {hint} Ollama in LM Studio sama ne moreta ustvarjati govora.</value></data>
+  <data name="Speech_SetupFfmpeg" xml:space="preserve"><value>⚙️ Nastavi ffmpeg</value></data>
+  <data name="SystemVoice_NotReady" xml:space="preserve"><value>Branje besedila še ni pripravljeno. Znova odprite zavihek.</value></data>
+  <data name="SystemVoice_NotSupported" xml:space="preserve"><value>Vaše sistemsko okolje ne zagotavlja branja besedila.</value></data>
+  <data name="SystemVoice_VoiceUnavailable" xml:space="preserve"><value>Izbrani glas ni na voljo. Izberite drug glas.</value></data>
+  <data name="SystemVoice_LanguageUnavailable" xml:space="preserve"><value>Za ta jezik ni nameščenega glasu. Namestite glas za jezik prispevka ali izberite drug glas.</value></data>
+  <data name="SystemVoice_NoAudioDevice" xml:space="preserve"><value>Branja besedila ni bilo mogoče zagnati. Ali je zvočna naprava priključena in omogočena?</value></data>
+  <data name="SystemVoice_Network" xml:space="preserve"><value>Izbrani spletni glas ni dosegljiv. Izberite glas brez povezave ali preverite internetno povezavo.</value></data>
+  <data name="SystemVoice_Blocked" xml:space="preserve"><value>Sistem je blokiral branje besedila. Znova kliknite „{button}“.</value></data>
+  <data name="SystemVoice_Failed" xml:space="preserve"><value>Branje besedila ni uspelo ({code}).</value></data>
+  <data name="Audio_Title" xml:space="preserve"><value>Zvočni povzetek: {profile}</value></data>
+  <data name="Audio_NoItems" xml:space="preserve"><value>Prispevkov še ni</value></data>
+  <data name="Audio_ItemCount" xml:space="preserve"><value>{count, plural, one {# prispevek} two {# prispevka} few {# prispevki} other {# prispevkov}}</value></data>
+  <data name="Audio_New" xml:space="preserve"><value>➕ Nov prispevek</value></data>
+  <data name="Audio_Mp3Saving" xml:space="preserve"><value>🎵 Shranjevanje MP3 … {percent} %</value></data>
+  <data name="Audio_CancelNoHalfFile" xml:space="preserve"><value>Ob preklicu ne nastane nepopolna datoteka.</value></data>
+  <data name="Audio_Generating" xml:space="preserve"><value>🎙️ {provider} ustvarja zvočno datoteko … {progress}</value></data>
+  <data name="Audio_GeneratingHint" xml:space="preserve"><value>Dolgi scenariji se ustvarijo v več delih. Ob preklicu se datoteka ne shrani.</value></data>
+  <data name="Audio_BusyScript" xml:space="preserve"><value>🎧 UI bere dokumente in piše scenarij ({format}, {length}) …</value></data>
+  <data name="Audio_BusyHint" xml:space="preserve"><value>Glede na model in dolžino lahko to traja nekaj časa.</value></data>
+  <data name="Audio_FormTitle" xml:space="preserve"><value>➕ Nov zvočni prispevek</value></data>
+  <data name="Audio_Format" xml:space="preserve"><value>Oblika</value></data>
+  <data name="Audio_Length" xml:space="preserve"><value>Dolžina</value></data>
+  <data name="Audio_TopicLabel" xml:space="preserve"><value>Poudarek / tema</value></data>
+  <data name="Audio_TopicPlaceholder" xml:space="preserve"><value>npr. Fotosinteza</value></data>
+  <data name="Audio_TopicHint" xml:space="preserve"><value>Omeji prispevek na ustrezne odlomke; sicer se upošteva vse gradivo.</value></data>
+  <data name="Audio_FormHint" xml:space="preserve"><value>Scenarij napiše UI iz vaših nastavitev; prebere ga izbrano branje besedila.</value></data>
+  <data name="Audio_Saved" xml:space="preserve"><value>🎧 Shranjeni prispevki</value></data>
+  <data name="Audio_ItemMeta" xml:space="preserve"><value>{format} · {minutes} · {date}</value></data>
+  <data name="Audio_DeleteItem" xml:space="preserve"><value>Izbriši prispevek (skupaj z zvočno datoteko)</value></data>
+  <data name="Audio_HeadMeta" xml:space="preserve"><value>{format} · {segments} · {words, plural, one {# beseda} two {# besedi} few {# besede} other {# besed}} · {minutes}</value></data>
+  <data name="Audio_FocusMeta" xml:space="preserve"><value>Poudarek: {topic}</value></data>
+  <data name="Audio_ExportTextTitle" xml:space="preserve"><value>Shrani scenarij kot besedilno datoteko</value></data>
+  <data name="Audio_ExportMarkdownTitle" xml:space="preserve"><value>Shrani scenarij kot Markdown</value></data>
+  <data name="Audio_PreviousSegment" xml:space="preserve"><value>Prejšnji odsek</value></data>
+  <data name="Audio_NextSegment" xml:space="preserve"><value>Naslednji odsek</value></data>
+  <data name="Audio_ChangeSpeaker" xml:space="preserve"><value>Zamenjaj govorca</value></data>
+  <data name="Audio_PausedBadge" xml:space="preserve"><value>⏸ premor</value></data>
+  <data name="Audio_Speaking" xml:space="preserve"><value>🔊 govori …</value></data>
+  <data name="Audio_PlayFromHere" xml:space="preserve"><value>Beri od tu</value></data>
+  <data name="Audio_EditText" xml:space="preserve"><value>Uredi besedilo</value></data>
+  <data name="Audio_InsertAfter" xml:space="preserve"><value>Vstavi odsek za tem</value></data>
+  <data name="Audio_DeleteSegment" xml:space="preserve"><value>Izbriši odsek</value></data>
+  <data name="Audio_AppendSegment" xml:space="preserve"><value>➕ Dodaj odsek na konec</value></data>
+  <data name="Audio_Empty" xml:space="preserve"><value>Na levi izberite prispevek ali ustvarite novega.</value></data>
+  <data name="Audio_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS ustvari zvočno datoteko (WAV), pri podcastu z dvema glasovoma (pripovedovalka/voditeljica: &lt;b&gt;{primary}&lt;/b&gt;, strokovnjak: &lt;b&gt;{secondary}&lt;/b&gt;).</value></data>
+  <data name="Audio_FileLabel" xml:space="preserve"><value>🎵 Zvočna datoteka:</value></data>
+  <data name="Audio_FileDuration" xml:space="preserve"><value>{duration} min</value></data>
+  <data name="Audio_ExportWavTitle" xml:space="preserve"><value>Shrani zvočno datoteko (WAV) kot …</value></data>
+  <data name="Audio_ExportWav" xml:space="preserve"><value>💾 Izvozi WAV</value></data>
+  <data name="Audio_ExportMp3Title" xml:space="preserve"><value>Shrani kot MP3 – {estimate}</value></data>
+  <data name="Audio_ExportMp3" xml:space="preserve"><value>🎵 Izvozi MP3</value></data>
+  <data name="Audio_DeleteFileConfirm" xml:space="preserve"><value>Želite izbrisati zvočno datoteko?</value></data>
+  <data name="Audio_DeleteFileTitle" xml:space="preserve"><value>Izbriši samo zvočno datoteko (scenarij ostane)</value></data>
+  <data name="Audio_Mp3Reason" xml:space="preserve"><value>🎵 MP3: {reason}</value></data>
+  <data name="Audio_FileMissing" xml:space="preserve"><value>⚠️ Zvočne datoteke ni mogoče najti (premaknjena ali izbrisana). Po potrebi jo ustvarite znova.</value></data>
+  <data name="Audio_FileOutdated" xml:space="preserve"><value>✏️ Scenarij je bil po ustvarjanju spremenjen – zvočna datoteka še vsebuje staro različico. Ustvarite jo znova, da se zvok in besedilo ujemata.</value></data>
+  <data name="Audio_LiveWithSystemVoice" xml:space="preserve"><value>▶ bere s sistemskim glasom. Za predvajanje zvočne datoteke zgoraj izberite „Gemini TTS“.</value></data>
+  <data name="Audio_ConfirmGenerate" xml:space="preserve"><value>🎙️ Želite ustvariti zvočno datoteko s storitvijo {provider}?</value></data>
+  <data name="Audio_ReplaceHint" xml:space="preserve"><value>Obstoječa zvočna datoteka bo zamenjana šele, ko bo nova v celoti ustvarjena.</value></data>
+  <data name="Audio_SentToGoogle" xml:space="preserve"><value>🔒 Besedilo scenarija se pri tem pošlje Googlu.</value></data>
+  <data name="Audio_GenerateFileTitle" xml:space="preserve"><value>Ustvari zvočno datoteko (prej se prikažejo stroški in velikost)</value></data>
+  <data name="Audio_RegenerateFile" xml:space="preserve"><value>🎙️ Znova ustvari zvočno datoteko</value></data>
+  <data name="Audio_FormatWav" xml:space="preserve"><value>Zvočna datoteka WAV (*.wav)</value></data>
+  <data name="Audio_FormatMp3" xml:space="preserve"><value>Zvočna datoteka MP3 (*.mp3)</value></data>
+  <data name="Audio_SaveWavTitle" xml:space="preserve"><value>Shrani zvočno datoteko kot …</value></data>
+  <data name="Audio_SaveMp3Title" xml:space="preserve"><value>Shrani kot MP3 …</value></data>
+  <data name="Audio_SaveScriptTitle" xml:space="preserve"><value>Shrani scenarij kot …</value></data>
+  <data name="Video_Title" xml:space="preserve"><value>Video pregled: {profile}</value></data>
+  <data name="Video_Subtitle" xml:space="preserve"><value>Ozvočen razlagalni video iz predstavitve – za vsako prosojnico pripoved, predvajano kot video.</value></data>
+  <data name="Video_New" xml:space="preserve"><value>➕ Nov video</value></data>
+  <data name="Video_ExportCancelHint" xml:space="preserve"><value>Ob preklicu se ffmpeg ustavi; nepopolna datoteka ne nastane, začasne slike se izbrišejo.</value></data>
+  <data name="Video_AudioCancelHint" xml:space="preserve"><value>Končani prizori se ob preklicu ohranijo; nepopolna datoteka ne nastane.</value></data>
+  <data name="Video_PleaseWait" xml:space="preserve"><value>Počakajte …</value></data>
+  <data name="Video_Videos" xml:space="preserve"><value>🎬 Videi ({count})</value></data>
+  <data name="Video_ItemMeta" xml:space="preserve"><value>{slides} · {minutes} · {date}</value></data>
+  <data name="Video_SourcesTitle" xml:space="preserve"><value>Iz teh dokumentov je bil ustvarjen video</value></data>
+  <data name="Video_SourceUnknown" xml:space="preserve"><value>Vir neznan</value></data>
+  <data name="Video_DeleteVideo" xml:space="preserve"><value>Izbriši video skupaj z zvočnimi datotekami</value></data>
+  <data name="Video_HeadMeta" xml:space="preserve"><value>{slides} · {words, plural, one {# beseda} two {# besedi} few {# besede} other {# besed}} · {minutes}</value></data>
+  <data name="Video_NarrationFromNotes" xml:space="preserve"><value>Pripoved iz opomb govornika</value></data>
+  <data name="Video_NarrationFromAi" xml:space="preserve"><value>Pripoved UI</value></data>
+  <data name="Video_OwnSlides" xml:space="preserve"><value>lastne prosojnice</value></data>
+  <data name="Video_PresentationSlides" xml:space="preserve"><value>prosojnice iz predstavitve</value></data>
+  <data name="Video_ExportTextTitle" xml:space="preserve"><value>Shrani pripoved kot besedilno datoteko</value></data>
+  <data name="Video_ExportMarkdownTitle" xml:space="preserve"><value>Shrani pripoved kot Markdown</value></data>
+  <data name="Video_HtmlTitle" xml:space="preserve"><value>Shrani kot interaktivno spletno stran – prosojnice, alineje in zvok delujejo v brskalniku tudi brez aplikacije StudyScope</value></data>
+  <data name="Video_Mp4Title" xml:space="preserve"><value>Shrani kot video MP4 (1920 × 1080, H.264) – predvaja se v vsaki napravi in ga je mogoče naložiti v splet</value></data>
+  <data name="Video_Mp4Reason" xml:space="preserve"><value>🎞️ MP4: {reason}</value></data>
+  <data name="Video_Mp4ConfirmTitle" xml:space="preserve"><value>🎞️ Shrani video kot MP4 (1920 × 1080)</value></data>
+  <data name="Video_NoAudioHint" xml:space="preserve"><value>🔇 {reason} Za zvok najprej ustvarite zvok z Gemini TTS.</value></data>
+  <data name="Video_Mp4Explanation" xml:space="preserve"><value>Prosojnice so videti kot tukaj na zavihku; alineje se pojavljajo zaporedno, med prosojnicami je prehod s pretapljanjem. Podatki o času in velikosti so ocene.</value></data>
+  <data name="Video_SaveMp4" xml:space="preserve"><value>💾 Shrani MP4 …</value></data>
+  <data name="Video_Mp3TrackTitle" xml:space="preserve"><value>Shrani samo zvočni posnetek kot MP3 (64 kbit/s mono)</value></data>
+  <data name="Video_Mp3Track" xml:space="preserve"><value>🎵 Samo zvočni posnetek (MP3) …</value></data>
+  <data name="Video_HtmlConfirmTitle" xml:space="preserve"><value>🌐 Shrani video kot interaktivno datoteko HTML</value></data>
+  <data name="Video_HtmlSize" xml:space="preserve"><value>Približna velikost datoteke: &lt;b&gt;{size}&lt;/b&gt;</value></data>
+  <data name="Video_HtmlUseMp3" xml:space="preserve"><value>Vdelaj zvok kot MP3 (manjša datoteka, prek programa ffmpeg)</value></data>
+  <data name="Video_HtmlWavHint" xml:space="preserve"><value>Zvok je vdelan kot WAV (≈ 3,9 MB na minuto). S programom ffmpeg bi bil mogoč MP3 (precej manjši).</value></data>
+  <data name="Video_Save" xml:space="preserve"><value>💾 Shrani …</value></data>
+  <data name="Video_PresentationChanged" xml:space="preserve"><value>📝 &lt;b&gt;Predstavitev je bila spremenjena.&lt;/b&gt; Video še prikazuje prosojnice iz časa ustvarjanja. „{button}“ prevzame nove prosojnice; obstoječa pripoved se ohrani, nove prosojnice dobijo besedilo iz opomb govornika.</value></data>
+  <data name="Video_RefreshSlides" xml:space="preserve"><value>🔄 Posodobi prosojnice</value></data>
+  <data name="Video_PresentationMissing" xml:space="preserve"><value>ℹ️ Predstavitev tega profila je bila izbrisana – video še naprej uporablja svojo kopijo prosojnic.</value></data>
+  <data name="Video_ShowSlide" xml:space="preserve"><value>Pokaži to prosojnico</value></data>
+  <data name="Video_SceneHeading" xml:space="preserve"><value>Prosojnica {number}: {title}</value></data>
+  <data name="Video_Running" xml:space="preserve"><value>🔊 predvajanje …</value></data>
+  <data name="Video_SceneAudioTitle" xml:space="preserve"><value>Zvok tega prizora</value></data>
+  <data name="Video_SceneAudioOutdated" xml:space="preserve"><value>✏️ Zvok zastarel</value></data>
+  <data name="Video_SceneNoAudio" xml:space="preserve"><value>○ zvoka še ni</value></data>
+  <data name="Video_SceneAudioCurrent" xml:space="preserve"><value>🎵 Zvok aktualen</value></data>
+  <data name="Video_PlayFromHere" xml:space="preserve"><value>Predvajaj od tu</value></data>
+  <data name="Video_EditNarration" xml:space="preserve"><value>Uredi pripoved</value></data>
+  <data name="Video_EditHint" xml:space="preserve"><value>Ctrl+Enter uporabi, Esc prekliče. Prazno = prosojnica brez zvoka (3 sekunde).</value></data>
+  <data name="Video_NoNarrationScene" xml:space="preserve"><value>(ni pripovedi – prosojnica je prikazana 3 sekunde brez zvoka)</value></data>
+  <data name="Video_Empty" xml:space="preserve"><value>Na levi izberite video ali ustvarite novega.</value></data>
+  <data name="Video_HowTitle" xml:space="preserve"><value>Tako nastane video pregled</value></data>
+  <data name="Video_HowSteps" xml:space="preserve"><value>1. Osnova je predstavitev tega profila – ali pa UI ustvari nove prosojnice samo za ta video.&lt;br /&gt;2. UI za vsako prosojnico napiše kratko pripoved (ali pa se neposredno uporabijo opombe govornika).&lt;br /&gt;3. Med predvajanjem vsaka prosojnica ostane prikazana toliko časa, kolikor traja njena pripoved; alineje se pojavljajo zaporedno.&lt;br /&gt;4. Bere sistemski glas ali Gemini TTS (zvočna datoteka, natančno usklajene menjave prosojnic).</value></data>
+  <data name="Video_PreviousSlide" xml:space="preserve"><value>Prejšnja prosojnica (←)</value></data>
+  <data name="Video_PauseKey" xml:space="preserve"><value>Premor (preslednica)</value></data>
+  <data name="Video_PlayKey" xml:space="preserve"><value>Predvajaj (preslednica)</value></data>
+  <data name="Video_NextSlide" xml:space="preserve"><value>Naslednja prosojnica (→)</value></data>
+  <data name="Video_SeekTitle" xml:space="preserve"><value>Kliknite ali povlecite za skok</value></data>
+  <data name="Video_Ended" xml:space="preserve"><value>Konec</value></data>
+  <data name="Video_ExitFullScreenTitle" xml:space="preserve"><value>Zapri celozaslonski način (Esc)</value></data>
+  <data name="Video_FullScreenTitle" xml:space="preserve"><value>Predvajaj v celozaslonskem načinu (Esc za izhod)</value></data>
+  <data name="Video_FullScreen" xml:space="preserve"><value>⛶ Celozaslonsko</value></data>
+  <data name="Video_FormTitle" xml:space="preserve"><value>➕ Nov video</value></data>
+  <data name="Video_Slides" xml:space="preserve"><value>Prosojnice</value></data>
+  <data name="Video_ProfilePresentation" xml:space="preserve"><value>Predstavitev tega profila</value></data>
+  <data name="Video_PresentationInfo" xml:space="preserve"><value>„{title}“ · {slides} – video shrani kopijo prosojnic.</value></data>
+  <data name="Video_NoProfilePresentation" xml:space="preserve"><value>Predstavitve še ni (zavihek „Predstavitev“).</value></data>
+  <data name="Video_NewSlidesAi" xml:space="preserve"><value>Nove prosojnice z UI</value></data>
+  <data name="Video_NewSlidesAiDesc" xml:space="preserve"><value>Iz dokumentov, izbranih na levi – samo za ta video; predstavitev profila ostane nespremenjena.</value></data>
+  <data name="Video_MismatchTitle" xml:space="preserve"><value>⚠️ Drugi dokumenti kot izbrani</value></data>
+  <data name="Video_MismatchUsePresentation" xml:space="preserve"><value>Video bi uporabil prosojnice obstoječe predstavitve.</value></data>
+  <data name="Video_MismatchRegenerate" xml:space="preserve"><value>✨ Raje ustvari iz izbranih dokumentov</value></data>
+  <data name="Video_MismatchNewSelected" xml:space="preserve"><value>Zato je vnaprej izbrana možnost „{newSlides}“ iz izbranih dokumentov. Če želite vseeno uporabiti obstoječo predstavitev, zgoraj izberite „{presentation}“.</value></data>
+  <data name="Video_ContentSlides" xml:space="preserve"><value>Vsebinske prosojnice:</value></data>
+  <data name="Video_ActiveDocuments" xml:space="preserve"><value>({count, plural, one {# izbran dokument} two {# izbrana dokumenta} few {# izbrani dokumenti} other {# izbranih dokumentov}})</value></data>
+  <data name="Video_UseNotes" xml:space="preserve"><value>Neposredno uporabi opombe govornika</value></data>
+  <data name="Video_UseNotesDesc" xml:space="preserve"><value>Predstavitev ima podrobne opombe – brez klica UI se uporabijo kot pripoved.</value></data>
+  <data name="Video_FormHint" xml:space="preserve"><value>Pripoved napiše UI iz vaših nastavitev; prebere jo izbrano branje besedila.</value></data>
+  <data name="Video_SystemVoiceTiming" xml:space="preserve"><value>⏱️ Menjave prosojnic sledijo koncu vsake pripovedi; skupno trajanje je na začetku ocenjeno.</value></data>
+  <data name="Video_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS ustvari zvok vnaprej – za vsako prosojnico ločeno zahtevo, da se menjave prosojnic natančno ujemajo z zvokom (glas &lt;b&gt;{voice}&lt;/b&gt;). Po spremembah se znova ustvarijo samo spremenjeni prizori.</value></data>
+  <data name="Video_AudioLabel" xml:space="preserve"><value>🎵 Zvok:</value></data>
+  <data name="Video_DeleteAudioConfirm" xml:space="preserve"><value>Želite izbrisati zvok?</value></data>
+  <data name="Video_DeleteAudioTitle" xml:space="preserve"><value>Izbriši vse zvočne datoteke tega videa (pripoved ostane)</value></data>
+  <data name="Video_AudioFileMissing" xml:space="preserve"><value>⚠️ Zvočne datoteke ni mogoče najti (premaknjena ali izbrisana). Po potrebi znova ustvarite zvok.</value></data>
+  <data name="Video_AudioChangedScenes" xml:space="preserve"><value>✏️ Pripoved ali prosojnice so bile po ustvarjanju spremenjene. {count, plural, one {Znova je treba ustvariti # prizor} two {Znova je treba ustvariti # prizora} few {Znova je treba ustvariti # prizore} other {Znova je treba ustvariti # prizorov}} – ostali ostanejo.</value></data>
+  <data name="Video_AudioChangedAssemble" xml:space="preserve"><value>✏️ Pripoved ali prosojnice so bile po ustvarjanju spremenjene. Zvok je treba samo znova združiti (brezplačno).</value></data>
+  <data name="Video_LiveWithSystemVoice" xml:space="preserve"><value>▶ bere s sistemskim glasom. Za predvajanje zvoka Gemini zgoraj izberite „Gemini TTS“.</value></data>
+  <data name="Video_ConfirmGenerate" xml:space="preserve"><value>🎙️ Želite ustvariti zvok s storitvijo {provider}?</value></data>
+  <data name="Video_ConfirmGenerateAll" xml:space="preserve"><value>🎙️ Želite s storitvijo {provider} znova ustvariti zvok za vse prizore?</value></data>
+  <data name="Video_OnlyAssemble" xml:space="preserve"><value>Vsi prizori so aktualni – zvok se samo znova združi (brezplačno).</value></data>
+  <data name="Video_SentToGoogle" xml:space="preserve"><value>🔒 Pripoved se pri tem pošlje Googlu. Vsak prizor nastane v celoti ali pa sploh ne.</value></data>
+  <data name="Video_GenerateAudioTitle" xml:space="preserve"><value>Ustvari zvok (prej se prikažejo stroški in velikost)</value></data>
+  <data name="Video_RegenerateChanged" xml:space="preserve"><value>🎙️ Znova ustvari spremenjene prizore ({count})</value></data>
+  <data name="Video_AssembleButton" xml:space="preserve"><value>🎙️ {label}</value></data>
+  <data name="Video_AudioCurrent" xml:space="preserve"><value>✓ Zvok je aktualen.</value></data>
+  <data name="Video_RegenerateAllTitle" xml:space="preserve"><value>Npr. po zamenjavi glasu ali modela</value></data>
+  <data name="Video_RegenerateAll" xml:space="preserve"><value>Znova ustvari vse prizore</value></data>
+  <data name="Video_SaveScriptTitle" xml:space="preserve"><value>Shrani pripoved kot …</value></data>
+  <data name="Video_FormatMp4" xml:space="preserve"><value>Video MP4 (*.mp4)</value></data>
+  <data name="Video_SaveMp4Title" xml:space="preserve"><value>Shrani video kot MP4 …</value></data>
+  <data name="Video_SaveMp3Title" xml:space="preserve"><value>Shrani zvočni posnetek kot MP3 …</value></data>
+  <data name="Video_FormatHtml" xml:space="preserve"><value>Interaktivna spletna stran (*.html)</value></data>
+  <data name="Video_SaveHtmlTitle" xml:space="preserve"><value>Shrani video kot HTML …</value></data>
+  <data name="Appearance_Language" xml:space="preserve"><value>Jezik</value></data>
+  <data name="Appearance_LanguageHint" xml:space="preserve"><value>Uveljavi se s klikom „{button}“. Klepet, dokumenti in tekoče predvajanje se ohranijo; že prikazana sporočila ostanejo v prejšnjem jeziku. Če sistemski jezik ni podprt, se StudyScope prikaže v angleščini.</value></data>
+  <data name="Appearance_Zoom" xml:space="preserve"><value>Povečava</value></data>
+  <data name="Appearance_ZoomIn" xml:space="preserve"><value>Povečaj</value></data>
+  <data name="Appearance_ZoomOut" xml:space="preserve"><value>Pomanjšaj</value></data>
+  <data name="Appearance_ZoomReset" xml:space="preserve"><value>Privzeta velikost</value></data>
+  <data name="Appearance_ZoomHint" xml:space="preserve"><value>Poveča ali pomanjša celoten vmesnik in učinkuje takoj. Tudi s Ctrl + kolesce miške ali Ctrl + plus / Ctrl + minus; Ctrl + 0 obnovi privzeto velikost.</value></data>
+  <data name="Appearance_LanguageOverride" xml:space="preserve"><value>Jezik je trenutno z okoljsko spremenljivko {variable} nastavljen na „{culture}“. Vaša izbira se shrani in velja, ko spremenljivka ni več nastavljena.</value></data>
+  <data name="Settings_OutputLanguage" xml:space="preserve"><value>Jezik rezultatov UI:</value></data>
+  <data name="Settings_Tab_WebSearch" xml:space="preserve"><value>🌐 Spletno iskanje</value></data>
+  <data name="WebSearch_Intro" xml:space="preserve"><value>Spletno iskanje odgovore v klepetu dopolni z zadetki iz interneta. V vsakem profilu je sprva izklopljeno in ga vklopite s potrditvenim poljem „Išči tudi v spletu“ v stranski vrstici. Takrat se iskalni storitvi pošlje samo vprašanje, ki ga vnesete sami – nikoli izvlečki, imena datotek ali vsebina vaših dokumentov.</value></data>
+  <data name="WebSearch_ProviderLabel" xml:space="preserve"><value>Iskalna storitev:</value></data>
+  <data name="WebSearch_NoneHint" xml:space="preserve"><value>Brez iskalne storitve spletnega iskanja ni mogoče vklopiti v nobenem profilu.</value></data>
+  <data name="WebSearch_TavilyKeyLabel" xml:space="preserve"><value>Ključ API za Tavily:</value></data>
+  <data name="WebSearch_TavilyKeyPlaceholder" xml:space="preserve"><value>tvly-…</value></data>
+  <data name="WebSearch_TavilyHint" xml:space="preserve"><value>Tavily je storitev v oblaku z mesečno brezplačno kvoto; vsako iskanje stane 1 kredit. Ključ dobite po registraciji pri storitvi Tavily. Velja za vse profile.</value></data>
+  <data name="WebSearch_TavilySignup" xml:space="preserve"><value>Pridobi ključ pri Tavily</value></data>
+  <data name="WebSearch_TavilyPrivacy" xml:space="preserve"><value>Tavily shranjuje iskalne poizvedbe in jih lahko po svoji izjavi o zasebnosti uporablja za izboljšanje storitve ter posreduje iskalnim indeksom tretjih oseb.</value></data>
+  <data name="WebSearch_SearxngUrlLabel" xml:space="preserve"><value>Naslov instance SearXNG:</value></data>
+  <data name="WebSearch_SearxngHint" xml:space="preserve"><value>SearXNG je metaiskalnik, ki ga upravljate sami ali čigar upravljavcu zaupate. Ne potrebuje ključa; v instanci mora biti omogočena oblika JSON (&lt;code&gt;search › formats: json&lt;/code&gt; v &lt;code&gt;settings.yml&lt;/code&gt;). Instanca posreduje vprašanje iskalnikom, ki so tam nastavljeni.</value></data>
+  <data name="WebSearch_MaxResultsLabel" xml:space="preserve"><value>Zadetki na vprašanje:</value></data>
+  <data name="WebSearch_MaxResultsHint" xml:space="preserve"><value>Več zadetkov podaljša zahtevo za UI – zlasti pri lokalnih modelih odgovor nato traja dlje.</value></data>
+  <data name="WebSearch_Test" xml:space="preserve"><value>🔌 Preizkusi povezavo</value></data>
+  <data name="WebSearch_Testing" xml:space="preserve"><value>Preverjanje …</value></data>
+  <data name="WebSearch_TestTitle" xml:space="preserve"><value>Z vnesenimi vrednostmi enkrat poišče „StudyScope“ (pri Tavily 1 kredit). Ne pošlje se nobeno vprašanje in nobena vsebina dokumentov.</value></data>
+  <data name="WebSearch_SaveAnyway" xml:space="preserve"><value>Vseeno shrani</value></data>
+  <data name="WebSearch_TavilyAccount" xml:space="preserve"><value>Odpri račun Tavily</value></data>
+  <data name="WebSearch_SaveTitle" xml:space="preserve"><value>Pred shranjevanjem preveri, ali dostop deluje (pri Tavily brez iskanja).</value></data>
+  <data name="Sidebar_WebSearchSettings" xml:space="preserve"><value>Nastavitve spletnega iskanja</value></data>
+  <data name="Chat_OpenWebSearchSettings" xml:space="preserve"><value>⚙ Odpri nastavitve</value></data>
+  <data name="Offline_Title" xml:space="preserve"><value>💻 Glas brez povezave (Piper)</value></data>
+  <data name="Offline_Intro" xml:space="preserve"><value>Ustvarja zvočne datoteke v tem računalniku – brezplačno in brez tega, da bi besedilo zapustilo napravo. Program in glasovi se prenesejo enkrat; niso del namestitvenega programa. Katero branje besedila se uporabi, izberete na zavihku „Zvok“ oziroma „Video“.</value></data>
+  <data name="Offline_Program" xml:space="preserve"><value>Program</value></data>
+  <data name="Offline_Voices" xml:space="preserve"><value>Glasovi</value></data>
+  <data name="Offline_Download" xml:space="preserve"><value>⬇️ Prenesi</value></data>
+  <data name="Offline_DownloadNow" xml:space="preserve"><value>Prenesi zdaj</value></data>
+  <data name="Offline_Remove" xml:space="preserve"><value>Odstrani</value></data>
+  <data name="Offline_RemoveConfirm" xml:space="preserve"><value>Res odstrani</value></data>
+  <data name="Offline_Test" xml:space="preserve"><value>▶ Preizkus</value></data>
+  <data name="Offline_TestTitle" xml:space="preserve"><value>V tem računalniku izgovori kratek stavek in sporoči, ali deluje (brez interneta).</value></data>
+  <data name="Offline_InstallRuntime" xml:space="preserve"><value>Prenesi izvajalno okolje Visual C++ od Microsofta</value></data>
+  <data name="Offline_Recheck" xml:space="preserve"><value>Preveri znova</value></data>
+  <data name="Offline_License" xml:space="preserve"><value>Licenca: {license} · {attribution}</value></data>
+  <data name="Offline_Folder" xml:space="preserve"><value>Mesto shranjevanja: {path}</value></data>
+  <data name="Offline_Notice" xml:space="preserve"><value>Piper (piper1-gpl, GPL-3.0) se izvaja kot ločen program; izvorna koda in besedila licenc so v izdaji „piper-engine-{version}“ aplikacije StudyScope na GitHubu.</value></data>
+  <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
+  <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (oblak)</value></data>
+  <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Nastavi glas brez povezave (Nastavitve › Branje besedila)</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Glas brez povezave ustvari zvočno datoteko v tem računalniku (WAV). Pri podcastu obe vlogi govorita z istim glasom.</value></data>
+  <data name="Video_PiperNote" xml:space="preserve"><value>💻 Glas brez povezave ustvari zvok v tem računalniku, prizor za prizorom.</value></data>
+  <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Besedilo scenarija ostane v tem računalniku.</value></data>
+  <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Pripoved ostane v tem računalniku. Vsak prizor nastane v celoti ali pa sploh ne.</value></data>
+  <data name="Speech_ManageOffline" xml:space="preserve"><value>⚙️ Upravljaj glas brez povezave</value></data>
+  <data name="Speech_ManageOfflineTitle" xml:space="preserve"><value>Odpri Nastavitve › Branje besedila (prenos ali odstranitev programa in glasov)</value></data>
+  <data name="Offline_Update" xml:space="preserve"><value>🔄 Posodobi</value></data>
+  <data name="Speech_UpdateOffline" xml:space="preserve"><value>⚙️ Posodobi glas brez povezave (Nastavitve › Branje besedila)</value></data>
+  <data name="Offline_UpdateNow" xml:space="preserve"><value>Posodobi zdaj</value></data>
+  <data name="Common_FormatText" xml:space="preserve"><value>Besedilo</value></data>
+  <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, cevovod RAG</value></data>
+</root>

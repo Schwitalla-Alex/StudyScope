@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>Prilagođena AI usluga</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider} nije odgovorio na vrijeme (isteklo vrijeme). Provjerite internetsku vezu i pokušajte ponovno.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider} nije odgovorio na vrijeme (isteklo vrijeme nakon {seconds} s). Pokušajte ponovno ili odaberite manje dokumenata.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Nije konfiguriran valjan pružatelj AI usluge.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider} je vratio neočekivan odgovor. Provjerite model i URL poslužitelja u postavkama.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Za Google Gemini nije spremljen API ključ. Unesite ga u postavkama.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (oblak, audiodatoteka)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Unesite Gemini API ključ u ⚙️ Postavke › Sinteza govora (besplatno dostupan u Google AI Studiju). AI za razgovor u profilu može ostati nepromijenjen.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>ključ iz AI postavki profila (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>zaseban ključ za sintezu govora</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>nema ključa</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Spremno – ključ iz AI postavki profila (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Spremno – zaseban ključ za sintezu govora.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Nema API ključa za Gemini TTS.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Nema API ključa za Gemini TTS. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>višejezično</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider} nije odgovorio na vrijeme (isteklo vrijeme nakon {seconds} s). Provjerite internetsku vezu i pokušajte ponovno.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Veza s Gemini TTS uspješna – model „{model}“ je dostupan ({source}). Test nije uzrokovao troškove.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>Scenarij je prazan – nema se što čitati.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider} je vratio zvuk u neočekivanom formatu. Pokušajte ponovno.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider} je vratio zvuk u neočekivanom formatu ({mime}). Pokušajte ponovno.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider} nije odgovorio na vrijeme (isteklo vrijeme nakon {minutes, plural, one {# minute} few {# minute} other {# minuta}}). Pokušajte ponovno; kod vrlo dugih segmenata skratite tekst.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider} je vratio neočekivan odgovor. Pokušajte ponovno.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider} nije vratio zvučne podatke. Filtar sadržaja možda je blokirao tekst ili model ne generira govor. Pokušajte ponovno, preoblikujte segment ili provjerite naziv modela u ⚙️ Postavke › Sinteza govora.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>Gemini API ključ je odbijen (nije valjan ili je istekao). Provjerite ključ u ⚙️ Postavke › Sinteza govora ili u AI postavkama – novi ključ možete besplatno dobiti u Google AI Studiju.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>Gemini API ključ nema pristup sintezi govora (HTTP {status}). U Google AI Studiju provjerite je li ključ aktivan i je li Gemini API omogućen za projekt.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>Model „{model}“ nije pronađen kod usluge Gemini. Provjerite naziv modela u ⚙️ Postavke › Sinteza govora (zadano: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Kvota za Gemini TTS je potrošena ili je poslano previše zahtjeva (HTTP 429). Besplatna razina ima ograničenja po minuti i po danu: pričekajte malo (ili do sutra) i pokušajte ponovno ili omogućite naplatu u Google AI Studiju.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>Gemini TTS za ovaj ključ nije dostupan u vašoj regiji (HTTP 400). Provjerite dostupnost u Google AI Studiju.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Gemini je odbio zahtjev (HTTP 400). Model „{model}“ možda ne generira govor – provjerite naziv modela u ⚙️ Postavke › Sinteza govora (zadano: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTS trenutačno je preopterećen ili ne radi (HTTP {status}). Pokušajte ponovno za nekoliko minuta.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>Uneseni put „{path}“ ne radi – koristi se automatski pronađeni ffmpeg.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>Pronađen je ffmpeg {version}: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>Ovom programu ffmpeg nedostaje: {codecs}. Instalirajte potpunu verziju – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>ffmpeg nije pronađen na putu „{path}“ ili se ne pokreće – a ni drugdje na ovom računalu.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>ffmpeg nije pronađen na ovom računalu (PATH, mapa WinGet).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>ffmpeg nije pronađen na ovom računalu (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>Nije moguće pokrenuti ffmpeg: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpeg je prekinuo rad s pogreškom (kod {code}). Nije spremljena nepotpuna datoteka. Provjerite slobodan prostor na disku i dozvole za pisanje u odredišnoj mapi; tehnička poruka nalazi se u detaljima.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>Ovom programu ffmpeg nedostaje MP3 koder (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Ovaj ffmpeg ne može zapisati MP4 s H.264 i AAC.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>Na Linuxu izvoz u MP4 zahtijeva biblioteku fontconfig: „sudo apt install libfontconfig1“, a zatim ponovno pokrenite StudyScope.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Ponovno instalirajte StudyScope (datoteka libSkiaSharp nedostaje ili je oštećena).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>Grafičku biblioteku za slike slajdova (SkiaSharp) nije moguće učitati: {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharp je onemogućen (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Spremno – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>Videozapis nema slajdova.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Iscrtavanje slika slajdova ({done} od {total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Kodiranje videozapisa…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Kodiranje videozapisa ({percent} %)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Gotovo.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Bez zvuka: Gemini audiodatoteka je zastarjela (tekst naracije ili slajdovi su promijenjeni). Slajdovi se izmjenjuju u stalnom ritmu prema procijenjenom trajanju govora ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Bez zvuka: nema Gemini audiodatoteke (glas sustava ne može se snimiti). Slajdovi se izmjenjuju u stalnom ritmu prema procijenjenom trajanju govora ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Nedostaje aktualna audiodatoteka za slajd {number}. Ponovno generirajte audiodatoteku.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>Videozapis ne sadrži tekst naracije – nema se što spojiti.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Nepodržani format zvuka „{mime}“.</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>Datoteka WAV je komprimirana (format {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>Podaci WAV ne sadrže zvučni dio.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Nepodržana dubina bita ({bits} bita).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>Zvučni dijelovi imaju različite formate ({rate} Hz/{channels} kan. naspram {otherRate} Hz/{otherChannels} kan.).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>Nedostaje API ključ za Tavily. Unesite ga u Postavke › Pretraživanje weba.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>Adresa instance SearXNG nije valjana. Dopuštene su samo adrese http i https, npr. http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>Instanca SearXNG odbija zahtjeve u formatu JSON (HTTP 403). U instanci mora biti omogućen format JSON (search › formats: json u settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>Instanca SearXNG nije vratila JSON. Provjerite adresu i je li u instanci omogućen format JSON.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Spremno – ključ je u zaključanom privjesku ključeva i otključat će se pri generiranju.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Izvanmrežni glas (Piper, lokalno, audiodatoteka)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Spremno – glas {voice}, izvanmrežno i besplatno</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Nije dostupno na ovom sustavu.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Izvanmrežni glas dostupan je za Windows i Linux (64-bitni, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Ovaj Linux prestar je za izvanmrežni glas (glibc {found}, potreban je {required} ili noviji).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Radi na Ubuntuu 22.04, Debianu 12, Fedori 35 ili novijima. Do tada možete koristiti glas sustava ili Gemini TTS.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Program izvanmrežnog glasa ne može se pokrenuti na ovom Linuxu jer je jedna biblioteka sustava prestara ({requirement}). Izvanmrežni glas zahtijeva Ubuntu 22.04, Debian 12, Fedoru 35 ili noviji.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Programu izvanmrežnog glasa nedostaje biblioteka ({library}). Ako je to biblioteka sustava, instalirajte je upraviteljem paketa; inače uklonite program u ⚙️ Postavke › Sinteza govora i ponovno ga preuzmite.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Programu izvanmrežnog glasa nije dopušteno pokretanje. Nalazi li se vaša osobna mapa na pogonu montiranom s „noexec“? Inače uklonite program u ⚙️ Postavke › Sinteza govora i ponovno ga preuzmite.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Program izvanmrežnog glasa ne odgovara ovom sustavu. Zahtijeva Linux (x64) s glibc, npr. Ubuntu, Debian ili Fedoru.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Sustav je zaustavio program izvanmrežnog glasa (signal {signal}), npr. zbog nedostatka memorije. Zatvorite druge programe i pokušajte ponovno.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Program izvanmrežnog glasa nije odgovorio tijekom probnog pokretanja i nije postavljen. Pokušajte ponovno.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Nedostaje Microsoft Visual C++ runtime.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Instalirajte ga u ⚙️ Postavke › Sinteza govora pomoću gumba za Microsoftov službeni instalacijski program, a zatim ponovno provjerite.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Još nije postavljeno.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Jednokratno preuzmite program i glas u ⚙️ Postavke › Sinteza govora (besplatno, zatim radi bez interneta).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Nema izvanmrežnog glasa za jezik: {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Izvanmrežni glasovi trenutačno su dostupni za: {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>Glas za jezik {language} još nije preuzet.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>Izvanmrežni glas nije mogao stvoriti audiodatoteku (kod pogreške {code}). U ⚙️ Postavke › Sinteza govora provjerite jesu li program i glas potpuni i po potrebi ih ponovno preuzmite.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Program izvanmrežnog glasa nije bilo moguće pokrenuti. Ponovno ga preuzmite u ⚙️ Postavke › Sinteza govora.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Program izvanmrežnog glasa zahtijeva Microsoft Visual C++ runtime. Instalirajte ga u ⚙️ Postavke › Sinteza govora i pokušajte ponovno.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>Izvanmrežni glas nije završio u roku od {minutes, plural, one {# minute} few {# minute} other {# minuta}} i zaustavljen je. Pokušajte ponovno; vrlo duge scenarije podijelite na manje dijelove.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>Izvanmrežni glas nije vratio zvuk za segment {number}. Pokušajte ponovno.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>Izvanmrežni glas radi: {voice}, proba s {seconds} s govora.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Preuzimanje nije uspjelo (HTTP {status}). Provjerite internetsku vezu i pokušajte ponovno kasnije.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>Poslužitelj za preuzimanje nije dostupan. Provjerite internetsku vezu i pokušajte ponovno.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Preuzeta datoteka „{file}“ ne odgovara spremljenom kontrolnom zbroju i izbrisana je. Pokušajte ponovno; ako se to ponovi, prijavite problem.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Programski paket izvanmrežnog glasa nije valjan i nije raspakiran.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Program izvanmrežnog glasa još nije dostupan za ovu verziju aplikacije StudyScope.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Datoteke izvanmrežnog glasa nije bilo moguće spremiti: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Ovaj glas nije u katalogu aplikacije StudyScope.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>Dostupno je ažuriranje programa (oko {size} MB).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>Ova verzija aplikacije StudyScope zahtijeva noviju verziju programa. Jednokratno ga ažurirajte u ⚙️ Postavke › Sinteza govora › Izvanmrežni glas – vaši glasovi ostaju sačuvani.</value></data>
+</root>

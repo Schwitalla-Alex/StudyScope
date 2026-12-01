@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu_Trigger" xml:space="preserve"><value>Meniu</value></data>
+  <data name="Menu_TriggerTitle" xml:space="preserve"><value>Meniu (fișier, setări, ajutor)</value></data>
+  <data name="Tabs_Label" xml:space="preserve"><value>Secțiuni</value></data>
+  <data name="Tabs_More" xml:space="preserve"><value>» Mai mult</value></data>
+  <data name="Tabs_MoreLabel" xml:space="preserve"><value>Alte secțiuni</value></data>
+  <data name="Status_Documents" xml:space="preserve"><value>Documente: &lt;b&gt;{total}&lt;/b&gt; (active: {active})</value></data>
+  <data name="Status_Chunks" xml:space="preserve"><value>Pasaje încărcate: &lt;b&gt;{count}&lt;/b&gt;</value></data>
+  <data name="Status_AudioTitle" xml:space="preserve"><value>Se redă episodul audio (continuă în toate filele)</value></data>
+  <data name="Status_AudioPaused" xml:space="preserve"><value>în pauză</value></data>
+  <data name="Status_AudioPlaying" xml:space="preserve"><value>în redare</value></data>
+  <data name="Status_VideoTitle" xml:space="preserve"><value>Se redă videoclipul (continuă în toate filele)</value></data>
+  <data name="Status_ZoomTitle" xml:space="preserve"><value>Zoom interfață: {percent}. Faceți clic pentru a restabili dimensiunea implicită.</value></data>
+  <data name="Status_VideoPaused" xml:space="preserve"><value>în pauză</value></data>
+  <data name="Status_VideoPlaying" xml:space="preserve"><value>în redare</value></data>
+  <data name="Status_Ai" xml:space="preserve"><value>IA:</value></data>
+  <data name="Status_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Status_WebOn" xml:space="preserve"><value>🌐 Web activ</value></data>
+  <data name="Status_WebOnTitle" xml:space="preserve"><value>Căutarea web în chat este activată pentru acest profil ({provider}).</value></data>
+  <data name="Common_Resume" xml:space="preserve"><value>Continuare</value></data>
+  <data name="Common_Pause" xml:space="preserve"><value>Pauză</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>Oprire</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Anulare</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Închidere</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Salvare</value></data>
+  <data name="Common_Create" xml:space="preserve"><value>Creare</value></data>
+  <data name="NewProfile_Title" xml:space="preserve"><value>Creare profil nou</value></data>
+  <data name="NewProfile_Prompt" xml:space="preserve"><value>Introduceți un nume pentru noul domeniu:</value></data>
+  <data name="NewProfile_Placeholder" xml:space="preserve"><value>de ex. Drept civil, Drept fiscal, Fizică…</value></data>
+  <data name="Support_Title" xml:space="preserve"><value>❤ Susțineți StudyScope</value></data>
+  <data name="Support_Text1" xml:space="preserve"><value>StudyScope este un proiect open-source gratuit, sub licența Apache License 2.0. Software-ul rămâne gratuit – fără reclame, fără abonament și fără funcții deblocate doar după o donație.</value></data>
+  <data name="Support_Text2" xml:space="preserve"><value>Dacă StudyScope vă ajută să învățați, m-aș bucura de o contribuție voluntară. Aceasta ajută la dezvoltarea în continuare a programului și la întreținerea lui pentru Windows și Linux.</value></data>
+  <data name="Support_Text3" xml:space="preserve"><value>Donațiile se fac prin PayPal. Butonul deschide pagina de donații în browser; StudyScope nu transmite niciun fel de date.</value></data>
+  <data name="Support_OpenFailed" xml:space="preserve"><value>Browserul nu a putut fi deschis. Puteți copia adresa:</value></data>
+  <data name="Support_Open" xml:space="preserve"><value>❤ Deschidere în browser</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Despre StudyScope</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>Software de învățare pentru desktop, cu suport pentru LLM local.</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>Dezvoltator:</value></data>
+  <data name="About_DeveloperValue" xml:space="preserve"><value>Alexander Schwitalla (Forchheim, Franconia Superioară, Germania)</value></data>
+  <data name="About_Formats" xml:space="preserve"><value>Formate acceptate:</value></data>
+  <data name="About_Architecture" xml:space="preserve"><value>Arhitectură:</value></data>
+  <data name="About_Description" xml:space="preserve"><value>Dezvoltat pentru regăsirea țintită a cunoștințelor din propriile materiale – cu chat cu documentele, cartonașe, hartă mentală, prezentare, quiz, tabele de date, rapoarte, rezumate audio și videoclipuri explicative narate.</value></data>
+  <data name="About_License" xml:space="preserve"><value>Licență:</value></data>
+  <data name="About_LicensedUnder" xml:space="preserve"><value>Licențiat sub</value></data>
+  <data name="About_Source" xml:space="preserve"><value>Cod sursă:</value></data>
+  <data name="About_Contact" xml:space="preserve"><value>Contact / feedback:</value></data>
+  <data name="Sidebar_ResizerLabel" xml:space="preserve"><value>Lățimea barei laterale</value></data>
+  <data name="Sidebar_ResizerTitle" xml:space="preserve"><value>Trageți pentru a modifica lățimea, dublu clic: lățime implicită</value></data>
+  <data name="Sidebar_Show" xml:space="preserve"><value>Afișare bară laterală</value></data>
+  <data name="Sidebar_Hide" xml:space="preserve"><value>Ascundere bară laterală</value></data>
+  <data name="Sidebar_ActiveDocsShow" xml:space="preserve"><value>Documente active – afișare bară laterală</value></data>
+  <data name="Sidebar_ProfileLabel" xml:space="preserve"><value>Profil / temă:</value></data>
+  <data name="Sidebar_NewProfile" xml:space="preserve"><value>Creare profil nou</value></data>
+  <data name="Sidebar_DeleteProfile" xml:space="preserve"><value>Ștergere profil curent</value></data>
+  <data name="Sidebar_SearchPlaceholder" xml:space="preserve"><value>Căutare în documente…</value></data>
+  <data name="Sidebar_SelectAllTitle" xml:space="preserve"><value>Selectare toate documentele pentru interogări</value></data>
+  <data name="Sidebar_WebSearch" xml:space="preserve"><value>🌐 Căutare și pe internet</value></data>
+  <data name="Sidebar_WebSearchTitle" xml:space="preserve"><value>Răspunde la întrebările din chat și cu o căutare web. Pe internet ajunge doar întrebarea tastată de dvs., niciodată documentele dvs.</value></data>
+  <data name="Sidebar_WebSearchSetupTitle" xml:space="preserve"><value>Niciun serviciu de căutare configurat – un clic deschide Setări › Căutare web.</value></data>
+  <data name="WebNotice_Title" xml:space="preserve"><value>Activați căutarea web?</value></data>
+  <data name="WebNotice_Question" xml:space="preserve"><value>Pe internet ajunge &lt;b&gt;doar textul tastat de dvs.&lt;/b&gt; – întrebarea din chat sau textul de căutare la crearea unui tabel de date ori a unui raport – și anume la serviciul de căutare &lt;b&gt;{provider}&lt;/b&gt;. Documentele dvs., extrasele din ele și numele fișierelor rămân pe acest dispozitiv.</value></data>
+  <data name="WebNotice_Storage" xml:space="preserve"><value>Serviciul de căutare poate stoca și analiza interogările dvs.</value></data>
+  <data name="WebNotice_Tavily" xml:space="preserve"><value>Conform politicii de confidențialitate, Tavily utilizează interogările și pentru îmbunătățirea serviciului și le poate transmite unor indexuri de căutare terțe (de ex. Google).</value></data>
+  <data name="WebNotice_LocalAi" xml:space="preserve"><value>IA dvs. de chat rulează local. Cu căutarea web, răspunsurile nu mai sunt create complet offline.</value></data>
+  <data name="WebNotice_Mindmap" xml:space="preserve"><value>Întrebările care provin din harta mentală nu caută niciodată pe internet.</value></data>
+  <data name="WebNotice_Profile" xml:space="preserve"><value>Setarea se aplică doar profilului &lt;b&gt;{profile}&lt;/b&gt; și poate fi dezactivată oricând.</value></data>
+  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>Confirmarea se aplică profilului &lt;b&gt;{profile}&lt;/b&gt;. Bifa „Căutare și pe internet” din chat rămâne neschimbată.</value></data>
+  <data name="WebNotice_Accept" xml:space="preserve"><value>Am înțeles, activare</value></data>
+  <data name="Sidebar_SelectAll" xml:space="preserve"><value>✓ Toate</value></data>
+  <data name="Sidebar_DeselectAllTitle" xml:space="preserve"><value>Deselectare toate documentele</value></data>
+  <data name="Sidebar_DeselectAll" xml:space="preserve"><value>✕ Niciunul</value></data>
+  <data name="Sidebar_NoMatches" xml:space="preserve"><value>Niciun rezultat pentru „{search}”</value></data>
+  <data name="Sidebar_NoDocuments" xml:space="preserve"><value>Niciun document încărcat</value></data>
+  <data name="Sidebar_OpenHint" xml:space="preserve"><value>Dublu clic pentru deschidere: {path}</value></data>
+  <data name="Sidebar_Remove" xml:space="preserve"><value>Eliminare</value></data>
+  <data name="Sidebar_AddDocument" xml:space="preserve"><value>+ Adăugare document</value></data>
+  <data name="Sidebar_NewProfilePlaceholder" xml:space="preserve"><value>de ex. Drept civil, Drept fiscal, Proiect…</value></data>
+  <data name="Sidebar_CreateAndConfigure" xml:space="preserve"><value>Creare și configurare</value></data>
+  <data name="Chat_Header" xml:space="preserve"><value>{count, plural, one {Istoricul conversației (# mesaj)} few {Istoricul conversației (# mesaje)} other {Istoricul conversației (# de mesaje)}}</value></data>
+  <data name="Chat_Clear" xml:space="preserve"><value>Golire istoric</value></data>
+  <data name="Chat_Export" xml:space="preserve"><value>Export jurnal</value></data>
+  <data name="Chat_Empty" xml:space="preserve"><value>Puneți o întrebare despre documentele selectate…</value></data>
+  <data name="Chat_Role_User" xml:space="preserve"><value>Dvs.</value></data>
+  <data name="Chat_Role_Assistant" xml:space="preserve"><value>Asistent (IA)</value></data>
+  <data name="Chat_Role_System" xml:space="preserve"><value>Sistem</value></data>
+  <data name="Chat_CopyTitle" xml:space="preserve"><value>Copiere în clipboard</value></data>
+  <data name="Chat_Copied" xml:space="preserve"><value>✓ Copiat</value></data>
+  <data name="Chat_Copy" xml:space="preserve"><value>📋 Copiere</value></data>
+  <data name="Chat_Helpful" xml:space="preserve"><value>Util</value></data>
+  <data name="Chat_NotHelpful" xml:space="preserve"><value>Inutil</value></data>
+  <data name="Chat_RegenerateTitle" xml:space="preserve"><value>Regenerare</value></data>
+  <data name="Chat_Regenerate" xml:space="preserve"><value>↻ Regenerare</value></data>
+  <data name="Chat_SourcesDocuments" xml:space="preserve"><value>📄 Materiale:</value></data>
+  <data name="Chat_SourcesWeb" xml:space="preserve"><value>🌐 Web:</value></data>
+  <data name="Chat_SourceOpenTitle" xml:space="preserve"><value>Deschidere în browser: {url}</value></data>
+  <data name="Chat_SourceOpenFailed" xml:space="preserve"><value>Adresa nu a putut fi deschisă: {url}</value></data>
+  <data name="Chat_Thinking" xml:space="preserve"><value>StudyScope se gândește…</value></data>
+  <data name="Chat_CancelTitle" xml:space="preserve"><value>Anulare cerere curentă</value></data>
+  <data name="Chat_Cancel" xml:space="preserve"><value>✕ Anulare</value></data>
+  <data name="Chat_PlaceholderBusy" xml:space="preserve"><value>Așteptați, se generează răspunsul…</value></data>
+  <data name="Chat_Placeholder" xml:space="preserve"><value>Tastați aici întrebarea pentru chatbotul IA…</value></data>
+  <data name="Chat_Answering" xml:space="preserve"><value>Se răspunde…</value></data>
+  <data name="Chat_Send" xml:space="preserve"><value>Trimitere</value></data>
+  <data name="Chat_CopyFailed" xml:space="preserve"><value>Nu s-a putut copia: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Notă: încă nu există istoric al conversației care poate fi exportat.</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>Închidere mesaj</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>⚙️ Setări</value></data>
+  <data name="Settings_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Settings_Tab_Ai" xml:space="preserve"><value>🤖 Model IA</value></data>
+  <data name="Settings_Tab_Speech" xml:space="preserve"><value>🔊 Sinteză vocală</value></data>
+  <data name="Settings_Tab_Export" xml:space="preserve"><value>🎞️ Export</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>🎨 Aspect</value></data>
+  <data name="Settings_Provider" xml:space="preserve"><value>Model IA / furnizor:</value></data>
+  <data name="Settings_Provider_FakeAi" xml:space="preserve"><value>IA simulată (mod de testare)</value></data>
+  <data name="Settings_Provider_Ollama" xml:space="preserve"><value>Ollama (local)</value></data>
+  <data name="Settings_Provider_LmStudio" xml:space="preserve"><value>LM Studio (local)</value></data>
+  <data name="Settings_Provider_Mistral" xml:space="preserve"><value>Mistral AI (cloud)</value></data>
+  <data name="Settings_Provider_Custom" xml:space="preserve"><value>Personalizat (compatibil OpenAI)</value></data>
+  <data name="Settings_ServerCustom" xml:space="preserve"><value>URL server (URL de bază, compatibil OpenAI):</value></data>
+  <data name="Settings_Server" xml:space="preserve"><value>URL server:</value></data>
+  <data name="Settings_ServerCustomPlaceholder" xml:space="preserve"><value>de ex. https://api.groq.com/openai/v1</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Se verifică…</value></data>
+  <data name="Settings_FindModels" xml:space="preserve"><value>🔍 Căutare modele</value></data>
+  <data name="Settings_ApiKeyOptional" xml:space="preserve"><value>Cheie API (opțional, de ex. nu este necesară pentru servere locale):</value></data>
+  <data name="Settings_ApiKey" xml:space="preserve"><value>Cheie API ({provider}):</value></data>
+  <data name="Settings_ApiKeyPlaceholder" xml:space="preserve"><value>Introduceți cheia API aici…</value></data>
+  <data name="Settings_FetchModels" xml:space="preserve"><value>🔄 Preluare modele online</value></data>
+  <data name="Settings_Model" xml:space="preserve"><value>Selectare model:</value></data>
+  <data name="Settings_ModelCustomPlaceholder" xml:space="preserve"><value>de ex. llama-3.3-70b-versatile, deepseek-chat…</value></data>
+  <data name="Settings_LocalHint" xml:space="preserve"><value>ℹ️ Asigurați-vă că {provider} rulează, apoi faceți clic mai sus pe &lt;strong&gt;„Căutare modele”&lt;/strong&gt;.</value></data>
+  <data name="Settings_CloudHint" xml:space="preserve"><value>⚠️ Introduceți mai întâi cheia API, apoi faceți clic mai sus pe &lt;strong&gt;„Preluare modele online”&lt;/strong&gt;.</value></data>
+  <data name="Settings_ResetTitle" xml:space="preserve"><value>Resetare toate câmpurile</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>🗑 Golire formular</value></data>
+  <data name="Settings_Connecting" xml:space="preserve"><value>Se conectează…</value></data>
+  <data name="Settings_SaveConnect" xml:space="preserve"><value>Salvare și conectare</value></data>
+  <data name="Appearance_ColorScheme" xml:space="preserve"><value>Schemă de culori</value></data>
+  <data name="Appearance_Currently" xml:space="preserve"><value>În prezent: &lt;b&gt;{scheme}&lt;/b&gt;.</value></data>
+  <data name="Appearance_CurrentDark" xml:space="preserve"><value>întunecat</value></data>
+  <data name="Appearance_CurrentLight" xml:space="preserve"><value>luminos</value></data>
+  <data name="Appearance_Note" xml:space="preserve"><value>Aspectul se aplică tuturor profilurilor. Diapozitivele, imprimarea/PDF și toate exporturile (HTML, Word, PowerPoint, MP4) rămân întotdeauna luminoase.</value></data>
+  <data name="Speech_Intro" xml:space="preserve"><value>Gemini TTS creează din script un fișier audio (WAV), la podcast cu două voci. Scriptul în sine este scris în continuare de IA din „🤖 Model IA” – poate fi și o IA locală. Ce sinteză vocală se utilizează alegeți în fila „🎧 Audio”.</value></data>
+  <data name="Speech_KeyLabel" xml:space="preserve"><value>1. Cheie API Gemini pentru sinteza vocală:</value></data>
+  <data name="Speech_KeyNotNeeded" xml:space="preserve"><value>nu este necesară – se utilizează cheia IA de chat</value></data>
+  <data name="Speech_KeyPlaceholder" xml:space="preserve"><value>Cheie API din Google AI Studio…</value></data>
+  <data name="Speech_ModelLabel" xml:space="preserve"><value>2. Model:</value></data>
+  <data name="Speech_DefaultModelTitle" xml:space="preserve"><value>Utilizare model implicit</value></data>
+  <data name="Speech_Default" xml:space="preserve"><value>Implicit</value></data>
+  <data name="Speech_DefaultHint" xml:space="preserve"><value>Implicit: &lt;code&gt;{model}&lt;/code&gt;. Modificați numele doar dacă Google redenumește modelul.</value></data>
+  <data name="Speech_VoicesLabel" xml:space="preserve"><value>3. Voci:</value></data>
+  <data name="Speech_VoicePrimary" xml:space="preserve"><value>Naratoare / prezentatoare</value></data>
+  <data name="Speech_VoiceSecondary" xml:space="preserve"><value>Expert (podcast)</value></data>
+  <data name="Speech_TestTitle" xml:space="preserve"><value>Verifică cheia și modelul prin interogarea gratuită a modelului – nu se generează vorbire</value></data>
+  <data name="Speech_Testing" xml:space="preserve"><value>Se verifică…</value></data>
+  <data name="Speech_Test" xml:space="preserve"><value>🔌 Testare conexiune</value></data>
+  <data name="Export_Searching" xml:space="preserve"><value>Se caută ffmpeg…</value></data>
+  <data name="Export_PathLabel" xml:space="preserve"><value>Cale către ffmpeg (opțional):</value></data>
+  <data name="Export_PathPlaceholderLinux" xml:space="preserve"><value>gol = căutare automată (PATH, /usr/bin)</value></data>
+  <data name="Export_PathPlaceholderWindows" xml:space="preserve"><value>gol = căutare automată (PATH, folderul WinGet)</value></data>
+  <data name="Export_PathHint" xml:space="preserve"><value>Necesar doar dacă ffmpeg nu este găsit automat – de ex. &lt;code&gt;{example}&lt;/code&gt; sau folderul care conține ffmpeg.</value></data>
+  <data name="Export_InstallTitle" xml:space="preserve"><value>Instalare ffmpeg</value></data>
+  <data name="Export_InstallWindows" xml:space="preserve"><value>Windows: deschideți linia de comandă și introduceți &lt;code&gt;{command}&lt;/code&gt;, apoi reporniți StudyScope (sau utilizați aici „Căutare/testare ffmpeg”).</value></data>
+  <data name="Export_InstallLinux" xml:space="preserve"><value>Linux (Ubuntu/Debian): &lt;code&gt;{command}&lt;/code&gt;, Fedora: &lt;code&gt;sudo dnf install ffmpeg&lt;/code&gt;.</value></data>
+  <data name="Export_TestTitle" xml:space="preserve"><value>Caută ffmpeg cu calea introdusă (gol = automat) și verifică MP4/MP3 – fără salvare</value></data>
+  <data name="Export_Testing" xml:space="preserve"><value>Se caută…</value></data>
+  <data name="Export_Test" xml:space="preserve"><value>🔎 Căutare/testare ffmpeg</value></data>
+  <data name="Dialog_MarkdownFiles" xml:space="preserve"><value>Fișiere Markdown (*.md)</value></data>
+  <data name="Dialog_ExportAs" xml:space="preserve"><value>Export ca…</value></data>
+  <data name="Dialog_AllFiles" xml:space="preserve"><value>Toate fișierele (*.*)</value></data>
+  <data name="Dialog_SupportedDocuments" xml:space="preserve"><value>Documente acceptate (*.pdf, *.txt, *.csv)</value></data>
+  <data name="Dialog_PdfFiles" xml:space="preserve"><value>Fișiere PDF (*.pdf)</value></data>
+  <data name="Dialog_TextFiles" xml:space="preserve"><value>Fișiere text (*.txt)</value></data>
+  <data name="Dialog_CsvFiles" xml:space="preserve"><value>Fișiere CSV (*.csv)</value></data>
+  <data name="Dialog_SelectDocument" xml:space="preserve"><value>Selectare document</value></data>
+  <data name="Common_PrintPdf" xml:space="preserve"><value>🖨️ Imprimare / PDF</value></data>
+  <data name="Common_ExportMd" xml:space="preserve"><value>📄 Export (.md)</value></data>
+  <data name="Common_ExportMdTitle" xml:space="preserve"><value>Export ca Markdown</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Înapoi</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>Înainte</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Ștergere</value></data>
+  <data name="Common_WhatYouCanDo" xml:space="preserve"><value>Ce puteți face:</value></data>
+  <data name="Common_Tip" xml:space="preserve"><value>Sfat:</value></data>
+  <data name="Common_TechnicalDetailsAi" xml:space="preserve"><value>Detalii tehnice (răspunsul IA)</value></data>
+  <data name="Common_PrintDialogFailed" xml:space="preserve"><value>⚠️ Dialogul de imprimare nu a putut fi deschis: {error}</value></data>
+  <data name="Common_Exported" xml:space="preserve"><value>✓ Exportat în: {file}</value></data>
+  <data name="Common_ExportFailed" xml:space="preserve"><value>⚠️ Nu s-a putut exporta: {error}</value></data>
+  <data name="Common_GenerationWait" xml:space="preserve"><value>În funcție de model și de dimensiunea documentelor, poate dura puțin.</value></data>
+  <data name="Flashcards_Title" xml:space="preserve"><value>Cartonașe: {profile}</value></data>
+  <data name="Flashcards_Summary" xml:space="preserve"><value>{count, plural, one {# cartonaș} few {# cartonașe} other {# de cartonașe}} | Cartonașul {progress}</value></data>
+  <data name="Flashcards_Count" xml:space="preserve"><value>Număr:</value></data>
+  <data name="Flashcards_Generating" xml:space="preserve"><value>Se generează…</value></data>
+  <data name="Flashcards_Generate" xml:space="preserve"><value>✨ Generare cartonașe noi</value></data>
+  <data name="Flashcards_PrintTitle" xml:space="preserve"><value>Imprimare sau salvare ca PDF</value></data>
+  <data name="Flashcards_DeleteAll" xml:space="preserve"><value>🗑️ Ștergere toate</value></data>
+  <data name="Flashcards_DeleteAllTitle" xml:space="preserve"><value>Ștergerea tuturor cartonașelor din acest profil</value></data>
+  <data name="Flashcards_Mode_Title" xml:space="preserve"><value>Generare cartonașe noi</value></data>
+  <data name="Flashcards_Mode_Question" xml:space="preserve"><value>{existing, plural, one {Există deja # cartonaș} few {Există deja # cartonașe} other {Există deja # de cartonașe}}. Cum să fie preluate cartonașele noi ({count})?</value></data>
+  <data name="Flashcards_Mode_Append" xml:space="preserve"><value>&lt;strong&gt;Adăugare la pachet&lt;/strong&gt; (recomandat)</value></data>
+  <data name="Flashcards_Mode_AppendHint" xml:space="preserve"><value>Cartonașele existente și progresul la învățare se păstrează. Întrebările care există deja sunt omise.</value></data>
+  <data name="Flashcards_Mode_Replace" xml:space="preserve"><value>Înlocuire pachet</value></data>
+  <data name="Flashcards_Mode_ReplaceHint" xml:space="preserve"><value>Toate cartonașele existente sunt înlocuite cu cele noi.</value></data>
+  <data name="Flashcards_Mode_ReplaceWarning" xml:space="preserve"><value>⚠️ Atenție: {count, plural, one {cartonașul existent va fi șters} few {cele # cartonașe existente vor fi șterse} other {cele # de cartonașe existente vor fi șterse}} – inclusiv progresul la învățare (învățate: {known}, de repetat: {difficult}). Acțiunea nu poate fi anulată.</value></data>
+  <data name="Flashcards_Mode_AddCards" xml:space="preserve"><value>Adăugare cartonașe</value></data>
+  <data name="Flashcards_GeneratingInfo" xml:space="preserve"><value>🧠 IA analizează pasajele și formulează cartonașe…</value></data>
+  <data name="Flashcards_GeneratingWait" xml:space="preserve"><value>În funcție de hardware și de dimensiunea contextului, poate dura câteva secunde.</value></data>
+  <data name="Flashcards_Filter_All" xml:space="preserve"><value>Toate ({count})</value></data>
+  <data name="Flashcards_Filter_Difficult" xml:space="preserve"><value>🔴 De repetat ({count})</value></data>
+  <data name="Flashcards_Filter_New" xml:space="preserve"><value>⚪ Noi ({count})</value></data>
+  <data name="Flashcards_Filter_Known" xml:space="preserve"><value>🟢 Învățate ({count})</value></data>
+  <data name="Flashcards_Empty" xml:space="preserve"><value>Niciun cartonaș potrivit.</value></data>
+  <data name="Flashcards_EmptyHint" xml:space="preserve"><value>Selectați cel puțin un document în stânga și faceți clic mai sus pe „✨ Generare cartonașe noi”.</value></data>
+  <data name="Flashcards_Answer" xml:space="preserve"><value>RĂSPUNS</value></data>
+  <data name="Flashcards_Question" xml:space="preserve"><value>ÎNTREBARE</value></data>
+  <data name="Flashcards_Status" xml:space="preserve"><value>Stare: {status}</value></data>
+  <data name="Flashcards_Status_Known" xml:space="preserve"><value>🟢 Învățat</value></data>
+  <data name="Flashcards_Status_Difficult" xml:space="preserve"><value>🔴 De repetat</value></data>
+  <data name="Flashcards_Status_New" xml:space="preserve"><value>⚪ Nou</value></data>
+  <data name="Flashcards_FlipHint" xml:space="preserve"><value>Clic sau [Spațiu] pentru întoarcere</value></data>
+  <data name="Flashcards_DidNotKnow" xml:space="preserve"><value>✕ Nu știam [1]</value></data>
+  <data name="Flashcards_Knew" xml:space="preserve"><value>✓ Știam [2]</value></data>
+  <data name="Flashcards_Reveal" xml:space="preserve"><value>Afișare [Spațiu]</value></data>
+  <data name="Flashcards_KeyboardHelp" xml:space="preserve"><value>Navigare cu tastatura activă: &lt;b&gt;Spațiu&lt;/b&gt;: întoarcere | &lt;b&gt;← / →&lt;/b&gt;: înainte/înapoi | &lt;b&gt;1&lt;/b&gt;: Nu știam | &lt;b&gt;2&lt;/b&gt;: Știam</value></data>
+  <data name="Flashcards_PrintQuestion" xml:space="preserve"><value>Întrebare:</value></data>
+  <data name="Flashcards_PrintAnswer" xml:space="preserve"><value>Răspuns:</value></data>
+  <data name="Flashcards_NoDocuments" xml:space="preserve"><value>⚠️ Selectați cel puțin un document din lista din stânga pentru a genera cartonașe.</value></data>
+  <data name="Flashcards_SkippedDuplicates" xml:space="preserve"><value>{count, plural, one {# întrebare duplicată a fost omisă} few {# întrebări duplicate au fost omise} other {# de întrebări duplicate au fost omise}}.</value></data>
+  <data name="Flashcards_Replaced" xml:space="preserve"><value>✓ Pachetul a fost înlocuit cu {count, plural, one {# cartonaș nou} few {# cartonașe noi} other {# de cartonașe noi}}.</value></data>
+  <data name="Flashcards_Added" xml:space="preserve"><value>✓ {count, plural, one {A fost adăugat # cartonaș nou} few {Au fost adăugate # cartonașe noi} other {Au fost adăugate # de cartonașe noi}}.</value></data>
+  <data name="Flashcards_OnlyDuplicates" xml:space="preserve"><value>⚠️ IA a trimis doar întrebări care există deja în pachet – nu s-a adăugat nimic. Reîncercați sau selectați alte documente.</value></data>
+  <data name="Flashcards_NothingUsable" xml:space="preserve"><value>⚠️ IA nu a trimis niciun cartonaș utilizabil. Faceți din nou clic pe „Generare cartonașe noi”.</value></data>
+  <data name="Flashcards_KeptExisting" xml:space="preserve"><value>Cartonașele dvs. existente rămân neschimbate.</value></data>
+  <data name="Flashcards_Error" xml:space="preserve"><value>⚠️ Nu s-au putut genera cartonașele: {error}</value></data>
+  <data name="Flashcards_ExportFileName" xml:space="preserve"><value>Cartonase_{profile}_{stamp}.md</value></data>
+  <data name="Flashcards_ExportTitle" xml:space="preserve"><value>Export cartonașe ca…</value></data>
+  <data name="Flashcards_Cleared" xml:space="preserve"><value>✓ Toate cartonașele acestui profil au fost șterse.</value></data>
+  <data name="Mindmap_Title" xml:space="preserve"><value>Hartă mentală: {name}</value></data>
+  <data name="Mindmap_NoneForProfile" xml:space="preserve"><value>Încă nicio hartă mentală pentru acest profil</value></data>
+  <data name="Mindmap_CreateTitle" xml:space="preserve"><value>Generare hartă mentală din documentele selectate în stânga</value></data>
+  <data name="Mindmap_ExpandAll" xml:space="preserve"><value>⊞ Extindere toate</value></data>
+  <data name="Mindmap_ExpandAllTitle" xml:space="preserve"><value>Extinderea tuturor ramurilor</value></data>
+  <data name="Mindmap_CollapseAll" xml:space="preserve"><value>⊟ Restrângere toate</value></data>
+  <data name="Mindmap_CollapseAllTitle" xml:space="preserve"><value>Afișare doar ramuri principale</value></data>
+  <data name="Mindmap_ZoomOut" xml:space="preserve"><value>Micșorare</value></data>
+  <data name="Mindmap_ZoomReset" xml:space="preserve"><value>Resetare zoom</value></data>
+  <data name="Mindmap_ZoomIn" xml:space="preserve"><value>Mărire</value></data>
+  <data name="Mindmap_PrintTitle" xml:space="preserve"><value>Imprimați harta mentală ca grafic sau salvați-o ca PDF (se imprimă vizualizarea curentă – dacă e cazul, faceți mai întâi clic pe „Extindere toate”)</value></data>
+  <data name="Mindmap_ExportTitle" xml:space="preserve"><value>Export ca schiță Markdown</value></data>
+  <data name="Mindmap_DeleteTitle" xml:space="preserve"><value>Ștergerea hărții mentale a acestui profil</value></data>
+  <data name="Mindmap_GeneratingInfo" xml:space="preserve"><value>🧠 IA analizează documentele și organizează temele…</value></data>
+  <data name="Mindmap_Empty" xml:space="preserve"><value>Încă nu există nicio hartă mentală.</value></data>
+  <data name="Mindmap_EmptyHint" xml:space="preserve"><value>Selectați unul sau mai multe documente în stânga și faceți clic mai sus pe „✨ {button}”. IA organizează apoi conținutul ca arbore de teme.</value></data>
+  <data name="Mindmap_PrintSource" xml:space="preserve"><value>{source} · Profil: {profile}</value></data>
+  <data name="Mindmap_Collapse" xml:space="preserve"><value>Restrângere</value></data>
+  <data name="Mindmap_ExpandChildren" xml:space="preserve"><value>{count, plural, one {Extindere # subtemă} few {Extindere # subteme} other {Extindere # de subteme}}</value></data>
+  <data name="Mindmap_NoSummary" xml:space="preserve"><value>Nicio descriere scurtă disponibilă.</value></data>
+  <data name="Mindmap_Subtopics" xml:space="preserve"><value>Subteme:</value></data>
+  <data name="Mindmap_AskInChat" xml:space="preserve"><value>💬 Explicare în chat</value></data>
+  <data name="Mindmap_AskInChatTitle" xml:space="preserve"><value>Puneți o întrebare despre această temă în chat (pe baza materialelor dvs.)</value></data>
+  <data name="Mindmap_DoubleClickTip" xml:space="preserve"><value>Sfat: dublu clic pe o temă o extinde sau o restrânge.</value></data>
+  <data name="Mindmap_ExportFileName" xml:space="preserve"><value>HartaMentala_{profile}_{stamp}.md</value></data>
+  <data name="Mindmap_ExportDialogTitle" xml:space="preserve"><value>Export hartă mentală ca…</value></data>
+  <data name="Presentation_Title" xml:space="preserve"><value>Prezentare: {profile}</value></data>
+  <data name="Presentation_NoneForProfile" xml:space="preserve"><value>Încă nicio prezentare pentru acest profil</value></data>
+  <data name="Presentation_ReplaceWarning" xml:space="preserve"><value>Prezentarea existentă va fi înlocuită.</value></data>
+  <data name="Presentation_Replace" xml:space="preserve"><value>Înlocuire</value></data>
+  <data name="Presentation_Slides" xml:space="preserve"><value>Diapozitive:</value></data>
+  <data name="Presentation_SlidesTitle" xml:space="preserve"><value>Numărul de diapozitive de conținut la „{button}”</value></data>
+  <data name="Presentation_GenerateTitle" xml:space="preserve"><value>IA creează diapozitive cu marcatori și note pentru vorbitor din documentele selectate în stânga</value></data>
+  <data name="Presentation_FromMindmap" xml:space="preserve"><value>🧠 Din harta mentală</value></data>
+  <data name="Presentation_FromMindmapTitle" xml:space="preserve"><value>Derivarea diapozitivelor din harta mentală a acestui profil (fără IA, instantaneu)</value></data>
+  <data name="Presentation_PresentTitle" xml:space="preserve"><value>Pornire prezentare de la primul diapozitiv (Esc pentru încheiere)</value></data>
+  <data name="Presentation_PrintTitle" xml:space="preserve"><value>Imprimare diapozitive sau salvare ca PDF (un diapozitiv pe pagină)</value></data>
+  <data name="Presentation_PptxTitle" xml:space="preserve"><value>Salvare ca fișier PowerPoint (.pptx) – cu note pentru vorbitor</value></data>
+  <data name="Presentation_DeleteTitle" xml:space="preserve"><value>Ștergerea prezentării acestui profil</value></data>
+  <data name="Presentation_GeneratingInfo" xml:space="preserve"><value>📽️ IA structurează conținutul și formulează diapozitivele…</value></data>
+  <data name="Presentation_Empty" xml:space="preserve"><value>Încă nu există nicio prezentare.</value></data>
+  <data name="Presentation_EmptyHint" xml:space="preserve"><value>&lt;b&gt;✨ {ai}:&lt;/b&gt; IA formulează din documentele selectate în stânga diapozitive cu marcatori și note pentru vorbitor.&lt;br /&gt;&lt;b&gt;{mindmap}:&lt;/b&gt; Harta mentală a acestui profil este transformată instantaneu în diapozitive – fiecare ramură principală devine un diapozitiv.</value></data>
+  <data name="Presentation_SlideOf" xml:space="preserve"><value>Diapozitivul {progress}</value></data>
+  <data name="Presentation_PresentFromHere" xml:space="preserve"><value>▶ Prezentare de aici</value></data>
+  <data name="Presentation_PresentFromHereTitle" xml:space="preserve"><value>Pornire prezentare de la acest diapozitiv</value></data>
+  <data name="Presentation_SpeakerNotes" xml:space="preserve"><value>Note pentru vorbitor</value></data>
+  <data name="Presentation_NoNotes" xml:space="preserve"><value>Nicio notă pentru acest diapozitiv.</value></data>
+  <data name="Presentation_PresentHint" xml:space="preserve"><value>{progress} · → / clic: înainte · ←: înapoi · Esc: ieșire</value></data>
+  <data name="Presentation_PptxFilter" xml:space="preserve"><value>Prezentare PowerPoint (*.pptx)</value></data>
+  <data name="Presentation_SaveAs" xml:space="preserve"><value>Salvare prezentare ca…</value></data>
+  <data name="Quiz_Title" xml:space="preserve"><value>Quiz: {profile}</value></data>
+  <data name="Quiz_NoTopicsYet" xml:space="preserve"><value>Încă nicio temă creată</value></data>
+  <data name="Quiz_Summary" xml:space="preserve"><value>{topics, plural, one {# temă} few {# teme} other {# de teme}} · {questions, plural, one {# întrebare} few {# întrebări} other {# de întrebări}} în bancă · {runs, plural, one {# rundă} few {# runde} other {# de runde}} în istoric</value></data>
+  <data name="Quiz_NewTopicTitle" xml:space="preserve"><value>Creați o temă proprie cu documente</value></data>
+  <data name="Quiz_SuggestTitle" xml:space="preserve"><value>IA sugerează teme din documentele selectate în stânga</value></data>
+  <data name="Quiz_BusyHint" xml:space="preserve"><value>Întrebările generate o dată sunt salvate și reutilizate în rundele de quiz ulterioare.</value></data>
+  <data name="Quiz_EditTopic" xml:space="preserve"><value>✏️ Editare temă</value></data>
+  <data name="Quiz_Name" xml:space="preserve"><value>Nume</value></data>
+  <data name="Quiz_NamePlaceholder" xml:space="preserve"><value>de ex. Fotosinteza</value></data>
+  <data name="Quiz_Description" xml:space="preserve"><value>Despre ce este vorba?</value></data>
+  <data name="Quiz_DescriptionHint" xml:space="preserve"><value>(opțional – ajută IA să găsească pasajele potrivite)</value></data>
+  <data name="Quiz_DescriptionPlaceholder" xml:space="preserve"><value>de ex. reacțiile la lumină, ciclul Calvin și cloroplastele</value></data>
+  <data name="Quiz_Documents" xml:space="preserve"><value>Documentele din care provin întrebările</value></data>
+  <data name="Quiz_NoDocuments" xml:space="preserve"><value>Acest profil nu conține încă documente. Adăugați mai întâi documente în stânga.</value></data>
+  <data name="Quiz_NotFound" xml:space="preserve"><value>(negăsit)</value></data>
+  <data name="Quiz_Suggestions" xml:space="preserve"><value>✨ Teme sugerate de IA</value></data>
+  <data name="Quiz_SuggestionsHint" xml:space="preserve"><value>Bifați temele pe care doriți să le adăugați. Ele se bazează pe documentele selectate în prezent.</value></data>
+  <data name="Quiz_AcceptSelected" xml:space="preserve"><value>Adăugare selectate</value></data>
+  <data name="Quiz_Dismiss" xml:space="preserve"><value>Renunțare</value></data>
+  <data name="Quiz_Topics" xml:space="preserve"><value>📚 Teme</value></data>
+  <data name="Quiz_SelectAll" xml:space="preserve"><value>toate</value></data>
+  <data name="Quiz_SelectNone" xml:space="preserve"><value>niciuna</value></data>
+  <data name="Quiz_Empty" xml:space="preserve"><value>&lt;b&gt;Încă nu există teme.&lt;/b&gt;&lt;br /&gt;Creați singur o temă cu &lt;b&gt;{newTopic}&lt;/b&gt; (nume + documente)&lt;br /&gt;sau lăsați IA să găsească teme în documentele selectate în stânga cu &lt;b&gt;{suggest}&lt;/b&gt;.</value></data>
+  <data name="Quiz_SelectForQuiz" xml:space="preserve"><value>Selectare pentru quiz</value></data>
+  <data name="Quiz_AiBadge" xml:space="preserve"><value>IA</value></data>
+  <data name="Quiz_TopicPool" xml:space="preserve"><value>❓ {count, plural, one {# întrebare} few {# întrebări} other {# de întrebări}} în bancă</value></data>
+  <data name="Quiz_TopicStats" xml:space="preserve"><value>din {count, plural, one {# răspuns} few {# răspunsuri} other {# de răspunsuri}}</value></data>
+  <data name="Quiz_Percent" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Quiz_DeleteConfirm" xml:space="preserve"><value>Ștergeți?</value></data>
+  <data name="Quiz_DontDelete" xml:space="preserve"><value>Nu ștergeți</value></data>
+  <data name="Quiz_EditTopicTitle" xml:space="preserve"><value>Editare temă (nume, descriere, documente)</value></data>
+  <data name="Quiz_ResetQuestionsTitle" xml:space="preserve"><value>Eliminare bancă de întrebări – la următorul quiz, IA generează întrebări noi</value></data>
+  <data name="Quiz_DeleteTopicTitle" xml:space="preserve"><value>Ștergere temă</value></data>
+  <data name="Quiz_SelectedTopics" xml:space="preserve"><value>Teme selectate: &lt;b&gt;{selected}&lt;/b&gt; din {total}</value></data>
+  <data name="Quiz_QuestionCount" xml:space="preserve"><value>Număr de întrebări ({min}–{max})</value></data>
+  <data name="Quiz_Mode" xml:space="preserve"><value>Mod</value></data>
+  <data name="Quiz_LearnMode" xml:space="preserve"><value>🎓 Mod exersare</value></data>
+  <data name="Quiz_LearnModeHint" xml:space="preserve"><value>Feedback și explicație după fiecare întrebare</value></data>
+  <data name="Quiz_ExamMode" xml:space="preserve"><value>📝 Mod examen</value></data>
+  <data name="Quiz_ExamModeHint" xml:space="preserve"><value>Răspundeți la toate întrebările, evaluare la final</value></data>
+  <data name="Quiz_QuestionTypes" xml:space="preserve"><value>Tipuri de întrebări</value></data>
+  <data name="Quiz_Type_Single" xml:space="preserve"><value>Alegere multiplă – un răspuns corect</value></data>
+  <data name="Quiz_Type_TrueFalse" xml:space="preserve"><value>Adevărat / Fals</value></data>
+  <data name="Quiz_Type_Multiple" xml:space="preserve"><value>Mai multe răspunsuri corecte</value></data>
+  <data name="Quiz_StartWithCount" xml:space="preserve"><value>▶ Pornire quiz cu {count, plural, one {# întrebare} few {# întrebări} other {# de întrebări}}</value></data>
+  <data name="Quiz_StartHint" xml:space="preserve"><value>IA generează automat întrebările lipsă (în pachete de câte 10). Întrebările generate sunt salvate și reutilizate – întrebările noi și cele greșite recent apar primele.</value></data>
+  <data name="Quiz_History" xml:space="preserve"><value>📈 Istoric</value></data>
+  <data name="Quiz_ReallyDelete" xml:space="preserve"><value>Ștergere definitivă</value></data>
+  <data name="Quiz_No" xml:space="preserve"><value>Nu</value></data>
+  <data name="Quiz_ClearHistory" xml:space="preserve"><value>Ștergere istoric</value></data>
+  <data name="Quiz_NoHistory" xml:space="preserve"><value>Încă nu s-a jucat nicio rundă de quiz.</value></data>
+  <data name="Quiz_HistoryDateFormat" xml:space="preserve"><value>dd.MM HH:mm</value></data>
+  <data name="Quiz_ShowLess" xml:space="preserve"><value>afișare mai puțin</value></data>
+  <data name="Quiz_ShowAll" xml:space="preserve"><value>afișare toate ({count})</value></data>
+  <data name="Quiz_QuestionOf" xml:space="preserve"><value>Întrebarea {number} din {total}</value></data>
+  <data name="Quiz_CorrectSoFar" xml:space="preserve"><value>Corecte: {correct} din {checked}</value></data>
+  <data name="Quiz_AbortConfirm" xml:space="preserve"><value>Anulați quizul? Rezultatul nu va fi salvat.</value></data>
+  <data name="Quiz_AbortYes" xml:space="preserve"><value>Da, anulare</value></data>
+  <data name="Quiz_KeepPlaying" xml:space="preserve"><value>Continuare</value></data>
+  <data name="Quiz_Abort" xml:space="preserve"><value>Anulare quiz</value></data>
+  <data name="Quiz_DotTitle" xml:space="preserve"><value>Întrebarea {number}</value></data>
+  <data name="Quiz_DotTitleAnswered" xml:space="preserve"><value>Întrebarea {number} (cu răspuns)</value></data>
+  <data name="Quiz_Hint_TrueFalse" xml:space="preserve"><value>Afirmația este adevărată sau falsă?</value></data>
+  <data name="Quiz_Hint_Multiple" xml:space="preserve"><value>Mai multe răspunsuri sunt corecte ({count}) – selectați-le pe toate cele corecte.</value></data>
+  <data name="Quiz_Hint_Single" xml:space="preserve"><value>Un singur răspuns este corect.</value></data>
+  <data name="Quiz_Correct" xml:space="preserve"><value>✓ Corect!</value></data>
+  <data name="Quiz_Wrong" xml:space="preserve"><value>✗ Greșit.</value></data>
+  <data name="Quiz_NotAnswered" xml:space="preserve"><value>✗ Fără răspuns.</value></data>
+  <data name="Quiz_KeyboardLearn" xml:space="preserve"><value>Tastatură: {keys} pentru alegere, Enter pentru verificare/continuare</value></data>
+  <data name="Quiz_KeyboardExam" xml:space="preserve"><value>Tastatură: {keys} pentru alegere, Enter pentru continuare</value></data>
+  <data name="Quiz_CheckAnswer" xml:space="preserve"><value>Verificare răspuns</value></data>
+  <data name="Quiz_ShowResult" xml:space="preserve"><value>Afișare rezultat</value></data>
+  <data name="Quiz_Unanswered" xml:space="preserve"><value>{count, plural, one {# întrebare fără răspuns – contează} few {# întrebări fără răspuns – contează} other {# de întrebări fără răspuns – contează}} ca greșit.</value></data>
+  <data name="Quiz_SubmitAnyway" xml:space="preserve"><value>Predare oricum</value></data>
+  <data name="Quiz_Submit" xml:space="preserve"><value>✔ Predare</value></data>
+  <data name="Quiz_ScoreOf" xml:space="preserve"><value>{correct} din {total}</value></data>
+  <data name="Quiz_RetryWrong" xml:space="preserve"><value>🔁 Repetare greșite ({count})</value></data>
+  <data name="Quiz_BackToLibrary" xml:space="preserve"><value>Înapoi la prezentare generală / quiz nou</value></data>
+  <data name="Quiz_AllWithSolutions" xml:space="preserve"><value>Toate întrebările cu soluție</value></data>
+  <data name="Quiz_OnlyWrong" xml:space="preserve"><value>afișare doar greșite</value></data>
+  <data name="Quiz_YourAnswer" xml:space="preserve"><value>← Răspunsul dvs.</value></data>
+  <data name="Common_Apply" xml:space="preserve"><value>Aplicare</value></data>
+  <data name="Common_Rename" xml:space="preserve"><value>Redenumire</value></data>
+  <data name="Common_DeleteConfirm" xml:space="preserve"><value>Ștergeți?</value></data>
+  <data name="Common_DontDelete" xml:space="preserve"><value>Nu ștergeți</value></data>
+  <data name="Common_Template" xml:space="preserve"><value>Șablon</value></data>
+  <data name="Common_YourInstructions" xml:space="preserve"><value>Instrucțiunile dvs.</value></data>
+  <data name="Common_ActivateDocument" xml:space="preserve"><value>Activați cel puțin un document în stânga.</value></data>
+  <data name="DataTable_Title" xml:space="preserve"><value>Tabele de date: {profile}</value></data>
+  <data name="DataTable_New" xml:space="preserve"><value>➕ Tabel nou</value></data>
+  <data name="DataTable_BusyAppending" xml:space="preserve"><value>📊 IA caută mai multe rânduri în documente…</value></data>
+  <data name="DataTable_BusyGenerating" xml:space="preserve"><value>📊 IA citește documentele și alcătuiește tabelul ({template})…</value></data>
+  <data name="DataTable_FormTitle" xml:space="preserve"><value>➕ Tabel de date nou</value></data>
+  <data name="DataTable_ColumnsExample" xml:space="preserve"><value>Coloane, de ex.: {columns}</value></data>
+  <data name="DataTable_CustomPlaceholder" xml:space="preserve"><value>de ex. Toate tipurile de impozite, cu cota, baza de impozitare și un exemplu</value></data>
+  <data name="DataTable_ColumnsPlaceholder" xml:space="preserve"><value>de ex. Tip de impozit, Cotă, Exemplu</value></data>
+  <data name="DataTable_ColumnsHint" xml:space="preserve"><value>Lăsați gol, iar IA va sugera coloane potrivite. Coloana „{source}” se adaugă întotdeauna automat.</value></data>
+  <data name="DataTable_TopicPlaceholder" xml:space="preserve"><value>de ex. Fotosinteza</value></data>
+  <data name="DataTable_TopicHint" xml:space="preserve"><value>Limitează tabelul la pasajele potrivite; altfel se folosește tot materialul.</value></data>
+  <data name="Report_WebQueryPlaceholder" xml:space="preserve"><value>de ex. cercetări actuale despre plantele C4</value></data>
+  <data name="WebForm_Title" xml:space="preserve"><value>La creare, caută și pe internet. Se trimite doar textul de căutare introdus mai jos – niciodată documentele dvs.</value></data>
+  <data name="DataTable_AppendWebSearch" xml:space="preserve"><value>🌐 Căutare și pe internet la adăugarea rândurilor</value></data>
+  <data name="WebForm_QueryLabel" xml:space="preserve"><value>Căutare pe internet după</value></data>
+  <data name="WebForm_QueryPlaceholder" xml:space="preserve"><value>de ex. indicatori fotosinteză plante C4</value></data>
+  <data name="WebForm_QueryMeta" xml:space="preserve"><value>Căutare web: „{query}”</value></data>
+  <data name="WebForm_BadgeTitle" xml:space="preserve"><value>Conține informații de pe internet</value></data>
+  <data name="WebForm_Busy" xml:space="preserve"><value>🌐 Se caută pe internet…</value></data>
+  <data name="DataTable_Saved" xml:space="preserve"><value>📊 Tabele salvate</value></data>
+  <data name="DataTable_ItemMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# rând} few {# rânduri} other {# de rânduri}} · {date}</value></data>
+  <data name="DataTable_DeleteTable" xml:space="preserve"><value>Ștergere tabel</value></data>
+  <data name="DataTable_ShowList" xml:space="preserve"><value>Afișare listă de tabele</value></data>
+  <data name="DataTable_HideList" xml:space="preserve"><value>Ascundere listă de tabele – mai mult spațiu pentru tabel</value></data>
+  <data name="DataTable_TopicMeta" xml:space="preserve"><value>Temă: {topic}</value></data>
+  <data name="DataTable_SizeMeta" xml:space="preserve"><value>{rows} / {max, plural, one {# rând} few {# rânduri} other {# de rânduri}} · {columns, plural, one {# coloană} few {# coloane} other {# de coloane}}</value></data>
+  <data name="DataTable_SourcesMeta" xml:space="preserve"><value>Surse: {sources}</value></data>
+  <data name="DataTable_AddMoreRowsTitle" xml:space="preserve"><value>IA caută mai multe rânduri în documente; duplicatele sunt omise</value></data>
+  <data name="DataTable_AddRow" xml:space="preserve"><value>➕ Rând</value></data>
+  <data name="DataTable_AddRowTitle" xml:space="preserve"><value>Adăugare rând gol la final</value></data>
+  <data name="DataTable_AddColumn" xml:space="preserve"><value>➕ Coloană</value></data>
+  <data name="DataTable_AddColumnTitle" xml:space="preserve"><value>Adăugare coloană</value></data>
+  <data name="DataTable_NewColumnPlaceholder" xml:space="preserve"><value>Numele coloanei noi</value></data>
+  <data name="DataTable_Add" xml:space="preserve"><value>Adăugare</value></data>
+  <data name="DataTable_FilterPlaceholder" xml:space="preserve"><value>🔍 Filtrare (toate cuvintele trebuie să apară)</value></data>
+  <data name="DataTable_FilterCount" xml:space="preserve"><value>{visible} din {total, plural, one {# rând} few {# rânduri} other {# de rânduri}}</value></data>
+  <data name="DataTable_ClearFilter" xml:space="preserve"><value>Ștergere filtru</value></data>
+  <data name="DataTable_ExportFilteredTitle" xml:space="preserve"><value>Altfel se exportă toate rândurile (în ordinea de sortare curentă)</value></data>
+  <data name="DataTable_ExportFilteredOnly" xml:space="preserve"><value>Export doar rânduri filtrate</value></data>
+  <data name="DataTable_ClearSort" xml:space="preserve"><value>Anulare sortare</value></data>
+  <data name="DataTable_ExcelTitle" xml:space="preserve"><value>Salvare ca registru de lucru Excel</value></data>
+  <data name="DataTable_CsvTitle" xml:space="preserve"><value>Salvare ca fișier CSV (punct și virgulă, pentru Excel)</value></data>
+  <data name="DataTable_MarkdownTitle" xml:space="preserve"><value>Salvare ca tabel Markdown</value></data>
+  <data name="DataTable_PdfTitle" xml:space="preserve"><value>Imprimare sau salvare ca PDF (vizualizarea curentă)</value></data>
+  <data name="DataTable_PrintMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# rând} few {# rânduri} other {# de rânduri}} · StudyScope, {date}</value></data>
+  <data name="DataTable_DeleteColumnConfirm" xml:space="preserve"><value>Ștergeți „{name}”?</value></data>
+  <data name="DataTable_Sort" xml:space="preserve"><value>Sortare</value></data>
+  <data name="DataTable_RenameColumn" xml:space="preserve"><value>Redenumire coloană</value></data>
+  <data name="DataTable_DeleteColumn" xml:space="preserve"><value>Ștergere coloană</value></data>
+  <data name="DataTable_SortBySource" xml:space="preserve"><value>Sortare după sursă</value></data>
+  <data name="DataTable_DeleteRow" xml:space="preserve"><value>Ștergere rând</value></data>
+  <data name="DataTable_NoFilterMatch" xml:space="preserve"><value>Niciun rând nu corespunde filtrului.</value></data>
+  <data name="DataTable_NoRows" xml:space="preserve"><value>Tabelul nu are încă rânduri.</value></data>
+  <data name="DataTable_EditHint" xml:space="preserve"><value>Dublu clic pe o celulă pentru editare – Enter aplică, Esc anulează. Modificările sunt salvate imediat.</value></data>
+  <data name="DataTable_SourceCellTitle" xml:space="preserve"><value>Document sursă – dublu clic pentru modificare</value></data>
+  <data name="DataTable_EmptyTitle" xml:space="preserve"><value>Încă nu este selectat niciun tabel.</value></data>
+  <data name="DataTable_EmptyHint" xml:space="preserve"><value>Activați documentele în stânga, alegeți un șablon și faceți clic pe „{button}”. IA extrage informațiile din materialele dvs. – fiecare rând cu sursa sa. Tabelul poate fi sortat, filtrat, editat și salvat ca Excel, CSV, Markdown sau PDF.</value></data>
+  <data name="DataTable_PrintTip" xml:space="preserve"><value>Alternativă: salvați tabelul ca „{button}” și imprimați-l de acolo.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Rapoarte: {profile}</value></data>
+  <data name="Report_New" xml:space="preserve"><value>➕ Raport nou</value></data>
+  <data name="Report_Busy" xml:space="preserve"><value>📑 IA citește documentele și scrie raportul ({template})…</value></data>
+  <data name="Report_FormTitle" xml:space="preserve"><value>➕ Raport nou</value></data>
+  <data name="Report_CustomPlaceholder" xml:space="preserve"><value>de ex. Compară tipurile de impozite într-o prezentare generală, cu avantaje și dezavantaje</value></data>
+  <data name="Report_EmbedTitle" xml:space="preserve"><value>Încorporare conținut de studiu</value></data>
+  <data name="Report_EmbedMindmapFull" xml:space="preserve"><value>🧠 Hartă mentală</value></data>
+  <data name="Report_EmbedFlashcardsFull" xml:space="preserve"><value>🎴 Cartonașe</value></data>
+  <data name="Report_EmbedQuizFull" xml:space="preserve"><value>❓ Autoevaluare (întrebări de quiz)</value></data>
+  <data name="Report_EmbedPresentationFull" xml:space="preserve"><value>📽️ Prezentare</value></data>
+  <data name="Report_EmbedDataTablesFull" xml:space="preserve"><value>📊 Tabele de date</value></data>
+  <data name="Report_EmbedAudioFull" xml:space="preserve"><value>🎧 Scripturi audio (text)</value></data>
+  <data name="Report_EmbedVideoFull" xml:space="preserve"><value>🎬 Scripturi video (text)</value></data>
+  <data name="Report_MindmapPresent" xml:space="preserve"><value>disponibilă</value></data>
+  <data name="Report_MindmapMissing" xml:space="preserve"><value>încă niciuna</value></data>
+  <data name="Report_SlideCount" xml:space="preserve"><value>{count, plural, one {# diapozitiv} few {# diapozitive} other {# de diapozitive}}</value></data>
+  <data name="Report_EmbedHint" xml:space="preserve"><value>Conținutul lipsă îl creați în filele Hartă mentală, Cartonașe, Quiz, Prezentare, Tabel de date, Audio și Video.</value></data>
+  <data name="Report_Saved" xml:space="preserve"><value>📑 Rapoarte salvate</value></data>
+  <data name="Report_ItemMeta" xml:space="preserve"><value>{template} · {date}</value></data>
+  <data name="Report_DeleteReport" xml:space="preserve"><value>Ștergere raport</value></data>
+  <data name="Report_Embedded" xml:space="preserve"><value>Încorporat:</value></data>
+  <data name="Report_EmbedMindmap" xml:space="preserve"><value>Hartă mentală</value></data>
+  <data name="Report_EmbedFlashcards" xml:space="preserve"><value>Cartonașe</value></data>
+  <data name="Report_EmbedQuiz" xml:space="preserve"><value>Autoevaluare</value></data>
+  <data name="Report_EmbedPresentation" xml:space="preserve"><value>Prezentare</value></data>
+  <data name="Report_EmbedDataTables" xml:space="preserve"><value>Tabele de date</value></data>
+  <data name="Report_EmbedAudio" xml:space="preserve"><value>Scripturi audio</value></data>
+  <data name="Report_EmbedVideo" xml:space="preserve"><value>Scripturi video</value></data>
+  <data name="Report_WordTitle" xml:space="preserve"><value>Salvare ca document Word</value></data>
+  <data name="Report_PdfTitle" xml:space="preserve"><value>Imprimare sau salvare ca PDF (totul extins, cu soluții)</value></data>
+  <data name="Report_MarkdownTitle" xml:space="preserve"><value>Salvare ca fișier Markdown</value></data>
+  <data name="Report_TextTitle" xml:space="preserve"><value>Salvare ca fișier text simplu</value></data>
+  <data name="Report_HtmlTitle" xml:space="preserve"><value>Salvare ca pagină web interactivă – funcționează în browser și fără StudyScope</value></data>
+  <data name="Report_EmbedPlayersTitle" xml:space="preserve"><value>Doar pentru „{button}”: câte un player per videoclip, cu diapozitive, marcatori și sunet. Sunet doar cu un fișier audio Gemini actualizat, altfel fără sunet, în ritm fix.</value></data>
+  <data name="Report_EmbedPlayers" xml:space="preserve"><value>🎬 Încorporare videoclipuri în raportul HTML (player cu diapozitive și sunet)</value></data>
+  <data name="Report_UseMp3" xml:space="preserve"><value>Sunet ca MP3 (mai mic)</value></data>
+  <data name="Report_FrameTitle" xml:space="preserve"><value>Raport</value></data>
+  <data name="Report_EmptyTitle" xml:space="preserve"><value>Încă nu este selectat niciun raport.</value></data>
+  <data name="Report_EmptyHint" xml:space="preserve"><value>Activați documentele în stânga, alegeți un șablon și faceți clic pe „{button}”. Raportul este afișat interactiv – cu hartă mentală, cartonașe, autoevaluare, diapozitive și tabele de date – și poate fi salvat ca Word, PDF, Markdown, text sau HTML.</value></data>
+  <data name="Report_EmbedUnavailable" xml:space="preserve"><value>Încă indisponibil – creați-l în fila corespunzătoare</value></data>
+  <data name="Report_PrintTip" xml:space="preserve"><value>Alternativă: salvați raportul ca „{button}”, deschideți-l în browser și imprimați-l sau salvați-l ca PDF de acolo.</value></data>
+  <data name="Report_HtmlButton" xml:space="preserve"><value>🌐 HTML</value></data>
+  <data name="DataTable_ExcelButton" xml:space="preserve"><value>📗 Excel</value></data>
+  <data name="Common_TitleLabel" xml:space="preserve"><value>Titlu</value></data>
+  <data name="Common_TitleOptionalHint" xml:space="preserve"><value>(opțional – altfel IA alege unul)</value></data>
+  <data name="Common_OptionalHint" xml:space="preserve"><value>(opțional)</value></data>
+  <data name="Common_NoActiveDocument" xml:space="preserve"><value>niciun document activat</value></data>
+  <data name="Common_ActiveDocuments" xml:space="preserve"><value>{count, plural, one {# document activat} few {# documente activate} other {# de documente activate}}</value></data>
+  <data name="Common_BasedOn" xml:space="preserve"><value>{items} · Pe baza: {documents}</value></data>
+  <data name="DataTable_NoTables" xml:space="preserve"><value>Încă niciun tabel</value></data>
+  <data name="DataTable_TableCount" xml:space="preserve"><value>{count, plural, one {# tabel} few {# tabele} other {# de tabele}}</value></data>
+  <data name="DataTable_ColumnsLabel" xml:space="preserve"><value>Coloane</value></data>
+  <data name="DataTable_ColumnsLabelHint" xml:space="preserve"><value>(opțional – separate prin virgulă)</value></data>
+  <data name="DataTable_TopicLabel" xml:space="preserve"><value>Temă / termen de căutare</value></data>
+  <data name="DataTable_SaveAsTitle" xml:space="preserve"><value>Salvare tabel de date ca…</value></data>
+  <data name="Report_NoReports" xml:space="preserve"><value>Încă niciun raport</value></data>
+  <data name="Report_ReportCount" xml:space="preserve"><value>{count, plural, one {# raport} few {# rapoarte} other {# de rapoarte}}</value></data>
+  <data name="Report_SaveAsTitle" xml:space="preserve"><value>Salvare raport ca…</value></data>
+  <data name="Common_TechnicalDetails" xml:space="preserve"><value>Detalii tehnice</value></data>
+  <data name="Common_Play" xml:space="preserve"><value>Redare</value></data>
+  <data name="Common_Paused" xml:space="preserve"><value>în pauză</value></data>
+  <data name="Common_Tempo" xml:space="preserve"><value>Viteză</value></data>
+  <data name="Common_TempoTitle" xml:space="preserve"><value>Viteza vorbirii</value></data>
+  <data name="Common_EditHintCtrlEnter" xml:space="preserve"><value>Ctrl+Enter aplică, Esc anulează.</value></data>
+  <data name="Common_DoubleClickToEdit" xml:space="preserve"><value>Dublu clic pentru editare</value></data>
+  <data name="Common_SourcesMeta" xml:space="preserve"><value>Surse: {sources}</value></data>
+  <data name="Common_CreatedOn" xml:space="preserve"><value>generat la {date}</value></data>
+  <data name="Common_GenerateNow" xml:space="preserve"><value>Generare acum</value></data>
+  <data name="Common_EstimatePrefix" xml:space="preserve"><value>Estimat: {estimate}</value></data>
+  <data name="Speech_PanelTitle" xml:space="preserve"><value>🔊 Sinteză vocală</value></data>
+  <data name="Speech_RecheckTitle" xml:space="preserve"><value>Reverificarea disponibilității și a vocilor (de ex. după instalarea unei voci)</value></data>
+  <data name="Speech_NotAvailableTitle" xml:space="preserve"><value>Indisponibil: {message} {hint}</value></data>
+  <data name="Speech_Current" xml:space="preserve"><value>Actual:</value></data>
+  <data name="Speech_SetupGemini" xml:space="preserve"><value>⚙️ Configurare Gemini TTS (Setări › Sinteză vocală)</value></data>
+  <data name="Speech_Voice" xml:space="preserve"><value>Voce</value></data>
+  <data name="Speech_VoiceFor" xml:space="preserve"><value>Voce {role}</value></data>
+  <data name="Speech_VoiceAuto" xml:space="preserve"><value>Automat ({voice})</value></data>
+  <data name="Speech_VoiceDefault" xml:space="preserve"><value>Implicit</value></data>
+  <data name="Speech_VoiceOnline" xml:space="preserve"><value>online</value></data>
+  <data name="Speech_FileExport" xml:space="preserve"><value>💾 Export fișier: {hint}</value></data>
+  <data name="Speech_SettingsTitle" xml:space="preserve"><value>Modificare cheie, model și voci</value></data>
+  <data name="Speech_Settings" xml:space="preserve"><value>⚙️ Cheie, model, voci</value></data>
+  <data name="Speech_LocalAiNote" xml:space="preserve"><value>ℹ️ {hint} Ollama și LM Studio nu pot genera vorbire singure.</value></data>
+  <data name="Speech_SetupFfmpeg" xml:space="preserve"><value>⚙️ Configurare ffmpeg</value></data>
+  <data name="SystemVoice_NotReady" xml:space="preserve"><value>Sinteza vocală nu este încă pregătită. Redeschideți fila.</value></data>
+  <data name="SystemVoice_NotSupported" xml:space="preserve"><value>Sistemul dvs. nu oferă sinteză vocală.</value></data>
+  <data name="SystemVoice_VoiceUnavailable" xml:space="preserve"><value>Vocea selectată nu este disponibilă. Alegeți altă voce.</value></data>
+  <data name="SystemVoice_LanguageUnavailable" xml:space="preserve"><value>Nu este instalată nicio voce pentru această limbă. Instalați o voce pentru limba episodului sau alegeți altă voce.</value></data>
+  <data name="SystemVoice_NoAudioDevice" xml:space="preserve"><value>Sinteza vocală nu a putut fi pornită. Este conectat și activat un dispozitiv audio?</value></data>
+  <data name="SystemVoice_Network" xml:space="preserve"><value>Vocea online selectată nu poate fi accesată. Alegeți o voce offline sau verificați conexiunea la internet.</value></data>
+  <data name="SystemVoice_Blocked" xml:space="preserve"><value>Sinteza vocală a fost blocată de sistem. Faceți din nou clic pe „{button}”.</value></data>
+  <data name="SystemVoice_Failed" xml:space="preserve"><value>Sinteza vocală nu a reușit ({code}).</value></data>
+  <data name="Audio_Title" xml:space="preserve"><value>Rezumat audio: {profile}</value></data>
+  <data name="Audio_NoItems" xml:space="preserve"><value>Încă niciun episod</value></data>
+  <data name="Audio_ItemCount" xml:space="preserve"><value>{count, plural, one {# episod} few {# episoade} other {# de episoade}}</value></data>
+  <data name="Audio_New" xml:space="preserve"><value>➕ Episod nou</value></data>
+  <data name="Audio_Mp3Saving" xml:space="preserve"><value>🎵 Se salvează MP3… {percent} %</value></data>
+  <data name="Audio_CancelNoHalfFile" xml:space="preserve"><value>La anulare nu rămâne niciun fișier parțial.</value></data>
+  <data name="Audio_Generating" xml:space="preserve"><value>🎙️ {provider} generează fișierul audio… {progress}</value></data>
+  <data name="Audio_GeneratingHint" xml:space="preserve"><value>Scripturile lungi sunt generate în mai multe părți. La anulare nu se salvează niciun fișier.</value></data>
+  <data name="Audio_BusyScript" xml:space="preserve"><value>🎧 IA citește documentele și scrie scriptul ({format}, {length})…</value></data>
+  <data name="Audio_BusyHint" xml:space="preserve"><value>În funcție de model și de durată, poate dura puțin.</value></data>
+  <data name="Audio_FormTitle" xml:space="preserve"><value>➕ Episod audio nou</value></data>
+  <data name="Audio_Format" xml:space="preserve"><value>Format</value></data>
+  <data name="Audio_Length" xml:space="preserve"><value>Durată</value></data>
+  <data name="Audio_TopicLabel" xml:space="preserve"><value>Accent / temă</value></data>
+  <data name="Audio_TopicPlaceholder" xml:space="preserve"><value>de ex. Fotosinteza</value></data>
+  <data name="Audio_TopicHint" xml:space="preserve"><value>Limitează episodul la pasajele potrivite; altfel se folosește tot materialul.</value></data>
+  <data name="Audio_FormHint" xml:space="preserve"><value>Scriptul este scris de IA din setările dvs.; este citit cu sinteza vocală selectată.</value></data>
+  <data name="Audio_Saved" xml:space="preserve"><value>🎧 Episoade salvate</value></data>
+  <data name="Audio_ItemMeta" xml:space="preserve"><value>{format} · {minutes} · {date}</value></data>
+  <data name="Audio_DeleteItem" xml:space="preserve"><value>Ștergere episod (inclusiv fișierul audio)</value></data>
+  <data name="Audio_HeadMeta" xml:space="preserve"><value>{format} · {segments} · {words, plural, one {# cuvânt} few {# cuvinte} other {# de cuvinte}} · {minutes}</value></data>
+  <data name="Audio_FocusMeta" xml:space="preserve"><value>Accent: {topic}</value></data>
+  <data name="Audio_ExportTextTitle" xml:space="preserve"><value>Salvare script ca fișier text</value></data>
+  <data name="Audio_ExportMarkdownTitle" xml:space="preserve"><value>Salvare script ca Markdown</value></data>
+  <data name="Audio_PreviousSegment" xml:space="preserve"><value>Segmentul anterior</value></data>
+  <data name="Audio_NextSegment" xml:space="preserve"><value>Segmentul următor</value></data>
+  <data name="Audio_ChangeSpeaker" xml:space="preserve"><value>Schimbare vorbitor</value></data>
+  <data name="Audio_PausedBadge" xml:space="preserve"><value>⏸ în pauză</value></data>
+  <data name="Audio_Speaking" xml:space="preserve"><value>🔊 vorbește…</value></data>
+  <data name="Audio_PlayFromHere" xml:space="preserve"><value>Citire de aici</value></data>
+  <data name="Audio_EditText" xml:space="preserve"><value>Editare text</value></data>
+  <data name="Audio_InsertAfter" xml:space="preserve"><value>Inserare segment după</value></data>
+  <data name="Audio_DeleteSegment" xml:space="preserve"><value>Ștergere segment</value></data>
+  <data name="Audio_AppendSegment" xml:space="preserve"><value>➕ Adăugare segment la final</value></data>
+  <data name="Audio_Empty" xml:space="preserve"><value>Selectați un episod în stânga sau creați unul nou.</value></data>
+  <data name="Audio_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS generează un fișier audio (WAV), la podcast cu două voci (naratoare/prezentatoare: &lt;b&gt;{primary}&lt;/b&gt;, expert: &lt;b&gt;{secondary}&lt;/b&gt;).</value></data>
+  <data name="Audio_FileLabel" xml:space="preserve"><value>🎵 Fișier audio:</value></data>
+  <data name="Audio_FileDuration" xml:space="preserve"><value>{duration} min</value></data>
+  <data name="Audio_ExportWavTitle" xml:space="preserve"><value>Salvare fișier audio (WAV) ca…</value></data>
+  <data name="Audio_ExportWav" xml:space="preserve"><value>💾 Export WAV</value></data>
+  <data name="Audio_ExportMp3Title" xml:space="preserve"><value>Salvare ca MP3 – {estimate}</value></data>
+  <data name="Audio_ExportMp3" xml:space="preserve"><value>🎵 Export MP3</value></data>
+  <data name="Audio_DeleteFileConfirm" xml:space="preserve"><value>Ștergeți fișierul audio?</value></data>
+  <data name="Audio_DeleteFileTitle" xml:space="preserve"><value>Ștergere doar fișier audio (scriptul se păstrează)</value></data>
+  <data name="Audio_Mp3Reason" xml:space="preserve"><value>🎵 MP3: {reason}</value></data>
+  <data name="Audio_FileMissing" xml:space="preserve"><value>⚠️ Fișierul audio nu a fost găsit (mutat sau șters). Regenerați-l dacă e cazul.</value></data>
+  <data name="Audio_FileOutdated" xml:space="preserve"><value>✏️ Scriptul a fost modificat după generare – fișierul audio conține încă versiunea veche. Regenerați-l, pentru ca sunetul și textul să corespundă.</value></data>
+  <data name="Audio_LiveWithSystemVoice" xml:space="preserve"><value>▶ citește cu vocea de sistem. Pentru a reda fișierul audio, alegeți mai sus „Gemini TTS”.</value></data>
+  <data name="Audio_ConfirmGenerate" xml:space="preserve"><value>🎙️ Generați fișierul audio cu {provider}?</value></data>
+  <data name="Audio_ReplaceHint" xml:space="preserve"><value>Fișierul audio existent este înlocuit doar după ce cel nou este generat complet.</value></data>
+  <data name="Audio_SentToGoogle" xml:space="preserve"><value>🔒 Pentru aceasta, textul scriptului este trimis la Google.</value></data>
+  <data name="Audio_GenerateFileTitle" xml:space="preserve"><value>Generare fișier audio (costurile și dimensiunea sunt afișate înainte)</value></data>
+  <data name="Audio_RegenerateFile" xml:space="preserve"><value>🎙️ Regenerare fișier audio</value></data>
+  <data name="Audio_FormatWav" xml:space="preserve"><value>Fișier audio WAV (*.wav)</value></data>
+  <data name="Audio_FormatMp3" xml:space="preserve"><value>Fișier audio MP3 (*.mp3)</value></data>
+  <data name="Audio_SaveWavTitle" xml:space="preserve"><value>Salvare fișier audio ca…</value></data>
+  <data name="Audio_SaveMp3Title" xml:space="preserve"><value>Salvare ca MP3…</value></data>
+  <data name="Audio_SaveScriptTitle" xml:space="preserve"><value>Salvare script ca…</value></data>
+  <data name="Video_Title" xml:space="preserve"><value>Video de ansamblu: {profile}</value></data>
+  <data name="Video_Subtitle" xml:space="preserve"><value>Video explicativ narat dintr-o prezentare – câte un text narat pe diapozitiv, redat ca un videoclip.</value></data>
+  <data name="Video_New" xml:space="preserve"><value>➕ Video nou</value></data>
+  <data name="Video_ExportCancelHint" xml:space="preserve"><value>La anulare, ffmpeg este oprit; nu rămâne niciun fișier parțial, iar imaginile temporare sunt șterse.</value></data>
+  <data name="Video_AudioCancelHint" xml:space="preserve"><value>Scenele finalizate se păstrează la anulare; nu rămâne niciun fișier parțial.</value></data>
+  <data name="Video_PleaseWait" xml:space="preserve"><value>Așteptați…</value></data>
+  <data name="Video_Videos" xml:space="preserve"><value>🎬 Videoclipuri ({count})</value></data>
+  <data name="Video_ItemMeta" xml:space="preserve"><value>{slides} · {minutes} · {date}</value></data>
+  <data name="Video_SourcesTitle" xml:space="preserve"><value>Videoclipul a fost generat din aceste documente</value></data>
+  <data name="Video_SourceUnknown" xml:space="preserve"><value>Sursă necunoscută</value></data>
+  <data name="Video_DeleteVideo" xml:space="preserve"><value>Ștergere videoclip, inclusiv fișierele audio</value></data>
+  <data name="Video_HeadMeta" xml:space="preserve"><value>{slides} · {words, plural, one {# cuvânt} few {# cuvinte} other {# de cuvinte}} · {minutes}</value></data>
+  <data name="Video_NarrationFromNotes" xml:space="preserve"><value>Text narat din notele pentru vorbitor</value></data>
+  <data name="Video_NarrationFromAi" xml:space="preserve"><value>Text narat de IA</value></data>
+  <data name="Video_OwnSlides" xml:space="preserve"><value>diapozitive proprii</value></data>
+  <data name="Video_PresentationSlides" xml:space="preserve"><value>diapozitive din prezentare</value></data>
+  <data name="Video_ExportTextTitle" xml:space="preserve"><value>Salvare text narat ca fișier text</value></data>
+  <data name="Video_ExportMarkdownTitle" xml:space="preserve"><value>Salvare text narat ca Markdown</value></data>
+  <data name="Video_HtmlTitle" xml:space="preserve"><value>Salvare ca pagină web interactivă – diapozitivele, marcatorii și sunetul funcționează în browser și fără StudyScope</value></data>
+  <data name="Video_Mp4Title" xml:space="preserve"><value>Salvare ca videoclip MP4 (1920 × 1080, H.264) – rulează pe orice dispozitiv și poate fi încărcat online</value></data>
+  <data name="Video_Mp4Reason" xml:space="preserve"><value>🎞️ MP4: {reason}</value></data>
+  <data name="Video_Mp4ConfirmTitle" xml:space="preserve"><value>🎞️ Salvare videoclip ca MP4 (1920 × 1080)</value></data>
+  <data name="Video_NoAudioHint" xml:space="preserve"><value>🔇 {reason} Pentru sunet, generați mai întâi audio cu Gemini TTS.</value></data>
+  <data name="Video_Mp4Explanation" xml:space="preserve"><value>Diapozitivele arată ca aici în filă; marcatorii apar unul după altul, iar între diapozitive există tranziții. Duratele și dimensiunile sunt estimări.</value></data>
+  <data name="Video_SaveMp4" xml:space="preserve"><value>💾 Salvare MP4…</value></data>
+  <data name="Video_Mp3TrackTitle" xml:space="preserve"><value>Salvare doar pistă audio ca MP3 (64 kbit/s mono)</value></data>
+  <data name="Video_Mp3Track" xml:space="preserve"><value>🎵 Doar pista audio (MP3)…</value></data>
+  <data name="Video_HtmlConfirmTitle" xml:space="preserve"><value>🌐 Salvare videoclip ca fișier HTML interactiv</value></data>
+  <data name="Video_HtmlSize" xml:space="preserve"><value>Dimensiune aproximativă a fișierului: &lt;b&gt;{size}&lt;/b&gt;</value></data>
+  <data name="Video_HtmlUseMp3" xml:space="preserve"><value>Încorporare sunet ca MP3 (fișier mai mic, prin ffmpeg)</value></data>
+  <data name="Video_HtmlWavHint" xml:space="preserve"><value>Sunetul este încorporat ca WAV (≈ 3,9 MB pe minut). Cu ffmpeg ar fi posibil MP3 (mult mai mic).</value></data>
+  <data name="Video_Save" xml:space="preserve"><value>💾 Salvare…</value></data>
+  <data name="Video_PresentationChanged" xml:space="preserve"><value>📝 &lt;b&gt;Prezentarea a fost modificată.&lt;/b&gt; Videoclipul arată încă diapozitivele de la generare. „{button}” preia diapozitivele noi; textul narat existent se păstrează, diapozitivele noi primesc textul din notele pentru vorbitor.</value></data>
+  <data name="Video_RefreshSlides" xml:space="preserve"><value>🔄 Actualizare diapozitive</value></data>
+  <data name="Video_PresentationMissing" xml:space="preserve"><value>ℹ️ Prezentarea acestui profil a fost ștearsă – videoclipul folosește în continuare propria copie a diapozitivelor.</value></data>
+  <data name="Video_ShowSlide" xml:space="preserve"><value>Afișare acest diapozitiv</value></data>
+  <data name="Video_SceneHeading" xml:space="preserve"><value>Diapozitivul {number}: {title}</value></data>
+  <data name="Video_Running" xml:space="preserve"><value>🔊 în redare…</value></data>
+  <data name="Video_SceneAudioTitle" xml:space="preserve"><value>Audio pentru această scenă</value></data>
+  <data name="Video_SceneAudioOutdated" xml:space="preserve"><value>✏️ Audio neactualizat</value></data>
+  <data name="Video_SceneNoAudio" xml:space="preserve"><value>○ încă fără audio</value></data>
+  <data name="Video_SceneAudioCurrent" xml:space="preserve"><value>🎵 Audio actualizat</value></data>
+  <data name="Video_PlayFromHere" xml:space="preserve"><value>Redare de aici</value></data>
+  <data name="Video_EditNarration" xml:space="preserve"><value>Editare text narat</value></data>
+  <data name="Video_EditHint" xml:space="preserve"><value>Ctrl+Enter aplică, Esc anulează. Gol = diapozitiv fără sunet (3 secunde).</value></data>
+  <data name="Video_NoNarrationScene" xml:space="preserve"><value>(fără text narat – diapozitivul este afișat 3 secunde fără sunet)</value></data>
+  <data name="Video_Empty" xml:space="preserve"><value>Selectați un videoclip în stânga sau creați unul nou.</value></data>
+  <data name="Video_HowTitle" xml:space="preserve"><value>Cum se creează videoclipul de ansamblu</value></data>
+  <data name="Video_HowSteps" xml:space="preserve"><value>1. Baza este prezentarea acestui profil – sau IA generează diapozitive noi doar pentru acest videoclip.&lt;br /&gt;2. IA scrie pentru fiecare diapozitiv un text narat scurt (sau notele pentru vorbitor sunt preluate direct).&lt;br /&gt;3. La redare, fiecare diapozitiv rămâne afișat cât durează textul său narat; marcatorii apar unul după altul.&lt;br /&gt;4. Citirea se face cu vocea de sistem sau cu Gemini TTS (fișier audio, schimbări de diapozitiv exact sincronizate).</value></data>
+  <data name="Video_PreviousSlide" xml:space="preserve"><value>Diapozitivul anterior (←)</value></data>
+  <data name="Video_PauseKey" xml:space="preserve"><value>Pauză (Spațiu)</value></data>
+  <data name="Video_PlayKey" xml:space="preserve"><value>Redare (Spațiu)</value></data>
+  <data name="Video_NextSlide" xml:space="preserve"><value>Diapozitivul următor (→)</value></data>
+  <data name="Video_SeekTitle" xml:space="preserve"><value>Faceți clic sau trageți pentru salt</value></data>
+  <data name="Video_Ended" xml:space="preserve"><value>Sfârșit</value></data>
+  <data name="Video_ExitFullScreenTitle" xml:space="preserve"><value>Ieșire din ecran complet (Esc)</value></data>
+  <data name="Video_FullScreenTitle" xml:space="preserve"><value>Redare pe ecran complet (Esc pentru ieșire)</value></data>
+  <data name="Video_FullScreen" xml:space="preserve"><value>⛶ Ecran complet</value></data>
+  <data name="Video_FormTitle" xml:space="preserve"><value>➕ Video nou</value></data>
+  <data name="Video_Slides" xml:space="preserve"><value>Diapozitive</value></data>
+  <data name="Video_ProfilePresentation" xml:space="preserve"><value>Prezentarea acestui profil</value></data>
+  <data name="Video_PresentationInfo" xml:space="preserve"><value>„{title}” · {slides} – videoclipul stochează o copie a diapozitivelor.</value></data>
+  <data name="Video_NoProfilePresentation" xml:space="preserve"><value>Încă nu există nicio prezentare (fila „Prezentare”).</value></data>
+  <data name="Video_NewSlidesAi" xml:space="preserve"><value>Diapozitive noi cu IA</value></data>
+  <data name="Video_NewSlidesAiDesc" xml:space="preserve"><value>Din documentele activate în stânga – doar pentru acest videoclip; prezentarea profilului rămâne neschimbată.</value></data>
+  <data name="Video_MismatchTitle" xml:space="preserve"><value>⚠️ Alte documente decât cele bifate</value></data>
+  <data name="Video_MismatchUsePresentation" xml:space="preserve"><value>Videoclipul ar folosi diapozitivele prezentării existente.</value></data>
+  <data name="Video_MismatchRegenerate" xml:space="preserve"><value>✨ Generare în schimb din documentele bifate</value></data>
+  <data name="Video_MismatchNewSelected" xml:space="preserve"><value>De aceea este preselectată opțiunea „{newSlides}” din documentele bifate. Pentru a folosi totuși prezentarea existentă, alegeți mai sus „{presentation}”.</value></data>
+  <data name="Video_ContentSlides" xml:space="preserve"><value>Diapozitive de conținut:</value></data>
+  <data name="Video_ActiveDocuments" xml:space="preserve"><value>({count, plural, one {# document activat} few {# documente activate} other {# de documente activate}})</value></data>
+  <data name="Video_UseNotes" xml:space="preserve"><value>Utilizare directă a notelor pentru vorbitor</value></data>
+  <data name="Video_UseNotesDesc" xml:space="preserve"><value>Prezentarea are note detaliate – acestea sunt preluate ca text narat fără a apela IA.</value></data>
+  <data name="Video_FormHint" xml:space="preserve"><value>Textul narat este scris de IA din setările dvs.; este citit cu sinteza vocală selectată.</value></data>
+  <data name="Video_SystemVoiceTiming" xml:space="preserve"><value>⏱️ Schimbările de diapozitiv urmează sfârșitul fiecărui text narat; durata totală este estimată la început.</value></data>
+  <data name="Video_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS generează audio în avans – câte o cerere pe diapozitiv, pentru ca schimbările de diapozitiv să corespundă exact sunetului (vocea &lt;b&gt;{voice}&lt;/b&gt;). După modificări, se regenerează doar scenele modificate.</value></data>
+  <data name="Video_AudioLabel" xml:space="preserve"><value>🎵 Audio:</value></data>
+  <data name="Video_DeleteAudioConfirm" xml:space="preserve"><value>Ștergeți audio?</value></data>
+  <data name="Video_DeleteAudioTitle" xml:space="preserve"><value>Ștergerea tuturor fișierelor audio ale acestui videoclip (textul narat se păstrează)</value></data>
+  <data name="Video_AudioFileMissing" xml:space="preserve"><value>⚠️ Fișierul audio nu a fost găsit (mutat sau șters). Regenerați audio dacă e cazul.</value></data>
+  <data name="Video_AudioChangedScenes" xml:space="preserve"><value>✏️ Textul narat sau diapozitivele au fost modificate după generare. {count, plural, one {# scenă trebuie regenerată} few {# scene trebuie regenerate} other {# de scene trebuie regenerate}} – celelalte se păstrează.</value></data>
+  <data name="Video_AudioChangedAssemble" xml:space="preserve"><value>✏️ Textul narat sau diapozitivele au fost modificate după generare. Audio trebuie doar recombinat (gratuit).</value></data>
+  <data name="Video_LiveWithSystemVoice" xml:space="preserve"><value>▶ citește cu vocea de sistem. Pentru a reda audio Gemini, alegeți mai sus „Gemini TTS”.</value></data>
+  <data name="Video_ConfirmGenerate" xml:space="preserve"><value>🎙️ Generați audio cu {provider}?</value></data>
+  <data name="Video_ConfirmGenerateAll" xml:space="preserve"><value>🎙️ Regenerați audio pentru toate scenele cu {provider}?</value></data>
+  <data name="Video_OnlyAssemble" xml:space="preserve"><value>Toate scenele sunt actualizate – audio este doar recombinat (gratuit).</value></data>
+  <data name="Video_SentToGoogle" xml:space="preserve"><value>🔒 Pentru aceasta, textul narat este trimis la Google. Fiecare scenă se generează complet sau deloc.</value></data>
+  <data name="Video_GenerateAudioTitle" xml:space="preserve"><value>Generare audio (costurile și dimensiunea sunt afișate înainte)</value></data>
+  <data name="Video_RegenerateChanged" xml:space="preserve"><value>🎙️ Regenerare scene modificate ({count})</value></data>
+  <data name="Video_AssembleButton" xml:space="preserve"><value>🎙️ {label}</value></data>
+  <data name="Video_AudioCurrent" xml:space="preserve"><value>✓ Audio este actualizat.</value></data>
+  <data name="Video_RegenerateAllTitle" xml:space="preserve"><value>De ex. după schimbarea vocii sau a modelului</value></data>
+  <data name="Video_RegenerateAll" xml:space="preserve"><value>Regenerare toate scenele</value></data>
+  <data name="Video_SaveScriptTitle" xml:space="preserve"><value>Salvare text narat ca…</value></data>
+  <data name="Video_FormatMp4" xml:space="preserve"><value>Videoclip MP4 (*.mp4)</value></data>
+  <data name="Video_SaveMp4Title" xml:space="preserve"><value>Salvare videoclip ca MP4…</value></data>
+  <data name="Video_SaveMp3Title" xml:space="preserve"><value>Salvare pistă audio ca MP3…</value></data>
+  <data name="Video_FormatHtml" xml:space="preserve"><value>Pagină web interactivă (*.html)</value></data>
+  <data name="Video_SaveHtmlTitle" xml:space="preserve"><value>Salvare videoclip ca HTML…</value></data>
+  <data name="Appearance_Language" xml:space="preserve"><value>Limbă</value></data>
+  <data name="Appearance_LanguageHint" xml:space="preserve"><value>Se aplică la clic pe „{button}”. Chatul, documentele și redarea în curs se păstrează; mesajele deja afișate rămân în limba anterioară. Dacă limba sistemului nu este acceptată, StudyScope apare în engleză.</value></data>
+  <data name="Appearance_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Appearance_ZoomIn" xml:space="preserve"><value>Mărire</value></data>
+  <data name="Appearance_ZoomOut" xml:space="preserve"><value>Micșorare</value></data>
+  <data name="Appearance_ZoomReset" xml:space="preserve"><value>Dimensiune implicită</value></data>
+  <data name="Appearance_ZoomHint" xml:space="preserve"><value>Mărește sau micșorează întreaga interfață, cu efect imediat. Și cu Ctrl + rotița mausului sau Ctrl + Plus / Ctrl + Minus; Ctrl + 0 restabilește dimensiunea implicită.</value></data>
+  <data name="Appearance_LanguageOverride" xml:space="preserve"><value>Limba este setată în prezent la „{culture}” prin variabila de mediu {variable}. Alegerea dvs. este salvată și se aplică după ce variabila nu mai este setată.</value></data>
+  <data name="Settings_OutputLanguage" xml:space="preserve"><value>Limba rezultatelor IA:</value></data>
+  <data name="Settings_Tab_WebSearch" xml:space="preserve"><value>🌐 Căutare web</value></data>
+  <data name="WebSearch_Intro" xml:space="preserve"><value>Căutarea web completează răspunsurile din chat cu rezultate de pe internet. Este dezactivată inițial în fiecare profil și se activează doar prin „Căutare și pe internet” din bara laterală. Atunci, la serviciul de căutare ajunge doar întrebarea tastată de dvs. – niciodată extrase, nume de fișiere sau conținut din documentele dvs.</value></data>
+  <data name="WebSearch_ProviderLabel" xml:space="preserve"><value>Serviciu de căutare:</value></data>
+  <data name="WebSearch_NoneHint" xml:space="preserve"><value>Fără un serviciu de căutare, căutarea web nu poate fi activată în niciun profil.</value></data>
+  <data name="WebSearch_TavilyKeyLabel" xml:space="preserve"><value>Cheie API Tavily:</value></data>
+  <data name="WebSearch_TavilyKeyPlaceholder" xml:space="preserve"><value>tvly-…</value></data>
+  <data name="WebSearch_TavilyHint" xml:space="preserve"><value>Tavily este un serviciu cloud cu o cotă lunară gratuită; fiecare căutare costă 1 credit. Primiți cheia după înregistrarea la Tavily. Se aplică tuturor profilurilor.</value></data>
+  <data name="WebSearch_TavilySignup" xml:space="preserve"><value>Obținere cheie de la Tavily</value></data>
+  <data name="WebSearch_TavilyPrivacy" xml:space="preserve"><value>Tavily stochează interogările și, conform propriei politici de confidențialitate, le poate utiliza pentru îmbunătățirea serviciului și le poate transmite unor indexuri de căutare terțe.</value></data>
+  <data name="WebSearch_SearxngUrlLabel" xml:space="preserve"><value>Adresa instanței SearXNG:</value></data>
+  <data name="WebSearch_SearxngHint" xml:space="preserve"><value>SearXNG este un metamotor de căutare pe care îl găzduiți singur sau în al cărui operator aveți încredere. Nu necesită cheie; în instanță trebuie activat formatul JSON (&lt;code&gt;search › formats: json&lt;/code&gt; în &lt;code&gt;settings.yml&lt;/code&gt;). Instanța transmite întrebarea motoarelor de căutare configurate acolo.</value></data>
+  <data name="WebSearch_MaxResultsLabel" xml:space="preserve"><value>Rezultate per întrebare:</value></data>
+  <data name="WebSearch_MaxResultsHint" xml:space="preserve"><value>Mai multe rezultate lungesc cererea către IA – mai ales la modelele locale, răspunsul durează atunci mai mult.</value></data>
+  <data name="WebSearch_Test" xml:space="preserve"><value>🔌 Testare conexiune</value></data>
+  <data name="WebSearch_Testing" xml:space="preserve"><value>Se verifică…</value></data>
+  <data name="WebSearch_TestTitle" xml:space="preserve"><value>Caută o dată „StudyScope” cu valorile introduse (la Tavily, 1 credit). Nu se trimite nicio întrebare și niciun conținut din documente.</value></data>
+  <data name="WebSearch_SaveAnyway" xml:space="preserve"><value>Salvare oricum</value></data>
+  <data name="WebSearch_TavilyAccount" xml:space="preserve"><value>Deschidere cont Tavily</value></data>
+  <data name="WebSearch_SaveTitle" xml:space="preserve"><value>Verifică înainte de salvare dacă accesul funcționează (la Tavily fără căutare).</value></data>
+  <data name="Sidebar_WebSearchSettings" xml:space="preserve"><value>Setări căutare web</value></data>
+  <data name="Chat_OpenWebSearchSettings" xml:space="preserve"><value>⚙ Deschidere setări</value></data>
+  <data name="Offline_Title" xml:space="preserve"><value>💻 Voce offline (Piper)</value></data>
+  <data name="Offline_Intro" xml:space="preserve"><value>Creează fișiere audio pe acest computer – gratuit și fără ca vreun text să părăsească dispozitivul. Programul și vocile se descarcă o singură dată; nu sunt incluse în programul de instalare. Ce sinteză vocală se utilizează alegeți în fila „Audio” sau „Video”.</value></data>
+  <data name="Offline_Program" xml:space="preserve"><value>Program</value></data>
+  <data name="Offline_Voices" xml:space="preserve"><value>Voci</value></data>
+  <data name="Offline_Download" xml:space="preserve"><value>⬇️ Descărcare</value></data>
+  <data name="Offline_DownloadNow" xml:space="preserve"><value>Descărcare acum</value></data>
+  <data name="Offline_Remove" xml:space="preserve"><value>Eliminare</value></data>
+  <data name="Offline_RemoveConfirm" xml:space="preserve"><value>Eliminare definitivă</value></data>
+  <data name="Offline_Test" xml:space="preserve"><value>▶ Probă</value></data>
+  <data name="Offline_TestTitle" xml:space="preserve"><value>Rostește o propoziție scurtă pe acest computer și raportează dacă funcționează (fără internet).</value></data>
+  <data name="Offline_InstallRuntime" xml:space="preserve"><value>Descărcare Visual C++ Runtime de la Microsoft</value></data>
+  <data name="Offline_Recheck" xml:space="preserve"><value>Reverificare</value></data>
+  <data name="Offline_License" xml:space="preserve"><value>Licență: {license} · {attribution}</value></data>
+  <data name="Offline_Folder" xml:space="preserve"><value>Locație: {path}</value></data>
+  <data name="Offline_Notice" xml:space="preserve"><value>Piper (piper1-gpl, GPL-3.0) rulează ca program separat; codul sursă și textele licențelor se află în versiunea „piper-engine-{version}” a StudyScope pe GitHub.</value></data>
+  <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
+  <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (cloud)</value></data>
+  <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Configurare voce offline (Setări › Sinteză vocală)</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Vocea offline creează fișierul audio pe acest computer (WAV). La podcast, ambele roluri folosesc aceeași voce.</value></data>
+  <data name="Video_PiperNote" xml:space="preserve"><value>💻 Vocea offline creează audio pe acest computer, scenă cu scenă.</value></data>
+  <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Textul scriptului rămâne pe acest computer.</value></data>
+  <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Textul narat rămâne pe acest computer. Fiecare scenă se generează complet sau deloc.</value></data>
+  <data name="Speech_ManageOffline" xml:space="preserve"><value>⚙️ Gestionare voce offline</value></data>
+  <data name="Speech_ManageOfflineTitle" xml:space="preserve"><value>Deschidere Setări › Sinteză vocală (descărcarea sau eliminarea programului și a vocilor)</value></data>
+  <data name="Offline_Update" xml:space="preserve"><value>🔄 Actualizare</value></data>
+  <data name="Speech_UpdateOffline" xml:space="preserve"><value>⚙️ Actualizare voce offline (Setări › Sinteză vocală)</value></data>
+  <data name="Offline_UpdateNow" xml:space="preserve"><value>Actualizare acum</value></data>
+  <data name="Common_FormatText" xml:space="preserve"><value>Text</value></data>
+  <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, pipeline RAG</value></data>
+</root>

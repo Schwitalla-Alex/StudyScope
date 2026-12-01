@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Export_CreatedWith" xml:space="preserve"><value>Laget med StudyScope</value></data>
+  <data name="Export_CreatedAt" xml:space="preserve"><value>opprettet {date}</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>Kilder fra nettet</value></data>
+  <data name="Report_WebQuery" xml:space="preserve"><value>Nettsøk etter «{query}»</value></data>
+  <data name="Report_WebRetrieved" xml:space="preserve"><value>hentet {date}</value></data>
+  <data name="Report_WebOpen" xml:space="preserve"><value>Åpne i nettleseren</value></data>
+  <data name="Export_Sources" xml:space="preserve"><value>Kilder: {sources}</value></data>
+  <data name="Export_Topic" xml:space="preserve"><value>Emne: {topic}</value></data>
+  <data name="Export_Focus" xml:space="preserve"><value>Fokus: {topic}</value></data>
+  <data name="Export_RowCount" xml:space="preserve"><value>{count, plural, one {# rad} other {# rader}}</value></data>
+  <data name="Export_RowsTruncated" xml:space="preserve"><value>de første {shown} av {total} radene – hele tabellen finnes i fanen «Datatabell»</value></data>
+  <data name="Export_SegmentCount" xml:space="preserve"><value>{count, plural, one {# segment} other {# segmenter}}</value></data>
+  <data name="Export_SlideCount" xml:space="preserve"><value>{count, plural, one {# lysbilde} other {# lysbilder}}</value></data>
+  <data name="Export_SlideHeading" xml:space="preserve"><value>Lysbilde {number}: {title}</value></data>
+  <data name="Export_AudioFile" xml:space="preserve"><value>Lydfil: {file}</value></data>
+  <data name="Export_NarratedWith" xml:space="preserve"><value>fortellerstemme: {provider}</value></data>
+  <data name="Export_VideoInApp" xml:space="preserve"><value>Video: {title} (kan spilles av i fanen «Video»)</value></data>
+  <data name="Export_QuestionLine" xml:space="preserve"><value>S: {text}</value></data>
+  <data name="Export_AnswerLine" xml:space="preserve"><value>Sv: {text}</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>Studieguide</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>Sammendrag / orientering</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>Ordliste</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>Vanlige spørsmål</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>Egne instruksjoner</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>Begreper og definisjoner</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>Sammenligning</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>Tidslinje</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>Personer og bidrag</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>Formler og nøkkeltall</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>Egne instruksjoner</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>Sammendrag</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>Podkastsamtale</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>Kort orientering</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>Forteller</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>Programleder</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>Ekspert</value></data>
+  <data name="Report_Contents" xml:space="preserve"><value>Innhold</value></data>
+  <data name="Report_Terms" xml:space="preserve"><value>Begreper</value></data>
+  <data name="Report_Term" xml:space="preserve"><value>Begrep</value></data>
+  <data name="Report_Explanation" xml:space="preserve"><value>Forklaring</value></data>
+  <data name="Report_Takeaway" xml:space="preserve"><value>Husk:</value></data>
+  <data name="Report_Mindmap" xml:space="preserve"><value>Tankekart</value></data>
+  <data name="Report_Flashcards" xml:space="preserve"><value>Studiekort</value></data>
+  <data name="Report_FlashcardsCount" xml:space="preserve"><value>Studiekort ({count})</value></data>
+  <data name="Report_SelfTest" xml:space="preserve"><value>Test deg selv</value></data>
+  <data name="Report_Solutions" xml:space="preserve"><value>Løsninger</value></data>
+  <data name="Report_SolutionsLine" xml:space="preserve"><value>Løsninger: {solutions}</value></data>
+  <data name="Report_SolutionLine" xml:space="preserve"><value>Løsning: {solution}</value></data>
+  <data name="Report_Presentation" xml:space="preserve"><value>Presentasjon</value></data>
+  <data name="Report_PresentationHeading" xml:space="preserve"><value>Presentasjon – {title}</value></data>
+  <data name="Report_DataTables" xml:space="preserve"><value>{count, plural, one {Datatabell} other {Datatabeller}}</value></data>
+  <data name="Report_DataTableHeading" xml:space="preserve"><value>Datatabell – {title}</value></data>
+  <data name="Report_AudioScripts" xml:space="preserve"><value>{count, plural, one {Lydmanus} other {Lydmanus}}</value></data>
+  <data name="Report_AudioScriptHeading" xml:space="preserve"><value>Lydmanus – {title}</value></data>
+  <data name="Report_VideoScripts" xml:space="preserve"><value>{count, plural, one {Videomanus} other {Videomanus}}</value></data>
+  <data name="Report_Videos" xml:space="preserve"><value>{count, plural, one {Video} other {Videoer}}</value></data>
+  <data name="Report_VideoScriptHeading" xml:space="preserve"><value>Videomanus – {title}</value></data>
+  <data name="Report_TypeTrueFalse" xml:space="preserve"><value>(Sant eller usant?)</value></data>
+  <data name="Report_TypeMultiple" xml:space="preserve"><value>(flere svar er riktige)</value></data>
+  <data name="Report_Question" xml:space="preserve"><value>Spørsmål</value></data>
+  <data name="Report_Answer" xml:space="preserve"><value>Svar</value></data>
+  <data name="Report_Notes" xml:space="preserve"><value>Notater:</value></data>
+  <data name="Report_HintMindmap" xml:space="preserve"><value>Klikk på et emne for å vise eller skjule det.</value></data>
+  <data name="Report_ExpandAll" xml:space="preserve"><value>Vis alle</value></data>
+  <data name="Report_CollapseAll" xml:space="preserve"><value>Skjul alle</value></data>
+  <data name="Report_HintFlashcards" xml:space="preserve"><value>Klikk på et kort for å se svaret.</value></data>
+  <data name="Report_FlipAll" xml:space="preserve"><value>Snu alle</value></data>
+  <data name="Report_FlipCard" xml:space="preserve"><value>Snu kortet</value></data>
+  <data name="Report_HintQuiz" xml:space="preserve"><value>Velg svaret ditt og klikk «Kontroller».</value></data>
+  <data name="Report_Check" xml:space="preserve"><value>Kontroller</value></data>
+  <data name="Report_ChooseAnswer" xml:space="preserve"><value>Velg et svar.</value></data>
+  <data name="Report_Correct" xml:space="preserve"><value>✓ Riktig!</value></data>
+  <data name="Report_Wrong" xml:space="preserve"><value>✗ Dessverre feil.</value></data>
+  <data name="Report_QuizScore" xml:space="preserve"><value>{right} av {checked} riktige ({questions})</value></data>
+  <data name="Report_QuestionCount" xml:space="preserve"><value>{count, plural, one {# spørsmål} other {# spørsmål}}</value></data>
+  <data name="Report_Previous" xml:space="preserve"><value>◀ Tilbake</value></data>
+  <data name="Report_Next" xml:space="preserve"><value>Neste ▶</value></data>
+  <data name="Report_HintDataTable" xml:space="preserve"><value>Klikk på en kolonneoverskrift for å sortere etter kolonnen (klikk igjen for synkende rekkefølge).</value></data>
+  <data name="Report_Sort" xml:space="preserve"><value>Sorter</value></data>
+  <data name="Report_HintAudio" xml:space="preserve"><value>Fortellertekst for lydinnslagene – klikk for å vise.</value></data>
+  <data name="Report_HintVideoPlayer" xml:space="preserve"><value>Trykk ▶ for å spille av; fortellerteksten for hvert lysbilde står nedenfor (klikk for å vise).</value></data>
+  <data name="Report_HintVideo" xml:space="preserve"><value>Fortellertekst for videoene per lysbilde – klikk for å vise.</value></data>
+  <data name="Report_PlayVideo" xml:space="preserve"><value>▶ Spill av video</value></data>
+  <data name="Report_PlayVideoTitle" xml:space="preserve"><value>Bytter til fanen «Video» og spiller av denne videoen</value></data>
+  <data name="Docx_StyleQuestion" xml:space="preserve"><value>StudyScope Spørsmål</value></data>
+  <data name="Docx_StyleOption" xml:space="preserve"><value>StudyScope Svaralternativ</value></data>
+  <data name="Docx_StyleTakeaway" xml:space="preserve"><value>StudyScope Husk</value></data>
+  <data name="Docx_StyleTable" xml:space="preserve"><value>StudyScope Tabell</value></data>
+  <data name="Pptx_LayoutBlank" xml:space="preserve"><value>Tom</value></data>
+  <data name="Pptx_ShapeTitle" xml:space="preserve"><value>Tittel</value></data>
+  <data name="Pptx_ShapeSubtitle" xml:space="preserve"><value>Undertittel</value></data>
+  <data name="Pptx_ShapeAccent" xml:space="preserve"><value>Uthevingsfarge</value></data>
+  <data name="Pptx_ShapeContent" xml:space="preserve"><value>Innhold</value></data>
+  <data name="Pptx_ShapeFooter" xml:space="preserve"><value>Bunntekst</value></data>
+  <data name="Pptx_ShapeSlideNumber" xml:space="preserve"><value>Lysbildenummer</value></data>
+  <data name="Pptx_ShapeSlideImage" xml:space="preserve"><value>Plassholder for lysbildebilde</value></data>
+  <data name="Pptx_ShapeNotes" xml:space="preserve"><value>Plassholder for notater</value></data>
+  <data name="Xlsx_DefaultSheetName" xml:space="preserve"><value>Datatabell</value></data>
+  <data name="Flashcards_Title" xml:space="preserve"><value>Studiekort: {profile}</value></data>
+  <data name="Flashcards_CreatedAt" xml:space="preserve"><value>Opprettet: {date}</value></data>
+  <data name="Flashcards_QuestionHeading" xml:space="preserve"><value>Spørsmål {number}: {question}</value></data>
+  <data name="Flashcards_AnswerLabel" xml:space="preserve"><value>Svar:</value></data>
+  <data name="Flashcards_StatusLabel" xml:space="preserve"><value>Status:</value></data>
+  <data name="Flashcards_StatusNew" xml:space="preserve"><value>Ny</value></data>
+  <data name="Flashcards_StatusKnown" xml:space="preserve"><value>Lært</value></data>
+  <data name="Flashcards_StatusDifficult" xml:space="preserve"><value>Repeter</value></data>
+  <data name="Mindmap_SourcesLine" xml:space="preserve"><value>Kilder: {sources} – opprettet {date}</value></data>
+  <data name="Video_Badge" xml:space="preserve"><value>🎬 Video</value></data>
+  <data name="Video_Keys" xml:space="preserve"><value>Tastatur (etter klikk i spilleren): Mellomrom spill av/pause · ← → forrige/neste lysbilde · Home/End · F fullskjerm</value></data>
+  <data name="Video_NarrationPerSlide" xml:space="preserve"><value>Fortellertekst per lysbilde</value></data>
+  <data name="Video_Duration" xml:space="preserve"><value>{time} min</value></data>
+  <data name="Video_WithAudio" xml:space="preserve"><value>med lyd</value></data>
+  <data name="Video_WithAudioBy" xml:space="preserve"><value>med lyd ({provider})</value></data>
+  <data name="Video_WithoutAudio" xml:space="preserve"><value>uten lyd</value></data>
+  <data name="Player_Region" xml:space="preserve"><value>Video: {title}</value></data>
+  <data name="Player_Play" xml:space="preserve"><value>Spill av</value></data>
+  <data name="Player_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Player_PlayPauseTitle" xml:space="preserve"><value>Spill av / pause (Mellomrom)</value></data>
+  <data name="Player_PreviousSlide" xml:space="preserve"><value>Forrige lysbilde</value></data>
+  <data name="Player_PreviousSlideTitle" xml:space="preserve"><value>Forrige lysbilde (←)</value></data>
+  <data name="Player_NextSlide" xml:space="preserve"><value>Neste lysbilde</value></data>
+  <data name="Player_NextSlideTitle" xml:space="preserve"><value>Neste lysbilde (→)</value></data>
+  <data name="Player_Progress" xml:space="preserve"><value>Fremdrift</value></data>
+  <data name="Player_SlideOf" xml:space="preserve"><value>Lysbilde {number} / {total}</value></data>
+  <data name="Player_NoAudio" xml:space="preserve"><value>Uten lyd</value></data>
+  <data name="Player_FullScreen" xml:space="preserve"><value>Fullskjerm</value></data>
+  <data name="Player_FullScreenTitle" xml:space="preserve"><value>Fullskjerm (F, Esc for å avslutte)</value></data>
+</root>

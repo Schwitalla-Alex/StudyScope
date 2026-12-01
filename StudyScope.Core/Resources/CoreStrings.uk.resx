@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>Запит відхилено. Перевірте модель і налаштування.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>Ключ API відхилено. Перевірте ключ у налаштуваннях.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>Модель або адресу не знайдено. Перевірте модель і URL-адресу сервера в налаштуваннях.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>Служба ШІ не відповіла вчасно. Спробуйте ще раз пізніше.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>Забагато запитів або квоту вичерпано. Зачекайте трохи й спробуйте ще раз.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>Служба ШІ зараз не працює або перевантажена. Спробуйте ще раз за кілька хвилин.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>Служба ШІ не відповіла на запит.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider} повідомляє про помилку (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>{provider}: немає з’єднання. Перевірте підключення до інтернету або адресу сервера ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>Введіть ім’я.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>Ім’я може містити не більше ніж {max} символів.</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>Ім’я містить неприпустимі керівні символи.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>Ім’я не може містити такі символи: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>Ім’я не може закінчуватися крапкою.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>«{name}» – зарезервоване системне ім’я, його не можна використати.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>Інсталюйте ffmpeg: виконайте в терміналі «{command}» (Fedora: «sudo dnf install ffmpeg»), а потім натисніть «Знайти/перевірити ffmpeg» у розділі Налаштування › Експорт.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>Інсталюйте ffmpeg: виконайте в командному рядку «{command}», а потім перезапустіть StudyScope або натисніть «Знайти/перевірити ffmpeg» у розділі Налаштування › Експорт. Або вкажіть там шлях до ffmpeg.exe.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>ffmpeg – безкоштовна програма для перетворення аудіо й відео. StudyScope не постачається з нею, але використовує її, якщо вона інстальована: для експорту відео в MP4 і аудіовипусків у MP3 (також як меншої звукової доріжки в експорті HTML).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>Перевірка озвучення…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>бл. {count} хв</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>менше 1 хв</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>бл. {size} МБ</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>менше {size} МБ</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>менше {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>Джерело</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>Слайд {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>Слайд {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>На рахунку немає коштів або активного тарифного плану. Перевірте налаштування оплати в постачальника (наприклад, поповніть баланс або додайте спосіб оплати).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider} повідомляє про помилку (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>Пошуковий запит відхилено.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>Ключ API відхилено. Перевірте ключ у розділі Налаштування › Пошук в інтернеті.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>Адресу не знайдено. Перевірте адресу пошукової служби.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>Пошукова служба не відповіла вчасно. Спробуйте ще раз пізніше.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>Забагато запитів за короткий час. Зачекайте трохи й спробуйте ще раз.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>Квоту тарифного плану на цей місяць вичерпано. Вона оновиться першого числа місяця; доти пошук неможливий (або змініть тарифний план у постачальника).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>Досягнуто встановленого вами ліміту витрат pay-as-you-go. Збільште ліміт у постачальника або зачекайте до наступного місяця.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>Пошукова служба зараз не працює або перевантажена. Спробуйте ще раз за кілька хвилин.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>Пошукова служба не відповіла на запит.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>{provider}: немає з’єднання. Перевірте підключення до інтернету або адресу ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider}: немає відповіді протягом {seconds} с. Спробуйте ще раз пізніше.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider}: отримано неочікувану відповідь.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Пошукову службу не налаштовано. Виберіть службу в розділі Налаштування › Пошук в інтернеті.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>Збережений ключ для {provider} неможливо прочитати тут, бо його збережено на іншому комп’ютері або в іншому обліковому записі користувача. Введіть його знову в меню ☰ › Налаштування.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>Новий ключ не збережено, бо в’язка ключів залишилася заблокованою. У Linux StudyScope зберігає ключі лише під захистом в’язки ключів, ніколи менш надійно. Розблокуйте її під час наступного збереження; раніше збережений ключ залишається без змін.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>Збережений ключ для {provider} захищено в’язкою ключів, а вона заблокована. Розблокуйте її, коли з’явиться запит, і спробуйте ще раз.</value></data>
+</root>

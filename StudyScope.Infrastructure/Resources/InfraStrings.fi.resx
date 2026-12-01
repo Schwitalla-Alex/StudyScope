@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>Mukautettu tekoälypalvelu</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider} ei vastannut ajoissa (aikakatkaisu). Tarkista internetyhteys ja yritä uudelleen.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider} ei vastannut ajoissa (aikakatkaisu {seconds} sekunnin jälkeen). Yritä uudelleen tai valitse vähemmän asiakirjoja.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Kelvollista tekoälypalvelua ei ole määritetty.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider} palautti odottamattoman vastauksen. Tarkista malli ja palvelimen osoite asetuksista.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Google Geminille ei ole tallennettu API-avainta. Lisää se asetuksissa.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (pilvi, äänitiedosto)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Anna Gemini-API-avain kohdassa ⚙️ Asetukset › Ääneenluku (saatavilla maksutta Google AI Studiosta). Profiilin chatin tekoäly voi pysyä ennallaan.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>avain profiilin tekoälyasetuksista (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>ääneenluvun oma avain</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>ei avainta</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Valmis – avain profiilin tekoälyasetuksista (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Valmis – ääneenluvun oma avain.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Gemini TTS -palvelulle ei ole API-avainta.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Gemini TTS -palvelulle ei ole API-avainta. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>monikielinen</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider} ei vastannut ajoissa (aikakatkaisu {seconds} sekunnin jälkeen). Tarkista internetyhteys ja yritä uudelleen.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Yhteys Gemini TTS -palveluun onnistui – malli ”{model}” on käytettävissä ({source}). Testistä ei aiheutunut kustannuksia.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>Käsikirjoitus on tyhjä – luettavaa ei ole.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider} palautti ääntä odottamattomassa muodossa. Yritä uudelleen.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider} palautti ääntä odottamattomassa muodossa ({mime}). Yritä uudelleen.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider} ei vastannut ajoissa (aikakatkaisu {minutes, plural, one {# minuutin} other {# minuutin}} jälkeen). Yritä uudelleen; lyhennä tekstiä, jos osiot ovat hyvin pitkiä.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider} palautti odottamattoman vastauksen. Yritä uudelleen.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider} ei palauttanut äänidataa. Sisältösuodatin on ehkä estänyt tekstin, tai malli ei tuota puhetta. Yritä uudelleen, muotoile osio toisin tai tarkista mallin nimi kohdassa ⚙️ Asetukset › Ääneenluku.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>Gemini-API-avain hylättiin (virheellinen tai vanhentunut). Tarkista avain kohdassa ⚙️ Asetukset › Ääneenluku tai tekoälyasetuksissa – uuden avaimen saa maksutta Google AI Studiosta.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>Gemini-API-avaimella ei ole pääsyä puhepalveluun (HTTP {status}). Tarkista Google AI Studiosta, että avain on aktiivinen ja Gemini API on otettu käyttöön projektissa.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>Mallia ”{model}” ei löytynyt Geministä. Tarkista mallin nimi kohdassa ⚙️ Asetukset › Ääneenluku (oletus: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Gemini TTS -kiintiö on käytetty loppuun tai pyyntöjä on tehty liikaa (HTTP 429). Maksuttomalla tasolla on minuutti- ja päiväkohtaiset rajat: odota hetki (tai huomiseen) ja yritä uudelleen, tai ota laskutus käyttöön Google AI Studiossa.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>Gemini TTS ei ole tällä avaimella käytettävissä alueellasi (HTTP 400). Tarkista saatavuus Google AI Studiosta.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Gemini hylkäsi pyynnön (HTTP 400). Malli ”{model}” ei ehkä tuota puhetta – tarkista mallin nimi kohdassa ⚙️ Asetukset › Ääneenluku (oletus: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTS on ylikuormittunut tai siinä on häiriö (HTTP {status}). Yritä uudelleen muutaman minuutin kuluttua.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>Annettu polku ”{path}” ei toimi – käytetään automaattisesti löydettyä ffmpeg-ohjelmaa.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>ffmpeg {version} löytyi: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>Tästä ffmpeg-versiosta puuttuu {codecs}. Asenna täysi versio – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>ffmpeg-ohjelmaa ei löytynyt polusta ”{path}” tai se ei käynnisty – eikä sitä löytynyt muualtakaan tästä tietokoneesta.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>ffmpeg-ohjelmaa ei löytynyt tästä tietokoneesta (PATH, WinGet-kansio).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>ffmpeg-ohjelmaa ei löytynyt tästä tietokoneesta (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>ffmpeg-ohjelmaa ei voitu käynnistää: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpeg keskeytyi virheeseen (koodi {code}). Keskeneräistä tiedostoa ei tallennettu. Tarkista vapaa levytila ja kohdekansion kirjoitusoikeudet; tekninen viesti on lisätiedoissa.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>Tästä ffmpeg-versiosta puuttuu MP3-kooderi (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Tämä ffmpeg ei pysty kirjoittamaan MP4-tiedostoa H.264- ja AAC-muodossa.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>Linuxissa MP4-vienti tarvitsee fontconfig-kirjaston: ”sudo apt install libfontconfig1”, ja käynnistä sitten StudyScope uudelleen.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Asenna StudyScope uudelleen (libSkiaSharp-tiedosto puuttuu tai on vioittunut).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>Diakuvien grafiikkakirjastoa (SkiaSharp) ei voi ladata: {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharp on poistettu käytöstä (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Valmis – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>Videossa ei ole dioja.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Piirretään diakuvia ({done}/{total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Koodataan videota…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Koodataan videota ({percent} %)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Valmis.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Ilman ääntä: Gemini-äänitiedosto on vanhentunut (puhetekstejä tai dioja on muutettu). Diat vaihtuvat tasaisesti arvioidun puheajan mukaan ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Ilman ääntä: Gemini-äänitiedostoa ei ole (järjestelmän ääntä ei voi tallentaa). Diat vaihtuvat tasaisesti arvioidun puheajan mukaan ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Dian {number} ajantasainen äänitiedosto puuttuu. Luo äänitiedosto uudelleen.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>Videossa ei ole puhetekstiä – yhdistettävää ei ole.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Äänimuotoa ”{mime}” ei tueta.</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>WAV-tiedosto on pakattu (muoto {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>WAV-datassa ei ole ääniosaa.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Bittisyvyyttä ei tueta ({bits} bittiä).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>Ääniosilla on eri muodot ({rate} Hz/{channels} kanava vs. {otherRate} Hz/{otherChannels} kanava).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>Tavilyn API-avain puuttuu. Lisää se kohdassa Asetukset › Verkkohaku.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>SearXNG-instanssin osoite ei kelpaa. Vain http- ja https-osoitteet ovat sallittuja, esim. http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>SearXNG-instanssi hylkää JSON-muotoiset pyynnöt (HTTP 403). JSON-muoto on otettava instanssissa käyttöön (search › formats: json tiedostossa settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>SearXNG-instanssi ei palauttanut JSON-dataa. Tarkista osoite ja se, onko JSON-muoto otettu instanssissa käyttöön.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Valmis – avain on lukitussa avainnipussa, ja se avataan äänen luomisen yhteydessä.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Offline-ääni (Piper, paikallinen, äänitiedosto)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Valmis – ääni {voice}, offline ja maksuton</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Ei käytettävissä tässä järjestelmässä.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Offline-ääni on saatavilla Windowsille ja Linuxille (64-bittinen, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Tämä Linux on liian vanha offline-äänelle (glibc {found}, vaaditaan {required} tai uudempi).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Se toimii järjestelmissä Ubuntu 22.04, Debian 12, Fedora 35 ja uudemmat. Siihen asti voit käyttää järjestelmän ääntä tai Gemini TTS -palvelua.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Offline-äänen ohjelma ei toimi tässä Linuxissa, koska jokin järjestelmäkirjasto on liian vanha ({requirement}). Offline-ääni vaatii järjestelmän Ubuntu 22.04, Debian 12, Fedora 35 tai uudemman.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Offline-äänen ohjelmasta puuttuu kirjasto ({library}). Jos se on järjestelmäkirjasto, asenna se paketinhallinnalla; muuten poista ohjelma kohdassa ⚙️ Asetukset › Ääneenluku ja lataa se uudelleen.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Offline-äänen ohjelmaa ei saa suorittaa. Onko kotikansiosi asemalla, joka on liitetty asetuksella ”noexec”? Muuten poista ohjelma kohdassa ⚙️ Asetukset › Ääneenluku ja lataa se uudelleen.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Offline-äänen ohjelma ei sovi tähän järjestelmään. Se vaatii Linuxin (x64) ja glibc:n, esimerkiksi Ubuntun, Debianin tai Fedoran.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Järjestelmä lopetti offline-äänen ohjelman (signaali {signal}), esimerkiksi koska muisti oli vähissä. Sulje muita ohjelmia ja yritä uudelleen.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Offline-äänen ohjelma ei vastannut koeajossa, eikä sitä otettu käyttöön. Yritä uudelleen.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Microsoft Visual C++ -suoritusympäristö puuttuu.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Asenna se kohdassa ⚙️ Asetukset › Ääneenluku painikkeella, joka avaa Microsoftin virallisen asennusohjelman, ja tarkista sitten uudelleen.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Ei vielä otettu käyttöön.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Lataa ohjelma ja ääni kerran kohdassa ⚙️ Asetukset › Ääneenluku (maksuton, toimii sen jälkeen ilman internetiä).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Kielelle {language} ei ole offline-ääntä.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Offline-ääniä on tällä hetkellä seuraaville kielille: {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>Kielen {language} ääntä ei ole vielä ladattu.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>Offline-ääni ei pystynyt luomaan äänitiedostoa (virhekoodi {code}). Tarkista kohdassa ⚙️ Asetukset › Ääneenluku, että ohjelma ja ääni ovat täydellisiä, ja lataa ne tarvittaessa uudelleen.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Offline-äänen ohjelmaa ei voitu käynnistää. Lataa se uudelleen kohdassa ⚙️ Asetukset › Ääneenluku.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Offline-äänen ohjelma tarvitsee Microsoft Visual C++ -suoritusympäristön. Asenna se kohdassa ⚙️ Asetukset › Ääneenluku ja yritä uudelleen.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>Offline-ääni ei valmistunut {minutes, plural, one {# minuutissa} other {# minuutissa}}, ja se keskeytettiin. Yritä uudelleen; jaa hyvin pitkät käsikirjoitukset pienempiin osiin.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>Offline-ääni ei palauttanut äänidataa osiolle {number}. Yritä uudelleen.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>Offline-ääni toimii: {voice}, näyte {seconds} s puhetta.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Lataus epäonnistui (HTTP {status}). Tarkista internetyhteys ja yritä myöhemmin uudelleen.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>Latauspalvelinta ei tavoiteta. Tarkista internetyhteys ja yritä uudelleen.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Ladattu tiedosto ”{file}” ei vastaa tallennettua tarkistussummaa, ja se poistettiin. Yritä uudelleen; jos ongelma toistuu, ilmoita siitä.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Offline-äänen ohjelmapaketti ei kelpaa, eikä sitä purettu.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Offline-äänen ohjelmaa ei ole vielä saatavilla tälle StudyScope-versiolle.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Offline-äänen tiedostoja ei voitu tallentaa: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Tämä ääni ei ole StudyScopen luettelossa.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>Ohjelmapäivitys saatavilla (n. {size} Mt).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>Tämä StudyScope-versio tarvitsee ohjelmasta uudemman version. Päivitä se kerran kohdassa ⚙️ Asetukset › Ääneenluku › Offline-ääni – äänesi säilyvät.</value></data>
+</root>

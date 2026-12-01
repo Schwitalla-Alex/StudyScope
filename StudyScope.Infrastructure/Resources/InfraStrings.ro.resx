@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>Serviciul IA personalizat</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider} nu a răspuns la timp (timp expirat). Verificați conexiunea la internet și reîncercați.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider} nu a răspuns la timp (timp expirat după {seconds} s). Reîncercați sau activați mai puține documente.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Nu este configurat niciun furnizor IA valid.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider} a trimis un răspuns neașteptat. Verificați modelul și URL-ul serverului în setări.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Nu este salvată nicio cheie API pentru Google Gemini. Introduceți una în setări.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (cloud, fișier audio)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Introduceți o cheie API Gemini în ⚙️ Setări › Sinteză vocală (disponibilă gratuit în Google AI Studio). IA de chat a profilului poate rămâne neschimbată.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>cheie din setările IA ale profilului (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>cheie separată pentru sinteza vocală</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>nicio cheie</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Pregătit – cheie din setările IA ale profilului (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Pregătit – cheie separată pentru sinteza vocală.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Nicio cheie API pentru Gemini TTS.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Nicio cheie API pentru Gemini TTS. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>multilingv</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider} nu a răspuns la timp (timp expirat după {seconds} s). Verificați conexiunea la internet și reîncercați.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Conexiunea la Gemini TTS a reușit – modelul „{model}” este disponibil ({source}). Testul nu a generat costuri.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>Scriptul este gol – nu există nimic de citit.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider} a trimis audio într-un format neașteptat. Reîncercați.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider} a trimis audio într-un format neașteptat ({mime}). Reîncercați.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider} nu a răspuns la timp (timp expirat după {minutes, plural, one {# minut} few {# minute} other {# de minute}}). Reîncercați; la segmente foarte lungi, scurtați textul.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider} a trimis un răspuns neașteptat. Reîncercați.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider} nu a trimis date audio. Este posibil ca textul să fi fost blocat de filtrul de conținut sau ca modelul să nu genereze vorbire. Reîncercați, reformulați segmentul sau verificați numele modelului în ⚙️ Setări › Sinteză vocală.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>Cheia API Gemini a fost respinsă (nevalidă sau expirată). Verificați cheia în ⚙️ Setări › Sinteză vocală sau în setările IA – o cheie nouă se obține gratuit în Google AI Studio.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>Cheia API Gemini nu are acces la sinteza vocală (HTTP {status}). Verificați în Google AI Studio dacă cheia este activă și dacă Gemini API este activat pentru proiect.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>Modelul „{model}” nu a fost găsit la Gemini. Verificați numele modelului în ⚙️ Setări › Sinteză vocală (implicit: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Cota pentru Gemini TTS este epuizată sau s-au trimis prea multe cereri (HTTP 429). Nivelul gratuit are limite pe minut și pe zi: așteptați puțin (sau până mâine) și reîncercați ori activați facturarea în Google AI Studio.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>Gemini TTS nu este disponibil în regiunea dvs. pentru această cheie (HTTP 400). Verificați disponibilitatea în Google AI Studio.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Gemini a respins cererea (HTTP 400). Este posibil ca modelul „{model}” să nu genereze vorbire – verificați numele modelului în ⚙️ Setări › Sinteză vocală (implicit: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTS este momentan supraîncărcat sau defect (HTTP {status}). Reîncercați peste câteva minute.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>Calea introdusă, „{path}”, nu funcționează – se utilizează ffmpeg găsit automat.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>ffmpeg {version} găsit: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>Acestui ffmpeg îi lipsește {codecs}. Instalați o versiune completă – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>ffmpeg nu a fost găsit la „{path}” sau nu pornește – și nici în altă parte pe acest computer.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>ffmpeg nu a fost găsit pe acest computer (PATH, folderul WinGet).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>ffmpeg nu a fost găsit pe acest computer (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>Nu s-a putut porni ffmpeg: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpeg s-a oprit cu o eroare (cod {code}). Nu a fost salvat niciun fișier parțial. Verificați spațiul liber pe disc și permisiunile de scriere în folderul de destinație; mesajul tehnic se află în detalii.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>Acestui ffmpeg îi lipsește codificatorul MP3 (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Acest ffmpeg nu poate scrie MP4 cu H.264 și AAC.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>În Linux, exportul MP4 necesită biblioteca fontconfig: „sudo apt install libfontconfig1”, apoi reporniți StudyScope.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Reinstalați StudyScope (fișierul libSkiaSharp lipsește sau este deteriorat).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>Biblioteca grafică pentru imaginile diapozitivelor (SkiaSharp) nu poate fi încărcată: {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharp este dezactivat (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Pregătit – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>Videoclipul nu are diapozitive.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Se desenează imaginile diapozitivelor ({done} din {total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Se codifică videoclipul…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Se codifică videoclipul ({percent}00a0%)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Gata.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Fără sunet: fișierul audio Gemini este neactualizat (textul narat sau diapozitivele au fost modificate). Diapozitivele avansează într-un ritm fix, după durata estimată a vorbirii ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Fără sunet: nu există niciun fișier audio Gemini (vocea de sistem nu poate fi înregistrată). Diapozitivele avansează într-un ritm fix, după durata estimată a vorbirii ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Lipsește fișierul audio actual pentru diapozitivul {number}. Generați din nou fișierul audio.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>Videoclipul nu conține text narat – nu există nimic de combinat.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Format audio neacceptat „{mime}”.</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>Fișierul WAV este comprimat (formatul {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>Datele WAV nu conțin nicio secțiune audio.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Adâncime de biți neacceptată ({bits} biți).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>Părțile audio au formate diferite ({rate} Hz/{channels} canal față de {otherRate} Hz/{otherChannels} canal).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>Lipsește cheia API pentru Tavily. Introduceți-o în Setări › Căutare web.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>Adresa instanței SearXNG nu este validă. Sunt permise doar adrese http și https, de ex. http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>Instanța SearXNG respinge cererile în format JSON (HTTP 403). Formatul JSON trebuie activat în instanță (search › formats: json în settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>Instanța SearXNG nu a trimis JSON. Verificați adresa și dacă formatul JSON este activat în instanță.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Pregătit – cheia se află în inelul de chei blocat și va fi deblocată la generare.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Voce offline (Piper, local, fișier audio)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Pregătit – vocea {voice}, offline și gratuit</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Indisponibil pe acest sistem.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Vocea offline este disponibilă pentru Windows și Linux (64 de biți, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Acest Linux este prea vechi pentru vocea offline (glibc {found}, necesar {required} sau mai nou).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Funcționează pe Ubuntu 22.04, Debian 12, Fedora 35 sau mai noi. Până atunci, puteți utiliza vocea de sistem sau Gemini TTS.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Programul vocii offline nu poate rula pe acest Linux, deoarece o bibliotecă de sistem este prea veche ({requirement}). Vocea offline necesită Ubuntu 22.04, Debian 12, Fedora 35 sau mai noi.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Programului vocii offline îi lipsește o bibliotecă ({library}). Dacă este o bibliotecă de sistem, instalați-o cu managerul de pachete; altfel, eliminați programul din ⚙️ Setări › Sinteză vocală și descărcați-l din nou.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Programul vocii offline nu are permisiunea de a rula. Folderul dvs. principal se află pe o unitate montată cu „noexec”? Altfel, eliminați programul din ⚙️ Setări › Sinteză vocală și descărcați-l din nou.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Programul vocii offline nu se potrivește cu acest sistem. Necesită Linux (x64) cu glibc, de exemplu Ubuntu, Debian sau Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Programul vocii offline a fost oprit de sistem (semnalul {signal}), de exemplu din cauza memoriei insuficiente. Închideți alte programe și reîncercați.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Programul vocii offline nu a răspuns la rularea de probă și nu a fost configurat. Reîncercați.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Lipsește Microsoft Visual C++ Runtime.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Instalați-l din ⚙️ Setări › Sinteză vocală, cu butonul către programul de instalare oficial Microsoft, apoi verificați din nou.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Neconfigurat încă.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Descărcați o singură dată programul și vocea din ⚙️ Setări › Sinteză vocală (gratuit; apoi funcționează fără internet).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Nicio voce offline pentru {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Voci offline sunt disponibile în prezent pentru {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>Vocea pentru {language} nu a fost încă descărcată.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>Vocea offline nu a putut crea fișierul audio (cod de eroare {code}). Verificați în ⚙️ Setări › Sinteză vocală dacă programul și vocea sunt complete și descărcați-le din nou, dacă e cazul.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Programul vocii offline nu a putut fi pornit. Descărcați-l din nou din ⚙️ Setări › Sinteză vocală.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Programul vocii offline necesită Microsoft Visual C++ Runtime. Instalați-l din ⚙️ Setări › Sinteză vocală și reîncercați.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>Vocea offline nu a terminat în {minutes, plural, one {# minut} few {# minute} other {# de minute}} și a fost oprită. Reîncercați; împărțiți scripturile foarte lungi în părți mai mici.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>Vocea offline nu a trimis date audio pentru segmentul {number}. Reîncercați.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>Vocea offline funcționează: {voice}, probă cu {seconds} s de vorbire.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Descărcarea nu a reușit (HTTP {status}). Verificați conexiunea la internet și reîncercați mai târziu.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>Serverul de descărcare nu poate fi accesat. Verificați conexiunea la internet și reîncercați.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Fișierul descărcat „{file}” nu corespunde sumei de control salvate și a fost șters. Reîncercați; dacă se repetă, raportați problema.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Pachetul programului vocii offline nu este valid și nu a fost extras.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Programul vocii offline nu este încă disponibil pentru această versiune StudyScope.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Fișierele vocii offline nu au putut fi salvate: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Această voce nu se află în catalogul StudyScope.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>Actualizare de program disponibilă (cca {size} MB).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>Această versiune StudyScope necesită o versiune mai nouă a programului. Actualizați-l o singură dată în ⚙️ Setări › Sinteză vocală › Voce offline – vocile dvs. se păstrează.</value></data>
+</root>

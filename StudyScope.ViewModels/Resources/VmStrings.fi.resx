@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Chat" xml:space="preserve"><value>Chat ja kysymykset</value></data>
+  <data name="Tab_Cards" xml:space="preserve"><value>Muistikortit</value></data>
+  <data name="Tab_Mindmap" xml:space="preserve"><value>Miellekartta</value></data>
+  <data name="Tab_Presentation" xml:space="preserve"><value>Esitys</value></data>
+  <data name="Tab_Quiz" xml:space="preserve"><value>Tietovisa</value></data>
+  <data name="Tab_Tables" xml:space="preserve"><value>Tietotaulukko</value></data>
+  <data name="Tab_Audio" xml:space="preserve"><value>Ääni</value></data>
+  <data name="Tab_Video" xml:space="preserve"><value>Video</value></data>
+  <data name="Tab_Reports" xml:space="preserve"><value>Raportit</value></data>
+  <data name="Menu_SettingsAi" xml:space="preserve"><value>Tekoälymalli</value></data>
+  <data name="Menu_SettingsSpeech" xml:space="preserve"><value>Ääneenluku</value></data>
+  <data name="Menu_SettingsExport" xml:space="preserve"><value>Vienti</value></data>
+  <data name="Menu_SettingsAppearance" xml:space="preserve"><value>Ulkoasu</value></data>
+  <data name="Menu_About" xml:space="preserve"><value>Tietoja StudyScopesta</value></data>
+  <data name="Menu_Support" xml:space="preserve"><value>Tue StudyScopea ❤</value></data>
+  <data name="Menu_OpenFile" xml:space="preserve"><value>Avaa tiedosto…</value></data>
+  <data name="Menu_NewProfile" xml:space="preserve"><value>Uusi profiili…</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>Asetukset</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Ohje</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Lopeta</value></data>
+  <data name="Layout_ShowSidebarAuto" xml:space="preserve"><value>Näytä sivupalkki (Ctrl+B) – piilotetaan automaattisesti kapeassa ikkunassa</value></data>
+  <data name="Layout_ShowSidebar" xml:space="preserve"><value>Näytä sivupalkki (Ctrl+B)</value></data>
+  <data name="Layout_HideSidebar" xml:space="preserve"><value>Piilota sivupalkki (Ctrl+B)</value></data>
+  <data name="Layout_Badge_Profile" xml:space="preserve"><value>Profiili: {profile}</value></data>
+  <data name="Layout_Badge_NoDocuments" xml:space="preserve"><value>Asiakirjoja ei ole ladattu</value></data>
+  <data name="Layout_Badge_NoneActive" xml:space="preserve"><value>{total, plural, one {Ainoa asiakirja ei ole käytössä} other {Mikään asiakirja ei ole käytössä (yhteensä #)}}</value></data>
+  <data name="Layout_Badge_Active" xml:space="preserve"><value>Käytössä ({active}/{total}):</value></data>
+  <data name="Layout_Badge_More" xml:space="preserve"><value>… ja {count} muuta</value></data>
+  <data name="Layout_Badge_ClickToShow" xml:space="preserve"><value>Näytä napsauttamalla</value></data>
+  <data name="Layout_Badge_WebOn" xml:space="preserve"><value>🌐 Verkkohaku chatissa päällä</value></data>
+  <data name="Docs_LoadingModel" xml:space="preserve"><value>Ladataan mallia…</value></data>
+  <data name="Docs_NoAiConfigured" xml:space="preserve"><value>Tekoälyä ei ole määritetty</value></data>
+  <data name="Docs_ProfileExists" xml:space="preserve"><value>Profiili ”{name}” on jo olemassa. Valitse se yllä olevasta luettelosta tai anna toinen nimi.</value></data>
+  <data name="Appearance_System" xml:space="preserve"><value>Sama kuin järjestelmässä</value></data>
+  <data name="Appearance_System_Hint" xml:space="preserve"><value>Seuraa Windowsin tai Linuxin asetusta, myös kun se muuttuu.</value></data>
+  <data name="Appearance_Light" xml:space="preserve"><value>Vaalea</value></data>
+  <data name="Appearance_Light_Hint" xml:space="preserve"><value>Aina vaalea.</value></data>
+  <data name="Appearance_Dark" xml:space="preserve"><value>Tumma</value></data>
+  <data name="Appearance_Dark_Hint" xml:space="preserve"><value>Aina tumma.</value></data>
+  <data name="Appearance_Saved" xml:space="preserve"><value>Ulkoasu tallennettu.</value></data>
+  <data name="Export_CheckFailed" xml:space="preserve"><value>⚠️ Tarkistus epäonnistui: {error}</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>✓ Tallennettu. {status}</value></data>
+  <data name="Export_SavedNotFound" xml:space="preserve"><value>Tallennettu – mutta ffmpeg-ohjelmaa ei löytynyt.</value></data>
+  <data name="Common_SaveFailed" xml:space="preserve"><value>⚠️ Tallennus epäonnistui: {error}</value></data>
+  <data name="Speech_VoiceFemale" xml:space="preserve"><value>{voice} (nainen)</value></data>
+  <data name="Speech_VoiceMale" xml:space="preserve"><value>{voice} (mies)</value></data>
+  <data name="Speech_KeyFromChat" xml:space="preserve"><value>Käytössä on tämän profiilin tekoälyasetusten Gemini-avain. Erillistä avainta ei tarvita.</value></data>
+  <data name="Speech_NoKey" xml:space="preserve"><value>Ei vielä avainta – Gemini TTS näkyy Ääni-välilehdellä harmaana. Avaimen saa maksutta Google AI Studiosta.</value></data>
+  <data name="Speech_OwnKey" xml:space="preserve"><value>Käytössä on tämä erillinen avain (tallennettu salattuna profiiliin). Chatin tekoäly pysyy ennallaan.</value></data>
+  <data name="Speech_Saved" xml:space="preserve"><value>✓ Ääneenluku tallennettu profiilille {profile}.</value></data>
+  <data name="Speech_TestFailed" xml:space="preserve"><value>⚠️ Yhteystesti epäonnistui: {error}</value></data>
+  <data name="Provider_FakeAi" xml:space="preserve"><value>Testitekoäly (testitila)</value></data>
+  <data name="Provider_Ollama" xml:space="preserve"><value>Ollama (paikallinen)</value></data>
+  <data name="Provider_LmStudio" xml:space="preserve"><value>LM Studio (paikallinen)</value></data>
+  <data name="Provider_OpenAi" xml:space="preserve"><value>OpenAI (GPT-4)</value></data>
+  <data name="Provider_Gemini" xml:space="preserve"><value>Google Gemini</value></data>
+  <data name="Provider_Mistral" xml:space="preserve"><value>Mistral AI</value></data>
+  <data name="Provider_Custom" xml:space="preserve"><value>Mukautettu</value></data>
+  <data name="Provider_Unknown" xml:space="preserve"><value>Tuntematon</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Tarkistetaan yhteyttä…</value></data>
+  <data name="Settings_ConnectFailed" xml:space="preserve"><value>Virhe: yhteys epäonnistui. Tarkista asetukset.</value></data>
+  <data name="Settings_ConnectedSaved" xml:space="preserve"><value>Yhdistetty ja tallennettu.</value></data>
+  <data name="Settings_ConnectFailedDetail" xml:space="preserve"><value>Yhteys epäonnistui: {error}</value></data>
+  <data name="Settings_ModelsFound" xml:space="preserve"><value>{count, plural, one {✓ Yhdistetty. # malli löytyi.} other {✓ Yhdistetty. # mallia löytyi.}}</value></data>
+  <data name="Settings_NoModels" xml:space="preserve"><value>⚠️ Malleja ei löytynyt. Tarkista API-avain tai palvelimen osoite.</value></data>
+  <data name="Common_WarningDetail" xml:space="preserve"><value>⚠️ {message}</value></data>
+  <data name="Common_ErrorDetail" xml:space="preserve"><value>Virhe: {message}</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>Kielimallilta ei saatu vastausta.</value></data>
+  <data name="Chat_Cancelled" xml:space="preserve"><value>Käyttäjä peruutti pyynnön.</value></data>
+  <data name="Chat_RequestFailed" xml:space="preserve"><value>Pyyntö epäonnistui: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Huomautus: vietävää keskusteluhistoriaa ei vielä ole.</value></data>
+  <data name="Chat_LogFilePrefix" xml:space="preserve"><value>ChatLoki</value></data>
+  <data name="Chat_LogSaved" xml:space="preserve"><value>Loki tallennettu:
+{path}</value></data>
+  <data name="Chat_SaveFailed" xml:space="preserve"><value>Tallennus epäonnistui: {error}</value></data>
+  <data name="Chat_Log_Title" xml:space="preserve"><value>STUDYSCOPE CHAT-LOKI</value></data>
+  <data name="Chat_Log_Created" xml:space="preserve"><value>Luotu: {date}</value></data>
+  <data name="Chat_Log_Messages" xml:space="preserve"><value>Viestejä: {count}</value></data>
+  <data name="Chat_Log_User" xml:space="preserve"><value>KÄYTTÄJÄ</value></data>
+  <data name="Chat_Log_Assistant" xml:space="preserve"><value>AVUSTAJA (TEKOÄLY)</value></data>
+  <data name="Chat_Log_System" xml:space="preserve"><value>JÄRJESTELMÄ</value></data>
+  <data name="Chat_Log_Liked" xml:space="preserve"><value>👍 Hyödyllinen / hyvä</value></data>
+  <data name="Chat_Log_Disliked" xml:space="preserve"><value>👎 Ei hyödyllinen / kaipaa parannusta</value></data>
+  <data name="Chat_Log_Unrated" xml:space="preserve"><value>— Ei arvioitu</value></data>
+  <data name="Chat_Log_Rating" xml:space="preserve"><value>[Arvio: {rating}]</value></data>
+  <data name="Chat_Log_Sources" xml:space="preserve"><value>Lähteet:</value></data>
+  <data name="Chat_Web_SkippedMindmap" xml:space="preserve"><value>Ilman verkkohakua, koska kysymys tulee miellekartasta. Jos haluat hakea verkosta, kirjoita kysymys itse.</value></data>
+  <data name="Chat_Web_NoResults" xml:space="preserve"><value>Ei verkkohakutuloksia – vastaus perustuu vain aineistoosi.</value></data>
+  <data name="Chat_Web_Unavailable" xml:space="preserve"><value>Verkkohaku ei käytettävissä: {error} Vastaus perustuu vain aineistoosi.</value></data>
+  <data name="Speech_PrivacyHint" xml:space="preserve"><value>Tietosuoja: Gemini TTS -palvelua käytettäessä käsikirjoituksen teksti lähetetään Googlelle. Maksuttomalla tasolla Google voi käyttää syötteitä palvelujensa parantamiseen.</value></data>
+  <data name="Common_Regenerate" xml:space="preserve"><value>Luo uudelleen</value></data>
+  <data name="GenStatus_TipFewerDocuments" xml:space="preserve"><value>Valitse kerralla vähemmän asiakirjoja, jotta vastaus on lyhyempi.</value></data>
+  <data name="GenStatus_TipOtherModel" xml:space="preserve"><value>Valitse asetuksista suurempi tai toinen malli. Pienet paikalliset mallit katkaisevat pitkät vastaukset usein kesken.</value></data>
+  <data name="GenStatus_TipCheckSettings" xml:space="preserve"><value>Tarkista asetuksista yhteys, malli ja tarvittaessa API-avain (”Tallenna ja yhdistä”).</value></data>
+  <data name="GenStatus_TipRetry" xml:space="preserve"><value>Valitse ”{button}” uudelleen – tekoäly vastaa joka kerta hieman eri tavalla.</value></data>
+  <data name="GenStatus_NoContent" xml:space="preserve"><value>⚠️ Valituista asiakirjoista ei voitu lukea tekstiä.</value></data>
+  <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>Tarkista, että tiedostot ovat yhä olemassa ja sisältävät tekstiä (skannatut PDF-tiedostot ilman tekstintunnistusta sisältävät vain kuvia).</value></data>
+  <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ Tekoäly ei palauttanut vastausta.</value></data>
+  <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>Paikalliset mallit: onko Ollama tai LM Studio käynnissä ja malli ladattu?</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ Tekoälypalvelu ilmoitti virheestä, joten {subject, select, mindmap {miellekarttaa} presentation {esitystä} topicList {aiheluetteloa} quiz {tietovisaa} audioScript {äänikäsikirjoitusta} dataTable {tietotaulukkoa} newRows {uusia rivejä} report {raporttia} videoScript {videokäsikirjoitusta} other {tulosta}} ei voitu luoda.</value></data>
+  <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>Palvelun viesti: ”{message}”</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ Tekoäly vastasi tavallisella tekstillä {subject, select, mindmap {miellekartan} presentation {esityksen} topicList {aiheluettelon} quiz {tietovisan} audioScript {äänikäsikirjoituksen} dataTable {tietotaulukon} newRows {uusien rivien} report {raportin} videoScript {videokäsikirjoituksen} other {odotetun tuloksen}} sijaan.</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ Tekoäly ei löytänyt asiakirjoista aiheita {subject, select, mindmap {miellekarttaa} presentation {esitystä} topicList {aiheluetteloa} quiz {tietovisaa} audioScript {äänikäsikirjoitusta} dataTable {tietotaulukkoa} newRows {uusia rivejä} report {raporttia} videoScript {videokäsikirjoitusta} other {tulosta}} varten.</value></data>
+  <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>Käytä asiakirjoja, joissa on enemmän leipätekstiä.</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ Tekoälyn vastaus oli puutteellinen tai virheellinen, joten {subject, select, mindmap {miellekarttaa} presentation {esitystä} topicList {aiheluetteloa} quiz {tietovisaa} audioScript {äänikäsikirjoitusta} dataTable {tietotaulukkoa} newRows {uusia rivejä} report {raporttia} videoScript {videokäsikirjoitusta} other {tulosta}} ei voitu luoda.</value></data>
+  <data name="Mindmap_Create" xml:space="preserve"><value>Luo miellekartta</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ Miellekartta luotu ({count, plural, one {# aihe} other {# aihetta}}). Näet lisätietoja napsauttamalla aihetta.</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ Miellekartta luotu ({count, plural, one {# aihe} other {# aihetta}}). Tekoälyn vastaus oli kuitenkin puutteellinen tai virheellinen, joten joitakin aiheita voi puuttua.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>Saat täydellisen miellekartan valitsemalla ”{button}” – tekoäly vastaa joka kerta hieman eri tavalla.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>Vain hyvin laajoille aineistoille: valitse vähemmän asiakirjoja, jotta vastaus on lyhyempi.</value></data>
+  <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ Valitse vasemmalta vähintään yksi asiakirja, jotta voit luoda miellekartan.</value></data>
+  <data name="Mindmap_Cancelled" xml:space="preserve"><value>Miellekartan luonti peruutettiin.</value></data>
+  <data name="Mindmap_Error" xml:space="preserve"><value>⚠️ Miellekartan luonti epäonnistui: {error}</value></data>
+  <data name="Mindmap_Deleted" xml:space="preserve"><value>✓ Tämän profiilin miellekartta poistettiin.</value></data>
+  <data name="Mindmap_SourceInfo" xml:space="preserve"><value>Luotu {date}</value></data>
+  <data name="Mindmap_SourceInfoWithSources" xml:space="preserve"><value>Luotu {date}, lähteet: {sources}</value></data>
+  <data name="Mindmap_Zoom" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Mindmap_QuestionOverview" xml:space="preserve"><value>Anna minulle yleiskatsaus aiheesta ”{topic}” aineistoni perusteella.</value></data>
+  <data name="Mindmap_QuestionInContext" xml:space="preserve"><value>Selitä ”{topic}” aiheen ”{parent}” yhteydessä aineistoni perusteella.</value></data>
+  <data name="Presentation_GenerateAi" xml:space="preserve"><value>Luo tekoälyllä</value></data>
+  <data name="Presentation_Present" xml:space="preserve"><value>▶ Esitä</value></data>
+  <data name="Presentation_DefaultFileName" xml:space="preserve"><value>Esitys</value></data>
+  <data name="Presentation_SourceInfo" xml:space="preserve"><value>{count, plural, one {# dia} other {# diaa}}, luotu {date} {origin, select, mindmap {miellekartasta} other {tekoälyllä}}</value></data>
+  <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, one {# dia} other {# diaa}}, luotu {date} {origin, select, mindmap {miellekartasta} other {tekoälyllä}} – lähteet: {sources}</value></data>
+  <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ Valitse vasemmalta vähintään yksi asiakirja, jotta voit luoda esityksen.</value></data>
+  <data name="Presentation_Cancelled" xml:space="preserve"><value>Esityksen luonti peruutettiin.</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ Esitys luotu ({count, plural, one {# dia} other {# diaa}}). Aloita esitystila valitsemalla ”{button}”.</value></data>
+  <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ Esitys luotu ({count, plural, one {# dia} other {# diaa}}). Tekoälyn vastaus oli kuitenkin puutteellinen tai virheellinen, joten joitakin dioja voi puuttua.</value></data>
+  <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>Saat täydellisen esityksen luomalla sen uudelleen tai valitsemalla vähemmän dioja tai asiakirjoja.</value></data>
+  <data name="Presentation_Error" xml:space="preserve"><value>⚠️ Esityksen luonti epäonnistui: {error}</value></data>
+  <data name="Presentation_NoMindmap" xml:space="preserve"><value>⚠️ Tälle profiilille ei ole vielä miellekarttaa.</value></data>
+  <data name="Presentation_NoMindmap_TipCreate" xml:space="preserve"><value>Luo ensin miellekartta välilehdellä ”🧠 {tab}”.</value></data>
+  <data name="Presentation_NoMindmap_TipAi" xml:space="preserve"><value>Tai luo esitys suoraan asiakirjoista valitsemalla ”✨ {button}”.</value></data>
+  <data name="Presentation_FromMindmapDone" xml:space="preserve"><value>✓ Esitys luotu miellekartasta ({count, plural, one {# dia} other {# diaa}}).</value></data>
+  <data name="Presentation_Deleted" xml:space="preserve"><value>✓ Tämän profiilin esitys poistettiin.</value></data>
+  <data name="Presentation_PptxExported" xml:space="preserve"><value>✓ Viety PowerPoint-muotoon: {file}</value></data>
+  <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ PowerPoint-vienti epäonnistui: {error}</value></data>
+  <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>Onko tiedosto yhä auki PowerPointissa? Sulje se ja vie uudelleen.</value></data>
+  <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ Uusi aihe</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ Ehdota aiheita</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>▶ Aloita tietovisa</value></data>
+  <data name="Quiz_FormNameMissing" xml:space="preserve"><value>Anna aiheelle nimi.</value></data>
+  <data name="Quiz_FormNameExists" xml:space="preserve"><value>Aihe ”{name}” on jo olemassa.</value></data>
+  <data name="Quiz_FormNoDocuments" xml:space="preserve"><value>Valitse vähintään yksi asiakirja, josta kysymykset laaditaan.</value></data>
+  <data name="Quiz_TopicSaved" xml:space="preserve"><value>✓ Aihe ”{name}” tallennettu.</value></data>
+  <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ Aihe ”{name}” luotu. Kysymykset luodaan ensimmäistä tietovisaa varten.</value></data>
+  <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ Aihe ”{name}” poistettu.</value></data>
+  <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ Aiheen ”{name}” kysymykset hylättiin. Seuraavaa tietovisaa varten luodaan uudet.</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ Valitse vasemmalta vähintään yksi asiakirja, jotta tekoäly voi ehdottaa aiheita.</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 Tekoäly lukee asiakirjoja ja etsii aiheita…</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>Aiheiden haku peruutettiin.</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>Tekoäly löysi vain aiheita, jotka ovat jo olemassa.</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ Aiheiden haku epäonnistui: {error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ {count, plural, one {# aihe lisätty ja valittu} other {# aihetta lisätty ja valittu}} seuraavaan tietovisaan.</value></data>
+  <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ Valitse tietovisaan vähintään yksi aihe.</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>Luo aihe valitsemalla ”{newTopic}” tai anna tekoälyn luoda aiheita valitsemalla ”{suggest}”.</value></data>
+  <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ Valitse vähintään yksi kysymystyyppi.</value></data>
+  <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ Tekoäly luo kysymyksiä aiheesta ”{topic}”… ({done}/{total} uutta kysymystä)</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ Valituille aiheille ja kysymystyypeille ei ole kysymyksiä.</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>Valitse lisää kysymystyyppejä tai aiheita.</value></data>
+  <data name="Quiz_Partial" xml:space="preserve"><value>Vain {count}/{requested} kysymystä voitiin luoda – tietovisa alkaa niillä.</value></data>
+  <data name="Quiz_Partial_Tip" xml:space="preserve"><value>Saat lisää kysymyksiä lisäämällä aiheeseen asiakirjoja tai valitsemalla suuremman mallin.</value></data>
+  <data name="Quiz_RunningNote" xml:space="preserve"><value>Tietovisa on käynnissä. Huomautus:</value></data>
+  <data name="Quiz_RepairedNote" xml:space="preserve"><value>Jokin tekoälyn vastaus oli puutteellinen tai virheellinen; vain täydelliset kysymykset otettiin mukaan.</value></data>
+  <data name="Quiz_GenerateCancelled" xml:space="preserve"><value>Kysymysten luonti peruutettiin. Jo luodut kysymykset säilyvät kysymyspankissa.</value></data>
+  <data name="Quiz_StartError" xml:space="preserve"><value>⚠️ Tietovisan aloitus epäonnistui: {error}</value></data>
+  <data name="Quiz_MissingDocuments" xml:space="preserve"><value>Ei löytynyt (siirretty tai poistettu?): {files}. Muokkaa aiheen asiakirjoja painikkeella ✏️.</value></data>
+  <data name="Quiz_NoWrongQuestions" xml:space="preserve"><value>Väärin vastattuja kysymyksiä ei ole kerrattavaksi.</value></data>
+  <data name="Quiz_HistoryCleared" xml:space="preserve"><value>✓ Historia poistettiin.</value></data>
+  <data name="Quiz_Verdict_Excellent" xml:space="preserve"><value>Erinomaista! 🎉</value></data>
+  <data name="Quiz_Verdict_VeryGood" xml:space="preserve"><value>Hienosti tehty! 👍</value></data>
+  <data name="Quiz_Verdict_Good" xml:space="preserve"><value>Hyvä – pienellä kertauksella asia jää pian mieleen. 💪</value></data>
+  <data name="Quiz_Verdict_KeepGoing" xml:space="preserve"><value>Parannettavaa vielä on – kertaa väärin menneet kysymykset. 📚</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>Käsitteet ja määritelmät</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>Vertailu</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>Aikajana</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>Henkilöt ja ansiot</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>Kaavat ja tunnusluvut</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>Omat ohjeet</value></data>
+  <data name="DtTemplate_Terms_Desc" xml:space="preserve"><value>Termit lyhyen määritelmän ja esimerkin kera.</value></data>
+  <data name="DtTemplate_Comparison_Desc" xml:space="preserve"><value>Teoriat, menetelmät tai mallit ominaisuuksineen rinnakkain.</value></data>
+  <data name="DtTemplate_Timeline_Desc" xml:space="preserve"><value>Tapahtumat päivämäärineen ja merkityksineen aikajärjestyksessä.</value></data>
+  <data name="DtTemplate_People_Desc" xml:space="preserve"><value>Henkilöt ansioineen, teoksineen ja aikakausineen.</value></data>
+  <data name="DtTemplate_Formulas_Desc" xml:space="preserve"><value>Kaavat, tunnusluvut ja suureet merkityksineen ja yksiköineen.</value></data>
+  <data name="DtTemplate_Custom_Desc" xml:space="preserve"><value>Kuvaat itse, mitä taulukon pitää sisältää – halutessasi myös sarakkeet.</value></data>
+  <data name="DtTemplate_Terms_Columns" xml:space="preserve"><value>Käsite, määritelmä, esimerkki</value></data>
+  <data name="DtTemplate_Comparison_Columns" xml:space="preserve"><value>Kohde, perusajatus, ominaisuudet, edut, haitat</value></data>
+  <data name="DtTemplate_Timeline_Columns" xml:space="preserve"><value>Päivämäärä, tapahtuma, merkitys</value></data>
+  <data name="DtTemplate_People_Columns" xml:space="preserve"><value>Henkilö, elinvuodet, ansio, teos / tunnettu</value></data>
+  <data name="DtTemplate_Formulas_Columns" xml:space="preserve"><value>Nimi, kaava / arvo, merkitys, yksikkö</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>Opiskeluopas</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>Yhteenveto / tiivistelmä</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>Sanasto</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>UKK</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>Omat ohjeet</value></data>
+  <data name="ReportTemplate_StudyGuide_Desc" xml:space="preserve"><value>Kokoaa keskeiset asiat käsitteineen, muistettavineen ja kertauskysymyksineen – sopii opiskeluun.</value></data>
+  <data name="ReportTemplate_Briefing_Desc" xml:space="preserve"><value>Pääkohdat tiiviisti nopeaa yleiskuvaa varten, johtopäätöksineen.</value></data>
+  <data name="ReportTemplate_Glossary_Desc" xml:space="preserve"><value>Tärkeät termit selkeästi selitettyinä, aiheittain ryhmiteltyinä.</value></data>
+  <data name="ReportTemplate_Faq_Desc" xml:space="preserve"><value>Usein kysyttyjä kysymyksiä aiheesta ja perusteelliset vastaukset.</value></data>
+  <data name="ReportTemplate_Custom_Desc" xml:space="preserve"><value>Kuvaat itse, mitä raportin pitää sisältää.</value></data>
+  <data name="DataTable_Generate" xml:space="preserve"><value>✨ Luo taulukko</value></data>
+  <data name="DataTable_AddMoreRows" xml:space="preserve"><value>✨ Lisää rivejä</value></data>
+  <data name="DataTable_RowLimitHint" xml:space="preserve"><value>Taulukossa on enimmäismäärä eli {max} riviä. Poista rivejä tai luo uusi taulukko (esim. aiheella rajattuna).</value></data>
+  <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ Valitse vasemmalta vähintään yksi asiakirja – taulukko luodaan siitä.</value></data>
+  <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ Kuvaa vaihtoehtoa ”{custom}” varten, mitä taulukon pitää sisältää, tai anna haluamasi sarakkeet.</value></data>
+  <data name="DataTable_Cancelled" xml:space="preserve"><value>Taulukon luonti peruutettiin.</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>Kirjoita, mitä verkosta haetaan – tai poista valinta ”Hae myös verkosta”.</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>Hakupalvelu on vaihtunut. Valitse ”Hae myös verkosta” uudelleen ja vahvista ilmoitus.</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>Verkkohaku ei käytettävissä: {error} Käytettiin vain asiakirjojasi.</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>Verkkohaku ei löytänyt tuloksia. Käytettiin vain asiakirjojasi.</value></data>
+  <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, =0 {Mikään rivi ei perustu verkkoon.} one {# rivi perustuu verkkoon.} other {# riviä perustuu verkkoon.}}</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>Vain tämä hakuteksti lähetetään palveluun {provider} – ei otteita, tiedostonimiä eikä otsikoita.</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>Vain tämä hakuteksti lähetetään Tavilyyn – ei otteita, tiedostonimiä eikä otsikoita. Maksaa 1 krediitin raporttia kohden.</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, =0 {Tekoäly ei käyttänyt verkosta saatuja tietoja.} one {# verkkolähde lainattu.} other {# verkkolähdettä lainattu.}}</value></data>
+  <data name="DataTable_WebHintTavily" xml:space="preserve"><value>Vain tämä hakuteksti lähetetään Tavilyyn – ei otteita, tiedostonimiä eikä otsikoita. Maksaa 1 krediitin jokaiselta luonti- tai lisäyskerralta.</value></data>
+  <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ Taulukko luotu ({count, plural, one {# rivi} other {# riviä}}). Tekoälyn vastaus oli kuitenkin puutteellinen, joten joitakin rivejä voi puuttua.</value></data>
+  <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>Voit täydentää taulukkoa valitsemalla ”{button}”.</value></data>
+  <data name="DataTable_TipTopicShorter" xml:space="preserve"><value>Hyvin laajoille aineistoille: anna aihe, jotta vastaus on lyhyempi.</value></data>
+  <data name="DataTable_Created" xml:space="preserve"><value>✓ Taulukko ”{title}” luotu ({rows, plural, one {# rivi} other {# riviä}}, {columns, plural, one {# sarake} other {# saraketta}}).</value></data>
+  <data name="DataTable_GenerateFailed" xml:space="preserve"><value>⚠️ Taulukon luonti epäonnistui: {error}</value></data>
+  <data name="DataTable_SourcesMissing" xml:space="preserve"><value>⚠️ Taulukon lähdeasiakirjoja ei enää ole. Valitse asiakirjoja vasemmalta.</value></data>
+  <data name="DataTable_AppendCancelled" xml:space="preserve"><value>Rivien lisääminen peruutettiin.</value></data>
+  <data name="DataTable_OnlyDuplicates" xml:space="preserve"><value>Tekoäly palautti vain rivejä, jotka ovat jo taulukossa ({count}). Taulukko pysyy ennallaan.</value></data>
+  <data name="DataTable_NoNewRows" xml:space="preserve"><value>Tekoäly ei löytänyt uusia rivejä. Taulukko pysyy ennallaan.</value></data>
+  <data name="DataTable_TipRetryOtherExcerpt" xml:space="preserve"><value>Yritä uudelleen – jokainen kierros lukee asiakirjoista eri otteen.</value></data>
+  <data name="DataTable_TipMoreDocuments" xml:space="preserve"><value>Valitse lisää asiakirjoja tai luo uusi taulukko toisella aiheella.</value></data>
+  <data name="DataTable_RowsAdded" xml:space="preserve"><value>✓ {count, plural, one {# uusi rivi lisätty} other {# uutta riviä lisätty}}.</value></data>
+  <data name="DataTable_RowsAddedWithDuplicates" xml:space="preserve"><value>✓ {count, plural, one {# uusi rivi lisätty} other {# uutta riviä lisätty}} ({duplicates, plural, one {# kaksoiskappale ohitettu} other {# kaksoiskappaletta ohitettu}}).</value></data>
+  <data name="DataTable_AppendFailed" xml:space="preserve"><value>⚠️ Rivien lisääminen taulukkoon epäonnistui: {error}</value></data>
+  <data name="DataTable_Deleted" xml:space="preserve"><value>✓ Taulukko ”{title}” poistettu.</value></data>
+  <data name="DataTable_ColumnNameEmpty" xml:space="preserve"><value>Anna sarakkeen nimi.</value></data>
+  <data name="DataTable_ColumnNameTooLong" xml:space="preserve"><value>Sarakkeen nimi on liian pitkä (enintään {max} merkkiä).</value></data>
+  <data name="DataTable_ColumnNameReserved" xml:space="preserve"><value>”{name}” on varattu lähdesarakkeelle.</value></data>
+  <data name="DataTable_ColumnNameExists" xml:space="preserve"><value>Sarake ”{name}” on jo olemassa.</value></data>
+  <data name="DataTable_MaxColumns" xml:space="preserve"><value>⚠️ Taulukossa voi olla enintään {max} saraketta.</value></data>
+  <data name="DataTable_LastColumn" xml:space="preserve"><value>⚠️ Viimeistä saraketta ei voi poistaa.</value></data>
+  <data name="DataTable_FormatCsv" xml:space="preserve"><value>CSV Exceliä varten (*.csv)</value></data>
+  <data name="DataTable_FormatExcel" xml:space="preserve"><value>Excel-työkirja (*.xlsx)</value></data>
+  <data name="DataTable_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="DataTable_Exported" xml:space="preserve"><value>✓ Viety ({format}): {file} – {rows, plural, one {# rivi} other {# riviä}}</value></data>
+  <data name="DataTable_ExportedFiltered" xml:space="preserve"><value>✓ Viety ({format}): {file} – {rows}/{total, plural, one {# rivi} other {# riviä}} (suodatettu)</value></data>
+  <data name="DataTable_ExportFailed" xml:space="preserve"><value>⚠️ Vienti epäonnistui: {error}</value></data>
+  <data name="DataTable_TipFileOpenExcel" xml:space="preserve"><value>Onko tiedosto yhä auki toisessa ohjelmassa (esim. Excelissä)? Sulje se ja vie uudelleen.</value></data>
+  <data name="Report_Generate" xml:space="preserve"><value>✨ Luo raportti</value></data>
+  <data name="Report_SelectDocument" xml:space="preserve"><value>⚠️ Valitse vasemmalta vähintään yksi asiakirja – raportti luodaan siitä.</value></data>
+  <data name="Report_CustomMissing" xml:space="preserve"><value>⚠️ Kuvaa vaihtoehtoa ”{custom}” varten, mitä raportin pitää sisältää.</value></data>
+  <data name="Report_Cancelled" xml:space="preserve"><value>Raportin luonti peruutettiin.</value></data>
+  <data name="Report_CreatedRepaired" xml:space="preserve"><value>✓ Raportti luotu. Tekoälyn vastaus oli kuitenkin puutteellinen tai virheellinen, joten joitakin osioita voi puuttua.</value></data>
+  <data name="Report_TipRegenerate" xml:space="preserve"><value>Luo uudelleen – tekoäly vastaa joka kerta hieman eri tavalla.</value></data>
+  <data name="Report_TipFewerDocuments" xml:space="preserve"><value>Vain hyvin laajoille aineistoille: valitse vähemmän asiakirjoja, jotta vastaus on lyhyempi.</value></data>
+  <data name="Report_Created" xml:space="preserve"><value>✓ Raportti ”{title}” luotu ({sections, plural, one {# osio} other {# osiota}}).</value></data>
+  <data name="Report_GenerateFailed" xml:space="preserve"><value>⚠️ Raportin luonti epäonnistui: {error}</value></data>
+  <data name="Report_Deleted" xml:space="preserve"><value>✓ Raportti ”{title}” poistettu.</value></data>
+  <data name="Report_VideoCount" xml:space="preserve"><value>{count, plural, one {# video} other {# videota}}</value></data>
+  <data name="Report_AudioNone" xml:space="preserve"><value>ilman ääntä (kiinteä tahti)</value></data>
+  <data name="Report_AudioAll" xml:space="preserve"><value>äänen kanssa ({format})</value></data>
+  <data name="Report_AudioMixed" xml:space="preserve"><value>{withAudio} äänen kanssa ({format}), {silent} ilman ääntä (kiinteä tahti)</value></data>
+  <data name="Report_PlayersEstimate" xml:space="preserve"><value>HTML-tiedosto {size} · {videos} {audio}</value></data>
+  <data name="Report_FormatWord" xml:space="preserve"><value>Word-asiakirja (*.docx)</value></data>
+  <data name="Report_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Report_FormatText" xml:space="preserve"><value>Tekstitiedosto (*.txt)</value></data>
+  <data name="Report_FormatHtml" xml:space="preserve"><value>Vuorovaikutteinen verkkosivu (*.html)</value></data>
+  <data name="Report_Exported" xml:space="preserve"><value>✓ Viety ({format}): {file}</value></data>
+  <data name="Report_ExportFailed" xml:space="preserve"><value>⚠️ Vienti epäonnistui: {error}</value></data>
+  <data name="Report_TipFileOpen" xml:space="preserve"><value>Onko tiedosto yhä auki toisessa ohjelmassa? Sulje se ja vie uudelleen.</value></data>
+  <data name="Media_GeminiEstimate" xml:space="preserve"><value>{minutes} ääntä · n. {size} Mt (WAV) · arviolta {usd} USD maksullisessa käytössä. Google AI Studion maksuttomalla tasolla ei synny kustannuksia (päivärajat).</value></data>
+  <data name="Media_SettingSaveFailed" xml:space="preserve"><value>⚠️ Ääneenluvun asetusta ei voitu tallentaa: {error}</value></data>
+  <data name="Media_Busy" xml:space="preserve"><value>Odota, kunnes käynnissä oleva luonti on valmis.</value></data>
+  <data name="Media_BusyOperation" xml:space="preserve"><value>Odota, kunnes käynnissä oleva toiminto on valmis.</value></data>
+  <data name="Media_SpeechUnavailable" xml:space="preserve"><value>Valittu ääneenluku ei ole käytettävissä.</value></data>
+  <data name="Media_PlayerUnavailable" xml:space="preserve"><value>Äänisoitin ei ole käytettävissä tässä ympäristössä.</value></data>
+  <data name="Media_PlayerLoading" xml:space="preserve"><value>Äänisoitinta ladataan vielä…</value></data>
+  <data name="Media_FilePlaybackFailed" xml:space="preserve"><value>⚠️ Äänitiedoston toisto epäonnistui: {error}</value></data>
+  <data name="Media_FfmpegSearching" xml:space="preserve"><value>Etsitään ffmpeg-ohjelmaa…</value></data>
+  <data name="Media_Mp3Unavailable" xml:space="preserve"><value>MP3-vienti ei ole käytettävissä tässä ympäristössä.</value></data>
+  <data name="Media_FfmpegCheckFailed" xml:space="preserve"><value>ffmpeg-ohjelmaa ei voitu tarkistaa: {error}</value></data>
+  <data name="Media_NoHalfFile" xml:space="preserve"><value>Keskeneräistä tiedostoa ei tallennettu.</value></data>
+  <data name="Media_FileOpenTip" xml:space="preserve"><value>Onko tiedosto yhä auki toisessa ohjelmassa? Sulje se ja vie uudelleen.</value></data>
+  <data name="Media_ExportFailed" xml:space="preserve"><value>⚠️ Vienti epäonnistui: {error}</value></data>
+  <data name="Media_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Media_FormatText" xml:space="preserve"><value>Tekstitiedosto (*.txt)</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>Yhteenveto</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>Podcast-keskustelu</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>Lyhyt katsaus</value></data>
+  <data name="AudioFormat_Summary_Desc" xml:space="preserve"><value>Lukija tiivistää aineiston selkeästi ja yhtenäisesti.</value></data>
+  <data name="AudioFormat_Podcast_Desc" xml:space="preserve"><value>Kaksi ääntä: juontaja kysyy, asiantuntija selittää – rennosti keskustellen.</value></data>
+  <data name="AudioFormat_Briefing_Desc" xml:space="preserve"><value>Olennainen tiiviisti: pääkohdat ja muistettavat, sopii kertaukseen.</value></data>
+  <data name="AudioLength_Short" xml:space="preserve"><value>lyhyt (n. 3 min)</value></data>
+  <data name="AudioLength_Medium" xml:space="preserve"><value>keskipitkä (n. 8 min)</value></data>
+  <data name="AudioLength_Long" xml:space="preserve"><value>pitkä (n. 15 min)</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>Lukija</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>Juontaja</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>Asiantuntija</value></data>
+  <data name="SpeechProvider_System" xml:space="preserve"><value>Järjestelmän ääni (maksuton, offline)</value></data>
+  <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (pilvi, äänitiedosto)</value></data>
+  <data name="Speech_LocalAiHint" xml:space="preserve"><value>Paikallinen tekoälysi kirjoittaa käsikirjoituksen. Ääneenlukuun voit käyttää järjestelmän ääntä (offline) tai Gemini TTS -palvelua (äänitiedosto, podcast kahdella äänellä).</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>Järjestelmän äänellä ei voi viedä tiedostoja – se vain lukee suoraan ääneen. Jos haluat äänitiedoston (WAV), valitse Gemini TTS.</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>Järjestelmän äänellä ei voi viedä tiedostoja – se vain lukee suoraan ääneen. Jos haluat äänitiedoston (WAV), valitse offline-ääni tai Gemini TTS.</value></data>
+  <data name="Speech_NotIncluded" xml:space="preserve"><value>Tämä ääneenluku ei sisälly tähän versioon.</value></data>
+  <data name="Speech_CheckFailed" xml:space="preserve"><value>Tarkistus epäonnistui: {error}</value></data>
+  <data name="Speech_Checking" xml:space="preserve"><value>Ääneenlukua tarkistetaan vielä…</value></data>
+  <data name="Audio_GenerateScript" xml:space="preserve"><value>✨ Luo käsikirjoitus</value></data>
+  <data name="Audio_GenerateFile" xml:space="preserve"><value>🎙️ Luo äänitiedosto</value></data>
+  <data name="Audio_NoScript" xml:space="preserve"><value>Luo tai valitse ensin käsikirjoitus.</value></data>
+  <data name="Audio_NoLivePlayback" xml:space="preserve"><value>{provider} ei lue suoraan ääneen – luo ensin äänitiedosto (”{button}”) tai valitse järjestelmän ääni.</value></data>
+  <data name="Audio_SegmentCount" xml:space="preserve"><value>{count, plural, one {# osio} other {# osiota}}</value></data>
+  <data name="Audio_SegmentPosition" xml:space="preserve"><value>Osio {number}/{total}</value></data>
+  <data name="Audio_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {segments} · äänitiedosto</value></data>
+  <data name="Audio_ProgressLive" xml:space="preserve"><value>{segments} · {minutes}</value></data>
+  <data name="Audio_ProgressLiveRemaining" xml:space="preserve"><value>{segments} · jäljellä {minutes}</value></data>
+  <data name="Audio_FilePreparing" xml:space="preserve"><value>Valmistellaan äänitiedostoa…</value></data>
+  <data name="Audio_FilePart" xml:space="preserve"><value>Luodaan osaa {number}/{total}…</value></data>
+  <data name="Audio_FileSaving" xml:space="preserve"><value>Tallennetaan äänitiedostoa…</value></data>
+  <data name="Audio_FileCreated" xml:space="preserve"><value>✓ Äänitiedosto luotu ({duration} min, {size} Mt). Toista painamalla ▶ tai vie WAV-muodossa.</value></data>
+  <data name="Audio_FileCancelled" xml:space="preserve"><value>Äänitiedoston luonti peruutettiin. Tiedostoa ei tallennettu; aiempi äänitiedosto säilyy ennallaan.</value></data>
+  <data name="Audio_FileUnchangedTip" xml:space="preserve"><value>Keskeneräistä tiedostoa ei tallennettu; aiempi äänitiedosto säilyy ennallaan.</value></data>
+  <data name="Audio_FileFailed" xml:space="preserve"><value>⚠️ Äänitiedoston luonti epäonnistui: {error}</value></data>
+  <data name="Audio_FileDeleteFailed" xml:space="preserve"><value>⚠️ Äänitiedostoa ei voitu poistaa (yhä käytössä). Yritä myöhemmin uudelleen.</value></data>
+  <data name="Audio_FileDeleted" xml:space="preserve"><value>✓ Äänitiedosto poistettu. Käsikirjoitus säilyy.</value></data>
+  <data name="Audio_FileExported" xml:space="preserve"><value>✓ Äänitiedosto viety: {file}</value></data>
+  <data name="Audio_FileExportFailed" xml:space="preserve"><value>⚠️ Äänitiedoston vienti epäonnistui: {error}</value></data>
+  <data name="Audio_SelectDocument" xml:space="preserve"><value>⚠️ Valitse vasemmalta vähintään yksi asiakirja – äänikooste luodaan siitä.</value></data>
+  <data name="Audio_ScriptCancelled" xml:space="preserve"><value>Käsikirjoituksen luonti peruutettiin.</value></data>
+  <data name="Audio_ScriptInfo" xml:space="preserve"><value>{segments}, {minutes}</value></data>
+  <data name="Audio_ScriptCreatedRepaired" xml:space="preserve"><value>✓ Käsikirjoitus luotu ({info}). Tekoälyn vastaus oli kuitenkin puutteellinen – loppu voi puuttua.</value></data>
+  <data name="Audio_TipEditScript" xml:space="preserve"><value>Voit muokata ja täydentää käsikirjoitusta suoraan.</value></data>
+  <data name="Audio_TipShorter" xml:space="preserve"><value>Saat täydellisiä vastauksia valitsemalla lyhyemmän pituuden tai antamalla painopisteen.</value></data>
+  <data name="Audio_ScriptCreatedPlain" xml:space="preserve"><value>✓ Käsikirjoitus luotu ({info}). Tekoäly palautti tavallista tekstiä; se jaettiin osioihin.</value></data>
+  <data name="Audio_TipCheckSpeakers" xml:space="preserve"><value>Tarkista puhujat ja osiot ja muokkaa niitä tarvittaessa.</value></data>
+  <data name="Audio_ScriptCreated" xml:space="preserve"><value>✓ Käsikirjoitus ”{title}” luotu ({info}).</value></data>
+  <data name="Audio_ScriptFailed" xml:space="preserve"><value>⚠️ Käsikirjoituksen luonti epäonnistui: {error}</value></data>
+  <data name="Audio_Deleted" xml:space="preserve"><value>✓ Jakso ”{title}” poistettu.</value></data>
+  <data name="Audio_NewSegmentText" xml:space="preserve"><value>Uusi osio.</value></data>
+  <data name="Audio_SaveFailed" xml:space="preserve"><value>⚠️ Tallennus epäonnistui: {error}</value></data>
+  <data name="Audio_ScriptExported" xml:space="preserve"><value>✓ Käsikirjoitus viety ({format}): {file}</value></data>
+  <data name="Audio_Mp3NeedsFile" xml:space="preserve"><value>Luo ensin äänitiedosto (Gemini TTS).</value></data>
+  <data name="Audio_Mp3Estimate" xml:space="preserve"><value>n. {size} Mt (MP3, {kbps} kbit/s mono)</value></data>
+  <data name="Audio_Mp3Exported" xml:space="preserve"><value>✓ MP3 viety: {file}</value></data>
+  <data name="Audio_Mp3Cancelled" xml:space="preserve"><value>MP3-vienti peruutettiin. Keskeneräistä tiedostoa ei tallennettu.</value></data>
+  <data name="Audio_Mp3Failed" xml:space="preserve"><value>⚠️ MP3-vienti epäonnistui: {error}</value></data>
+  <data name="Video_Generate" xml:space="preserve"><value>🎬 Luo video</value></data>
+  <data name="Video_GenerateAudio" xml:space="preserve"><value>🎙️ Luo ääni</value></data>
+  <data name="Video_AssembleAudio" xml:space="preserve"><value>Yhdistä ääni</value></data>
+  <data name="Video_SourcesUnknown" xml:space="preserve"><value>Tietoa siitä, mistä asiakirjoista esitys luotiin, ei ole tallennettu (vanhempi esitys). Tarkista diat ennen luomista.</value></data>
+  <data name="Video_SourcesMatch" xml:space="preserve"><value>Luotu lähteistä: {sources}</value></data>
+  <data name="Video_SourcesMismatch" xml:space="preserve"><value>Esityksen lähteet: {sources}. Valittuna: {selected}.</value></data>
+  <data name="Video_NoDocumentChecked" xml:space="preserve"><value>ei asiakirjaa</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ Tällä profiililla ei ole vielä esitystä. Luo esitys Esitys-välilehdellä tai anna luoda uudet diat tässä.</value></data>
+  <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ Valitse vasemmalta vähintään yksi asiakirja, jotta voit luoda uudet diat.</value></data>
+  <data name="Video_BusySlides" xml:space="preserve"><value>Tekoäly jäsentää sisältöä ja kirjoittaa dioja…</value></data>
+  <data name="Video_BusyNarration" xml:space="preserve"><value>Tekoäly kirjoittaa diojen puhetekstejä…</value></data>
+  <data name="Video_SceneCount" xml:space="preserve"><value>{count, plural, one {# kohtaus} other {# kohtausta}}</value></data>
+  <data name="Video_CreatedInfo" xml:space="preserve"><value>{scenes}, {minutes}</value></data>
+  <data name="Video_FilledFromNotes" xml:space="preserve"><value>Tekoäly ei palauttanut tekstiä {count, plural, one {# dialle} other {# dialle}}; niissä käytetään puhujan muistiinpanojen tai luettelokohtien tekstiä.</value></data>
+  <data name="Video_ResponseIncomplete" xml:space="preserve"><value>Tekoälyn vastaus oli kuitenkin puutteellinen.</value></data>
+  <data name="Video_CreatedWithNote" xml:space="preserve"><value>✓ Video ”{title}” luotu ({info}). {note}</value></data>
+  <data name="Video_TipEditNarration" xml:space="preserve"><value>Voit muokata kunkin kohtauksen puhetekstiä kaksoisnapsauttamalla sitä.</value></data>
+  <data name="Video_Created" xml:space="preserve"><value>✓ Video ”{title}” luotu ({info}). Toista painamalla ▶.</value></data>
+  <data name="Video_Cancelled" xml:space="preserve"><value>Videon luonti peruutettiin.</value></data>
+  <data name="Video_Failed" xml:space="preserve"><value>⚠️ Videon luonti epäonnistui: {error}</value></data>
+  <data name="Video_SlidesRefreshed" xml:space="preserve"><value>✓ Diat päivitetty ({count, plural, one {# dia} other {# diaa}}). Uusissa dioissa on puhujan muistiinpanojen teksti; aiemmat puhetekstit säilyvät.</value></data>
+  <data name="Video_Deleted" xml:space="preserve"><value>✓ Video ”{title}” poistettu.</value></data>
+  <data name="Video_FormatMarkdown" xml:space="preserve"><value>Markdown-tiedosto (*.md)</value></data>
+  <data name="Video_ScriptExported" xml:space="preserve"><value>✓ Puhetekstit viety: {file}</value></data>
+  <data name="Video_NoVideo" xml:space="preserve"><value>Luo tai valitse ensin video.</value></data>
+  <data name="Video_AudioOutdated" xml:space="preserve"><value>Puhetekstejä tai dioja on muutettu – luo ääni uudelleen (vain muutetut kohtaukset käsitellään) tai valitse järjestelmän ääni.</value></data>
+  <data name="Video_NoLivePlayback" xml:space="preserve"><value>{provider} ei lue suoraan ääneen – luo ensin ääni (”{button}”) tai valitse järjestelmän ääni.</value></data>
+  <data name="Video_NoNarration" xml:space="preserve"><value>Missään kohtauksessa ei ole puhetekstiä.</value></data>
+  <data name="Video_EstimateScenes" xml:space="preserve"><value>{scenes} · {estimate}</value></data>
+  <data name="Video_ScenesOfTotal" xml:space="preserve"><value>{count}/{total, plural, one {# kohtaus} other {# kohtausta}}</value></data>
+  <data name="Video_AudioAssembling" xml:space="preserve"><value>Yhdistetään ääntä…</value></data>
+  <data name="Video_AudioPreparing" xml:space="preserve"><value>Valmistellaan ääntä…</value></data>
+  <data name="Video_AudioSceneProgress" xml:space="preserve"><value>Luodaan kohtausta {number}/{total} (dia {slide})…</value></data>
+  <data name="Video_AudioNothingNew" xml:space="preserve"><value>Yhtään kohtausta ei tarvinnut luoda uudelleen.</value></data>
+  <data name="Video_AudioScenesNew" xml:space="preserve"><value>{count, plural, one {# kohtaus luotu uudelleen.} other {# kohtausta luotu uudelleen.}}</value></data>
+  <data name="Video_AudioDone" xml:space="preserve"><value>✓ Ääni valmis ({duration} min). {fresh} Toista painamalla ▶.</value></data>
+  <data name="Video_AudioCancelled" xml:space="preserve"><value>Luonti peruutettiin. Valmiina ja tallennettuna: {done}/{total, plural, one {# kohtaus} other {# kohtausta}} – seuraavalla kerralla käsitellään vain loput. Keskeneräistä tiedostoa ei tallennettu.</value></data>
+  <data name="Video_AudioPartialTip" xml:space="preserve"><value>Valmiina ja tallennettuna: {done}/{total, plural, one {# kohtaus} other {# kohtausta}}; keskeneräistä tiedostoa ei tallennettu.</value></data>
+  <data name="Video_AudioFailed" xml:space="preserve"><value>⚠️ Äänen luonti epäonnistui: {error}</value></data>
+  <data name="Video_AudioUnchangedTip" xml:space="preserve"><value>Keskeneräistä tiedostoa ei tallennettu; aiemmat äänitiedostot säilyvät ennallaan.</value></data>
+  <data name="Video_AudioDeleteFailed" xml:space="preserve"><value>⚠️ Äänitiedostoja ei voitu poistaa (yhä käytössä). Yritä myöhemmin uudelleen.</value></data>
+  <data name="Video_AudioDeleted" xml:space="preserve"><value>✓ Ääni poistettu. Puhetekstit säilyvät.</value></data>
+  <data name="Video_SlideCount" xml:space="preserve"><value>{count, plural, one {# dia} other {# diaa}}</value></data>
+  <data name="Video_SlidePosition" xml:space="preserve"><value>Dia {number}/{total}</value></data>
+  <data name="Video_Progress" xml:space="preserve"><value>{position} / {duration} · {scene}</value></data>
+  <data name="Video_ProgressApprox" xml:space="preserve"><value>{position} / n. {duration} · {scene}</value></data>
+  <data name="Video_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {scene} · äänitiedosto</value></data>
+  <data name="Video_HtmlEstimateAssemble" xml:space="preserve"><value>{size} · äänen kanssa ({format}) · ääni yhdistetään ensin maksutta</value></data>
+  <data name="Video_HtmlEstimateAudio" xml:space="preserve"><value>{size} · äänen kanssa ({format})</value></data>
+  <data name="Video_HtmlEstimateSilent" xml:space="preserve"><value>{size} · ilman ääntä</value></data>
+  <data name="Video_HtmlBusy" xml:space="preserve"><value>Luodaan HTML-tiedostoa…</value></data>
+  <data name="Video_HtmlMp3Busy" xml:space="preserve"><value>Muunnetaan ääntä MP3-muotoon…</value></data>
+  <data name="Video_HtmlWriting" xml:space="preserve"><value>Kirjoitetaan HTML-tiedostoa…</value></data>
+  <data name="Video_HtmlSavedAudio" xml:space="preserve"><value>✓ HTML-tiedosto tallennettu ({size} Mt, ääni muodossa {format}): {file}</value></data>
+  <data name="Video_HtmlSavedSilent" xml:space="preserve"><value>✓ HTML-tiedosto tallennettu ({size} Mt, ilman ääntä – diat vaihtuvat kiinteässä tahdissa): {file}</value></data>
+  <data name="Video_HtmlFailed" xml:space="preserve"><value>⚠️ HTML-vienti epäonnistui: {error}</value></data>
+  <data name="Video_Mp4Unavailable" xml:space="preserve"><value>MP4-vienti ei ole käytettävissä tässä ympäristössä.</value></data>
+  <data name="Video_Mp4CheckFailed" xml:space="preserve"><value>MP4-viennin edellytyksiä ei voitu tarkistaa: {error}</value></data>
+  <data name="Video_Mp4Estimate" xml:space="preserve"><value>{slides} · {duration} min · tiedosto {size} · vienti kestää {time} · {audio}</value></data>
+  <data name="Video_Mp4WithAudio" xml:space="preserve"><value>äänen kanssa (AAC)</value></data>
+  <data name="Video_Mp4Silent" xml:space="preserve"><value>ilman ääntä, kiinteä tahti</value></data>
+  <data name="Video_Mp4SavedAudio" xml:space="preserve"><value>✓ MP4 tallennettu ({size} Mt, äänen kanssa): {file}</value></data>
+  <data name="Video_Mp4SavedSilent" xml:space="preserve"><value>✓ MP4 tallennettu ({size} Mt, ilman ääntä – diat vaihtuvat kiinteässä tahdissa): {file}</value></data>
+  <data name="Video_Mp4Busy" xml:space="preserve"><value>Luodaan MP4-tiedostoa…</value></data>
+  <data name="Video_SelectVideo" xml:space="preserve"><value>Valitse ensin video.</value></data>
+  <data name="Video_AssembleFirst" xml:space="preserve"><value>Valitse ensin ”{button}”.</value></data>
+  <data name="Video_GenerateAudioFirst" xml:space="preserve"><value>Luo ensin ääni Gemini TTS -palvelulla.</value></data>
+  <data name="Video_Mp3TrackProgress" xml:space="preserve"><value>Muunnetaan ääniraitaa ({percent} %)…</value></data>
+  <data name="Video_Mp3TrackSaved" xml:space="preserve"><value>✓ Ääniraita tallennettu MP3-muodossa: {file}</value></data>
+  <data name="Video_Mp3TrackBusy" xml:space="preserve"><value>Tallennetaan ääniraitaa MP3-muodossa…</value></data>
+  <data name="Video_ExportCancelled" xml:space="preserve"><value>Vienti peruutettiin. Keskeneräistä tiedostoa ei tallennettu; väliaikaiset tiedostot poistettiin.</value></data>
+  <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ Raportin videota ei enää ole (poistettu tai toisessa profiilissa).</value></data>
+  <data name="Speech_Recheck" xml:space="preserve"><value>↻ Tarkista uudelleen</value></data>
+  <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>Asenna Windowsiin {language, select, de {saksankielinen ääni} en {englanninkielinen ääni} fr {ranskankielinen ääni} es {espanjankielinen ääni} it {italiankielinen ääni} pt {portugalinkielinen ääni} nl {hollanninkielinen ääni} pl {puolankielinen ääni} sv {ruotsinkielinen ääni} da {tanskankielinen ääni} nb {norjankielinen ääni} fi {suomenkielinen ääni} cs {tšekinkielinen ääni} sk {slovakinkielinen ääni} hu {unkarinkielinen ääni} ro {romaniankielinen ääni} el {kreikankielinen ääni} bg {bulgariankielinen ääni} hr {kroatiankielinen ääni} sl {sloveeninkielinen ääni} uk {ukrainankielinen ääni} ru {venäjänkielinen ääni} other {kieleen sopiva ääni}}: Asetukset › Aika ja kieli › Kieli ja alue › {language, select, de {saksa} en {englanti} fr {ranska} es {espanja} it {italia} pt {portugali} nl {hollanti} pl {puola} sv {ruotsi} da {tanska} nb {norja (bokmål)} fi {suomi} cs {tšekki} sk {slovakki} hu {unkari} ro {romania} el {kreikka} bg {bulgaria} hr {kroatia} sl {sloveeni} uk {ukraina} ru {venäjä} other {kyseinen kieli}} (jos kieli puuttuu, valitse ensin ”Lisää kieli”) › Kieliasetukset › lataa ”Tekstistä puheeksi” (Windows 11:ssä vaihtoehtoisesti: Aika ja kieli › Puhe › Hallitse ääniä › Lisää ääniä). Käynnistä sitten StudyScope uudelleen.</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>Linuxissa sisäänrakennettu selainkomponentti (WebKitGTK) ei usein tue ääneenlukua. Käytä sen sijaan Gemini TTS -palvelua – se luo samalla äänitiedoston.</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>Linuxissa sisäänrakennettu selainkomponentti (WebKitGTK) ei usein tue ääneenlukua. Käytä sen sijaan offline-ääntä tai Gemini TTS -palvelua – ne luovat samalla äänitiedoston.</value></data>
+  <data name="Voice_NotSupported" xml:space="preserve"><value>Järjestelmäsi ei tarjoa ääneenlukua.</value></data>
+  <data name="Voice_UseGemini" xml:space="preserve"><value>Luo jakso äänitiedostoksi Gemini TTS -palvelulla.</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>Luo jakso äänitiedostoksi offline-äänellä tai Gemini TTS -palvelulla.</value></data>
+  <data name="Voice_NoneInstalled" xml:space="preserve"><value>Yhtään ääntä ei ole asennettu.</value></data>
+  <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>Valmis – mutta {language, select, de {saksankielistä} en {englanninkielistä} fr {ranskankielistä} es {espanjankielistä} it {italiankielistä} pt {portugalinkielistä} nl {hollanninkielistä} pl {puolankielistä} sv {ruotsinkielistä} da {tanskankielistä} nb {norjankielistä} fi {suomenkielistä} cs {tšekinkielistä} sk {slovakinkielistä} hu {unkarinkielistä} ro {romaniankielistä} el {kreikankielistä} bg {bulgariankielistä} hr {kroatiankielistä} sl {sloveeninkielistä} uk {ukrainankielistä} ru {venäjänkielistä} other {kieleen sopivaa}} ääntä ei löytynyt; teksti luetaan toisen kielen äänellä.</value></data>
+  <data name="Voice_OnlyOnline" xml:space="preserve"><value>Valmis – {count, plural, one {# {language, select, de {saksankielinen} en {englanninkielinen} fr {ranskankielinen} es {espanjankielinen} it {italiankielinen} pt {portugalinkielinen} nl {hollanninkielinen} pl {puolankielinen} sv {ruotsinkielinen} da {tanskankielinen} nb {norjankielinen} fi {suomenkielinen} cs {tšekinkielinen} sk {slovakinkielinen} hu {unkarinkielinen} ro {romaniankielinen} el {kreikankielinen} bg {bulgariankielinen} hr {kroatiankielinen} sl {sloveeninkielinen} uk {ukrainankielinen} ru {venäjänkielinen} other {kieleen sopiva}} verkkoääni} other {# {language, select, de {saksankielistä} en {englanninkielistä} fr {ranskankielistä} es {espanjankielistä} it {italiankielistä} pt {portugalinkielistä} nl {hollanninkielistä} pl {puolankielistä} sv {ruotsinkielistä} da {tanskankielistä} nb {norjankielistä} fi {suomenkielistä} cs {tšekinkielistä} sk {slovakinkielistä} hu {unkarinkielistä} ro {romaniankielistä} el {kreikankielistä} bg {bulgariankielistä} hr {kroatiankielistä} sl {sloveeninkielistä} uk {ukrainankielistä} ru {venäjänkielistä} other {kieleen sopivaa}} verkkoääntä}}. Verkkoäänet lähettävät tekstin valmistajalle (Microsoft); {language, select, de {saksankielistä} en {englanninkielistä} fr {ranskankielistä} es {espanjankielistä} it {italiankielistä} pt {portugalinkielistä} nl {hollanninkielistä} pl {puolankielistä} sv {ruotsinkielistä} da {tanskankielistä} nb {norjankielistä} fi {suomenkielistä} cs {tšekinkielistä} sk {slovakinkielistä} hu {unkarinkielistä} ro {romaniankielistä} el {kreikankielistä} bg {bulgariankielistä} hr {kroatiankielistä} sl {sloveeninkielistä} uk {ukrainankielistä} ru {venäjänkielistä} other {kieleen sopivaa}} offline-ääntä ei ole asennettu.</value></data>
+  <data name="Voice_Ready" xml:space="preserve"><value>Valmis – {count, plural, one {# {language, select, de {saksankielinen} en {englanninkielinen} fr {ranskankielinen} es {espanjankielinen} it {italiankielinen} pt {portugalinkielinen} nl {hollanninkielinen} pl {puolankielinen} sv {ruotsinkielinen} da {tanskankielinen} nb {norjankielinen} fi {suomenkielinen} cs {tšekinkielinen} sk {slovakinkielinen} hu {unkarinkielinen} ro {romaniankielinen} el {kreikankielinen} bg {bulgariankielinen} hr {kroatiankielinen} sl {sloveeninkielinen} uk {ukrainankielinen} ru {venäjänkielinen} other {kieleen sopiva}} ääni} other {# {language, select, de {saksankielistä} en {englanninkielistä} fr {ranskankielistä} es {espanjankielistä} it {italiankielistä} pt {portugalinkielistä} nl {hollanninkielistä} pl {puolankielistä} sv {ruotsinkielistä} da {tanskankielistä} nb {norjankielistä} fi {suomenkielistä} cs {tšekinkielistä} sk {slovakinkielistä} hu {unkarinkielistä} ro {romaniankielistä} el {kreikankielistä} bg {bulgariankielistä} hr {kroatiankielistä} sl {sloveeninkielistä} uk {ukrainankielistä} ru {venäjänkielistä} other {kieleen sopivaa}} ääntä}} käytettävissä.</value></data>
+  <data name="Voice_WindowsMoreVoices" xml:space="preserve"><value>Asenna Windowsiin lisää {language, select, de {saksankielisiä ääniä (esim. ”Stefan”)} en {englanninkielisiä ääniä (esim. ”David”)} fr {ranskankielisiä ääniä} es {espanjankielisiä ääniä} it {italiankielisiä ääniä} pt {portugalinkielisiä ääniä} nl {hollanninkielisiä ääniä} pl {puolankielisiä ääniä} sv {ruotsinkielisiä ääniä} da {tanskankielisiä ääniä} nb {norjankielisiä ääniä} fi {suomenkielisiä ääniä} cs {tšekinkielisiä ääniä} sk {slovakinkielisiä ääniä} hu {unkarinkielisiä ääniä} ro {romaniankielisiä ääniä} el {kreikankielisiä ääniä} bg {bulgariankielisiä ääniä} hr {kroatiankielisiä ääniä} sl {sloveeninkielisiä ääniä} uk {ukrainankielisiä ääniä} ru {venäjänkielisiä ääniä} other {kielen ääniä}}: Asetukset › Aika ja kieli › Kieli ja alue › {language, select, de {saksa} en {englanti} fr {ranska} es {espanja} it {italia} pt {portugali} nl {hollanti} pl {puola} sv {ruotsi} da {tanska} nb {norja (bokmål)} fi {suomi} cs {tšekki} sk {slovakki} hu {unkari} ro {romania} el {kreikka} bg {bulgaria} hr {kroatia} sl {sloveeni} uk {ukraina} ru {venäjä} other {kyseinen kieli}} › Kieliasetukset › lataa ”Tekstistä puheeksi”. Valitse sitten tässä ”{recheck}” tai käynnistä StudyScope uudelleen.</value></data>
+  <data name="Voice_OnlyOneVoice" xml:space="preserve"><value>Kahdelle puhujalle on asennettu vain yksi {language, select, de {saksankielinen} en {englanninkielinen} fr {ranskankielinen} es {espanjankielinen} it {italiankielinen} pt {portugalinkielinen} nl {hollanninkielinen} pl {puolankielinen} sv {ruotsinkielinen} da {tanskankielinen} nb {norjankielinen} fi {suomenkielinen} cs {tšekinkielinen} sk {slovakinkielinen} hu {unkarinkielinen} ro {romaniankielinen} el {kreikankielinen} bg {bulgariankielinen} hr {kroatiankielinen} sl {sloveeninkielinen} uk {ukrainankielinen} ru {venäjänkielinen} other {kieleen sopiva}} ääni – molemmat kuulostavat samalta.</value></data>
+  <data name="Voice_NoMatchingGender" xml:space="preserve"><value>Roolille ”{role}” ei ole asennettu {language, select, de {saksankielistä} en {englanninkielistä} fr {ranskankielistä} es {espanjankielistä} it {italiankielistä} pt {portugalinkielistä} nl {hollanninkielistä} pl {puolankielistä} sv {ruotsinkielistä} da {tanskankielistä} nb {norjankielistä} fi {suomenkielistä} cs {tšekinkielistä} sk {slovakinkielistä} hu {unkarinkielistä} ro {romaniankielistä} el {kreikankielistä} bg {bulgariankielistä} hr {kroatiankielistä} sl {sloveeninkielistä} uk {ukrainankielistä} ru {venäjänkielistä} other {kieleen sopivaa}} {gender, select, male {miesääntä} other {naisääntä}} – käytetään ääntä ”{voice}”.</value></data>
+  <data name="Appearance_LanguageSystem" xml:space="preserve"><value>Sama kuin järjestelmässä</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>Oletus</value></data>
+  <data name="OutputLanguage_FollowUi" xml:space="preserve"><value>Sama kuin käyttöliittymässä</value></data>
+  <data name="OutputLanguage_FollowDocuments" xml:space="preserve"><value>Sama kuin asiakirjoissa</value></data>
+  <data name="OutputLanguage_Hint" xml:space="preserve"><value>Koskee tämän profiilin uusia tuloksia, chatissa seuraavasta kysymyksestä alkaen. Olemassa olevat tulokset säilyttävät kielensä, vaikka täydentäisit niitä.</value></data>
+  <data name="OutputLanguage_DocumentsHint" xml:space="preserve"><value>Tällä hetkellä tunnistetaan vain nämä kielet: {languages}. Jos aineiston kieli on epäselvä, käytetään käyttöliittymän kieltä.</value></data>
+  <data name="OutputLanguage_BadgeTooltip" xml:space="preserve"><value>Sisällön kieli: {language}</value></data>
+  <data name="Fallback_Titled" xml:space="preserve"><value>{kind}: {source}</value></data>
+  <data name="Fallback_Documents" xml:space="preserve"><value>Asiakirjat: {profile}</value></data>
+  <data name="Settings_NumberedLabel" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="OutputLanguage_Saved" xml:space="preserve"><value>✓ Tallennettu</value></data>
+  <data name="OutputLanguage_SaveFailed" xml:space="preserve"><value>Kieltä ei voitu tallentaa: {error}</value></data>
+  <data name="Menu_SettingsWebSearch" xml:space="preserve"><value>Verkkohaku</value></data>
+  <data name="WebSearch_ProviderNone" xml:space="preserve"><value>Ei hakupalvelua</value></data>
+  <data name="WebSearch_TestOk" xml:space="preserve"><value>✓ Yhteys palveluun {provider} toimii ({count, plural, one {# hakutulos} other {# hakutulosta}} haulla ”StudyScope”).</value></data>
+  <data name="WebSearch_TestFailed" xml:space="preserve"><value>Testi epäonnistui: {error}</value></data>
+  <data name="WebSearch_Saved" xml:space="preserve"><value>✓ Verkkohaun asetukset tallennettu.</value></data>
+  <data name="WebSearch_KeyMissing" xml:space="preserve"><value>Anna Tavilyn API-avain.</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>Anna SearXNG-instanssin kelvollinen osoite (http tai https, esim. http://localhost:8888).</value></data>
+  <data name="WebSearch_Verifying" xml:space="preserve"><value>Tarkistetaan pääsyä palveluun {provider}…</value></data>
+  <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ Pääsy palveluun {provider} tarkistettu, asetukset tallennettu.</value></data>
+  <data name="WebSearch_Usage" xml:space="preserve"><value>Käytetty tässä kuussa Tavilyn mukaan: {used}/{limitCount, plural, one {{limit} krediitti} other {{limit} krediittiä}}. Tavily saattaa laskea uudet haut mukaan vasta myöhemmin.</value></data>
+  <data name="WebSearch_UsageNoLimit" xml:space="preserve"><value>Käytetty tässä kuussa Tavilyn mukaan: {usedCount, plural, one {{used} krediitti} other {{used} krediittiä}}. Tavily saattaa laskea uudet haut mukaan vasta myöhemmin.</value></data>
+  <data name="WebSearch_CheckUsedCredit" xml:space="preserve"><value>Tarkistus ilman hakua ei ollut käytettävissä – tarkistukseen tarvittiin yksi haku (1 krediitti).</value></data>
+  <data name="WebSearch_VerifyRejected" xml:space="preserve"><value>Ei tallennettu: {error}</value></data>
+  <data name="WebSearch_VerifyUnreachable" xml:space="preserve"><value>Pääsyä ei voitu tarkistaa: {error} Voit silti tallentaa asetukset.</value></data>
+  <data name="WebSearch_SavedLimit" xml:space="preserve"><value>Tallennettu – pääsy on voimassa, mutta: {error}</value></data>
+  <data name="WebSearch_SavedUnverified" xml:space="preserve"><value>Tallennettu, mutta ei tarkistettu. Seuraava verkkohaku näyttää, toimiiko pääsy.</value></data>
+  <data name="WebSearch_KeyFormatWarning" xml:space="preserve"><value>Tavily-avaimet alkavat yleensä merkeillä ”tvly-”. Tarkista, että liitit koko avaimen.</value></data>
+  <data name="KeyProtection_WindowsAccount" xml:space="preserve"><value>🔒 Avain tallennetaan salattuna ja sidottuna Windows-tiliisi.</value></data>
+  <data name="KeyProtection_Fallback" xml:space="preserve"><value>Tässä järjestelmässä avaimet vain hämärretään, käyttöjärjestelmä ei suojaa niitä. Kuka tahansa, joka kopioi käyttäjätietosi, voi lukea ne.</value></data>
+  <data name="KeyProtection_Unreadable" xml:space="preserve"><value>Tallennettua avainta ei voi lukea tässä, koska se tallennettiin toisella tietokoneella tai toisella käyttäjätilillä. Anna avain uudelleen.</value></data>
+  <data name="KeyProtection_Discard" xml:space="preserve"><value>Poista tallennettu avain</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 Avain tallennetaan salattuna; sen purkuavainta säilyttää Linux-tilisi avainnippu.</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 Suojattu Linux-tilisi avainnipulla (lukittu tällä hetkellä).</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>Avainnippupalvelua ei löytynyt (esim. GNOME-avainnippu tai KWallet): avaimet vain hämärretään. Kuka tahansa, joka kopioi käyttäjätietosi, voi lukea ne.</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>Oletusavainnippua ei ole määritetty (esim. ilman työpöytäkirjautumista): avaimet vain hämärretään. Kuka tahansa, joka kopioi käyttäjätietosi, voi lukea ne.</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>Tallennettu avain on lukitussa avainnipussa. Se säilyy, ja se avataan, kun tallennat tai testaat yhteyden.</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ Avainnippu pysyi lukittuna – tallennettu avain ei ole käytettävissä. Avaa avainnippu, kun StudyScope pyytää.</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 Odotetaan avainnipun avaamista… Vahvista avainnipun ikkunassa.</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>Offline-ääni (maksuton, paikallinen, äänitiedosto)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} ääntä · n. {size} Mt (WAV) · maksuton, ilman internetiä</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Ohjelma (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Ohjelma ja ääni ”{voice}”</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Ääni ”{voice}”</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>Ladattu</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Ei ladattu</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>nainen</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>mies</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>n. {size} Mt</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>Ladataanko: {item}? N. {size} Mt lähteestä {source}. Mitään tekstiä ei lähetetä verkkoon – vain tiedostot haetaan. Jokainen tiedosto tarkistetaan tarkistussumman avulla.</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (StudyScopen julkaisu)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub ja Hugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {percent} % / {size} Mt</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>{item}: ladattu ja tarkistettu.</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>Lataus peruutettu – keskeneräiset tiedostot poistettiin.</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>{item}: poistettu.</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>{item}: poistaminen ei onnistunut kokonaan (tiedosto käytössä?). Lopeta käynnissä olevat luonnit ja yritä uudelleen.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>Offline-ääni (paikallisesti ja maksutta luodut äänitiedostot) on saatavilla Windowsille ja Linuxille (64-bittinen, x64). Tässä järjestelmässä voit käyttää järjestelmän ääntä tai Gemini TTS -palvelua.</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>Tämä Linux on liian vanha offline-äänelle (glibc {found}, vaaditaan {required} tai uudempi). Se toimii järjestelmissä Ubuntu 22.04, Debian 12, Fedora 35 ja uudemmat – siihen asti voit käyttää järjestelmän ääntä tai Gemini TTS -palvelua.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>Offline-ääni tarvitsee Microsoft Visual C++ -suoritusympäristön (x64), joka puuttuu. StudyScope ei sisällä sitä – asenna se Microsoftin virallisella asennusohjelmalla ja tarkista sitten uudelleen.</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>Offline-äänen ohjelmaa ei ole vielä saatavilla tälle StudyScope-versiolle.</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>Osoitetta ei voitu avata: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>Ohjelmaa tarvitaan vain äänten kanssa; poista se, jos et enää käytä offline-ääntä.</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>Ohjelma ja ääni ”{voice}” ladattiin ja tarkistettiin.</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>Ohjelmapäivitys saatavilla (n. {size} Mt)</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>Ohjelmapäivitys (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>Ladataanko: {item}? N. {size} Mt lähteestä {source}. Mitään tekstiä ei lähetetä verkkoon – vain tiedostot haetaan. Jokainen tiedosto tarkistetaan tarkistussumman avulla. Aiempi versio (Piper {old}) poistetaan vasta, kun päivitys on onnistunut; äänesi säilyvät.</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>Ohjelma päivitettiin (Piper {version}) ja tarkistettiin. Äänesi säilyvät.</value></data>
+  <data name="Menu_ReportTranslation" xml:space="preserve"><value>Ilmoita käännösvirheestä</value></data>
+</root>

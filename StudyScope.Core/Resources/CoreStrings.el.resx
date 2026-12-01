@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>Το αίτημα απορρίφθηκε. Ελέγξτε το μοντέλο και τις ρυθμίσεις.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>Το κλειδί API απορρίφθηκε. Ελέγξτε το κλειδί στις ρυθμίσεις.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>Το μοντέλο ή η διεύθυνση δεν βρέθηκε. Ελέγξτε το μοντέλο και τη διεύθυνση διακομιστή στις ρυθμίσεις.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>Η υπηρεσία ΤΝ δεν απάντησε εγκαίρως. Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>Πάρα πολλά αιτήματα ή το όριο χρήσης εξαντλήθηκε. Περιμένετε λίγο και δοκιμάστε ξανά.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>Η υπηρεσία ΤΝ αντιμετωπίζει πρόβλημα ή είναι υπερφορτωμένη. Δοκιμάστε ξανά σε λίγα λεπτά.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>Η υπηρεσία ΤΝ δεν απάντησε στο αίτημα.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider}: σφάλμα (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>{provider}: δεν υπάρχει σύνδεση. Ελέγξτε τη σύνδεση στο Internet ή τη διεύθυνση διακομιστή ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>Πληκτρολογήστε ένα όνομα.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>Το όνομα μπορεί να έχει έως {max} χαρακτήρες.</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>Το όνομα περιέχει μη επιτρεπτούς χαρακτήρες ελέγχου.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>Το όνομα δεν επιτρέπεται να περιέχει αυτούς τους χαρακτήρες: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>Το όνομα δεν επιτρέπεται να τελειώνει σε τελεία.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>Το «{name}» είναι δεσμευμένο όνομα συστήματος και δεν μπορεί να χρησιμοποιηθεί.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>Εγκατάσταση ffmpeg: στο τερματικό εκτελέστε «{command}» (Fedora: «sudo dnf install ffmpeg») και στη συνέχεια χρησιμοποιήστε την «Εύρεση/δοκιμή ffmpeg» στις Ρυθμίσεις › Εξαγωγή.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>Εγκατάσταση ffmpeg: στη γραμμή εντολών εκτελέστε «{command}» και στη συνέχεια επανεκκινήστε το StudyScope ή χρησιμοποιήστε την «Εύρεση/δοκιμή ffmpeg» στις Ρυθμίσεις › Εξαγωγή. Εναλλακτικά, καταχωρίστε εκεί τη διαδρομή του ffmpeg.exe.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>Το ffmpeg είναι ένα δωρεάν πρόγραμμα για τη μετατροπή ήχου και βίντεο. Το StudyScope δεν το περιλαμβάνει, αλλά το χρησιμοποιεί αν είναι εγκατεστημένο: για την εξαγωγή MP4 των βίντεο και την εξαγωγή MP3 των επεισοδίων ήχου (και ως μικρότερο κομμάτι ήχου στις εξαγωγές HTML).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>Έλεγχος εκφώνησης…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>περ. {count} λεπ.</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>κάτω από 1 λεπ.</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>περ. {size} MB</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>κάτω από {size} MB</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>κάτω από {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>Πηγή</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>Διαφάνεια {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>Διαφάνεια {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>Ο λογαριασμός δεν έχει υπόλοιπο ή ενεργό πρόγραμμα χρέωσης. Ελέγξτε τις ρυθμίσεις χρέωσης στον πάροχο (π.χ. προσθέστε υπόλοιπο ή τρόπο πληρωμής).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider}: σφάλμα (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>Το αίτημα αναζήτησης απορρίφθηκε.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>Το κλειδί API απορρίφθηκε. Ελέγξτε το κλειδί στις Ρυθμίσεις › Αναζήτηση στο web.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>Η διεύθυνση δεν βρέθηκε. Ελέγξτε τη διεύθυνση της υπηρεσίας αναζήτησης.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>Η υπηρεσία αναζήτησης δεν απάντησε εγκαίρως. Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>Πάρα πολλά αιτήματα σε σύντομο χρόνο. Περιμένετε λίγο και δοκιμάστε ξανά.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>Το όριο χρήσης του προγράμματος για αυτόν τον μήνα εξαντλήθηκε. Μηδενίζεται την πρώτη ημέρα του μήνα· μέχρι τότε δεν είναι δυνατές αναζητήσεις (ή αλλάξτε το πρόγραμμα στον πάροχο).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>Συμπληρώθηκε το όριο δαπανών pay-as-you-go που ορίσατε. Αυξήστε το όριο στον πάροχο ή περιμένετε μέχρι τον επόμενο μήνα.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>Η υπηρεσία αναζήτησης αντιμετωπίζει πρόβλημα ή είναι υπερφορτωμένη. Δοκιμάστε ξανά σε λίγα λεπτά.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>Η υπηρεσία αναζήτησης δεν απάντησε στο αίτημα.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>{provider}: δεν υπάρχει σύνδεση. Ελέγξτε τη σύνδεση στο Internet ή τη διεύθυνση ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider}: καμία απάντηση μέσα σε {seconds} δευτερόλεπτα. Δοκιμάστε ξανά αργότερα.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider}: μη αναμενόμενη απάντηση.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Δεν έχει ρυθμιστεί υπηρεσία αναζήτησης. Επιλέξτε μια υπηρεσία στις Ρυθμίσεις › Αναζήτηση στο web.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>Το αποθηκευμένο κλειδί ({provider}) δεν μπορεί να διαβαστεί εδώ, επειδή αποθηκεύτηκε σε άλλον υπολογιστή ή σε άλλον λογαριασμό χρήστη. Καταχωρίστε το ξανά στο ☰ › Ρυθμίσεις.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>Το νέο κλειδί δεν αποθηκεύτηκε, επειδή η κλειδοθήκη παρέμεινε κλειδωμένη. Στο Linux, το StudyScope αποθηκεύει κλειδιά μόνο προστατευμένα μέσω της κλειδοθήκης, ποτέ λιγότερο ασφαλώς. Ξεκλειδώστε την την επόμενη φορά που θα αποθηκεύσετε· το κλειδί που ήταν ήδη αποθηκευμένο παραμένει αμετάβλητο.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>Το αποθηκευμένο κλειδί ({provider}) προστατεύεται στην κλειδοθήκη και η κλειδοθήκη είναι κλειδωμένη. Ξεκλειδώστε την όταν σας ζητηθεί και δοκιμάστε ξανά.</value></data>
+</root>

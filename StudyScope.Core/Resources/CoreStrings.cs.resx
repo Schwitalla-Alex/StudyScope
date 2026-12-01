@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>Požadavek byl odmítnut. Zkontrolujte model a nastavení.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>Klíč API byl odmítnut. Zkontrolujte klíč v nastavení.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>Model nebo adresa nebyly nalezeny. Zkontrolujte model a adresu URL serveru v nastavení.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>Služba AI neodpověděla včas. Zkuste to později znovu.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>Příliš mnoho požadavků nebo je vyčerpána kvóta. Chvíli počkejte a zkuste to znovu.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>Služba AI je momentálně nedostupná nebo přetížená. Zkuste to znovu za několik minut.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>Služba AI na požadavek neodpověděla.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider} hlásí chybu (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>Služba {provider} není dostupná. Zkontrolujte připojení k internetu nebo adresu serveru ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>Zadejte název.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>Název může mít nejvýše {max} znaků.</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>Název obsahuje nepovolené řídicí znaky.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>Název nesmí obsahovat tyto znaky: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>Název nesmí končit tečkou.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>„{name}“ je vyhrazený systémový název a nelze ho použít.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>Instalace ffmpeg: v terminálu spusťte „{command}“ (Fedora: „sudo dnf install ffmpeg“) a potom použijte „Najít/otestovat ffmpeg“ v Nastavení › Export.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>Instalace ffmpeg: v příkazovém řádku spusťte „{command}“ a potom restartujte StudyScope nebo použijte „Najít/otestovat ffmpeg“ v Nastavení › Export. Případně tam zadejte cestu k souboru ffmpeg.exe.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>ffmpeg je bezplatný program pro převod zvuku a videa. StudyScope ho nedodává, ale použije ho, pokud je nainstalovaný: pro export videí do MP4 a export audio dílů do MP3 (také jako menší zvuková stopa v exportech HTML).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>Kontrola převodu textu na řeč…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>asi {count} min</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>méně než 1 min</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>asi {size} MB</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>méně než {size} MB</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>méně než {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>Zdroj</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>Snímek {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>Snímek {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>Účet nemá kredit nebo aktivní platební plán. Zkontrolujte fakturaci u poskytovatele (například dobijte kredit nebo zadejte platební metodu).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider} hlásí chybu (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>Vyhledávací dotaz byl odmítnut.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>Klíč API byl odmítnut. Zkontrolujte klíč v Nastavení › Vyhledávání na webu.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>Adresa nebyla nalezena. Zkontrolujte adresu vyhledávací služby.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>Vyhledávací služba neodpověděla včas. Zkuste to později znovu.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>Příliš mnoho požadavků v krátké době. Chvíli počkejte a zkuste to znovu.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>Kvóta tarifu je pro tento měsíc vyčerpána. Obnoví se prvního dne v měsíci; do té doby nelze vyhledávat (nebo změňte tarif u poskytovatele).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>Byl dosažen vámi nastavený limit útraty pro pay-as-you-go. Zvyšte limit u poskytovatele nebo počkejte do dalšího měsíce.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>Vyhledávací služba je momentálně nedostupná nebo přetížená. Zkuste to znovu za několik minut.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>Vyhledávací služba na požadavek neodpověděla.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>Služba {provider} není dostupná. Zkontrolujte připojení k internetu nebo adresu ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>Služba {provider} neodpověděla do {seconds} s. Zkuste to později znovu.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>Služba {provider} vrátila neočekávanou odpověď.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Není nastavena žádná vyhledávací služba. Vyberte službu v Nastavení › Vyhledávání na webu.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>Uložený klíč pro {provider} zde nelze přečíst, protože byl uložen na jiném počítači nebo pod jiným uživatelským účtem. Zadejte ho znovu v ☰ › Nastavení.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>Nový klíč nebyl uložen, protože klíčenka zůstala zamčená. V Linuxu StudyScope ukládá klíče jen chráněné klíčenkou, nikdy méně bezpečně. Odemkněte ji při příštím ukládání; dosud uložený klíč zůstává beze změny.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>Uložený klíč pro {provider} je chráněn klíčenkou a klíčenka je zamčená. Odemkněte ji, až o to bude požádáno, a zkuste to znovu.</value></data>
+</root>

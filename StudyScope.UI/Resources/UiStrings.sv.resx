@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu_Trigger" xml:space="preserve"><value>Meny</value></data>
+  <data name="Menu_TriggerTitle" xml:space="preserve"><value>Meny (fil, inställningar, hjälp)</value></data>
+  <data name="Tabs_Label" xml:space="preserve"><value>Områden</value></data>
+  <data name="Tabs_More" xml:space="preserve"><value>» Mer</value></data>
+  <data name="Tabs_MoreLabel" xml:space="preserve"><value>Fler områden</value></data>
+  <data name="Status_Documents" xml:space="preserve"><value>Dokument: &lt;b&gt;{total}&lt;/b&gt; ({active} aktiva)</value></data>
+  <data name="Status_Chunks" xml:space="preserve"><value>Inlästa textavsnitt: &lt;b&gt;{count}&lt;/b&gt;</value></data>
+  <data name="Status_AudioTitle" xml:space="preserve"><value>Ljudavsnittet läses upp (fortsätter på alla flikar)</value></data>
+  <data name="Status_AudioPaused" xml:space="preserve"><value>är pausat</value></data>
+  <data name="Status_AudioPlaying" xml:space="preserve"><value>läses upp</value></data>
+  <data name="Status_VideoTitle" xml:space="preserve"><value>Videon spelas upp (fortsätter på alla flikar)</value></data>
+  <data name="Status_ZoomTitle" xml:space="preserve"><value>Zoomnivå: {percent}. Klicka för att återställa standardstorleken.</value></data>
+  <data name="Status_VideoPaused" xml:space="preserve"><value>är pausad</value></data>
+  <data name="Status_VideoPlaying" xml:space="preserve"><value>spelas upp</value></data>
+  <data name="Status_Ai" xml:space="preserve"><value>AI:</value></data>
+  <data name="Status_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Status_WebOn" xml:space="preserve"><value>🌐 Webb på</value></data>
+  <data name="Status_WebOnTitle" xml:space="preserve"><value>Webbsökning i chatten är aktiverad för den här profilen ({provider}).</value></data>
+  <data name="Common_Resume" xml:space="preserve"><value>Fortsätt</value></data>
+  <data name="Common_Pause" xml:space="preserve"><value>Pausa</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>Stoppa</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Stäng</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Spara</value></data>
+  <data name="Common_Create" xml:space="preserve"><value>Skapa</value></data>
+  <data name="NewProfile_Title" xml:space="preserve"><value>Skapa ny profil</value></data>
+  <data name="NewProfile_Prompt" xml:space="preserve"><value>Ange ett namn på det nya ämnesområdet:</value></data>
+  <data name="NewProfile_Placeholder" xml:space="preserve"><value>t.ex. Civilrätt, Skatterätt, Fysik…</value></data>
+  <data name="Support_Title" xml:space="preserve"><value>❤ Stöd StudyScope</value></data>
+  <data name="Support_Text1" xml:space="preserve"><value>StudyScope är ett fritt projekt med öppen källkod under Apache License 2.0. Programvaran förblir kostnadsfri – utan reklam, utan abonnemang och utan funktioner som låses upp först efter en donation.</value></data>
+  <data name="Support_Text2" xml:space="preserve"><value>Om StudyScope hjälper dig att studera blir jag glad för ett frivilligt bidrag. Det hjälper till att vidareutveckla programmet och underhålla det för Windows och Linux.</value></data>
+  <data name="Support_Text3" xml:space="preserve"><value>Donationer hanteras av PayPal. Knappen öppnar donationssidan i din webbläsare; StudyScope överför inga data.</value></data>
+  <data name="Support_OpenFailed" xml:space="preserve"><value>Det gick inte att öppna webbläsaren. Du kan kopiera adressen:</value></data>
+  <data name="Support_Open" xml:space="preserve"><value>❤ Öppna i webbläsaren</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Om StudyScope</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>Studieprogramvara för datorn med stöd för lokala LLM:er.</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>Utvecklare:</value></data>
+  <data name="About_DeveloperValue" xml:space="preserve"><value>Alexander Schwitalla (Forchheim, Oberfranken, Tyskland)</value></data>
+  <data name="About_Formats" xml:space="preserve"><value>Format som stöds:</value></data>
+  <data name="About_Architecture" xml:space="preserve"><value>Arkitektur:</value></data>
+  <data name="About_Description" xml:space="preserve"><value>Utvecklad för riktad kunskapsinhämtning från ditt eget material – med dokumentchatt, studiekort, tankekarta, presentation, quiz, datatabeller, rapporter, ljudsammanfattningar och förklaringsvideor med berättarröst.</value></data>
+  <data name="About_License" xml:space="preserve"><value>Licens:</value></data>
+  <data name="About_LicensedUnder" xml:space="preserve"><value>Licensierad under</value></data>
+  <data name="About_Source" xml:space="preserve"><value>Källkod:</value></data>
+  <data name="About_Contact" xml:space="preserve"><value>Kontakt/feedback:</value></data>
+  <data name="Sidebar_ResizerLabel" xml:space="preserve"><value>Sidofältets bredd</value></data>
+  <data name="Sidebar_ResizerTitle" xml:space="preserve"><value>Dra för att ändra bredden, dubbelklicka: standardbredd</value></data>
+  <data name="Sidebar_Show" xml:space="preserve"><value>Visa sidofältet</value></data>
+  <data name="Sidebar_Hide" xml:space="preserve"><value>Dölj sidofältet</value></data>
+  <data name="Sidebar_ActiveDocsShow" xml:space="preserve"><value>Aktiva dokument – visa sidofältet</value></data>
+  <data name="Sidebar_ProfileLabel" xml:space="preserve"><value>Profil/ämne:</value></data>
+  <data name="Sidebar_NewProfile" xml:space="preserve"><value>Skapa ny profil</value></data>
+  <data name="Sidebar_DeleteProfile" xml:space="preserve"><value>Ta bort aktuell profil</value></data>
+  <data name="Sidebar_SearchPlaceholder" xml:space="preserve"><value>Sök i dokument…</value></data>
+  <data name="Sidebar_SelectAllTitle" xml:space="preserve"><value>Markera alla dokument för frågor</value></data>
+  <data name="Sidebar_WebSearch" xml:space="preserve"><value>🌐 Sök även på webben</value></data>
+  <data name="Sidebar_WebSearchTitle" xml:space="preserve"><value>Besvarar chattfrågor även med en webbsökning. Bara frågan du skriver skickas till internet, aldrig dina dokument.</value></data>
+  <data name="Sidebar_WebSearchSetupTitle" xml:space="preserve"><value>Ingen söktjänst konfigurerad – klicka för att öppna Inställningar › Webbsökning.</value></data>
+  <data name="WebNotice_Title" xml:space="preserve"><value>Aktivera webbsökning?</value></data>
+  <data name="WebNotice_Question" xml:space="preserve"><value>&lt;b&gt;Bara text som du själv skriver&lt;/b&gt; – din chattfråga eller söktexten när du skapar en datatabell eller rapport – skickas till söktjänsten &lt;b&gt;{provider}&lt;/b&gt;. Dina dokument, utdrag ur dem och filnamn stannar på den här enheten.</value></data>
+  <data name="WebNotice_Storage" xml:space="preserve"><value>Söktjänsten kan lagra och analysera dina sökningar.</value></data>
+  <data name="WebNotice_Tavily" xml:space="preserve"><value>Enligt sin integritetspolicy använder Tavily även sökningar för att förbättra tjänsten och kan vidarebefordra dem till sökindex från tredje part (t.ex. Google).</value></data>
+  <data name="WebNotice_LocalAi" xml:space="preserve"><value>Din chatt-AI körs lokalt. Med webbsökning skapas svaren inte längre helt offline.</value></data>
+  <data name="WebNotice_Mindmap" xml:space="preserve"><value>Frågor som kommer från tankekartan söker aldrig på webben.</value></data>
+  <data name="WebNotice_Profile" xml:space="preserve"><value>Inställningen gäller bara profilen &lt;b&gt;{profile}&lt;/b&gt; och kan när som helst inaktiveras igen.</value></data>
+  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>Bekräftelsen gäller profilen &lt;b&gt;{profile}&lt;/b&gt;. Kryssrutan ”Sök även på webben” i chatten ändras inte.</value></data>
+  <data name="WebNotice_Accept" xml:space="preserve"><value>Jag förstår, aktivera</value></data>
+  <data name="Sidebar_SelectAll" xml:space="preserve"><value>✓ Alla</value></data>
+  <data name="Sidebar_DeselectAllTitle" xml:space="preserve"><value>Avmarkera alla dokument</value></data>
+  <data name="Sidebar_DeselectAll" xml:space="preserve"><value>✕ Inga</value></data>
+  <data name="Sidebar_NoMatches" xml:space="preserve"><value>Inga träffar för ”{search}”</value></data>
+  <data name="Sidebar_NoDocuments" xml:space="preserve"><value>Inga dokument inlästa</value></data>
+  <data name="Sidebar_OpenHint" xml:space="preserve"><value>Dubbelklicka för att öppna: {path}</value></data>
+  <data name="Sidebar_Remove" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Sidebar_AddDocument" xml:space="preserve"><value>+ Lägg till dokument</value></data>
+  <data name="Sidebar_NewProfilePlaceholder" xml:space="preserve"><value>t.ex. Civilrätt, Skatterätt, Projekt…</value></data>
+  <data name="Sidebar_CreateAndConfigure" xml:space="preserve"><value>Skapa och konfigurera</value></data>
+  <data name="Chat_Header" xml:space="preserve"><value>{count, plural, one {Konversationshistorik (# meddelande)} other {Konversationshistorik (# meddelanden)}}</value></data>
+  <data name="Chat_Clear" xml:space="preserve"><value>Rensa historik</value></data>
+  <data name="Chat_Export" xml:space="preserve"><value>Exportera logg</value></data>
+  <data name="Chat_Empty" xml:space="preserve"><value>Ställ en fråga om de markerade dokumenten…</value></data>
+  <data name="Chat_Role_User" xml:space="preserve"><value>Du</value></data>
+  <data name="Chat_Role_Assistant" xml:space="preserve"><value>Assistent (AI)</value></data>
+  <data name="Chat_Role_System" xml:space="preserve"><value>System</value></data>
+  <data name="Chat_CopyTitle" xml:space="preserve"><value>Kopiera till Urklipp</value></data>
+  <data name="Chat_Copied" xml:space="preserve"><value>✓ Kopierat</value></data>
+  <data name="Chat_Copy" xml:space="preserve"><value>📋 Kopiera</value></data>
+  <data name="Chat_Helpful" xml:space="preserve"><value>Hjälpsamt</value></data>
+  <data name="Chat_NotHelpful" xml:space="preserve"><value>Inte hjälpsamt</value></data>
+  <data name="Chat_RegenerateTitle" xml:space="preserve"><value>Generera igen</value></data>
+  <data name="Chat_Regenerate" xml:space="preserve"><value>↻ Generera igen</value></data>
+  <data name="Chat_SourcesDocuments" xml:space="preserve"><value>📄 Material:</value></data>
+  <data name="Chat_SourcesWeb" xml:space="preserve"><value>🌐 Webb:</value></data>
+  <data name="Chat_SourceOpenTitle" xml:space="preserve"><value>Öppna i webbläsaren: {url}</value></data>
+  <data name="Chat_SourceOpenFailed" xml:space="preserve"><value>Det gick inte att öppna adressen: {url}</value></data>
+  <data name="Chat_Thinking" xml:space="preserve"><value>StudyScope tänker…</value></data>
+  <data name="Chat_CancelTitle" xml:space="preserve"><value>Avbryt den aktuella begäran</value></data>
+  <data name="Chat_Cancel" xml:space="preserve"><value>✕ Avbryt</value></data>
+  <data name="Chat_PlaceholderBusy" xml:space="preserve"><value>Vänta, svaret genereras…</value></data>
+  <data name="Chat_Placeholder" xml:space="preserve"><value>Skriv din fråga till AI-chattboten här…</value></data>
+  <data name="Chat_Answering" xml:space="preserve"><value>Svarar…</value></data>
+  <data name="Chat_Send" xml:space="preserve"><value>Skicka</value></data>
+  <data name="Chat_CopyFailed" xml:space="preserve"><value>Det gick inte att kopiera: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Obs! Det finns ingen konversationshistorik att exportera än.</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>Stäng meddelandet</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>⚙️ Inställningar</value></data>
+  <data name="Settings_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Settings_Tab_Ai" xml:space="preserve"><value>🤖 AI-modell</value></data>
+  <data name="Settings_Tab_Speech" xml:space="preserve"><value>🔊 Talsyntes</value></data>
+  <data name="Settings_Tab_Export" xml:space="preserve"><value>🎞️ Export</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>🎨 Utseende</value></data>
+  <data name="Settings_Provider" xml:space="preserve"><value>AI-modell/leverantör:</value></data>
+  <data name="Settings_Provider_FakeAi" xml:space="preserve"><value>Simulerad AI (testläge)</value></data>
+  <data name="Settings_Provider_Ollama" xml:space="preserve"><value>Ollama (lokal)</value></data>
+  <data name="Settings_Provider_LmStudio" xml:space="preserve"><value>LM Studio (lokal)</value></data>
+  <data name="Settings_Provider_Mistral" xml:space="preserve"><value>Mistral AI (moln)</value></data>
+  <data name="Settings_Provider_Custom" xml:space="preserve"><value>Anpassad (OpenAI-kompatibel)</value></data>
+  <data name="Settings_ServerCustom" xml:space="preserve"><value>Serveradress (bas-URL, OpenAI-kompatibel):</value></data>
+  <data name="Settings_Server" xml:space="preserve"><value>Serveradress (URL):</value></data>
+  <data name="Settings_ServerCustomPlaceholder" xml:space="preserve"><value>t.ex. https://api.groq.com/openai/v1</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Kontrollerar…</value></data>
+  <data name="Settings_FindModels" xml:space="preserve"><value>🔍 Sök modeller</value></data>
+  <data name="Settings_ApiKeyOptional" xml:space="preserve"><value>API-nyckel (valfri, behövs t.ex. inte för lokala servrar):</value></data>
+  <data name="Settings_ApiKey" xml:space="preserve"><value>API-nyckel ({provider}):</value></data>
+  <data name="Settings_ApiKeyPlaceholder" xml:space="preserve"><value>Ange API-nyckeln här…</value></data>
+  <data name="Settings_FetchModels" xml:space="preserve"><value>🔄 Hämta modeller online</value></data>
+  <data name="Settings_Model" xml:space="preserve"><value>Välj modell:</value></data>
+  <data name="Settings_ModelCustomPlaceholder" xml:space="preserve"><value>t.ex. llama-3.3-70b-versatile, deepseek-chat…</value></data>
+  <data name="Settings_LocalHint" xml:space="preserve"><value>ℹ️ Kontrollera att {provider} körs och klicka sedan på &lt;strong&gt;”Sök modeller”&lt;/strong&gt; ovan.</value></data>
+  <data name="Settings_CloudHint" xml:space="preserve"><value>⚠️ Ange först API-nyckeln och klicka sedan på &lt;strong&gt;”Hämta modeller online”&lt;/strong&gt; ovan.</value></data>
+  <data name="Settings_ResetTitle" xml:space="preserve"><value>Återställ alla fält</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>🗑 Töm formuläret</value></data>
+  <data name="Settings_Connecting" xml:space="preserve"><value>Ansluter…</value></data>
+  <data name="Settings_SaveConnect" xml:space="preserve"><value>Spara och anslut</value></data>
+  <data name="Appearance_ColorScheme" xml:space="preserve"><value>Färgschema</value></data>
+  <data name="Appearance_Currently" xml:space="preserve"><value>För närvarande: &lt;b&gt;{scheme}&lt;/b&gt;.</value></data>
+  <data name="Appearance_CurrentDark" xml:space="preserve"><value>mörkt</value></data>
+  <data name="Appearance_CurrentLight" xml:space="preserve"><value>ljust</value></data>
+  <data name="Appearance_Note" xml:space="preserve"><value>Utseendet gäller alla profiler. Bilder, utskrift/PDF och alla exporter (HTML, Word, PowerPoint, MP4) är alltid ljusa.</value></data>
+  <data name="Speech_Intro" xml:space="preserve"><value>Gemini TTS skapar en ljudfil (WAV) av manuset, med två röster för en podd. Själva manuset skrivs fortfarande av AI:n under ”🤖 AI-modell” – det fungerar även med en lokal AI. Vilken talsyntes som används väljer du på fliken ”🎧 Ljud”.</value></data>
+  <data name="Speech_KeyLabel" xml:space="preserve"><value>1. Gemini-API-nyckel för talsyntes:</value></data>
+  <data name="Speech_KeyNotNeeded" xml:space="preserve"><value>behövs inte – chatt-AI:ns nyckel används</value></data>
+  <data name="Speech_KeyPlaceholder" xml:space="preserve"><value>API-nyckel från Google AI Studio…</value></data>
+  <data name="Speech_ModelLabel" xml:space="preserve"><value>2. Modell:</value></data>
+  <data name="Speech_DefaultModelTitle" xml:space="preserve"><value>Använd standardmodellen</value></data>
+  <data name="Speech_Default" xml:space="preserve"><value>Standard</value></data>
+  <data name="Speech_DefaultHint" xml:space="preserve"><value>Standard: &lt;code&gt;{model}&lt;/code&gt;. Ändra bara namnet om Google byter namn på modellen.</value></data>
+  <data name="Speech_VoicesLabel" xml:space="preserve"><value>3. Röster:</value></data>
+  <data name="Speech_VoicePrimary" xml:space="preserve"><value>Berättare/programledare</value></data>
+  <data name="Speech_VoiceSecondary" xml:space="preserve"><value>Expert (podd)</value></data>
+  <data name="Speech_TestTitle" xml:space="preserve"><value>Kontrollerar nyckeln och modellen med den kostnadsfria modellfrågan – inget tal genereras</value></data>
+  <data name="Speech_Testing" xml:space="preserve"><value>Kontrollerar…</value></data>
+  <data name="Speech_Test" xml:space="preserve"><value>🔌 Testa anslutning</value></data>
+  <data name="Export_Searching" xml:space="preserve"><value>Söker efter ffmpeg…</value></data>
+  <data name="Export_PathLabel" xml:space="preserve"><value>Sökväg till ffmpeg (valfri):</value></data>
+  <data name="Export_PathPlaceholderLinux" xml:space="preserve"><value>tom = sök automatiskt (PATH, /usr/bin)</value></data>
+  <data name="Export_PathPlaceholderWindows" xml:space="preserve"><value>tom = sök automatiskt (PATH, WinGet-mappen)</value></data>
+  <data name="Export_PathHint" xml:space="preserve"><value>Behövs bara om ffmpeg inte hittas automatiskt – t.ex. &lt;code&gt;{example}&lt;/code&gt; eller mappen där ffmpeg finns.</value></data>
+  <data name="Export_InstallTitle" xml:space="preserve"><value>Installera ffmpeg</value></data>
+  <data name="Export_InstallWindows" xml:space="preserve"><value>Windows: öppna en kommandotolk och skriv &lt;code&gt;{command}&lt;/code&gt;, starta sedan om StudyScope (eller använd ”Sök/testa ffmpeg” här).</value></data>
+  <data name="Export_InstallLinux" xml:space="preserve"><value>Linux (Ubuntu/Debian): &lt;code&gt;{command}&lt;/code&gt;, Fedora: &lt;code&gt;sudo dnf install ffmpeg&lt;/code&gt;.</value></data>
+  <data name="Export_TestTitle" xml:space="preserve"><value>Söker efter ffmpeg med den angivna sökvägen (tom = automatiskt) och kontrollerar MP4/MP3 – utan att spara</value></data>
+  <data name="Export_Testing" xml:space="preserve"><value>Söker…</value></data>
+  <data name="Export_Test" xml:space="preserve"><value>🔎 Sök/testa ffmpeg</value></data>
+  <data name="Dialog_MarkdownFiles" xml:space="preserve"><value>Markdown-filer (*.md)</value></data>
+  <data name="Dialog_ExportAs" xml:space="preserve"><value>Exportera som…</value></data>
+  <data name="Dialog_AllFiles" xml:space="preserve"><value>Alla filer (*.*)</value></data>
+  <data name="Dialog_SupportedDocuments" xml:space="preserve"><value>Dokument som stöds (*.pdf, *.txt, *.csv)</value></data>
+  <data name="Dialog_PdfFiles" xml:space="preserve"><value>PDF-filer (*.pdf)</value></data>
+  <data name="Dialog_TextFiles" xml:space="preserve"><value>Textfiler (*.txt)</value></data>
+  <data name="Dialog_CsvFiles" xml:space="preserve"><value>CSV-filer (*.csv)</value></data>
+  <data name="Dialog_SelectDocument" xml:space="preserve"><value>Välj dokument</value></data>
+  <data name="Common_PrintPdf" xml:space="preserve"><value>🖨️ Skriv ut/PDF</value></data>
+  <data name="Common_ExportMd" xml:space="preserve"><value>📄 Export (.md)</value></data>
+  <data name="Common_ExportMdTitle" xml:space="preserve"><value>Exportera som Markdown</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Tillbaka</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>Nästa</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Common_WhatYouCanDo" xml:space="preserve"><value>Det här kan du göra:</value></data>
+  <data name="Common_Tip" xml:space="preserve"><value>Tips:</value></data>
+  <data name="Common_TechnicalDetailsAi" xml:space="preserve"><value>Tekniska detaljer (AI:ns svar)</value></data>
+  <data name="Common_PrintDialogFailed" xml:space="preserve"><value>⚠️ Det gick inte att öppna utskriftsdialogen: {error}</value></data>
+  <data name="Common_Exported" xml:space="preserve"><value>✓ Exporterad till: {file}</value></data>
+  <data name="Common_ExportFailed" xml:space="preserve"><value>⚠️ Det gick inte att exportera: {error}</value></data>
+  <data name="Common_GenerationWait" xml:space="preserve"><value>Beroende på modell och dokumentstorlek kan det ta en stund.</value></data>
+  <data name="Flashcards_Title" xml:space="preserve"><value>Studiekort: {profile}</value></data>
+  <data name="Flashcards_Summary" xml:space="preserve"><value>{count, plural, one {# kort} other {# kort}} | Kort {progress}</value></data>
+  <data name="Flashcards_Count" xml:space="preserve"><value>Antal:</value></data>
+  <data name="Flashcards_Generating" xml:space="preserve"><value>Genererar…</value></data>
+  <data name="Flashcards_Generate" xml:space="preserve"><value>✨ Skapa nya kort</value></data>
+  <data name="Flashcards_PrintTitle" xml:space="preserve"><value>Skriv ut eller spara som PDF</value></data>
+  <data name="Flashcards_DeleteAll" xml:space="preserve"><value>🗑️ Ta bort alla</value></data>
+  <data name="Flashcards_DeleteAllTitle" xml:space="preserve"><value>Ta bort alla kort i den här profilen</value></data>
+  <data name="Flashcards_Mode_Title" xml:space="preserve"><value>Skapa nya kort</value></data>
+  <data name="Flashcards_Mode_Question" xml:space="preserve"><value>{existing, plural, one {Det finns redan # kort} other {Det finns redan # kort}}. Hur ska de {count} nya korten läggas till?</value></data>
+  <data name="Flashcards_Mode_Append" xml:space="preserve"><value>&lt;strong&gt;Lägg till i kortleken&lt;/strong&gt; (rekommenderas)</value></data>
+  <data name="Flashcards_Mode_AppendHint" xml:space="preserve"><value>Befintliga kort och din inlärningsstatus behålls. Frågor som redan finns hoppas över.</value></data>
+  <data name="Flashcards_Mode_Replace" xml:space="preserve"><value>Ersätt kortleken</value></data>
+  <data name="Flashcards_Mode_ReplaceHint" xml:space="preserve"><value>Alla befintliga kort ersätts av de nya.</value></data>
+  <data name="Flashcards_Mode_ReplaceWarning" xml:space="preserve"><value>⚠️ Varning: {count, plural, one {Det befintliga kortet tas bort} other {De # befintliga korten tas bort}} – inklusive inlärningsstatus ({known} inlärda, {difficult} att repetera). Det går inte att ångra.</value></data>
+  <data name="Flashcards_Mode_AddCards" xml:space="preserve"><value>Lägg till kort</value></data>
+  <data name="Flashcards_GeneratingInfo" xml:space="preserve"><value>🧠 AI:n analyserar textavsnitt och skriver studiekort…</value></data>
+  <data name="Flashcards_GeneratingWait" xml:space="preserve"><value>Beroende på hårdvara och kontextstorlek kan det ta några sekunder.</value></data>
+  <data name="Flashcards_Filter_All" xml:space="preserve"><value>Alla ({count})</value></data>
+  <data name="Flashcards_Filter_Difficult" xml:space="preserve"><value>🔴 Repetera ({count})</value></data>
+  <data name="Flashcards_Filter_New" xml:space="preserve"><value>⚪ Nya ({count})</value></data>
+  <data name="Flashcards_Filter_Known" xml:space="preserve"><value>🟢 Inlärda ({count})</value></data>
+  <data name="Flashcards_Empty" xml:space="preserve"><value>Inga matchande studiekort.</value></data>
+  <data name="Flashcards_EmptyHint" xml:space="preserve"><value>Markera minst ett dokument till vänster och klicka på ”✨ Skapa nya kort” ovan.</value></data>
+  <data name="Flashcards_Answer" xml:space="preserve"><value>SVAR</value></data>
+  <data name="Flashcards_Question" xml:space="preserve"><value>FRÅGA</value></data>
+  <data name="Flashcards_Status" xml:space="preserve"><value>Status: {status}</value></data>
+  <data name="Flashcards_Status_Known" xml:space="preserve"><value>🟢 Inlärd</value></data>
+  <data name="Flashcards_Status_Difficult" xml:space="preserve"><value>🔴 Repetera</value></data>
+  <data name="Flashcards_Status_New" xml:space="preserve"><value>⚪ Ny</value></data>
+  <data name="Flashcards_FlipHint" xml:space="preserve"><value>Klicka eller tryck på [Blanksteg] för att vända</value></data>
+  <data name="Flashcards_DidNotKnow" xml:space="preserve"><value>✕ Kunde inte [1]</value></data>
+  <data name="Flashcards_Knew" xml:space="preserve"><value>✓ Kunde [2]</value></data>
+  <data name="Flashcards_Reveal" xml:space="preserve"><value>Visa svar [Blanksteg]</value></data>
+  <data name="Flashcards_KeyboardHelp" xml:space="preserve"><value>Tangentbordsnavigering aktiv: &lt;b&gt;Blanksteg&lt;/b&gt;: Vänd | &lt;b&gt;← / →&lt;/b&gt;: Nästa/Tillbaka | &lt;b&gt;1&lt;/b&gt;: Kunde inte | &lt;b&gt;2&lt;/b&gt;: Kunde</value></data>
+  <data name="Flashcards_PrintQuestion" xml:space="preserve"><value>Fråga:</value></data>
+  <data name="Flashcards_PrintAnswer" xml:space="preserve"><value>Svar:</value></data>
+  <data name="Flashcards_NoDocuments" xml:space="preserve"><value>⚠️ Markera minst ett dokument i listan till vänster för att skapa studiekort.</value></data>
+  <data name="Flashcards_SkippedDuplicates" xml:space="preserve"><value>{count, plural, one {# dubblettfråga hoppades över} other {# dubblettfrågor hoppades över}}.</value></data>
+  <data name="Flashcards_Replaced" xml:space="preserve"><value>✓ Kortleken har ersatts av {count, plural, one {# nytt studiekort} other {# nya studiekort}}.</value></data>
+  <data name="Flashcards_Added" xml:space="preserve"><value>✓ {count, plural, one {# nytt studiekort har lagts till} other {# nya studiekort har lagts till}}.</value></data>
+  <data name="Flashcards_OnlyDuplicates" xml:space="preserve"><value>⚠️ AI:n returnerade bara frågor som redan finns i kortleken – inget lades till. Försök igen eller markera andra dokument.</value></data>
+  <data name="Flashcards_NothingUsable" xml:space="preserve"><value>⚠️ AI:n returnerade inga användbara studiekort. Klicka på ”Skapa nya kort” igen.</value></data>
+  <data name="Flashcards_KeptExisting" xml:space="preserve"><value>Dina befintliga kort är oförändrade.</value></data>
+  <data name="Flashcards_Error" xml:space="preserve"><value>⚠️ Det gick inte att skapa studiekorten: {error}</value></data>
+  <data name="Flashcards_ExportFileName" xml:space="preserve"><value>Studiekort_{profile}_{stamp}.md</value></data>
+  <data name="Flashcards_ExportTitle" xml:space="preserve"><value>Exportera studiekort som…</value></data>
+  <data name="Flashcards_Cleared" xml:space="preserve"><value>✓ Alla studiekort för den här profilen har tagits bort.</value></data>
+  <data name="Mindmap_Title" xml:space="preserve"><value>Tankekarta: {name}</value></data>
+  <data name="Mindmap_NoneForProfile" xml:space="preserve"><value>Ingen tankekarta för den här profilen än</value></data>
+  <data name="Mindmap_CreateTitle" xml:space="preserve"><value>Skapa en tankekarta från dokumenten som är markerade till vänster</value></data>
+  <data name="Mindmap_ExpandAll" xml:space="preserve"><value>⊞ Visa alla</value></data>
+  <data name="Mindmap_ExpandAllTitle" xml:space="preserve"><value>Expandera alla grenar</value></data>
+  <data name="Mindmap_CollapseAll" xml:space="preserve"><value>⊟ Dölj alla</value></data>
+  <data name="Mindmap_CollapseAllTitle" xml:space="preserve"><value>Visa bara huvudgrenar</value></data>
+  <data name="Mindmap_ZoomOut" xml:space="preserve"><value>Zooma ut</value></data>
+  <data name="Mindmap_ZoomReset" xml:space="preserve"><value>Återställ zoom</value></data>
+  <data name="Mindmap_ZoomIn" xml:space="preserve"><value>Zooma in</value></data>
+  <data name="Mindmap_PrintTitle" xml:space="preserve"><value>Skriv ut tankekartan som grafik eller spara den som PDF (den aktuella vyn skrivs ut – klicka först på ”Visa alla” vid behov)</value></data>
+  <data name="Mindmap_ExportTitle" xml:space="preserve"><value>Exportera som Markdown-disposition</value></data>
+  <data name="Mindmap_DeleteTitle" xml:space="preserve"><value>Ta bort profilens tankekarta</value></data>
+  <data name="Mindmap_GeneratingInfo" xml:space="preserve"><value>🧠 AI:n analyserar dokumenten och ordnar ämnena…</value></data>
+  <data name="Mindmap_Empty" xml:space="preserve"><value>Ingen tankekarta än.</value></data>
+  <data name="Mindmap_EmptyHint" xml:space="preserve"><value>Markera ett eller flera dokument till vänster och klicka på ”✨ {button}” ovan. AI:n ordnar sedan innehållet som ett ämnesträd.</value></data>
+  <data name="Mindmap_PrintSource" xml:space="preserve"><value>{source} · Profil: {profile}</value></data>
+  <data name="Mindmap_Collapse" xml:space="preserve"><value>Dölj</value></data>
+  <data name="Mindmap_ExpandChildren" xml:space="preserve"><value>{count, plural, one {Visa # delämne} other {Visa # delämnen}}</value></data>
+  <data name="Mindmap_NoSummary" xml:space="preserve"><value>Ingen kort beskrivning.</value></data>
+  <data name="Mindmap_Subtopics" xml:space="preserve"><value>Delämnen:</value></data>
+  <data name="Mindmap_AskInChat" xml:space="preserve"><value>💬 Förklara i chatten</value></data>
+  <data name="Mindmap_AskInChatTitle" xml:space="preserve"><value>Ställ en fråga om ämnet i chatten (utifrån ditt material)</value></data>
+  <data name="Mindmap_DoubleClickTip" xml:space="preserve"><value>Tips: dubbelklicka på ett ämne för att visa eller dölja det.</value></data>
+  <data name="Mindmap_ExportFileName" xml:space="preserve"><value>Tankekarta_{profile}_{stamp}.md</value></data>
+  <data name="Mindmap_ExportDialogTitle" xml:space="preserve"><value>Exportera tankekarta som…</value></data>
+  <data name="Presentation_Title" xml:space="preserve"><value>Presentation: {profile}</value></data>
+  <data name="Presentation_NoneForProfile" xml:space="preserve"><value>Ingen presentation för den här profilen än</value></data>
+  <data name="Presentation_ReplaceWarning" xml:space="preserve"><value>Den befintliga presentationen ersätts.</value></data>
+  <data name="Presentation_Replace" xml:space="preserve"><value>Ersätt</value></data>
+  <data name="Presentation_Slides" xml:space="preserve"><value>Bilder:</value></data>
+  <data name="Presentation_SlidesTitle" xml:space="preserve"><value>Antal innehållsbilder för ”{button}”</value></data>
+  <data name="Presentation_GenerateTitle" xml:space="preserve"><value>AI:n skapar bilder med punkter och anteckningar från dokumenten som är markerade till vänster</value></data>
+  <data name="Presentation_FromMindmap" xml:space="preserve"><value>🧠 Från tankekarta</value></data>
+  <data name="Presentation_FromMindmapTitle" xml:space="preserve"><value>Skapa bilder från profilens tankekarta (utan AI, direkt)</value></data>
+  <data name="Presentation_PresentTitle" xml:space="preserve"><value>Starta presentationen från första bilden (Esc avslutar)</value></data>
+  <data name="Presentation_PrintTitle" xml:space="preserve"><value>Skriv ut bilderna eller spara som PDF (en bild per sida)</value></data>
+  <data name="Presentation_PptxTitle" xml:space="preserve"><value>Spara som PowerPoint-fil (.pptx) – med anteckningar</value></data>
+  <data name="Presentation_DeleteTitle" xml:space="preserve"><value>Ta bort profilens presentation</value></data>
+  <data name="Presentation_GeneratingInfo" xml:space="preserve"><value>📽️ AI:n strukturerar innehållet och skriver bilderna…</value></data>
+  <data name="Presentation_Empty" xml:space="preserve"><value>Ingen presentation än.</value></data>
+  <data name="Presentation_EmptyHint" xml:space="preserve"><value>&lt;b&gt;✨ {ai}:&lt;/b&gt; AI:n skriver bilder med punkter och anteckningar utifrån dokumenten som är markerade till vänster.&lt;br /&gt;&lt;b&gt;{mindmap}:&lt;/b&gt; Profilens tankekarta görs direkt om till bilder – varje huvudgren blir en bild.</value></data>
+  <data name="Presentation_SlideOf" xml:space="preserve"><value>Bild {progress}</value></data>
+  <data name="Presentation_PresentFromHere" xml:space="preserve"><value>▶ Presentera härifrån</value></data>
+  <data name="Presentation_PresentFromHereTitle" xml:space="preserve"><value>Starta presentationen från den här bilden</value></data>
+  <data name="Presentation_SpeakerNotes" xml:space="preserve"><value>Anteckningar</value></data>
+  <data name="Presentation_NoNotes" xml:space="preserve"><value>Inga anteckningar till den här bilden.</value></data>
+  <data name="Presentation_PresentHint" xml:space="preserve"><value>{progress} · → / klick: nästa · ←: tillbaka · Esc: avsluta</value></data>
+  <data name="Presentation_PptxFilter" xml:space="preserve"><value>PowerPoint-presentation (*.pptx)</value></data>
+  <data name="Presentation_SaveAs" xml:space="preserve"><value>Spara presentation som…</value></data>
+  <data name="Quiz_Title" xml:space="preserve"><value>Quiz: {profile}</value></data>
+  <data name="Quiz_NoTopicsYet" xml:space="preserve"><value>Inga ämnen har skapats än</value></data>
+  <data name="Quiz_Summary" xml:space="preserve"><value>{topics, plural, one {# ämne} other {# ämnen}} · {questions, plural, one {# fråga} other {# frågor}} i banken · {runs, plural, one {# omgång} other {# omgångar}} i historiken</value></data>
+  <data name="Quiz_NewTopicTitle" xml:space="preserve"><value>Skapa ett eget ämne med dokument</value></data>
+  <data name="Quiz_SuggestTitle" xml:space="preserve"><value>AI:n föreslår ämnen från dokumenten som är markerade till vänster</value></data>
+  <data name="Quiz_BusyHint" xml:space="preserve"><value>Skapade frågor sparas och återanvänds i senare quizomgångar.</value></data>
+  <data name="Quiz_EditTopic" xml:space="preserve"><value>✏️ Redigera ämne</value></data>
+  <data name="Quiz_Name" xml:space="preserve"><value>Namn</value></data>
+  <data name="Quiz_NamePlaceholder" xml:space="preserve"><value>t.ex. Fotosyntes</value></data>
+  <data name="Quiz_Description" xml:space="preserve"><value>Vad handlar det om?</value></data>
+  <data name="Quiz_DescriptionHint" xml:space="preserve"><value>(valfritt – hjälper AI:n att hitta passande textavsnitt)</value></data>
+  <data name="Quiz_DescriptionPlaceholder" xml:space="preserve"><value>t.ex. ljusreaktioner, Calvincykeln och kloroplaster</value></data>
+  <data name="Quiz_Documents" xml:space="preserve"><value>Dokument som frågorna kommer från</value></data>
+  <data name="Quiz_NoDocuments" xml:space="preserve"><value>Den här profilen har inga dokument än. Lägg först till dokument till vänster.</value></data>
+  <data name="Quiz_NotFound" xml:space="preserve"><value>(hittades inte)</value></data>
+  <data name="Quiz_Suggestions" xml:space="preserve"><value>✨ Ämnesförslag från AI:n</value></data>
+  <data name="Quiz_SuggestionsHint" xml:space="preserve"><value>Markera de ämnen du vill lägga till. De bygger på de dokument som är markerade just nu.</value></data>
+  <data name="Quiz_AcceptSelected" xml:space="preserve"><value>Lägg till markerade</value></data>
+  <data name="Quiz_Dismiss" xml:space="preserve"><value>Förkasta</value></data>
+  <data name="Quiz_Topics" xml:space="preserve"><value>📚 Ämnen</value></data>
+  <data name="Quiz_SelectAll" xml:space="preserve"><value>välj alla</value></data>
+  <data name="Quiz_SelectNone" xml:space="preserve"><value>inga</value></data>
+  <data name="Quiz_Empty" xml:space="preserve"><value>&lt;b&gt;Inga ämnen än.&lt;/b&gt;&lt;br /&gt;Skapa själv ett ämne med &lt;b&gt;{newTopic}&lt;/b&gt; (namn + dokument)&lt;br /&gt;eller låt AI:n hitta ämnen i dokumenten som är markerade till vänster med &lt;b&gt;{suggest}&lt;/b&gt;.</value></data>
+  <data name="Quiz_SelectForQuiz" xml:space="preserve"><value>Välj för quizet</value></data>
+  <data name="Quiz_AiBadge" xml:space="preserve"><value>AI</value></data>
+  <data name="Quiz_TopicPool" xml:space="preserve"><value>❓ {count, plural, one {# fråga} other {# frågor}} i banken</value></data>
+  <data name="Quiz_TopicStats" xml:space="preserve"><value>av {count, plural, one {# svar} other {# svar}}</value></data>
+  <data name="Quiz_Percent" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Quiz_DeleteConfirm" xml:space="preserve"><value>Ta bort?</value></data>
+  <data name="Quiz_DontDelete" xml:space="preserve"><value>Ta inte bort</value></data>
+  <data name="Quiz_EditTopicTitle" xml:space="preserve"><value>Redigera ämne (namn, beskrivning, dokument)</value></data>
+  <data name="Quiz_ResetQuestionsTitle" xml:space="preserve"><value>Kasta frågebanken – AI:n skapar nya frågor vid nästa quiz</value></data>
+  <data name="Quiz_DeleteTopicTitle" xml:space="preserve"><value>Ta bort ämne</value></data>
+  <data name="Quiz_SelectedTopics" xml:space="preserve"><value>Valda ämnen: &lt;b&gt;{selected}&lt;/b&gt; av {total}</value></data>
+  <data name="Quiz_QuestionCount" xml:space="preserve"><value>Antal frågor ({min}–{max})</value></data>
+  <data name="Quiz_Mode" xml:space="preserve"><value>Läge</value></data>
+  <data name="Quiz_LearnMode" xml:space="preserve"><value>🎓 Övningsläge</value></data>
+  <data name="Quiz_LearnModeHint" xml:space="preserve"><value>Återkoppling och förklaring efter varje fråga</value></data>
+  <data name="Quiz_ExamMode" xml:space="preserve"><value>📝 Provläge</value></data>
+  <data name="Quiz_ExamModeHint" xml:space="preserve"><value>Besvara alla frågor, resultat i slutet</value></data>
+  <data name="Quiz_QuestionTypes" xml:space="preserve"><value>Frågetyper</value></data>
+  <data name="Quiz_Type_Single" xml:space="preserve"><value>Flerval – ett rätt svar</value></data>
+  <data name="Quiz_Type_TrueFalse" xml:space="preserve"><value>Sant/falskt</value></data>
+  <data name="Quiz_Type_Multiple" xml:space="preserve"><value>Flera rätta svar</value></data>
+  <data name="Quiz_StartWithCount" xml:space="preserve"><value>▶ Starta quiz med {count, plural, one {# fråga} other {# frågor}}</value></data>
+  <data name="Quiz_StartHint" xml:space="preserve"><value>AI:n skapar saknade frågor automatiskt (i omgångar om 10). Skapade frågor sparas och återanvänds – nya frågor och frågor som nyss besvarades fel kommer först.</value></data>
+  <data name="Quiz_History" xml:space="preserve"><value>📈 Historik</value></data>
+  <data name="Quiz_ReallyDelete" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Quiz_No" xml:space="preserve"><value>Nej</value></data>
+  <data name="Quiz_ClearHistory" xml:space="preserve"><value>Rensa historik</value></data>
+  <data name="Quiz_NoHistory" xml:space="preserve"><value>Inga quizomgångar har spelats än.</value></data>
+  <data name="Quiz_HistoryDateFormat" xml:space="preserve"><value>d/M HH:mm</value></data>
+  <data name="Quiz_ShowLess" xml:space="preserve"><value>visa färre</value></data>
+  <data name="Quiz_ShowAll" xml:space="preserve"><value>visa alla {count}</value></data>
+  <data name="Quiz_QuestionOf" xml:space="preserve"><value>Fråga {number} av {total}</value></data>
+  <data name="Quiz_CorrectSoFar" xml:space="preserve"><value>{correct} av {checked} rätt</value></data>
+  <data name="Quiz_AbortConfirm" xml:space="preserve"><value>Avbryta quizet? Resultatet sparas inte.</value></data>
+  <data name="Quiz_AbortYes" xml:space="preserve"><value>Ja, avbryt</value></data>
+  <data name="Quiz_KeepPlaying" xml:space="preserve"><value>Fortsätt spela</value></data>
+  <data name="Quiz_Abort" xml:space="preserve"><value>Avbryt quiz</value></data>
+  <data name="Quiz_DotTitle" xml:space="preserve"><value>Fråga {number}</value></data>
+  <data name="Quiz_DotTitleAnswered" xml:space="preserve"><value>Fråga {number} (besvarad)</value></data>
+  <data name="Quiz_Hint_TrueFalse" xml:space="preserve"><value>Är påståendet sant eller falskt?</value></data>
+  <data name="Quiz_Hint_Multiple" xml:space="preserve"><value>Flera svar är rätt ({count}) – välj alla rätta.</value></data>
+  <data name="Quiz_Hint_Single" xml:space="preserve"><value>Ett svar är rätt.</value></data>
+  <data name="Quiz_Correct" xml:space="preserve"><value>✓ Rätt!</value></data>
+  <data name="Quiz_Wrong" xml:space="preserve"><value>✗ Tyvärr fel.</value></data>
+  <data name="Quiz_NotAnswered" xml:space="preserve"><value>✗ Inte besvarad.</value></data>
+  <data name="Quiz_KeyboardLearn" xml:space="preserve"><value>Tangentbord: {keys} för att välja, Enter för att kontrollera/fortsätta</value></data>
+  <data name="Quiz_KeyboardExam" xml:space="preserve"><value>Tangentbord: {keys} för att välja, Enter för att fortsätta</value></data>
+  <data name="Quiz_CheckAnswer" xml:space="preserve"><value>Kontrollera svar</value></data>
+  <data name="Quiz_ShowResult" xml:space="preserve"><value>Visa resultat</value></data>
+  <data name="Quiz_Unanswered" xml:space="preserve"><value>{count, plural, one {# obesvarad fråga räknas} other {# obesvarade frågor räknas}} som fel.</value></data>
+  <data name="Quiz_SubmitAnyway" xml:space="preserve"><value>Lämna in ändå</value></data>
+  <data name="Quiz_Submit" xml:space="preserve"><value>✔ Lämna in</value></data>
+  <data name="Quiz_ScoreOf" xml:space="preserve"><value>{correct} av {total}</value></data>
+  <data name="Quiz_RetryWrong" xml:space="preserve"><value>🔁 Repetera fel svar ({count})</value></data>
+  <data name="Quiz_BackToLibrary" xml:space="preserve"><value>Till översikten/nytt quiz</value></data>
+  <data name="Quiz_AllWithSolutions" xml:space="preserve"><value>Alla frågor med lösning</value></data>
+  <data name="Quiz_OnlyWrong" xml:space="preserve"><value>visa bara fel svar</value></data>
+  <data name="Quiz_YourAnswer" xml:space="preserve"><value>← Ditt svar</value></data>
+  <data name="Common_Apply" xml:space="preserve"><value>Verkställ</value></data>
+  <data name="Common_Rename" xml:space="preserve"><value>Byt namn</value></data>
+  <data name="Common_DeleteConfirm" xml:space="preserve"><value>Ta bort?</value></data>
+  <data name="Common_DontDelete" xml:space="preserve"><value>Ta inte bort</value></data>
+  <data name="Common_Template" xml:space="preserve"><value>Mall</value></data>
+  <data name="Common_YourInstructions" xml:space="preserve"><value>Dina instruktioner</value></data>
+  <data name="Common_ActivateDocument" xml:space="preserve"><value>Markera minst ett dokument till vänster.</value></data>
+  <data name="DataTable_Title" xml:space="preserve"><value>Datatabeller: {profile}</value></data>
+  <data name="DataTable_New" xml:space="preserve"><value>➕ Ny tabell</value></data>
+  <data name="DataTable_BusyAppending" xml:space="preserve"><value>📊 AI:n letar efter fler rader i dokumenten…</value></data>
+  <data name="DataTable_BusyGenerating" xml:space="preserve"><value>📊 AI:n läser dokumenten och sammanställer tabellen ({template})…</value></data>
+  <data name="DataTable_FormTitle" xml:space="preserve"><value>➕ Ny datatabell</value></data>
+  <data name="DataTable_ColumnsExample" xml:space="preserve"><value>Kolumner t.ex.: {columns}</value></data>
+  <data name="DataTable_CustomPlaceholder" xml:space="preserve"><value>t.ex. Alla skatter med skattesats, beskattningsunderlag och exempel</value></data>
+  <data name="DataTable_ColumnsPlaceholder" xml:space="preserve"><value>t.ex. Skatt, Skattesats, Exempel</value></data>
+  <data name="DataTable_ColumnsHint" xml:space="preserve"><value>Lämna tomt så föreslår AI:n lämpliga kolumner. Kolumnen ”{source}” läggs alltid till automatiskt.</value></data>
+  <data name="DataTable_TopicPlaceholder" xml:space="preserve"><value>t.ex. Fotosyntes</value></data>
+  <data name="DataTable_TopicHint" xml:space="preserve"><value>Avgränsar tabellen till matchande textavsnitt; annars används hela materialet.</value></data>
+  <data name="Report_WebQueryPlaceholder" xml:space="preserve"><value>t.ex. aktuell forskning om C4-växter</value></data>
+  <data name="WebForm_Title" xml:space="preserve"><value>Söker även på webben när den skapas. Bara söktexten du anger nedan skickas – aldrig dina dokument.</value></data>
+  <data name="DataTable_AppendWebSearch" xml:space="preserve"><value>🌐 Sök även på webben vid tillägg</value></data>
+  <data name="WebForm_QueryLabel" xml:space="preserve"><value>Sök på webben efter</value></data>
+  <data name="WebForm_QueryPlaceholder" xml:space="preserve"><value>t.ex. nyckeltal fotosyntes C4-växter</value></data>
+  <data name="WebForm_QueryMeta" xml:space="preserve"><value>Webbsökning: ”{query}”</value></data>
+  <data name="WebForm_BadgeTitle" xml:space="preserve"><value>Innehåller information från webben</value></data>
+  <data name="WebForm_Busy" xml:space="preserve"><value>🌐 Söker på webben…</value></data>
+  <data name="DataTable_Saved" xml:space="preserve"><value>📊 Sparade tabeller</value></data>
+  <data name="DataTable_ItemMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# rad} other {# rader}} · {date}</value></data>
+  <data name="DataTable_DeleteTable" xml:space="preserve"><value>Ta bort tabell</value></data>
+  <data name="DataTable_ShowList" xml:space="preserve"><value>Visa tabellistan</value></data>
+  <data name="DataTable_HideList" xml:space="preserve"><value>Dölj tabellistan – mer plats för tabellen</value></data>
+  <data name="DataTable_TopicMeta" xml:space="preserve"><value>Ämne: {topic}</value></data>
+  <data name="DataTable_SizeMeta" xml:space="preserve"><value>{rows}/{max, plural, one {# rad} other {# rader}} · {columns, plural, one {# kolumn} other {# kolumner}}</value></data>
+  <data name="DataTable_SourcesMeta" xml:space="preserve"><value>Källor: {sources}</value></data>
+  <data name="DataTable_AddMoreRowsTitle" xml:space="preserve"><value>AI:n letar efter fler rader i dokumenten; dubbletter hoppas över</value></data>
+  <data name="DataTable_AddRow" xml:space="preserve"><value>➕ Rad</value></data>
+  <data name="DataTable_AddRowTitle" xml:space="preserve"><value>Lägg till en tom rad</value></data>
+  <data name="DataTable_AddColumn" xml:space="preserve"><value>➕ Kolumn</value></data>
+  <data name="DataTable_AddColumnTitle" xml:space="preserve"><value>Lägg till kolumn</value></data>
+  <data name="DataTable_NewColumnPlaceholder" xml:space="preserve"><value>Namn på den nya kolumnen</value></data>
+  <data name="DataTable_Add" xml:space="preserve"><value>Lägg till</value></data>
+  <data name="DataTable_FilterPlaceholder" xml:space="preserve"><value>🔍 Filtrera (alla ord måste finnas)</value></data>
+  <data name="DataTable_FilterCount" xml:space="preserve"><value>{visible} av {total, plural, one {# rad} other {# rader}}</value></data>
+  <data name="DataTable_ClearFilter" xml:space="preserve"><value>Rensa filter</value></data>
+  <data name="DataTable_ExportFilteredTitle" xml:space="preserve"><value>Annars exporteras alla rader (i aktuell sorteringsordning)</value></data>
+  <data name="DataTable_ExportFilteredOnly" xml:space="preserve"><value>Exportera bara filtrerade rader</value></data>
+  <data name="DataTable_ClearSort" xml:space="preserve"><value>Ta bort sortering</value></data>
+  <data name="DataTable_ExcelTitle" xml:space="preserve"><value>Spara som Excel-arbetsbok</value></data>
+  <data name="DataTable_CsvTitle" xml:space="preserve"><value>Spara som CSV-fil (semikolon, för Excel)</value></data>
+  <data name="DataTable_MarkdownTitle" xml:space="preserve"><value>Spara som Markdown-tabell</value></data>
+  <data name="DataTable_PdfTitle" xml:space="preserve"><value>Skriv ut eller spara som PDF (aktuell vy)</value></data>
+  <data name="DataTable_PrintMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# rad} other {# rader}} · StudyScope, {date}</value></data>
+  <data name="DataTable_DeleteColumnConfirm" xml:space="preserve"><value>Ta bort ”{name}”?</value></data>
+  <data name="DataTable_Sort" xml:space="preserve"><value>Sortera</value></data>
+  <data name="DataTable_RenameColumn" xml:space="preserve"><value>Byt namn på kolumn</value></data>
+  <data name="DataTable_DeleteColumn" xml:space="preserve"><value>Ta bort kolumn</value></data>
+  <data name="DataTable_SortBySource" xml:space="preserve"><value>Sortera efter källa</value></data>
+  <data name="DataTable_DeleteRow" xml:space="preserve"><value>Ta bort rad</value></data>
+  <data name="DataTable_NoFilterMatch" xml:space="preserve"><value>Ingen rad matchar filtret.</value></data>
+  <data name="DataTable_NoRows" xml:space="preserve"><value>Tabellen har inga rader än.</value></data>
+  <data name="DataTable_EditHint" xml:space="preserve"><value>Dubbelklicka på en cell för att redigera den – Enter verkställer, Esc avbryter. Ändringar sparas direkt.</value></data>
+  <data name="DataTable_SourceCellTitle" xml:space="preserve"><value>Källdokument – dubbelklicka för att ändra</value></data>
+  <data name="DataTable_EmptyTitle" xml:space="preserve"><value>Ingen tabell har valts än.</value></data>
+  <data name="DataTable_EmptyHint" xml:space="preserve"><value>Markera dokumenten till vänster, välj en mall och klicka på ”{button}”. AI:n plockar ut uppgifterna ur ditt material – varje rad med sin källa. Tabellen kan sorteras, filtreras, redigeras och sparas som Excel, CSV, Markdown eller PDF.</value></data>
+  <data name="DataTable_PrintTip" xml:space="preserve"><value>Alternativ: spara tabellen som ”{button}” och skriv ut den där.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Rapporter: {profile}</value></data>
+  <data name="Report_New" xml:space="preserve"><value>➕ Ny rapport</value></data>
+  <data name="Report_Busy" xml:space="preserve"><value>📑 AI:n läser dokumenten och skriver rapporten ({template})…</value></data>
+  <data name="Report_FormTitle" xml:space="preserve"><value>➕ Ny rapport</value></data>
+  <data name="Report_CustomPlaceholder" xml:space="preserve"><value>t.ex. Jämför skatterna i en översikt med för- och nackdelar</value></data>
+  <data name="Report_EmbedTitle" xml:space="preserve"><value>Bädda in studioinnehåll</value></data>
+  <data name="Report_EmbedMindmapFull" xml:space="preserve"><value>🧠 Tankekarta</value></data>
+  <data name="Report_EmbedFlashcardsFull" xml:space="preserve"><value>🎴 Studiekort</value></data>
+  <data name="Report_EmbedQuizFull" xml:space="preserve"><value>❓ Testa dig själv (quizfrågor)</value></data>
+  <data name="Report_EmbedPresentationFull" xml:space="preserve"><value>📽️ Presentation</value></data>
+  <data name="Report_EmbedDataTablesFull" xml:space="preserve"><value>📊 Datatabeller</value></data>
+  <data name="Report_EmbedAudioFull" xml:space="preserve"><value>🎧 Ljudmanus (text)</value></data>
+  <data name="Report_EmbedVideoFull" xml:space="preserve"><value>🎬 Videomanus (text)</value></data>
+  <data name="Report_MindmapPresent" xml:space="preserve"><value>finns</value></data>
+  <data name="Report_MindmapMissing" xml:space="preserve"><value>ingen än</value></data>
+  <data name="Report_SlideCount" xml:space="preserve"><value>{count, plural, one {# bild} other {# bilder}}</value></data>
+  <data name="Report_EmbedHint" xml:space="preserve"><value>Saknat innehåll skapar du på flikarna Tankekarta, Studiekort, Quiz, Presentation, Datatabell, Ljud och Video.</value></data>
+  <data name="Report_Saved" xml:space="preserve"><value>📑 Sparade rapporter</value></data>
+  <data name="Report_ItemMeta" xml:space="preserve"><value>{template} · {date}</value></data>
+  <data name="Report_DeleteReport" xml:space="preserve"><value>Ta bort rapport</value></data>
+  <data name="Report_Embedded" xml:space="preserve"><value>Inbäddat:</value></data>
+  <data name="Report_EmbedMindmap" xml:space="preserve"><value>Tankekarta</value></data>
+  <data name="Report_EmbedFlashcards" xml:space="preserve"><value>Studiekort</value></data>
+  <data name="Report_EmbedQuiz" xml:space="preserve"><value>Testa dig själv</value></data>
+  <data name="Report_EmbedPresentation" xml:space="preserve"><value>Presentation</value></data>
+  <data name="Report_EmbedDataTables" xml:space="preserve"><value>Datatabeller</value></data>
+  <data name="Report_EmbedAudio" xml:space="preserve"><value>Ljudmanus</value></data>
+  <data name="Report_EmbedVideo" xml:space="preserve"><value>Videomanus</value></data>
+  <data name="Report_WordTitle" xml:space="preserve"><value>Spara som Word-dokument</value></data>
+  <data name="Report_PdfTitle" xml:space="preserve"><value>Skriv ut eller spara som PDF (allt expanderat, med lösningar)</value></data>
+  <data name="Report_MarkdownTitle" xml:space="preserve"><value>Spara som Markdown-fil</value></data>
+  <data name="Report_TextTitle" xml:space="preserve"><value>Spara som ren textfil</value></data>
+  <data name="Report_HtmlTitle" xml:space="preserve"><value>Spara som interaktiv webbsida – fungerar i webbläsaren även utan StudyScope</value></data>
+  <data name="Report_EmbedPlayersTitle" xml:space="preserve"><value>Bara för ”{button}”: en spelare per video med bilder, punkter och ljud. Ljud bara med en aktuell Gemini-ljudfil, annars tyst i fast takt.</value></data>
+  <data name="Report_EmbedPlayers" xml:space="preserve"><value>🎬 Bädda in videor i HTML-rapporten (spelare med bilder och ljud)</value></data>
+  <data name="Report_UseMp3" xml:space="preserve"><value>Ljud som MP3 (mindre)</value></data>
+  <data name="Report_FrameTitle" xml:space="preserve"><value>Rapport</value></data>
+  <data name="Report_EmptyTitle" xml:space="preserve"><value>Ingen rapport har valts än.</value></data>
+  <data name="Report_EmptyHint" xml:space="preserve"><value>Markera dokumenten till vänster, välj en mall och klicka på ”{button}”. Rapporten visas interaktivt – med tankekarta, studiekort, testa dig själv, bilder och datatabeller – och kan sparas som Word, PDF, Markdown, text eller HTML.</value></data>
+  <data name="Report_EmbedUnavailable" xml:space="preserve"><value>Finns inte än – skapa det på motsvarande flik</value></data>
+  <data name="Report_PrintTip" xml:space="preserve"><value>Alternativ: spara rapporten som ”{button}”, öppna den i webbläsaren och skriv ut den eller spara den som PDF där.</value></data>
+  <data name="Report_HtmlButton" xml:space="preserve"><value>🌐 HTML</value></data>
+  <data name="DataTable_ExcelButton" xml:space="preserve"><value>📗 Excel</value></data>
+  <data name="Common_TitleLabel" xml:space="preserve"><value>Rubrik</value></data>
+  <data name="Common_TitleOptionalHint" xml:space="preserve"><value>(valfritt – annars väljer AI:n en)</value></data>
+  <data name="Common_OptionalHint" xml:space="preserve"><value>(valfritt)</value></data>
+  <data name="Common_NoActiveDocument" xml:space="preserve"><value>inget dokument markerat</value></data>
+  <data name="Common_ActiveDocuments" xml:space="preserve"><value>{count, plural, one {# markerat dokument} other {# markerade dokument}}</value></data>
+  <data name="Common_BasedOn" xml:space="preserve"><value>{items} · Baserat på: {documents}</value></data>
+  <data name="DataTable_NoTables" xml:space="preserve"><value>Inga tabeller än</value></data>
+  <data name="DataTable_TableCount" xml:space="preserve"><value>{count, plural, one {# tabell} other {# tabeller}}</value></data>
+  <data name="DataTable_ColumnsLabel" xml:space="preserve"><value>Kolumner</value></data>
+  <data name="DataTable_ColumnsLabelHint" xml:space="preserve"><value>(valfritt – avgränsade med kommatecken)</value></data>
+  <data name="DataTable_TopicLabel" xml:space="preserve"><value>Ämne/sökord</value></data>
+  <data name="DataTable_SaveAsTitle" xml:space="preserve"><value>Spara datatabell som…</value></data>
+  <data name="Report_NoReports" xml:space="preserve"><value>Inga rapporter än</value></data>
+  <data name="Report_ReportCount" xml:space="preserve"><value>{count, plural, one {# rapport} other {# rapporter}}</value></data>
+  <data name="Report_SaveAsTitle" xml:space="preserve"><value>Spara rapport som…</value></data>
+  <data name="Common_TechnicalDetails" xml:space="preserve"><value>Tekniska detaljer</value></data>
+  <data name="Common_Play" xml:space="preserve"><value>Spela upp</value></data>
+  <data name="Common_Paused" xml:space="preserve"><value>pausad</value></data>
+  <data name="Common_Tempo" xml:space="preserve"><value>Hastighet</value></data>
+  <data name="Common_TempoTitle" xml:space="preserve"><value>Talhastighet</value></data>
+  <data name="Common_EditHintCtrlEnter" xml:space="preserve"><value>Ctrl+Enter verkställer, Esc avbryter.</value></data>
+  <data name="Common_DoubleClickToEdit" xml:space="preserve"><value>Dubbelklicka för att redigera</value></data>
+  <data name="Common_SourcesMeta" xml:space="preserve"><value>Källor: {sources}</value></data>
+  <data name="Common_CreatedOn" xml:space="preserve"><value>skapad {date}</value></data>
+  <data name="Common_GenerateNow" xml:space="preserve"><value>Skapa nu</value></data>
+  <data name="Common_EstimatePrefix" xml:space="preserve"><value>Uppskattning: {estimate}</value></data>
+  <data name="Speech_PanelTitle" xml:space="preserve"><value>🔊 Talsyntes</value></data>
+  <data name="Speech_RecheckTitle" xml:space="preserve"><value>Kontrollera tillgänglighet och röster igen (t.ex. efter att en röst har installerats)</value></data>
+  <data name="Speech_NotAvailableTitle" xml:space="preserve"><value>Inte tillgänglig: {message} {hint}</value></data>
+  <data name="Speech_Current" xml:space="preserve"><value>Aktuell:</value></data>
+  <data name="Speech_SetupGemini" xml:space="preserve"><value>⚙️ Konfigurera Gemini TTS (Inställningar › Talsyntes)</value></data>
+  <data name="Speech_Voice" xml:space="preserve"><value>Röst</value></data>
+  <data name="Speech_VoiceFor" xml:space="preserve"><value>Röst ({role})</value></data>
+  <data name="Speech_VoiceAuto" xml:space="preserve"><value>Automatisk ({voice})</value></data>
+  <data name="Speech_VoiceDefault" xml:space="preserve"><value>Standard</value></data>
+  <data name="Speech_VoiceOnline" xml:space="preserve"><value>online</value></data>
+  <data name="Speech_FileExport" xml:space="preserve"><value>💾 Filexport: {hint}</value></data>
+  <data name="Speech_SettingsTitle" xml:space="preserve"><value>Ändra nyckel, modell och röster</value></data>
+  <data name="Speech_Settings" xml:space="preserve"><value>⚙️ Nyckel, modell, röster</value></data>
+  <data name="Speech_LocalAiNote" xml:space="preserve"><value>ℹ️ {hint} Ollama och LM Studio kan inte själva generera tal.</value></data>
+  <data name="Speech_SetupFfmpeg" xml:space="preserve"><value>⚙️ Konfigurera ffmpeg</value></data>
+  <data name="SystemVoice_NotReady" xml:space="preserve"><value>Talsyntesen är inte redo än. Öppna fliken igen.</value></data>
+  <data name="SystemVoice_NotSupported" xml:space="preserve"><value>Ditt system tillhandahåller ingen talsyntes.</value></data>
+  <data name="SystemVoice_VoiceUnavailable" xml:space="preserve"><value>Den valda rösten är inte tillgänglig. Välj en annan röst.</value></data>
+  <data name="SystemVoice_LanguageUnavailable" xml:space="preserve"><value>Ingen röst är installerad för språket. Installera en röst för avsnittets språk eller välj en annan röst.</value></data>
+  <data name="SystemVoice_NoAudioDevice" xml:space="preserve"><value>Det gick inte att starta talsyntesen. Är en ljudenhet ansluten och aktiverad?</value></data>
+  <data name="SystemVoice_Network" xml:space="preserve"><value>Den valda onlinerösten kan inte nås. Välj en röst för offlinebruk eller kontrollera internetanslutningen.</value></data>
+  <data name="SystemVoice_Blocked" xml:space="preserve"><value>Talsyntesen blockerades av systemet. Klicka på ”{button}” igen.</value></data>
+  <data name="SystemVoice_Failed" xml:space="preserve"><value>Talsyntesen misslyckades ({code}).</value></data>
+  <data name="Audio_Title" xml:space="preserve"><value>Ljudsammanfattning: {profile}</value></data>
+  <data name="Audio_NoItems" xml:space="preserve"><value>Inga avsnitt än</value></data>
+  <data name="Audio_ItemCount" xml:space="preserve"><value>{count, plural, one {# avsnitt} other {# avsnitt}}</value></data>
+  <data name="Audio_New" xml:space="preserve"><value>➕ Nytt avsnitt</value></data>
+  <data name="Audio_Mp3Saving" xml:space="preserve"><value>🎵 Sparar MP3… {percent} %</value></data>
+  <data name="Audio_CancelNoHalfFile" xml:space="preserve"><value>Om du avbryter blir ingen ofullständig fil kvar.</value></data>
+  <data name="Audio_Generating" xml:space="preserve"><value>🎙️ {provider} skapar ljudfilen… {progress}</value></data>
+  <data name="Audio_GeneratingHint" xml:space="preserve"><value>Långa manus skapas i flera delar. Om du avbryter sparas ingen fil.</value></data>
+  <data name="Audio_BusyScript" xml:space="preserve"><value>🎧 AI:n läser dokumenten och skriver manuset ({format}, {length})…</value></data>
+  <data name="Audio_BusyHint" xml:space="preserve"><value>Beroende på modell och längd kan det ta en stund.</value></data>
+  <data name="Audio_FormTitle" xml:space="preserve"><value>➕ Nytt ljudavsnitt</value></data>
+  <data name="Audio_Format" xml:space="preserve"><value>Format</value></data>
+  <data name="Audio_Length" xml:space="preserve"><value>Längd</value></data>
+  <data name="Audio_TopicLabel" xml:space="preserve"><value>Fokus/ämne</value></data>
+  <data name="Audio_TopicPlaceholder" xml:space="preserve"><value>t.ex. Fotosyntes</value></data>
+  <data name="Audio_TopicHint" xml:space="preserve"><value>Avgränsar avsnittet till matchande textavsnitt; annars används hela materialet.</value></data>
+  <data name="Audio_FormHint" xml:space="preserve"><value>Manuset skrivs av AI:n från dina inställningar; det läses upp med den valda talsyntesen.</value></data>
+  <data name="Audio_Saved" xml:space="preserve"><value>🎧 Sparade avsnitt</value></data>
+  <data name="Audio_ItemMeta" xml:space="preserve"><value>{format} · {minutes} · {date}</value></data>
+  <data name="Audio_DeleteItem" xml:space="preserve"><value>Ta bort avsnittet (inklusive ljudfil)</value></data>
+  <data name="Audio_HeadMeta" xml:space="preserve"><value>{format} · {segments} · {words, plural, one {# ord} other {# ord}} · {minutes}</value></data>
+  <data name="Audio_FocusMeta" xml:space="preserve"><value>Fokus: {topic}</value></data>
+  <data name="Audio_ExportTextTitle" xml:space="preserve"><value>Spara manuset som textfil</value></data>
+  <data name="Audio_ExportMarkdownTitle" xml:space="preserve"><value>Spara manuset som Markdown</value></data>
+  <data name="Audio_PreviousSegment" xml:space="preserve"><value>Föregående segment</value></data>
+  <data name="Audio_NextSegment" xml:space="preserve"><value>Nästa segment</value></data>
+  <data name="Audio_ChangeSpeaker" xml:space="preserve"><value>Byt talare</value></data>
+  <data name="Audio_PausedBadge" xml:space="preserve"><value>⏸ pausad</value></data>
+  <data name="Audio_Speaking" xml:space="preserve"><value>🔊 talar…</value></data>
+  <data name="Audio_PlayFromHere" xml:space="preserve"><value>Läs upp härifrån</value></data>
+  <data name="Audio_EditText" xml:space="preserve"><value>Redigera text</value></data>
+  <data name="Audio_InsertAfter" xml:space="preserve"><value>Infoga segment efter</value></data>
+  <data name="Audio_DeleteSegment" xml:space="preserve"><value>Ta bort segment</value></data>
+  <data name="Audio_AppendSegment" xml:space="preserve"><value>➕ Lägg till segment i slutet</value></data>
+  <data name="Audio_Empty" xml:space="preserve"><value>Välj ett avsnitt till vänster eller skapa ett nytt.</value></data>
+  <data name="Audio_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS skapar en ljudfil (WAV), med två röster för en podd (berättare/programledare: &lt;b&gt;{primary}&lt;/b&gt;, expert: &lt;b&gt;{secondary}&lt;/b&gt;).</value></data>
+  <data name="Audio_FileLabel" xml:space="preserve"><value>🎵 Ljudfil:</value></data>
+  <data name="Audio_FileDuration" xml:space="preserve"><value>{duration} min</value></data>
+  <data name="Audio_ExportWavTitle" xml:space="preserve"><value>Spara ljudfil (WAV) som…</value></data>
+  <data name="Audio_ExportWav" xml:space="preserve"><value>💾 Exportera WAV</value></data>
+  <data name="Audio_ExportMp3Title" xml:space="preserve"><value>Spara som MP3 – {estimate}</value></data>
+  <data name="Audio_ExportMp3" xml:space="preserve"><value>🎵 Exportera MP3</value></data>
+  <data name="Audio_DeleteFileConfirm" xml:space="preserve"><value>Ta bort ljudfilen?</value></data>
+  <data name="Audio_DeleteFileTitle" xml:space="preserve"><value>Ta bara bort ljudfilen (manuset finns kvar)</value></data>
+  <data name="Audio_Mp3Reason" xml:space="preserve"><value>🎵 MP3: {reason}</value></data>
+  <data name="Audio_FileMissing" xml:space="preserve"><value>⚠️ Ljudfilen hittades inte (flyttad eller borttagen). Skapa den igen vid behov.</value></data>
+  <data name="Audio_FileOutdated" xml:space="preserve"><value>✏️ Manuset har ändrats efter att ljudfilen skapades – ljudfilen innehåller fortfarande den gamla versionen. Skapa den igen så att ljud och text stämmer överens.</value></data>
+  <data name="Audio_LiveWithSystemVoice" xml:space="preserve"><value>▶ läser upp med systemrösten. Välj ”Gemini TTS” ovan för att spela upp ljudfilen.</value></data>
+  <data name="Audio_ConfirmGenerate" xml:space="preserve"><value>🎙️ Skapa ljudfil med {provider}?</value></data>
+  <data name="Audio_ReplaceHint" xml:space="preserve"><value>Den befintliga ljudfilen ersätts först när den nya är helt klar.</value></data>
+  <data name="Audio_SentToGoogle" xml:space="preserve"><value>🔒 Manustexten skickas då till Google.</value></data>
+  <data name="Audio_GenerateFileTitle" xml:space="preserve"><value>Skapa ljudfil (kostnad och storlek visas först)</value></data>
+  <data name="Audio_RegenerateFile" xml:space="preserve"><value>🎙️ Skapa ljudfilen igen</value></data>
+  <data name="Audio_FormatWav" xml:space="preserve"><value>WAV-ljudfil (*.wav)</value></data>
+  <data name="Audio_FormatMp3" xml:space="preserve"><value>MP3-ljudfil (*.mp3)</value></data>
+  <data name="Audio_SaveWavTitle" xml:space="preserve"><value>Spara ljudfil som…</value></data>
+  <data name="Audio_SaveMp3Title" xml:space="preserve"><value>Spara som MP3…</value></data>
+  <data name="Audio_SaveScriptTitle" xml:space="preserve"><value>Spara manus som…</value></data>
+  <data name="Video_Title" xml:space="preserve"><value>Videoöversikt: {profile}</value></data>
+  <data name="Video_Subtitle" xml:space="preserve"><value>Förklaringsvideo med berättarröst från en presentation – en berättartext per bild, uppspelad som en video.</value></data>
+  <data name="Video_New" xml:space="preserve"><value>➕ Ny video</value></data>
+  <data name="Video_ExportCancelHint" xml:space="preserve"><value>Om du avbryter stoppas ffmpeg; ingen ofullständig fil blir kvar och tillfälliga bilder tas bort.</value></data>
+  <data name="Video_AudioCancelHint" xml:space="preserve"><value>Färdiga scener behålls om du avbryter; ingen ofullständig fil blir kvar.</value></data>
+  <data name="Video_PleaseWait" xml:space="preserve"><value>Vänta…</value></data>
+  <data name="Video_Videos" xml:space="preserve"><value>🎬 Videor ({count})</value></data>
+  <data name="Video_ItemMeta" xml:space="preserve"><value>{slides} · {minutes} · {date}</value></data>
+  <data name="Video_SourcesTitle" xml:space="preserve"><value>Videon skapades från de här dokumenten</value></data>
+  <data name="Video_SourceUnknown" xml:space="preserve"><value>Okänd källa</value></data>
+  <data name="Video_DeleteVideo" xml:space="preserve"><value>Ta bort videon inklusive ljudfiler</value></data>
+  <data name="Video_HeadMeta" xml:space="preserve"><value>{slides} · {words, plural, one {# ord} other {# ord}} · {minutes}</value></data>
+  <data name="Video_NarrationFromNotes" xml:space="preserve"><value>Berättartext från anteckningarna</value></data>
+  <data name="Video_NarrationFromAi" xml:space="preserve"><value>Berättartext från AI:n</value></data>
+  <data name="Video_OwnSlides" xml:space="preserve"><value>egna bilder</value></data>
+  <data name="Video_PresentationSlides" xml:space="preserve"><value>bilder från presentationen</value></data>
+  <data name="Video_ExportTextTitle" xml:space="preserve"><value>Spara berättartexten som textfil</value></data>
+  <data name="Video_ExportMarkdownTitle" xml:space="preserve"><value>Spara berättartexten som Markdown</value></data>
+  <data name="Video_HtmlTitle" xml:space="preserve"><value>Spara som interaktiv webbsida – bilder, punkter och ljud fungerar i webbläsaren även utan StudyScope</value></data>
+  <data name="Video_Mp4Title" xml:space="preserve"><value>Spara som MP4-video (1920 × 1080, H.264) – kan spelas upp på alla enheter och laddas upp</value></data>
+  <data name="Video_Mp4Reason" xml:space="preserve"><value>🎞️ MP4: {reason}</value></data>
+  <data name="Video_Mp4ConfirmTitle" xml:space="preserve"><value>🎞️ Spara videon som MP4 (1920 × 1080)</value></data>
+  <data name="Video_NoAudioHint" xml:space="preserve"><value>🔇 {reason} Skapa först ljudet med Gemini TTS för att få ljud.</value></data>
+  <data name="Video_Mp4Explanation" xml:space="preserve"><value>Bilderna ser ut som här på fliken; punkterna visas en i taget och bilderna tonas över i varandra. Tids- och storleksuppgifterna är uppskattningar.</value></data>
+  <data name="Video_SaveMp4" xml:space="preserve"><value>💾 Spara MP4…</value></data>
+  <data name="Video_Mp3TrackTitle" xml:space="preserve"><value>Spara bara ljudspåret som MP3 (64 kbit/s mono)</value></data>
+  <data name="Video_Mp3Track" xml:space="preserve"><value>🎵 Bara ljudspår (MP3)…</value></data>
+  <data name="Video_HtmlConfirmTitle" xml:space="preserve"><value>🌐 Spara videon som interaktiv HTML-fil</value></data>
+  <data name="Video_HtmlSize" xml:space="preserve"><value>Ungefärlig filstorlek: &lt;b&gt;{size}&lt;/b&gt;</value></data>
+  <data name="Video_HtmlUseMp3" xml:space="preserve"><value>Bädda in ljudet som MP3 (mindre fil, via ffmpeg)</value></data>
+  <data name="Video_HtmlWavHint" xml:space="preserve"><value>Ljudet bäddas in som WAV (≈ 3,9 MB per minut). Med ffmpeg vore MP3 möjligt (betydligt mindre).</value></data>
+  <data name="Video_Save" xml:space="preserve"><value>💾 Spara…</value></data>
+  <data name="Video_PresentationChanged" xml:space="preserve"><value>📝 &lt;b&gt;Presentationen har ändrats.&lt;/b&gt; Videon visar fortfarande bilderna från när den skapades. ”{button}” tar över de nya bilderna; befintlig berättartext behålls och nya bilder får texten från anteckningarna.</value></data>
+  <data name="Video_RefreshSlides" xml:space="preserve"><value>🔄 Uppdatera bilder</value></data>
+  <data name="Video_PresentationMissing" xml:space="preserve"><value>ℹ️ Profilens presentation har tagits bort – videon fortsätter att använda sin egen kopia av bilderna.</value></data>
+  <data name="Video_ShowSlide" xml:space="preserve"><value>Visa den här bilden</value></data>
+  <data name="Video_SceneHeading" xml:space="preserve"><value>Bild {number}: {title}</value></data>
+  <data name="Video_Running" xml:space="preserve"><value>🔊 spelas upp…</value></data>
+  <data name="Video_SceneAudioTitle" xml:space="preserve"><value>Ljud för den här scenen</value></data>
+  <data name="Video_SceneAudioOutdated" xml:space="preserve"><value>✏️ Ljudet är inaktuellt</value></data>
+  <data name="Video_SceneNoAudio" xml:space="preserve"><value>○ inget ljud än</value></data>
+  <data name="Video_SceneAudioCurrent" xml:space="preserve"><value>🎵 Ljudet är aktuellt</value></data>
+  <data name="Video_PlayFromHere" xml:space="preserve"><value>Spela upp härifrån</value></data>
+  <data name="Video_EditNarration" xml:space="preserve"><value>Redigera berättartext</value></data>
+  <data name="Video_EditHint" xml:space="preserve"><value>Ctrl+Enter verkställer, Esc avbryter. Tom = bild utan ljud (3 sekunder).</value></data>
+  <data name="Video_NoNarrationScene" xml:space="preserve"><value>(ingen berättartext – bilden visas i 3 sekunder utan ljud)</value></data>
+  <data name="Video_Empty" xml:space="preserve"><value>Välj en video till vänster eller skapa en ny.</value></data>
+  <data name="Video_HowTitle" xml:space="preserve"><value>Så skapas videoöversikten</value></data>
+  <data name="Video_HowSteps" xml:space="preserve"><value>1. Grunden är profilens presentation – eller så skapar AI:n nya bilder bara för den här videon.&lt;br /&gt;2. AI:n skriver en kort berättartext till varje bild (eller så används anteckningarna direkt).&lt;br /&gt;3. Vid uppspelning visas varje bild lika länge som dess berättartext varar; punkterna visas en i taget.&lt;br /&gt;4. Uppläsningen sker med systemrösten eller med Gemini TTS (ljudfil, exakt matchande bildbyten).</value></data>
+  <data name="Video_PreviousSlide" xml:space="preserve"><value>Föregående bild (←)</value></data>
+  <data name="Video_PauseKey" xml:space="preserve"><value>Pausa (Blanksteg)</value></data>
+  <data name="Video_PlayKey" xml:space="preserve"><value>Spela upp (Blanksteg)</value></data>
+  <data name="Video_NextSlide" xml:space="preserve"><value>Nästa bild (→)</value></data>
+  <data name="Video_SeekTitle" xml:space="preserve"><value>Klicka eller dra för att hoppa</value></data>
+  <data name="Video_Ended" xml:space="preserve"><value>Slut</value></data>
+  <data name="Video_ExitFullScreenTitle" xml:space="preserve"><value>Avsluta helskärm (Esc)</value></data>
+  <data name="Video_FullScreenTitle" xml:space="preserve"><value>Spela upp i helskärm (Esc avslutar)</value></data>
+  <data name="Video_FullScreen" xml:space="preserve"><value>⛶ Helskärm</value></data>
+  <data name="Video_FormTitle" xml:space="preserve"><value>➕ Ny video</value></data>
+  <data name="Video_Slides" xml:space="preserve"><value>Bilder</value></data>
+  <data name="Video_ProfilePresentation" xml:space="preserve"><value>Profilens presentation</value></data>
+  <data name="Video_PresentationInfo" xml:space="preserve"><value>”{title}” · {slides} – videon sparar en kopia av bilderna.</value></data>
+  <data name="Video_NoProfilePresentation" xml:space="preserve"><value>Ingen presentation än (fliken Presentation).</value></data>
+  <data name="Video_NewSlidesAi" xml:space="preserve"><value>Nya bilder med AI</value></data>
+  <data name="Video_NewSlidesAiDesc" xml:space="preserve"><value>Från dokumenten som är markerade till vänster – bara för den här videon; profilens presentation förblir oförändrad.</value></data>
+  <data name="Video_MismatchTitle" xml:space="preserve"><value>⚠️ Andra dokument än de markerade</value></data>
+  <data name="Video_MismatchUsePresentation" xml:space="preserve"><value>Videon skulle använda bilderna från den befintliga presentationen.</value></data>
+  <data name="Video_MismatchRegenerate" xml:space="preserve"><value>✨ Skapa i stället från de markerade dokumenten</value></data>
+  <data name="Video_MismatchNewSelected" xml:space="preserve"><value>Därför är ”{newSlides}” från de markerade dokumenten förvalt. Välj ”{presentation}” ovan om du ändå vill använda den befintliga presentationen.</value></data>
+  <data name="Video_ContentSlides" xml:space="preserve"><value>Innehållsbilder:</value></data>
+  <data name="Video_ActiveDocuments" xml:space="preserve"><value>({count, plural, one {# markerat dokument} other {# markerade dokument}})</value></data>
+  <data name="Video_UseNotes" xml:space="preserve"><value>Använd anteckningarna direkt</value></data>
+  <data name="Video_UseNotesDesc" xml:space="preserve"><value>Presentationen har utförliga anteckningar – de används som berättartext utan att AI:n anropas.</value></data>
+  <data name="Video_FormHint" xml:space="preserve"><value>Berättartexten skrivs av AI:n från dina inställningar; den läses upp med den valda talsyntesen.</value></data>
+  <data name="Video_SystemVoiceTiming" xml:space="preserve"><value>⏱️ Bildbytena följer slutet av varje berättartext; den totala längden är till en början uppskattad.</value></data>
+  <data name="Video_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS skapar ljudet i förväg – en begäran per bild så att bildbytena passar exakt till ljudet (röst &lt;b&gt;{voice}&lt;/b&gt;). Efter ändringar skapas bara de ändrade scenerna på nytt.</value></data>
+  <data name="Video_AudioLabel" xml:space="preserve"><value>🎵 Ljud:</value></data>
+  <data name="Video_DeleteAudioConfirm" xml:space="preserve"><value>Ta bort ljudet?</value></data>
+  <data name="Video_DeleteAudioTitle" xml:space="preserve"><value>Ta bort alla ljudfiler för den här videon (berättartexten finns kvar)</value></data>
+  <data name="Video_AudioFileMissing" xml:space="preserve"><value>⚠️ Ljudfilen hittades inte (flyttad eller borttagen). Skapa ljudet igen vid behov.</value></data>
+  <data name="Video_AudioChangedScenes" xml:space="preserve"><value>✏️ Berättartext eller bilder har ändrats efter att ljudet skapades. {count, plural, one {# scen måste} other {# scener måste}} skapas på nytt – resten behålls.</value></data>
+  <data name="Video_AudioChangedAssemble" xml:space="preserve"><value>✏️ Berättartext eller bilder har ändrats efter att ljudet skapades. Ljudet behöver bara sammanfogas på nytt (kostnadsfritt).</value></data>
+  <data name="Video_LiveWithSystemVoice" xml:space="preserve"><value>▶ läser upp med systemrösten. Välj ”Gemini TTS” ovan för att spela upp Gemini-ljudet.</value></data>
+  <data name="Video_ConfirmGenerate" xml:space="preserve"><value>🎙️ Skapa ljud med {provider}?</value></data>
+  <data name="Video_ConfirmGenerateAll" xml:space="preserve"><value>🎙️ Skapa ljud för alla scener på nytt med {provider}?</value></data>
+  <data name="Video_OnlyAssemble" xml:space="preserve"><value>Alla scener är aktuella – ljudet sammanfogas bara på nytt (kostnadsfritt).</value></data>
+  <data name="Video_SentToGoogle" xml:space="preserve"><value>🔒 Berättartexten skickas då till Google. Varje scen skapas helt eller inte alls.</value></data>
+  <data name="Video_GenerateAudioTitle" xml:space="preserve"><value>Skapa ljud (kostnad och storlek visas först)</value></data>
+  <data name="Video_RegenerateChanged" xml:space="preserve"><value>🎙️ Skapa ändrade scener igen ({count})</value></data>
+  <data name="Video_AssembleButton" xml:space="preserve"><value>🎙️ {label}</value></data>
+  <data name="Video_AudioCurrent" xml:space="preserve"><value>✓ Ljudet är aktuellt.</value></data>
+  <data name="Video_RegenerateAllTitle" xml:space="preserve"><value>T.ex. efter byte av röst eller modell</value></data>
+  <data name="Video_RegenerateAll" xml:space="preserve"><value>Skapa alla scener igen</value></data>
+  <data name="Video_SaveScriptTitle" xml:space="preserve"><value>Spara berättartext som…</value></data>
+  <data name="Video_FormatMp4" xml:space="preserve"><value>MP4-video (*.mp4)</value></data>
+  <data name="Video_SaveMp4Title" xml:space="preserve"><value>Spara videon som MP4…</value></data>
+  <data name="Video_SaveMp3Title" xml:space="preserve"><value>Spara ljudspåret som MP3…</value></data>
+  <data name="Video_FormatHtml" xml:space="preserve"><value>Interaktiv webbsida (*.html)</value></data>
+  <data name="Video_SaveHtmlTitle" xml:space="preserve"><value>Spara videon som HTML…</value></data>
+  <data name="Appearance_Language" xml:space="preserve"><value>Språk</value></data>
+  <data name="Appearance_LanguageHint" xml:space="preserve"><value>Tillämpas när du klickar på ”{button}”. Chatten, dokumenten och en pågående uppspelning behålls; meddelanden som redan visas förblir på det tidigare språket. Om systemspråket inte stöds visas StudyScope på engelska.</value></data>
+  <data name="Appearance_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Appearance_ZoomIn" xml:space="preserve"><value>Zooma in</value></data>
+  <data name="Appearance_ZoomOut" xml:space="preserve"><value>Zooma ut</value></data>
+  <data name="Appearance_ZoomReset" xml:space="preserve"><value>Standardstorlek</value></data>
+  <data name="Appearance_ZoomHint" xml:space="preserve"><value>Förstorar eller förminskar hela gränssnittet och gäller direkt. Även med Ctrl + mushjul eller Ctrl + Plus / Ctrl + Minus; Ctrl + 0 återställer standardstorleken.</value></data>
+  <data name="Appearance_LanguageOverride" xml:space="preserve"><value>Språket är för närvarande inställt på ”{culture}” via miljövariabeln {variable}. Ditt val sparas och gäller så snart variabeln inte längre är angiven.</value></data>
+  <data name="Settings_OutputLanguage" xml:space="preserve"><value>Språk för AI-resultat:</value></data>
+  <data name="Settings_Tab_WebSearch" xml:space="preserve"><value>🌐 Webbsökning</value></data>
+  <data name="WebSearch_Intro" xml:space="preserve"><value>Webbsökning kompletterar svaren i chatten med träffar från internet. Den är avstängd i varje profil tills du aktiverar den med ”Sök även på webben” i sidofältet. Då skickas bara frågan som du själv skriver till söktjänsten – aldrig utdrag, filnamn eller innehåll från dina dokument.</value></data>
+  <data name="WebSearch_ProviderLabel" xml:space="preserve"><value>Söktjänst:</value></data>
+  <data name="WebSearch_NoneHint" xml:space="preserve"><value>Utan söktjänst kan webbsökning inte aktiveras i någon profil.</value></data>
+  <data name="WebSearch_TavilyKeyLabel" xml:space="preserve"><value>API-nyckel för Tavily:</value></data>
+  <data name="WebSearch_TavilyKeyPlaceholder" xml:space="preserve"><value>tvly-…</value></data>
+  <data name="WebSearch_TavilyHint" xml:space="preserve"><value>Tavily är en molntjänst med en kostnadsfri månadskvot; varje sökning kostar 1 credit. Nyckeln får du när du har registrerat dig hos Tavily. Den gäller för alla profiler.</value></data>
+  <data name="WebSearch_TavilySignup" xml:space="preserve"><value>Skaffa nyckel hos Tavily</value></data>
+  <data name="WebSearch_TavilyPrivacy" xml:space="preserve"><value>Tavily lagrar sökfrågor och kan enligt sin integritetspolicy använda dem för att förbättra tjänsten och vidarebefordra dem till sökindex från tredje part.</value></data>
+  <data name="WebSearch_SearxngUrlLabel" xml:space="preserve"><value>Adress till SearXNG-instansen:</value></data>
+  <data name="WebSearch_SearxngHint" xml:space="preserve"><value>SearXNG är en metasökmotor som du själv driver eller vars operatör du litar på. Den behöver ingen nyckel; JSON-formatet måste vara aktiverat i instansen (&lt;code&gt;search › formats: json&lt;/code&gt; i &lt;code&gt;settings.yml&lt;/code&gt;). Instansen vidarebefordrar frågan till de sökmotorer som är inställda där.</value></data>
+  <data name="WebSearch_MaxResultsLabel" xml:space="preserve"><value>Träffar per fråga:</value></data>
+  <data name="WebSearch_MaxResultsHint" xml:space="preserve"><value>Fler träffar gör begäran till AI:n längre – särskilt med lokala modeller tar svaret då längre tid.</value></data>
+  <data name="WebSearch_Test" xml:space="preserve"><value>🔌 Testa anslutning</value></data>
+  <data name="WebSearch_Testing" xml:space="preserve"><value>Kontrollerar…</value></data>
+  <data name="WebSearch_TestTitle" xml:space="preserve"><value>Söker en gång efter ”StudyScope” med de angivna värdena (1 credit med Tavily). Ingen fråga och inget dokumentinnehåll skickas.</value></data>
+  <data name="WebSearch_SaveAnyway" xml:space="preserve"><value>Spara ändå</value></data>
+  <data name="WebSearch_TavilyAccount" xml:space="preserve"><value>Öppna Tavily-kontot</value></data>
+  <data name="WebSearch_SaveTitle" xml:space="preserve"><value>Kontrollerar att åtkomsten fungerar innan inställningarna sparas (utan sökning för Tavily).</value></data>
+  <data name="Sidebar_WebSearchSettings" xml:space="preserve"><value>Inställningar för webbsökning</value></data>
+  <data name="Chat_OpenWebSearchSettings" xml:space="preserve"><value>⚙ Öppna inställningar</value></data>
+  <data name="Offline_Title" xml:space="preserve"><value>💻 Offlineröst (Piper)</value></data>
+  <data name="Offline_Intro" xml:space="preserve"><value>Skapar ljudfiler på den här datorn – kostnadsfritt och utan att någon text lämnar enheten. Programmet och rösterna laddas ned en gång; de ingår inte i installationsprogrammet. Vilken talsyntes som används väljer du på fliken ”Ljud” eller ”Video”.</value></data>
+  <data name="Offline_Program" xml:space="preserve"><value>Program</value></data>
+  <data name="Offline_Voices" xml:space="preserve"><value>Röster</value></data>
+  <data name="Offline_Download" xml:space="preserve"><value>⬇️ Ladda ned</value></data>
+  <data name="Offline_DownloadNow" xml:space="preserve"><value>Ladda ned nu</value></data>
+  <data name="Offline_Remove" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="Offline_RemoveConfirm" xml:space="preserve"><value>Ta bort nu</value></data>
+  <data name="Offline_Test" xml:space="preserve"><value>▶ Prov</value></data>
+  <data name="Offline_TestTitle" xml:space="preserve"><value>Säger en kort mening på den här datorn och visar om det fungerar (utan internet).</value></data>
+  <data name="Offline_InstallRuntime" xml:space="preserve"><value>Ladda ned Visual C++-körningsmiljön från Microsoft</value></data>
+  <data name="Offline_Recheck" xml:space="preserve"><value>Kontrollera igen</value></data>
+  <data name="Offline_License" xml:space="preserve"><value>Licens: {license} · {attribution}</value></data>
+  <data name="Offline_Folder" xml:space="preserve"><value>Plats: {path}</value></data>
+  <data name="Offline_Notice" xml:space="preserve"><value>Piper (piper1-gpl, GPL-3.0) körs som ett separat program; källkod och licenstexter finns i StudyScopes version ”piper-engine-{version}” på GitHub.</value></data>
+  <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
+  <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (moln)</value></data>
+  <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Konfigurera offlineröst (Inställningar › Talsyntes)</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Offlinerösten skapar ljudfilen på den här datorn (WAV). I en podd talar båda rollerna med samma röst.</value></data>
+  <data name="Video_PiperNote" xml:space="preserve"><value>💻 Offlinerösten skapar ljudet på den här datorn, scen för scen.</value></data>
+  <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Manustexten stannar på den här datorn.</value></data>
+  <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Berättartexten stannar på den här datorn. Varje scen skapas helt eller inte alls.</value></data>
+  <data name="Speech_ManageOffline" xml:space="preserve"><value>⚙️ Hantera offlineröst</value></data>
+  <data name="Speech_ManageOfflineTitle" xml:space="preserve"><value>Öppna Inställningar › Talsyntes (ladda ned eller ta bort programmet och röster)</value></data>
+  <data name="Offline_Update" xml:space="preserve"><value>🔄 Uppdatera</value></data>
+  <data name="Speech_UpdateOffline" xml:space="preserve"><value>⚙️ Uppdatera offlineröst (Inställningar › Talsyntes)</value></data>
+  <data name="Offline_UpdateNow" xml:space="preserve"><value>Uppdatera nu</value></data>
+  <data name="Common_FormatText" xml:space="preserve"><value>Text</value></data>
+  <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, RAG-pipeline</value></data>
+</root>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Window_SetupTitle" xml:space="preserve"><value>Instalace StudyScope</value></data>
+  <data name="Window_UninstallTitle" xml:space="preserve"><value>Odinstalovat StudyScope</value></data>
+  <data name="Header_Version" xml:space="preserve"><value>Verze {version}</value></data>
+  <data name="Header_Sandbox" xml:space="preserve"><value>Sandbox</value></data>
+  <data name="Step_Welcome" xml:space="preserve"><value>Vítejte</value></data>
+  <data name="Step_Folder" xml:space="preserve"><value>Složka</value></data>
+  <data name="Step_Options" xml:space="preserve"><value>Možnosti</value></data>
+  <data name="Step_Installation" xml:space="preserve"><value>Instalace</value></data>
+  <data name="Step_Finished" xml:space="preserve"><value>Hotovo</value></data>
+  <data name="Step_Label" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Button_Back" xml:space="preserve"><value>Zpět</value></data>
+  <data name="Button_Next" xml:space="preserve"><value>Další</value></data>
+  <data name="Button_Install" xml:space="preserve"><value>Nainstalovat</value></data>
+  <data name="Button_Update" xml:space="preserve"><value>Aktualizovat</value></data>
+  <data name="Button_Retry" xml:space="preserve"><value>Zkusit znovu</value></data>
+  <data name="Button_Finish" xml:space="preserve"><value>Dokončit</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="Button_Uninstall" xml:space="preserve"><value>Odinstalovat</value></data>
+  <data name="Button_Browse" xml:space="preserve"><value>Procházet…</value></data>
+  <data name="Button_ConfirmDelete" xml:space="preserve"><value>Trvale odstranit</value></data>
+  <data name="Hint_ClickToContinue" xml:space="preserve"><value>Pokračujte kliknutím na „{button}“.</value></data>
+  <data name="Hint_ClickToStart" xml:space="preserve"><value>Začněte kliknutím na „{button}“.</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Vítejte</value></data>
+  <data name="Welcome_Lead" xml:space="preserve"><value>Tento průvodce nainstaluje do vašeho počítače &lt;strong&gt;StudyScope {version}&lt;/strong&gt; – výukový software pro chat s dokumenty a učení s kartičkami s podporou AI. Z vašich podkladů StudyScope vytvoří také myšlenkové mapy, prezentace, kvízy, datové tabulky, zprávy, audio shrnutí k poslechu a namluvená vysvětlující videa.</value></data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve"><value>Instalační balíček není součástí.</value></data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve"><value>Tento instalační program byl sestaven bez programových souborů StudyScope (vývojové sestavení). Použijte instalační program vytvořený sestavovacím skriptem.</value></data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve"><value>StudyScope {version} je již nainstalován.</value></data>
+  <data name="Welcome_UpdateText" xml:space="preserve"><value>Instalační program aktualizuje instalaci ve složce &lt;code&gt;{folder}&lt;/code&gt; na verzi {version}.</value></data>
+  <data name="Welcome_PerUser" xml:space="preserve"><value>Instalace jen pro váš uživatelský účet – nejsou potřeba práva správce</value></data>
+  <data name="Welcome_KeepsData" xml:space="preserve"><value>Vaše profily a nastavení se při aktualizacích zachovají</value></data>
+  <data name="Welcome_Uninstall" xml:space="preserve"><value>Odinstalovat lze kdykoli pomocí instalačního programu</value></data>
+  <data name="Welcome_Ffmpeg" xml:space="preserve"><value>Volitelně: s bezplatným programem ffmpeg exportuje StudyScope videa do MP4 a zvuk do MP3 (neinstaluje se spolu se StudyScope)</value></data>
+  <data name="Folder_Title" xml:space="preserve"><value>Instalační složka</value></data>
+  <data name="Folder_LeadUpdate" xml:space="preserve"><value>Aktualizace se zapíše do složky stávající instalace.</value></data>
+  <data name="Folder_LeadNew" xml:space="preserve"><value>Vyberte, kam se má StudyScope nainstalovat.</value></data>
+  <data name="Folder_Label" xml:space="preserve"><value>Cílová složka</value></data>
+  <data name="Folder_UseDefault" xml:space="preserve"><value>Použít výchozí složku ({folder})</value></data>
+  <data name="Folder_DataSeparateTitle" xml:space="preserve"><value>Vaše data zůstávají oddělená.</value></data>
+  <data name="Folder_DataSeparateText" xml:space="preserve"><value>Profily, seznamy dokumentů a nastavení AI jsou uloženy ve složce &lt;code&gt;{folder}&lt;/code&gt; a instalace ani aktualizace je nemění.</value></data>
+  <data name="Folder_PickerTitle" xml:space="preserve"><value>Vybrat instalační složku</value></data>
+  <data name="Options_Title" xml:space="preserve"><value>Možnosti</value></data>
+  <data name="Options_Lead" xml:space="preserve"><value>Vyberte, které zástupce vytvořit.</value></data>
+  <data name="Options_DesktopShortcut" xml:space="preserve"><value>Zástupce na ploše</value></data>
+  <data name="Options_Summary" xml:space="preserve"><value>Souhrn</value></data>
+  <data name="Options_Action" xml:space="preserve"><value>Akce</value></data>
+  <data name="Options_ActionUpdate" xml:space="preserve"><value>Aktualizace z verze {from} na {to}</value></data>
+  <data name="Options_ActionNew" xml:space="preserve"><value>Nová instalace verze {version}</value></data>
+  <data name="Options_UserData" xml:space="preserve"><value>Uživatelská data</value></data>
+  <data name="Options_UserDataKept" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; (zachována)</value></data>
+  <data name="Progress_TitleInstall" xml:space="preserve"><value>Instalace StudyScope</value></data>
+  <data name="Progress_TitleUpdate" xml:space="preserve"><value>Aktualizace StudyScope</value></data>
+  <data name="Progress_PleaseWait" xml:space="preserve"><value>Počkejte, než se zkopírují všechny soubory.</value></data>
+  <data name="Progress_ErrorTitle" xml:space="preserve"><value>Instalaci nelze dokončit.</value></data>
+  <data name="Progress_Percent" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Finish_TitleInstall" xml:space="preserve"><value>Instalace je dokončena</value></data>
+  <data name="Finish_TitleUpdate" xml:space="preserve"><value>Aktualizace je dokončena</value></data>
+  <data name="Finish_LeadInstall" xml:space="preserve"><value>StudyScope {version} byl úspěšně nainstalován.</value></data>
+  <data name="Finish_LeadUpdate" xml:space="preserve"><value>StudyScope {version} byl úspěšně aktualizován.</value></data>
+  <data name="Finish_InstalledIn" xml:space="preserve"><value>Nainstalováno do</value></data>
+  <data name="Finish_Uninstall" xml:space="preserve"><value>Odinstalace</value></data>
+  <data name="Finish_UninstallHintWindows" xml:space="preserve"><value>Přes Nastavení → Aplikace → Nainstalované aplikace → StudyScope</value></data>
+  <data name="Finish_UninstallHintLinux" xml:space="preserve"><value>Přes položku nabídky (kliknutí pravým tlačítkem → „{action}“) nebo „bash install.sh --uninstall“</value></data>
+  <data name="Finish_Launch" xml:space="preserve"><value>Spustit StudyScope</value></data>
+  <data name="Uninstall_HeaderVersion" xml:space="preserve"><value>Nainstalovaná verze {version}</value></data>
+  <data name="Uninstall_NotFoundTitle" xml:space="preserve"><value>Instalace nebyla nalezena</value></data>
+  <data name="Uninstall_NotFoundText" xml:space="preserve"><value>Na tomto počítači nebyla nalezena žádná instalace StudyScope pro váš uživatelský účet.</value></data>
+  <data name="Uninstall_ConfirmTitle" xml:space="preserve"><value>Odebrat StudyScope?</value></data>
+  <data name="Uninstall_ConfirmLead" xml:space="preserve"><value>Programové soubory a zástupci StudyScope budou odebrány.</value></data>
+  <data name="Uninstall_Version" xml:space="preserve"><value>Verze</value></data>
+  <data name="Uninstall_DeleteUserData" xml:space="preserve"><value>Odstranit i mé profily a nastavení</value></data>
+  <data name="Uninstall_KeepHint" xml:space="preserve"><value>Bez zaškrtnutí se vaše data zachovají a po nové instalaci budou opět k dispozici.</value></data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve"><value>Odebírání StudyScope</value></data>
+  <data name="Uninstall_DoneTitle" xml:space="preserve"><value>StudyScope byl odebrán</value></data>
+  <data name="Uninstall_DoneWithData" xml:space="preserve"><value>Programové soubory, zástupci i vaše profily a nastavení byly odstraněny.</value></data>
+  <data name="Uninstall_DoneKeptData" xml:space="preserve"><value>Programové soubory a zástupci byly odebrány. Vaše profily a nastavení zůstaly zachovány.</value></data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve"><value>Trvale odstranit profily a nastavení?</value></data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve"><value>Všechny profily, seznamy dokumentů, nastavení AI a uložené klíče API ve složce &lt;code&gt;{folder}&lt;/code&gt; budou nevratně odstraněny.</value></data>
+  <data name="Uninstall_OwnDocumentsKept" xml:space="preserve"><value>Vaše vlastní dokumenty (PDF, TXT, CSV) zůstanou nedotčeny.</value></data>
+  <data name="Platform_NotSupported" xml:space="preserve"><value>Instalační program StudyScope podporuje Windows a Linux.</value></data>
+  <data name="Native_OpenDownloadPage" xml:space="preserve"><value>{message}
+
+Otevřít stránku ke stažení v prohlížeči?
+{url}</value></data>
+  <data name="Uninstall_KeyringKept" xml:space="preserve"><value>Položku „StudyScope – Schutz gespeicherter API-Schlüssel“ v klíčence nelze odebrat, protože klíčenka byla zamčená nebo nedostupná. Bez odstraněných nastavení je bezcenná; můžete ji odstranit ve správci klíčenky vašeho systému.</value></data>
+</root>

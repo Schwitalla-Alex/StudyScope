@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>Zahteva je bila zavrnjena. Preverite model in nastavitve.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>Ključ API je bil zavrnjen. Preverite ključ v nastavitvah.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>Modela ali naslova ni mogoče najti. V nastavitvah preverite model in URL strežnika.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>Storitev UI se ni odzvala pravočasno. Poskusite znova pozneje.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>Preveč zahtev ali pa je kvota porabljena. Počakajte trenutek in poskusite znova.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>Storitev UI trenutno ne deluje ali je preobremenjena. Poskusite znova čez nekaj minut.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>Storitev UI ni odgovorila na zahtevo.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider} sporoča napako (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>{provider}: povezave ni mogoče vzpostaviti. Preverite internetno povezavo oziroma naslov strežnika ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>Vnesite ime.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>Ime je lahko dolgo največ {max} znakov.</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>Ime vsebuje neveljavne krmilne znake.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>Ime ne sme vsebovati teh znakov: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>Ime se ne sme končati s piko.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>„{name}“ je rezervirano sistemsko ime in ga ni mogoče uporabiti.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>Namestite ffmpeg: v terminalu zaženite „{command}“ (Fedora: „sudo dnf install ffmpeg“), nato uporabite „Poišči/preizkusi ffmpeg“ v razdelku Nastavitve › Izvoz.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>Namestite ffmpeg: v ukaznem pozivu zaženite „{command}“, nato znova zaženite StudyScope ali uporabite „Poišči/preizkusi ffmpeg“ v razdelku Nastavitve › Izvoz. Lahko pa tam vnesete pot do datoteke ffmpeg.exe.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>ffmpeg je brezplačen program za pretvarjanje zvoka in videa. StudyScope ga ne vključuje, uporabi pa ga, če je nameščen: za izvoz videov v MP4 in izvoz zvočnih prispevkov v MP3 (tudi kot manjši zvočni posnetek v izvozih HTML).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>Preverjanje branja besedila …</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>pribl. {count} min</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>manj kot 1 min</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>pribl. {size} MB</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>manj kot {size} MB</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>manj kot {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>Vir</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>Prosojnica {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>Prosojnica {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>Račun nima dobroimetja ali aktivnega plačilnega načrta. Pri ponudniku preverite nastavitve obračunavanja (npr. dodajte dobroimetje ali plačilno sredstvo).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider} sporoča napako (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>Iskalna zahteva je bila zavrnjena.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>Ključ API je bil zavrnjen. Preverite ključ v razdelku Nastavitve › Spletno iskanje.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>Naslova ni mogoče najti. Preverite naslov iskalne storitve.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>Iskalna storitev se ni odzvala pravočasno. Poskusite znova pozneje.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>Preveč zahtev v kratkem času. Počakajte trenutek in poskusite znova.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>Kvota paketa je za ta mesec porabljena. Ponastavi se prvi dan v mesecu; do takrat iskanje ni mogoče (ali pa paket spremenite pri ponudniku).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>Dosežena je omejitev porabe za pay-as-you-go, ki ste jo nastavili. Omejitev zvišajte pri ponudniku ali počakajte do naslednjega meseca.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>Iskalna storitev trenutno ne deluje ali je preobremenjena. Poskusite znova čez nekaj minut.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>Iskalna storitev ni odgovorila na zahtevo.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>{provider}: povezave ni mogoče vzpostaviti. Preverite internetno povezavo oziroma naslov ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider}: ni odziva v {seconds} s. Poskusite znova pozneje.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider}: prejet je nepričakovan odgovor.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Nobena iskalna storitev ni nastavljena. Izberite storitev v razdelku Nastavitve › Spletno iskanje.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>Shranjenega ključa za {provider} tukaj ni mogoče prebrati, ker je bil shranjen v drugem računalniku ali v drugem uporabniškem računu. Znova ga vnesite v ☰ › Nastavitve.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>Novi ključ ni shranjen, ker je zbirka ključev ostala zaklenjena. V Linuxu StudyScope ključe shranjuje samo zaščitene v zbirki ključev, nikoli manj varno. Odklenite jo ob naslednjem shranjevanju; prej shranjeni ključ ostane nespremenjen.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>Shranjeni ključ za {provider} je zaščiten v zbirki ključev, ta pa je zaklenjena. Odklenite jo, ko vas pozove, in poskusite znova.</value></data>
+</root>

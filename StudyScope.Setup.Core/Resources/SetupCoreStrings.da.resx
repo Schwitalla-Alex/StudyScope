@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Folder_Empty" xml:space="preserve"><value>Vælg en installationsmappe.</value></data>
+  <data name="Folder_InvalidChars" xml:space="preserve"><value>Stien indeholder ugyldige tegn.</value></data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve"><value>Angiv en fuldstændig sti (f.eks. {example}).</value></data>
+  <data name="Folder_Invalid" xml:space="preserve"><value>Stien er ugyldig.</value></data>
+  <data name="Folder_DriveRoot" xml:space="preserve"><value>Vælg en undermappe i stedet for et helt drev.</value></data>
+  <data name="Folder_HomeDirectory" xml:space="preserve"><value>Vælg en undermappe i stedet for din brugermappe.</value></data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve"><value>Installationsmappen må ikke overlappe mappen til dine profiler og indstillinger ({path}).</value></data>
+  <data name="Folder_IsFile" xml:space="preserve"><value>Der findes allerede en fil på denne sti.</value></data>
+  <data name="Folder_NotEmpty" xml:space="preserve"><value>Mappen er ikke tom. Vælg en tom eller ny mappe.</value></data>
+  <data name="Install_NoPayload" xml:space="preserve"><value>Dette installationsprogram indeholder ingen installationspakke (udviklerversion uden payload).</value></data>
+  <data name="Install_AppRunning" xml:space="preserve"><value>StudyScope kører stadig. Luk StudyScope, og prøv igen.</value></data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve"><value>Installationspakken er ugyldig (ulovlig sti: {path}).</value></data>
+  <data name="Install_Cancelled" xml:space="preserve"><value>Installationen blev annulleret.</value></data>
+  <data name="Install_Failed" xml:space="preserve"><value>Installationen mislykkedes.</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>Forbereder installationen…</value></data>
+  <data name="Progress_Copying" xml:space="preserve"><value>Kopierer {file}</value></data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve"><value>Fjerner forældede filer…</value></data>
+  <data name="Progress_SettingPermissions" xml:space="preserve"><value>Angiver filtilladelser…</value></data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve"><value>Opretter genveje…</value></data>
+  <data name="Progress_Registering" xml:space="preserve"><value>Registrerer installationen…</value></data>
+  <data name="Progress_UpdateDone" xml:space="preserve"><value>Opdateringen er fuldført.</value></data>
+  <data name="Progress_InstallDone" xml:space="preserve"><value>Installationen er fuldført.</value></data>
+  <data name="Error_NoWriteAccess" xml:space="preserve"><value>Ingen skrivetilladelse i installationsmappen. Vælg en anden mappe.</value></data>
+  <data name="Error_FileInUse" xml:space="preserve"><value>En fil er i brug. Luk StudyScope, og prøv igen.</value></data>
+  <data name="Error_CopyFailed" xml:space="preserve"><value>Der opstod en fejl under kopieringen: {error}</value></data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve"><value>Der opstod en fejl under kopieringen: {error} Kør installationsprogrammet igen.</value></data>
+  <data name="Error_PackageCorrupt" xml:space="preserve"><value>Installationspakken er beskadiget.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Uventet fejl: {error}</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>Der blev ikke fundet nogen StudyScope-installation i denne mappe.</value></data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve"><value>Fjerner genveje…</value></data>
+  <data name="Progress_Removing" xml:space="preserve"><value>Fjerner {file}</value></data>
+  <data name="Progress_RemovingCaches" xml:space="preserve"><value>Fjerner cachelagrede data…</value></data>
+  <data name="Progress_RemovingUserData" xml:space="preserve"><value>Fjerner profiler og indstillinger…</value></data>
+  <data name="Progress_Removed" xml:space="preserve"><value>StudyScope er blevet fjernet.</value></data>
+  <data name="Shortcut_MenuWindows" xml:space="preserve"><value>Genvej i menuen Start</value></data>
+  <data name="Shortcut_MenuLinux" xml:space="preserve"><value>Post i programmenuen (med »{action}«)</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>StudyScope – læringsprogram med AI-understøttelse</value></data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve"><value>Der kan ikke oprettes genveje på dette system (WScript.Shell mangler).</value></data>
+  <data name="Desktop_GenericName" xml:space="preserve"><value>Læringsprogram</value></data>
+  <data name="Desktop_Comment" xml:space="preserve"><value>Lær af dit eget materiale med AI: chat, huskekort, mindmap, quiz og meget mere</value></data>
+  <data name="Desktop_Keywords" xml:space="preserve"><value>Læring;Huskekort;Flashcards;PDF;AI;Mindmap;Quiz;Præsentation;Rapport;Tabel;Lyd;Podcast;Video;</value></data>
+  <data name="Desktop_UninstallAction" xml:space="preserve"><value>Afinstaller StudyScope</value></data>
+  <data name="Prerequisite_WebView2Missing" xml:space="preserve"><value>StudyScope kræver Microsoft Edge WebView2 Runtime, som ikke blev fundet på denne pc.
+
+Installér runtime fra Microsofts websted, og start derefter installationsprogrammet igen.</value></data>
+  <data name="Prerequisite_WebKitMissing" xml:space="preserve"><value>WebKitGTK 4.1 blev ikke fundet. Installér det, f.eks. på Ubuntu:
+  {command}
+og start derefter installationsprogrammet igen (helst via install.sh).</value></data>
+</root>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Folder_Empty" xml:space="preserve"><value>Válasszon telepítési mappát.</value></data>
+  <data name="Folder_InvalidChars" xml:space="preserve"><value>Az elérési út érvénytelen karaktereket tartalmaz.</value></data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve"><value>Adjon meg teljes elérési utat (például: {example}).</value></data>
+  <data name="Folder_Invalid" xml:space="preserve"><value>Az elérési út érvénytelen.</value></data>
+  <data name="Folder_DriveRoot" xml:space="preserve"><value>Teljes meghajtó helyett válasszon egy almappát.</value></data>
+  <data name="Folder_HomeDirectory" xml:space="preserve"><value>A felhasználói mappa helyett válasszon egy almappát.</value></data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve"><value>A telepítési mappa nem fedheti át a profilok és beállítások mappáját ({path}).</value></data>
+  <data name="Folder_IsFile" xml:space="preserve"><value>Ezen az elérési úton már létezik egy fájl.</value></data>
+  <data name="Folder_NotEmpty" xml:space="preserve"><value>A mappa nem üres. Válasszon üres vagy új mappát.</value></data>
+  <data name="Install_NoPayload" xml:space="preserve"><value>Ez a telepítő nem tartalmaz telepítőcsomagot (fejlesztői build csomag nélkül).</value></data>
+  <data name="Install_AppRunning" xml:space="preserve"><value>A StudyScope még fut. Zárja be a StudyScope alkalmazást, és próbálja újra.</value></data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve"><value>A telepítőcsomag érvénytelen (nem megengedett elérési út: {path}).</value></data>
+  <data name="Install_Cancelled" xml:space="preserve"><value>A telepítés megszakítva.</value></data>
+  <data name="Install_Failed" xml:space="preserve"><value>A telepítés sikertelen.</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>Telepítés előkészítése…</value></data>
+  <data name="Progress_Copying" xml:space="preserve"><value>Másolás: {file}</value></data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve"><value>Elavult fájlok eltávolítása…</value></data>
+  <data name="Progress_SettingPermissions" xml:space="preserve"><value>Fájlengedélyek beállítása…</value></data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve"><value>Parancsikonok létrehozása…</value></data>
+  <data name="Progress_Registering" xml:space="preserve"><value>Telepítés regisztrálása…</value></data>
+  <data name="Progress_UpdateDone" xml:space="preserve"><value>A frissítés befejeződött.</value></data>
+  <data name="Progress_InstallDone" xml:space="preserve"><value>A telepítés befejeződött.</value></data>
+  <data name="Error_NoWriteAccess" xml:space="preserve"><value>Nincs írási engedély a telepítési mappában. Válasszon másik mappát.</value></data>
+  <data name="Error_FileInUse" xml:space="preserve"><value>Egy fájl jelenleg használatban van. Zárja be a StudyScope alkalmazást, és próbálja újra.</value></data>
+  <data name="Error_CopyFailed" xml:space="preserve"><value>Hiba történt másolás közben: {error}</value></data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve"><value>Hiba történt másolás közben: {error} Futtassa újra a telepítőt.</value></data>
+  <data name="Error_PackageCorrupt" xml:space="preserve"><value>A telepítőcsomag sérült.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Váratlan hiba: {error}</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>Ebben a mappában nem található StudyScope-telepítés.</value></data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve"><value>Parancsikonok eltávolítása…</value></data>
+  <data name="Progress_Removing" xml:space="preserve"><value>Eltávolítás: {file}</value></data>
+  <data name="Progress_RemovingCaches" xml:space="preserve"><value>Gyorsítótárazott adatok eltávolítása…</value></data>
+  <data name="Progress_RemovingUserData" xml:space="preserve"><value>Profilok és beállítások eltávolítása…</value></data>
+  <data name="Progress_Removed" xml:space="preserve"><value>A StudyScope eltávolítása megtörtént.</value></data>
+  <data name="Shortcut_MenuWindows" xml:space="preserve"><value>Parancsikon a Start menüben</value></data>
+  <data name="Shortcut_MenuLinux" xml:space="preserve"><value>Bejegyzés az alkalmazásmenüben (ezzel: „{action}”)</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>StudyScope – MI-támogatott tanulószoftver</value></data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve"><value>Ezen a rendszeren nem hozhatók létre parancsikonok (hiányzik a WScript.Shell).</value></data>
+  <data name="Desktop_GenericName" xml:space="preserve"><value>Tanulószoftver</value></data>
+  <data name="Desktop_Comment" xml:space="preserve"><value>Tanuljon a saját dokumentumaiból MI-vel: csevegés, tanulókártyák, gondolattérkép, kvíz és más</value></data>
+  <data name="Desktop_Keywords" xml:space="preserve"><value>Tanulás;Tanulókártyák;PDF;MI;Gondolattérkép;Kvíz;Bemutató;Jelentés;Táblázat;Hang;Podcast;Videó;</value></data>
+  <data name="Desktop_UninstallAction" xml:space="preserve"><value>A StudyScope eltávolítása</value></data>
+  <data name="Prerequisite_WebView2Missing" xml:space="preserve"><value>A StudyScope működéséhez szükség van a Microsoft Edge WebView2 Runtime összetevőre, amely nem található ezen a számítógépen.
+
+Telepítse a futtatókörnyezetet a Microsoft webhelyéről, majd indítsa újra a telepítőt.</value></data>
+  <data name="Prerequisite_WebKitMissing" xml:space="preserve"><value>A WebKitGTK 4.1 nem található. Telepítse, például Ubuntun:
+  {command}
+majd indítsa újra a telepítőt (lehetőleg az install.sh segítségével).</value></data>
+</root>

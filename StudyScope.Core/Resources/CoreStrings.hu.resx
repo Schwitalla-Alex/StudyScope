@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>A kérés el lett utasítva. Ellenőrizze a modellt és a beállításokat.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>Az API-kulcs el lett utasítva. Ellenőrizze a kulcsot a beállításokban.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>A modell vagy a cím nem található. Ellenőrizze a modellt és a kiszolgáló címét a beállításokban.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>Az MI-szolgáltatás nem válaszolt időben. Próbálja újra később.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>Túl sok kérés, vagy elfogyott a kvóta. Várjon egy kicsit, majd próbálja újra.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>Az MI-szolgáltatás jelenleg nem működik vagy túlterhelt. Próbálja újra néhány perc múlva.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>Az MI-szolgáltatás nem válaszolt a kérésre.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider}: hiba (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>{provider}: a szolgáltatás nem érhető el. Ellenőrizze az internetkapcsolatot vagy a kiszolgáló címét ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>Adjon meg egy nevet.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>A név legfeljebb {max} karakter hosszú lehet.</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>A név érvénytelen vezérlőkaraktereket tartalmaz.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>A név nem tartalmazhatja a következő karaktereket: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>A név nem végződhet ponttal.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>„{name}” fenntartott rendszernév, nem használható.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>Az ffmpeg telepítése: futtassa a terminálban a következőt: „{command}” (Fedora: „sudo dnf install ffmpeg”), majd használja a Beállítások › Exportálás „ffmpeg keresése/tesztelése” funkcióját.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>Az ffmpeg telepítése: futtassa a parancssorban a következőt: „{command}”, majd indítsa újra a StudyScope alkalmazást, vagy használja a Beállítások › Exportálás „ffmpeg keresése/tesztelése” funkcióját. Ott az ffmpeg.exe elérési útját is megadhatja.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>Az ffmpeg ingyenes program hang és videó átalakítására. A StudyScope nem tartalmazza, de használja, ha telepítve van: a videók MP4-exportálásához és a hangos epizódok MP3-exportálásához (HTML-exportban kisebb hangsávként is).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>Felolvasás ellenőrzése…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>kb. {count} perc</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>1 percnél rövidebb</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>kb. {size} MB</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>{size} MB alatt</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>{value} alatt</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>Forrás</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>{number}. dia: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>{number}. dia</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>A fióknak nincs kreditje vagy aktív számlázási csomagja. Ellenőrizze a számlázási beállításokat a szolgáltatónál (például töltsön fel egyenleget, vagy adjon meg fizetési módot).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider}: hiba (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>A keresési kérés el lett utasítva.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>Az API-kulcs el lett utasítva. Ellenőrizze a kulcsot a Beállítások › Webes keresés részen.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>A cím nem található. Ellenőrizze a keresőszolgáltatás címét.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>A keresőszolgáltatás nem válaszolt időben. Próbálja újra később.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>Túl sok kérés rövid időn belül. Várjon egy kicsit, majd próbálja újra.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>Elfogyott a csomag e havi kvótája. A hónap első napján újraindul; addig nem lehet keresni (vagy váltson csomagot a szolgáltatónál).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>Elérte a beállított pay-as-you-go költségkorlátot. Emelje meg a korlátot a szolgáltatónál, vagy várjon a következő hónapig.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>A keresőszolgáltatás jelenleg nem működik vagy túlterhelt. Próbálja újra néhány perc múlva.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>A keresőszolgáltatás nem válaszolt a kérésre.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>{provider}: a szolgáltatás nem érhető el. Ellenőrizze az internetkapcsolatot vagy a címet ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider}: nem érkezett válasz {seconds} másodpercen belül. Próbálja újra később.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider}: váratlan válasz érkezett.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Nincs beállítva keresőszolgáltatás. Válasszon egyet a Beállítások › Webes keresés részen.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>A mentett kulcs ({provider}) itt nem olvasható, mert másik számítógépen vagy másik felhasználói fiókban mentették. Adja meg újra a ☰ › Beállítások menüben.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>Az új kulcs nincs mentve, mert a kulcstartó zárolva maradt. Linuxon a StudyScope csak a kulcstartóval védett kulcsokat ment, sosem kevésbé biztonságosan. Oldja fel a kulcstartót a következő mentéskor; a korábban mentett kulcs nem változik.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>A mentett kulcsot ({provider}) a kulcstartó védi, és a kulcstartó zárolva van. Oldja fel, amikor a rendszer kéri, majd próbálja újra.</value></data>
+</root>

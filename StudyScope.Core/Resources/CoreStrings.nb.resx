@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>Forespørselen ble avvist. Kontroller modellen og innstillingene.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>API-nøkkelen ble avvist. Kontroller nøkkelen i innstillingene.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>Fant ikke modellen eller adressen. Kontroller modellen og server-URL-en i innstillingene.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>KI-tjenesten svarte ikke i tide. Prøv igjen senere.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>For mange forespørsler, eller kvoten er brukt opp. Vent litt og prøv igjen.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>KI-tjenesten har driftsproblemer eller er overbelastet. Prøv igjen om noen minutter.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>KI-tjenesten besvarte ikke forespørselen.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider} rapporterer en feil (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>Kan ikke nå {provider}. Kontroller internettforbindelsen eller serveradressen ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>Skriv inn et navn.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>Navnet kan være på maks. {max} tegn.</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>Navnet inneholder ugyldige kontrolltegn.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>Navnet kan ikke inneholde disse tegnene: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>Navnet kan ikke slutte med punktum.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>«{name}» er et reservert systemnavn og kan ikke brukes.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>Installer ffmpeg: kjør «{command}» i terminalen (Fedora: «sudo dnf install ffmpeg»), og bruk deretter «Finn/test ffmpeg» i Innstillinger › Eksport.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>Installer ffmpeg: kjør «{command}» i ledeteksten, og start deretter StudyScope på nytt eller bruk «Finn/test ffmpeg» i Innstillinger › Eksport. Du kan også skrive inn banen til ffmpeg.exe der.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>ffmpeg er et gratis program for konvertering av lyd og video. StudyScope følger ikke med ffmpeg, men bruker det hvis det er installert: til MP4-eksport av videoer og MP3-eksport av lydinnslag (også som et mindre lydspor i HTML-eksporter).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>Kontrollerer talesyntese…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>ca. {count} min</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>under 1 min</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>ca. {size} MB</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>under {size} MB</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>under {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>Kilde</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>Lysbilde {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>Lysbilde {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>Kontoen har ingen kreditt eller ingen aktiv betalingsplan. Kontroller faktureringen hos leverandøren (f.eks. fyll på kreditt eller legg til en betalingsmåte).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider} rapporterer en feil (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>Søkeforespørselen ble avvist.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>API-nøkkelen ble avvist. Kontroller nøkkelen under Innstillinger › Nettsøk.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>Fant ikke adressen. Kontroller adressen til søketjenesten.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>Søketjenesten svarte ikke i tide. Prøv igjen senere.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>For mange forespørsler på kort tid. Vent litt og prøv igjen.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>Kvoten i abonnementet er brukt opp for denne måneden. Den tilbakestilles den første i måneden; frem til da er søk ikke mulig (eller endre abonnementet hos leverandøren).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>Utgiftsgrensen du har satt for pay-as-you-go, er nådd. Øk grensen hos leverandøren eller vent til neste måned.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>Søketjenesten har driftsproblemer eller er overbelastet. Prøv igjen om noen minutter.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>Søketjenesten besvarte ikke forespørselen.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>Kan ikke nå {provider}. Kontroller internettforbindelsen eller adressen ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider} svarte ikke innen {seconds} sekunder. Prøv igjen senere.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider} returnerte et uventet svar.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Ingen søketjeneste er konfigurert. Velg en tjeneste under Innstillinger › Nettsøk.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>Den lagrede nøkkelen for {provider} kan ikke leses her fordi den ble lagret på en annen datamaskin eller under en annen brukerkonto. Skriv den inn på nytt under ☰ › Innstillinger.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>Den nye nøkkelen ble ikke lagret fordi nøkkelringen forble låst. På Linux lagrer StudyScope nøkler bare beskyttet av nøkkelringen, aldri mindre sikkert. Lås den opp neste gang du lagrer; den tidligere lagrede nøkkelen forblir uendret.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>Den lagrede nøkkelen for {provider} er beskyttet av nøkkelringen, og nøkkelringen er låst. Lås den opp når du blir bedt om det, og prøv igjen.</value></data>
+</root>
