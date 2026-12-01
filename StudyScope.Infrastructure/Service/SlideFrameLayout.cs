@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using StudyScope.Core.Models;
 
 namespace StudyScope.Infrastructure.Services;
@@ -17,8 +17,13 @@ public interface ISlideTextMeasurer
     string Clean(string text);
 }
 
-/// <summary>Eine Textzeile: Grundlinie, Größe, Farbe; <see cref="Bullet"/> = Index des Stichpunkts (−1 = kein Stichpunkt).</summary>
-public sealed record SlideTextLine(string Text, double X, double Baseline, double Size, bool Bold, uint Color, int Bullet, bool AlignRight = false);
+/// <summary>
+/// Eine Textzeile: Grundlinie, Größe, Farbe; <see cref="Bullet"/> = Index des Stichpunkts (−1 = kein Stichpunkt).
+/// <see cref="X"/> ist die linke Kante bzw. bei <see cref="AlignRight"/> die rechte. <see cref="RightToLeft"/> ist die
+/// Absatzrichtung für die Reihenfolge gemischter Texte (<see cref="BidiText"/>).
+/// </summary>
+public sealed record SlideTextLine(string Text, double X, double Baseline, double Size, bool Bold, uint Color, int Bullet,
+    bool AlignRight = false, bool RightToLeft = false);
 
 public sealed record SlideRect(double X, double Y, double Width, double Height, uint Color);
 
@@ -27,6 +32,8 @@ public sealed record SlideRect(double X, double Y, double Width, double Height, 
 /// (<c>studyscope-slides.css</c>, Maße in cqw = 1 % der Folienbreite). Schriftgröße der Stichpunkte zuerst wie in der App
 /// (<see cref="SlideLayout.GetDensity"/>); passt der Text gemessen nicht über die Fußzeile, wird schrittweise mit den
 /// Stufen aus <see cref="PptxWriter.BulletSizeStepsPt"/> verkleinert. Lange Wörter werden innerhalb des Worts umbrochen.
+/// Folien in rechts-nach-links-Sprachen (<c>rightToLeft</c>, aus der Sprache des Videos) sind gespiegelt wie in der App
+/// (logische CSS-Eigenschaften): Text rechtsbündig, Aufzählungspunkt rechts, Akzentbalken rechts, Fußzeile vertauscht.
 /// </summary>
 public sealed class SlideFrameLayout
 {
@@ -76,12 +83,34 @@ public sealed class SlideFrameLayout
     }
 
     public static SlideFrameLayout Compute(PresentationSlide slide, int number, int total, string? presentationTitle,
-        ISlideTextMeasurer measurer, int width = 1920, int height = 1080)
+        ISlideTextMeasurer measurer, int width = 1920, int height = 1080, bool rightToLeft = false)
     {
-        return slide.Kind == SlideKind.Title
+        var layout = slide.Kind == SlideKind.Title
             ? ComputeTitle(slide, measurer, width, height)
             : ComputeContent(slide, number, total, presentationTitle ?? string.Empty, measurer, width, height);
+        return rightToLeft ? layout.Mirrored() : layout;
     }
+
+    /// <summary>
+    /// Gespiegelte Folie (rechts nach links): jede Zeile an der senkrechten Mittelachse gespiegelt – linksbündig wird
+    /// rechtsbündig und umgekehrt –, Rechtecke ebenso; Grundlinien und Größen bleiben. Umbruch und Schriftgröße sind
+    /// richtungsunabhängig.
+    /// </summary>
+    private SlideFrameLayout Mirrored() => new(Width, Height)
+    {
+        Background = Background,
+        Rects = Rects.Select(r => r with { X = Width - r.X - r.Width }).ToList(),
+        Lines = Lines.Select(l => l with { X = Width - l.X, AlignRight = !l.AlignRight, RightToLeft = true }).ToList(),
+        BulletCount = BulletCount,
+        BulletSizeCqw = BulletSizeCqw,
+        WasShrunk = WasShrunk,
+        ContentBottom = ContentBottom,
+        ContentLimit = ContentLimit,
+        IsRightToLeft = true
+    };
+
+    /// <summary>Folie ist gespiegelt (rechts nach links).</summary>
+    public bool IsRightToLeft { get; private init; }
 
     /// <summary>Stichpunkt-Größen in cqw: Dichte-Stufe der App, danach kleinere Stufen aus der PowerPoint-Leiter.</summary>
     public static IReadOnlyList<(double Size, double Margin)> BulletSizeLadder(SlideDensity density)

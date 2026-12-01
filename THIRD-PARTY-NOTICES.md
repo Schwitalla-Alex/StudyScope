@@ -5,6 +5,17 @@ mitliefert, aber auf Wunsch des Benutzers herunterlädt und nutzt.
 StudyScope itself is licensed under [Apache-2.0](LICENSE). Listed here are programs and data that StudyScope does not
 ship, but downloads and uses at the user's request.
 
+## Im Quellcode enthalten / Included in the source code
+
+| Bestandteil / Component | Lizenz / License | Quelle / Source |
+|---|---|---|
+| Unicode-Bidi-Algorithmus (UAX #9) aus Topten.RichTextKit, Commit `3fd04bc` – `Bidi`, `BidiData` und Hilfsklassen samt Zeichenklassen-Tabelle, unter `StudyScope.Infrastructure/ThirdParty/RichTextKit` (Typen `internal`, sonst unverändert; Lizenztext dort in `LICENSE`) / Unicode bidi algorithm from Topten.RichTextKit (types made internal, otherwise unchanged) | Apache-2.0 | https://github.com/toptensoftware/RichTextKit |
+
+Für den MP4-Export nutzt StudyScope außerdem die NuGet-Pakete SkiaSharp, SkiaSharp.HarfBuzz und HarfBuzzSharp (MIT,
+https://github.com/mono/SkiaSharp) mit den nativen Bibliotheken von Skia (BSD-3-Clause) und HarfBuzz („Old MIT“).
+For the MP4 export StudyScope also uses the NuGet packages SkiaSharp, SkiaSharp.HarfBuzz and HarfBuzzSharp (MIT) with the
+native Skia (BSD-3-Clause) and HarfBuzz ("Old MIT") libraries.
+
 ## Offline-Stimme (Piper) / Offline voice (Piper)
 
 Nur nach ausdrücklichem Klick unter **Einstellungen › Sprachausgabe › Offline-Stimme** heruntergeladen, jede Datei mit

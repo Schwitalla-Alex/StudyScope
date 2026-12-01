@@ -13,6 +13,10 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 - **Arabisch als 23. Sprache:** Oberfläche, Installationsprogramm und Exporte auf Arabisch (Hocharabisch, lateinische Ziffern), wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache. Maschinell übersetzt wie die übrigen Sprachen; Korrekturen über **☰ ➔ Hilfe ➔ Übersetzungsfehler melden**.
 - **Offline-Stimme Arabisch „ClArTTS“** (männlich, klassischer Vortragsstil, ca. 63 MB, CC BY 4.0). Damit sie richtig ausspricht, schreibt die KI arabische Audio- und Video-Skripte vollständig vokalisiert. Kein Programm-Update nötig.
 - **Sprachdaten Arabisch:** Füllwörter für die Suche im Chat und „Wie die Dokumente“, bekannte Systemstimmen (z. B. Hoda, Naayf), Abkürzungen für die Sprachausgabe, Zeitangaben für Datentabellen. Die Suche ignoriert Vokalzeichen und unterschiedliche Alef-Schreibweisen.
+- **MP4-Export mit Text-Shaping:** Folienbilder werden jetzt mit HarfBuzz gesetzt – arabische Buchstaben erscheinen verbunden und in der richtigen Reihenfolge, gemischter Text (Arabisch mit lateinischen Begriffen, Zahlen, Klammern) steht wie in der App. Folien in rechts-nach-links-Sprachen sind im Video gespiegelt (Text rechts, Aufzählungspunkt und Akzentbalken rechts, Foliennummer links). Die Installationspakete wachsen dadurch um etwa 2–3 MB.
+
+### Gut zu wissen
+- **Linux und Arabisch:** Für arabische Texte braucht das System eine passende Schrift, z. B. `fonts-noto-core`; `install.sh` weist darauf hin, wenn keine gefunden wird.
 
 ### Behoben
 - **Karteikarten als Markdown:** Die Überschrift nennt das Standardprofil jetzt in der Sprache der Oberfläche („Default“ statt „Standard“).
