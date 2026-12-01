@@ -1,0 +1,24 @@
+# Preferred system voices for Arabic (one line each: name = female|male). Format: see de/voices.txt.
+# Each name is exactly one whole word and only matches that word in the voice name. Case does not matter.
+# Order = priority for the automatic choice (after language and offline voices).
+# Names of all languages are used together to guess the gender.
+# Windows (offline)
+Hoda = female
+Naayf = male
+# Microsoft online voices (natural)
+Zariyah = female
+Hamed = male
+Salma = female
+Shakir = male
+Amany = female
+Fatima = female
+Hamdan = male
+Laila = female
+Moaz = male
+Rana = female
+Bassel = male
+Layla = female
+# Other known voices (macOS)
+Maged = male
+Majed = male
+Tarik = male

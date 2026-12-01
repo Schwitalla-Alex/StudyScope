@@ -10,6 +10,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 ### Neu
 - **Schreibrichtung rechts nach links vorbereitet (für Arabisch):** Folien, Mindmap, Karteikarten, Quiz, Datentabellen, Audio- und Video-Skripte richten sich nach der Sprache ihres Inhalts – ein arabisches Ergebnis steht auch in deutscher Oberfläche von rechts nach links, eine englische Antwort in arabischer Oberfläche von links nach rechts. Die Mindmap wächst dann von rechts nach links, Blätter-Pfeiltasten und Knöpfe sind gespiegelt; Abspielsteuerung und Zeitleiste bleiben wie bei üblichen Playern links nach rechts. Exporte nach Word, PowerPoint und Excel kennzeichnen arabische Inhalte als rechts nach links (Absätze, Tabellen, Folien, Tabellenblatt).
 - **Aufzählungen von Dateinamen und Themen** bleiben in gemischter Schrift lesbar (jeder Eintrag für sich, Trennzeichen der Sprache).
+- **Arabisch als 23. Sprache:** Oberfläche, Installationsprogramm und Exporte auf Arabisch (Hocharabisch, lateinische Ziffern), wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache. Maschinell übersetzt wie die übrigen Sprachen; Korrekturen über **☰ ➔ Hilfe ➔ Übersetzungsfehler melden**.
+- **Offline-Stimme Arabisch „ClArTTS“** (männlich, klassischer Vortragsstil, ca. 63 MB, CC BY 4.0). Damit sie richtig ausspricht, schreibt die KI arabische Audio- und Video-Skripte vollständig vokalisiert. Kein Programm-Update nötig.
+- **Sprachdaten Arabisch:** Füllwörter für die Suche im Chat und „Wie die Dokumente“, bekannte Systemstimmen (z. B. Hoda, Naayf), Abkürzungen für die Sprachausgabe, Zeitangaben für Datentabellen. Die Suche ignoriert Vokalzeichen und unterschiedliche Alef-Schreibweisen.
 
 ### Behoben
 - **Karteikarten als Markdown:** Die Überschrift nennt das Standardprofil jetzt in der Sprache der Oberfläche („Default“ statt „Standard“).

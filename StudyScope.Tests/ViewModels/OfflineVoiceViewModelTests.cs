@@ -1,4 +1,4 @@
-using StudyScope.Core.Common;
+﻿using StudyScope.Core.Common;
 using StudyScope.Core.Interfaces;
 using StudyScope.Core.Models;
 using StudyScope.Infrastructure.AI;
@@ -434,6 +434,7 @@ public class OfflineVoiceViewModelTests
 
         Assert.That(vm.Voices.Select(v => (v.Key, v.LanguageName, v.GenderText, v.License)), Is.EqualTo(new[]
         {
+            ("ar_JO-clartts-medium", "العربية", "männlich", "CC-BY-4.0"),
             ("bg_BG-dimitar-medium", "Български", "männlich", "CC0"),
             ("cs_CZ-jirka-medium", "Čeština", "männlich", "CC-BY-4.0"),
             ("de_DE-thorsten-medium", "Deutsch", "männlich", "CC0"),

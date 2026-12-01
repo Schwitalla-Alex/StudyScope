@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Resources;
 using StudyScope.Core.Localization;
 
@@ -81,7 +81,8 @@ public class FallbackResourceTests
     [TestCase("en-GB", "en-GB")]
     [TestCase("fr-FR", "fr-FR")]
     [TestCase("tr-TR", "en")]
-    [TestCase("ar-SA", "en")]
+    [TestCase("ar-SA", "ar-SA")]
+    [TestCase("he-IL", "en")]
     public void TextCulture_IsTheLanguageItself_OnlyWithTranslations(string culture, string expected)
     {
         Assert.That(CultureScope.TextCultureFor(CultureInfo.GetCultureInfo(culture)).Name, Is.EqualTo(expected));

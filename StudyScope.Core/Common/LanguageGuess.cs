@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using StudyScope.Core.Localization;
 
 namespace StudyScope.Core.Common;
@@ -30,9 +30,9 @@ public static partial class LanguageGuess
         foreach (var text in texts)
         {
             if (string.IsNullOrWhiteSpace(text)) continue;
-            foreach (Match m in Word().Matches(text))
+            foreach (Match m in Word().Matches(SearchText.Fold(text)))
             {
-                var w = m.Value.ToLowerInvariant();
+                var w = m.Value;
                 foreach (var (lang, words) in Distinct.Value)
                     if (words.Contains(w)) hits[lang]++;
             }
@@ -48,7 +48,7 @@ public static partial class LanguageGuess
     {
         var all = LanguageData.Languages(StopWords.FileName)
             .ToDictionary(l => l, l => LanguageData.ReadLines(l, StopWords.FileName)
-                .Select(w => w.ToLowerInvariant()).ToHashSet(StringComparer.OrdinalIgnoreCase),
+                .Select(SearchText.Fold).ToHashSet(StringComparer.OrdinalIgnoreCase),
                 StringComparer.OrdinalIgnoreCase);
         return all.ToDictionary(
             kv => kv.Key,

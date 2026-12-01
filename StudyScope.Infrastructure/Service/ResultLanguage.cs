@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using StudyScope.Core.Localization;
 
 namespace StudyScope.Infrastructure.Services;
@@ -42,6 +42,22 @@ public static class ResultLanguage
         if (!p.EndsWith('\n')) p += "\n";
         return p + "- " + OutputLanguage.PromptLine(culture) + "\n";
     }
+
+    /// <summary>
+    /// Wie <see cref="ApplyToPrompt"/>, für Texte, die vorgelesen werden (Audio- und Video-Skript): Bei Arabisch zusätzlich
+    /// die Anweisung, vollständig vokalisiert zu schreiben – die Offline-Stimme (Piper/espeak-ng) kennt ohne Taschkil die
+    /// kurzen Vokale nicht und spricht sonst falsch aus. Andere Sprachen unverändert.
+    /// </summary>
+    public static string ApplyToSpokenPrompt(string prompt, CultureInfo culture)
+    {
+        var p = ApplyToPrompt(prompt, culture);
+        return culture.TwoLetterISOLanguageName == "ar" ? p + "- " + ArabicVocalizationRule + "\n" : p;
+    }
+
+    /// <summary>Prompt-Regel für arabische Sprechtexte (deutsch wie alle Prompts).</summary>
+    public const string ArabicVocalizationRule =
+        "Schreibe den arabischen Text vollständig vokalisiert (mit Taschkil: Fatha, Damma, Kasra, Sukun, Schadda, Tanwin), " +
+        "damit die Sprachausgabe jedes Wort richtig ausspricht; Zahlen als Wörter.";
 
     /// <summary>Liest feste Inhalte (<c>ContentStrings</c>) in der Ergebnissprache statt in der Oberflächensprache.</summary>
     public static string Content(CultureInfo culture, Func<string> read)

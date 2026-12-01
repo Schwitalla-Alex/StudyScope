@@ -207,8 +207,7 @@ public class ChatViewModel : INotifyPropertyChanged
     /// aller Sprachen (<see cref="StudyScope.Core.Common.StopWords"/>, Dateien unter Core/Languages).
     /// </summary>
     public static List<string> ExtractSearchWords(string query) =>
-        Regex.Split(query ?? string.Empty, @"[^\p{L}\p{N}]+")
-            .Select(w => w.ToLowerInvariant())
+        Regex.Split(StudyScope.Core.Common.SearchText.Fold(query), @"[^\p{L}\p{N}]+")
             .Where(w => w.Length > 2 && !StudyScope.Core.Common.StopWords.Contains(w))
             .Distinct()
             .ToList();
@@ -250,7 +249,7 @@ public class ChatViewModel : INotifyPropertyChanged
         var scoredChunks = allChunks
             .Select((chunk, index) =>
             {
-                var lowerChunk = chunk.ToLowerInvariant();
+                var lowerChunk = StudyScope.Core.Common.SearchText.Fold(chunk);
                 var score = 0;
 
                 foreach (var word in queryWords)

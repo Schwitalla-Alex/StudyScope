@@ -1,4 +1,4 @@
-using StudyScope.Infrastructure.Resources;
+﻿using StudyScope.Infrastructure.Resources;
 using StudyScope.Core.Localization;
 using System.Globalization;
 using System.Text;
@@ -88,7 +88,7 @@ public partial class AudioScriptService : IAudioScriptService
             return new AudioScriptResult { FailureReason = MindmapFailureReason.NoContent };
 
         var language = ResultLanguage.Resolve(outputLanguage, selected.Select(c => c.Text));
-        var prompt = ResultLanguage.ApplyToPrompt(BuildPrompt(format, length, topic), language);
+        var prompt = ResultLanguage.ApplyToSpokenPrompt(BuildPrompt(format, length, topic), language);
         var raw = await _llmService.AskAsync(LlmRequest.ForTask(TaskKind.AudioScript, prompt, selected.Select(c => c.Text), language), cancellationToken);
         var fallback = string.IsNullOrWhiteSpace(fallbackTitle) ? ResultLanguage.Content(language, () => ContentStrings.Content_AudioTitle) : fallbackTitle;
         var result = AnalyzeResponse(raw, format, fallback, ResultLanguage.Code(language));
