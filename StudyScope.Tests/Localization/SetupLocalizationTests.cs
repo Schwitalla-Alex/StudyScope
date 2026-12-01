@@ -25,7 +25,7 @@ public class SetupLocalizationTests
     [TestCase("en-GB", "en-GB")]
     [TestCase("fr-FR", "fr-FR")] // seit Welle 1 übersetzt
     [TestCase("tr-TR", "en")]    // nicht übersetzt → Englisch
-    [TestCase("ja-JP", "en")]
+    [TestCase("ko-KR", "en")]
     public void Resolve_FollowsTheSystemLanguage(string installed, string expected)
     {
         Assert.That(SetupLanguage.Resolve(null, C(installed)).Name, Is.EqualTo(expected));

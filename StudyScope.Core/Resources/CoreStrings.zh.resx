@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>请求被拒绝。请检查模型和设置。</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>API 密钥被拒绝。请在设置中检查密钥。</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>找不到模型或地址。请在设置中检查模型和服务器地址。</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>AI 服务未及时响应。请稍后重试。</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>请求过多或配额已用完。请稍等片刻后重试。</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>AI 服务当前出现故障或负载过高。请几分钟后重试。</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>AI 服务未响应该请求。</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider} 报告错误（HTTP {status}）。{hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>无法访问 {provider}。请检查网络连接或服务器地址（{error}）。</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>请输入名称。</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>名称最多只能包含 {max} 个字符。</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>名称包含无效的控制字符。</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>名称不能包含以下字符：{chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>名称不能以句点结尾。</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>“{name}”是系统保留名称，不能使用。</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>安装 ffmpeg：在终端中运行“{command}”（Fedora：“sudo dnf install ffmpeg”），然后在“设置 › 导出”中使用“查找/测试 ffmpeg”。</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>安装 ffmpeg：在命令提示符中运行“{command}”，然后重启 StudyScope，或在“设置 › 导出”中使用“查找/测试 ffmpeg”。也可以在那里输入 ffmpeg.exe 的路径。</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>ffmpeg 是一款用于转换音频和视频的免费程序。StudyScope 不附带该程序，但如果已安装，会使用它进行视频的 MP4 导出和音频节目的 MP3 导出（也用作 HTML 导出中体积更小的音轨）。</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>正在检查文本转语音…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>约 {count} 分钟</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>不到 1 分钟</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>约 {size} MB</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>不到 {size} MB</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>不到 {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>来源</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>幻灯片 {number}：{title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>幻灯片 {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>帐户余额不足或没有有效的付费计划。请在提供商处检查结算设置（例如充值或添加付款方式）。</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider} 报告错误（HTTP {status}）。{hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>搜索请求被拒绝。</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>API 密钥被拒绝。请在“设置 › 网络搜索”中检查密钥。</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>找不到该地址。请检查搜索服务的地址。</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>搜索服务未及时响应。请稍后重试。</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>短时间内请求过多。请稍等片刻后重试。</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>本月套餐配额已用完。配额将在每月 1 日重置；在此之前无法搜索（或在提供商处更改套餐）。</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>已达到你设置的按需付费支出限额。请在提供商处提高限额，或等到下个月。</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>搜索服务当前出现故障或负载过高。请几分钟后重试。</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>搜索服务未响应该请求。</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>无法访问 {provider}。请检查网络连接或地址（{error}）。</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider} 未在 {seconds} 秒内响应。请稍后重试。</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider} 返回了意外的响应。</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>尚未设置搜索服务。请在“设置 › 网络搜索”中选择一个服务。</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>无法在此读取 {provider} 的已保存密钥，因为它是在另一台计算机上或另一个用户帐户下保存的。请在“☰ › 设置”中重新输入。</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>新密钥未保存，因为密钥环仍处于锁定状态。在 Linux 上，StudyScope 只通过密钥环保护保存密钥，绝不会以更低的安全性保存。请在下次保存时解锁密钥环；之前保存的密钥保持不变。</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>{provider} 的已保存密钥受密钥环保护，而密钥环已锁定。请在系统提示时解锁密钥环，然后重试。</value></data>
+  <data name="Common_ListSeparator" xml:space="preserve"><value>、</value></data>
+</root>

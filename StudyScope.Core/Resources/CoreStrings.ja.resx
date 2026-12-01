@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>要求が拒否されました。モデルと設定を確認してください。</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>APIキーが拒否されました。設定でキーを確認してください。</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>モデルまたはアドレスが見つかりません。設定でモデルとサーバーのURLを確認してください。</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>AIサービスが時間内に応答しませんでした。後でもう一度お試しください。</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>要求が多すぎるか、クォータを使い切りました。しばらく待ってからもう一度お試しください。</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>AIサービスで現在障害が発生しているか、過負荷になっています。数分後にもう一度お試しください。</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>AIサービスが要求に応答しませんでした。</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider}がエラーを報告しました (HTTP {status})。{hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>{provider}に接続できません。インターネット接続またはサーバーのアドレスを確認してください ({error})。</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>名前を入力してください。</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>名前は{max}文字以内にしてください。</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>名前に使用できない制御文字が含まれています。</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>名前に次の文字は使用できません: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>名前の末尾にピリオドは使用できません。</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>「{name}」はシステムで予約されている名前のため使用できません。</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>ffmpegのインストール: ターミナルで「{command}」を実行し (Fedora: 「sudo dnf install ffmpeg」)、[設定] › [エクスポート] で [ffmpegを検索/テスト] を使用してください。</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>ffmpegのインストール: コマンド プロンプトで「{command}」を実行し、StudyScopeを再起動するか、[設定] › [エクスポート] で [ffmpegを検索/テスト] を使用してください。または、そこにffmpeg.exeへのパスを入力してください。</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>ffmpegは、オーディオやビデオを変換するための無料のプログラムです。StudyScopeには同梱されていませんが、インストールされていれば次の用途に使用します: 動画のMP4エクスポートと、音声エピソードのMP3エクスポート (HTMLエクスポートでの小さなオーディオ トラックとしても使用)。</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>音声読み上げを確認しています…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>約{count}分</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>1分未満</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>約{size} MB</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>{size} MB未満</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>{value}未満</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>出典</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>スライド {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>スライド {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>アカウントの残高が不足しているか、有効な支払いプランがありません。プロバイダーで請求の設定を確認してください (例: 残高をチャージする、支払い方法を登録する)。</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider}がエラーを報告しました (HTTP {status})。{hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>検索要求が拒否されました。</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>APIキーが拒否されました。[設定] › [Web検索] でキーを確認してください。</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>アドレスが見つかりません。検索サービスのアドレスを確認してください。</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>検索サービスが時間内に応答しませんでした。後でもう一度お試しください。</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>短時間に要求が多すぎます。しばらく待ってからもう一度お試しください。</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>今月のプランのクォータを使い切りました。クォータは毎月1日にリセットされます。それまでは検索できません (または、プロバイダーでプランを変更してください)。</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>自分で設定した従量課金の支出上限に達しました。プロバイダーで上限を引き上げるか、翌月までお待ちください。</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>検索サービスで現在障害が発生しているか、過負荷になっています。数分後にもう一度お試しください。</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>検索サービスが要求に応答しませんでした。</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>{provider}に接続できません。インターネット接続またはアドレスを確認してください ({error})。</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider}が{seconds}秒以内に応答しませんでした。後でもう一度お試しください。</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider}から予期しない応答が返されました。</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>検索サービスが設定されていません。[設定] › [Web検索] でサービスを選択してください。</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>{provider}の保存済みキーは、別のコンピューターまたは別のユーザー アカウントで保存されたため、ここでは読み取れません。☰ › [設定] でもう一度入力してください。</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>キーリングがロックされたままだったため、新しいキーは保存されませんでした。Linuxでは、StudyScopeはキーをキーリングで保護した状態でのみ保存し、より弱い方法では保存しません。次回保存するときにロックを解除してください。これまでに保存したキーは変更されません。</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>{provider}の保存済みキーはキーリングで保護されており、キーリングがロックされています。求められたらロックを解除して、もう一度お試しください。</value></data>
+  <data name="Common_ListSeparator" xml:space="preserve"><value>、</value></data>
+</root>

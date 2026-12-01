@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>カスタムAIサービス</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider}が時間内に応答しませんでした (タイムアウト)。インターネット接続を確認して、もう一度お試しください。</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider}が時間内に応答しませんでした ({seconds}秒後にタイムアウト)。もう一度お試しいただくか、選択するドキュメントを減らしてください。</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>有効なAIプロバイダーが構成されていません。</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider}から予期しない応答が返されました。設定でモデルとサーバーのURLを確認してください。</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Google GeminiのAPIキーが登録されていません。設定で入力してください。</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (クラウド、オーディオ ファイル)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>⚙️ [設定] › [音声読み上げ] でGeminiのAPIキーを入力してください (Google AI Studioで無料で取得できます)。プロファイルのチャットAIはそのままで構いません。</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>プロファイルのAI設定のキー (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>音声読み上げ専用のキー</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>キーなし</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>準備完了 – プロファイルのAI設定のキー (Google Gemini)。</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>準備完了 – 音声読み上げ専用のキー。</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Gemini TTSのAPIキーがありません。</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Gemini TTSのAPIキーがありません。{hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>多言語</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider}が時間内に応答しませんでした ({seconds}秒後にタイムアウト)。インターネット接続を確認して、もう一度お試しください。</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Gemini TTSへの接続に成功しました – モデル「{model}」を利用できます ({source})。このテストで料金は発生していません。</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>台本が空です – 読み上げる内容がありません。</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider}から予期しない形式の音声が返されました。もう一度お試しください。</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider}から予期しない形式の音声が返されました ({mime})。もう一度お試しください。</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider}が時間内に応答しませんでした ({minutes, plural, other {#分}}後にタイムアウト)。もう一度お試しください。セグメントが非常に長い場合はテキストを短くしてください。</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider}から予期しない応答が返されました。もう一度お試しください。</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider}から音声データが返されませんでした。テキストがコンテンツ フィルターでブロックされたか、モデルが音声を生成しない可能性があります。もう一度お試しいただくか、セグメントを書き直すか、⚙️ [設定] › [音声読み上げ] でモデル名を確認してください。</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>GeminiのAPIキーが拒否されました (無効または期限切れ)。⚙️ [設定] › [音声読み上げ] またはAI設定でキーを確認してください – 新しいキーはGoogle AI Studioで無料で取得できます。</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>GeminiのAPIキーに音声読み上げへのアクセス権がありません (HTTP {status})。Google AI Studioで、キーが有効か、プロジェクトでGemini APIが有効になっているかを確認してください。</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>モデル「{model}」がGeminiで見つかりませんでした。⚙️ [設定] › [音声読み上げ] でモデル名を確認してください (既定: {default})。</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Gemini TTSのクォータを使い切ったか、要求が多すぎます (HTTP 429)。無料枠には1分あたりと1日あたりの上限があります。しばらく (または翌日まで) 待ってからもう一度お試しいただくか、Google AI Studioで課金を有効にしてください。</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>このキーでは、お住まいの地域でGemini TTSを利用できません (HTTP 400)。Google AI Studioで利用可能かどうかを確認してください。</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Geminiが要求を拒否しました (HTTP 400)。モデル「{model}」が音声を生成しない可能性があります – ⚙️ [設定] › [音声読み上げ] でモデル名を確認してください (既定: {default})。</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTSは現在、過負荷または障害が発生しています (HTTP {status})。数分後にもう一度お試しください。</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>入力されたパス「{path}」は機能しません – 自動的に見つかったffmpegを使用します。</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>ffmpeg {version} が見つかりました: {path} ({abilities})。</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>このffmpegには{codecs}がありません。完全版をインストールしてください – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>ffmpegが「{path}」に見つからないか起動しません。このコンピューターのほかの場所にも見つかりませんでした。</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>このコンピューターでffmpegが見つかりませんでした (PATH、WinGetフォルダー)。</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>このコンピューターでffmpegが見つかりませんでした (PATH、/usr/bin)。</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>ffmpegを起動できませんでした: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpegがエラーで停止しました (コード {code})。不完全なファイルは保存されていません。保存先フォルダーの空き容量と書き込み権限を確認してください。技術的なメッセージは詳細に表示されます。</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>このffmpegにはMP3エンコーダー (libmp3lame) がありません。{hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>このffmpegでは、H.264とAACを使用したMP4を書き込めません。</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>Linuxでは、MP4エクスポートにfontconfigライブラリが必要です: 「sudo apt install libfontconfig1」を実行してから、StudyScopeを再起動してください。</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>StudyScopeを再インストールしてください (libSkiaSharpファイルがないか破損しています)。</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>スライド画像用のグラフィックス ライブラリ (SkiaSharp) を読み込めません: {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharpは無効になっています (STUDYSCOPE_DISABLE_SKIA=1)。</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>準備完了 – ffmpeg {version}。</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>動画にスライドがありません。</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>スライド画像を描画しています ({done}/{total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>動画をエンコードしています…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>動画をエンコードしています ({percent}%)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>完了。</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>音声なし: Geminiのオーディオ ファイルが古くなっています (ナレーションまたはスライドが変更されました)。スライドは、推定される読み上げ時間 ({minutes}) に基づいて一定の間隔で切り替わります。</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>音声なし: Geminiのオーディオ ファイルがありません (システム音声は録音できません)。スライドは、推定される読み上げ時間 ({minutes}) に基づいて一定の間隔で切り替わります。</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>スライド {number}の最新のオーディオ ファイルがありません。オーディオ ファイルをもう一度生成してください。</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>動画にナレーションがありません – 結合するものがありません。</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>サポートされていないオーディオ形式「{mime}」です。</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>WAVファイルが圧縮されています (形式 {format})。</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>WAVデータにオーディオ部分が含まれていません。</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>サポートされていないビット深度です ({bits}ビット)。</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>オーディオ部分の形式が異なります ({rate} Hz/{channels}チャンネルと{otherRate} Hz/{otherChannels}チャンネル)。</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>TavilyのAPIキーがありません。[設定] › [Web検索] で入力してください。</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>SearXNGインスタンスのアドレスが無効です。使用できるのはhttpとhttpsのアドレスのみです (例: http://localhost:8888)。</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>SearXNGインスタンスがJSON形式の要求を拒否しています (HTTP 403)。インスタンスでJSON形式を有効にする必要があります (settings.ymlの search › formats: json)。</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>SearXNGインスタンスからJSONが返されませんでした。アドレスと、インスタンスでJSON形式が有効になっているかを確認してください。</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>準備完了 – キーはロックされたキーリングにあり、生成時にロックが解除されます。</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>オフライン音声 (Piper、ローカル、オーディオ ファイル)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>準備完了 – 音声 {voice}、オフラインで無料</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>このシステムでは利用できません。</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>オフライン音声はWindowsとLinux (いずれも64ビット、x64) で利用できます。</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>このLinuxはオフライン音声を使用するには古すぎます (glibc {found}、{required}以降が必要)。</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Ubuntu 22.04、Debian 12、Fedora 35以降で動作します。それまではシステム音声またはGemini TTSを使用できます。</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>システム ライブラリが古いため ({requirement})、このLinuxではオフライン音声のプログラムを実行できません。オフライン音声にはUbuntu 22.04、Debian 12、Fedora 35以降が必要です。</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>オフライン音声のプログラムにライブラリ ({library}) がありません。システム ライブラリの場合はパッケージ マネージャーでインストールしてください。それ以外の場合は、⚙️ [設定] › [音声読み上げ] でプログラムを削除して、もう一度ダウンロードしてください。</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>オフライン音声のプログラムの実行が許可されていません。ホーム フォルダーが「noexec」でマウントされたドライブにありませんか? それ以外の場合は、⚙️ [設定] › [音声読み上げ] でプログラムを削除して、もう一度ダウンロードしてください。</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>オフライン音声のプログラムはこのシステムに対応していません。glibcを使用するLinux (x64) が必要です (例: Ubuntu、Debian、Fedora)。</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>オフライン音声のプログラムがシステムによって停止されました (シグナル {signal})。メモリ不足などが原因です。ほかのプログラムを閉じて、もう一度お試しください。</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>オフライン音声のプログラムがテスト実行中に応答しなかったため、セットアップされませんでした。もう一度お試しください。</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Microsoft Visual C++ ランタイムがありません。</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>⚙️ [設定] › [音声読み上げ] で、Microsoft公式インストーラーへのボタンからインストールし、もう一度確認してください。</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>まだセットアップされていません。</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>⚙️ [設定] › [音声読み上げ] でプログラムと音声を一度だけダウンロードしてください (無料、その後はインターネットなしで使用できます)。</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>{language}のオフライン音声はありません。</value></data>
+  <data name="Piper_LanguageAlternative" xml:space="preserve"><value>システム音声 ({language}の音声がインストールされている場合) または Gemini TTSを使用してください。</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>{language}の音声はまだダウンロードされていません。</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>オフライン音声でオーディオ ファイルを作成できませんでした (エラー コード {code})。⚙️ [設定] › [音声読み上げ] で、プログラムと音声がそろっているかを確認し、必要に応じてもう一度ダウンロードしてください。</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>オフライン音声のプログラムを起動できませんでした。⚙️ [設定] › [音声読み上げ] でもう一度ダウンロードしてください。</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>オフライン音声のプログラムにはMicrosoft Visual C++ ランタイムが必要です。⚙️ [設定] › [音声読み上げ] でインストールして、もう一度お試しください。</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>オフライン音声が{minutes, plural, other {#分}}以内に完了しなかったため、中止されました。もう一度お試しください。台本が非常に長い場合は小さく分割してください。</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>オフライン音声からセグメント {number}の音声データが返されませんでした。もう一度お試しください。</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>オフライン音声は正常に動作しています: {voice}、{seconds}秒の音声でテストしました。</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>ダウンロードに失敗しました (HTTP {status})。インターネット接続を確認して、後でもう一度お試しください。</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>ダウンロード サーバーに接続できません。インターネット接続を確認して、もう一度お試しください。</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>ダウンロードしたファイル「{file}」が登録済みのチェックサムと一致しないため、削除しました。もう一度お試しください。再び発生する場合はご報告ください。</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>オフライン音声のプログラム パッケージが無効なため、展開されませんでした。</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>このバージョンのStudyScope用のオフライン音声のプログラムはまだ用意されていません。</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>オフライン音声のファイルを保存できませんでした: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>この音声はStudyScopeのカタログにありません。</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>プログラムの更新があります (約{size} MB)。</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>このバージョンのStudyScopeには、より新しいバージョンのプログラムが必要です。⚙️ [設定] › [音声読み上げ] › [オフライン音声] で一度だけ更新してください – 音声はそのまま保持されます。</value></data>
+</root>
