@@ -88,7 +88,10 @@ public class WindowsServicesTests
 
         Assert.That(paths.DefaultInstallDirectory, Is.EqualTo(Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "StudyScope")));
-        Assert.That(paths.UserDataDirectory, Is.EqualTo(Path.Combine(
+        // Benutzerdaten über AppPaths: im Testlauf die Sandbox, nie der echte Ordner (%APPDATA%\StudyScope)
+        Assert.That(paths.UserDataDirectory, Is.EqualTo(StudyScope.Core.Common.AppPaths.UserDataDirectory));
+        Assert.That(paths.UserDataDirectory, Is.Not.EqualTo(StudyScope.Core.Common.AppPaths.RealUserDataDirectory));
+        Assert.That(StudyScope.Core.Common.AppPaths.RealUserDataDirectory, Is.EqualTo(Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "StudyScope")));
         Assert.That(paths.AppCacheDirectories, Is.Empty, "der gemeinsame Photino-Ordner darf nicht gelöscht werden");
         Assert.That(paths.AppExecutableName, Is.EqualTo("StudyScope.UI.exe"));
