@@ -1,0 +1,12 @@
+# Preferred system voices for Danish (one line each: name = female|male). Format: see de/voices.txt.
+# Each name is exactly one whole word and only matches that word in the voice name. Case does not matter.
+# Order = priority for the automatic choice (after language and offline voices).
+# Names of all languages are used together to guess the gender.
+# Windows (offline)
+Helle = female
+# Microsoft online voices (natural)
+Christel = female
+Jeppe = male
+# Other known voices (macOS)
+Sara = female
+Magnus = male

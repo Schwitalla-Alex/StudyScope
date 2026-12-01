@@ -1,0 +1,7 @@
+# Date words for recognising dates in data tables (sorting, Excel export), lower case. Format: see de/dates.txt.
+# Not included on purpose: "i. e." (also English "i.e.") and "sz." (also "szám"). Hungarian dates put the year first
+# ("1789. július 14."); these are not recognised.
+before = kr. e. | krisztus előtt | időszámításunk előtt
+after = kr. u. | krisztus után | i. sz. | időszámításunk szerint
+prefix = kb. | körülbelül | mintegy | kezdete | közepe | vége | tavasz | nyár | ősz | tél
+century = század | században | századi

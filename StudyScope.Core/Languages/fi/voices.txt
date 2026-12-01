@@ -1,0 +1,13 @@
+# Preferred system voices for Finnish (one line each: name = female|male). Format: see de/voices.txt.
+# Each name is exactly one whole word and only matches that word in the voice name. Case does not matter.
+# Order = priority for the automatic choice (after language and offline voices).
+# Names of all languages are used together to guess the gender.
+# Windows (offline)
+Heidi = female
+# Microsoft online voices (natural)
+Selma = female
+Harri = male
+Noora = female
+# Other known voices (macOS)
+Satu = female
+Onni = male

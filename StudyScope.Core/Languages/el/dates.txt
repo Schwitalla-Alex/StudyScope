@@ -1,0 +1,7 @@
+# Date words for recognising dates in data tables (sorting, Excel export), lower case. Format: see de/dates.txt.
+# "π.Χ." (BC) and "π.χ." (for example) are the same in lower case; a date cell rarely contains "for example".
+before = π. χ. | προ χριστού | π. κ. ε.
+after = μ. χ. | μετά χριστόν | κ. ε.
+prefix = περίπου | περ. | γύρω στο | γύρω στα | από | μέχρι | έως | πριν από | μετά από | το | στο | αρχές | μέσα | τέλη | άνοιξη | καλοκαίρι | φθινόπωρο | χειμώνας
+century = αιώνας | αιώνα | αι.
+range = έως | μέχρι

@@ -167,6 +167,8 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
                 "--noise_w", voice.NoiseW.ToString(CultureInfo.InvariantCulture),
                 "--json-input"
             };
+            if (voice.SpeakerId is { } speaker)
+                arguments.AddRange(new[] { "--speaker", speaker.ToString(CultureInfo.InvariantCulture) });
 
             var finished = 0;
             progress?.Report(new SpeechSynthesisProgress(0, segments.Count + 1));

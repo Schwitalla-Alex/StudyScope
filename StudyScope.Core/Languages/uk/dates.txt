@@ -1,0 +1,7 @@
+# Date words for recognising dates in data tables (sorting, Excel export), lower case. Format: see de/dates.txt.
+# Not included on purpose: "ст." (століття) – after a number it would also match other units and words ("стаття").
+before = до н. е. | до нашої ери
+after = н. е. | нашої ери
+prefix = близько | приблизно | з | від | до | після | в | у | на початку | в середині | наприкінці | початок | середина | кінець | весна | літо | осінь | зима
+century = століття | сторіччя
+range = по | до

@@ -1,0 +1,6 @@
+# Date words for recognising dates in data tables (sorting, Excel export), lower case. Format: see de/dates.txt.
+# Years with "-luku" ("1800-luvulla") are not a century number and are not recognised.
+before = eaa. | ekr. | ennen ajanlaskun alkua | ennen kristusta
+after = jaa. | jkr. | jälkeen ajanlaskun alun | jälkeen kristuksen
+prefix = noin | vuonna | vuodesta | vuoteen | alkaen | asti | ennen | jälkeen
+century = vuosisata | vuosisadalla | vuosisadan | vuosisadalta

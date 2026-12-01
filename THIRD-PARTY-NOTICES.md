@@ -48,12 +48,24 @@ Von Hugging Face [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voi
 | `pt_PT-tugao-medium` | Português | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
 | `nl_NL-pim-medium` | Nederlands | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets |
 | `pl_PL-gosia-medium` | Polski | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `sv_SE-nst-medium` | Svenska | CC0 | NST Swedish (Språkbanken, Nasjonalbiblioteket), CC0, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-17/; trainiert von KBLab (Kungliga biblioteket) |
+| `no_NO-talesyntese-medium` | Norsk bokmål | CC0 | NB Tale (Språkbanken, Nasjonalbiblioteket), CC0, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-15/ |
+| `fi_FI-harri-medium` | Suomi | CC0 | Finnish Single Speaker Speech Dataset (CC0), https://www.kaggle.com/bryanpark/finnish-single-speaker-speech-dataset |
+| `cs_CZ-jirka-medium` | Čeština | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `sk_SK-lili-medium` | Slovenčina | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `hu_HU-anna-medium` | Magyar | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `ro_RO-mihai-medium` | Română | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets |
+| `el_GR-rapunzelina-medium` | Ελληνικά | CC0 | Greek Single Speaker Speech Dataset (CC0), https://www.kaggle.com/datasets/bryanpark/greek-single-speaker-speech-dataset |
+| `bg_BG-dimitar-medium` | Български | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets |
+| `sl_SI-artur-medium` | Slovenščina | CC BY 4.0 | ARTUR Studio TTS (ppisljar), CC BY 4.0, https://huggingface.co/datasets/ppisljar/artur_studio_tts/ |
+| `uk_UA-ukrainian_tts-medium` | Українська | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Sprecherin „tetiana“ des Modells ukrainian_tts / speaker “tetiana” |
+| `ru_RU-dmitri-medium` | Русский | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
 
-thorsten, joe, davefx und pim sind vom Basismodell „rdh“ (CC0) feinjustiert; siwis, paola, tugão und gosia vom
+thorsten, joe, davefx, pim, talesyntese, harri, mihai und dimitar sind vom Basismodell „rdh“ (CC0) feinjustiert, nst, rapunzelina, artur und ukrainian_tts von Grund auf trainiert; siwis, paola, tugão, gosia, jirka, lili, anna und dmitri vom
 Basismodell „hifi_tts_92“, das auf dem Datensatz Hi-Fi TTS (CC BY 4.0, Sprecherin Cori Samuel) beruht – diese Stimmen
 stehen deshalb hier mit CC BY 4.0 und Namensnennung, auch wenn der Datensatz der Stimme selbst CC0 ist. Aufgenommen
 werden nur Stimmen mit Lizenz ohne Einschränkung bzw. mit Namensnennung (CC0, gemeinfrei, CC-BY, MIT).
-thorsten, joe, davefx and pim are fine-tuned from the CC0 "rdh" base model; siwis, paola, tugão and gosia from the
+thorsten, joe, davefx, pim, talesyntese, harri, mihai and dimitar are fine-tuned from the CC0 "rdh" base model, nst, rapunzelina, artur and ukrainian_tts are trained from scratch; siwis, paola, tugão, gosia, jirka, lili, anna and dmitri from the
 "hifi_tts_92" base model, which is based on the Hi-Fi TTS dataset (CC BY 4.0, reader Cori Samuel) – these voices are
 therefore listed with CC BY 4.0 and attribution, even where the voice's own dataset is CC0. Only voices with
 unrestricted or attribution-only licenses are included.

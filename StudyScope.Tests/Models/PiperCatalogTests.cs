@@ -57,14 +57,17 @@ public class PiperCatalogTests
         }
         // Ausgeschlossen wegen Lizenz (Plan 7, C): Forschungs-/NC-Lizenzen und lessac-Erben
         var excluded = new[] { "lessac", "ryan", "hfc_female", "hfc_male", "pavoque", "semaine", "amy", "libritts_r", "thorsten_emotional" };
+        // Dänisch: talesyntese ist von en_US-lessac weitertrainiert (Lizenzkette unklar, Entscheidung G)
         Assert.That(PiperCatalog.Voices.Where(v => excluded.Any(e => v.Key.Contains("-" + e + "-"))), Is.Empty);
+        Assert.That(PiperCatalog.Voices.Where(v => v.Key.StartsWith("da_", StringComparison.Ordinal) || v.Language == "da"), Is.Empty);
     }
 
     [Test]
     public void LanguageFiles_ReferOnlyToCatalogVoices_AndMatchTheirLanguage()
     {
         var languages = LanguageData.Languages(PiperCatalog.LanguageFileName);
-        Assert.That(languages, Is.EquivalentTo(new[] { "de", "en", "fr", "es", "it", "pt", "nl", "pl" }));
+        Assert.That(languages, Is.EquivalentTo(new[] { "de", "en", "fr", "es", "it", "pt", "nl", "pl",
+            "sv", "nb", "fi", "cs", "sk", "hu", "ro", "el", "bg", "sl", "uk", "ru" }));
         foreach (var language in languages)
         {
             foreach (var line in LanguageData.ReadLines(language, PiperCatalog.LanguageFileName))
@@ -116,8 +119,34 @@ public class PiperCatalogTests
     [TestCase("pt", "pt_PT-tugao-medium")]
     [TestCase("nl", "nl_NL-pim-medium")]
     [TestCase("pl", "pl_PL-gosia-medium")]
-    public void WaveOneLanguages_HaveAnOfflineVoice(string language, string key) =>
+    [TestCase("sv", "sv_SE-nst-medium")]
+    [TestCase("nb", "no_NO-talesyntese-medium")]
+    [TestCase("fi", "fi_FI-harri-medium")]
+    [TestCase("cs", "cs_CZ-jirka-medium")]
+    [TestCase("sk", "sk_SK-lili-medium")]
+    [TestCase("hu", "hu_HU-anna-medium")]
+    [TestCase("ro", "ro_RO-mihai-medium")]
+    [TestCase("el", "el_GR-rapunzelina-medium")]
+    [TestCase("bg", "bg_BG-dimitar-medium")]
+    [TestCase("sl", "sl_SI-artur-medium")]
+    [TestCase("uk", "uk_UA-ukrainian_tts-medium")]
+    [TestCase("ru", "ru_RU-dmitri-medium")]
+    public void FurtherLanguages_HaveAnOfflineVoice(string language, string key) =>
         Assert.That(PiperCatalog.VoicesFor(language).First().Voice.Key, Is.EqualTo(key));
+
+    [TestCase("da")]
+    [TestCase("hr")]
+    public void LanguagesWithoutAllowedVoice_HaveNone(string language) =>
+        Assert.That(PiperCatalog.VoicesFor(language), Is.Empty);
+
+    [Test]
+    public void MultiSpeakerModel_Ukrainian_ChoosesSpeakerFromConfig()
+    {
+        var voice = PiperCatalog.Voice("uk_UA-ukrainian_tts-medium")!;
+        Assert.That(voice.SpeakerId, Is.EqualTo(2), "speaker_id_map: lada 0, mykyta 1, tetiana 2");
+        Assert.That(voice.Name, Is.EqualTo("Tetiana"));
+        Assert.That(PiperCatalog.Voices.Where(v => v != voice).Select(v => v.SpeakerId), Has.All.Null);
+    }
 
     [Test]
     public void ChosenVoices_ThorstenForGerman_JoeForEnglish()

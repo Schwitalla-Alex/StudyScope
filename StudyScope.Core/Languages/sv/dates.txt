@@ -1,0 +1,7 @@
+# Date words for recognising dates in data tables (sorting, Excel export), lower case. Format: see de/dates.txt.
+# Not included on purpose: "st." and "sek." – after a number they would also match units ("5 st" = pieces).
+before = f. kr. | före kristus | f. v. t. | före vår tideräkning
+after = e. kr. | efter kristus | e. v. t. | efter vår tideräkning
+prefix = omkring | cirka | ca. | runt | från | sedan | till | före | efter | år | i | början av | mitten av | slutet av | våren | sommaren | hösten | vintern
+century = århundradet | århundrade | årh.
+range = till

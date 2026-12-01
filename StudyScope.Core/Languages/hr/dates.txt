@@ -1,0 +1,7 @@
+# Date words for recognising dates in data tables (sorting, Excel export), lower case. Format: see de/dates.txt.
+# Not included on purpose: "st." (stoljeće) – after a number it would also match "5 st" (pieces, Swedish).
+before = pr. kr. | prije krista | pr. n. e. | prije nove ere
+after = po. kr. | poslije krista | n. e. | nove ere
+prefix = oko | otprilike | cca | od | do | prije | poslije | nakon | u | početak | početkom | sredina | sredinom | kraj | krajem | proljeće | ljeto | jesen | zima
+century = stoljeće | stoljeća | stoljeću
+range = do
