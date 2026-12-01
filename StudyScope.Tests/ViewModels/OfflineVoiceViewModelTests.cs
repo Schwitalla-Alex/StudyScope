@@ -479,4 +479,66 @@ public class OfflineVoiceViewModelTests
         public Task SetRateAsync(double rate) => Task.CompletedTask;
         public event Action<double, bool>? PositionChanged { add { } remove { } }
     }
+
+    /// <summary>Herkunftsangabe ohne die Isolierzeichen U+2066/U+2069.</summary>
+    private static string Plain(PiperVoiceInfo voice) => OfflineVoiceAttribution.For(voice).Replace("⁦", "").Replace("⁩", "");
+
+    [Test]
+    [SetUICulture("ar")]
+    public void Attribution_IsolatesOnlyTheNeutralValues()
+    {
+        // Eigennamen und Adressen je in einer eigenen LTR-Isolierung, die arabischen Zusätze außerhalb
+        var text = OfflineVoiceAttribution.For(PiperCatalog.Voice("fr_FR-siwis-medium")!);
+        Assert.That(text, Does.StartWith("⁦SIWIS French Speech Synthesis Database"));
+        Assert.That(text, Does.Contain("⁦https://www.openslr.org/109/⁩"));
+        Assert.That(text, Does.Contain("⁩؛ النموذج الأساسي ⁦hifi_tts_92⁩"));
+        Assert.That(text.Count(c => c == '⁦'), Is.EqualTo(text.Count(c => c == '⁩')), "jede Isolierung geschlossen");
+    }
+
+    [Test]
+    public void Attribution_German_MatchesTheFormerCatalogText()
+    {
+        // Die deutsche Anzeige entspricht wörtlich dem früheren Katalogtext (bis auf die Hörbuch-Angabe)
+        Assert.That(Plain(PiperCatalog.Voice("fr_FR-siwis-medium")!), Is.EqualTo(
+            "SIWIS French Speech Synthesis Database (University of Edinburgh), CC BY 4.0, https://datashare.is.ed.ac.uk/handle/10283/2353; " +
+            "Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/"));
+        Assert.That(Plain(PiperCatalog.Voice("uk_UA-ukrainian_tts-medium")!), Is.EqualTo(
+            "OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Sprecherin „tetiana“ des Modells ukrainian_tts"));
+        Assert.That(Plain(PiperCatalog.Voice("sv_SE-nst-medium")!), Does.EndWith("; trainiert von KBLab (Kungliga biblioteket)"));
+        Assert.That(Plain(PiperCatalog.Voice("ar_JO-clartts-medium")!), Is.EqualTo(
+            "ClArTTS – Classical Arabic Text-to-Speech Corpus, CC BY 4.0, https://www.clartts.com/; Hörbuch mit einem Sprecher; Basismodell rdh (CC0)"));
+        Assert.That(Plain(PiperCatalog.Voice("de_DE-thorsten-medium")!),
+            Is.EqualTo("Thorsten-Voice (Thorsten Müller), https://github.com/thorstenMueller/Thorsten-Voice"));
+    }
+
+    [Test]
+    [SetUICulture("en")]
+    public void Attribution_English_HasNoGermanWords()
+    {
+        foreach (var voice in PiperCatalog.Voices)
+            Assert.That(Plain(voice), Does.Not.Match("Basismodell|Sprecher|Hörbuch|trainiert"), voice.Key);
+        Assert.That(Plain(PiperCatalog.Voice("ar_JO-clartts-medium")!), Is.EqualTo(
+            "ClArTTS – Classical Arabic Text-to-Speech Corpus, CC BY 4.0, https://www.clartts.com/; audiobook with a single speaker; Base model rdh (CC0)"));
+    }
+
+    [TestCase("ar", "؛ ")]
+    [TestCase("zh", "；")]
+    [TestCase("ja", "；")]
+    [TestCase("fr", " ; ")]
+    public void Attribution_UsesTheListSeparatorOfTheLanguage(string culture, string separator)
+    {
+        using var scope = StudyScope.Core.Localization.CultureScope.Use(new System.Globalization.CultureInfo(culture));
+        var text = Plain(PiperCatalog.Voice("fi_FI-harri-medium")!);
+        Assert.That(text, Does.Contain(System.Text.RegularExpressions.Regex.Unescape(separator)));
+        Assert.That(text, Does.StartWith("Finnish Single Speaker Speech Dataset (CC0)").And.Contain("rdh").And.Contain("CC0"));
+        Assert.That(text, Does.Not.Contain("Basismodell").And.Not.Contain("Base model"), "übersetzt, nicht Rückfall");
+    }
+
+    [Test]
+    public void Settings_ShowTheTranslatedAttribution()
+    {
+        var item = new OfflineVoiceSettingsViewModel(new PiperVoiceManager(_tempDir))
+            .Voices.Single(v => v.Key == "fr_FR-siwis-medium");
+        Assert.That(item.Attribution, Does.Contain("Basismodell hifi_tts_92"));
+    }
 }

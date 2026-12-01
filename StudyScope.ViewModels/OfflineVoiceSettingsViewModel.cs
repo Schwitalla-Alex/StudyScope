@@ -85,7 +85,7 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
             .SelectMany(language => PiperCatalog.VoicesFor(language).Select(v => (Language: language, Entry: v)))
             .Select(x => new OfflineVoiceItem(x.Entry.Voice.Key, x.Entry.Voice.Name, UiLanguage.NativeName(x.Language),
                 x.Entry.IsFemale ? VmStrings.OfflineVoice_Female : VmStrings.OfflineVoice_Male,
-                SizeText(x.Entry.Voice.DownloadSize), x.Entry.Voice.License, x.Entry.Voice.Attribution, x.Entry.Voice.SourceUrl,
+                SizeText(x.Entry.Voice.DownloadSize), x.Entry.Voice.License, OfflineVoiceAttribution.For(x.Entry.Voice), x.Entry.Voice.SourceUrl,
                 _manager.IsVoiceInstalled(x.Entry.Voice.Key), x.Language))
             .ToList();
 

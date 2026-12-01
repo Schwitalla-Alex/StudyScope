@@ -7,6 +7,10 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Behoben
+- **Herkunft der Offline-Stimmen in allen Sprachen:** Unter **☰ ➔ Einstellungen ➔ 🔊 Sprachausgabe** standen Zusätze wie „Basismodell …“, „Sprecherin …“ oder „Hörbuch …“ bei den Lizenzangaben der Stimmen in jeder Sprache auf Deutsch. Sie erscheinen jetzt in der Sprache der Oberfläche; Datensätze, Namen, Lizenzen und Adressen bleiben unverändert.
+- **Karteikarten drucken unter Linux:** Eine Karte konnte über den Seitenumbruch laufen und auf zwei Seiten verteilt werden. Jetzt stehen immer zwei Karten in einer Zeile, die nicht geteilt wird.
+
 ## [1.11.0] – 2026-12-01
 
 StudyScope spricht jetzt auch Chinesisch (vereinfacht) und Japanisch – mit Suche, Abschnitten, Zeilenumbruch und Schriften, die auf Sprachen ohne Leerzeichen zwischen den Wörtern zugeschnitten sind.

@@ -475,6 +475,12 @@
   <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Program (Piper)</value></data>
   <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Program és hang: „{voice}”</value></data>
   <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Hang: „{voice}”</value></data>
+  <data name="OfflineVoice_Note_BaseModelSpeaker" xml:space="preserve"><value>Alapmodell: {model} – {dataset} (felolvasó: {speaker}), {license}, {url}</value></data>
+  <data name="OfflineVoice_Note_BaseModel" xml:space="preserve"><value>Alapmodell: {model} ({license})</value></data>
+  <data name="OfflineVoice_Note_ModelSpeaker" xml:space="preserve"><value>A(z) {model} modell „{speaker}” nevű felolvasója</value></data>
+  <data name="OfflineVoice_Note_TrainedBy" xml:space="preserve"><value>betanította: {organisation}</value></data>
+  <data name="OfflineVoice_Note_Audiobook" xml:space="preserve"><value>hangoskönyv egy felolvasóval</value></data>
+  <data name="OfflineVoice_Note_Join" xml:space="preserve"><value>{first}; {next}</value></data>
   <data name="OfflineVoice_Installed" xml:space="preserve"><value>Letöltve</value></data>
   <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Nincs letöltve</value></data>
   <data name="OfflineVoice_Female" xml:space="preserve"><value>női</value></data>

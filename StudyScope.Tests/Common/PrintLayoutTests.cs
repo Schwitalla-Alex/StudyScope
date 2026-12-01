@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace StudyScope.Tests.Common;
 
@@ -112,5 +112,19 @@ public class PrintLayoutTests
         Assert.That(Shrink("sb-chunks"), Is.GreaterThan(Shrink("sb-docs")), "zuerst kürzen die Textstellen");
         Assert.That(Shrink("sb-left"), Is.GreaterThan(1), "Details kürzen vor KI-Modell und Profil");
         Assert.That(razor, Does.Contain("class=\"sb-docs\" title=").And.Contain("class=\"sb-chunks\" title="), "voller Text im Tooltip");
+    }
+
+    [Test]
+    public void FlashcardPrint_KeepsCardsInBlockRows()
+    {
+        // Punkt 14: WebKitGTK beachtet break-inside nicht an Grid-Elementen – Karten liefen über den Seitenumbruch.
+        // Je zwei Karten stehen daher in einer Zeile, die selbst nicht umbricht; keine Karte ist direktes Grid-Kind
+        // eines Containers, der über mehrere Seiten läuft.
+        var razor = Read("Components", "FlashcardView.razor");
+        Assert.That(razor, Does.Contain("FilteredFlashcards.Chunk(2)").And.Contain("class=\"print-row\""));
+        Assert.That(razor, Does.Not.Contain("print-grid"), "alter Grid-Container über alle Karten");
+        var row = Regex.Match(razor, @"\.print-row\s*\{(?<body>[^}]*)\}");
+        Assert.That(row.Success, Is.True, ".print-row fehlt im Druck-CSS");
+        Assert.That(row.Groups["body"].Value, Does.Contain("break-inside: avoid").And.Contain("page-break-inside: avoid"));
     }
 }

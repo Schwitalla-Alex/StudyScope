@@ -289,18 +289,24 @@
     <!-- Versteckter Druckbereich für DIN-A4 -->
     <div class="print-only-container">
         <h2 style="margin-bottom: 20px;">@Loc.Format(UiStrings.Flashcards_Title, ("profile", DocVm.CurrentProfileDisplayName))</h2>
-        <div class="print-grid">
-            @foreach (var card in FlashVm.FilteredFlashcards)
+        @* Je zwei Karten in einer Zeile (Block): WebKitGTK beachtet break-inside nicht an Grid-Elementen, an Blöcken schon *@
+        <div class="print-rows">
+            @foreach (var pair in FlashVm.FilteredFlashcards.Chunk(2))
             {
-                <div class="print-card">
-                    <div class="print-question">
-                        <strong>@UiStrings.Flashcards_PrintQuestion</strong><br />
-                        @card.Question
-                    </div>
-                    <div class="print-answer">
-                        <strong>@UiStrings.Flashcards_PrintAnswer</strong><br />
-                        @card.Answer
-                    </div>
+                <div class="print-row">
+                    @foreach (var card in pair)
+                    {
+                        <div class="print-card">
+                            <div class="print-question">
+                                <strong>@UiStrings.Flashcards_PrintQuestion</strong><br />
+                                @card.Question
+                            </div>
+                            <div class="print-answer">
+                                <strong>@UiStrings.Flashcards_PrintAnswer</strong><br />
+                                @card.Answer
+                            </div>
+                        </div>
+                    }
                 </div>
             }
         </div>
@@ -423,16 +429,22 @@
                     width: 100%;
                 }
 
-                .print-grid {
+                /* Zeile = Block mit break-inside: avoid (Karte läuft nicht über den Seitenumbruch, auch unter
+                   WebKitGTK); die zwei Spalten stehen erst innerhalb der Zeile */
+                .print-row {
                     display: grid;
                     grid-template-columns: repeat(2, 1fr);
                     gap: 15px;
+                    margin-block-end: 15px;
+                    break-inside: avoid;
+                    page-break-inside: avoid;
                 }
 
                 .print-card {
                     border: 1px dashed var(--ss-border-strong);
                     border-radius: 6px;
                     padding: 12px;
+                    break-inside: avoid;
                     page-break-inside: avoid;
                     background: var(--ss-surface);
                     font-size: 13px;

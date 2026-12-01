@@ -219,4 +219,28 @@ public class PiperCatalogTests
             Assert.That(PiperVoiceManager.IsSha256(engine.Archive.Sha256), Is.True, $"{engine.Rid}: SHA-256 aus SHA256SUMS.txt eintragen");
         }
     }
+
+    [Test]
+    public void Attribution_IsLanguageNeutral_NotesCarryTheExplanations()
+    {
+        // Punkt 15: erklärende Zusätze standen fest auf Deutsch im Katalog und erschienen so in allen Sprachen
+        var german = new Regex(@"Basismodell|Sprecher|Hörbuch|trainiert|des Modells", RegexOptions.IgnoreCase);
+        foreach (var voice in PiperCatalog.Voices)
+        {
+            Assert.That(german.IsMatch(voice.Attribution), Is.False, $"{voice.Key}: {voice.Attribution}");
+            foreach (var note in voice.AllNotes.Where(n => n.Kind == PiperVoiceNoteKind.BaseModel))
+                Assert.That(PiperCatalog.BaseModel(note.Value), Is.Not.Null, $"{voice.Key}: Basismodell {note.Value} fehlt im Katalog");
+        }
+    }
+
+    [Test]
+    public void BaseModelHifiTts92_KeepsTheAttributionOfItsSpeaker()
+    {
+        // Namensnennung nach CC BY 4.0: Datensatz, Sprecherin, Lizenz und Adresse bleiben vollständig erhalten
+        Assert.That(PiperCatalog.HifiTts92, Is.EqualTo(new PiperBaseModel("hifi_tts_92", "CC BY 4.0", "Hi-Fi TTS", "Cori Samuel", "https://www.openslr.org/109/")));
+        var onHifi = PiperCatalog.Voices.Where(v => v.AllNotes.Contains(PiperVoiceNote.BaseModel(PiperCatalog.HifiTts92))).Select(v => v.Key).ToList();
+        Assert.That(onHifi, Is.EquivalentTo(new[] { "fr_FR-siwis-medium", "it_IT-paola-medium", "pt_PT-tugao-medium", "pl_PL-gosia-medium",
+            "cs_CZ-jirka-medium", "sk_SK-lili-medium", "hu_HU-anna-medium", "ru_RU-dmitri-medium" }));
+        Assert.That(PiperCatalog.Voices.Where(v => onHifi.Contains(v.Key)).Select(v => v.License), Is.All.EqualTo("CC-BY-4.0"));
+    }
 }
