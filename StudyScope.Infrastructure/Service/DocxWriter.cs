@@ -28,6 +28,17 @@ public static class DocxWriter
 
     /// <summary>Schrift für arabische Zeichen (Calibri hat keine); Arial bringt Arabisch unter Windows, LibreOffice ersetzt sie.</summary>
     private const string ComplexScriptFont = "Arial";
+
+    /// <summary>
+    /// Ostasiatische Schrift (<c>w:eastAsia</c>) nach Exportsprache: Chinesisch Microsoft YaHei, Japanisch Yu Gothic
+    /// (wie die App; LibreOffice ersetzt sie unter Linux durch Noto Sans CJK); sonst wie bisher Calibri.
+    /// </summary>
+    internal static string EastAsiaFont(CultureInfo culture) => culture.TwoLetterISOLanguageName switch
+    {
+        "zh" => "Microsoft YaHei",
+        "ja" => "Yu Gothic",
+        _ => Font
+    };
     private const string ColorAccent = "007BFF";
     private const string ColorText = "212529";
     private const string ColorMuted = "6C757D";
@@ -103,7 +114,7 @@ public static class DocxWriter
             "<Properties xmlns=\"http://schemas.openxmlformats.org/officeDocument/2006/extended-properties\"><Application>StudyScope</Application></Properties>");
 
         Add(zip, "word/settings.xml", $"<w:settings xmlns:w=\"{NsW}\"><w:defaultTabStop w:val=\"708\"/><w:characterSpacingControl w:val=\"doNotCompress\"/></w:settings>");
-        Add(zip, "word/styles.xml", Styles(language, culture.TextInfo.IsRightToLeft));
+        Add(zip, "word/styles.xml", Styles(language, culture.TextInfo.IsRightToLeft, culture));
         Add(zip, "word/numbering.xml", Numbering());
         Add(zip, "word/document.xml", document);
     }
@@ -424,11 +435,11 @@ public static class DocxWriter
     /// Formatvorlagen. Die Standardsprache <c>w:lang</c> kommt aus der Exportsprache (bei Rechts-nach-links-Sprachen
     /// zusätzlich als <c>w:bidi</c>); die Namen der eingebauten Vorlagen bleiben englisch (Word übersetzt sie selbst).
     /// </summary>
-    private static string Styles(string language, bool rightToLeft) =>
+    private static string Styles(string language, bool rightToLeft, CultureInfo culture) =>
         $"<w:styles xmlns:w=\"{NsW}\">" +
         "<w:docDefaults><w:rPrDefault><w:rPr>" +
-        $"<w:rFonts w:ascii=\"{Font}\" w:hAnsi=\"{Font}\" w:eastAsia=\"{Font}\" w:cs=\"{(rightToLeft ? ComplexScriptFont : Font)}\"/><w:color w:val=\"{ColorText}\"/>" +
-        $"<w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"{language}\"{(rightToLeft ? $" w:bidi=\"{language}\"" : string.Empty)}/></w:rPr></w:rPrDefault>" +
+        $"<w:rFonts w:ascii=\"{Font}\" w:hAnsi=\"{Font}\" w:eastAsia=\"{EastAsiaFont(culture)}\" w:cs=\"{(rightToLeft ? ComplexScriptFont : Font)}\"/><w:color w:val=\"{ColorText}\"/>" +
+        $"<w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"{language}\"{(culture.TwoLetterISOLanguageName is "zh" or "ja" ? $" w:eastAsia=\"{language}\"" : string.Empty)}{(rightToLeft ? $" w:bidi=\"{language}\"" : string.Empty)}/></w:rPr></w:rPrDefault>" +
         "<w:pPrDefault><w:pPr><w:spacing w:after=\"120\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults>" +
         "<w:style w:type=\"paragraph\" w:default=\"1\" w:styleId=\"Normal\"><w:name w:val=\"Normal\"/><w:qFormat/></w:style>" +
         Style("Title", "Title", "<w:spacing w:after=\"60\"/>", "<w:b/><w:bCs/><w:sz w:val=\"48\"/><w:szCs w:val=\"48\"/>", outline: null) +

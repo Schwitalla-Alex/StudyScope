@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using StudyScope.Core.Common;
 using StudyScope.Core.Models;
 
 namespace StudyScope.Infrastructure.Services;
@@ -271,6 +272,8 @@ public sealed class SlideFrameLayout
     /// <summary>Zeilenumbruch an Leerzeichen; Wörter, die allein nicht passen, werden zeichenweise (nach Graphemen) geteilt.</summary>
     public static List<string> Wrap(string text, double maxWidth, double size, bool bold, ISlideTextMeasurer m)
     {
+        if (CjkText.ContainsCjk(text))
+            return WrapCjk(text, maxWidth, size, bold, m);
         var lines = new List<string>();
         var current = string.Empty;
         foreach (var word in (text ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries))
@@ -307,6 +310,47 @@ public sealed class SlideFrameLayout
             current = piece;
         }
         if (current.Length > 0) lines.Add(current);
+        return lines;
+    }
+
+    /// <summary>
+    /// Umbruch für Chinesisch/Japanisch (auch gemischt mit lateinischen Wörtern): zwischen beliebigen CJK-Zeichen, an
+    /// Leerzeichen zwischen lateinischen Wörtern, nach den Grundregeln von Kinsoku (<see cref="CjkText.BreakablePieces"/>:
+    /// nicht vor „。、」）！？ー“, nicht nach „「（“). Ein Stück, das allein nicht passt, wird nach Graphemen geteilt.
+    /// </summary>
+    private static List<string> WrapCjk(string text, double maxWidth, double size, bool bold, ISlideTextMeasurer m)
+    {
+        var lines = new List<string>();
+        var current = string.Empty;
+        foreach (var piece in CjkText.BreakablePieces(text))
+        {
+            var candidate = current + piece;
+            if (m.Width(candidate.TrimEnd(), size, bold) <= maxWidth)
+            {
+                current = candidate;
+                continue;
+            }
+            if (current.Trim().Length > 0)
+                lines.Add(current.TrimEnd());
+            current = piece.TrimStart();
+            if (m.Width(current.TrimEnd(), size, bold) <= maxWidth)
+                continue;
+            // Überlanges Stück (langes lateinisches Wort): zeichenweise
+            var part = string.Empty;
+            var elements = StringInfo.GetTextElementEnumerator(current);
+            while (elements.MoveNext())
+            {
+                var element = (string)elements.Current;
+                if (part.Length > 0 && m.Width((part + element).TrimEnd(), size, bold) > maxWidth)
+                {
+                    lines.Add(part.TrimEnd());
+                    part = string.Empty;
+                }
+                part += element;
+            }
+            current = part;
+        }
+        if (current.Trim().Length > 0) lines.Add(current.TrimEnd());
         return lines;
     }
 

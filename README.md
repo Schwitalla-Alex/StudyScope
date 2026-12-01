@@ -175,7 +175,7 @@ In der App finden Sie denselben Link unter **☰ ➔ Hilfe ➔ StudyScope unters
   ```bash
   sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0t64 libnotify4 libicu78
   ```
-  Für den MP4-Export (Folienbilder mit SkiaSharp) zusätzlich fontconfig (`libfontconfig1`, mit GTK meist schon vorhanden); optional `ffmpeg` für MP4/MP3 und `fonts-noto-color-emoji` für Emojis auf den Folien. Für Arabisch (Oberfläche, Inhalte, MP4-Folien) eine Schrift mit arabischen Buchstaben, z. B. `fonts-noto-core` (Noto Sans/Naskh Arabic); `install.sh` weist darauf hin, wenn keine gefunden wird.
+  Für den MP4-Export (Folienbilder mit SkiaSharp) zusätzlich fontconfig (`libfontconfig1`, mit GTK meist schon vorhanden); optional `ffmpeg` für MP4/MP3 und `fonts-noto-color-emoji` für Emojis auf den Folien. Für Arabisch (Oberfläche, Inhalte, MP4-Folien) eine Schrift mit arabischen Buchstaben, z. B. `fonts-noto-core` (Noto Sans/Naskh Arabic); `install.sh` weist darauf hin, wenn keine gefunden wird. Für Chinesisch und Japanisch ebenso eine CJK-Schrift, z. B. `fonts-noto-cjk` (Noto Sans CJK SC/JP).
   Das ICU-Paket trägt die Versionsnummer im Namen und unterscheidet sich je nach Ubuntu-Version (Ubuntu 24.04: `libicu74`, Ubuntu 26.04: `libicu78`). Den passenden Namen zeigt `apt-cache search --names-only '^libicu[0-9]+$'`.
 
 ### Quellcode ausführen

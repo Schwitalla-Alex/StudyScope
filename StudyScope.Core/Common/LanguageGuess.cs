@@ -8,7 +8,8 @@ namespace StudyScope.Core.Common;
 /// Stoppwortliste einer Sprache stehen (<c>Languages/&lt;sprache&gt;/stopwords.txt</c>; „in“ oder „an“ zählen nicht,
 /// weil es sie in mehreren Sprachen gibt). Eine neue Sprache mit eigener Liste wird ohne Codeänderung erkannt.
 /// Bei zu wenig Text oder ohne deutlichen Vorsprung gibt es kein Ergebnis – dann entscheidet der Aufrufer
-/// (z. B. Oberflächensprache).
+/// (z. B. Oberflächensprache). Chinesisch und Japanisch (ohne Leerzeichen, kaum Füllwörter als eigene Wörter)
+/// werden über die Schrift erkannt: genügend CJK-Zeichen, mit Kana → „ja“, nur Han → „zh“.
 /// </summary>
 public static partial class LanguageGuess
 {
@@ -26,8 +27,12 @@ public static partial class LanguageGuess
     /// <summary>Sprache der Texte (zweistelliger Code) oder null, wenn sie nicht sicher feststeht.</summary>
     public static string? Guess(IEnumerable<string> texts)
     {
+        var list = texts as IReadOnlyCollection<string> ?? texts.ToList();
+        if (GuessByScript(list) is { } byScript)
+            return byScript;
+
         var hits = Distinct.Value.Keys.ToDictionary(k => k, _ => 0, StringComparer.OrdinalIgnoreCase);
-        foreach (var text in texts)
+        foreach (var text in list)
         {
             if (string.IsNullOrWhiteSpace(text)) continue;
             foreach (Match m in Word().Matches(SearchText.Fold(text)))
@@ -42,6 +47,31 @@ public static partial class LanguageGuess
         if (ranked.Count == 0 || ranked[0].Value < MinimumHits) return null;
         if (ranked.Count > 1 && ranked[0].Value < ranked[1].Value * MinimumLead) return null;
         return ranked[0].Key;
+    }
+
+    /// <summary>Mindestzahl an CJK-Zeichen, damit die Schrift entscheidet.</summary>
+    public const int MinimumCjkCharacters = 20;
+
+    /// <summary>
+    /// Schrift statt Füllwörter: Sind mindestens <see cref="MinimumCjkCharacters"/> CJK-Zeichen und mehr CJK-Zeichen als
+    /// andere Buchstaben vorhanden, entscheidet Kana (≥ 5 % der CJK-Zeichen → Japanisch, sonst Chinesisch).
+    /// </summary>
+    public static string? GuessByScript(IEnumerable<string> texts)
+    {
+        int han = 0, kana = 0, otherLetters = 0;
+        foreach (var text in texts)
+        {
+            if (string.IsNullOrEmpty(text)) continue;
+            foreach (var rune in text.EnumerateRunes())
+            {
+                if (CjkText.IsKana(rune.Value)) kana++;
+                else if (CjkText.IsHan(rune.Value)) han++;
+                else if (System.Text.Rune.IsLetter(rune)) otherLetters++;
+            }
+        }
+        var cjk = han + kana;
+        if (cjk < MinimumCjkCharacters || cjk <= otherLetters) return null;
+        return kana >= cjk * 0.05 ? "ja" : "zh";
     }
 
     private static IReadOnlyDictionary<string, HashSet<string>> LoadDistinctWords()

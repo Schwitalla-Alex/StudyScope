@@ -1,5 +1,7 @@
 /* Folien (SlideView.razor): Maße relativ zur Folienbreite (cqw), damit Vorschau, Vortrag, Druck und Video gleich aussehen */
 .pp-slide { position: relative; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; background: #fff; color: #212529; box-sizing: border-box; font-family: "Segoe UI", -apple-system, Roboto, sans-serif; }
+.pp-slide:lang(zh) { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
+.pp-slide:lang(ja) { font-family: "Segoe UI", "Yu Gothic", "Meiryo", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", sans-serif; }
 .pp-slide-content { position: absolute; inset: 0; padding: 3.75cqw 5.6cqw 0 5.6cqw; /* symmetrisch */ }
 .pp-slide h1 { margin: 0; text-align: start; font-size: 3.3cqw; font-weight: 700; line-height: 1.2; display: flex; align-items: flex-end; min-height: 7.1cqw; }
 .pp-slide .pp-accent { width: 9cqw; height: 0.38cqw; background: #007bff; margin-block: 1.1cqw 2.2cqw; margin-inline: 0; }
