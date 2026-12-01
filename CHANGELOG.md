@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Intern
+- **Schutz der echten Daten in Tests und Prüfwerkzeugen:** Außerhalb der App arbeitet StudyScope nur noch in einem Sandbox-Ordner; zeigt er auf die echten Benutzerdaten oder fehlt er, bricht der Zugriff ab. Für Nutzer der App ändert sich nichts.
+
 ## [1.10.0] – 2026-12-01
 
 StudyScope spricht jetzt auch Arabisch – die erste Sprache, die von rechts nach links läuft: Oberfläche, Installationsprogramm und Exporte sind gespiegelt, arabische Inhalte stehen auch in anderen Oberflächensprachen richtig, und Videos zeigen arabische Schrift verbunden und in der richtigen Reihenfolge.
