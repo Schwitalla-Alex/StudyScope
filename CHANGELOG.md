@@ -17,6 +17,7 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 - **Sprachen ohne Offline-Stimme:** Statt einer Liste aller Sprachen mit Offline-Stimme nennt die Sprachausgabe jetzt die Alternativen (Systemstimme oder Gemini TTS).
 
 ### Gut zu wissen
+- **Keine Offline-Stimme für Chinesisch und Japanisch:** Für Japanisch gibt es keine Stimme mit passender Lizenz. Die chinesische Stimme „chaowen“ liest viele häufige Zeichen mit mehreren Aussprachen falsch (z. B. 地, 得, 长 in 长江, 了 in 了解) und überspringt Ziffern und lateinische Wörter – sie ist deshalb nicht enthalten. Für beide Sprachen gehen Systemstimme und Gemini TTS; die Sprachausgabe weist darauf hin.
 - **Linux und Chinesisch/Japanisch:** Dafür braucht das System eine CJK-Schrift, z. B. `fonts-noto-cjk`; `install.sh` weist darauf hin.
 
 ### Intern
