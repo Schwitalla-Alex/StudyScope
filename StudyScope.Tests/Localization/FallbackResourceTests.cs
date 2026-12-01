@@ -65,20 +65,22 @@ public class FallbackResourceTests
     [Test]
     public void ExportInLanguageWithoutTranslation_UsesEnglishTexts_ButKeepsItsFormat()
     {
-        // Die App hat (noch) keine französischen Texte: Export eines französischen Ergebnisses → englische feste Texte,
-        // Datum/Zahlen und lang bleiben französisch.
-        using var scope = CultureScope.Use(French);
+        // Die App hat keine türkischen Texte: Export eines türkischen Ergebnisses → englische feste Texte,
+        // Datum/Zahlen und lang bleiben türkisch.
+        var turkish = CultureInfo.GetCultureInfo("tr-TR");
+        using var scope = CultureScope.Use(turkish);
         Assert.Multiple(() =>
         {
             Assert.That(CultureInfo.CurrentUICulture.Name, Is.EqualTo("en"));
-            Assert.That(CultureInfo.CurrentCulture.Name, Is.EqualTo("fr-FR"));
-            Assert.That(CultureScope.HtmlLanguageTag(French), Is.EqualTo("fr-FR"));
+            Assert.That(CultureInfo.CurrentCulture.Name, Is.EqualTo("tr-TR"));
+            Assert.That(CultureScope.HtmlLanguageTag(turkish), Is.EqualTo("tr-TR"));
         });
     }
 
     [TestCase("de-CH", "de-CH")]
     [TestCase("en-GB", "en-GB")]
-    [TestCase("fr-FR", "en")]
+    [TestCase("fr-FR", "fr-FR")]
+    [TestCase("tr-TR", "en")]
     [TestCase("ar-SA", "en")]
     public void TextCulture_IsTheLanguageItself_OnlyWithTranslations(string culture, string expected)
     {

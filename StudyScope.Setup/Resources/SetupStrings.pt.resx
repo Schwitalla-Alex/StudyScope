@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Window_SetupTitle" xml:space="preserve"><value>StudyScope Setup</value></data>
+  <data name="Window_UninstallTitle" xml:space="preserve"><value>Desinstalar o StudyScope</value></data>
+  <data name="Header_Version" xml:space="preserve"><value>Versão {version}</value></data>
+  <data name="Header_Sandbox" xml:space="preserve"><value>Sandbox</value></data>
+  <data name="Step_Welcome" xml:space="preserve"><value>Boas-vindas</value></data>
+  <data name="Step_Folder" xml:space="preserve"><value>Pasta</value></data>
+  <data name="Step_Options" xml:space="preserve"><value>Opções</value></data>
+  <data name="Step_Installation" xml:space="preserve"><value>Instalação</value></data>
+  <data name="Step_Finished" xml:space="preserve"><value>Concluído</value></data>
+  <data name="Step_Label" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Button_Back" xml:space="preserve"><value>Anterior</value></data>
+  <data name="Button_Next" xml:space="preserve"><value>Seguinte</value></data>
+  <data name="Button_Install" xml:space="preserve"><value>Instalar</value></data>
+  <data name="Button_Update" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="Button_Retry" xml:space="preserve"><value>Tentar novamente</value></data>
+  <data name="Button_Finish" xml:space="preserve"><value>Concluir</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Button_Uninstall" xml:space="preserve"><value>Desinstalar</value></data>
+  <data name="Button_Browse" xml:space="preserve"><value>Procurar…</value></data>
+  <data name="Button_ConfirmDelete" xml:space="preserve"><value>Eliminar permanentemente</value></data>
+  <data name="Hint_ClickToContinue" xml:space="preserve"><value>Clique em «{button}» para continuar.</value></data>
+  <data name="Hint_ClickToStart" xml:space="preserve"><value>Clique em «{button}» para iniciar.</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Boas-vindas</value></data>
+  <data name="Welcome_Lead" xml:space="preserve"><value>Este assistente instala o &lt;strong&gt;StudyScope {version}&lt;/strong&gt; no seu computador – o software de aprendizagem para conversar com os seus documentos e estudar com cartões de estudo, com o apoio da IA. A partir dos seus documentos, o StudyScope cria também mapas mentais, apresentações, questionários, tabelas de dados, relatórios, resumos áudio para ouvir e vídeos explicativos narrados.</value></data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve"><value>Nenhum pacote de instalação incluído.</value></data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve"><value>Esta instalação foi compilada sem os ficheiros do programa StudyScope (compilação de programador). Utilize a instalação criada pelo script de compilação.</value></data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve"><value>O StudyScope {version} já está instalado.</value></data>
+  <data name="Welcome_UpdateText" xml:space="preserve"><value>A instalação atualiza a instalação em &lt;code&gt;{folder}&lt;/code&gt; para a versão {version}.</value></data>
+  <data name="Welcome_PerUser" xml:space="preserve"><value>Instala apenas para a sua conta de utilizador – não são necessários direitos de administrador</value></data>
+  <data name="Welcome_KeepsData" xml:space="preserve"><value>Os seus perfis e definições são mantidos nas atualizações</value></data>
+  <data name="Welcome_Uninstall" xml:space="preserve"><value>Pode ser desinstalado a qualquer momento através da instalação</value></data>
+  <data name="Welcome_Ffmpeg" xml:space="preserve"><value>Opcional: com o programa gratuito ffmpeg, o StudyScope exporta vídeos em MP4 e áudio em MP3 (não é instalado com o StudyScope)</value></data>
+  <data name="Folder_Title" xml:space="preserve"><value>Pasta de instalação</value></data>
+  <data name="Folder_LeadUpdate" xml:space="preserve"><value>A atualização é escrita na pasta da instalação existente.</value></data>
+  <data name="Folder_LeadNew" xml:space="preserve"><value>Selecione onde o StudyScope deve ser instalado.</value></data>
+  <data name="Folder_Label" xml:space="preserve"><value>Pasta de destino</value></data>
+  <data name="Folder_UseDefault" xml:space="preserve"><value>Utilizar a pasta predefinida ({folder})</value></data>
+  <data name="Folder_DataSeparateTitle" xml:space="preserve"><value>Os seus dados ficam separados.</value></data>
+  <data name="Folder_DataSeparateText" xml:space="preserve"><value>Os perfis, as listas de documentos e as definições de IA são guardados em &lt;code&gt;{folder}&lt;/code&gt; e não são alterados pela instalação nem pelas atualizações.</value></data>
+  <data name="Folder_PickerTitle" xml:space="preserve"><value>Selecionar pasta de instalação</value></data>
+  <data name="Options_Title" xml:space="preserve"><value>Opções</value></data>
+  <data name="Options_Lead" xml:space="preserve"><value>Selecione os atalhos que pretende criar.</value></data>
+  <data name="Options_DesktopShortcut" xml:space="preserve"><value>Atalho no ambiente de trabalho</value></data>
+  <data name="Options_Summary" xml:space="preserve"><value>Resumo</value></data>
+  <data name="Options_Action" xml:space="preserve"><value>Ação</value></data>
+  <data name="Options_ActionUpdate" xml:space="preserve"><value>Atualização de {from} para {to}</value></data>
+  <data name="Options_ActionNew" xml:space="preserve"><value>Nova instalação da versão {version}</value></data>
+  <data name="Options_UserData" xml:space="preserve"><value>Dados do utilizador</value></data>
+  <data name="Options_UserDataKept" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; (mantido)</value></data>
+  <data name="Progress_TitleInstall" xml:space="preserve"><value>A instalar o StudyScope</value></data>
+  <data name="Progress_TitleUpdate" xml:space="preserve"><value>A atualizar o StudyScope</value></data>
+  <data name="Progress_PleaseWait" xml:space="preserve"><value>Aguarde enquanto todos os ficheiros são copiados.</value></data>
+  <data name="Progress_ErrorTitle" xml:space="preserve"><value>Não foi possível concluir a instalação.</value></data>
+  <data name="Progress_Percent" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Finish_TitleInstall" xml:space="preserve"><value>Instalação concluída</value></data>
+  <data name="Finish_TitleUpdate" xml:space="preserve"><value>Atualização concluída</value></data>
+  <data name="Finish_LeadInstall" xml:space="preserve"><value>O StudyScope {version} foi instalado com êxito.</value></data>
+  <data name="Finish_LeadUpdate" xml:space="preserve"><value>O StudyScope {version} foi atualizado com êxito.</value></data>
+  <data name="Finish_InstalledIn" xml:space="preserve"><value>Instalado em</value></data>
+  <data name="Finish_Uninstall" xml:space="preserve"><value>Desinstalar</value></data>
+  <data name="Finish_UninstallHintWindows" xml:space="preserve"><value>Através de Definições → Aplicações → Aplicações instaladas → StudyScope</value></data>
+  <data name="Finish_UninstallHintLinux" xml:space="preserve"><value>Através da entrada no menu (clique com o botão direito → «{action}») ou «bash install.sh --uninstall»</value></data>
+  <data name="Finish_Launch" xml:space="preserve"><value>Iniciar o StudyScope agora</value></data>
+  <data name="Uninstall_HeaderVersion" xml:space="preserve"><value>Versão instalada {version}</value></data>
+  <data name="Uninstall_NotFoundTitle" xml:space="preserve"><value>Nenhuma instalação encontrada</value></data>
+  <data name="Uninstall_NotFoundText" xml:space="preserve"><value>Não foi encontrada neste computador nenhuma instalação do StudyScope para a sua conta de utilizador.</value></data>
+  <data name="Uninstall_ConfirmTitle" xml:space="preserve"><value>Remover o StudyScope?</value></data>
+  <data name="Uninstall_ConfirmLead" xml:space="preserve"><value>Os ficheiros do programa StudyScope e os atalhos serão removidos.</value></data>
+  <data name="Uninstall_Version" xml:space="preserve"><value>Versão</value></data>
+  <data name="Uninstall_DeleteUserData" xml:space="preserve"><value>Eliminar também os meus perfis e definições</value></data>
+  <data name="Uninstall_KeepHint" xml:space="preserve"><value>Se não estiver selecionado, os seus dados são mantidos e voltarão a estar disponíveis após uma nova instalação.</value></data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve"><value>A remover o StudyScope</value></data>
+  <data name="Uninstall_DoneTitle" xml:space="preserve"><value>O StudyScope foi removido</value></data>
+  <data name="Uninstall_DoneWithData" xml:space="preserve"><value>Os ficheiros do programa, os atalhos e os seus perfis e definições foram eliminados.</value></data>
+  <data name="Uninstall_DoneKeptData" xml:space="preserve"><value>Os ficheiros do programa e os atalhos foram removidos. Os seus perfis e definições foram mantidos.</value></data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve"><value>Eliminar permanentemente os perfis e as definições?</value></data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve"><value>Todos os perfis, listas de documentos, definições de IA e chaves de API guardadas em &lt;code&gt;{folder}&lt;/code&gt; serão eliminados permanentemente.</value></data>
+  <data name="Uninstall_OwnDocumentsKept" xml:space="preserve"><value>Os seus próprios documentos (PDF, TXT, CSV) não são afetados.</value></data>
+  <data name="Platform_NotSupported" xml:space="preserve"><value>A instalação do StudyScope suporta Windows e Linux.</value></data>
+  <data name="Native_OpenDownloadPage" xml:space="preserve"><value>{message}
+
+Abrir agora a página de transferência no browser?
+{url}</value></data>
+  <data name="Uninstall_KeyringKept" xml:space="preserve"><value>Não foi possível remover a entrada do porta-chaves «StudyScope – Schutz gespeicherter API-Schlüssel» porque o porta-chaves estava bloqueado ou indisponível. Sem as definições eliminadas, não tem qualquer utilidade; pode eliminá-la no gestor de porta-chaves do sistema.</value></data>
+</root>

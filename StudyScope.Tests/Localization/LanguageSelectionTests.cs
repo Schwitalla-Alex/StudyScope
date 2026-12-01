@@ -15,8 +15,8 @@ namespace StudyScope.Tests.Localization;
 /// <summary>
 /// Sprachwahl (Teil 3b-4): Systemsprache → Oberflächensprache in App und Setup, Auswahl unter „Darstellung“,
 /// Anzeige des Standardprofils, Esc in allen Dialogen.
-/// Wichtig: Eine nicht unterstützte Systemsprache (fr-FR, ja-JP, ar-SA) ergibt ausdrücklich „en“ als UI-Kultur. Bliebe
-/// sie bei fr-FR, fände der ResourceManager keine französische Datei und fiele auf die neutrale, deutsche .resx zurück.
+/// Wichtig: Eine nicht unterstützte Systemsprache (tr-TR, ja-JP, ar-SA) ergibt ausdrücklich „en“ als UI-Kultur. Bliebe
+/// sie bei tr-TR, fände der ResourceManager keine türkische Datei und fiele auf die neutrale, deutsche .resx zurück.
 /// </summary>
 [TestFixture]
 public class LanguageSelectionTests
@@ -34,7 +34,7 @@ public class LanguageSelectionTests
         new object[] { "de-CH", "de-CH", "de" },
         new object[] { "en-US", "en-US", "en" },
         new object[] { "en-GB", "en-GB", "en" },
-        new object[] { "fr-FR", "en", "en" },
+        new object[] { "tr-TR", "en", "en" },
         new object[] { "ja-JP", "en", "en" },
         new object[] { "ar-SA", "en", "en" },
     };
@@ -62,12 +62,12 @@ public class LanguageSelectionTests
         Assert.That(text, Is.EqualTo(textLanguage == "de" ? "Die Installation wurde abgebrochen." : "The installation was cancelled."));
     }
 
-    [TestCase("fr-FR")]
+    [TestCase("tr-TR")]
     [TestCase("ja-JP")]
     [TestCase("ar-SA")]
     public void UnsupportedSystemLanguage_IsNeverLeftAsUiCulture(string installed)
     {
-        // Gegenprobe: Mit fr-FR als UI-Kultur kämen die Texte aus der neutralen (deutschen) Datei
+        // Gegenprobe: Mit tr-TR als UI-Kultur kämen die Texte aus der neutralen (deutschen) Datei
         Assert.That(VmStrings.ResourceManager.GetString(nameof(VmStrings.Appearance_Saved), C(installed)), Is.EqualTo("Darstellung gespeichert."));
         Assert.That(UiLanguage.Resolve(null, C(installed), AppLanguages).Name, Is.EqualTo("en"));
         Assert.That(UiLanguage.Resolve("", C(installed), AppLanguages).Name, Is.EqualTo("en"));
@@ -77,8 +77,8 @@ public class LanguageSelectionTests
     [TestCase("de", "fr-FR", "de")]
     [TestCase("en", "de-AT", "en")]
     [TestCase("system", "en-GB", "en-GB")]
-    [TestCase("fr", "de-CH", "de-CH")] // gespeicherte Sprache gibt es nicht (mehr) → Systemsprache
-    [TestCase("fr", "ja-JP", "en")]
+    [TestCase("tr", "de-CH", "de-CH")] // gespeicherte Sprache gibt es nicht (mehr) → Systemsprache
+    [TestCase("tr", "ja-JP", "en")]
     public void App_Setting_WinsOverSystem(string setting, string installed, string expected)
     {
         Assert.That(UiLanguage.Resolve(setting, C(installed), AppLanguages).Name, Is.EqualTo(expected));

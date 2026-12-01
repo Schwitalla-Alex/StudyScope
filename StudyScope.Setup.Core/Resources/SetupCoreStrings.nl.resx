@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Folder_Empty" xml:space="preserve"><value>Selecteer een installatiemap.</value></data>
+  <data name="Folder_InvalidChars" xml:space="preserve"><value>Het pad bevat ongeldige tekens.</value></data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve"><value>Voer een volledig pad in (bijvoorbeeld {example}).</value></data>
+  <data name="Folder_Invalid" xml:space="preserve"><value>Het pad is ongeldig.</value></data>
+  <data name="Folder_DriveRoot" xml:space="preserve"><value>Selecteer een submap in plaats van een volledig station.</value></data>
+  <data name="Folder_HomeDirectory" xml:space="preserve"><value>Selecteer een submap in plaats van je gebruikersmap.</value></data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve"><value>De installatiemap mag niet overlappen met de map voor je profielen en instellingen ({path}).</value></data>
+  <data name="Folder_IsFile" xml:space="preserve"><value>Op dit pad bestaat al een bestand.</value></data>
+  <data name="Folder_NotEmpty" xml:space="preserve"><value>De map is niet leeg. Selecteer een lege of nieuwe map.</value></data>
+  <data name="Install_NoPayload" xml:space="preserve"><value>Deze installatie bevat geen installatiepakket (ontwikkelaarsbuild zonder payload).</value></data>
+  <data name="Install_AppRunning" xml:space="preserve"><value>StudyScope is nog actief. Sluit StudyScope en probeer het opnieuw.</value></data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve"><value>Het installatiepakket is ongeldig (ongeldig pad: {path}).</value></data>
+  <data name="Install_Cancelled" xml:space="preserve"><value>De installatie is geannuleerd.</value></data>
+  <data name="Install_Failed" xml:space="preserve"><value>De installatie is mislukt.</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>Installatie voorbereiden…</value></data>
+  <data name="Progress_Copying" xml:space="preserve"><value>{file} kopiëren</value></data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve"><value>Verouderde bestanden verwijderen…</value></data>
+  <data name="Progress_SettingPermissions" xml:space="preserve"><value>Bestandsmachtigingen instellen…</value></data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve"><value>Snelkoppelingen maken…</value></data>
+  <data name="Progress_Registering" xml:space="preserve"><value>Installatie registreren…</value></data>
+  <data name="Progress_UpdateDone" xml:space="preserve"><value>Update voltooid.</value></data>
+  <data name="Progress_InstallDone" xml:space="preserve"><value>Installatie voltooid.</value></data>
+  <data name="Error_NoWriteAccess" xml:space="preserve"><value>Geen schrijfrechten in de installatiemap. Selecteer een andere map.</value></data>
+  <data name="Error_FileInUse" xml:space="preserve"><value>Een bestand is momenteel in gebruik. Sluit StudyScope en probeer het opnieuw.</value></data>
+  <data name="Error_CopyFailed" xml:space="preserve"><value>Er is een fout opgetreden bij het kopiëren: {error}</value></data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve"><value>Er is een fout opgetreden bij het kopiëren: {error} Voer de installatie opnieuw uit.</value></data>
+  <data name="Error_PackageCorrupt" xml:space="preserve"><value>Het installatiepakket is beschadigd.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Onverwachte fout: {error}</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>In deze map is geen StudyScope-installatie gevonden.</value></data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve"><value>Snelkoppelingen verwijderen…</value></data>
+  <data name="Progress_Removing" xml:space="preserve"><value>{file} verwijderen</value></data>
+  <data name="Progress_RemovingCaches" xml:space="preserve"><value>Gegevens in cache verwijderen…</value></data>
+  <data name="Progress_RemovingUserData" xml:space="preserve"><value>Profielen en instellingen verwijderen…</value></data>
+  <data name="Progress_Removed" xml:space="preserve"><value>StudyScope is verwijderd.</value></data>
+  <data name="Shortcut_MenuWindows" xml:space="preserve"><value>Snelkoppeling in menu Start</value></data>
+  <data name="Shortcut_MenuLinux" xml:space="preserve"><value>Item in toepassingsmenu (met “{action}”)</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>StudyScope – leersoftware met AI-ondersteuning</value></data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve"><value>Op dit systeem kunnen geen snelkoppelingen worden gemaakt (WScript.Shell ontbreekt).</value></data>
+  <data name="Desktop_GenericName" xml:space="preserve"><value>Leersoftware</value></data>
+  <data name="Desktop_Comment" xml:space="preserve"><value>Leer met AI van je eigen studiemateriaal: chat, flashcards, mindmap, quiz en meer</value></data>
+  <data name="Desktop_Keywords" xml:space="preserve"><value>Leren;Flashcards;PDF;AI;Mindmap;Quiz;Presentatie;Rapport;Tabel;Audio;Podcast;Video;</value></data>
+  <data name="Desktop_UninstallAction" xml:space="preserve"><value>StudyScope verwijderen</value></data>
+  <data name="Prerequisite_WebView2Missing" xml:space="preserve"><value>StudyScope heeft de Microsoft Edge WebView2 Runtime nodig, maar die is niet gevonden op deze pc.
+
+Installeer de runtime via de website van Microsoft en start de installatie daarna opnieuw.</value></data>
+  <data name="Prerequisite_WebKitMissing" xml:space="preserve"><value>WebKitGTK 4.1 is niet gevonden. Installeer het, bijvoorbeeld onder Ubuntu:
+  {command}
+en start de installatie daarna opnieuw (bij voorkeur via install.sh).</value></data>
+</root>

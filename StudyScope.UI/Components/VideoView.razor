@@ -160,7 +160,7 @@
                             </div>
                         </div>
                         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                            <button type="button" class="vd-btn" style="background: var(--ss-strong);" title="@UiStrings.Video_ExportTextTitle" @onclick="() => ExportScriptAsync(VideoScriptExportFormat.Text)">📄 Text</button>
+                            <button type="button" class="vd-btn" style="background: var(--ss-strong);" title="@UiStrings.Video_ExportTextTitle" @onclick="() => ExportScriptAsync(VideoScriptExportFormat.Text)">📄 @UiStrings.Common_FormatText</button>
                             <button type="button" class="vd-btn" style="background: var(--ss-info);" title="@UiStrings.Video_ExportMarkdownTitle" @onclick="() => ExportScriptAsync(VideoScriptExportFormat.Markdown)">📝 Markdown</button>
                             <button type="button" class="vd-btn" style="background: var(--ss-purple);" disabled="@(!VdVm.CanExportHtml)"
                                     title="@UiStrings.Video_HtmlTitle"

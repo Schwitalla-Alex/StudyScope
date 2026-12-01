@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Folder_Empty" xml:space="preserve"><value>Sélectionnez un dossier d’installation.</value></data>
+  <data name="Folder_InvalidChars" xml:space="preserve"><value>Le chemin contient des caractères non autorisés.</value></data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve"><value>Saisissez un chemin complet (p. ex. {example}).</value></data>
+  <data name="Folder_Invalid" xml:space="preserve"><value>Le chemin n’est pas valide.</value></data>
+  <data name="Folder_DriveRoot" xml:space="preserve"><value>Sélectionnez un sous-dossier plutôt qu’un lecteur entier.</value></data>
+  <data name="Folder_HomeDirectory" xml:space="preserve"><value>Sélectionnez un sous-dossier plutôt que votre dossier utilisateur.</value></data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve"><value>Le dossier d’installation ne doit pas chevaucher le dossier de vos profils et paramètres ({path}).</value></data>
+  <data name="Folder_IsFile" xml:space="preserve"><value>Un fichier existe déjà à cet emplacement.</value></data>
+  <data name="Folder_NotEmpty" xml:space="preserve"><value>Le dossier n’est pas vide. Sélectionnez un dossier vide ou nouveau.</value></data>
+  <data name="Install_NoPayload" xml:space="preserve"><value>Ce programme d’installation ne contient pas de paquet d’installation (version de développement sans contenu).</value></data>
+  <data name="Install_AppRunning" xml:space="preserve"><value>StudyScope est toujours en cours d’exécution. Fermez StudyScope et réessayez.</value></data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve"><value>Le paquet d’installation n’est pas valide (chemin non autorisé : {path}).</value></data>
+  <data name="Install_Cancelled" xml:space="preserve"><value>L’installation a été annulée.</value></data>
+  <data name="Install_Failed" xml:space="preserve"><value>L’installation a échoué.</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>Préparation de l’installation…</value></data>
+  <data name="Progress_Copying" xml:space="preserve"><value>Copie de {file}</value></data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve"><value>Suppression des fichiers obsolètes…</value></data>
+  <data name="Progress_SettingPermissions" xml:space="preserve"><value>Définition des autorisations de fichiers…</value></data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve"><value>Création des raccourcis…</value></data>
+  <data name="Progress_Registering" xml:space="preserve"><value>Enregistrement de l’installation…</value></data>
+  <data name="Progress_UpdateDone" xml:space="preserve"><value>Mise à jour terminée.</value></data>
+  <data name="Progress_InstallDone" xml:space="preserve"><value>Installation terminée.</value></data>
+  <data name="Error_NoWriteAccess" xml:space="preserve"><value>Aucun droit d’écriture dans le dossier d’installation. Sélectionnez un autre dossier.</value></data>
+  <data name="Error_FileInUse" xml:space="preserve"><value>Un fichier est en cours d’utilisation. Fermez StudyScope et réessayez.</value></data>
+  <data name="Error_CopyFailed" xml:space="preserve"><value>Une erreur s’est produite lors de la copie : {error}</value></data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve"><value>Une erreur s’est produite lors de la copie : {error} Exécutez à nouveau l’installation.</value></data>
+  <data name="Error_PackageCorrupt" xml:space="preserve"><value>Le paquet d’installation est endommagé.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Erreur inattendue : {error}</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>Aucune installation de StudyScope n’a été trouvée dans ce dossier.</value></data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve"><value>Suppression des raccourcis…</value></data>
+  <data name="Progress_Removing" xml:space="preserve"><value>Suppression de {file}</value></data>
+  <data name="Progress_RemovingCaches" xml:space="preserve"><value>Suppression des données en cache…</value></data>
+  <data name="Progress_RemovingUserData" xml:space="preserve"><value>Suppression des profils et paramètres…</value></data>
+  <data name="Progress_Removed" xml:space="preserve"><value>StudyScope a été supprimé.</value></data>
+  <data name="Shortcut_MenuWindows" xml:space="preserve"><value>Raccourci dans le menu Démarrer</value></data>
+  <data name="Shortcut_MenuLinux" xml:space="preserve"><value>Entrée dans le menu des applications (avec « {action} »)</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>StudyScope – logiciel d’apprentissage assisté par IA</value></data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve"><value>Impossible de créer des raccourcis sur ce système (WScript.Shell est manquant).</value></data>
+  <data name="Desktop_GenericName" xml:space="preserve"><value>Logiciel d’apprentissage</value></data>
+  <data name="Desktop_Comment" xml:space="preserve"><value>Apprendre avec l’IA à partir de vos propres supports : chat, fiches, carte mentale, quiz et plus encore</value></data>
+  <data name="Desktop_Keywords" xml:space="preserve"><value>Apprentissage;Fiches;PDF;IA;Carte mentale;Quiz;Présentation;Rapport;Tableau;Audio;Podcast;Vidéo;</value></data>
+  <data name="Desktop_UninstallAction" xml:space="preserve"><value>Désinstaller StudyScope</value></data>
+  <data name="Prerequisite_WebView2Missing" xml:space="preserve"><value>StudyScope nécessite Microsoft Edge WebView2 Runtime, introuvable sur ce PC.
+
+Installez le runtime depuis le site de Microsoft, puis relancez l’installation.</value></data>
+  <data name="Prerequisite_WebKitMissing" xml:space="preserve"><value>WebKitGTK 4.1 est introuvable. Installez-le, p. ex. sous Ubuntu :
+  {command}
+puis relancez l’installation (de préférence via install.sh).</value></data>
+</root>

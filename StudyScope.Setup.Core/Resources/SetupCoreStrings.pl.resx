@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Folder_Empty" xml:space="preserve"><value>Wybierz folder instalacji.</value></data>
+  <data name="Folder_InvalidChars" xml:space="preserve"><value>Ścieżka zawiera niedozwolone znaki.</value></data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve"><value>Wprowadź pełną ścieżkę (np. {example}).</value></data>
+  <data name="Folder_Invalid" xml:space="preserve"><value>Ścieżka jest nieprawidłowa.</value></data>
+  <data name="Folder_DriveRoot" xml:space="preserve"><value>Wybierz podfolder zamiast całego dysku.</value></data>
+  <data name="Folder_HomeDirectory" xml:space="preserve"><value>Wybierz podfolder zamiast folderu użytkownika.</value></data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve"><value>Folder instalacji nie może pokrywać się z folderem profili i ustawień ({path}).</value></data>
+  <data name="Folder_IsFile" xml:space="preserve"><value>W tej ścieżce istnieje już plik.</value></data>
+  <data name="Folder_NotEmpty" xml:space="preserve"><value>Folder nie jest pusty. Wybierz pusty lub nowy folder.</value></data>
+  <data name="Install_NoPayload" xml:space="preserve"><value>Ten instalator nie zawiera pakietu instalacyjnego (wersja deweloperska bez pakietu).</value></data>
+  <data name="Install_AppRunning" xml:space="preserve"><value>StudyScope jest nadal uruchomiony. Zamknij StudyScope i spróbuj ponownie.</value></data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve"><value>Pakiet instalacyjny jest nieprawidłowy (niedozwolona ścieżka: {path}).</value></data>
+  <data name="Install_Cancelled" xml:space="preserve"><value>Anulowano instalację.</value></data>
+  <data name="Install_Failed" xml:space="preserve"><value>Instalacja nie powiodła się.</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>Przygotowywanie instalacji…</value></data>
+  <data name="Progress_Copying" xml:space="preserve"><value>Kopiowanie: {file}</value></data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve"><value>Usuwanie zbędnych plików…</value></data>
+  <data name="Progress_SettingPermissions" xml:space="preserve"><value>Ustawianie uprawnień plików…</value></data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve"><value>Tworzenie skrótów…</value></data>
+  <data name="Progress_Registering" xml:space="preserve"><value>Rejestrowanie instalacji…</value></data>
+  <data name="Progress_UpdateDone" xml:space="preserve"><value>Aktualizacja zakończona.</value></data>
+  <data name="Progress_InstallDone" xml:space="preserve"><value>Instalacja zakończona.</value></data>
+  <data name="Error_NoWriteAccess" xml:space="preserve"><value>Brak uprawnień do zapisu w folderze instalacji. Wybierz inny folder.</value></data>
+  <data name="Error_FileInUse" xml:space="preserve"><value>Plik jest obecnie używany. Zamknij StudyScope i spróbuj ponownie.</value></data>
+  <data name="Error_CopyFailed" xml:space="preserve"><value>Wystąpił błąd podczas kopiowania: {error}</value></data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve"><value>Wystąpił błąd podczas kopiowania: {error} Uruchom instalator ponownie.</value></data>
+  <data name="Error_PackageCorrupt" xml:space="preserve"><value>Pakiet instalacyjny jest uszkodzony.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Nieoczekiwany błąd: {error}</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>W tym folderze nie znaleziono instalacji StudyScope.</value></data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve"><value>Usuwanie skrótów…</value></data>
+  <data name="Progress_Removing" xml:space="preserve"><value>Usuwanie: {file}</value></data>
+  <data name="Progress_RemovingCaches" xml:space="preserve"><value>Usuwanie danych z pamięci podręcznej…</value></data>
+  <data name="Progress_RemovingUserData" xml:space="preserve"><value>Usuwanie profili i ustawień…</value></data>
+  <data name="Progress_Removed" xml:space="preserve"><value>Usunięto StudyScope.</value></data>
+  <data name="Shortcut_MenuWindows" xml:space="preserve"><value>Skrót w menu Start</value></data>
+  <data name="Shortcut_MenuLinux" xml:space="preserve"><value>Pozycja w menu aplikacji (z opcją „{action}”)</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>StudyScope – oprogramowanie do nauki wspierane przez AI</value></data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve"><value>W tym systemie nie można tworzyć skrótów (brak WScript.Shell).</value></data>
+  <data name="Desktop_GenericName" xml:space="preserve"><value>Oprogramowanie do nauki</value></data>
+  <data name="Desktop_Comment" xml:space="preserve"><value>Ucz się z własnych dokumentów z pomocą AI: czat, fiszki, mapa myśli, quiz i więcej</value></data>
+  <data name="Desktop_Keywords" xml:space="preserve"><value>Nauka;Fiszki;PDF;AI;Mapa myśli;Quiz;Prezentacja;Raport;Tabela;Audio;Podcast;Wideo;</value></data>
+  <data name="Desktop_UninstallAction" xml:space="preserve"><value>Odinstaluj StudyScope</value></data>
+  <data name="Prerequisite_WebView2Missing" xml:space="preserve"><value>StudyScope wymaga środowiska Microsoft Edge WebView2 Runtime, którego nie znaleziono na tym komputerze.
+
+Zainstaluj je ze strony firmy Microsoft, a następnie uruchom instalator ponownie.</value></data>
+  <data name="Prerequisite_WebKitMissing" xml:space="preserve"><value>Nie znaleziono WebKitGTK 4.1. Zainstaluj go, np. w systemie Ubuntu:
+  {command}
+a następnie uruchom instalator ponownie (najlepiej za pomocą install.sh).</value></data>
+</root>

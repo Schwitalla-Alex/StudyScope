@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Chat" xml:space="preserve"><value>Chat en vragen</value></data>
+  <data name="Tab_Cards" xml:space="preserve"><value>Flashcards</value></data>
+  <data name="Tab_Mindmap" xml:space="preserve"><value>Mindmap</value></data>
+  <data name="Tab_Presentation" xml:space="preserve"><value>Presentatie</value></data>
+  <data name="Tab_Quiz" xml:space="preserve"><value>Quiz</value></data>
+  <data name="Tab_Tables" xml:space="preserve"><value>Gegevenstabel</value></data>
+  <data name="Tab_Audio" xml:space="preserve"><value>Audio</value></data>
+  <data name="Tab_Video" xml:space="preserve"><value>Video</value></data>
+  <data name="Tab_Reports" xml:space="preserve"><value>Rapporten</value></data>
+  <data name="Menu_SettingsAi" xml:space="preserve"><value>AI-model</value></data>
+  <data name="Menu_SettingsSpeech" xml:space="preserve"><value>Tekst-naar-spraak</value></data>
+  <data name="Menu_SettingsExport" xml:space="preserve"><value>Export</value></data>
+  <data name="Menu_SettingsAppearance" xml:space="preserve"><value>Weergave</value></data>
+  <data name="Menu_About" xml:space="preserve"><value>Over StudyScope</value></data>
+  <data name="Menu_Support" xml:space="preserve"><value>StudyScope steunen ❤</value></data>
+  <data name="Menu_OpenFile" xml:space="preserve"><value>Bestand openen…</value></data>
+  <data name="Menu_NewProfile" xml:space="preserve"><value>Nieuw profiel…</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Afsluiten</value></data>
+  <data name="Layout_ShowSidebarAuto" xml:space="preserve"><value>Zijbalk weergeven (Ctrl+B) – automatisch verborgen in een smal venster</value></data>
+  <data name="Layout_ShowSidebar" xml:space="preserve"><value>Zijbalk weergeven (Ctrl+B)</value></data>
+  <data name="Layout_HideSidebar" xml:space="preserve"><value>Zijbalk verbergen (Ctrl+B)</value></data>
+  <data name="Layout_Badge_Profile" xml:space="preserve"><value>Profiel: {profile}</value></data>
+  <data name="Layout_Badge_NoDocuments" xml:space="preserve"><value>Geen documenten geladen</value></data>
+  <data name="Layout_Badge_NoneActive" xml:space="preserve"><value>{total, plural, one {Het enige document is niet actief} other {Geen van # documenten actief}}</value></data>
+  <data name="Layout_Badge_Active" xml:space="preserve"><value>Actief ({active} van {total}):</value></data>
+  <data name="Layout_Badge_More" xml:space="preserve"><value>… en nog {count}</value></data>
+  <data name="Layout_Badge_ClickToShow" xml:space="preserve"><value>Klik om weer te geven</value></data>
+  <data name="Layout_Badge_WebOn" xml:space="preserve"><value>🌐 Zoeken op het web in chat aan</value></data>
+  <data name="Docs_LoadingModel" xml:space="preserve"><value>Model laden…</value></data>
+  <data name="Docs_NoAiConfigured" xml:space="preserve"><value>Geen AI geconfigureerd</value></data>
+  <data name="Docs_ProfileExists" xml:space="preserve"><value>Er bestaat al een profiel “{name}”. Selecteer het in de lijst hierboven of kies een andere naam.</value></data>
+  <data name="Appearance_System" xml:space="preserve"><value>Zelfde als systeem</value></data>
+  <data name="Appearance_System_Hint" xml:space="preserve"><value>Volgt de instelling van Windows of Linux, ook als die verandert.</value></data>
+  <data name="Appearance_Light" xml:space="preserve"><value>Licht</value></data>
+  <data name="Appearance_Light_Hint" xml:space="preserve"><value>Altijd licht.</value></data>
+  <data name="Appearance_Dark" xml:space="preserve"><value>Donker</value></data>
+  <data name="Appearance_Dark_Hint" xml:space="preserve"><value>Altijd donker.</value></data>
+  <data name="Appearance_Saved" xml:space="preserve"><value>Weergave opgeslagen.</value></data>
+  <data name="Export_CheckFailed" xml:space="preserve"><value>⚠️ De controle is mislukt: {error}</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>✓ Opgeslagen. {status}</value></data>
+  <data name="Export_SavedNotFound" xml:space="preserve"><value>Opgeslagen – maar ffmpeg is niet gevonden.</value></data>
+  <data name="Common_SaveFailed" xml:space="preserve"><value>⚠️ Kan niet opslaan: {error}</value></data>
+  <data name="Speech_VoiceFemale" xml:space="preserve"><value>{voice} (vrouw)</value></data>
+  <data name="Speech_VoiceMale" xml:space="preserve"><value>{voice} (man)</value></data>
+  <data name="Speech_KeyFromChat" xml:space="preserve"><value>De Gemini-sleutel uit de AI-instellingen van dit profiel wordt gebruikt. Een aparte sleutel is niet nodig.</value></data>
+  <data name="Speech_NoKey" xml:space="preserve"><value>Nog geen sleutel – Gemini TTS is op het tabblad Audio grijs weergegeven. Een gratis sleutel krijg je in Google AI Studio.</value></data>
+  <data name="Speech_OwnKey" xml:space="preserve"><value>Deze aparte sleutel wordt gebruikt (versleuteld opgeslagen in het profiel). De chat-AI blijft ongewijzigd.</value></data>
+  <data name="Speech_Saved" xml:space="preserve"><value>✓ Tekst-naar-spraak opgeslagen voor het profiel “{profile}”.</value></data>
+  <data name="Speech_TestFailed" xml:space="preserve"><value>⚠️ Verbindingstest mislukt: {error}</value></data>
+  <data name="Provider_FakeAi" xml:space="preserve"><value>Nep-AI (testmodus)</value></data>
+  <data name="Provider_Ollama" xml:space="preserve"><value>Ollama (lokaal)</value></data>
+  <data name="Provider_LmStudio" xml:space="preserve"><value>LM Studio (lokaal)</value></data>
+  <data name="Provider_OpenAi" xml:space="preserve"><value>OpenAI (GPT-4)</value></data>
+  <data name="Provider_Gemini" xml:space="preserve"><value>Google Gemini</value></data>
+  <data name="Provider_Mistral" xml:space="preserve"><value>Mistral AI</value></data>
+  <data name="Provider_Custom" xml:space="preserve"><value>Aangepast</value></data>
+  <data name="Provider_Unknown" xml:space="preserve"><value>Onbekend</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Verbinding controleren…</value></data>
+  <data name="Settings_ConnectFailed" xml:space="preserve"><value>Fout: verbinding mislukt. Controleer de instellingen.</value></data>
+  <data name="Settings_ConnectedSaved" xml:space="preserve"><value>Verbonden en opgeslagen.</value></data>
+  <data name="Settings_ConnectFailedDetail" xml:space="preserve"><value>Verbinding mislukt: {error}</value></data>
+  <data name="Settings_ModelsFound" xml:space="preserve"><value>{count, plural, one {✓ Verbonden. # model gevonden.} other {✓ Verbonden. # modellen gevonden.}}</value></data>
+  <data name="Settings_NoModels" xml:space="preserve"><value>⚠️ Geen modellen gevonden. Controleer de API-sleutel of het serveradres.</value></data>
+  <data name="Common_WarningDetail" xml:space="preserve"><value>⚠️ {message}</value></data>
+  <data name="Common_ErrorDetail" xml:space="preserve"><value>Fout: {message}</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>Geen antwoord ontvangen van het taalmodel.</value></data>
+  <data name="Chat_Cancelled" xml:space="preserve"><value>Het verzoek is door de gebruiker geannuleerd.</value></data>
+  <data name="Chat_RequestFailed" xml:space="preserve"><value>Verzoek mislukt: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Opmerking: er is nog geen gespreksgeschiedenis om te exporteren.</value></data>
+  <data name="Chat_LogFilePrefix" xml:space="preserve"><value>Chatlogboek</value></data>
+  <data name="Chat_LogSaved" xml:space="preserve"><value>Logboek opgeslagen in:
+{path}</value></data>
+  <data name="Chat_SaveFailed" xml:space="preserve"><value>Kan niet opslaan: {error}</value></data>
+  <data name="Chat_Log_Title" xml:space="preserve"><value>STUDYSCOPE CHATLOGBOEK</value></data>
+  <data name="Chat_Log_Created" xml:space="preserve"><value>Gemaakt op: {date}</value></data>
+  <data name="Chat_Log_Messages" xml:space="preserve"><value>Berichten: {count}</value></data>
+  <data name="Chat_Log_User" xml:space="preserve"><value>GEBRUIKER</value></data>
+  <data name="Chat_Log_Assistant" xml:space="preserve"><value>ASSISTENT (AI)</value></data>
+  <data name="Chat_Log_System" xml:space="preserve"><value>SYSTEEM</value></data>
+  <data name="Chat_Log_Liked" xml:space="preserve"><value>👍 Nuttig / goed</value></data>
+  <data name="Chat_Log_Disliked" xml:space="preserve"><value>👎 Niet nuttig / kan beter</value></data>
+  <data name="Chat_Log_Unrated" xml:space="preserve"><value>— Niet beoordeeld</value></data>
+  <data name="Chat_Log_Rating" xml:space="preserve"><value>[Beoordeling: {rating}]</value></data>
+  <data name="Chat_Log_Sources" xml:space="preserve"><value>Bronnen:</value></data>
+  <data name="Chat_Web_SkippedMindmap" xml:space="preserve"><value>Zonder zoeken op het web, omdat de vraag uit de mindmap komt. Typ de vraag zelf in om op het web te zoeken.</value></data>
+  <data name="Chat_Web_NoResults" xml:space="preserve"><value>Geen webresultaten – het antwoord is alleen gebaseerd op je studiemateriaal.</value></data>
+  <data name="Chat_Web_Unavailable" xml:space="preserve"><value>Zoeken op het web niet beschikbaar: {error} Het antwoord is alleen gebaseerd op je studiemateriaal.</value></data>
+  <data name="Speech_PrivacyHint" xml:space="preserve"><value>Privacy: bij Gemini TTS wordt de scripttekst naar Google verzonden. In de gratis laag mag Google de invoer gebruiken om zijn diensten te verbeteren.</value></data>
+  <data name="Common_Regenerate" xml:space="preserve"><value>Opnieuw genereren</value></data>
+  <data name="GenStatus_TipFewerDocuments" xml:space="preserve"><value>Selecteer minder documenten tegelijk, zodat het antwoord korter wordt.</value></data>
+  <data name="GenStatus_TipOtherModel" xml:space="preserve"><value>Kies in Instellingen een groter of ander model. Kleine lokale modellen breken lange antwoorden vaak af.</value></data>
+  <data name="GenStatus_TipCheckSettings" xml:space="preserve"><value>Controleer in Instellingen de verbinding, het model en zo nodig de API-sleutel (“Opslaan en verbinden”).</value></data>
+  <data name="GenStatus_TipRetry" xml:space="preserve"><value>Klik opnieuw op “{button}” – de AI antwoordt elke keer iets anders.</value></data>
+  <data name="GenStatus_NoContent" xml:space="preserve"><value>⚠️ Er kon geen tekst worden gelezen uit de geselecteerde documenten.</value></data>
+  <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>Controleer of de bestanden nog bestaan en tekst bevatten (gescande PDF’s zonder tekstherkenning bevatten alleen afbeeldingen).</value></data>
+  <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ De AI heeft geen antwoord gegeven.</value></data>
+  <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>Bij lokale modellen: is Ollama of LM Studio actief en is het model geladen?</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ De AI-dienst heeft een fout gemeld, waardoor {subject, select, mindmap {geen mindmap} presentation {geen presentatie} topicList {geen onderwerpenlijst} quiz {geen quiz} audioScript {geen audioscript} dataTable {geen gegevenstabel} newRows {geen nieuwe rijen} report {geen rapport} videoScript {geen videoscript} other {niets}} kon worden gegenereerd.</value></data>
+  <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>Melding van de dienst: “{message}”</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ De AI heeft geantwoord met gewone tekst in plaats van {subject, select, mindmap {een mindmap} presentation {een presentatie} topicList {een onderwerpenlijst} quiz {een quiz} audioScript {een audioscript} dataTable {een gegevenstabel} newRows {nieuwe rijen} report {een rapport} videoScript {een videoscript} other {het verwachte resultaat}}.</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ De AI heeft in de documenten geen onderwerpen gevonden voor {subject, select, mindmap {een mindmap} presentation {een presentatie} topicList {een onderwerpenlijst} quiz {een quiz} audioScript {een audioscript} dataTable {een gegevenstabel} newRows {nieuwe rijen} report {een rapport} videoScript {een videoscript} other {een resultaat}}.</value></data>
+  <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>Gebruik documenten met meer doorlopende tekst.</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ Het antwoord van de AI was onvolledig of ongeldig, waardoor {subject, select, mindmap {geen mindmap} presentation {geen presentatie} topicList {geen onderwerpenlijst} quiz {geen quiz} audioScript {geen audioscript} dataTable {geen gegevenstabel} newRows {geen nieuwe rijen} report {geen rapport} videoScript {geen videoscript} other {niets}} kon worden gegenereerd.</value></data>
+  <data name="Mindmap_Create" xml:space="preserve"><value>Mindmap genereren</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ Mindmap met {count, plural, one {# onderwerp} other {# onderwerpen}} gegenereerd. Klik op een onderwerp voor details.</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ Mindmap met {count, plural, one {# onderwerp} other {# onderwerpen}} gegenereerd. Het antwoord van de AI was echter onvolledig of ongeldig, dus mogelijk ontbreken er enkele onderwerpen.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>Klik voor een volledige mindmap op “{button}” – de AI antwoordt elke keer iets anders.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>Alleen bij zeer omvangrijk studiemateriaal: selecteer minder documenten, zodat het antwoord korter wordt.</value></data>
+  <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ Selecteer links ten minste één document om een mindmap te genereren.</value></data>
+  <data name="Mindmap_Cancelled" xml:space="preserve"><value>Het genereren van de mindmap is geannuleerd.</value></data>
+  <data name="Mindmap_Error" xml:space="preserve"><value>⚠️ Kan de mindmap niet genereren: {error}</value></data>
+  <data name="Mindmap_Deleted" xml:space="preserve"><value>✓ De mindmap van dit profiel is verwijderd.</value></data>
+  <data name="Mindmap_SourceInfo" xml:space="preserve"><value>Gemaakt op {date}</value></data>
+  <data name="Mindmap_SourceInfoWithSources" xml:space="preserve"><value>Gemaakt op {date} uit: {sources}</value></data>
+  <data name="Mindmap_Zoom" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Mindmap_QuestionOverview" xml:space="preserve"><value>Geef me een overzicht van “{topic}” op basis van mijn studiemateriaal.</value></data>
+  <data name="Mindmap_QuestionInContext" xml:space="preserve"><value>Leg “{topic}” uit in de context van “{parent}” op basis van mijn studiemateriaal.</value></data>
+  <data name="Presentation_GenerateAi" xml:space="preserve"><value>Genereren met AI</value></data>
+  <data name="Presentation_Present" xml:space="preserve"><value>▶ Presenteren</value></data>
+  <data name="Presentation_DefaultFileName" xml:space="preserve"><value>Presentatie</value></data>
+  <data name="Presentation_SourceInfo" xml:space="preserve"><value>{count, plural, one {# dia} other {# dia’s}}, gemaakt op {date} {origin, select, mindmap {uit de mindmap} other {door de AI}}</value></data>
+  <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, one {# dia} other {# dia’s}}, gemaakt op {date} {origin, select, mindmap {uit de mindmap} other {door de AI}} – bronnen: {sources}</value></data>
+  <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ Selecteer links ten minste één document om een presentatie te genereren.</value></data>
+  <data name="Presentation_Cancelled" xml:space="preserve"><value>Het genereren van de presentatie is geannuleerd.</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ Presentatie met {count, plural, one {# dia} other {# dia’s}} gegenereerd. Klik op “{button}” om de presentatiemodus te starten.</value></data>
+  <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ Presentatie met {count, plural, one {# dia} other {# dia’s}} gegenereerd. Het antwoord van de AI was echter onvolledig of ongeldig, dus mogelijk ontbreken er enkele dia’s.</value></data>
+  <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>Genereer de presentatie opnieuw voor een volledig resultaat, of kies minder dia’s of documenten.</value></data>
+  <data name="Presentation_Error" xml:space="preserve"><value>⚠️ Kan de presentatie niet genereren: {error}</value></data>
+  <data name="Presentation_NoMindmap" xml:space="preserve"><value>⚠️ Er is nog geen mindmap voor dit profiel.</value></data>
+  <data name="Presentation_NoMindmap_TipCreate" xml:space="preserve"><value>Genereer eerst een mindmap op het tabblad “🧠 {tab}”.</value></data>
+  <data name="Presentation_NoMindmap_TipAi" xml:space="preserve"><value>Of klik op “✨ {button}” om de presentatie direct uit de documenten te genereren.</value></data>
+  <data name="Presentation_FromMindmapDone" xml:space="preserve"><value>✓ Presentatie met {count, plural, one {# dia} other {# dia’s}} gemaakt uit de mindmap.</value></data>
+  <data name="Presentation_Deleted" xml:space="preserve"><value>✓ De presentatie van dit profiel is verwijderd.</value></data>
+  <data name="Presentation_PptxExported" xml:space="preserve"><value>✓ Geëxporteerd als PowerPoint: {file}</value></data>
+  <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ Kan niet naar PowerPoint exporteren: {error}</value></data>
+  <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>Is het bestand nog geopend in PowerPoint? Sluit het en exporteer opnieuw.</value></data>
+  <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ Nieuw onderwerp</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ Onderwerpen voorstellen</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>▶ Quiz starten</value></data>
+  <data name="Quiz_FormNameMissing" xml:space="preserve"><value>Voer een naam in voor het onderwerp.</value></data>
+  <data name="Quiz_FormNameExists" xml:space="preserve"><value>Er bestaat al een onderwerp met de naam “{name}”.</value></data>
+  <data name="Quiz_FormNoDocuments" xml:space="preserve"><value>Selecteer ten minste één document waaruit de vragen moeten komen.</value></data>
+  <data name="Quiz_TopicSaved" xml:space="preserve"><value>✓ Onderwerp “{name}” opgeslagen.</value></data>
+  <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ Onderwerp “{name}” aangemaakt. De vragen worden bij de eerste quiz gegenereerd.</value></data>
+  <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ Onderwerp “{name}” verwijderd.</value></data>
+  <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ De vragen over “{name}” zijn verwijderd. Bij de volgende quiz worden nieuwe gegenereerd.</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ Selecteer links ten minste één document, zodat de AI onderwerpen kan voorstellen.</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 De AI leest de documenten en zoekt naar onderwerpen…</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>Het zoeken naar onderwerpen is geannuleerd.</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>De AI heeft alleen onderwerpen gevonden die al bestaan.</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ Kan niet naar onderwerpen zoeken: {error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ {count, plural, one {# onderwerp} other {# onderwerpen}} toegevoegd en geselecteerd voor de volgende quiz.</value></data>
+  <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ Selecteer ten minste één onderwerp voor de quiz.</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>Maak een onderwerp aan met “{newTopic}” of laat de AI er enkele maken met “{suggest}”.</value></data>
+  <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ Selecteer ten minste één vraagtype.</value></data>
+  <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ De AI genereert vragen over “{topic}”… ({done} van {total} nieuwe vragen)</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ Er zijn geen vragen voor de geselecteerde onderwerpen en vraagtypen.</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>Selecteer meer vraagtypen of onderwerpen.</value></data>
+  <data name="Quiz_Partial" xml:space="preserve"><value>Er konden maar {count} van de {requested} vragen worden gegenereerd – de quiz start hiermee.</value></data>
+  <data name="Quiz_Partial_Tip" xml:space="preserve"><value>Voor meer vragen: voeg meer documenten aan het onderwerp toe of kies een groter model.</value></data>
+  <data name="Quiz_RunningNote" xml:space="preserve"><value>De quiz loopt. Opmerking:</value></data>
+  <data name="Quiz_RepairedNote" xml:space="preserve"><value>Een antwoord van de AI was onvolledig of ongeldig; alleen volledige vragen zijn overgenomen.</value></data>
+  <data name="Quiz_GenerateCancelled" xml:space="preserve"><value>Het genereren van vragen is geannuleerd. Al gegenereerde vragen blijven in de vragenpool.</value></data>
+  <data name="Quiz_StartError" xml:space="preserve"><value>⚠️ Kan de quiz niet starten: {error}</value></data>
+  <data name="Quiz_MissingDocuments" xml:space="preserve"><value>Niet gevonden (verplaatst of verwijderd?): {files}. Pas de documenten van het onderwerp aan met ✏️.</value></data>
+  <data name="Quiz_NoWrongQuestions" xml:space="preserve"><value>Er zijn geen fout beantwoorde vragen om te herhalen.</value></data>
+  <data name="Quiz_HistoryCleared" xml:space="preserve"><value>✓ De geschiedenis is verwijderd.</value></data>
+  <data name="Quiz_Verdict_Excellent" xml:space="preserve"><value>Uitstekend! 🎉</value></data>
+  <data name="Quiz_Verdict_VeryGood" xml:space="preserve"><value>Heel goed gedaan! 👍</value></data>
+  <data name="Quiz_Verdict_Good" xml:space="preserve"><value>Goed – met wat herhaling zit het er snel in. 💪</value></data>
+  <data name="Quiz_Verdict_KeepGoing" xml:space="preserve"><value>Er zit meer in – herhaal de foute vragen. 📚</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>Begrippen en definities</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>Vergelijking</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>Tijdlijn</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>Personen en bijdragen</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>Formules en kengetallen</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>Eigen instructies</value></data>
+  <data name="DtTemplate_Terms_Desc" xml:space="preserve"><value>Vaktermen met een korte definitie en een voorbeeld.</value></data>
+  <data name="DtTemplate_Comparison_Desc" xml:space="preserve"><value>Theorieën, methoden of modellen vergeleken op hun kenmerken.</value></data>
+  <data name="DtTemplate_Timeline_Desc" xml:space="preserve"><value>Gebeurtenissen met datum en betekenis in chronologische volgorde.</value></data>
+  <data name="DtTemplate_People_Desc" xml:space="preserve"><value>Personen met hun bijdragen, werken en tijdperk.</value></data>
+  <data name="DtTemplate_Formulas_Desc" xml:space="preserve"><value>Formules, kengetallen en grootheden met betekenis en eenheid.</value></data>
+  <data name="DtTemplate_Custom_Desc" xml:space="preserve"><value>Je beschrijft zelf wat de tabel moet bevatten – eventueel met kolommen.</value></data>
+  <data name="DtTemplate_Terms_Columns" xml:space="preserve"><value>Begrip, Definitie, Voorbeeld</value></data>
+  <data name="DtTemplate_Comparison_Columns" xml:space="preserve"><value>Onderwerp, Kernidee, Kenmerken, Voordelen, Nadelen</value></data>
+  <data name="DtTemplate_Timeline_Columns" xml:space="preserve"><value>Datum, Gebeurtenis, Betekenis</value></data>
+  <data name="DtTemplate_People_Columns" xml:space="preserve"><value>Persoon, Levensjaren, Bijdrage, Werk / Bekend om</value></data>
+  <data name="DtTemplate_Formulas_Columns" xml:space="preserve"><value>Naam, Formule / Waarde, Betekenis, Eenheid</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>Studiegids</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>Samenvatting / briefing</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>Woordenlijst</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>Veelgestelde vragen</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>Eigen instructies</value></data>
+  <data name="ReportTemplate_StudyGuide_Desc" xml:space="preserve"><value>Vat belangrijke concepten samen met begrippen, kernpunten en herhalingsvragen – ideaal om te leren.</value></data>
+  <data name="ReportTemplate_Briefing_Desc" xml:space="preserve"><value>De kernpunten beknopt voor een snel overzicht, met een conclusie.</value></data>
+  <data name="ReportTemplate_Glossary_Desc" xml:space="preserve"><value>De belangrijke vaktermen met een duidelijke uitleg, gegroepeerd per onderwerp.</value></data>
+  <data name="ReportTemplate_Faq_Desc" xml:space="preserve"><value>Veelgestelde vragen over de leerstof met uitgebreide antwoorden.</value></data>
+  <data name="ReportTemplate_Custom_Desc" xml:space="preserve"><value>Je beschrijft zelf wat het rapport moet bevatten.</value></data>
+  <data name="DataTable_Generate" xml:space="preserve"><value>✨ Tabel genereren</value></data>
+  <data name="DataTable_AddMoreRows" xml:space="preserve"><value>✨ Meer rijen toevoegen</value></data>
+  <data name="DataTable_RowLimitHint" xml:space="preserve"><value>De tabel heeft het maximum van {max} rijen bereikt. Verwijder rijen of maak een nieuwe tabel aan (bijvoorbeeld beperkt tot een onderwerp).</value></data>
+  <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ Selecteer links ten minste één document – daaruit wordt de tabel gegenereerd.</value></data>
+  <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ Beschrijf bij “{custom}” wat de tabel moet bevatten of voer de gewenste kolommen in.</value></data>
+  <data name="DataTable_Cancelled" xml:space="preserve"><value>Het genereren van de tabel is geannuleerd.</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>Voer in waarnaar op het web moet worden gezocht – of schakel het selectievakje “Ook op het web zoeken” uit.</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>De zoekdienst is gewijzigd. Vink “Ook op het web zoeken” opnieuw aan en bevestig de melding.</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>Zoeken op het web niet beschikbaar: {error} Alleen je documenten zijn gebruikt.</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>Zoeken op het web heeft geen resultaten opgeleverd. Alleen je documenten zijn gebruikt.</value></data>
+  <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, =0 {Geen enkele rij is gebaseerd op het web.} one {# rij is gebaseerd op het web.} other {# rijen zijn gebaseerd op het web.}}</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>Alleen deze zoektekst wordt naar {provider} verzonden – geen fragmenten, bestandsnamen of titels.</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>Alleen deze zoektekst wordt naar Tavily verzonden – geen fragmenten, bestandsnamen of titels. Kost 1 credit per rapport.</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, =0 {De AI heeft geen informatie van het web gebruikt.} one {# webbron geciteerd.} other {# webbronnen geciteerd.}}</value></data>
+  <data name="DataTable_WebHintTavily" xml:space="preserve"><value>Alleen deze zoektekst wordt naar Tavily verzonden – geen fragmenten, bestandsnamen of titels. Kost 1 credit per keer genereren of toevoegen.</value></data>
+  <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ Tabel met {count, plural, one {# rij} other {# rijen}} gegenereerd. Het antwoord van de AI was echter onvolledig, dus mogelijk ontbreken er enkele rijen.</value></data>
+  <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>Gebruik “{button}” om de tabel aan te vullen.</value></data>
+  <data name="DataTable_TipTopicShorter" xml:space="preserve"><value>Bij zeer omvangrijk studiemateriaal: geef een onderwerp op, zodat het antwoord korter wordt.</value></data>
+  <data name="DataTable_Created" xml:space="preserve"><value>✓ Tabel “{title}” met {rows, plural, one {# rij} other {# rijen}} en {columns, plural, one {# kolom} other {# kolommen}} gegenereerd.</value></data>
+  <data name="DataTable_GenerateFailed" xml:space="preserve"><value>⚠️ Kan de tabel niet genereren: {error}</value></data>
+  <data name="DataTable_SourcesMissing" xml:space="preserve"><value>⚠️ De brondocumenten van de tabel bestaan niet meer. Selecteer links documenten.</value></data>
+  <data name="DataTable_AppendCancelled" xml:space="preserve"><value>Het toevoegen van rijen is geannuleerd.</value></data>
+  <data name="DataTable_OnlyDuplicates" xml:space="preserve"><value>De AI heeft alleen rijen teruggegeven die al in de tabel staan ({count}). De tabel blijft ongewijzigd.</value></data>
+  <data name="DataTable_NoNewRows" xml:space="preserve"><value>De AI heeft geen nieuwe rijen gevonden. De tabel blijft ongewijzigd.</value></data>
+  <data name="DataTable_TipRetryOtherExcerpt" xml:space="preserve"><value>Probeer het opnieuw – elke keer wordt een ander deel van de documenten gelezen.</value></data>
+  <data name="DataTable_TipMoreDocuments" xml:space="preserve"><value>Selecteer meer documenten of maak een nieuwe tabel aan met een ander onderwerp.</value></data>
+  <data name="DataTable_RowsAdded" xml:space="preserve"><value>✓ {count, plural, one {# nieuwe rij} other {# nieuwe rijen}} toegevoegd.</value></data>
+  <data name="DataTable_RowsAddedWithDuplicates" xml:space="preserve"><value>✓ {count, plural, one {# nieuwe rij} other {# nieuwe rijen}} toegevoegd ({duplicates, plural, one {# duplicaat} other {# duplicaten}} overgeslagen).</value></data>
+  <data name="DataTable_AppendFailed" xml:space="preserve"><value>⚠️ Kan geen rijen aan de tabel toevoegen: {error}</value></data>
+  <data name="DataTable_Deleted" xml:space="preserve"><value>✓ Tabel “{title}” verwijderd.</value></data>
+  <data name="DataTable_ColumnNameEmpty" xml:space="preserve"><value>Voer een kolomnaam in.</value></data>
+  <data name="DataTable_ColumnNameTooLong" xml:space="preserve"><value>De kolomnaam is te lang (maximaal {max} tekens).</value></data>
+  <data name="DataTable_ColumnNameReserved" xml:space="preserve"><value>“{name}” is gereserveerd voor de bronkolom.</value></data>
+  <data name="DataTable_ColumnNameExists" xml:space="preserve"><value>Er bestaat al een kolom “{name}”.</value></data>
+  <data name="DataTable_MaxColumns" xml:space="preserve"><value>⚠️ Een tabel kan maximaal {max} kolommen hebben.</value></data>
+  <data name="DataTable_LastColumn" xml:space="preserve"><value>⚠️ De laatste kolom kan niet worden verwijderd.</value></data>
+  <data name="DataTable_FormatCsv" xml:space="preserve"><value>CSV voor Excel (*.csv)</value></data>
+  <data name="DataTable_FormatExcel" xml:space="preserve"><value>Excel-werkmap (*.xlsx)</value></data>
+  <data name="DataTable_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="DataTable_Exported" xml:space="preserve"><value>✓ Geëxporteerd als {format}: {file} – {rows, plural, one {# rij} other {# rijen}}</value></data>
+  <data name="DataTable_ExportedFiltered" xml:space="preserve"><value>✓ Geëxporteerd als {format}: {file} – {rows} van {total, plural, one {# rij} other {# rijen}} (gefilterd)</value></data>
+  <data name="DataTable_ExportFailed" xml:space="preserve"><value>⚠️ Kan niet exporteren: {error}</value></data>
+  <data name="DataTable_TipFileOpenExcel" xml:space="preserve"><value>Is het bestand nog geopend in een ander programma (bijvoorbeeld Excel)? Sluit het en exporteer opnieuw.</value></data>
+  <data name="Report_Generate" xml:space="preserve"><value>✨ Rapport genereren</value></data>
+  <data name="Report_SelectDocument" xml:space="preserve"><value>⚠️ Selecteer links ten minste één document – daaruit wordt het rapport gegenereerd.</value></data>
+  <data name="Report_CustomMissing" xml:space="preserve"><value>⚠️ Beschrijf bij “{custom}” wat het rapport moet bevatten.</value></data>
+  <data name="Report_Cancelled" xml:space="preserve"><value>Het genereren van het rapport is geannuleerd.</value></data>
+  <data name="Report_CreatedRepaired" xml:space="preserve"><value>✓ Rapport gegenereerd. Het antwoord van de AI was echter onvolledig of onjuist, dus mogelijk ontbreken er enkele secties.</value></data>
+  <data name="Report_TipRegenerate" xml:space="preserve"><value>Genereer opnieuw – de AI antwoordt elke keer iets anders.</value></data>
+  <data name="Report_TipFewerDocuments" xml:space="preserve"><value>Alleen bij zeer omvangrijk studiemateriaal: selecteer minder documenten, zodat het antwoord korter wordt.</value></data>
+  <data name="Report_Created" xml:space="preserve"><value>✓ Rapport “{title}” met {sections, plural, one {# sectie} other {# secties}} gegenereerd.</value></data>
+  <data name="Report_GenerateFailed" xml:space="preserve"><value>⚠️ Kan het rapport niet genereren: {error}</value></data>
+  <data name="Report_Deleted" xml:space="preserve"><value>✓ Rapport “{title}” verwijderd.</value></data>
+  <data name="Report_VideoCount" xml:space="preserve"><value>{count, plural, one {# video} other {# video’s}}</value></data>
+  <data name="Report_AudioNone" xml:space="preserve"><value>zonder geluid (vast tempo)</value></data>
+  <data name="Report_AudioAll" xml:space="preserve"><value>met geluid ({format})</value></data>
+  <data name="Report_AudioMixed" xml:space="preserve"><value>{withAudio} met geluid ({format}), {silent} zonder geluid (vast tempo)</value></data>
+  <data name="Report_PlayersEstimate" xml:space="preserve"><value>HTML-bestand {size} · {videos} {audio}</value></data>
+  <data name="Report_FormatWord" xml:space="preserve"><value>Word-document (*.docx)</value></data>
+  <data name="Report_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Report_FormatText" xml:space="preserve"><value>Tekstbestand (*.txt)</value></data>
+  <data name="Report_FormatHtml" xml:space="preserve"><value>Interactieve webpagina (*.html)</value></data>
+  <data name="Report_Exported" xml:space="preserve"><value>✓ Geëxporteerd als {format}: {file}</value></data>
+  <data name="Report_ExportFailed" xml:space="preserve"><value>⚠️ Kan niet exporteren: {error}</value></data>
+  <data name="Report_TipFileOpen" xml:space="preserve"><value>Is het bestand nog geopend in een ander programma? Sluit het en exporteer opnieuw.</value></data>
+  <data name="Media_GeminiEstimate" xml:space="preserve"><value>{minutes} audio · ca. {size} MB (WAV) · geschat {usd} Amerikaanse dollar bij betaald gebruik. In de gratis laag van Google AI Studio zijn er geen kosten (daglimieten).</value></data>
+  <data name="Media_SettingSaveFailed" xml:space="preserve"><value>⚠️ Kan de instelling voor tekst-naar-spraak niet opslaan: {error}</value></data>
+  <data name="Media_Busy" xml:space="preserve"><value>Wacht tot het huidige genereren is voltooid.</value></data>
+  <data name="Media_BusyOperation" xml:space="preserve"><value>Wacht tot de huidige bewerking is voltooid.</value></data>
+  <data name="Media_SpeechUnavailable" xml:space="preserve"><value>De gekozen spraakoptie is niet beschikbaar.</value></data>
+  <data name="Media_PlayerUnavailable" xml:space="preserve"><value>De audiospeler is in deze omgeving niet beschikbaar.</value></data>
+  <data name="Media_PlayerLoading" xml:space="preserve"><value>De audiospeler wordt nog geladen…</value></data>
+  <data name="Media_FilePlaybackFailed" xml:space="preserve"><value>⚠️ Kan het audiobestand niet afspelen: {error}</value></data>
+  <data name="Media_FfmpegSearching" xml:space="preserve"><value>ffmpeg zoeken…</value></data>
+  <data name="Media_Mp3Unavailable" xml:space="preserve"><value>MP3-export is in deze omgeving niet beschikbaar.</value></data>
+  <data name="Media_FfmpegCheckFailed" xml:space="preserve"><value>Kan ffmpeg niet controleren: {error}</value></data>
+  <data name="Media_NoHalfFile" xml:space="preserve"><value>Er is geen half bestand opgeslagen.</value></data>
+  <data name="Media_FileOpenTip" xml:space="preserve"><value>Is het bestand nog geopend in een ander programma? Sluit het en exporteer opnieuw.</value></data>
+  <data name="Media_ExportFailed" xml:space="preserve"><value>⚠️ Kan niet exporteren: {error}</value></data>
+  <data name="Media_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Media_FormatText" xml:space="preserve"><value>Tekstbestand (*.txt)</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>Samenvatting</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>Podcastgesprek</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>Korte briefing</value></data>
+  <data name="AudioFormat_Summary_Desc" xml:space="preserve"><value>Een verteller vat het studiemateriaal duidelijk en samenhangend samen.</value></data>
+  <data name="AudioFormat_Podcast_Desc" xml:space="preserve"><value>Twee stemmen: een presentator stelt vragen, een expert legt uit – een ontspannen dialoog.</value></data>
+  <data name="AudioFormat_Briefing_Desc" xml:space="preserve"><value>Het belangrijkste beknopt: kernpunten en conclusies, ideaal om te herhalen.</value></data>
+  <data name="AudioLength_Short" xml:space="preserve"><value>kort (ca. 3 min)</value></data>
+  <data name="AudioLength_Medium" xml:space="preserve"><value>gemiddeld (ca. 8 min)</value></data>
+  <data name="AudioLength_Long" xml:space="preserve"><value>lang (ca. 15 min)</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>Verteller</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>Presentator</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>Expert</value></data>
+  <data name="SpeechProvider_System" xml:space="preserve"><value>Systeemstem (gratis, offline)</value></data>
+  <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (cloud, audiobestand)</value></data>
+  <data name="Speech_LocalAiHint" xml:space="preserve"><value>Je lokale AI schrijft het script. Gebruik om het voor te lezen de systeemstem (offline) of Gemini TTS (audiobestand, podcast met twee stemmen).</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>Met de systeemstem kun je geen bestanden exporteren – hij leest alleen direct voor. Kies Gemini TTS voor een audiobestand (WAV).</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>Met de systeemstem kun je geen bestanden exporteren – hij leest alleen direct voor. Kies de offline stem of Gemini TTS voor een audiobestand (WAV).</value></data>
+  <data name="Speech_NotIncluded" xml:space="preserve"><value>Deze spraakoptie is niet opgenomen in deze versie.</value></data>
+  <data name="Speech_CheckFailed" xml:space="preserve"><value>Controle mislukt: {error}</value></data>
+  <data name="Speech_Checking" xml:space="preserve"><value>Tekst-naar-spraak wordt nog gecontroleerd…</value></data>
+  <data name="Audio_GenerateScript" xml:space="preserve"><value>✨ Script genereren</value></data>
+  <data name="Audio_GenerateFile" xml:space="preserve"><value>🎙️ Audiobestand genereren</value></data>
+  <data name="Audio_NoScript" xml:space="preserve"><value>Genereer of selecteer eerst een script.</value></data>
+  <data name="Audio_NoLivePlayback" xml:space="preserve"><value>{provider} leest niet direct voor – genereer eerst het audiobestand (“{button}”) of kies de systeemstem.</value></data>
+  <data name="Audio_SegmentCount" xml:space="preserve"><value>{count, plural, one {# segment} other {# segmenten}}</value></data>
+  <data name="Audio_SegmentPosition" xml:space="preserve"><value>Segment {number} van {total}</value></data>
+  <data name="Audio_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {segments} · audiobestand</value></data>
+  <data name="Audio_ProgressLive" xml:space="preserve"><value>{segments} · {minutes}</value></data>
+  <data name="Audio_ProgressLiveRemaining" xml:space="preserve"><value>{segments} · nog {minutes}</value></data>
+  <data name="Audio_FilePreparing" xml:space="preserve"><value>Audiobestand voorbereiden…</value></data>
+  <data name="Audio_FilePart" xml:space="preserve"><value>Deel {number} van {total} genereren…</value></data>
+  <data name="Audio_FileSaving" xml:space="preserve"><value>Audiobestand opslaan…</value></data>
+  <data name="Audio_FileCreated" xml:space="preserve"><value>✓ Audiobestand gegenereerd ({duration} min, {size} MB). Speel het af met ▶ of exporteer het als WAV.</value></data>
+  <data name="Audio_FileCancelled" xml:space="preserve"><value>Het genereren van het audiobestand is geannuleerd. Er is geen bestand opgeslagen; een bestaand audiobestand blijft ongewijzigd.</value></data>
+  <data name="Audio_FileUnchangedTip" xml:space="preserve"><value>Er is geen half bestand opgeslagen; een bestaand audiobestand blijft ongewijzigd.</value></data>
+  <data name="Audio_FileFailed" xml:space="preserve"><value>⚠️ Kan het audiobestand niet genereren: {error}</value></data>
+  <data name="Audio_FileDeleteFailed" xml:space="preserve"><value>⚠️ Kan het audiobestand niet verwijderen (nog in gebruik). Probeer het later opnieuw.</value></data>
+  <data name="Audio_FileDeleted" xml:space="preserve"><value>✓ Audiobestand verwijderd. Het script blijft behouden.</value></data>
+  <data name="Audio_FileExported" xml:space="preserve"><value>✓ Audiobestand geëxporteerd: {file}</value></data>
+  <data name="Audio_FileExportFailed" xml:space="preserve"><value>⚠️ Kan het audiobestand niet exporteren: {error}</value></data>
+  <data name="Audio_SelectDocument" xml:space="preserve"><value>⚠️ Selecteer links ten minste één document – daaruit wordt de audioaflevering gegenereerd.</value></data>
+  <data name="Audio_ScriptCancelled" xml:space="preserve"><value>Het genereren van het script is geannuleerd.</value></data>
+  <data name="Audio_ScriptInfo" xml:space="preserve"><value>{segments}, {minutes}</value></data>
+  <data name="Audio_ScriptCreatedRepaired" xml:space="preserve"><value>✓ Script gegenereerd ({info}). Het antwoord van de AI was echter onvolledig – mogelijk ontbreekt het einde.</value></data>
+  <data name="Audio_TipEditScript" xml:space="preserve"><value>Je kunt het script direct bewerken en aanvullen.</value></data>
+  <data name="Audio_TipShorter" xml:space="preserve"><value>Kies voor volledige antwoorden een kortere lengte of geef een focus op.</value></data>
+  <data name="Audio_ScriptCreatedPlain" xml:space="preserve"><value>✓ Script gegenereerd ({info}). De AI heeft gewone tekst teruggegeven; die is in segmenten verdeeld.</value></data>
+  <data name="Audio_TipCheckSpeakers" xml:space="preserve"><value>Controleer de sprekers en segmenten en pas ze zo nodig aan.</value></data>
+  <data name="Audio_ScriptCreated" xml:space="preserve"><value>✓ Script “{title}” gegenereerd ({info}).</value></data>
+  <data name="Audio_ScriptFailed" xml:space="preserve"><value>⚠️ Kan het script niet genereren: {error}</value></data>
+  <data name="Audio_Deleted" xml:space="preserve"><value>✓ Aflevering “{title}” verwijderd.</value></data>
+  <data name="Audio_NewSegmentText" xml:space="preserve"><value>Nieuw segment.</value></data>
+  <data name="Audio_SaveFailed" xml:space="preserve"><value>⚠️ Kan niet opslaan: {error}</value></data>
+  <data name="Audio_ScriptExported" xml:space="preserve"><value>✓ Script geëxporteerd als {format}: {file}</value></data>
+  <data name="Audio_Mp3NeedsFile" xml:space="preserve"><value>Genereer eerst een audiobestand (Gemini TTS).</value></data>
+  <data name="Audio_Mp3Estimate" xml:space="preserve"><value>ca. {size} MB (MP3, {kbps} kbit/s mono)</value></data>
+  <data name="Audio_Mp3Exported" xml:space="preserve"><value>✓ MP3 geëxporteerd: {file}</value></data>
+  <data name="Audio_Mp3Cancelled" xml:space="preserve"><value>De MP3-export is geannuleerd. Er is geen half bestand opgeslagen.</value></data>
+  <data name="Audio_Mp3Failed" xml:space="preserve"><value>⚠️ Kan MP3 niet exporteren: {error}</value></data>
+  <data name="Video_Generate" xml:space="preserve"><value>🎬 Video genereren</value></data>
+  <data name="Video_GenerateAudio" xml:space="preserve"><value>🎙️ Audio genereren</value></data>
+  <data name="Video_AssembleAudio" xml:space="preserve"><value>Audio samenvoegen</value></data>
+  <data name="Video_SourcesUnknown" xml:space="preserve"><value>Uit welke documenten de presentatie is gegenereerd, is niet opgeslagen (oudere presentatie). Controleer de dia’s voordat je genereert.</value></data>
+  <data name="Video_SourcesMatch" xml:space="preserve"><value>Gegenereerd uit: {sources}</value></data>
+  <data name="Video_SourcesMismatch" xml:space="preserve"><value>De presentatie komt uit: {sources}. Aangevinkt: {selected}.</value></data>
+  <data name="Video_NoDocumentChecked" xml:space="preserve"><value>geen document</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ Dit profiel heeft nog geen presentatie. Maak er een op het tabblad Presentatie of laat hier nieuwe dia’s genereren.</value></data>
+  <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ Selecteer links ten minste één document om nieuwe dia’s te genereren.</value></data>
+  <data name="Video_BusySlides" xml:space="preserve"><value>De AI structureert de inhoud en schrijft de dia’s…</value></data>
+  <data name="Video_BusyNarration" xml:space="preserve"><value>De AI schrijft de gesproken tekst bij de dia’s…</value></data>
+  <data name="Video_SceneCount" xml:space="preserve"><value>{count, plural, one {# scène} other {# scènes}}</value></data>
+  <data name="Video_CreatedInfo" xml:space="preserve"><value>{scenes}, {minutes}</value></data>
+  <data name="Video_FilledFromNotes" xml:space="preserve"><value>Voor {count, plural, one {# dia} other {# dia’s}} heeft de AI geen tekst teruggegeven; daar wordt de tekst uit de notities of opsommingstekens gebruikt.</value></data>
+  <data name="Video_ResponseIncomplete" xml:space="preserve"><value>Het antwoord van de AI was echter onvolledig.</value></data>
+  <data name="Video_CreatedWithNote" xml:space="preserve"><value>✓ Video “{title}” gegenereerd ({info}). {note}</value></data>
+  <data name="Video_TipEditNarration" xml:space="preserve"><value>Je kunt de gesproken tekst van elke scène bewerken door erop te dubbelklikken.</value></data>
+  <data name="Video_Created" xml:space="preserve"><value>✓ Video “{title}” gegenereerd ({info}). Speel hem af met ▶.</value></data>
+  <data name="Video_Cancelled" xml:space="preserve"><value>Het genereren van de video is geannuleerd.</value></data>
+  <data name="Video_Failed" xml:space="preserve"><value>⚠️ Kan de video niet genereren: {error}</value></data>
+  <data name="Video_SlidesRefreshed" xml:space="preserve"><value>✓ Dia’s bijgewerkt ({count, plural, one {# dia} other {# dia’s}}). Nieuwe dia’s gebruiken de tekst uit de notities; bestaande gesproken tekst blijft behouden.</value></data>
+  <data name="Video_Deleted" xml:space="preserve"><value>✓ Video “{title}” verwijderd.</value></data>
+  <data name="Video_FormatMarkdown" xml:space="preserve"><value>Markdown-bestand (*.md)</value></data>
+  <data name="Video_ScriptExported" xml:space="preserve"><value>✓ Gesproken tekst geëxporteerd: {file}</value></data>
+  <data name="Video_NoVideo" xml:space="preserve"><value>Genereer of selecteer eerst een video.</value></data>
+  <data name="Video_AudioOutdated" xml:space="preserve"><value>Gesproken tekst of dia’s zijn gewijzigd – genereer de audio opnieuw (alleen gewijzigde scènes worden verwerkt) of kies de systeemstem.</value></data>
+  <data name="Video_NoLivePlayback" xml:space="preserve"><value>{provider} leest niet direct voor – genereer eerst de audio (“{button}”) of kies de systeemstem.</value></data>
+  <data name="Video_NoNarration" xml:space="preserve"><value>Geen enkele scène heeft gesproken tekst.</value></data>
+  <data name="Video_EstimateScenes" xml:space="preserve"><value>{scenes} · {estimate}</value></data>
+  <data name="Video_ScenesOfTotal" xml:space="preserve"><value>{count} van {total, plural, one {# scène} other {# scènes}}</value></data>
+  <data name="Video_AudioAssembling" xml:space="preserve"><value>Audio samenvoegen…</value></data>
+  <data name="Video_AudioPreparing" xml:space="preserve"><value>Audio voorbereiden…</value></data>
+  <data name="Video_AudioSceneProgress" xml:space="preserve"><value>Scène {number} van {total} genereren (dia {slide})…</value></data>
+  <data name="Video_AudioNothingNew" xml:space="preserve"><value>Er hoefde geen scène opnieuw te worden gegenereerd.</value></data>
+  <data name="Video_AudioScenesNew" xml:space="preserve"><value>{count, plural, one {# scène} other {# scènes}} opnieuw gegenereerd.</value></data>
+  <data name="Video_AudioDone" xml:space="preserve"><value>✓ Audio klaar ({duration} min). {fresh} Speel af met ▶.</value></data>
+  <data name="Video_AudioCancelled" xml:space="preserve"><value>Het genereren is geannuleerd. {done} van {total, plural, one {# scène is} other {# scènes zijn}} klaar en blijven opgeslagen – de volgende keer wordt alleen de rest verwerkt. Er is geen half bestand opgeslagen.</value></data>
+  <data name="Video_AudioPartialTip" xml:space="preserve"><value>{done} van {total, plural, one {# scène is} other {# scènes zijn}} klaar en blijven opgeslagen; er is geen half bestand opgeslagen.</value></data>
+  <data name="Video_AudioFailed" xml:space="preserve"><value>⚠️ Kan de audio niet genereren: {error}</value></data>
+  <data name="Video_AudioUnchangedTip" xml:space="preserve"><value>Er is geen half bestand opgeslagen; bestaande audiobestanden blijven ongewijzigd.</value></data>
+  <data name="Video_AudioDeleteFailed" xml:space="preserve"><value>⚠️ Kan de audiobestanden niet verwijderen (nog in gebruik). Probeer het later opnieuw.</value></data>
+  <data name="Video_AudioDeleted" xml:space="preserve"><value>✓ Audio verwijderd. De gesproken tekst blijft behouden.</value></data>
+  <data name="Video_SlideCount" xml:space="preserve"><value>{count, plural, one {# dia} other {# dia’s}}</value></data>
+  <data name="Video_SlidePosition" xml:space="preserve"><value>Dia {number} van {total}</value></data>
+  <data name="Video_Progress" xml:space="preserve"><value>{position} / {duration} · {scene}</value></data>
+  <data name="Video_ProgressApprox" xml:space="preserve"><value>{position} / ca. {duration} · {scene}</value></data>
+  <data name="Video_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {scene} · audiobestand</value></data>
+  <data name="Video_HtmlEstimateAssemble" xml:space="preserve"><value>{size} · met geluid ({format}) · audio wordt vooraf gratis samengevoegd</value></data>
+  <data name="Video_HtmlEstimateAudio" xml:space="preserve"><value>{size} · met geluid ({format})</value></data>
+  <data name="Video_HtmlEstimateSilent" xml:space="preserve"><value>{size} · zonder geluid</value></data>
+  <data name="Video_HtmlBusy" xml:space="preserve"><value>HTML-bestand maken…</value></data>
+  <data name="Video_HtmlMp3Busy" xml:space="preserve"><value>Geluid naar MP3 converteren…</value></data>
+  <data name="Video_HtmlWriting" xml:space="preserve"><value>HTML-bestand schrijven…</value></data>
+  <data name="Video_HtmlSavedAudio" xml:space="preserve"><value>✓ HTML-bestand opgeslagen ({size} MB, met geluid als {format}): {file}</value></data>
+  <data name="Video_HtmlSavedSilent" xml:space="preserve"><value>✓ HTML-bestand opgeslagen ({size} MB, zonder geluid – de dia’s lopen in een vast tempo): {file}</value></data>
+  <data name="Video_HtmlFailed" xml:space="preserve"><value>⚠️ Kan HTML niet exporteren: {error}</value></data>
+  <data name="Video_Mp4Unavailable" xml:space="preserve"><value>MP4-export is in deze omgeving niet beschikbaar.</value></data>
+  <data name="Video_Mp4CheckFailed" xml:space="preserve"><value>Kan de vereisten voor MP4 niet controleren: {error}</value></data>
+  <data name="Video_Mp4Estimate" xml:space="preserve"><value>{slides} · {duration} min · bestand {size} · export duurt {time} · {audio}</value></data>
+  <data name="Video_Mp4WithAudio" xml:space="preserve"><value>met geluid (AAC)</value></data>
+  <data name="Video_Mp4Silent" xml:space="preserve"><value>zonder geluid, vast tempo</value></data>
+  <data name="Video_Mp4SavedAudio" xml:space="preserve"><value>✓ MP4 opgeslagen ({size} MB, met geluid): {file}</value></data>
+  <data name="Video_Mp4SavedSilent" xml:space="preserve"><value>✓ MP4 opgeslagen ({size} MB, zonder geluid – de dia’s lopen in een vast tempo): {file}</value></data>
+  <data name="Video_Mp4Busy" xml:space="preserve"><value>MP4-bestand maken…</value></data>
+  <data name="Video_SelectVideo" xml:space="preserve"><value>Selecteer eerst een video.</value></data>
+  <data name="Video_AssembleFirst" xml:space="preserve"><value>Gebruik eerst “{button}”.</value></data>
+  <data name="Video_GenerateAudioFirst" xml:space="preserve"><value>Genereer eerst de audio met Gemini TTS.</value></data>
+  <data name="Video_Mp3TrackProgress" xml:space="preserve"><value>Audiospoor converteren ({percent}%)…</value></data>
+  <data name="Video_Mp3TrackSaved" xml:space="preserve"><value>✓ Audiospoor opgeslagen als MP3: {file}</value></data>
+  <data name="Video_Mp3TrackBusy" xml:space="preserve"><value>Audiospoor opslaan als MP3…</value></data>
+  <data name="Video_ExportCancelled" xml:space="preserve"><value>De export is geannuleerd. Er is geen half bestand opgeslagen; tijdelijke bestanden zijn verwijderd.</value></data>
+  <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ De video uit het rapport bestaat niet meer (verwijderd of in een ander profiel).</value></data>
+  <data name="Speech_Recheck" xml:space="preserve"><value>↻ Opnieuw controleren</value></data>
+  <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>Installeer {language, select, de {een Duitse stem} en {een Engelse stem} fr {een Franse stem} es {een Spaanse stem} it {een Italiaanse stem} pt {een Portugese stem} nl {een Nederlandse stem} pl {een Poolse stem} other {een stem voor de taal}} in Windows: Instellingen › Tijd en taal › Taal en regio › {language, select, de {Duits} en {Engels} fr {Frans} es {Spaans} it {Italiaans} pt {Portugees} nl {Nederlands} pl {Pools} other {de taal}} (ontbreekt de taal, kies dan eerst “Een taal toevoegen”) › Taalopties › “Tekst-naar-spraak” downloaden (Windows 11 ook: Tijd en taal › Spraak › Stemmen beheren › Stemmen toevoegen). Start daarna StudyScope opnieuw.</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>Onder Linux ondersteunt de ingebouwde browsercomponent (WebKitGTK) tekst-naar-spraak vaak niet. Gebruik in plaats daarvan Gemini TTS – daarmee maak je meteen ook een audiobestand.</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>Onder Linux ondersteunt de ingebouwde browsercomponent (WebKitGTK) tekst-naar-spraak vaak niet. Gebruik in plaats daarvan de offline stem of Gemini TTS – daarmee maak je meteen ook een audiobestand.</value></data>
+  <data name="Voice_NotSupported" xml:space="preserve"><value>Je systeem biedt geen tekst-naar-spraak.</value></data>
+  <data name="Voice_UseGemini" xml:space="preserve"><value>Gebruik Gemini TTS om de aflevering als audiobestand te genereren.</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>Gebruik de offline stem of Gemini TTS om de aflevering als audiobestand te genereren.</value></data>
+  <data name="Voice_NoneInstalled" xml:space="preserve"><value>Er is geen stem geïnstalleerd.</value></data>
+  <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>Klaar – maar er is geen {language, select, de {Duitse} en {Engelse} fr {Franse} es {Spaanse} it {Italiaanse} pt {Portugese} nl {Nederlandse} pl {Poolse} other {passende}} stem gevonden; de tekst wordt voorgelezen met een stem voor een andere taal.</value></data>
+  <data name="Voice_OnlyOnline" xml:space="preserve"><value>Klaar – {count, plural, one {# {language, select, de {Duitse} en {Engelse} fr {Franse} es {Spaanse} it {Italiaanse} pt {Portugese} nl {Nederlandse} pl {Poolse} other {passende}} onlinestem} other {# {language, select, de {Duitse} en {Engelse} fr {Franse} es {Spaanse} it {Italiaanse} pt {Portugese} nl {Nederlandse} pl {Poolse} other {passende}} onlinestemmen}}. Onlinestemmen sturen de tekst naar de leverancier (Microsoft); er is geen {language, select, de {Duitse} en {Engelse} fr {Franse} es {Spaanse} it {Italiaanse} pt {Portugese} nl {Nederlandse} pl {Poolse} other {passende}} offlinestem geïnstalleerd.</value></data>
+  <data name="Voice_Ready" xml:space="preserve"><value>Klaar – {count, plural, one {# {language, select, de {Duitse} en {Engelse} fr {Franse} es {Spaanse} it {Italiaanse} pt {Portugese} nl {Nederlandse} pl {Poolse} other {passende}} stem} other {# {language, select, de {Duitse} en {Engelse} fr {Franse} es {Spaanse} it {Italiaanse} pt {Portugese} nl {Nederlandse} pl {Poolse} other {passende}} stemmen}} beschikbaar.</value></data>
+  <data name="Voice_WindowsMoreVoices" xml:space="preserve"><value>Meer {language, select, de {Duitse stemmen (bijv. “Stefan”)} en {Engelse stemmen (bijv. “David”)} fr {Franse stemmen} es {Spaanse stemmen} it {Italiaanse stemmen} pt {Portugese stemmen} nl {Nederlandse stemmen} pl {Poolse stemmen} other {stemmen voor de taal}} in Windows: Instellingen › Tijd en taal › Taal en regio › {language, select, de {Duits} en {Engels} fr {Frans} es {Spaans} it {Italiaans} pt {Portugees} nl {Nederlands} pl {Pools} other {de taal}} › Taalopties › “Tekst-naar-spraak” downloaden. Gebruik daarna hier “{recheck}” of start StudyScope opnieuw.</value></data>
+  <data name="Voice_OnlyOneVoice" xml:space="preserve"><value>Er is maar één {language, select, de {Duitse} en {Engelse} fr {Franse} es {Spaanse} it {Italiaanse} pt {Portugese} nl {Nederlandse} pl {Poolse} other {passende}} stem geïnstalleerd voor twee sprekers – beide klinken hetzelfde.</value></data>
+  <data name="Voice_NoMatchingGender" xml:space="preserve"><value>Geen {gender, select, male {mannelijke} other {vrouwelijke}} {language, select, de {Duitse} en {Engelse} fr {Franse} es {Spaanse} it {Italiaanse} pt {Portugese} nl {Nederlandse} pl {Poolse} other {passende}} stem geïnstalleerd voor “{role}” – “{voice}” wordt gebruikt.</value></data>
+  <data name="Appearance_LanguageSystem" xml:space="preserve"><value>Zelfde als systeem</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>Standaard</value></data>
+  <data name="OutputLanguage_FollowUi" xml:space="preserve"><value>Zelfde als interface</value></data>
+  <data name="OutputLanguage_FollowDocuments" xml:space="preserve"><value>Zelfde als studiemateriaal</value></data>
+  <data name="OutputLanguage_Hint" xml:space="preserve"><value>Geldt voor nieuwe resultaten in dit profiel; in de chat vanaf de volgende vraag. Bestaande resultaten behouden hun taal, ook als je ze aanvult.</value></data>
+  <data name="OutputLanguage_DocumentsHint" xml:space="preserve"><value>Momenteel kunnen alleen deze talen worden herkend: {languages}. Is de taal van je studiemateriaal niet duidelijk, dan wordt de interfacetaal gebruikt.</value></data>
+  <data name="OutputLanguage_BadgeTooltip" xml:space="preserve"><value>Taal van de inhoud: {language}</value></data>
+  <data name="Fallback_Titled" xml:space="preserve"><value>{kind}: {source}</value></data>
+  <data name="Fallback_Documents" xml:space="preserve"><value>Studiemateriaal: {profile}</value></data>
+  <data name="Settings_NumberedLabel" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="OutputLanguage_Saved" xml:space="preserve"><value>✓ Opgeslagen</value></data>
+  <data name="OutputLanguage_SaveFailed" xml:space="preserve"><value>Kan de taal niet opslaan: {error}</value></data>
+  <data name="Menu_SettingsWebSearch" xml:space="preserve"><value>Zoeken op het web</value></data>
+  <data name="WebSearch_ProviderNone" xml:space="preserve"><value>Geen zoekdienst</value></data>
+  <data name="WebSearch_TestOk" xml:space="preserve"><value>✓ Verbinding met {provider} werkt ({count, plural, one {# resultaat} other {# resultaten}} voor “StudyScope”).</value></data>
+  <data name="WebSearch_TestFailed" xml:space="preserve"><value>De test is mislukt: {error}</value></data>
+  <data name="WebSearch_Saved" xml:space="preserve"><value>✓ Instellingen voor zoeken op het web opgeslagen.</value></data>
+  <data name="WebSearch_KeyMissing" xml:space="preserve"><value>Voer de API-sleutel van Tavily in.</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>Voer een geldig adres van de SearXNG-instantie in (http of https, bijvoorbeeld http://localhost:8888).</value></data>
+  <data name="WebSearch_Verifying" xml:space="preserve"><value>Toegang tot {provider} controleren…</value></data>
+  <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ Toegang tot {provider} gecontroleerd, instellingen opgeslagen.</value></data>
+  <data name="WebSearch_Usage" xml:space="preserve"><value>Deze maand verbruikt volgens Tavily: {used} van {limitCount, plural, one {{limit} credit} other {{limit} credits}}. Tavily telt nieuwe zoekopdrachten soms pas later mee.</value></data>
+  <data name="WebSearch_UsageNoLimit" xml:space="preserve"><value>Deze maand verbruikt volgens Tavily: {usedCount, plural, one {{used} credit} other {{used} credits}}. Tavily telt nieuwe zoekopdrachten soms pas later mee.</value></data>
+  <data name="WebSearch_CheckUsedCredit" xml:space="preserve"><value>De controle zonder zoekopdracht was niet beschikbaar – voor de controle was één zoekopdracht nodig (1 credit).</value></data>
+  <data name="WebSearch_VerifyRejected" xml:space="preserve"><value>Niet opgeslagen: {error}</value></data>
+  <data name="WebSearch_VerifyUnreachable" xml:space="preserve"><value>De toegang kon niet worden gecontroleerd: {error} Je kunt de instellingen toch opslaan.</value></data>
+  <data name="WebSearch_SavedLimit" xml:space="preserve"><value>Opgeslagen – de toegang is geldig, maar: {error}</value></data>
+  <data name="WebSearch_SavedUnverified" xml:space="preserve"><value>Opgeslagen, maar niet gecontroleerd. Bij de volgende zoekopdracht op het web blijkt of de toegang werkt.</value></data>
+  <data name="WebSearch_KeyFormatWarning" xml:space="preserve"><value>Tavily-sleutels beginnen meestal met “tvly-”. Controleer of de volledige sleutel is geplakt.</value></data>
+  <data name="KeyProtection_WindowsAccount" xml:space="preserve"><value>🔒 De sleutel wordt versleuteld opgeslagen en is gekoppeld aan je Windows-account.</value></data>
+  <data name="KeyProtection_Fallback" xml:space="preserve"><value>Op dit systeem worden sleutels alleen versluierd opgeslagen, niet beveiligd door het besturingssysteem. Iedereen die je gebruikersgegevens kopieert, kan ze lezen.</value></data>
+  <data name="KeyProtection_Unreadable" xml:space="preserve"><value>De opgeslagen sleutel kan hier niet worden gelezen, omdat hij op een andere computer of onder een ander gebruikersaccount is opgeslagen. Voer hem opnieuw in.</value></data>
+  <data name="KeyProtection_Discard" xml:space="preserve"><value>Opgeslagen sleutel verwijderen</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 De sleutel wordt versleuteld opgeslagen; de sleutel daarvoor bewaart de sleutelbos van je Linux-account.</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 Beveiligd via de sleutelbos van je Linux-account (momenteel vergrendeld).</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>Geen sleutelbosdienst gevonden (bijvoorbeeld GNOME Keyring of KWallet): sleutels worden alleen versluierd opgeslagen. Iedereen die je gebruikersgegevens kopieert, kan ze lezen.</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>Er is geen standaardsleutelbos ingesteld (bijvoorbeeld zonder aanmelding bij het bureaublad): sleutels worden alleen versluierd opgeslagen. Iedereen die je gebruikersgegevens kopieert, kan ze lezen.</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>De opgeslagen sleutel staat in de vergrendelde sleutelbos. Hij blijft behouden en wordt ontgrendeld wanneer je opslaat of de verbinding test.</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ De sleutelbos bleef vergrendeld – de opgeslagen sleutel is niet beschikbaar. Ontgrendel hem wanneer StudyScope daarom vraagt.</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 Wachten tot de sleutelbos is ontgrendeld… Bevestig in het venster van de sleutelbos.</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>Offline stem (gratis, lokaal, audiobestand)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} audio · ca. {size} MB (WAV) · gratis, zonder internet</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Programma (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Programma en stem “{voice}”</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Stem “{voice}”</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>Gedownload</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Niet gedownload</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>vrouw</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>man</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>ca. {size} MB</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>{item} downloaden? Ca. {size} MB van {source}. Er verlaat geen tekst je computer – alleen de bestanden worden opgehaald. Elk bestand wordt gecontroleerd aan de hand van de controlesom.</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (release van StudyScope)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub en Hugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {percent}% van {size} MB</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>{item} is gedownload en gecontroleerd.</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>Downloaden geannuleerd – onvolledige bestanden zijn verwijderd.</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>{item} is verwijderd.</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>{item} kon niet volledig worden verwijderd (bestand in gebruik?). Rond lopende generaties af en probeer het opnieuw.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>De offline stem (lokaal en gratis gegenereerde audiobestanden) is beschikbaar voor Windows en Linux (64-bits, x64). Op dit systeem kun je de systeemstem of Gemini TTS gebruiken.</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>Dit Linux-systeem is te oud voor de offline stem (glibc {found}, vereist {required} of hoger). De stem werkt op Ubuntu 22.04, Debian 12, Fedora 35 of hoger – tot die tijd kun je de systeemstem of Gemini TTS gebruiken.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>De offline stem heeft de Microsoft Visual C++-runtime (x64) nodig, maar die ontbreekt. StudyScope levert hem niet mee – installeer hem met het officiële installatieprogramma van Microsoft en controleer daarna opnieuw.</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>Het programma van de offline stem is nog niet beschikbaar voor deze versie van StudyScope.</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>Het adres kan niet worden geopend: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>Het programma is alleen nodig samen met de stemmen; verwijder het als je de offline stem niet meer gebruikt.</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>Het programma en de stem “{voice}” zijn gedownload en gecontroleerd.</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>Programma-update beschikbaar (ca. {size} MB)</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>Programma-update (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>{item} downloaden? Ca. {size} MB van {source}. Er verlaat geen tekst je computer – alleen de bestanden worden opgehaald. Elk bestand wordt gecontroleerd aan de hand van de controlesom. De vorige versie (Piper {old}) wordt pas verwijderd als de update is voltooid; je stemmen blijven behouden.</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>Het programma is bijgewerkt (Piper {version}) en gecontroleerd. Je stemmen blijven behouden.</value></data>
+</root>

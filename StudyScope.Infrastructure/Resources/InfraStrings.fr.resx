@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>Le service d’IA personnalisé</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider} n’a pas répondu à temps (délai d’attente dépassé). Vérifiez la connexion Internet et réessayez.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider} n’a pas répondu à temps (délai d’attente dépassé après {seconds} s). Réessayez ou activez moins de documents.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Aucun fournisseur d’IA valide n’est configuré.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider} a renvoyé une réponse inattendue. Vérifiez le modèle et l’adresse du serveur dans les paramètres.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Aucune clé API n’est enregistrée pour Google Gemini. Saisissez-en une dans les paramètres.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (cloud, fichier audio)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Saisissez une clé API Gemini dans ⚙️ Paramètres › Synthèse vocale (disponible gratuitement dans Google AI Studio). L’IA du chat du profil peut rester telle quelle.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>clé des paramètres d’IA du profil (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>clé distincte pour la synthèse vocale</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>aucune clé</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Prêt – clé des paramètres d’IA du profil (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Prêt – clé distincte pour la synthèse vocale.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Aucune clé API pour Gemini TTS.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Aucune clé API pour Gemini TTS. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>multilingue</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider} n’a pas répondu à temps (délai d’attente dépassé après {seconds} s). Vérifiez la connexion Internet et réessayez.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Connexion à Gemini TTS réussie – le modèle « {model} » est disponible ({source}). Le test n’a entraîné aucun coût.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>Le script est vide – il n’y a rien à lire.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider} a renvoyé de l’audio dans un format inattendu. Réessayez.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider} a renvoyé de l’audio dans un format inattendu ({mime}). Réessayez.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider} n’a pas répondu à temps (délai d’attente dépassé après {minutes, plural, one {# minute} many {# de minutes} other {# minutes}}). Réessayez ; pour les segments très longs, raccourcissez le texte.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider} a renvoyé une réponse inattendue. Réessayez.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider} n’a renvoyé aucune donnée audio. Le texte a peut-être été bloqué par le filtre de contenu, ou le modèle ne génère pas de parole. Réessayez, reformulez le segment ou vérifiez le nom du modèle dans ⚙️ Paramètres › Synthèse vocale.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>La clé API Gemini a été refusée (non valide ou expirée). Vérifiez la clé dans ⚙️ Paramètres › Synthèse vocale ou dans les paramètres d’IA – vous pouvez obtenir gratuitement une nouvelle clé dans Google AI Studio.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>La clé API Gemini n’a pas accès à la synthèse vocale (HTTP {status}). Vérifiez dans Google AI Studio que la clé est active et que l’API Gemini est activée pour le projet.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>Le modèle « {model} » est introuvable chez Gemini. Vérifiez le nom du modèle dans ⚙️ Paramètres › Synthèse vocale (par défaut : {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Le quota de Gemini TTS est épuisé ou trop de requêtes ont été envoyées (HTTP 429). Le niveau gratuit impose des limites par minute et par jour : patientez un peu (ou jusqu’à demain) et réessayez, ou activez la facturation dans Google AI Studio.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>Gemini TTS n’est pas disponible dans votre région pour cette clé (HTTP 400). Vérifiez la disponibilité dans Google AI Studio.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Gemini a refusé la requête (HTTP 400). Le modèle « {model} » ne génère peut-être pas de parole – vérifiez le nom du modèle dans ⚙️ Paramètres › Synthèse vocale (par défaut : {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTS est actuellement surchargé ou en panne (HTTP {status}). Réessayez dans quelques minutes.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>Le chemin saisi, « {path} », ne fonctionne pas – c’est le ffmpeg trouvé automatiquement qui est utilisé.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>ffmpeg {version} trouvé : {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>Il manque à ce ffmpeg {codecs}. Installez une version complète – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>ffmpeg est introuvable dans « {path} » ou ne démarre pas – et il est introuvable ailleurs sur cet ordinateur.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>ffmpeg est introuvable sur cet ordinateur (PATH, dossier WinGet).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>ffmpeg est introuvable sur cet ordinateur (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>Impossible de démarrer ffmpeg : {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpeg s’est arrêté avec une erreur (code {code}). Aucun fichier partiel n’a été enregistré. Vérifiez l’espace disque disponible et les droits d’écriture dans le dossier de destination ; le message technique figure dans les détails.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>Il manque à ce ffmpeg l’encodeur MP3 (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Ce ffmpeg ne peut pas écrire de MP4 en H.264 et AAC.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>Sous Linux, l’exportation MP4 nécessite la bibliothèque fontconfig : « sudo apt install libfontconfig1 », puis redémarrez StudyScope.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Réinstallez StudyScope (le fichier libSkiaSharp est manquant ou endommagé).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>Impossible de charger la bibliothèque graphique des images de diapositives (SkiaSharp) : {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharp est désactivé (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Prêt – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>La vidéo ne contient aucune diapositive.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Dessin des images de diapositives ({done} sur {total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Encodage de la vidéo…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Encodage de la vidéo ({percent} %)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Terminé.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Sans son : le fichier audio Gemini est obsolète (narration ou diapositives modifiées). Les diapositives défilent à un rythme fixe, selon la durée de narration estimée ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Sans son : il n’y a pas de fichier audio Gemini (la voix système ne peut pas être enregistrée). Les diapositives défilent à un rythme fixe, selon la durée de narration estimée ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Le fichier audio actuel de la diapositive {number} est manquant. Générez à nouveau le fichier audio.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>La vidéo ne contient aucune narration – il n’y a rien à assembler.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Format audio non pris en charge : « {mime} ».</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>Le fichier WAV est compressé (format {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>Les données WAV ne contiennent aucun bloc audio.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Profondeur de bits non prise en charge ({bits} bits).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>Les parties audio ont des formats différents ({rate} Hz, canaux : {channels} contre {otherRate} Hz, canaux : {otherChannels}).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>La clé API de Tavily est manquante. Saisissez-la dans Paramètres › Recherche web.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>L’adresse de l’instance SearXNG n’est pas valide. Seules les adresses http et https sont autorisées, p. ex. http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>L’instance SearXNG refuse les requêtes au format JSON (HTTP 403). Le format JSON doit être activé dans l’instance (search › formats: json dans settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>L’instance SearXNG n’a pas renvoyé de JSON. Vérifiez l’adresse et que le format JSON est activé dans l’instance.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Prêt – la clé se trouve dans le trousseau de clés verrouillé et sera déverrouillée lors de la génération.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Voix hors connexion (Piper, local, fichier audio)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Prêt – voix {voice}, hors connexion et gratuite</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Non disponible sur ce système.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>La voix hors connexion est disponible pour Windows et Linux (64 bits, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Ce système Linux est trop ancien pour la voix hors connexion (glibc {found}, {required} ou ultérieure requise).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Elle fonctionne à partir d’Ubuntu 22.04, Debian 12 ou Fedora 35. En attendant, vous pouvez utiliser la voix système ou Gemini TTS.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Le programme de la voix hors connexion ne peut pas s’exécuter sur ce système Linux, car une bibliothèque système est trop ancienne ({requirement}). La voix hors connexion nécessite Ubuntu 22.04, Debian 12, Fedora 35 ou une version ultérieure.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Il manque une bibliothèque au programme de la voix hors connexion ({library}). S’il s’agit d’une bibliothèque système, installez-la avec votre gestionnaire de paquets ; sinon, retirez le programme dans ⚙️ Paramètres › Synthèse vocale et téléchargez-le à nouveau.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Le programme de la voix hors connexion n’est pas autorisé à s’exécuter. Votre dossier personnel se trouve-t-il sur un lecteur monté avec « noexec » ? Sinon, retirez le programme dans ⚙️ Paramètres › Synthèse vocale et téléchargez-le à nouveau.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Le programme de la voix hors connexion ne correspond pas à ce système. Il nécessite Linux (x64) avec glibc, p. ex. Ubuntu, Debian ou Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Le programme de la voix hors connexion a été arrêté par le système (signal {signal}), p. ex. par manque de mémoire. Fermez d’autres programmes et réessayez.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Le programme de la voix hors connexion n’a pas répondu lors du test et n’a pas été configuré. Réessayez.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Le runtime Microsoft Visual C++ est manquant.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Installez-le dans ⚙️ Paramètres › Synthèse vocale à l’aide du bouton menant au programme d’installation officiel de Microsoft, puis vérifiez à nouveau.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Pas encore configurée.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Téléchargez une seule fois le programme et la voix dans ⚙️ Paramètres › Synthèse vocale (gratuit ; fonctionne ensuite sans Internet).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Aucune voix hors connexion pour : {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Des voix hors connexion sont actuellement disponibles pour : {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>La voix pour {language} n’a pas encore été téléchargée.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>La voix hors connexion n’a pas pu créer le fichier audio (code d’erreur {code}). Vérifiez dans ⚙️ Paramètres › Synthèse vocale que le programme et la voix sont complets et téléchargez-les à nouveau si nécessaire.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Impossible de démarrer le programme de la voix hors connexion. Téléchargez-le à nouveau dans ⚙️ Paramètres › Synthèse vocale.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Le programme de la voix hors connexion nécessite le runtime Microsoft Visual C++. Installez-le dans ⚙️ Paramètres › Synthèse vocale et réessayez.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>La voix hors connexion n’a pas terminé en {minutes, plural, one {# minute} many {# de minutes} other {# minutes}} et a été arrêtée. Réessayez ; divisez les scripts très longs en parties plus petites.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>La voix hors connexion n’a renvoyé aucun audio pour le segment {number}. Réessayez.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>La voix hors connexion fonctionne : {voice}, essai de {seconds} s de parole.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Le téléchargement a échoué (HTTP {status}). Vérifiez votre connexion Internet et réessayez plus tard.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>Le serveur de téléchargement est injoignable. Vérifiez votre connexion Internet et réessayez.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Le fichier téléchargé « {file} » ne correspond pas à la somme de contrôle enregistrée et a été supprimé. Réessayez ; si le problème se reproduit, signalez-le.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Le paquet du programme de la voix hors connexion n’est pas valide et n’a pas été extrait.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Le programme de la voix hors connexion n’est pas encore disponible pour cette version de StudyScope.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Impossible d’enregistrer les fichiers de la voix hors connexion : {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Cette voix ne figure pas dans le catalogue de StudyScope.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>Mise à jour du programme disponible (env. {size} Mo).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>Cette version de StudyScope nécessite une version plus récente du programme. Mettez-le à jour une seule fois dans ⚙️ Paramètres › Synthèse vocale › Voix hors connexion – vos voix sont conservées.</value></data>
+</root>
