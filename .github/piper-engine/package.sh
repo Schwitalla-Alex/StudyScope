@@ -9,7 +9,7 @@
 #   upstream-dir         Checkout von piper1-gpl
 #   ausgabe-dir          hier entsteht piper/ mit dem fertigen Inhalt
 # Umgebung: PIPER_VERSION, PIPER_BASE_TAG, PIPER_COMMIT, PIPER_RELEASE, PIPER_FILE_VERSION, ESPEAK_COMMIT,
-#           OPENJTALK_COMMIT, ORT_VERSION, ESPEAK_LANGUAGES („de en“), GITHUB_REPOSITORY
+#           OPENJTALK_COMMIT, ORT_VERSION, ESPEAK_LANGUAGES („de en fr …“, Namen der espeak-Wörterbücher), GITHUB_REPOSITORY
 set -euo pipefail
 
 rid="$1"; install="$2"; ort="$3"; espeak_src="$4"; openjtalk_src="$5"; upstream="$6"; out="$7"
@@ -144,3 +144,5 @@ echo "Paketinhalt:"
 (cd "$pkg" && find . -maxdepth 1 | sort)
 ls "$pkg/licenses"
 du -sh "$pkg" "$data"
+echo "Wörterbücher (Bytes):"
+(cd "$data" && ls -l -- *_dict | awk '{print $5, $NF}')
