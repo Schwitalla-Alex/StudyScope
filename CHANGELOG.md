@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.9.0] – 2026-12-01
+
+StudyScope spricht jetzt 22 Sprachen: Zu den acht bisherigen kommen Schwedisch, Dänisch, Norwegisch, Finnisch, Tschechisch, Slowakisch, Ungarisch, Rumänisch, Griechisch, Bulgarisch, Kroatisch, Slowenisch, Ukrainisch und Russisch hinzu – in der Oberfläche, im Installationsprogramm, in den Exporten und für zwölf davon mit eigener Offline-Stimme.
+
+*English summary:* StudyScope is now available in **22 languages**: the interface, the installer and all exports are now also available in **Swedish, Danish, Norwegian (Bokmål), Finnish, Czech, Slovak, Hungarian, Romanian, Greek, Bulgarian, Croatian, Slovenian, Ukrainian and Russian**. StudyScope follows your system language, or you choose one under **☰ ➔ Settings ➔ 🎨 Appearance ➔ Language**. Like the languages added in 1.8.0, they are **machine-translated** (AI with a glossary per language and a visual check of every view at 100 % and 150 % zoom) and have not been reviewed by native speakers yet – please report mistakes via **☰ ➔ Help ➔ Report a translation error**. The **offline voice** (Piper) gets a voice for twelve of them: Swedish “NST”, Norwegian “Talesyntese”, Finnish “Harri”, Czech “Jirka”, Slovak “Lili”, Hungarian “Anna”, Romanian “Mihai”, Greek “Rapunzelina”, Bulgarian “Dimitar”, Slovenian “Artur”, Ukrainian “Tetiana” and Russian “Dmitri” (about 63 MB each, Ukrainian 77 MB; five of them CC BY 4.0 with attribution, see `THIRD-PARTY-NOTICES.md`). **No program update is needed** this time – the package from 1.8.0 already contains the language data. There is no voice with a suitable license for Danish and Croatian; use the system voice or Gemini TTS there. The chat search, the “Same as documents” result language, voice selection, spoken abbreviations and date sorting in data tables know the new languages as well.
+
 ### Neu
 - **14 weitere Sprachen der Oberfläche:** Schwedisch, Dänisch, Norwegisch (Bokmål), Finnisch, Tschechisch, Slowakisch, Ungarisch, Rumänisch, Griechisch, Bulgarisch, Kroatisch, Slowenisch, Ukrainisch und Russisch – wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache, auch im Installationsprogramm und in den Exporten. Wie in Welle 1 maschinell übersetzt (KI mit Glossar je Sprache, Sichtprüfung aller Ansichten bei 100 % und 150 %); Korrekturen über **☰ ➔ Hilfe ➔ Übersetzungsfehler melden**.
 - **Offline-Stimme für 12 der neuen Sprachen:** Schwedisch „NST“, Norwegisch „Talesyntese“, Finnisch „Harri“, Tschechisch „Jirka“, Slowakisch „Lili“, Ungarisch „Anna“, Rumänisch „Mihai“, Griechisch „Rapunzelina“, Bulgarisch „Dimitar“, Slowenisch „Artur“, Ukrainisch „Tetiana“ und Russisch „Dmitri“ (je ca. 63 MB, Ukrainisch 77 MB). Das Programmpaket der Offline-Stimme bleibt unverändert – kein Programm-Update nötig. Für Dänisch und Kroatisch gibt es keine Stimme mit passender Lizenz.
@@ -17,6 +23,10 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ### Behoben
 - **Englischer Stimmen-Hinweis:** „a Italian voice“ heißt jetzt „an Italian voice“.
+
+### Hinweis zum Update
+- Profile, Dokumente, Inhalte und Einstellungen bleiben erhalten; an gespeicherten Daten ändert sich nichts. Unter Windows einfach das neue Setup über die bestehende Installation ausführen, unter Linux das neue Paket wie gewohnt installieren. Die Offline-Stimme braucht kein Programm-Update.
+- **Zurück auf 1.8.0:** möglich, ohne Datenverlust. War eine der neuen Sprachen gewählt, erscheint 1.8.0 in der Systemsprache bzw. auf Englisch; die Einstellung bleibt gespeichert und gilt nach einem erneuten Update wieder. Eine neue Ergebnissprache kennt 1.8.0 nicht – die Auswahl unter „Sprache der KI-Ergebnisse“ erscheint dann leer, neue Ergebnisse entstehen in der Sprache der Oberfläche. Heruntergeladene Stimmen der neuen Sprachen bleiben im Ordner der Offline-Stimme liegen, 1.8.0 bietet sie nur nicht an.
 
 ## [1.8.0] – 2026-12-01
 
