@@ -20,6 +20,7 @@ public class AppMenuViewModel
     public const string Help = "help";
     public const string About = "about";
     public const string Support = "support";
+    public const string ReportTranslation = "report-translation";
     public const string Exit = "exit";
 
     /// <summary>Präfix für Einstellungen-Einträge; der Rest ist der Abschnitt im Einstellungsdialog.</summary>
@@ -68,6 +69,7 @@ public class AppMenuViewModel
         if (appearanceAvailable) settings.Add(new(SettingsAppearance, VmStrings.Menu_SettingsAppearance, "🎨"));
 
         var help = new List<MenuEntry> { new(About, VmStrings.Menu_About, "ℹ️") };
+        help.Add(new(ReportTranslation, VmStrings.Menu_ReportTranslation, "📝"));
         if (donationAvailable) help.Add(new(Support, VmStrings.Menu_Support, "🤝"));
 
         return

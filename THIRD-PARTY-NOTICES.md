@@ -41,8 +41,18 @@ Von Hugging Face [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voi
 |---|---|---|---|
 | `de_DE-thorsten-medium` | Deutsch | CC0 | Thorsten-Voice (Thorsten Müller), https://github.com/thorstenMueller/Thorsten-Voice |
 | `en_US-joe-medium` | English | CC0 | OHF-Voice voice-datasets, https://github.com/OHF-Voice/voice-datasets |
+| `fr_FR-siwis-medium` | Français | CC BY 4.0 | SIWIS French Speech Synthesis Database (University of Edinburgh), CC BY 4.0, https://datashare.is.ed.ac.uk/handle/10283/2353; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `es_ES-davefx-medium` | Español | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets |
+| `it_IT-paola-medium` | Italiano | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `pt_PT-tugao-medium` | Português | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `nl_NL-pim-medium` | Nederlands | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets |
+| `pl_PL-gosia-medium` | Polski | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
 
-Beide Stimmen sind vom Basismodell „rdh“ (CC0) feinjustiert. Aufgenommen werden nur Stimmen mit Lizenz ohne
-Einschränkung bzw. mit Namensnennung (CC0, gemeinfrei, CC-BY, MIT).
-Both voices are fine-tuned from the CC0 "rdh" base model. Only voices with unrestricted or attribution-only licenses are
-included.
+thorsten, joe, davefx und pim sind vom Basismodell „rdh“ (CC0) feinjustiert; siwis, paola, tugão und gosia vom
+Basismodell „hifi_tts_92“, das auf dem Datensatz Hi-Fi TTS (CC BY 4.0, Sprecherin Cori Samuel) beruht – diese Stimmen
+stehen deshalb hier mit CC BY 4.0 und Namensnennung, auch wenn der Datensatz der Stimme selbst CC0 ist. Aufgenommen
+werden nur Stimmen mit Lizenz ohne Einschränkung bzw. mit Namensnennung (CC0, gemeinfrei, CC-BY, MIT).
+thorsten, joe, davefx and pim are fine-tuned from the CC0 "rdh" base model; siwis, paola, tugão and gosia from the
+"hifi_tts_92" base model, which is based on the Hi-Fi TTS dataset (CC BY 4.0, reader Cori Samuel) – these voices are
+therefore listed with CC BY 4.0 and attribution, even where the voice's own dataset is CC0. Only voices with
+unrestricted or attribution-only licenses are included.

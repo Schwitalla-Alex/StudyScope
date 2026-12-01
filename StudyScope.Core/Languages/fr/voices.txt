@@ -1,0 +1,40 @@
+# Voix système préférées pour le français (une ligne par voix : nom = female|male).
+# Chaque nom est exactement un mot entier et ne correspond qu'à ce mot dans le nom de la voix, jamais à une partie :
+# « Paul » correspond à « Microsoft Paul », mais pas à « Paula ». La casse ne compte pas.
+# Ordre = priorité pour le choix automatique (après la langue et les voix hors ligne). Le genre aide à choisir la voix
+# selon le rôle (animatrice féminin, expert masculin) – la Web Speech API ne le fournit pas.
+# Les noms de toutes les langues servent ensemble à deviner le genre.
+# Windows (hors ligne)
+Hortense = female
+Julie = female
+Paul = male
+# Voix en ligne Microsoft (naturelles), fr-FR
+Denise = female
+Vivienne = female
+Eloise = female
+Henri = male
+Remy = male
+Brigitte = female
+Celeste = female
+Coralie = female
+Jacqueline = female
+Josephine = female
+Yvette = female
+Alain = male
+Jerome = male
+Maurice = male
+Yves = male
+# Autres voix connues (Microsoft fr-CA/fr-CH/fr-BE, macOS)
+Sylvie = female
+Ariane = female
+Charline = female
+Antoine = male
+Thierry = male
+Fabrice = male
+Gerard = male
+Amélie = female
+Audrey = female
+Aurélie = female
+# Mots du nom qui indiquent le genre
+femme = female
+homme = male

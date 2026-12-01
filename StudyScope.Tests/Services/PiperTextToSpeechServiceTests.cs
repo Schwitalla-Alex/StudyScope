@@ -336,7 +336,7 @@ public class PiperTextToSpeechServiceTests
     [TestCase(OfflineVoiceProblem.EngineMissing, "de", SpeechAvailabilityStatus.Unavailable, "Noch nicht eingerichtet")]
     [TestCase(OfflineVoiceProblem.EngineOutdated, "de", SpeechAvailabilityStatus.Unavailable, "Programm-Update verfügbar")]
     [TestCase(OfflineVoiceProblem.VoiceMissing, "en", SpeechAvailabilityStatus.Unavailable, "English")]
-    [TestCase(OfflineVoiceProblem.None, "fr", SpeechAvailabilityStatus.Unavailable, "Français")]
+    [TestCase(OfflineVoiceProblem.None, "tr", SpeechAvailabilityStatus.Unavailable, "Türkçe")]
     public async Task Availability_PerState(OfflineVoiceProblem problem, string language, SpeechAvailabilityStatus status, string text)
     {
         var (service, _, voices) = Create();

@@ -435,7 +435,13 @@ public class OfflineVoiceViewModelTests
         Assert.That(vm.Voices.Select(v => (v.Key, v.LanguageName, v.GenderText, v.License)), Is.EqualTo(new[]
         {
             ("de_DE-thorsten-medium", "Deutsch", "männlich", "CC0"),
-            ("en_US-joe-medium", "English", "männlich", "CC0")
+            ("en_US-joe-medium", "English", "männlich", "CC0"),
+            ("es_ES-davefx-medium", "Español", "männlich", "CC0"),
+            ("fr_FR-siwis-medium", "Français", "weiblich", "CC-BY-4.0"),
+            ("it_IT-paola-medium", "Italiano", "weiblich", "CC-BY-4.0"),
+            ("nl_NL-pim-medium", "Nederlands", "männlich", "CC0"),
+            ("pl_PL-gosia-medium", "Polski", "weiblich", "CC-BY-4.0"),
+            ("pt_PT-tugao-medium", "Português", "männlich", "CC-BY-4.0")
         }));
         Assert.That(vm.Voices.All(v => v.SizeText.StartsWith("ca. 63")), Is.True);
     }

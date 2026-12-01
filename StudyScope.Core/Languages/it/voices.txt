@@ -1,0 +1,32 @@
+# Preferred system voices for Italian (one line each: name = female|male). Format: see de/voices.txt.
+# Each name is exactly one whole word and only matches that word in the voice name. Case does not matter.
+# Order = priority for the automatic choice (after language and offline voices).
+# Names of all languages are used together to guess the gender.
+# Windows (offline)
+Elsa = female
+Cosimo = male
+# Microsoft online voices (natural, it-IT)
+Isabella = female
+Giuseppe = male
+Benigno = male
+Calimero = male
+Cataldo = male
+Fabiola = female
+Fiamma = female
+Gianni = male
+Imelda = female
+Irma = female
+Lisandro = male
+Palmira = female
+Pierina = female
+Rinaldo = male
+# Other known voices (macOS)
+Alice = female
+Federica = female
+Paola = female
+Luca = male
+# Words in the name that state the gender
+femminile = female
+donna = female
+maschile = male
+uomo = male

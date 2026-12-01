@@ -1,0 +1,114 @@
+# Stop words for the keyword search in the chat (one word per line, lowercase; lines starting with # are comments).
+# The lists of all languages apply together, because documents and questions can be mixed.
+# Words with at most two letters are filtered by the search anyway.
+# Dutch words that are content words in other languages are left out (e.g. "van", "door", "want", "haar", "meer").
+# Question words
+wie
+wat
+waar
+wanneer
+waarom
+welke
+welk
+hoeveel
+# Articles, conjunctions, prepositions
+het
+een
+die
+dat
+deze
+dit
+daar
+hier
+voor
+naar
+bij
+uit
+over
+onder
+tegen
+tussen
+zonder
+tijdens
+tot
+omdat
+maar
+dus
+ook
+niet
+geen
+wel
+als
+dan
+toen
+terwijl
+zoals
+noch
+nog
+# Pronouns
+jij
+jou
+jouw
+hij
+zij
+wij
+ons
+onze
+hun
+mijn
+mij
+zich
+zelf
+jullie
+# Auxiliary and modal verbs
+ben
+zijn
+waren
+wordt
+worden
+werd
+werden
+heeft
+hebben
+hadden
+kan
+kunnen
+moet
+moeten
+mogen
+zal
+zullen
+zou
+zouden
+wil
+willen
+# Frequent adverbs and quantifiers
+zeer
+veel
+meest
+alle
+alles
+iets
+niets
+altijd
+nooit
+vaak
+soms
+daarom
+# Instructions and references to the materials
+alsjeblieft
+graag
+uitleggen
+verklaar
+verklaren
+beschrijf
+beschrijven
+noem
+noemen
+geef
+geven
+samenhang
+verband
+documenten
+tekst
+teksten

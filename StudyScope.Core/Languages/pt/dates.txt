@@ -1,0 +1,8 @@
+# Date words for recognising dates in data tables (sorting, Excel export), lower case. Format: see de/dates.txt.
+# European Portuguese (pt-PT): "a.C." / "d.C.", "cerca de 1800", "século", "14 de julho de 1789".
+before = a. c. | antes de cristo | a. e. c.
+after = d. c. | depois de cristo
+prefix = cerca de | por volta de | aprox. | aproximadamente | desde | até | antes de | depois de | após | em | ano de | ano | início de | início | meados de | meados | finais de | finais | fim de | fim | primavera de | primavera | verão de | verão | outono de | outono | inverno de | inverno
+century = século | séc.
+range = até
+filler = de

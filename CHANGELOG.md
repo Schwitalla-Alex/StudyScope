@@ -8,7 +8,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 ## [Unveröffentlicht]
 
 ### Neu
-- **Sechs neue Sprachen der Oberfläche:** Französisch, Spanisch, Italienisch, Portugiesisch (Portugal), Niederländisch und Polnisch – wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache, auch im Installationsprogramm und in den Exporten. Die Texte sind maschinell übersetzt (KI mit Glossar je Sprache); Korrekturen sind willkommen.
+- **Sechs neue Sprachen der Oberfläche:** Französisch, Spanisch, Italienisch, Portugiesisch (Portugal), Niederländisch und Polnisch – wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache, auch im Installationsprogramm und in den Exporten. Die Texte sind maschinell übersetzt (KI mit Glossar je Sprache); Korrekturen sind willkommen – am einfachsten über **☰ ➔ Hilfe ➔ Übersetzungsfehler melden** (öffnet ein GitHub-Issue mit vorausgefüllter Sprache).
+- **Offline-Stimme für die neuen Sprachen:** Französisch „Siwis“, Spanisch „Davefx“, Italienisch „Paola“, Portugiesisch „Tugão“, Niederländisch „Pim“ und Polnisch „Gosia“ (je ca. 63 MB, einmalig unter **☰ ➔ Einstellungen ➔ 🔊 Sprachausgabe ➔ Offline-Stimme**). Dafür braucht es ein neues Programmpaket der Offline-Stimme mit den Sprachdaten – wer sie schon eingerichtet hat, sieht **„Programm-Update verfügbar“**; die vorhandenen Stimmen bleiben erhalten.
+- **Sprachdaten je Sprache:** Füllwörter für die Suche im Chat und für „Wie die Dokumente“, bekannte Systemstimmen (Wahl passend zur Rolle), Abkürzungen für die Sprachausgabe und Zeitangaben für das Sortieren in Datentabellen („vers 1800“, „siglo“, „p.n.e.“).
 
 ### Verbessert
 - **Datentabellen sortieren mehr Datumsangaben richtig:** Monatsnamen weiterer Sprachen (z. B. „14 juillet 1789“, „14 lipca 1789“) und englische Angaben wie „19th century“ oder „c. 1800“ werden als Datum erkannt; französisch formatierte Zahlen mit schmalem Leerzeichen („1 234,5“) als Zahl.

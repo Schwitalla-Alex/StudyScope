@@ -45,7 +45,7 @@ Für reguläre Anwender ist keine Installation von .NET oder Programmier-Tools e
 
 Voraussetzung ist die Microsoft Edge WebView2-Runtime (unter Windows 11 vorinstalliert). Fehlt sie, weist das Setup darauf hin.
 
-Setup und `install.sh` erscheinen in der Sprache Ihres Systems: Deutsch auf deutschsprachigen Systemen, sonst Englisch.
+Das Setup erscheint in der Sprache Ihres Systems, wenn StudyScope sie anbietet (siehe [Sprache](#-sprache)), sonst auf Englisch; `install.sh` auf Deutsch oder Englisch.
 
 > **Hinweis zur SmartScreen-Warnung:** Die `setup.exe` ist (noch) nicht digital signiert. Windows zeigt deshalb beim ersten Start „Der Computer wurde durch Windows geschützt“ an. Klicken Sie auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Wer sichergehen will, prüft vorher die SHA-256-Prüfsumme (siehe [Download prüfen](#download-prüfen-sha-256)).
 
@@ -105,9 +105,11 @@ StudyScope sucht ffmpeg automatisch (PATH, unter Windows auch im WinGet-Ordner).
 
 ## 🌐 Sprache
 
-StudyScope gibt es auf Deutsch und Englisch. Unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** wählen Sie „Wie System“ (Standard), „Deutsch“ oder „English“; die Oberfläche wechselt beim Speichern sofort. Bei „Wie System“ erscheint StudyScope auf deutschsprachigen Systemen auf Deutsch, sonst auf Englisch. Das Installationsprogramm richtet sich immer nach der Systemsprache.
+StudyScope gibt es auf Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch (Portugal), Niederländisch und Polnisch. Unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** wählen Sie „Wie System“ (Standard) oder eine Sprache; die Oberfläche wechselt beim Speichern sofort. Bei „Wie System“ folgt StudyScope der Systemsprache, sonst erscheint es auf Englisch. Das Installationsprogramm richtet sich immer nach der Systemsprache.
 
-**Sprache der KI-Ergebnisse:** Unabhängig von der Oberfläche legen Sie unter **☰ ➔ Einstellungen ➔ 🤖 KI-Modell ➔ Sprache der KI-Ergebnisse** je Profil fest, in welcher Sprache die KI schreibt: „Wie Oberfläche“ (Standard), „Wie die Dokumente“ (erkennt zurzeit Deutsch und Englisch, sonst gilt die Oberfläche) oder fest „Deutsch“ bzw. „English“. Neue Ergebnisse entstehen in dieser Sprache, vorhandene behalten ihre – auch wenn Sie sie ergänzen. Exporte erscheinen in der Sprache des jeweiligen Ergebnisses; weicht sie von der Oberfläche ab, zeigen Listen und Kopfzeilen ein Kennzeichen wie „EN“. Audio-Beiträge und Videos werden in ihrer Sprache vorgelesen; die Systemstimme braucht dafür eine installierte Stimme der Sprache (StudyScope zeigt an, wenn sie fehlt), eine selbst gewählte Stimme gilt je Sprache.
+> **Maschinell übersetzt:** Original ist Deutsch, Englisch ist von Hand geprüft. Alle anderen Sprachen sind mit KI übersetzt (mit Glossar je Sprache und Sichtprüfung jeder Ansicht), aber nicht von Muttersprachlern durchgesehen. Fehler oder holprige Stellen melden Sie am einfachsten unter **☰ ➔ Hilfe ➔ Übersetzungsfehler melden** – das öffnet ein [GitHub-Issue](https://github.com/Schwitalla-Alex/StudyScope/issues/new?template=translation.yml) mit vorausgefüllter Sprache. Korrekturen sind sehr willkommen.
+
+**Sprache der KI-Ergebnisse:** Unabhängig von der Oberfläche legen Sie unter **☰ ➔ Einstellungen ➔ 🤖 KI-Modell ➔ Sprache der KI-Ergebnisse** je Profil fest, in welcher Sprache die KI schreibt: „Wie Oberfläche“ (Standard), „Wie die Dokumente“ (erkennt die Sprachen der Oberfläche an typischen Füllwörtern; ist das unsicher, gilt die Oberfläche) oder fest eine Sprache der Oberfläche. Neue Ergebnisse entstehen in dieser Sprache, vorhandene behalten ihre – auch wenn Sie sie ergänzen. Exporte erscheinen in der Sprache des jeweiligen Ergebnisses; weicht sie von der Oberfläche ab, zeigen Listen und Kopfzeilen ein Kennzeichen wie „EN“. Audio-Beiträge und Videos werden in ihrer Sprache vorgelesen; die Systemstimme braucht dafür eine installierte Stimme der Sprache (StudyScope zeigt an, wenn sie fehlt), eine selbst gewählte Stimme gilt je Sprache.
 
 ## 🔎 Websuche (optional)
 
@@ -124,7 +126,7 @@ Im Chat kann StudyScope zusätzlich im Internet suchen – nur wenn Sie es je Pr
 Audiodateien für Audio-Beiträge und Videos lassen sich auch **ohne Cloud und kostenlos** auf dem eigenen Computer erzeugen – mit der Offline-Stimme [Piper](https://github.com/OHF-Voice/piper1-gpl). Programm und Stimmen sind nicht im Installationsprogramm enthalten, sondern werden einmalig unter **☰ ➔ Einstellungen ➔ 🔊 Sprachausgabe ➔ Offline-Stimme** heruntergeladen (Programm ca. 6 MB unter Windows bzw. 9 MB unter Linux, je Stimme ca. 63 MB). Danach wählen Sie im Reiter „Audio“ bzw. „Video“ **„Offline-Stimme“**.
 
 - **Datenschutz:** Der Skripttext verlässt das Gerät nicht. Beim Herunterladen werden nur die Dateien abgerufen (GitHub-Release von StudyScope bzw. Hugging Face); jede Datei wird anhand ihrer SHA-256-Prüfsumme kontrolliert.
-- **Stimmen:** Deutsch „Thorsten“, Englisch „Joe“ (beide CC0). Vorgelesen wird in der Sprache des Beitrags; beim Podcast sprechen beide Rollen mit derselben Stimme.
+- **Stimmen:** je Sprache eine – Deutsch „Thorsten“, Englisch „Joe“, Spanisch „Davefx“, Niederländisch „Pim“ (CC0) sowie Französisch „Siwis“, Italienisch „Paola“, Portugiesisch „Tugão“, Polnisch „Gosia“ (CC BY 4.0, Namensnennung in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). Vorgelesen wird in der Sprache des Beitrags; beim Podcast sprechen beide Rollen mit derselben Stimme.
 - **Windows:** Das Programm braucht die Microsoft-Visual-C++-Laufzeit (x64). Fehlt sie, zeigt StudyScope einen Knopf zum offiziellen Installer von Microsoft.
 - **Linux (x64):** Ubuntu 22.04, Debian 12, Fedora 35 oder neuer (glibc 2.34); auf älteren Systemen nennt StudyScope den Grund und lädt nichts herunter. Programm ca. 9 MB. Abgespielt wird über GStreamer, das WebKitGTK unter Ubuntu/Debian schon mitbringt.
 - **Speicherort:** Windows `%LOCALAPPDATA%\StudyScope\Piper` (nicht im servergespeicherten Profil), Linux `~/.local/share/StudyScope-data/Piper`. „Entfernen“ in den Einstellungen löscht Programm bzw. Stimme; die Deinstallation entfernt den Ordner nur zusammen mit „Profile und Einstellungen mitlöschen“.

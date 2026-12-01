@@ -22,6 +22,22 @@ public static class AppInfo
     /// </summary>
     public const string DonationUrl = "https://www.paypal.com/ncp/payment/JS8K7QTNVQGN8";
 
+    /// <summary>
+    /// Adresse für „Übersetzungsfehler melden“ (Hilfe-Menü): neues GitHub-Issue mit der Vorlage
+    /// <c>.github/ISSUE_TEMPLATE/translation.yml</c>, vorausgefüllt nur mit Sprachcode der Oberfläche und App-Version –
+    /// nie mit Profil-, Datei- oder Benutzerdaten.
+    /// </summary>
+    public static string TranslationIssueUrl(string? languageCode)
+    {
+        // Nur Buchstaben, Ziffern und Bindestrich (Kulturname wie „pt-PT“) – alles andere fällt weg.
+        var code = new string((languageCode ?? "").Where(c => char.IsAsciiLetterOrDigit(c) || c == '-').Take(16).ToArray());
+        if (code.Length == 0) code = "unknown";
+        return RepositoryUrl + "/issues/new?template=translation.yml&labels=translation"
+            + "&title=" + Uri.EscapeDataString("[" + code + "] ")
+            + "&language=" + Uri.EscapeDataString(code)
+            + "&version=" + Uri.EscapeDataString(Version);
+    }
+
     /// <summary>Ist die Spenden-Adresse verwendbar? Nur https (strenger als andere Links).</summary>
     public static bool IsValidDonationUrl(string? url) => ExternalUrl.TryParse(url, out _, httpsOnly: true);
 
