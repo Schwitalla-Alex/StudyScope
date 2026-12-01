@@ -119,7 +119,8 @@ public class PiperIntegrationTests
     /// <summary>
     /// Sprachen der Wellen 1 und 2 (Punkt 11): Jede Stimme spricht über den echten Dienst einen Satz mit 11–18 Wörtern.
     /// Fehlt das espeak-Wörterbuch im Programmpaket, liefert piper_exe still fast nichts (Paket .2: 0,1–0,4 s statt
-    /// 4,7–6,4 s mit Paket .3, gemessen 01.12.2026) – daher die Untergrenze 270 Wörter/Min., Obergrenze 75 Wörter/Min. (Sprachen mit langen Wörtern: cs 13 Wörter in 9,0 s ≈ 87 Wörter/Min. bei normalen 3,9 Silben/s) Die WAV-Dateien bleiben unter
+    /// 4,7–6,4 s mit Paket .3, gemessen 01.12.2026) – daher die Obergrenze 270 Wörter/Min.; die Untergrenze ist 90 Wörter/Min., für Tschechisch 75 (<see cref="MinWordsPerMinute"/>).
+    /// Die WAV-Dateien bleiben unter
     /// STUDYSCOPE_PIPER_SAMPLES_DIR zum Anhören, falls gesetzt.
     /// </summary>
     [TestCase("fr", "La photosynthèse transforme l’énergie lumineuse en énergie chimique dans les chloroplastes des plantes vertes.")]
@@ -159,7 +160,7 @@ public class PiperIntegrationTests
         var audio = WavAudio.Decode(await File.ReadAllBytesAsync(target));
         var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
         Assert.That(audio.SampleRate, Is.EqualTo(22050));
-        Assert.That(result.DurationSeconds, Is.InRange(words * 60.0 / 270, words * 60.0 / 75), $"{language}: {result.DurationSeconds} s");
+        Assert.That(result.DurationSeconds, Is.InRange(words * 60.0 / 270, words * 60.0 / MinWordsPerMinute(language)), $"{language}: {result.DurationSeconds} s");
         TestContext.Out.WriteLine($"{language}: {result.DurationSeconds} s für {words} Wörter ({PiperCatalog.VoicesFor(language)[0].Voice.Key})");
         if (Environment.GetEnvironmentVariable("STUDYSCOPE_PIPER_SAMPLES_DIR") is { Length: > 0 } samples)
         {
@@ -167,6 +168,12 @@ public class PiperIntegrationTests
             File.Copy(target, Path.Combine(samples, language + ".wav"), overwrite: true);
         }
     }
+
+    /// <summary>
+    /// Untergrenze des Sprechtempos: 90 Wörter/Min.; Tschechisch 75, weil die Sätze lange Wörter haben (Jirka: 13 Wörter in
+    /// 9,0 s ≈ 87 Wörter/Min. bei normalen 3,9 Silben/s, gemessen 01.12.2026).
+    /// </summary>
+    private static double MinWordsPerMinute(string language) => language == "cs" ? 75 : 90;
 
     private static void RequireVoice(PiperVoiceManager manager, string language)
     {
