@@ -86,7 +86,7 @@
   <data name="Piper_EngineMissing" xml:space="preserve"><value>尚未设置。</value></data>
   <data name="Piper_SetupHint" xml:space="preserve"><value>请在“⚙️ 设置 › 文本转语音”中一次性下载程序和语音（免费，之后无需联网即可使用）。</value></data>
   <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>没有适用于{language}的离线语音。</value></data>
-  <data name="Piper_LanguageHint" xml:space="preserve"><value>目前提供离线语音的语言：{languages}。</value></data>
+  <data name="Piper_LanguageAlternative" xml:space="preserve"><value>请使用系统语音（如果已安装 {language} 语音）或 Gemini TTS。</value></data>
   <data name="Piper_VoiceMissing" xml:space="preserve"><value>尚未下载{language}的语音。</value></data>
   <data name="Piper_Failed" xml:space="preserve"><value>离线语音无法生成音频文件（错误代码 {code}）。请在“⚙️ 设置 › 文本转语音”中检查程序和语音是否完整，如有需要请重新下载。</value></data>
   <data name="Piper_StartFailed" xml:space="preserve"><value>无法启动离线语音程序。请在“⚙️ 设置 › 文本转语音”中重新下载。</value></data>

@@ -86,7 +86,7 @@
   <data name="Piper_EngineMissing" xml:space="preserve"><value>まだセットアップされていません。</value></data>
   <data name="Piper_SetupHint" xml:space="preserve"><value>⚙️ [設定] › [音声読み上げ] でプログラムと音声を一度だけダウンロードしてください (無料、その後はインターネットなしで使用できます)。</value></data>
   <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>{language}のオフライン音声はありません。</value></data>
-  <data name="Piper_LanguageHint" xml:space="preserve"><value>オフライン音声は現在、次の言語で利用できます: {languages}。</value></data>
+  <data name="Piper_LanguageAlternative" xml:space="preserve"><value>システム音声 ({language}の音声がインストールされている場合) または Gemini TTSを使用してください。</value></data>
   <data name="Piper_VoiceMissing" xml:space="preserve"><value>{language}の音声はまだダウンロードされていません。</value></data>
   <data name="Piper_Failed" xml:space="preserve"><value>オフライン音声でオーディオ ファイルを作成できませんでした (エラー コード {code})。⚙️ [設定] › [音声読み上げ] で、プログラムと音声がそろっているかを確認し、必要に応じてもう一度ダウンロードしてください。</value></data>
   <data name="Piper_StartFailed" xml:space="preserve"><value>オフライン音声のプログラムを起動できませんでした。⚙️ [設定] › [音声読み上げ] でもう一度ダウンロードしてください。</value></data>
