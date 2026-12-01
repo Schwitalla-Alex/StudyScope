@@ -1,0 +1,44 @@
+name: Übersetzung verbessern / Improve a translation
+description: Fehler oder holprige Stelle in einer übersetzten Oberfläche melden / Report a mistake or awkward wording in a translated interface
+title: "[?] "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke! Die Sprachen außer Deutsch und Englisch sind maschinell übersetzt – Korrekturen sind sehr willkommen.
+        Thank you! All languages except German and English are machine-translated – corrections are very welcome.
+        Bitte keine persönlichen Daten, Dokumente oder API-Schlüssel einfügen. / Please do not paste personal data, documents or API keys.
+  - type: input
+    id: language
+    attributes:
+      label: Sprache / Language
+      description: Sprachcode der Oberfläche, z. B. fr, es, it, pt, nl, pl / UI language code
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: StudyScope-Version / version
+      description: Steht unter ☰ › Hilfe › Über StudyScope / See ☰ › Help › About StudyScope
+  - type: input
+    id: where
+    attributes:
+      label: Wo? / Where?
+      description: Reiter, Dialog oder Export, z. B. „Einstellungen › Sprachausgabe“ / Tab, dialog or export
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Aktueller Text / Current text
+      description: Genau so, wie er angezeigt wird (ein Bildschirmfoto hilft) / Exactly as shown (a screenshot helps)
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Vorschlag / Suggestion
+      description: Besserer Text und kurz, warum / Better wording and briefly why
+    validations:
+      required: true

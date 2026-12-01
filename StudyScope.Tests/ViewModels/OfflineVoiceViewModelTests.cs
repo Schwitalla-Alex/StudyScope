@@ -288,7 +288,7 @@ public class OfflineVoiceViewModelTests
         var availability = vm.AvailabilityOf(SpeechProviderType.Piper);
         Assert.That(availability.Status, Is.EqualTo(SpeechAvailabilityStatus.Unavailable));
         Assert.That(availability.NeedsUpdate, Is.True);
-        Assert.That(availability.Message, Does.StartWith("Programm-Update verfügbar (ca. 5,8 MB)"));
+        Assert.That(availability.Message, Does.StartWith("Programm-Update verfügbar (ca. 11 MB)"));
         Assert.That(availability.Hint, Does.Contain("Einstellungen › Sprachausgabe › Offline-Stimme").And.Contain("Stimmen bleiben erhalten"));
         Assert.That(vm.CanGenerateAudio, Is.False);
         Assert.That(vm.GenerateAudioDisabledReason, Does.Contain("Programm-Update verfügbar").And.Contain("Aktualisieren Sie"));
@@ -435,7 +435,13 @@ public class OfflineVoiceViewModelTests
         Assert.That(vm.Voices.Select(v => (v.Key, v.LanguageName, v.GenderText, v.License)), Is.EqualTo(new[]
         {
             ("de_DE-thorsten-medium", "Deutsch", "männlich", "CC0"),
-            ("en_US-joe-medium", "English", "männlich", "CC0")
+            ("en_US-joe-medium", "English", "männlich", "CC0"),
+            ("es_ES-davefx-medium", "Español", "männlich", "CC0"),
+            ("fr_FR-siwis-medium", "Français", "weiblich", "CC-BY-4.0"),
+            ("it_IT-paola-medium", "Italiano", "weiblich", "CC-BY-4.0"),
+            ("nl_NL-pim-medium", "Nederlands", "männlich", "CC0"),
+            ("pl_PL-gosia-medium", "Polski", "weiblich", "CC-BY-4.0"),
+            ("pt_PT-tugao-medium", "Português", "männlich", "CC-BY-4.0")
         }));
         Assert.That(vm.Voices.All(v => v.SizeText.StartsWith("ca. 63")), Is.True);
     }

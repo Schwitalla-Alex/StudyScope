@@ -1,8 +1,11 @@
 @using Microsoft.JSInterop
+@using StudyScope.Core.Common
+@using StudyScope.Core.Interfaces
 @using StudyScope.UI.Services
 @using StudyScope.ViewModels.Menu
 @inject DocumentListViewModel DocVm
 @inject AppMenuViewModel MenuVm
+@inject IExternalLinkOpener LinkOpener
 @inject IJSRuntime JS
 
 @* Hamburger-Menü oben links (ersetzt die frühere Menüleiste). Einträge: AppMenuViewModel.BuildItems. *@
@@ -51,6 +54,10 @@
                 break;
             case AppMenuViewModel.About:
                 await OnShowAbout.InvokeAsync();
+                break;
+            case AppMenuViewModel.ReportTranslation:
+                // Nur Sprachcode und Version gehen in die Adresse (AppInfo.TranslationIssueUrl)
+                LinkOpener.OpenUrl(AppInfo.TranslationIssueUrl(System.Globalization.CultureInfo.CurrentUICulture.Name));
                 break;
             case AppMenuViewModel.Support:
                 showSupport = true;

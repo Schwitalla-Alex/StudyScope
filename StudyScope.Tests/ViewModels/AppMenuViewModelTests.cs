@@ -25,7 +25,7 @@ public class AppMenuViewModelTests
             AppMenuViewModel.SettingsAi, AppMenuViewModel.SettingsSpeech, AppMenuViewModel.SettingsExport,
             AppMenuViewModel.SettingsWebSearch, AppMenuViewModel.SettingsAppearance
         }));
-        Assert.That(items[3].Children!.Select(c => c.Id), Is.EqualTo(new[] { AppMenuViewModel.About, AppMenuViewModel.Support }));
+        Assert.That(items[3].Children!.Select(c => c.Id), Is.EqualTo(new[] { AppMenuViewModel.About, AppMenuViewModel.ReportTranslation, AppMenuViewModel.Support }));
         Assert.That(items[4].IsDanger, Is.True);
     }
 
@@ -48,6 +48,42 @@ public class AppMenuViewModelTests
     [TestCase("   ")]
     public void DonationUrl_MustBeHttps(string url) =>
         Assert.That(AppInfo.IsValidDonationUrl(url), Is.False);
+
+    [Test]
+    public void HelpMenu_OffersTranslationReport()
+    {
+        var items = AppMenuViewModel.BuildItems(donationAvailable: false, appearanceAvailable: false);
+        Assert.That(AllIds(items), Does.Contain(AppMenuViewModel.ReportTranslation));
+    }
+
+    [TestCase("fr-FR", "fr-FR")]
+    [TestCase("pt", "pt")]
+    [TestCase("", "unknown")]
+    [TestCase("fr&x=1 /?", "frx1")]
+    public void TranslationIssueUrl_CarriesOnlyLanguageAndVersion(string culture, string expected)
+    {
+        var url = AppInfo.TranslationIssueUrl(culture);
+        Assert.Multiple(() =>
+        {
+            Assert.That(url, Does.StartWith(AppInfo.RepositoryUrl + "/issues/new?template=translation.yml"));
+            Assert.That(url, Does.Contain("&language=" + expected));
+            Assert.That(url, Does.Contain("&version=" + Uri.EscapeDataString(AppInfo.Version)));
+            Assert.That(ExternalUrl.TryParse(url, out _, httpsOnly: true), Is.True);
+            var query = new Uri(url).Query.TrimStart('?').Split('&').Select(p => p.Split('=')[0]);
+            Assert.That(query, Is.EquivalentTo(new[] { "template", "labels", "title", "language", "version" }));
+        });
+    }
+
+    [Test]
+    public void TranslationIssueTemplate_HasTheFieldsTheUrlFills()
+    {
+        var root = TestContext.CurrentContext.TestDirectory;
+        while (root != null && !File.Exists(Path.Combine(root, "StudyScope.slnx"))) root = Path.GetDirectoryName(root);
+        var template = File.ReadAllText(Path.Combine(root!, ".github", "ISSUE_TEMPLATE", "translation.yml"));
+        Assert.That(template, Does.Contain("id: language"));
+        Assert.That(template, Does.Contain("id: version"));
+        Assert.That(template, Does.Contain("translation"));
+    }
 
     [Test]
     public void ConfiguredDonationUrl_IsValid() =>

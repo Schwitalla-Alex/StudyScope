@@ -1,0 +1,8 @@
+# Date words for recognising dates in data tables (sorting, Excel export), lower case. Format: see de/dates.txt.
+# Not included on purpose: "w." (century) and "r." (rok) – after a number they would also match units such as
+# "100 W" or "5 rubli", which would then no longer count as numbers.
+before = p. n. e. | przed naszą erą | przed chr. | przed chrystusem
+after = n. e. | naszej ery | po chr. | po chrystusie
+prefix = ok. | około | od | do | przed | po | w | we | początek | początku | połowa | połowie | koniec | końcu | wiosna | lato | jesień | zima | wiosną | latem | jesienią | zimą
+century = wiek | wieku | stulecie
+range = do

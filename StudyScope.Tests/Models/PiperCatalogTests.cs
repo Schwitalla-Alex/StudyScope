@@ -64,7 +64,7 @@ public class PiperCatalogTests
     public void LanguageFiles_ReferOnlyToCatalogVoices_AndMatchTheirLanguage()
     {
         var languages = LanguageData.Languages(PiperCatalog.LanguageFileName);
-        Assert.That(languages, Is.EquivalentTo(new[] { "de", "en" }));
+        Assert.That(languages, Is.EquivalentTo(new[] { "de", "en", "fr", "es", "it", "pt", "nl", "pl" }));
         foreach (var language in languages)
         {
             foreach (var line in LanguageData.ReadLines(language, PiperCatalog.LanguageFileName))
@@ -87,13 +87,45 @@ public class PiperCatalogTests
             Assert.That(PiperCatalog.VoicesFor(voice.Language).Select(v => v.Voice.Key), Does.Contain(voice.Key));
     }
 
+    /// <summary>
+    /// Schlüssel und Dateinamen werden Ordner- und Dateinamen, die als relative Pfade an piper_exe gehen – nur ASCII,
+    /// sonst gingen Zeichen über die Codepage der Kommandozeile verloren. Abweichende Namen auf Hugging Face
+    /// („tugão“) stehen URL-kodiert nur in der Adresse.
+    /// </summary>
+    [Test]
+    public void VoiceKeysAndFileNames_AreAscii_RemoteNamesEncoded()
+    {
+        foreach (var voice in PiperCatalog.Voices)
+        {
+            Assert.That(voice.Key.All(char.IsAscii), Is.True, voice.Key);
+            foreach (var file in voice.Files)
+            {
+                Assert.That(file.FileName.All(char.IsAscii), Is.True, file.FileName);
+                Assert.That(file.Url.All(char.IsAscii), Is.True, file.Url);
+                Assert.That(Uri.TryCreate(file.Url, UriKind.Absolute, out _), Is.True, file.Url);
+            }
+        }
+        var tugao = PiperCatalog.Voice("pt_PT-tugao-medium")!;
+        Assert.That(tugao.Model.Url, Does.EndWith("/pt/pt_PT/tug%C3%A3o/medium/pt_PT-tug%C3%A3o-medium.onnx"));
+        Assert.That(tugao.Model.FileName, Is.EqualTo("pt_PT-tugao-medium.onnx"));
+    }
+
+    [TestCase("fr", "fr_FR-siwis-medium")]
+    [TestCase("es", "es_ES-davefx-medium")]
+    [TestCase("it", "it_IT-paola-medium")]
+    [TestCase("pt", "pt_PT-tugao-medium")]
+    [TestCase("nl", "nl_NL-pim-medium")]
+    [TestCase("pl", "pl_PL-gosia-medium")]
+    public void WaveOneLanguages_HaveAnOfflineVoice(string language, string key) =>
+        Assert.That(PiperCatalog.VoicesFor(language).First().Voice.Key, Is.EqualTo(key));
+
     [Test]
     public void ChosenVoices_ThorstenForGerman_JoeForEnglish()
     {
         Assert.That(PiperCatalog.VoicesFor("de").First().Voice.Key, Is.EqualTo("de_DE-thorsten-medium"));
         Assert.That(PiperCatalog.VoicesFor("de-AT").First().Voice.Key, Is.EqualTo("de_DE-thorsten-medium"));
         Assert.That(PiperCatalog.VoicesFor("en").First().Voice.Key, Is.EqualTo("en_US-joe-medium"));
-        Assert.That(PiperCatalog.VoicesFor("fr"), Is.Empty);
+        Assert.That(PiperCatalog.VoicesFor("tr"), Is.Empty);
         Assert.That(PiperCatalog.VoicesFor(null), Is.Empty);
     }
 

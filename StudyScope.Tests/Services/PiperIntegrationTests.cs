@@ -39,7 +39,7 @@ public class PiperIntegrationTests
     private sealed class LocalFiles(Dictionary<string, string> files) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
-            Task.FromResult(files.TryGetValue(request.RequestUri!.ToString(), out var path)
+            Task.FromResult(files.TryGetValue(request.RequestUri!.AbsoluteUri, out var path)
                 ? new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(File.OpenRead(path)) }
                 : new HttpResponseMessage(HttpStatusCode.NotFound));
     }
@@ -112,6 +112,45 @@ public class PiperIntegrationTests
         var message = await service.TestConnectionAsync(new SpeechContext(new SpeechSettings(), null, "en"));
         Assert.That(message, Does.Contain("Joe"));
         TestContext.Out.WriteLine($"de: {result.DurationSeconds} s, Starts {string.Join(", ", result.SegmentStartSeconds)}; {message}");
+    }
+
+    /// <summary>
+    /// Sprachen der Welle 1 (Punkt 11): Jede Stimme spricht über den echten Dienst einen Satz mit 11–18 Wörtern.
+    /// Fehlt das espeak-Wörterbuch im Programmpaket, liefert piper_exe still fast nichts (Paket .2: 0,1–0,4 s statt
+    /// 4,7–6,4 s mit Paket .3, gemessen 01.12.2026) – daher die Untergrenze 270 Wörter/Min., Obergrenze 90 Wörter/Min. Die WAV-Dateien bleiben unter
+    /// STUDYSCOPE_PIPER_SAMPLES_DIR zum Anhören, falls gesetzt.
+    /// </summary>
+    [TestCase("fr", "La photosynthèse transforme l’énergie lumineuse en énergie chimique dans les chloroplastes des plantes vertes.")]
+    [TestCase("es", "La fotosíntesis transforma la energía de la luz en energía química dentro de los cloroplastos de las plantas.")]
+    [TestCase("it", "La fotosintesi trasforma l’energia luminosa in energia chimica nei cloroplasti delle piante verdi.")]
+    [TestCase("pt", "A fotossíntese transforma a energia luminosa em energia química nos cloroplastos das plantas verdes.")]
+    [TestCase("nl", "Fotosynthese zet lichtenergie om in chemische energie in de bladgroenkorrels van groene planten.")]
+    [TestCase("pl", "Fotosynteza przekształca energię świetlną w energię chemiczną w chloroplastach zielonych roślin.")]
+    public async Task RealPiper_WaveOneLanguages_SpeakPlausibly(string language, string sentence)
+    {
+        var manager = await InstallAsync();
+        Assert.That(manager.ProblemFor(language), Is.EqualTo(OfflineVoiceProblem.None));
+        var service = new PiperTextToSpeechService(manager);
+        var summary = new AudioSummary
+        {
+            Language = language,
+            Format = AudioScriptFormat.Summary,
+            Segments = { new AudioSegment { Speaker = "Sprecherin", Text = sentence } }
+        };
+        var target = Path.Combine(_root, "Beiträge", language + ".wav");
+
+        var result = await service.SynthesizeToFileAsync(summary, new SpeechContext(new SpeechSettings(), null, language), target, null);
+
+        var audio = WavAudio.Decode(await File.ReadAllBytesAsync(target));
+        var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+        Assert.That(audio.SampleRate, Is.EqualTo(22050));
+        Assert.That(result.DurationSeconds, Is.InRange(words * 60.0 / 270, words * 60.0 / 90), $"{language}: {result.DurationSeconds} s");
+        TestContext.Out.WriteLine($"{language}: {result.DurationSeconds} s für {words} Wörter ({PiperCatalog.VoicesFor(language)[0].Voice.Key})");
+        if (Environment.GetEnvironmentVariable("STUDYSCOPE_PIPER_SAMPLES_DIR") is { Length: > 0 } samples)
+        {
+            Directory.CreateDirectory(samples);
+            File.Copy(target, Path.Combine(samples, language + ".wav"), overwrite: true);
+        }
     }
 
     private sealed class Progress(Action<SpeechSynthesisProgress> report) : IProgress<SpeechSynthesisProgress>

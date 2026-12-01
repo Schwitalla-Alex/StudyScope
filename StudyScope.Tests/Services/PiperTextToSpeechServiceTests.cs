@@ -308,7 +308,7 @@ public class PiperTextToSpeechServiceTests
 
         var availability = await service.GetAvailabilityAsync(Context("de"));
         Assert.That(availability.NeedsUpdate, Is.True);
-        Assert.That(availability.Message, Is.EqualTo("Programm-Update verfügbar (ca. 5,8 MB)."));
+        Assert.That(availability.Message, Is.EqualTo("Programm-Update verfügbar (ca. 11 MB)."));
         var ex = Assert.ThrowsAsync<LlmServiceException>(() => service.SynthesizeToFileAsync(Podcast("de", ("Moderatorin", "A.")), Context(), _output));
         Assert.That(ex!.Message, Does.Contain("Programm-Update verfügbar"));
         Assert.That(runner.Executable, Is.Null);
@@ -336,7 +336,7 @@ public class PiperTextToSpeechServiceTests
     [TestCase(OfflineVoiceProblem.EngineMissing, "de", SpeechAvailabilityStatus.Unavailable, "Noch nicht eingerichtet")]
     [TestCase(OfflineVoiceProblem.EngineOutdated, "de", SpeechAvailabilityStatus.Unavailable, "Programm-Update verfügbar")]
     [TestCase(OfflineVoiceProblem.VoiceMissing, "en", SpeechAvailabilityStatus.Unavailable, "English")]
-    [TestCase(OfflineVoiceProblem.None, "fr", SpeechAvailabilityStatus.Unavailable, "Français")]
+    [TestCase(OfflineVoiceProblem.None, "tr", SpeechAvailabilityStatus.Unavailable, "Türkçe")]
     public async Task Availability_PerState(OfflineVoiceProblem problem, string language, SpeechAvailabilityStatus status, string text)
     {
         var (service, _, voices) = Create();

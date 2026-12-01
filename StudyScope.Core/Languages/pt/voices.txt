@@ -1,0 +1,18 @@
+# Preferred system voices for European Portuguese (pt-PT, not pt-BR; one line each: name = female|male).
+# Each name is exactly one whole word and only matches that word in the voice name, never a part of it.
+# Case does not matter. Order = priority for the automatic choice (after language and offline voices).
+# The gender helps to match the speaker role (host female, expert male) – the Web Speech API does not report it.
+# Names of all languages are used together to guess the gender.
+# Windows (offline)
+Helia = female
+# Microsoft online voices (natural, pt-PT)
+Raquel = female
+Fernanda = female
+Duarte = male
+# Other known voices (macOS)
+Joana = female
+Catarina = female
+Joaquim = male
+# Words in the name that state the gender
+feminina = female
+masculina = male

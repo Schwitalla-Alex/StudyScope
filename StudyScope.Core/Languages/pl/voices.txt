@@ -1,0 +1,16 @@
+# Preferred system voices for Polish (one line each: name = female|male).
+# Each name is exactly one whole word and only matches that word in the voice name, never a part of it.
+# Case does not matter. Order = priority for the automatic choice (after language and offline voices).
+# The gender helps to match the speaker role (host female, expert male) – the Web Speech API does not report it.
+# Names of all languages are used together to guess the gender.
+# Windows (offline)
+Paulina = female
+Adam = male
+# Microsoft online voices (natural)
+Zofia = female
+Marek = male
+Agnieszka = female
+# Other known voices (macOS)
+Zosia = female
+Ewa = female
+Krzysztof = male

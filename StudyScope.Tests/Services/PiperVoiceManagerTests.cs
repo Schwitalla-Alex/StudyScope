@@ -243,7 +243,7 @@ public class PiperVoiceManagerTests
 
         var (manager, _, voice) = Create();
         await manager.InstallEngineAsync();
-        Assert.That(manager.ProblemFor("fr"), Is.EqualTo(OfflineVoiceProblem.LanguageNotSupported));
+        Assert.That(manager.ProblemFor("tr"), Is.EqualTo(OfflineVoiceProblem.LanguageNotSupported));
         Assert.That(manager.ProblemFor("de"), Is.EqualTo(OfflineVoiceProblem.VoiceMissing));
         await manager.InstallVoiceAsync(voice.Key);
         Assert.That(manager.ProblemFor("de"), Is.EqualTo(OfflineVoiceProblem.None));

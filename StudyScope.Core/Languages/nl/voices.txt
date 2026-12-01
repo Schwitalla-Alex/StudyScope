@@ -1,0 +1,21 @@
+# Preferred system voices for Dutch (one line each: name = female|male).
+# Each name is exactly one whole word and only matches that word in the voice name, never a part of it.
+# Case does not matter. Order = priority for the automatic choice (after language and offline voices).
+# The gender helps to match the speaker role (host female, expert male) – the Web Speech API does not report it.
+# Names of all languages are used together to guess the gender.
+# Windows (offline)
+Frank = male
+# Microsoft online voices (natural), nl-NL, then nl-BE
+Fenna = female
+Colette = female
+Maarten = male
+Dena = female
+Arnaud = male
+# Other known voices (macOS)
+Claire = female
+Ellen = female
+Xander = male
+# Words in the name that state the gender
+vrouw = female
+vrouwelijk = female
+mannelijk = male

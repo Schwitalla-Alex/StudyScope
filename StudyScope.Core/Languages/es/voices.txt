@@ -1,0 +1,26 @@
+# Preferred system voices for Spanish (one line each: name = female|male).
+# Each name is exactly one whole word and only matches that word in the voice name, never a part of it.
+# Case does not matter. Order = priority for the automatic choice (after language and offline voices).
+# The gender helps to match the speaker role (host female, expert male) – the Web Speech API does not report it.
+# Names of all languages are used together to guess the gender, so no name may appear in another language's list
+# (Windows "Helena" is already listed for German and is matched there as female).
+# Windows (offline)
+Laura = female
+Pablo = male
+# Microsoft online voices (natural), es-ES
+Elvira = female
+Alvaro = male
+Ximena = female
+Abril = female
+Estrella = female
+Irene = female
+Laia = female
+Triana = female
+Arnau = male
+Dario = male
+Elias = male
+Saul = male
+Teo = male
+# Other known voices (macOS)
+Monica = female
+Jorge = male
