@@ -7,6 +7,13 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Schreibrichtung rechts nach links vorbereitet (für Arabisch):** Folien, Mindmap, Karteikarten, Quiz, Datentabellen, Audio- und Video-Skripte richten sich nach der Sprache ihres Inhalts – ein arabisches Ergebnis steht auch in deutscher Oberfläche von rechts nach links, eine englische Antwort in arabischer Oberfläche von links nach rechts. Die Mindmap wächst dann von rechts nach links, Blätter-Pfeiltasten und Knöpfe sind gespiegelt; Abspielsteuerung und Zeitleiste bleiben wie bei üblichen Playern links nach rechts. Exporte nach Word, PowerPoint und Excel kennzeichnen arabische Inhalte als rechts nach links (Absätze, Tabellen, Folien, Tabellenblatt).
+- **Aufzählungen von Dateinamen und Themen** bleiben in gemischter Schrift lesbar (jeder Eintrag für sich, Trennzeichen der Sprache).
+
+### Behoben
+- **Karteikarten als Markdown:** Die Überschrift nennt das Standardprofil jetzt in der Sprache der Oberfläche („Default“ statt „Standard“).
+
 ## [1.9.0] – 2026-12-01
 
 StudyScope spricht jetzt 22 Sprachen: Zu den acht bisherigen kommen Schwedisch, Dänisch, Norwegisch, Finnisch, Tschechisch, Slowakisch, Ungarisch, Rumänisch, Griechisch, Bulgarisch, Kroatisch, Slowenisch, Ukrainisch und Russisch hinzu – in der Oberfläche, im Installationsprogramm, in den Exporten und für zwölf davon mit eigener Offline-Stimme.

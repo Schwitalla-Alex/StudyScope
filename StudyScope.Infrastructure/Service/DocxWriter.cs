@@ -25,6 +25,9 @@ public static class DocxWriter
     private const string CtBase = "application/vnd.openxmlformats-officedocument.wordprocessingml";
 
     private const string Font = "Calibri";
+
+    /// <summary>Schrift für arabische Zeichen (Calibri hat keine); Arial bringt Arabisch unter Windows, LibreOffice ersetzt sie.</summary>
+    private const string ComplexScriptFont = "Arial";
     private const string ColorAccent = "007BFF";
     private const string ColorText = "212529";
     private const string ColorMuted = "6C757D";
@@ -35,7 +38,22 @@ public static class DocxWriter
     private const int Margin = 1417;
     private const int TextWidth = PageWidth - 2 * Margin;
 
+    /// <summary>
+    /// Exportsprache läuft von rechts nach links (Arabisch): jeder Absatz mit <c>w:bidi</c>, Tabellen mit
+    /// <c>w:bidiVisual</c>, Läufe mit rechts-nach-links-Zeichen mit <c>w:rtl</c>, Einzüge logisch (<c>w:start</c>/<c>w:end</c>).
+    /// Gilt nur während <see cref="Write"/> auf diesem Thread.
+    /// </summary>
+    [ThreadStatic] private static bool s_rtl;
+
     public static void Write(Report report, ReportStudioContent studio, CultureInfo culture, Stream output)
+    {
+        var previousRtl = s_rtl;
+        s_rtl = culture.TextInfo.IsRightToLeft;
+        try { WriteCore(report, studio, culture, output); }
+        finally { s_rtl = previousRtl; }
+    }
+
+    private static void WriteCore(Report report, ReportStudioContent studio, CultureInfo culture, Stream output)
     {
         using var scope = CultureScope.Use(culture);
         var language = CultureScope.SpecificLanguageTag(culture);
@@ -157,7 +175,7 @@ public static class DocxWriter
             if (ExternalUrl.TryParse(source.Url, out _))
             {
                 links.Add(source.Url);
-                title = $"<w:hyperlink r:id=\"{HyperlinkId(links.Count - 1)}\" w:history=\"1\"><w:r><w:rPr><w:color w:val=\"0563C1\"/><w:u w:val=\"single\"/></w:rPr>" +
+                title = $"<w:hyperlink r:id=\"{HyperlinkId(links.Count - 1)}\" w:history=\"1\"><w:r><w:rPr><w:color w:val=\"0563C1\"/><w:u w:val=\"single\"/>{RtlRun(source.DisplayTitle)}</w:rPr>" +
                         $"<w:t xml:space=\"preserve\">{Esc(source.DisplayTitle)}</w:t></w:r></w:hyperlink>";
             }
             else
@@ -313,19 +331,44 @@ public static class DocxWriter
 
     // ---------------- Bausteine ----------------
 
-    private static string Paragraph(string? style, string runs) =>
-        $"<w:p>{(style == null ? string.Empty : $"<w:pPr><w:pStyle w:val=\"{style}\"/></w:pPr>")}{runs}</w:p>";
+    private static string Paragraph(string? style, string runs)
+    {
+        var props = (style == null ? string.Empty : $"<w:pStyle w:val=\"{style}\"/>") + Bidi;
+        return $"<w:p>{(props.Length == 0 ? string.Empty : $"<w:pPr>{props}</w:pPr>")}{runs}</w:p>";
+    }
+
+    /// <summary><c>w:bidi</c> für rechts-nach-links-Absätze (Schema: nach numPr/pBdr/shd, vor spacing/ind).</summary>
+    private static string Bidi => s_rtl ? "<w:bidi/>" : string.Empty;
+
+    /// <summary><c>w:rtl</c> für Läufe mit rechts-nach-links-Zeichen (Schema: nach color/sz/u, vor lang).</summary>
+    private static string RtlRun(string? text) => s_rtl && ContainsRightToLeft(text) ? "<w:rtl/>" : string.Empty;
+
+    /// <summary>Enthält der Text einen Buchstaben einer rechts-nach-links-Schrift (Hebräisch, Arabisch, Syrisch, Thaana, NKo …)?</summary>
+    internal static bool ContainsRightToLeft(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return false;
+        foreach (var c in text)
+            if (c is >= '֐' and <= 'ࣿ' or >= 'יִ' and <= '﷿' or >= 'ﹰ' and <= '﻿')
+                return true;
+        return false;
+    }
+
+    /// <summary>Einzug: links nach rechts physisch (<c>w:left</c>/<c>w:right</c> wie bisher), sonst logisch (<c>w:start</c>/<c>w:end</c>).</summary>
+    private static string Ind(int start, int? end = null, int? hanging = null) =>
+        $"<w:ind w:{(s_rtl ? "start" : "left")}=\"{start}\"" +
+        (end is { } e ? $" w:{(s_rtl ? "end" : "right")}=\"{e}\"" : string.Empty) +
+        (hanging is { } h ? $" w:hanging=\"{h}\"" : string.Empty) + "/>";
 
     private static string Bullet(string text, int level) => BulletRaw(Text(text), level);
 
     private static string BulletRaw(string runs, int level) =>
-        $"<w:p><w:pPr><w:pStyle w:val=\"ListBullet\"/><w:numPr><w:ilvl w:val=\"{level}\"/><w:numId w:val=\"1\"/></w:numPr></w:pPr>{runs}</w:p>";
+        $"<w:p><w:pPr><w:pStyle w:val=\"ListBullet\"/><w:numPr><w:ilvl w:val=\"{level}\"/><w:numId w:val=\"1\"/></w:numPr>{Bidi}</w:pPr>{runs}</w:p>";
 
     private static string Run(string text, bool bold = false, string? color = null, bool small = false)
     {
-        // Reihenfolge in w:rPr nach Schema: b, color, sz, szCs
-        var props = (bold ? "<w:b/>" : string.Empty) + (color != null ? $"<w:color w:val=\"{color}\"/>" : string.Empty)
-                    + (small ? "<w:sz w:val=\"18\"/><w:szCs w:val=\"18\"/>" : string.Empty);
+        // Reihenfolge in w:rPr nach Schema: b, bCs, color, sz, szCs, rtl (bCs: Fettdruck für arabische Zeichen)
+        var props = (bold ? "<w:b/><w:bCs/>" : string.Empty) + (color != null ? $"<w:color w:val=\"{color}\"/>" : string.Empty)
+                    + (small ? "<w:sz w:val=\"18\"/><w:szCs w:val=\"18\"/>" : string.Empty) + RtlRun(text);
         return $"<w:r>{(props.Length > 0 ? $"<w:rPr>{props}</w:rPr>" : string.Empty)}<w:t xml:space=\"preserve\">{Esc(text)}</w:t></w:r>";
     }
 
@@ -341,6 +384,7 @@ public static class DocxWriter
         var columns = widths.Select(w => (int)(TextWidth * w)).ToArray();
         var sb = new StringBuilder();
         sb.Append("<w:tbl><w:tblPr><w:tblStyle w:val=\"StudyScopeTable\"/>");
+        if (s_rtl) sb.Append("<w:bidiVisual/>"); // erste Spalte rechts
         sb.Append($"<w:tblW w:w=\"{TextWidth}\" w:type=\"dxa\"/><w:tblLayout w:type=\"fixed\"/>");
         sb.Append("<w:tblLook w:val=\"04A0\" w:firstRow=\"1\" w:lastRow=\"0\" w:firstColumn=\"0\" w:lastColumn=\"0\" w:noHBand=\"0\" w:noVBand=\"1\"/></w:tblPr>");
         sb.Append("<w:tblGrid>");
@@ -372,7 +416,7 @@ public static class DocxWriter
     private static string Cell(string runs, int width, string? fill) =>
         $"<w:tc><w:tcPr><w:tcW w:w=\"{width}\" w:type=\"dxa\"/>" +
         (fill != null ? $"<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"{fill}\"/>" : string.Empty) +
-        $"</w:tcPr><w:p><w:pPr><w:spacing w:before=\"40\" w:after=\"40\"/></w:pPr>{runs}</w:p></w:tc>";
+        $"</w:tcPr><w:p><w:pPr>{Bidi}<w:spacing w:before=\"40\" w:after=\"40\"/></w:pPr>{runs}</w:p></w:tc>";
 
     // ---------------- Formatvorlagen ----------------
 
@@ -383,25 +427,25 @@ public static class DocxWriter
     private static string Styles(string language, bool rightToLeft) =>
         $"<w:styles xmlns:w=\"{NsW}\">" +
         "<w:docDefaults><w:rPrDefault><w:rPr>" +
-        $"<w:rFonts w:ascii=\"{Font}\" w:hAnsi=\"{Font}\" w:eastAsia=\"{Font}\" w:cs=\"{Font}\"/><w:color w:val=\"{ColorText}\"/>" +
+        $"<w:rFonts w:ascii=\"{Font}\" w:hAnsi=\"{Font}\" w:eastAsia=\"{Font}\" w:cs=\"{(rightToLeft ? ComplexScriptFont : Font)}\"/><w:color w:val=\"{ColorText}\"/>" +
         $"<w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/><w:lang w:val=\"{language}\"{(rightToLeft ? $" w:bidi=\"{language}\"" : string.Empty)}/></w:rPr></w:rPrDefault>" +
         "<w:pPrDefault><w:pPr><w:spacing w:after=\"120\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults>" +
         "<w:style w:type=\"paragraph\" w:default=\"1\" w:styleId=\"Normal\"><w:name w:val=\"Normal\"/><w:qFormat/></w:style>" +
-        Style("Title", "Title", "<w:spacing w:after=\"60\"/>", "<w:b/><w:sz w:val=\"48\"/><w:szCs w:val=\"48\"/>", outline: null) +
+        Style("Title", "Title", "<w:spacing w:after=\"60\"/>", "<w:b/><w:bCs/><w:sz w:val=\"48\"/><w:szCs w:val=\"48\"/>", outline: null) +
         Style("Subtitle", "Subtitle", "<w:pBdr><w:bottom w:val=\"single\" w:sz=\"12\" w:space=\"6\" w:color=\"" + ColorAccent + "\"/></w:pBdr><w:spacing w:after=\"240\"/>",
             $"<w:color w:val=\"{ColorMuted}\"/><w:sz w:val=\"20\"/><w:szCs w:val=\"20\"/>", outline: null) +
         Style("Heading1", "heading 1", "<w:keepNext/><w:spacing w:before=\"360\" w:after=\"120\"/>",
-            $"<w:b/><w:color w:val=\"{ColorAccent}\"/><w:sz w:val=\"32\"/><w:szCs w:val=\"32\"/>", outline: 0) +
+            $"<w:b/><w:bCs/><w:color w:val=\"{ColorAccent}\"/><w:sz w:val=\"32\"/><w:szCs w:val=\"32\"/>", outline: 0) +
         Style("Heading2", "heading 2", "<w:keepNext/><w:spacing w:before=\"240\" w:after=\"80\"/>",
-            "<w:b/><w:sz w:val=\"26\"/><w:szCs w:val=\"26\"/>", outline: 1) +
+            "<w:b/><w:bCs/><w:sz w:val=\"26\"/><w:szCs w:val=\"26\"/>", outline: 1) +
         Style("Heading3", "heading 3", "<w:keepNext/><w:spacing w:before=\"200\" w:after=\"60\"/>",
-            "<w:b/><w:sz w:val=\"23\"/><w:szCs w:val=\"23\"/>", outline: 2) +
+            "<w:b/><w:bCs/><w:sz w:val=\"23\"/><w:szCs w:val=\"23\"/>", outline: 2) +
         Style("ListBullet", "List Bullet", "<w:spacing w:after=\"60\"/>", string.Empty, outline: null) +
         Style("Question", Esc(ExportStrings.Docx_StyleQuestion), "<w:keepNext/><w:spacing w:before=\"160\" w:after=\"40\"/>", string.Empty, outline: null) +
-        Style("Option", Esc(ExportStrings.Docx_StyleOption), "<w:spacing w:after=\"20\"/><w:ind w:left=\"567\"/>", string.Empty, outline: null) +
+        Style("Option", Esc(ExportStrings.Docx_StyleOption), "<w:spacing w:after=\"20\"/>" + Ind(567), string.Empty, outline: null) +
         Style("Takeaway", Esc(ExportStrings.Docx_StyleTakeaway),
             "<w:pBdr><w:left w:val=\"single\" w:sz=\"24\" w:space=\"8\" w:color=\"" + ColorAccent + "\"/></w:pBdr>" +
-            "<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"EAF3FF\"/><w:spacing w:before=\"120\" w:after=\"200\"/><w:ind w:left=\"170\" w:right=\"170\"/>",
+            "<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"EAF3FF\"/><w:spacing w:before=\"120\" w:after=\"200\"/>" + Ind(170, 170),
             string.Empty, outline: null) +
         $"<w:style w:type=\"table\" w:styleId=\"StudyScopeTable\"><w:name w:val=\"{Esc(ExportStrings.Docx_StyleTable)}\"/><w:tblPr>" +
         "<w:tblBorders><w:top w:val=\"single\" w:sz=\"4\" w:color=\"DEE2E6\"/><w:left w:val=\"single\" w:sz=\"4\" w:color=\"DEE2E6\"/>" +
@@ -423,7 +467,7 @@ public static class DocxWriter
         {
             var indent = 360 + level * 360;
             levels.Append($"<w:lvl w:ilvl=\"{level}\"><w:start w:val=\"1\"/><w:numFmt w:val=\"bullet\"/><w:lvlText w:val=\"{symbols[level % 3]}\"/><w:lvlJc w:val=\"left\"/>" +
-                          $"<w:pPr><w:ind w:left=\"{indent}\" w:hanging=\"283\"/></w:pPr>" +
+                          $"<w:pPr>{Ind(indent, hanging: 283)}</w:pPr>" +
                           $"<w:rPr><w:rFonts w:ascii=\"Arial\" w:hAnsi=\"Arial\" w:hint=\"default\"/><w:color w:val=\"{ColorAccent}\"/></w:rPr></w:lvl>");
         }
 

@@ -1,4 +1,4 @@
-using System.IO.Compression;
+﻿using System.IO.Compression;
 using System.Xml.Linq;
 using StudyScope.Core.Models;
 using StudyScope.Infrastructure.AI;
@@ -172,7 +172,7 @@ public class ReportDataTableEmbedTests
 
         using var zip = ZipFile.OpenRead(path);
         using var stream = zip.GetEntry("word/document.xml")!.Open();
-        var order = new[] { "b", "color", "sz", "szCs" };
+        var order = new[] { "b", "bCs", "color", "sz", "szCs", "rtl" };
         foreach (var rPr in XDocument.Load(stream).Descendants(W + "rPr"))
         {
             var names = rPr.Elements().Select(e => e.Name.LocalName).ToList();

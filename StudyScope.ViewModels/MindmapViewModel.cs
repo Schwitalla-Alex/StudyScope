@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using StudyScope.Core.Interfaces;
 using StudyScope.Core.Models;
@@ -59,7 +59,7 @@ public class MindmapViewModel : INotifyPropertyChanged
     public string SourceInfoText => Mindmap == null
         ? string.Empty
         : Mindmap.SourceDocuments.Count > 0
-            ? Loc.Format(VmStrings.Mindmap_SourceInfoWithSources, ("date", Mindmap.CreatedAt.ToString("g")), ("sources", string.Join(", ", Mindmap.SourceDocuments)))
+            ? Loc.Format(VmStrings.Mindmap_SourceInfoWithSources, ("date", Mindmap.CreatedAt.ToString("g")), ("sources", Loc.List(Mindmap.SourceDocuments)))
             : Loc.Format(VmStrings.Mindmap_SourceInfo, ("date", Mindmap.CreatedAt.ToString("g")));
 
     private MindmapLayoutResult _layout = MindmapLayoutResult.Empty;
@@ -327,7 +327,9 @@ public class MindmapViewModel : INotifyPropertyChanged
         RebuildLayout();
     }
 
-    private void RebuildLayout() => Layout = MindmapLayout.Calculate(Mindmap?.Root, IsExpanded);
+    /// <summary>Layout in der Schreibrichtung der Mindmap (Ergebnissprache, ältere Daten: Oberfläche).</summary>
+    private void RebuildLayout() =>
+        Layout = MindmapLayout.Calculate(Mindmap?.Root, IsExpanded, TextDirection.IsRightToLeft(Mindmap?.Language));
 
     private IReadOnlyList<MindmapNode> GetPath(MindmapNode node)
     {

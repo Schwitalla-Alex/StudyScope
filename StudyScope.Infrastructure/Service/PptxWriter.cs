@@ -110,6 +110,22 @@ public static class PptxWriter
     // Sprache des Inhalts = Formatkultur des Exports (die Textkultur kann bei fehlender Übersetzung Englisch sein)
     private static string Lang => CultureScope.SpecificLanguageTag(CultureInfo.CurrentCulture);
 
+    /// <summary>
+    /// Exportsprache läuft von rechts nach links (Arabisch): Absätze mit <c>rtl="1"</c>, Ausrichtung gespiegelt
+    /// (Anfang = rechts), Akzentbalken und Fußzeile gespiegelt. Liest die Sprache aus dem <see cref="CultureScope"/>.
+    /// </summary>
+    private static bool Rtl => CultureInfo.CurrentCulture.TextInfo.IsRightToLeft;
+
+    /// <summary>Ausrichtung am Anfang bzw. Ende der Zeile in der Schreibrichtung („l“/„r“ physisch).</summary>
+    private static string Start => Rtl ? "r" : "l";
+    private static string End => Rtl ? "l" : "r";
+
+    /// <summary>Attribut <c> rtl="1"</c> für Absätze bei rechts-nach-links, sonst nichts (Datei wie bisher).</summary>
+    private static string RtlAttr => Rtl ? " rtl=\"1\"" : string.Empty;
+
+    /// <summary>x-Position einer Form, bei rechts-nach-links an der senkrechten Mittelachse gespiegelt.</summary>
+    private static long MirrorX(long x, long cx) => Rtl ? SlideWidth - x - cx : x;
+
     // ---------------- Paket-Teile ----------------
 
     private static string ContentTypes(int slideCount)
@@ -217,7 +233,7 @@ public static class PptxWriter
         "<p:spPr><a:xfrm><a:off x=\"685800\" y=\"4343400\"/><a:ext cx=\"5486400\" cy=\"4114800\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></p:spPr>" +
         "<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang=\"" + Lang + "\"/></a:p></p:txBody></p:sp>" +
         "</p:spTree></p:cSld>" + ClrMap +
-        "<p:notesStyle><a:lvl1pPr marL=\"0\" algn=\"l\" defTabSz=\"914400\" rtl=\"0\" eaLnBrk=\"1\" latinLnBrk=\"0\" hangingPunct=\"1\">" +
+        "<p:notesStyle><a:lvl1pPr marL=\"0\" algn=\"" + Start + "\" defTabSz=\"914400\" rtl=\"" + (Rtl ? "1" : "0") + "\" eaLnBrk=\"1\" latinLnBrk=\"0\" hangingPunct=\"1\">" +
         "<a:defRPr sz=\"1200\" kern=\"1200\"><a:solidFill><a:schemeClr val=\"tx1\"/></a:solidFill>" +
         "<a:latin typeface=\"+mn-lt\"/><a:ea typeface=\"+mn-ea\"/><a:cs typeface=\"+mn-cs\"/></a:defRPr></a:lvl1pPr></p:notesStyle>" +
         "</p:notesMaster>";
@@ -227,7 +243,7 @@ public static class PptxWriter
         var paragraphs = string.IsNullOrWhiteSpace(notes)
             ? "<a:p><a:endParaRPr lang=\"" + Lang + "\"/></a:p>"
             : string.Concat(notes.Replace("\r", "").Split('\n').Select(line =>
-                $"<a:p><a:r><a:rPr lang=\"{Lang}\" dirty=\"0\"/><a:t>{Esc(line)}</a:t></a:r></a:p>"));
+                $"<a:p>{(Rtl ? "<a:pPr rtl=\"1\" algn=\"r\"/>" : string.Empty)}<a:r><a:rPr lang=\"{Lang}\" dirty=\"0\"/><a:t>{Esc(line)}</a:t></a:r></a:p>"));
 
         return $"<p:notes {Namespaces}><p:cSld><p:spTree>" + GroupHeader +
                "<p:sp><p:nvSpPr><p:cNvPr id=\"2\" name=\"" + Esc(ExportStrings.Pptx_ShapeSlideImage) + "\"/><p:cNvSpPr><a:spLocks noGrp=\"1\" noRot=\"1\" noChangeAspect=\"1\"/></p:cNvSpPr>" +
@@ -250,7 +266,7 @@ public static class PptxWriter
         {
             shapes.Append(TextBox(id++, ExportStrings.Pptx_ShapeTitle, Margin, 2057400, SlideWidth - 2 * Margin, 1600200, "b",
                 Paragraph(slide.Title, FitTitleSize(slide.Title, 4400, 40), bold: true, color: "FFFFFF")));
-            shapes.Append(Rectangle(id++, ExportStrings.Pptx_ShapeAccent, Margin, 3794760, 1371600, 54864, ColorAccent));
+            shapes.Append(Rectangle(id++, ExportStrings.Pptx_ShapeAccent, MirrorX(Margin, 1371600), 3794760, 1371600, 54864, ColorAccent));
             if (!string.IsNullOrWhiteSpace(slide.Subtitle))
             {
                 shapes.Append(TextBox(id++, ExportStrings.Pptx_ShapeSubtitle, Margin, 3977640, SlideWidth - 2 * Margin, 1097280, "t",
@@ -261,7 +277,7 @@ public static class PptxWriter
         {
             shapes.Append(TextBox(id++, ExportStrings.Pptx_ShapeTitle, Margin, 457200, SlideWidth - 2 * Margin, 868680, "b",
                 Paragraph(slide.Title, FitTitleSize(slide.Title, 3200, 55), bold: true, color: ColorText)));
-            shapes.Append(Rectangle(id++, ExportStrings.Pptx_ShapeAccent, Margin, 1417320, 1097280, 45720, ColorAccent));
+            shapes.Append(Rectangle(id++, ExportStrings.Pptx_ShapeAccent, MirrorX(Margin, 1097280), 1417320, 1097280, 45720, ColorAccent));
 
             var bodySize = FitBulletSize(slide.Bullets);
             var bullets = slide.Bullets.Count == 0
@@ -269,11 +285,11 @@ public static class PptxWriter
                 : string.Concat(slide.Bullets.Select(b => BulletParagraph(b, bodySize)));
             shapes.Append(TextBox(id++, ExportStrings.Pptx_ShapeContent, Margin, 1645920, SlideWidth - 2 * Margin, 4206240, "t", bullets));
 
-            // Fußzeile: Titel der Präsentation links, Foliennummer rechts
-            shapes.Append(TextBox(id++, ExportStrings.Pptx_ShapeFooter, Margin, 6217920, 7315200, 320040, "ctr",
+            // Fußzeile: Titel der Präsentation am Zeilenanfang, Foliennummer am Ende (bei rechts-nach-links gespiegelt)
+            shapes.Append(TextBox(id++, ExportStrings.Pptx_ShapeFooter, MirrorX(Margin, 7315200), 6217920, 7315200, 320040, "ctr",
                 Paragraph(presentationTitle, 1100, bold: false, color: ColorMuted)));
-            shapes.Append(TextBox(id++, ExportStrings.Pptx_ShapeSlideNumber, SlideWidth - Margin - 1828800, 6217920, 1828800, 320040, "ctr",
-                Paragraph($"{number} / {total}", 1100, bold: false, color: ColorMuted, align: "r")));
+            shapes.Append(TextBox(id++, ExportStrings.Pptx_ShapeSlideNumber, MirrorX(SlideWidth - Margin - 1828800, 1828800), 6217920, 1828800, 320040, "ctr",
+                Paragraph($"{number} / {total}", 1100, bold: false, color: ColorMuted, align: End)));
         }
 
         var background = isTitle ? ColorDark : "FFFFFF";
@@ -295,11 +311,12 @@ public static class PptxWriter
         $"<p:spPr><a:xfrm><a:off x=\"{x}\" y=\"{y}\"/><a:ext cx=\"{cx}\" cy=\"{cy}\"/></a:xfrm>" +
         $"<a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val=\"{color}\"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr></p:sp>";
 
-    private static string Paragraph(string text, int size, bool bold, string color, string align = "l") =>
-        $"<a:p><a:pPr algn=\"{align}\"/>{Run(text, size, bold, color)}</a:p>";
+    /// <summary>Absatz mit Ausrichtung (Standard: Zeilenanfang in der Schreibrichtung).</summary>
+    private static string Paragraph(string text, int size, bool bold, string color, string? align = null) =>
+        $"<a:p><a:pPr algn=\"{align ?? Start}\"{RtlAttr}/>{Run(text, size, bold, color)}</a:p>";
 
     private static string BulletParagraph(string text, int size) =>
-        "<a:p><a:pPr marL=\"342900\" indent=\"-342900\"><a:spcBef><a:spcPts val=\"900\"/></a:spcBef>" +
+        $"<a:p><a:pPr marL=\"342900\" indent=\"-342900\"{(Rtl ? " algn=\"r\" rtl=\"1\"" : string.Empty)}><a:spcBef><a:spcPts val=\"900\"/></a:spcBef>" +
         $"<a:buClr><a:srgbClr val=\"{ColorAccent}\"/></a:buClr><a:buFont typeface=\"Arial\"/><a:buChar char=\"•\"/></a:pPr>" +
         $"{Run(text, size, bold: false, color: ColorText)}</a:p>";
 

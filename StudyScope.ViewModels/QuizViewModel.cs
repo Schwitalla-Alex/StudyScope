@@ -600,7 +600,7 @@ public class QuizViewModel : INotifyPropertyChanged
     private static IEnumerable<string> MissingDocumentTips(List<string> missing) =>
         missing.Count == 0
             ? Enumerable.Empty<string>()
-            : new[] { Loc.Format(VmStrings.Quiz_MissingDocuments, ("files", string.Join(", ", missing.Distinct()))) };
+            : new[] { Loc.Format(VmStrings.Quiz_MissingDocuments, ("files", Loc.List(missing.Distinct()))) };
 
     private async Task<List<string>> LoadChunksAsync(IEnumerable<QuizDocumentRef> documents, List<string>? missing = null)
     {

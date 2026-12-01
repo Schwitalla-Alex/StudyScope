@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.IO.Compression;
 using System.Security;
 using System.Text;
@@ -83,7 +83,9 @@ public static class XlsxWriter
         sb.Append($"<worksheet xmlns=\"{NsMain}\" xmlns:r=\"{NsR}\">");
 
         // Kopfzeile fixieren
-        sb.Append("<sheetViews><sheetView workbookViewId=\"0\"><pane ySplit=\"1\" topLeftCell=\"A2\" activePane=\"bottomLeft\" state=\"frozen\"/>" +
+        // Rechts-nach-links-Sprache (Arabisch): Blatt gespiegelt, Spalte A rechts (wie Excel bei arabischer Oberfläche)
+        var rightToLeft = CultureInfo.CurrentCulture.TextInfo.IsRightToLeft ? " rightToLeft=\"1\"" : string.Empty;
+        sb.Append($"<sheetViews><sheetView{rightToLeft} workbookViewId=\"0\"><pane ySplit=\"1\" topLeftCell=\"A2\" activePane=\"bottomLeft\" state=\"frozen\"/>" +
                   "<selection pane=\"bottomLeft\" activeCell=\"A2\" sqref=\"A2\"/></sheetView></sheetViews>");
         sb.Append("<sheetFormatPr defaultRowHeight=\"15\"/>");
 

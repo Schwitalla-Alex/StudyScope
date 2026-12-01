@@ -141,7 +141,9 @@ window.studyScopeLayout = (function () {
                 if (menuKeys.indexOf(e.key) < 0) return;
                 e.preventDefault();
                 e.stopPropagation();
-                dotnetRef.invokeMethodAsync('OnMenuKey', e.key);
+                // Rechts nach links: Untermenüs öffnen zur Seite von „←“ – MenuNavigator rechnet in logischen Tasten
+                var key = !isRtl(wrapper) ? e.key : e.key === 'ArrowLeft' ? 'ArrowRight' : e.key === 'ArrowRight' ? 'ArrowLeft' : e.key;
+                dotnetRef.invokeMethodAsync('OnMenuKey', key);
             };
             var onPointer = function (e) {
                 if (wrapper.getAttribute('data-open') !== 'true' || wrapper.contains(e.target)) return;

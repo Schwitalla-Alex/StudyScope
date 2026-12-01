@@ -26,6 +26,29 @@ public static class Loc
         return Format(pattern, values);
     }
 
+    /// <summary>
+    /// Aufzählung für die Anzeige (Dateinamen, Themen, Sprachen) mit dem Trenner der Oberflächensprache
+    /// (<c>CoreStrings.Common_ListSeparator</c>: „, “, Arabisch „، “). In rechts-nach-links-Oberflächen und bei Einträgen
+    /// mit rechts-nach-links-Zeichen wird jeder Eintrag isoliert (U+2068 … U+2069), sonst würfelt die Bidi-Darstellung
+    /// Namen wie „الخلية.txt, النبات.txt“ durcheinander. Links-nach-rechts-Texte ohne solche Zeichen bleiben unverändert.
+    /// Nur für Anzeigen, nie für Dateinamen oder Prompts.
+    /// </summary>
+    public static string List(IEnumerable<string?> items)
+    {
+        var list = items.Where(i => !string.IsNullOrEmpty(i)).Select(i => i!).ToList();
+        var isolate = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft || list.Any(ContainsRightToLeft);
+        var separator = StudyScope.Core.Resources.CoreStrings.Common_ListSeparator;
+        return string.Join(separator, isolate ? list.Select(i => "\u2068" + i + "\u2069") : list);
+    }
+
+    private static bool ContainsRightToLeft(string text)
+    {
+        foreach (var c in text)
+            if (c is >= '\u0590' and <= '\u08FF' or >= '\uFB1D' and <= '\uFDFF' or >= '\uFE70' and <= '\uFEFF')
+                return true;
+        return false;
+    }
+
     /// <summary>Wie <see cref="Format(string, ValueTuple{string, object}[])"/>, mit Werten als Wörterbuch.</summary>
     public static string Format(string pattern, IReadOnlyDictionary<string, object?> values)
     {
