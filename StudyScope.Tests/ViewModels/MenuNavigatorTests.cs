@@ -224,6 +224,72 @@ public class MenuNavigatorTests
     }
 
     [Test]
+    public void HoverThenClick_OnParent_KeepsSubmenuOpen()
+    {
+        // Maus fährt auf „Einstellungen“ (Untermenü geht auf), dann Klick darauf – das Untermenü muss offen bleiben.
+        // Vorher schloss der Klick es wieder (Umschalten). Unabhängig von der Schreibrichtung; unter Arabisch geht das
+        // Menü am rechten Rand auf, oft direkt unter dem Mauszeiger.
+        var nav = Create();
+        nav.Open();
+        nav.Hover(1);
+        Assert.That(nav.SubmenuIndex, Is.EqualTo(1));
+        Assert.That(nav.Click(1), Is.Null);
+        Assert.That(nav.SubmenuIndex, Is.EqualTo(1), "Klick nach Überfahren schließt nicht");
+        Assert.That(nav.ClickSub(1, 0), Is.EqualTo("s1"));
+    }
+
+    [Test]
+    public void HoverThenClickTwice_ClosesOnSecondClick()
+    {
+        var nav = Create();
+        nav.Open();
+        nav.Hover(1);
+        nav.Click(1);
+        nav.Click(1);
+        Assert.That(nav.SubmenuIndex, Is.Null, "erst der zweite Klick schließt");
+        nav.Click(1);
+        Assert.That(nav.SubmenuIndex, Is.EqualTo(1), "dritter Klick öffnet wieder");
+    }
+
+    [Test]
+    public void MenuOpensUnderPointer_RepeatedHoverOnSameItem_FirstClickKeepsOpen()
+    {
+        // Das Menü öffnet sich unter dem Zeiger (rechts nach links: am rechten Rand) – mouseenter kommt sofort und ggf.
+        // mehrfach auf demselben Eintrag
+        var nav = Create();
+        nav.Open();
+        nav.Hover(1);
+        nav.Hover(1);
+        nav.Click(1);
+        Assert.That(nav.SubmenuIndex, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void HoverOtherThenBack_ThenClick_KeepsOpen()
+    {
+        var nav = Create();
+        nav.Open();
+        nav.Click(1);
+        nav.Hover(0);
+        Assert.That(nav.SubmenuIndex, Is.Null);
+        nav.Hover(1);
+        nav.Click(1);
+        Assert.That(nav.SubmenuIndex, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void KeyboardOpenedSubmenu_ClickStillToggles()
+    {
+        var nav = Create();
+        nav.Open();
+        nav.HandleKey("ArrowDown");
+        nav.HandleKey("ArrowRight");
+        Assert.That(nav.SubmenuIndex, Is.EqualTo(1));
+        nav.Click(1);
+        Assert.That(nav.SubmenuIndex, Is.Null, "per Tastatur geöffnet: Klick schaltet wie bisher um");
+    }
+
+    [Test]
     public void ClickSub_ActivatesChild()
     {
         var nav = Create();
