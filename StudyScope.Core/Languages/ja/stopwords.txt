@@ -1,0 +1,18 @@
+# Stop words for the keyword search in the chat – Japanese. The search splits Japanese text into character pairs and
+# already drops pairs made only of hiragana (particles, endings – CjkText.SearchTerms); this list adds frequent
+# kanji/katakana function words. Language detection works on the script (kana → Japanese), not on this list.
+場合
+以上
+以下
+今回
+前回
+全て
+自分
+我々
+私達
+何故
+一つ
+二つ
+方法
+必要
+可能
