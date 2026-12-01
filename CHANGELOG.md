@@ -7,10 +7,15 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.11.0] – 2026-12-01
+
+StudyScope spricht jetzt auch Chinesisch (vereinfacht) und Japanisch – mit Suche, Abschnitten, Zeilenumbruch und Schriften, die auf Sprachen ohne Leerzeichen zwischen den Wörtern zugeschnitten sind.
+
+*English summary:* StudyScope is now available in **Chinese (Simplified)** and **Japanese** – 25 languages in total. Choose them under **☰ ➔ Settings ➔ 🎨 Appearance ➔ Language** or let StudyScope follow your system language (systems set to Traditional Chinese start in English; 中文（简体） can be chosen by hand). Text without spaces between words is handled properly: documents are split into sections at sentence ends, the chat search uses character pairs, the result language “Same as documents” recognises Chinese and Japanese by their script, durations and costs are estimated in characters (about 270 per minute), and slides in the MP4 export wrap between characters without putting punctuation at the start of a line. The app, Word, PowerPoint, Excel and MP4 use a font that fits the language (Microsoft YaHei for Chinese, Yu Gothic for Japanese on Windows; on Linux install e.g. `fonts-noto-cjk`). Data tables recognise dates such as 2026年12月1日 or 19世纪. There is **no offline voice** for Chinese and Japanese: no voice with a suitable license exists for Japanese, and the Chinese voice misreads many common characters with several pronunciations – use the system voice or Gemini TTS, the app points this out. Like the other added languages, Chinese and Japanese are **machine-translated** – please report mistakes via **☰ ➔ Help ➔ Report a translation error**.
+
 ### Neu
 - **Chinesisch (vereinfacht) und Japanisch** als Sprachen 24 und 25: Oberfläche, Installationsprogramm und Exporte, wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache (Systeme mit traditionellem Chinesisch starten auf Englisch; 中文（简体） lässt sich dort von Hand wählen). Maschinell übersetzt wie die übrigen Sprachen; Korrekturen über **☰ ➔ Hilfe ➔ Übersetzungsfehler melden**.
-- **Vorbereitung für Chinesisch und Japanisch:** Texte ohne Leerzeichen werden richtig in Abschnitte geteilt, durchsucht (Zeichenpaare) und als Sprache erkannt; Dauer- und Kostenschätzungen rechnen in Zeichen (ca. 270 pro Minute); Folien im MP4-Export brechen zwischen den Zeichen um, ohne Satzzeichen an den Zeilenanfang zu setzen; Word, PowerPoint, die App und MP4 nehmen je Sprache die passende Schrift (Windows Microsoft YaHei bzw. Yu Gothic); Datentabellen erkennen Datumsangaben wie 2026年12月1日 oder 19世纪.
-
+- **Text ohne Leerzeichen (Chinesisch, Japanisch):** Texte ohne Leerzeichen werden richtig in Abschnitte geteilt, durchsucht (Zeichenpaare) und als Sprache erkannt; Dauer- und Kostenschätzungen rechnen in Zeichen (ca. 270 pro Minute); Folien im MP4-Export brechen zwischen den Zeichen um, ohne Satzzeichen an den Zeilenanfang zu setzen; Word, PowerPoint, die App und MP4 nehmen je Sprache die passende Schrift (Windows Microsoft YaHei bzw. Yu Gothic); Datentabellen erkennen Datumsangaben wie 2026年12月1日 oder 19世纪.
 - **Sprachdaten Chinesisch und Japanisch:** Füllwörter für die Suche, bekannte Systemstimmen (z. B. Huihui, Xiaoxiao, Haruka, Nanami), Maßeinheiten für die Sprachausgabe; eigene Spalten der Datentabelle lassen sich auch mit „、“ oder „，“ trennen.
 
 ### Geändert
@@ -18,6 +23,7 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ### Gut zu wissen
 - **Keine Offline-Stimme für Chinesisch und Japanisch:** Für Japanisch gibt es keine Stimme mit passender Lizenz. Die chinesische Stimme „chaowen“ liest viele häufige Zeichen mit mehreren Aussprachen falsch (z. B. 地, 得, 长 in 长江, 了 in 了解) und überspringt Ziffern und lateinische Wörter – sie ist deshalb nicht enthalten. Für beide Sprachen gehen Systemstimme und Gemini TTS; die Sprachausgabe weist darauf hin.
+- **Zurück auf 1.10.0:** Möglich ohne Datenverlust. 1.10.0 kennt Chinesisch und Japanisch nicht als Oberflächensprache und folgt dann wieder der Systemsprache bzw. Englisch; Ergebnisse bleiben erhalten und lesbar.
 - **Linux und Chinesisch/Japanisch:** Dafür braucht das System eine CJK-Schrift, z. B. `fonts-noto-cjk`; `install.sh` weist darauf hin.
 
 ### Intern
