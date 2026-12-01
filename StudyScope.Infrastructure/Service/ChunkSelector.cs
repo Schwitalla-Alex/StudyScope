@@ -1,3 +1,5 @@
+﻿using StudyScope.Core.Common;
+
 namespace StudyScope.Infrastructure.Services;
 
 /// <summary>
@@ -8,7 +10,7 @@ namespace StudyScope.Infrastructure.Services;
 /// </summary>
 public static class ChunkSelector
 {
-    private static readonly char[] KeywordSeparators = { ' ', ',', '.', ';', ':', '(', ')', '-', '–', '/', '„', '“', '"', '?', '!' };
+    private static readonly char[] KeywordSeparators = { ' ', ',', '.', ';', ':', '(', ')', '-', '–', '/', '„', '“', '"', '?', '!', '،', '؛', '؟', '«', '»' };
 
     /// <summary>
     /// Wählt gleichmäßig verteilte Textstellen aus, damit das ganze Dokument abgedeckt wird
@@ -80,7 +82,7 @@ public static class ChunkSelector
 
     /// <summary>Stichwörter eines Suchtexts: kleingeschrieben, ab 4 Zeichen, ohne Satzzeichen.</summary>
     public static HashSet<string> Keywords(string? text) =>
-        (text ?? string.Empty).ToLowerInvariant()
+        SearchText.Fold(text)
             .Split(KeywordSeparators, StringSplitOptions.RemoveEmptyEntries)
             .Where(w => w.Length >= 4)
             .ToHashSet();
@@ -91,7 +93,7 @@ public static class ChunkSelector
         if (keywords.Count == 0)
             return 0;
 
-        var lower = chunk.ToLowerInvariant();
+        var lower = SearchText.Fold(chunk);
         return keywords.Sum(k => CountOccurrences(lower, k));
     }
 

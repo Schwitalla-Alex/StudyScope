@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text.RegularExpressions;
 using Moq;
 using StudyScope.Core.Interfaces;
@@ -36,7 +36,7 @@ public class LanguageSelectionTests
         new object[] { "en-GB", "en-GB", "en" },
         new object[] { "tr-TR", "en", "en" },
         new object[] { "ja-JP", "en", "en" },
-        new object[] { "ar-SA", "en", "en" },
+        new object[] { "he-IL", "en", "en" },
     };
 
     [TestCaseSource(nameof(SystemCultures))]
@@ -64,7 +64,7 @@ public class LanguageSelectionTests
 
     [TestCase("tr-TR")]
     [TestCase("ja-JP")]
-    [TestCase("ar-SA")]
+    [TestCase("he-IL")]
     public void UnsupportedSystemLanguage_IsNeverLeftAsUiCulture(string installed)
     {
         // Gegenprobe: Mit tr-TR als UI-Kultur kämen die Texte aus der neutralen (deutschen) Datei

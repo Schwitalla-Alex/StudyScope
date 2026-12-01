@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using StudyScope.Core.Common;
 using StudyScope.Core.Localization;
 using StudyScope.Core.Models;
@@ -67,7 +67,7 @@ public class PiperCatalogTests
     {
         var languages = LanguageData.Languages(PiperCatalog.LanguageFileName);
         Assert.That(languages, Is.EquivalentTo(new[] { "de", "en", "fr", "es", "it", "pt", "nl", "pl",
-            "sv", "nb", "fi", "cs", "sk", "hu", "ro", "el", "bg", "sl", "uk", "ru" }));
+            "sv", "nb", "fi", "cs", "sk", "hu", "ro", "el", "bg", "sl", "uk", "ru", "ar" }));
         foreach (var language in languages)
         {
             foreach (var line in LanguageData.ReadLines(language, PiperCatalog.LanguageFileName))
@@ -131,6 +131,7 @@ public class PiperCatalogTests
     [TestCase("sl", "sl_SI-artur-medium")]
     [TestCase("uk", "uk_UA-ukrainian_tts-medium")]
     [TestCase("ru", "ru_RU-dmitri-medium")]
+    [TestCase("ar", "ar_JO-clartts-medium")]
     public void FurtherLanguages_HaveAnOfflineVoice(string language, string key) =>
         Assert.That(PiperCatalog.VoicesFor(language).First().Voice.Key, Is.EqualTo(key));
 

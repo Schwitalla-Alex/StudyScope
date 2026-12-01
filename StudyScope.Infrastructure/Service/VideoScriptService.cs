@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -65,7 +65,7 @@ public partial class VideoScriptService : IVideoScriptService
         // Sprechtexte in der Sprache der Folien (Präsentation ohne Angabe: Einstellung, aufgelöst auf den Folientexten)
         var slideChunks = BuildSlideChunks(presentation);
         var language = ResultLanguage.FromCode(presentation.Language) ?? ResultLanguage.Resolve(outputLanguage, slideChunks);
-        var prompt = ResultLanguage.ApplyToPrompt(BuildPrompt(presentation), language);
+        var prompt = ResultLanguage.ApplyToSpokenPrompt(BuildPrompt(presentation), language);
         var raw = await _llmService.AskAsync(LlmRequest.ForTask(TaskKind.VideoScript, prompt, slideChunks, language), cancellationToken);
         var analysis = AnalyzeResponse(raw, presentation.Slides.Count);
         if (analysis.Value == null)

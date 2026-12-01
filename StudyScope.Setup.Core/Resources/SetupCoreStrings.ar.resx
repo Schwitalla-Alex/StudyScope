@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Folder_Empty" xml:space="preserve"><value>يرجى تحديد مجلد التثبيت.</value></data>
+  <data name="Folder_InvalidChars" xml:space="preserve"><value>يحتوي المسار على أحرف غير صالحة.</value></data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve"><value>يرجى إدخال مسار كامل (على سبيل المثال {example}).</value></data>
+  <data name="Folder_Invalid" xml:space="preserve"><value>المسار غير صالح.</value></data>
+  <data name="Folder_DriveRoot" xml:space="preserve"><value>يرجى تحديد مجلد فرعي بدلًا من محرك أقراص كامل.</value></data>
+  <data name="Folder_HomeDirectory" xml:space="preserve"><value>يرجى تحديد مجلد فرعي بدلًا من مجلد المستخدم.</value></data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve"><value>يجب ألا يتداخل مجلد التثبيت مع مجلد ملفات التعريف والإعدادات ({path}).</value></data>
+  <data name="Folder_IsFile" xml:space="preserve"><value>يوجد ملف بالفعل في هذا المسار.</value></data>
+  <data name="Folder_NotEmpty" xml:space="preserve"><value>المجلد ليس فارغًا. يرجى تحديد مجلد فارغ أو جديد.</value></data>
+  <data name="Install_NoPayload" xml:space="preserve"><value>لا يحتوي برنامج الإعداد هذا على حزمة تثبيت (إصدار المطوّرين بدون حمولة).</value></data>
+  <data name="Install_AppRunning" xml:space="preserve"><value>لا يزال StudyScope قيد التشغيل. يرجى إغلاق StudyScope وإعادة المحاولة.</value></data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve"><value>حزمة التثبيت غير صالحة (مسار غير مسموح به: {path}).</value></data>
+  <data name="Install_Cancelled" xml:space="preserve"><value>تم إلغاء التثبيت.</value></data>
+  <data name="Install_Failed" xml:space="preserve"><value>فشل التثبيت.</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>جارٍ التحضير للتثبيت…</value></data>
+  <data name="Progress_Copying" xml:space="preserve"><value>جارٍ نسخ {file}</value></data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve"><value>جارٍ إزالة الملفات القديمة…</value></data>
+  <data name="Progress_SettingPermissions" xml:space="preserve"><value>جارٍ تعيين أذونات الملفات…</value></data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve"><value>جارٍ إنشاء الاختصارات…</value></data>
+  <data name="Progress_Registering" xml:space="preserve"><value>جارٍ تسجيل التثبيت…</value></data>
+  <data name="Progress_UpdateDone" xml:space="preserve"><value>اكتمل التحديث.</value></data>
+  <data name="Progress_InstallDone" xml:space="preserve"><value>اكتمل التثبيت.</value></data>
+  <data name="Error_NoWriteAccess" xml:space="preserve"><value>لا توجد أذونات كتابة في مجلد التثبيت. يرجى تحديد مجلد آخر.</value></data>
+  <data name="Error_FileInUse" xml:space="preserve"><value>أحد الملفات قيد الاستخدام حاليًا. يرجى إغلاق StudyScope وإعادة المحاولة.</value></data>
+  <data name="Error_CopyFailed" xml:space="preserve"><value>حدث خطأ أثناء النسخ: {error}</value></data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve"><value>حدث خطأ أثناء النسخ: {error} يرجى تشغيل برنامج الإعداد مرة أخرى.</value></data>
+  <data name="Error_PackageCorrupt" xml:space="preserve"><value>حزمة التثبيت تالفة.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>خطأ غير متوقع: {error}</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>لم يتم العثور على تثبيت لـ StudyScope في هذا المجلد.</value></data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve"><value>جارٍ إزالة الاختصارات…</value></data>
+  <data name="Progress_Removing" xml:space="preserve"><value>جارٍ إزالة {file}</value></data>
+  <data name="Progress_RemovingCaches" xml:space="preserve"><value>جارٍ إزالة البيانات المخزنة مؤقتًا…</value></data>
+  <data name="Progress_RemovingUserData" xml:space="preserve"><value>جارٍ إزالة ملفات التعريف والإعدادات…</value></data>
+  <data name="Progress_Removed" xml:space="preserve"><value>تمت إزالة StudyScope.</value></data>
+  <data name="Shortcut_MenuWindows" xml:space="preserve"><value>اختصار في قائمة «ابدأ»</value></data>
+  <data name="Shortcut_MenuLinux" xml:space="preserve"><value>إدخال في قائمة التطبيقات (مع «{action}»)</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>StudyScope – برنامج تعليمي بدعم من الذكاء الاصطناعي</value></data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve"><value>يتعذّر إنشاء اختصارات على هذا النظام (WScript.Shell مفقود).</value></data>
+  <data name="Desktop_GenericName" xml:space="preserve"><value>برنامج تعليمي</value></data>
+  <data name="Desktop_Comment" xml:space="preserve"><value>التعلم من موادك الخاصة باستخدام الذكاء الاصطناعي: الدردشة والبطاقات التعليمية والخريطة الذهنية والاختبارات والمزيد</value></data>
+  <data name="Desktop_Keywords" xml:space="preserve"><value>تعلم;بطاقات تعليمية;PDF;ذكاء اصطناعي;خريطة ذهنية;اختبار;عرض تقديمي;تقرير;جدول;صوت;بودكاست;فيديو;</value></data>
+  <data name="Desktop_UninstallAction" xml:space="preserve"><value>إلغاء تثبيت StudyScope</value></data>
+  <data name="Prerequisite_WebView2Missing" xml:space="preserve"><value>يتطلب StudyScope وقت تشغيل Microsoft Edge WebView2، ولم يتم العثور عليه على هذا الكمبيوتر.
+
+يرجى تثبيت وقت التشغيل من موقع Microsoft على الويب، ثم تشغيل برنامج الإعداد مرة أخرى.</value></data>
+  <data name="Prerequisite_WebKitMissing" xml:space="preserve"><value>لم يتم العثور على WebKitGTK 4.1. يرجى تثبيته، على سبيل المثال في Ubuntu:
+  {command}
+ثم تشغيل برنامج الإعداد مرة أخرى (يُفضّل عبر install.sh).</value></data>
+</root>

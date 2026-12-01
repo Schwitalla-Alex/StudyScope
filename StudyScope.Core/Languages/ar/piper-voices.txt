@@ -1,0 +1,6 @@
+# Offline-Stimmen (Piper) für Arabisch – eine Zeile je Stimme: Schlüssel = female|male, Reihenfolge = Vorrang.
+# Der Schlüssel muss im Katalog stehen (StudyScope.Core/Models/PiperCatalog.cs, mit Adresse, Größe, SHA-256 und Lizenz).
+# Nur Stimmen mit Lizenz ohne Einschränkung bzw. mit Namensnennung (CC0, gemeinfrei, CC-BY, MIT).
+# clartts: klassischer Vortragsstil (Hörbuch), braucht vokalisierten Text – Audio-/Video-Skripte auf Arabisch werden
+# deshalb vokalisiert erzeugt (ResultLanguage.ApplyToSpokenPrompt).
+ar_JO-clartts-medium = male

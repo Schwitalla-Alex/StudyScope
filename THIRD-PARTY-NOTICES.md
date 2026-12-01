@@ -71,12 +71,13 @@ Von Hugging Face [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voi
 | `sl_SI-artur-medium` | Slovenščina | CC BY 4.0 | ARTUR Studio TTS (ppisljar), CC BY 4.0, https://huggingface.co/datasets/ppisljar/artur_studio_tts/ |
 | `uk_UA-ukrainian_tts-medium` | Українська | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Sprecherin „tetiana“ des Modells ukrainian_tts / speaker “tetiana” |
 | `ru_RU-dmitri-medium` | Русский | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `ar_JO-clartts-medium` | العربية | CC BY 4.0 | ClArTTS – Classical Arabic Text-to-Speech Corpus (Hörbuch, ein Sprecher / audiobook, one speaker), CC BY 4.0, https://www.clartts.com/ |
 
-thorsten, joe, davefx, pim, talesyntese, harri, mihai und dimitar sind vom Basismodell „rdh“ (CC0) feinjustiert, nst, rapunzelina, artur und ukrainian_tts von Grund auf trainiert; siwis, paola, tugão, gosia, jirka, lili, anna und dmitri vom
+thorsten, joe, davefx, pim, talesyntese, harri, mihai, dimitar und clartts sind vom Basismodell „rdh“ (CC0) feinjustiert, nst, rapunzelina, artur und ukrainian_tts von Grund auf trainiert; siwis, paola, tugão, gosia, jirka, lili, anna und dmitri vom
 Basismodell „hifi_tts_92“, das auf dem Datensatz Hi-Fi TTS (CC BY 4.0, Sprecherin Cori Samuel) beruht – diese Stimmen
 stehen deshalb hier mit CC BY 4.0 und Namensnennung, auch wenn der Datensatz der Stimme selbst CC0 ist. Aufgenommen
 werden nur Stimmen mit Lizenz ohne Einschränkung bzw. mit Namensnennung (CC0, gemeinfrei, CC-BY, MIT).
-thorsten, joe, davefx, pim, talesyntese, harri, mihai and dimitar are fine-tuned from the CC0 "rdh" base model, nst, rapunzelina, artur and ukrainian_tts are trained from scratch; siwis, paola, tugão, gosia, jirka, lili, anna and dmitri from the
+thorsten, joe, davefx, pim, talesyntese, harri, mihai, dimitar and clartts are fine-tuned from the CC0 "rdh" base model, nst, rapunzelina, artur and ukrainian_tts are trained from scratch; siwis, paola, tugão, gosia, jirka, lili, anna and dmitri from the
 "hifi_tts_92" base model, which is based on the Hi-Fi TTS dataset (CC BY 4.0, reader Cori Samuel) – these voices are
 therefore listed with CC BY 4.0 and attribution, even where the voice's own dataset is CC0. Only voices with
 unrestricted or attribution-only licenses are included.

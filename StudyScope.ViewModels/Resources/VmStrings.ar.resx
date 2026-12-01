@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Chat" xml:space="preserve"><value>الدردشة والأسئلة</value></data>
+  <data name="Tab_Cards" xml:space="preserve"><value>البطاقات التعليمية</value></data>
+  <data name="Tab_Mindmap" xml:space="preserve"><value>الخريطة الذهنية</value></data>
+  <data name="Tab_Presentation" xml:space="preserve"><value>العرض التقديمي</value></data>
+  <data name="Tab_Quiz" xml:space="preserve"><value>الاختبار</value></data>
+  <data name="Tab_Tables" xml:space="preserve"><value>جدول البيانات</value></data>
+  <data name="Tab_Audio" xml:space="preserve"><value>الصوت</value></data>
+  <data name="Tab_Video" xml:space="preserve"><value>الفيديو</value></data>
+  <data name="Tab_Reports" xml:space="preserve"><value>التقارير</value></data>
+  <data name="Menu_SettingsAi" xml:space="preserve"><value>نموذج الذكاء الاصطناعي</value></data>
+  <data name="Menu_SettingsSpeech" xml:space="preserve"><value>تحويل النص إلى كلام</value></data>
+  <data name="Menu_SettingsExport" xml:space="preserve"><value>تصدير</value></data>
+  <data name="Menu_SettingsAppearance" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Menu_About" xml:space="preserve"><value>حول StudyScope</value></data>
+  <data name="Menu_Support" xml:space="preserve"><value>دعم StudyScope ❤</value></data>
+  <data name="Menu_OpenFile" xml:space="preserve"><value>فتح ملف…</value></data>
+  <data name="Menu_NewProfile" xml:space="preserve"><value>ملف تعريف جديد…</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>تعليمات</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>إنهاء</value></data>
+  <data name="Layout_ShowSidebarAuto" xml:space="preserve"><value>إظهار الشريط الجانبي (Ctrl+B) – يتم إخفاؤه تلقائيًا عندما تكون النافذة ضيقة</value></data>
+  <data name="Layout_ShowSidebar" xml:space="preserve"><value>إظهار الشريط الجانبي (Ctrl+B)</value></data>
+  <data name="Layout_HideSidebar" xml:space="preserve"><value>إخفاء الشريط الجانبي (Ctrl+B)</value></data>
+  <data name="Layout_Badge_Profile" xml:space="preserve"><value>ملف التعريف: {profile}</value></data>
+  <data name="Layout_Badge_NoDocuments" xml:space="preserve"><value>لم يتم تحميل أي مستندات</value></data>
+  <data name="Layout_Badge_NoneActive" xml:space="preserve"><value>{total, plural, zero {لا توجد مستندات} one {المستند الوحيد غير نشط} two {لا يوجد مستند نشط من بين مستندين} few {لا يوجد مستند نشط من بين # مستندات} many {لا يوجد مستند نشط من بين # مستندًا} other {لا يوجد مستند نشط من بين # مستند}}</value></data>
+  <data name="Layout_Badge_Active" xml:space="preserve"><value>نشط ({active} من {total}):</value></data>
+  <data name="Layout_Badge_More" xml:space="preserve"><value>… و{count} غيرها</value></data>
+  <data name="Layout_Badge_ClickToShow" xml:space="preserve"><value>انقر للإظهار</value></data>
+  <data name="Layout_Badge_WebOn" xml:space="preserve"><value>🌐 البحث على الويب في الدردشة مفعّل</value></data>
+  <data name="Docs_LoadingModel" xml:space="preserve"><value>جارٍ تحميل النموذج…</value></data>
+  <data name="Docs_NoAiConfigured" xml:space="preserve"><value>لم يتم تكوين ذكاء اصطناعي</value></data>
+  <data name="Docs_ProfileExists" xml:space="preserve"><value>يوجد ملف تعريف باسم «{name}» بالفعل. يرجى تحديده من القائمة في الأعلى أو اختيار اسم آخر.</value></data>
+  <data name="Appearance_System" xml:space="preserve"><value>حسب النظام</value></data>
+  <data name="Appearance_System_Hint" xml:space="preserve"><value>يتبع إعداد Windows أو Linux، حتى عند تغييره.</value></data>
+  <data name="Appearance_Light" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Appearance_Light_Hint" xml:space="preserve"><value>مظهر فاتح دائمًا.</value></data>
+  <data name="Appearance_Dark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Appearance_Dark_Hint" xml:space="preserve"><value>مظهر داكن دائمًا.</value></data>
+  <data name="Appearance_Saved" xml:space="preserve"><value>تم حفظ المظهر.</value></data>
+  <data name="Export_CheckFailed" xml:space="preserve"><value>⚠️ فشل التحقق: {error}</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>✓ تم الحفظ. {status}</value></data>
+  <data name="Export_SavedNotFound" xml:space="preserve"><value>تم الحفظ – لكن لم يتم العثور على ffmpeg.</value></data>
+  <data name="Common_SaveFailed" xml:space="preserve"><value>⚠️ تعذّر الحفظ: {error}</value></data>
+  <data name="Speech_VoiceFemale" xml:space="preserve"><value>{voice} (أنثى)</value></data>
+  <data name="Speech_VoiceMale" xml:space="preserve"><value>{voice} (ذكر)</value></data>
+  <data name="Speech_KeyFromChat" xml:space="preserve"><value>يتم استخدام مفتاح Gemini من إعدادات الذكاء الاصطناعي لملف التعريف هذا. لا حاجة إلى مفتاح منفصل.</value></data>
+  <data name="Speech_NoKey" xml:space="preserve"><value>لا يوجد مفتاح بعد – خدمة Gemini TTS معطّلة في علامة التبويب «الصوت». يمكن الحصول على مفتاح مجانًا من Google AI Studio.</value></data>
+  <data name="Speech_OwnKey" xml:space="preserve"><value>يتم استخدام هذا المفتاح المنفصل (محفوظ مشفّرًا في ملف التعريف). يبقى الذكاء الاصطناعي للدردشة دون تغيير.</value></data>
+  <data name="Speech_Saved" xml:space="preserve"><value>✓ تم حفظ إعدادات تحويل النص إلى كلام لملف التعريف «{profile}».</value></data>
+  <data name="Speech_TestFailed" xml:space="preserve"><value>⚠️ فشل اختبار الاتصال: {error}</value></data>
+  <data name="Provider_FakeAi" xml:space="preserve"><value>ذكاء اصطناعي وهمي (وضع الاختبار)</value></data>
+  <data name="Provider_Ollama" xml:space="preserve"><value>Ollama (محلي)</value></data>
+  <data name="Provider_LmStudio" xml:space="preserve"><value>LM Studio (محلي)</value></data>
+  <data name="Provider_OpenAi" xml:space="preserve"><value>OpenAI (GPT-4)</value></data>
+  <data name="Provider_Gemini" xml:space="preserve"><value>Google Gemini</value></data>
+  <data name="Provider_Mistral" xml:space="preserve"><value>Mistral AI</value></data>
+  <data name="Provider_Custom" xml:space="preserve"><value>مخصص</value></data>
+  <data name="Provider_Unknown" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>جارٍ التحقق من الاتصال…</value></data>
+  <data name="Settings_ConnectFailed" xml:space="preserve"><value>خطأ: فشل الاتصال. يرجى التحقق من الإعدادات.</value></data>
+  <data name="Settings_ConnectedSaved" xml:space="preserve"><value>تم الاتصال والحفظ.</value></data>
+  <data name="Settings_ConnectFailedDetail" xml:space="preserve"><value>فشل الاتصال: {error}</value></data>
+  <data name="Settings_ModelsFound" xml:space="preserve"><value>{count, plural, zero {✓ تم الاتصال. لم يتم العثور على أي نموذج.} one {✓ تم الاتصال. تم العثور على نموذج واحد.} two {✓ تم الاتصال. تم العثور على نموذجين.} few {✓ تم الاتصال. تم العثور على # نماذج.} many {✓ تم الاتصال. تم العثور على # نموذجًا.} other {✓ تم الاتصال. تم العثور على # نموذج.}}</value></data>
+  <data name="Settings_NoModels" xml:space="preserve"><value>⚠️ لم يتم العثور على أي نماذج. يرجى التحقق من مفتاح API أو عنوان الخادم.</value></data>
+  <data name="Common_WarningDetail" xml:space="preserve"><value>⚠️ {message}</value></data>
+  <data name="Common_ErrorDetail" xml:space="preserve"><value>خطأ: {message}</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>لم يتم تلقي أي إجابة من نموذج اللغة.</value></data>
+  <data name="Chat_Cancelled" xml:space="preserve"><value>تم إلغاء الطلب من قبل المستخدم.</value></data>
+  <data name="Chat_RequestFailed" xml:space="preserve"><value>فشل الطلب: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>ملاحظة: لا يوجد سجل محادثة للتصدير بعد.</value></data>
+  <data name="Chat_LogFilePrefix" xml:space="preserve"><value>محضرالدردشة</value></data>
+  <data name="Chat_LogSaved" xml:space="preserve"><value>تم حفظ المحضر في:
+{path}</value></data>
+  <data name="Chat_SaveFailed" xml:space="preserve"><value>تعذّر الحفظ: {error}</value></data>
+  <data name="Chat_Log_Title" xml:space="preserve"><value>محضر الدردشة في STUDYSCOPE</value></data>
+  <data name="Chat_Log_Created" xml:space="preserve"><value>تاريخ الإنشاء: {date}</value></data>
+  <data name="Chat_Log_Messages" xml:space="preserve"><value>عدد الرسائل: {count}</value></data>
+  <data name="Chat_Log_User" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="Chat_Log_Assistant" xml:space="preserve"><value>المساعد (الذكاء الاصطناعي)</value></data>
+  <data name="Chat_Log_System" xml:space="preserve"><value>النظام</value></data>
+  <data name="Chat_Log_Liked" xml:space="preserve"><value>👍 مفيد / جيد</value></data>
+  <data name="Chat_Log_Disliked" xml:space="preserve"><value>👎 غير مفيد / يحتاج إلى تحسين</value></data>
+  <data name="Chat_Log_Unrated" xml:space="preserve"><value>— بدون تقييم</value></data>
+  <data name="Chat_Log_Rating" xml:space="preserve"><value>[التقييم: {rating}]</value></data>
+  <data name="Chat_Log_Sources" xml:space="preserve"><value>المصادر:</value></data>
+  <data name="Chat_Web_SkippedMindmap" xml:space="preserve"><value>بدون بحث على الويب، لأن السؤال مصدره الخريطة الذهنية. للبحث على الويب، يرجى كتابة السؤال يدويًا.</value></data>
+  <data name="Chat_Web_NoResults" xml:space="preserve"><value>لا توجد نتائج من الويب – الإجابة مستندة إلى المواد فقط.</value></data>
+  <data name="Chat_Web_Unavailable" xml:space="preserve"><value>البحث على الويب غير متاح: {error} الإجابة مستندة إلى المواد فقط.</value></data>
+  <data name="Speech_PrivacyHint" xml:space="preserve"><value>الخصوصية: عند استخدام Gemini TTS يتم إرسال نص الحلقة إلى Google. في المستوى المجاني، يمكن لشركة Google استخدام المدخلات لتحسين خدماتها.</value></data>
+  <data name="Common_Regenerate" xml:space="preserve"><value>إعادة الإنشاء</value></data>
+  <data name="GenStatus_TipFewerDocuments" xml:space="preserve"><value>يرجى تحديد عدد أقل من المستندات في المرة الواحدة حتى تكون الإجابة أقصر.</value></data>
+  <data name="GenStatus_TipOtherModel" xml:space="preserve"><value>يرجى اختيار نموذج أكبر أو مختلف في الإعدادات. كثيرًا ما تقطع النماذج المحلية الصغيرة الإجابات الطويلة.</value></data>
+  <data name="GenStatus_TipCheckSettings" xml:space="preserve"><value>يرجى التحقق في الإعدادات من الاتصال والنموذج ومفتاح API عند الحاجة («حفظ واتصال»).</value></data>
+  <data name="GenStatus_TipRetry" xml:space="preserve"><value>يرجى النقر على «{button}» مرة أخرى – يجيب الذكاء الاصطناعي بشكل مختلف قليلًا في كل مرة.</value></data>
+  <data name="GenStatus_NoContent" xml:space="preserve"><value>⚠️ تعذّر قراءة أي نص من المستندات المحددة.</value></data>
+  <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>يرجى التحقق من أن الملفات لا تزال موجودة وتحتوي على نص (ملفات PDF الممسوحة ضوئيًا دون التعرف على النص تحتوي على صور فقط).</value></data>
+  <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ لم يقدّم الذكاء الاصطناعي أي إجابة.</value></data>
+  <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>للنماذج المحلية: هل Ollama أو LM Studio قيد التشغيل وهل تم تحميل النموذج؟</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ أبلغت خدمة الذكاء الاصطناعي عن خطأ، لذا تعذّر إنشاء {subject, select, mindmap {الخريطة الذهنية} presentation {العرض التقديمي} topicList {قائمة المواضيع} quiz {الاختبار} audioScript {نص الحلقة الصوتية} dataTable {جدول البيانات} newRows {صفوف جديدة} report {التقرير} videoScript {نص الفيديو} other {أي نتيجة}}.</value></data>
+  <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>رسالة الخدمة: «{message}»</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ أجاب الذكاء الاصطناعي بنص عادي بدلًا من {subject, select, mindmap {خريطة ذهنية} presentation {عرض تقديمي} topicList {قائمة مواضيع} quiz {اختبار} audioScript {نص حلقة صوتية} dataTable {جدول بيانات} newRows {صفوف جديدة} report {تقرير} videoScript {نص فيديو} other {النتيجة المتوقعة}}.</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ لم يعثر الذكاء الاصطناعي في المستندات على مواضيع تصلح لـ{subject, select, mindmap {خريطة ذهنية} presentation {عرض تقديمي} topicList {قائمة مواضيع} quiz {اختبار} audioScript {نص حلقة صوتية} dataTable {جدول بيانات} newRows {صفوف جديدة} report {تقرير} videoScript {نص فيديو} other {أي نتيجة}}.</value></data>
+  <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>يرجى استخدام مستندات تحتوي على مزيد من النص المتصل.</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ كانت إجابة الذكاء الاصطناعي غير مكتملة أو غير صالحة، لذا تعذّر إنشاء {subject, select, mindmap {الخريطة الذهنية} presentation {العرض التقديمي} topicList {قائمة المواضيع} quiz {الاختبار} audioScript {نص الحلقة الصوتية} dataTable {جدول البيانات} newRows {صفوف جديدة} report {التقرير} videoScript {نص الفيديو} other {أي نتيجة}}.</value></data>
+  <data name="Mindmap_Create" xml:space="preserve"><value>إنشاء خريطة ذهنية</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ تم إنشاء الخريطة الذهنية ({count, plural, zero {بلا مواضيع} one {موضوع واحد} two {موضوعان} few {# مواضيع} many {# موضوعًا} other {# موضوع}}). انقر على موضوع لعرض التفاصيل.</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ تم إنشاء الخريطة الذهنية ({count, plural, zero {بلا مواضيع} one {موضوع واحد} two {موضوعان} few {# مواضيع} many {# موضوعًا} other {# موضوع}}). لكن إجابة الذكاء الاصطناعي كانت غير مكتملة أو غير صالحة، لذا قد تكون بعض المواضيع مفقودة.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>للحصول على خريطة ذهنية كاملة، انقر على «{button}» – يجيب الذكاء الاصطناعي بشكل مختلف قليلًا في كل مرة.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>فقط في حالة المواد الكبيرة جدًا: تحديد عدد أقل من المستندات حتى تكون الإجابة أقصر.</value></data>
+  <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي لإنشاء خريطة ذهنية.</value></data>
+  <data name="Mindmap_Cancelled" xml:space="preserve"><value>تم إلغاء إنشاء الخريطة الذهنية.</value></data>
+  <data name="Mindmap_Error" xml:space="preserve"><value>⚠️ تعذّر إنشاء الخريطة الذهنية: {error}</value></data>
+  <data name="Mindmap_Deleted" xml:space="preserve"><value>✓ تم حذف الخريطة الذهنية لملف التعريف هذا.</value></data>
+  <data name="Mindmap_SourceInfo" xml:space="preserve"><value>تاريخ الإنشاء: {date}</value></data>
+  <data name="Mindmap_SourceInfoWithSources" xml:space="preserve"><value>تاريخ الإنشاء: {date}، المصادر: {sources}</value></data>
+  <data name="Mindmap_Zoom" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Mindmap_QuestionOverview" xml:space="preserve"><value>أعطني نظرة عامة على «{topic}» استنادًا إلى موادي.</value></data>
+  <data name="Mindmap_QuestionInContext" xml:space="preserve"><value>اشرح لي «{topic}» في سياق «{parent}» استنادًا إلى موادي.</value></data>
+  <data name="Presentation_GenerateAi" xml:space="preserve"><value>إنشاء بالذكاء الاصطناعي</value></data>
+  <data name="Presentation_Present" xml:space="preserve"><value>▶ تقديم</value></data>
+  <data name="Presentation_DefaultFileName" xml:space="preserve"><value>عرض تقديمي</value></data>
+  <data name="Presentation_SourceInfo" xml:space="preserve"><value>{count, plural, zero {لا توجد شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}، تم الإنشاء {origin, select, mindmap {من الخريطة الذهنية} other {بواسطة الذكاء الاصطناعي}} بتاريخ {date}</value></data>
+  <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, zero {لا توجد شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}، تم الإنشاء {origin, select, mindmap {من الخريطة الذهنية} other {بواسطة الذكاء الاصطناعي}} بتاريخ {date} – المصادر: {sources}</value></data>
+  <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي لإنشاء عرض تقديمي.</value></data>
+  <data name="Presentation_Cancelled" xml:space="preserve"><value>تم إلغاء إنشاء العرض التقديمي.</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ تم إنشاء العرض التقديمي ({count, plural, zero {بلا شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}). يبدأ وضع العرض التقديمي بالنقر على «{button}».</value></data>
+  <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ تم إنشاء العرض التقديمي ({count, plural, zero {بلا شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}). لكن إجابة الذكاء الاصطناعي كانت غير مكتملة أو غير صالحة، لذا قد تكون بعض الشرائح مفقودة.</value></data>
+  <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>للحصول على عرض تقديمي كامل، يرجى إعادة الإنشاء أو اختيار عدد أقل من الشرائح أو المستندات.</value></data>
+  <data name="Presentation_Error" xml:space="preserve"><value>⚠️ تعذّر إنشاء العرض التقديمي: {error}</value></data>
+  <data name="Presentation_NoMindmap" xml:space="preserve"><value>⚠️ لا توجد خريطة ذهنية لملف التعريف هذا بعد.</value></data>
+  <data name="Presentation_NoMindmap_TipCreate" xml:space="preserve"><value>يرجى أولًا إنشاء خريطة ذهنية في علامة التبويب «🧠 {tab}».</value></data>
+  <data name="Presentation_NoMindmap_TipAi" xml:space="preserve"><value>أو يمكن إنشاء العرض التقديمي مباشرةً من المستندات بالنقر على «✨ {button}».</value></data>
+  <data name="Presentation_FromMindmapDone" xml:space="preserve"><value>✓ تم إنشاء العرض التقديمي من الخريطة الذهنية ({count, plural, zero {بلا شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}).</value></data>
+  <data name="Presentation_Deleted" xml:space="preserve"><value>✓ تم حذف العرض التقديمي لملف التعريف هذا.</value></data>
+  <data name="Presentation_PptxExported" xml:space="preserve"><value>✓ تم التصدير بتنسيق PowerPoint: {file}</value></data>
+  <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ تعذّر التصدير إلى PowerPoint: {error}</value></data>
+  <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>هل لا يزال الملف مفتوحًا في PowerPoint؟ يرجى إغلاقه وإعادة التصدير.</value></data>
+  <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ موضوع جديد</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ اقتراح مواضيع</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>▶ بدء الاختبار</value></data>
+  <data name="Quiz_FormNameMissing" xml:space="preserve"><value>يرجى إدخال اسم للموضوع.</value></data>
+  <data name="Quiz_FormNameExists" xml:space="preserve"><value>يوجد موضوع باسم «{name}» بالفعل.</value></data>
+  <data name="Quiz_FormNoDocuments" xml:space="preserve"><value>يرجى تحديد مستند واحد على الأقل تستمد منه الأسئلة.</value></data>
+  <data name="Quiz_TopicSaved" xml:space="preserve"><value>✓ تم حفظ الموضوع «{name}».</value></data>
+  <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ تم إنشاء الموضوع «{name}». سيتم إنشاء الأسئلة عند أول اختبار.</value></data>
+  <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ تم حذف الموضوع «{name}».</value></data>
+  <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ تم تجاهل أسئلة «{name}». سيتم إنشاء أسئلة جديدة في الاختبار التالي.</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي ليتمكن الذكاء الاصطناعي من اقتراح مواضيع.</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 جارٍ قراءة المستندات والبحث عن مواضيع…</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>تم إلغاء البحث عن المواضيع.</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>لم يعثر الذكاء الاصطناعي إلا على مواضيع موجودة بالفعل.</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ تعذّر البحث عن المواضيع: {error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ تمت إضافة المواضيع المقترحة ({count, plural, zero {لا شيء} one {موضوع واحد} two {موضوعان} few {# مواضيع} many {# موضوعًا} other {# موضوع}}) وتحديدها للاختبار التالي.</value></data>
+  <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ يرجى تحديد موضوع واحد على الأقل للاختبار.</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>يمكن إنشاء موضوع عبر «{newTopic}» أو ترك الذكاء الاصطناعي يقترح مواضيع عبر «{suggest}».</value></data>
+  <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ يرجى تحديد نوع واحد على الأقل من الأسئلة.</value></data>
+  <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ جارٍ إنشاء أسئلة حول «{topic}»… ({done} من {total} من الأسئلة الجديدة)</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ لا توجد أسئلة للمواضيع وأنواع الأسئلة المحددة.</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>يرجى تحديد مزيد من أنواع الأسئلة أو المواضيع.</value></data>
+  <data name="Quiz_Partial" xml:space="preserve"><value>تعذّر إنشاء أكثر من {count} من أصل {requested} من الأسئلة – يبدأ الاختبار بها.</value></data>
+  <data name="Quiz_Partial_Tip" xml:space="preserve"><value>لمزيد من الأسئلة: إضافة مستندات أخرى إلى الموضوع أو اختيار نموذج أكبر.</value></data>
+  <data name="Quiz_RunningNote" xml:space="preserve"><value>الاختبار قيد التشغيل. ملاحظة:</value></data>
+  <data name="Quiz_RepairedNote" xml:space="preserve"><value>كانت إحدى إجابات الذكاء الاصطناعي غير مكتملة أو غير صالحة؛ تم الاحتفاظ بالأسئلة المكتملة فقط.</value></data>
+  <data name="Quiz_GenerateCancelled" xml:space="preserve"><value>تم إلغاء إنشاء الأسئلة. تبقى الأسئلة التي تم إنشاؤها بالفعل في بنك الأسئلة.</value></data>
+  <data name="Quiz_StartError" xml:space="preserve"><value>⚠️ تعذّر بدء الاختبار: {error}</value></data>
+  <data name="Quiz_MissingDocuments" xml:space="preserve"><value>غير موجود (تم نقله أو حذفه؟): {files}. يمكن تعديل مستندات الموضوع عبر ✏️.</value></data>
+  <data name="Quiz_NoWrongQuestions" xml:space="preserve"><value>لا توجد أسئلة بإجابات خاطئة لإعادتها.</value></data>
+  <data name="Quiz_HistoryCleared" xml:space="preserve"><value>✓ تم حذف السجل.</value></data>
+  <data name="Quiz_Verdict_Excellent" xml:space="preserve"><value>ممتاز! 🎉</value></data>
+  <data name="Quiz_Verdict_VeryGood" xml:space="preserve"><value>أحسنت صنعًا! 👍</value></data>
+  <data name="Quiz_Verdict_Good" xml:space="preserve"><value>جيد – مع قليل من المراجعة سيترسخ قريبًا. 💪</value></data>
+  <data name="Quiz_Verdict_KeepGoing" xml:space="preserve"><value>هناك مجال للتحسن – يرجى إعادة الأسئلة الخاطئة. 📚</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>المصطلحات والتعريفات</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>مقارنة</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>مخطط زمني</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>الأشخاص والإسهامات</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>الصيغ والمؤشرات</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>تعليمات مخصصة</value></data>
+  <data name="DtTemplate_Terms_Desc" xml:space="preserve"><value>مصطلحات تخصصية مع تعريف قصير ومثال.</value></data>
+  <data name="DtTemplate_Comparison_Desc" xml:space="preserve"><value>نظريات أو طرق أو نماذج تتم مقارنتها حسب خصائصها.</value></data>
+  <data name="DtTemplate_Timeline_Desc" xml:space="preserve"><value>أحداث مع التاريخ والأهمية بترتيب زمني.</value></data>
+  <data name="DtTemplate_People_Desc" xml:space="preserve"><value>أشخاص مع إسهاماتهم وأعمالهم وعصرهم.</value></data>
+  <data name="DtTemplate_Formulas_Desc" xml:space="preserve"><value>صيغ ومؤشرات وكميات مع المعنى والوحدة.</value></data>
+  <data name="DtTemplate_Custom_Desc" xml:space="preserve"><value>وصف ما يجب أن يحتويه الجدول – مع الأعمدة اختياريًا.</value></data>
+  <data name="DtTemplate_Terms_Columns" xml:space="preserve"><value>المصطلح، التعريف، المثال</value></data>
+  <data name="DtTemplate_Comparison_Columns" xml:space="preserve"><value>الموضوع، الفكرة الأساسية، الخصائص، المزايا، العيوب</value></data>
+  <data name="DtTemplate_Timeline_Columns" xml:space="preserve"><value>التاريخ، الحدث، الأهمية</value></data>
+  <data name="DtTemplate_People_Columns" xml:space="preserve"><value>الشخص، تواريخ الحياة، الإسهام، العمل / اشتهر بـ</value></data>
+  <data name="DtTemplate_Formulas_Columns" xml:space="preserve"><value>الاسم، الصيغة / القيمة، المعنى، الوحدة</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>دليل الدراسة</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>ملخص / إحاطة</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>مسرد المصطلحات</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>الأسئلة الشائعة</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>تعليمات مخصصة</value></data>
+  <data name="ReportTemplate_StudyGuide_Desc" xml:space="preserve"><value>يلخص المفاهيم المهمة مع المصطلحات والخلاصات وأسئلة المراجعة – مثالي للدراسة.</value></data>
+  <data name="ReportTemplate_Briefing_Desc" xml:space="preserve"><value>النقاط الرئيسية بإيجاز لنظرة عامة سريعة، مع خاتمة.</value></data>
+  <data name="ReportTemplate_Glossary_Desc" xml:space="preserve"><value>المصطلحات التخصصية المهمة مع شرح واضح، مجمّعة حسب الموضوع.</value></data>
+  <data name="ReportTemplate_Faq_Desc" xml:space="preserve"><value>أسئلة شائعة حول المادة مع إجابات مفصلة.</value></data>
+  <data name="ReportTemplate_Custom_Desc" xml:space="preserve"><value>وصف ما يجب أن يحتويه التقرير.</value></data>
+  <data name="DataTable_Generate" xml:space="preserve"><value>✨ إنشاء جدول</value></data>
+  <data name="DataTable_AddMoreRows" xml:space="preserve"><value>✨ إضافة مزيد من الصفوف</value></data>
+  <data name="DataTable_RowLimitHint" xml:space="preserve"><value>وصل الجدول إلى الحد الأقصى لعدد الصفوف ({max}). يرجى حذف صفوف أو إنشاء جدول جديد (مثلًا مع تحديد موضوع).</value></data>
+  <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي – ينشأ الجدول منه.</value></data>
+  <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ يرجى في «{custom}» وصف ما يجب أن يحتويه الجدول أو إدخال الأعمدة المطلوبة.</value></data>
+  <data name="DataTable_Cancelled" xml:space="preserve"><value>تم إلغاء إنشاء الجدول.</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>يرجى إدخال ما يجب البحث عنه على الويب – أو إلغاء تحديد خانة الاختيار «البحث على الويب أيضًا».</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>تم تغيير خدمة البحث. يرجى تحديد خانة الاختيار «البحث على الويب أيضًا» مرة أخرى وتأكيد الملاحظة.</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>البحث على الويب غير متاح: {error} تم استخدام المواد فقط.</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>لم يعثر البحث على الويب على أي نتائج. تم استخدام المواد فقط.</value></data>
+  <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, zero {لا يوجد صف يستند إلى الويب.} one {يستند صف واحد إلى الويب.} two {يستند صفان إلى الويب.} few {يستند # صفوف إلى الويب.} many {يستند # صفًا إلى الويب.} other {يستند # صف إلى الويب.}}</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>يتم إرسال نص البحث هذا فقط إلى {provider} – دون مقتطفات أو أسماء ملفات أو عناوين.</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>يتم إرسال نص البحث هذا فقط إلى Tavily – دون مقتطفات أو أسماء ملفات أو عناوين. التكلفة: رصيد واحد لكل تقرير.</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, zero {لم يستخدم الذكاء الاصطناعي أي معلومات من الويب.} one {تم الاستشهاد بمصدر واحد من الويب.} two {تم الاستشهاد بمصدرين من الويب.} few {تم الاستشهاد بـ# مصادر من الويب.} many {تم الاستشهاد بـ# مصدرًا من الويب.} other {تم الاستشهاد بـ# مصدر من الويب.}}</value></data>
+  <data name="DataTable_WebHintTavily" xml:space="preserve"><value>يتم إرسال نص البحث هذا فقط إلى Tavily – دون مقتطفات أو أسماء ملفات أو عناوين. التكلفة: رصيد واحد لكل عملية إنشاء أو إضافة.</value></data>
+  <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ تم إنشاء الجدول ({count, plural, zero {بلا صفوف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}). لكن إجابة الذكاء الاصطناعي كانت غير مكتملة، لذا قد تكون بعض الصفوف مفقودة.</value></data>
+  <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>يمكن إكمال الجدول عبر «{button}».</value></data>
+  <data name="DataTable_TipTopicShorter" xml:space="preserve"><value>في حالة المواد الكبيرة جدًا: إدخال موضوع حتى تكون الإجابة أقصر.</value></data>
+  <data name="DataTable_Created" xml:space="preserve"><value>✓ تم إنشاء الجدول «{title}»: {rows, plural, zero {بلا صفوف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}} و{columns, plural, zero {بلا أعمدة} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}}.</value></data>
+  <data name="DataTable_GenerateFailed" xml:space="preserve"><value>⚠️ تعذّر إنشاء الجدول: {error}</value></data>
+  <data name="DataTable_SourcesMissing" xml:space="preserve"><value>⚠️ لم تعد المستندات المصدر للجدول موجودة. يرجى تحديد مستندات في الشريط الجانبي.</value></data>
+  <data name="DataTable_AppendCancelled" xml:space="preserve"><value>تم إلغاء إضافة الصفوف.</value></data>
+  <data name="DataTable_OnlyDuplicates" xml:space="preserve"><value>لم يقدّم الذكاء الاصطناعي إلا صفوفًا موجودة بالفعل في الجدول ({count}). يبقى الجدول دون تغيير.</value></data>
+  <data name="DataTable_NoNewRows" xml:space="preserve"><value>لم يعثر الذكاء الاصطناعي على صفوف جديدة. يبقى الجدول دون تغيير.</value></data>
+  <data name="DataTable_TipRetryOtherExcerpt" xml:space="preserve"><value>إعادة المحاولة – كل محاولة تقرأ مقتطفًا مختلفًا من المستندات.</value></data>
+  <data name="DataTable_TipMoreDocuments" xml:space="preserve"><value>تحديد مزيد من المستندات أو إنشاء جدول جديد بموضوع مختلف.</value></data>
+  <data name="DataTable_RowsAdded" xml:space="preserve"><value>✓ تمت إضافة {count, plural, zero {أي صف جديد} one {صف جديد واحد} two {صفين جديدين} few {# صفوف جديدة} many {# صفًا جديدًا} other {# صف جديد}}.</value></data>
+  <data name="DataTable_RowsAddedWithDuplicates" xml:space="preserve"><value>✓ تمت إضافة {count, plural, zero {أي صف جديد} one {صف جديد واحد} two {صفين جديدين} few {# صفوف جديدة} many {# صفًا جديدًا} other {# صف جديد}} (تم تخطي {duplicates, plural, zero {أي تكرار} one {تكرار واحد} two {تكرارين} few {# تكرارات} many {# تكرارًا} other {# تكرار}}).</value></data>
+  <data name="DataTable_AppendFailed" xml:space="preserve"><value>⚠️ تعذّرت إضافة صفوف إلى الجدول: {error}</value></data>
+  <data name="DataTable_Deleted" xml:space="preserve"><value>✓ تم حذف الجدول «{title}».</value></data>
+  <data name="DataTable_ColumnNameEmpty" xml:space="preserve"><value>يرجى إدخال اسم للعمود.</value></data>
+  <data name="DataTable_ColumnNameTooLong" xml:space="preserve"><value>اسم العمود طويل جدًا (الحد الأقصى لعدد الأحرف: {max}).</value></data>
+  <data name="DataTable_ColumnNameReserved" xml:space="preserve"><value>الاسم «{name}» محجوز لعمود المصدر.</value></data>
+  <data name="DataTable_ColumnNameExists" xml:space="preserve"><value>يوجد عمود باسم «{name}» بالفعل.</value></data>
+  <data name="DataTable_MaxColumns" xml:space="preserve"><value>⚠️ الحد الأقصى لعدد أعمدة الجدول هو {max}.</value></data>
+  <data name="DataTable_LastColumn" xml:space="preserve"><value>⚠️ لا يمكن حذف العمود الأخير.</value></data>
+  <data name="DataTable_FormatCsv" xml:space="preserve"><value>CSV لـ Excel (*.csv)</value></data>
+  <data name="DataTable_FormatExcel" xml:space="preserve"><value>مصنف Excel (*.xlsx)</value></data>
+  <data name="DataTable_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="DataTable_Exported" xml:space="preserve"><value>✓ تم التصدير بتنسيق {format}: {file} – {rows, plural, zero {بلا صفوف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}}</value></data>
+  <data name="DataTable_ExportedFiltered" xml:space="preserve"><value>✓ تم التصدير بتنسيق {format}: {file} – {rows} من أصل {total, plural, zero {# صف} one {صف واحد} two {صفين} few {# صفوف} many {# صفًا} other {# صف}} (بعد التصفية)</value></data>
+  <data name="DataTable_ExportFailed" xml:space="preserve"><value>⚠️ تعذّر التصدير: {error}</value></data>
+  <data name="DataTable_TipFileOpenExcel" xml:space="preserve"><value>هل لا يزال الملف مفتوحًا في برنامج آخر (مثل Excel)؟ يرجى إغلاقه وإعادة التصدير.</value></data>
+  <data name="Report_Generate" xml:space="preserve"><value>✨ إنشاء تقرير</value></data>
+  <data name="Report_SelectDocument" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي – ينشأ التقرير منه.</value></data>
+  <data name="Report_CustomMissing" xml:space="preserve"><value>⚠️ يرجى في «{custom}» وصف ما يجب أن يحتويه التقرير.</value></data>
+  <data name="Report_Cancelled" xml:space="preserve"><value>تم إلغاء إنشاء التقرير.</value></data>
+  <data name="Report_CreatedRepaired" xml:space="preserve"><value>✓ تم إنشاء التقرير. لكن إجابة الذكاء الاصطناعي كانت غير مكتملة أو غير صالحة، لذا قد تكون بعض الأقسام مفقودة.</value></data>
+  <data name="Report_TipRegenerate" xml:space="preserve"><value>إعادة الإنشاء – يجيب الذكاء الاصطناعي بشكل مختلف قليلًا في كل مرة.</value></data>
+  <data name="Report_TipFewerDocuments" xml:space="preserve"><value>فقط في حالة المواد الكبيرة جدًا: تحديد عدد أقل من المستندات حتى تكون الإجابة أقصر.</value></data>
+  <data name="Report_Created" xml:space="preserve"><value>✓ تم إنشاء التقرير «{title}»: {sections, plural, zero {بلا أقسام} one {قسم واحد} two {قسمان} few {# أقسام} many {# قسمًا} other {# قسم}}.</value></data>
+  <data name="Report_GenerateFailed" xml:space="preserve"><value>⚠️ تعذّر إنشاء التقرير: {error}</value></data>
+  <data name="Report_Deleted" xml:space="preserve"><value>✓ تم حذف التقرير «{title}».</value></data>
+  <data name="Report_VideoCount" xml:space="preserve"><value>{count, plural, zero {لا توجد مقاطع فيديو} one {فيديو واحد} two {مقطعا فيديو} few {# مقاطع فيديو} many {# مقطع فيديو} other {# مقطع فيديو}}</value></data>
+  <data name="Report_AudioNone" xml:space="preserve"><value>بدون صوت (توقيت ثابت)</value></data>
+  <data name="Report_AudioAll" xml:space="preserve"><value>مع صوت ({format})</value></data>
+  <data name="Report_AudioMixed" xml:space="preserve"><value>{withAudio} مع صوت ({format})، {silent} بدون صوت (توقيت ثابت)</value></data>
+  <data name="Report_PlayersEstimate" xml:space="preserve"><value>ملف HTML بحجم {size} · {videos} {audio}</value></data>
+  <data name="Report_FormatWord" xml:space="preserve"><value>مستند Word (*.docx)</value></data>
+  <data name="Report_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Report_FormatText" xml:space="preserve"><value>ملف نصي (*.txt)</value></data>
+  <data name="Report_FormatHtml" xml:space="preserve"><value>صفحة ويب تفاعلية (*.html)</value></data>
+  <data name="Report_Exported" xml:space="preserve"><value>✓ تم التصدير بتنسيق {format}: {file}</value></data>
+  <data name="Report_ExportFailed" xml:space="preserve"><value>⚠️ تعذّر التصدير: {error}</value></data>
+  <data name="Report_TipFileOpen" xml:space="preserve"><value>هل لا يزال الملف مفتوحًا في برنامج آخر؟ يرجى إغلاقه وإعادة التصدير.</value></data>
+  <data name="Media_GeminiEstimate" xml:space="preserve"><value>{minutes} من الصوت · حوالي {size} ميغابايت (WAV) · التكلفة المقدّرة {usd} دولار أمريكي عند الاستخدام المدفوع. لا تترتب أي تكاليف في المستوى المجاني من Google AI Studio (حدود يومية).</value></data>
+  <data name="Media_SettingSaveFailed" xml:space="preserve"><value>⚠️ تعذّر حفظ إعداد تحويل النص إلى كلام: {error}</value></data>
+  <data name="Media_Busy" xml:space="preserve"><value>يرجى الانتظار حتى انتهاء الإنشاء الجاري.</value></data>
+  <data name="Media_BusyOperation" xml:space="preserve"><value>يرجى الانتظار حتى انتهاء العملية الجارية.</value></data>
+  <data name="Media_SpeechUnavailable" xml:space="preserve"><value>خيار تحويل النص إلى كلام المحدد غير متاح.</value></data>
+  <data name="Media_PlayerUnavailable" xml:space="preserve"><value>مشغّل الصوت غير متاح في هذه البيئة.</value></data>
+  <data name="Media_PlayerLoading" xml:space="preserve"><value>جارٍ تحميل مشغّل الصوت…</value></data>
+  <data name="Media_FilePlaybackFailed" xml:space="preserve"><value>⚠️ تعذّر تشغيل الملف الصوتي: {error}</value></data>
+  <data name="Media_FfmpegSearching" xml:space="preserve"><value>جارٍ البحث عن ffmpeg…</value></data>
+  <data name="Media_Mp3Unavailable" xml:space="preserve"><value>تصدير MP3 غير متاح في هذه البيئة.</value></data>
+  <data name="Media_FfmpegCheckFailed" xml:space="preserve"><value>تعذّر التحقق من ffmpeg: {error}</value></data>
+  <data name="Media_NoHalfFile" xml:space="preserve"><value>لم يتم حفظ أي ملف غير مكتمل.</value></data>
+  <data name="Media_FileOpenTip" xml:space="preserve"><value>هل لا يزال الملف مفتوحًا في برنامج آخر؟ يرجى إغلاقه وإعادة التصدير.</value></data>
+  <data name="Media_ExportFailed" xml:space="preserve"><value>⚠️ تعذّر التصدير: {error}</value></data>
+  <data name="Media_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Media_FormatText" xml:space="preserve"><value>ملف نصي (*.txt)</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>ملخص</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>محادثة بودكاست</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>إحاطة قصيرة</value></data>
+  <data name="AudioFormat_Summary_Desc" xml:space="preserve"><value>تلخّص الراوية المواد بشكل واضح ومترابط.</value></data>
+  <data name="AudioFormat_Podcast_Desc" xml:space="preserve"><value>صوتان: مقدّمة البرنامج تطرح الأسئلة والخبير يشرح – في حوار عفوي.</value></data>
+  <data name="AudioFormat_Briefing_Desc" xml:space="preserve"><value>الأهم بإيجاز: النقاط الرئيسية والخلاصات، مثالي للمراجعة.</value></data>
+  <data name="AudioLength_Short" xml:space="preserve"><value>قصير (حوالي 3 دقائق)</value></data>
+  <data name="AudioLength_Medium" xml:space="preserve"><value>متوسط (حوالي 8 دقائق)</value></data>
+  <data name="AudioLength_Long" xml:space="preserve"><value>طويل (حوالي 15 دقيقة)</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>الراوية</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>مقدّمة البرنامج</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>الخبير</value></data>
+  <data name="SpeechProvider_System" xml:space="preserve"><value>صوت النظام (مجاني، دون اتصال)</value></data>
+  <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (سحابي، ملف صوتي)</value></data>
+  <data name="Speech_LocalAiHint" xml:space="preserve"><value>يكتب الذكاء الاصطناعي المحلي النص. للقراءة الصوتية، يمكن استخدام صوت النظام (دون اتصال) أو Gemini TTS (ملف صوتي، بودكاست بصوتين).</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>لا يمكن تصدير ملفات باستخدام صوت النظام – فهو يقرأ مباشرةً فقط. للحصول على ملف صوتي (WAV)، يرجى اختيار Gemini TTS.</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>لا يمكن تصدير ملفات باستخدام صوت النظام – فهو يقرأ مباشرةً فقط. للحصول على ملف صوتي (WAV)، يرجى اختيار الصوت دون اتصال أو Gemini TTS.</value></data>
+  <data name="Speech_NotIncluded" xml:space="preserve"><value>خيار تحويل النص إلى كلام هذا غير مضمّن في هذا الإصدار.</value></data>
+  <data name="Speech_CheckFailed" xml:space="preserve"><value>فشل التحقق: {error}</value></data>
+  <data name="Speech_Checking" xml:space="preserve"><value>جارٍ التحقق من تحويل النص إلى كلام…</value></data>
+  <data name="Audio_GenerateScript" xml:space="preserve"><value>✨ إنشاء النص</value></data>
+  <data name="Audio_GenerateFile" xml:space="preserve"><value>🎙️ إنشاء ملف صوتي</value></data>
+  <data name="Audio_NoScript" xml:space="preserve"><value>يرجى أولًا إنشاء نص أو تحديده.</value></data>
+  <data name="Audio_NoLivePlayback" xml:space="preserve"><value>لا تقرأ خدمة {provider} النص مباشرةً – يرجى أولًا إنشاء الملف الصوتي («{button}») أو اختيار صوت النظام.</value></data>
+  <data name="Audio_SegmentCount" xml:space="preserve"><value>{count, plural, zero {لا توجد أجزاء} one {جزء واحد} two {جزءان} few {# أجزاء} many {# جزءًا} other {# جزء}}</value></data>
+  <data name="Audio_SegmentPosition" xml:space="preserve"><value>الجزء {number} من {total}</value></data>
+  <data name="Audio_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {segments} · ملف صوتي</value></data>
+  <data name="Audio_ProgressLive" xml:space="preserve"><value>{segments} · {minutes}</value></data>
+  <data name="Audio_ProgressLiveRemaining" xml:space="preserve"><value>{segments} · المتبقي {minutes}</value></data>
+  <data name="Audio_FilePreparing" xml:space="preserve"><value>جارٍ تحضير الملف الصوتي…</value></data>
+  <data name="Audio_FilePart" xml:space="preserve"><value>جارٍ إنشاء الجزء {number} من {total}…</value></data>
+  <data name="Audio_FileSaving" xml:space="preserve"><value>جارٍ حفظ الملف الصوتي…</value></data>
+  <data name="Audio_FileCreated" xml:space="preserve"><value>✓ تم إنشاء الملف الصوتي (المدة: {duration} دقيقة، الحجم: {size} ميغابايت). يمكن تشغيله عبر ▶ أو تصديره بتنسيق WAV.</value></data>
+  <data name="Audio_FileCancelled" xml:space="preserve"><value>تم إلغاء إنشاء الملف الصوتي. لم يتم حفظ أي ملف؛ يبقى الملف الصوتي الموجود دون تغيير.</value></data>
+  <data name="Audio_FileUnchangedTip" xml:space="preserve"><value>لم يتم حفظ أي ملف غير مكتمل؛ يبقى الملف الصوتي الموجود دون تغيير.</value></data>
+  <data name="Audio_FileFailed" xml:space="preserve"><value>⚠️ تعذّر إنشاء الملف الصوتي: {error}</value></data>
+  <data name="Audio_FileDeleteFailed" xml:space="preserve"><value>⚠️ تعذّر حذف الملف الصوتي (لا يزال قيد الاستخدام). يرجى إعادة المحاولة لاحقًا.</value></data>
+  <data name="Audio_FileDeleted" xml:space="preserve"><value>✓ تم حذف الملف الصوتي. يبقى النص محفوظًا.</value></data>
+  <data name="Audio_FileExported" xml:space="preserve"><value>✓ تم تصدير الملف الصوتي: {file}</value></data>
+  <data name="Audio_FileExportFailed" xml:space="preserve"><value>⚠️ تعذّر تصدير الملف الصوتي: {error}</value></data>
+  <data name="Audio_SelectDocument" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي – تنشأ الحلقة الصوتية منه.</value></data>
+  <data name="Audio_ScriptCancelled" xml:space="preserve"><value>تم إلغاء إنشاء النص.</value></data>
+  <data name="Audio_ScriptInfo" xml:space="preserve"><value>{segments}، {minutes}</value></data>
+  <data name="Audio_ScriptCreatedRepaired" xml:space="preserve"><value>✓ تم إنشاء النص ({info}). لكن إجابة الذكاء الاصطناعي كانت غير مكتملة – قد تكون النهاية مفقودة.</value></data>
+  <data name="Audio_TipEditScript" xml:space="preserve"><value>يمكن تحرير النص وإكماله مباشرةً.</value></data>
+  <data name="Audio_TipShorter" xml:space="preserve"><value>للحصول على إجابات كاملة، يرجى اختيار طول أقصر أو إدخال محور تركيز.</value></data>
+  <data name="Audio_ScriptCreatedPlain" xml:space="preserve"><value>✓ تم إنشاء النص ({info}). قدّم الذكاء الاصطناعي نصًا عاديًا، وتم تقسيمه إلى أجزاء.</value></data>
+  <data name="Audio_TipCheckSpeakers" xml:space="preserve"><value>يرجى التحقق من المتحدثين والأجزاء وتعديلها عند الحاجة.</value></data>
+  <data name="Audio_ScriptCreated" xml:space="preserve"><value>✓ تم إنشاء النص «{title}» ({info}).</value></data>
+  <data name="Audio_ScriptFailed" xml:space="preserve"><value>⚠️ تعذّر إنشاء النص: {error}</value></data>
+  <data name="Audio_Deleted" xml:space="preserve"><value>✓ تم حذف الحلقة «{title}».</value></data>
+  <data name="Audio_NewSegmentText" xml:space="preserve"><value>جزء جديد.</value></data>
+  <data name="Audio_SaveFailed" xml:space="preserve"><value>⚠️ تعذّر الحفظ: {error}</value></data>
+  <data name="Audio_ScriptExported" xml:space="preserve"><value>✓ تم تصدير النص بتنسيق {format}: {file}</value></data>
+  <data name="Audio_Mp3NeedsFile" xml:space="preserve"><value>يرجى أولًا إنشاء ملف صوتي (Gemini TTS).</value></data>
+  <data name="Audio_Mp3Estimate" xml:space="preserve"><value>حوالي {size} ميغابايت (MP3، {kbps} كيلوبت/ثانية، أحادي)</value></data>
+  <data name="Audio_Mp3Exported" xml:space="preserve"><value>✓ تم تصدير MP3: {file}</value></data>
+  <data name="Audio_Mp3Cancelled" xml:space="preserve"><value>تم إلغاء تصدير MP3. لم يتم حفظ أي ملف غير مكتمل.</value></data>
+  <data name="Audio_Mp3Failed" xml:space="preserve"><value>⚠️ تعذّر تصدير MP3: {error}</value></data>
+  <data name="Video_Generate" xml:space="preserve"><value>🎬 إنشاء فيديو</value></data>
+  <data name="Video_GenerateAudio" xml:space="preserve"><value>🎙️ إنشاء الصوت</value></data>
+  <data name="Video_AssembleAudio" xml:space="preserve"><value>دمج الصوت</value></data>
+  <data name="Video_SourcesUnknown" xml:space="preserve"><value>لم يتم حفظ المستندات التي أنشئ منها العرض التقديمي (عرض تقديمي أقدم). يرجى التحقق من الشرائح قبل الإنشاء.</value></data>
+  <data name="Video_SourcesMatch" xml:space="preserve"><value>تم الإنشاء من: {sources}</value></data>
+  <data name="Video_SourcesMismatch" xml:space="preserve"><value>مصدر العرض التقديمي: {sources}. المحدد حاليًا: {selected}.</value></data>
+  <data name="Video_NoDocumentChecked" xml:space="preserve"><value>لا يوجد مستند</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ لا يوجد عرض تقديمي لملف التعريف هذا بعد. يمكن إنشاء عرض في علامة التبويب «العرض التقديمي» أو إنشاء شرائح جديدة هنا.</value></data>
+  <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي لإنشاء شرائح جديدة.</value></data>
+  <data name="Video_BusySlides" xml:space="preserve"><value>جارٍ تنظيم المحتوى وصياغة الشرائح…</value></data>
+  <data name="Video_BusyNarration" xml:space="preserve"><value>جارٍ كتابة التعليق الصوتي للشرائح…</value></data>
+  <data name="Video_SceneCount" xml:space="preserve"><value>{count, plural, zero {لا توجد مشاهد} one {مشهد واحد} two {مشهدان} few {# مشاهد} many {# مشهدًا} other {# مشهد}}</value></data>
+  <data name="Video_CreatedInfo" xml:space="preserve"><value>{scenes}، {minutes}</value></data>
+  <data name="Video_FilledFromNotes" xml:space="preserve"><value>لم يقدّم الذكاء الاصطناعي نصًا لبعض الشرائح ({count, plural, zero {لا شيء} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}})؛ يستخدم فيها نص ملاحظات المتحدث أو النقاط.</value></data>
+  <data name="Video_ResponseIncomplete" xml:space="preserve"><value>لكن إجابة الذكاء الاصطناعي كانت غير مكتملة.</value></data>
+  <data name="Video_CreatedWithNote" xml:space="preserve"><value>✓ تم إنشاء الفيديو «{title}» ({info}). {note}</value></data>
+  <data name="Video_TipEditNarration" xml:space="preserve"><value>يمكن تحرير التعليق الصوتي لكل مشهد بالنقر المزدوج عليه.</value></data>
+  <data name="Video_Created" xml:space="preserve"><value>✓ تم إنشاء الفيديو «{title}» ({info}). يمكن تشغيله عبر ▶.</value></data>
+  <data name="Video_Cancelled" xml:space="preserve"><value>تم إلغاء إنشاء الفيديو.</value></data>
+  <data name="Video_Failed" xml:space="preserve"><value>⚠️ تعذّر إنشاء الفيديو: {error}</value></data>
+  <data name="Video_SlidesRefreshed" xml:space="preserve"><value>✓ تم تحديث الشرائح ({count, plural, zero {بلا شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}). تستخدم الشرائح الجديدة نص ملاحظات المتحدث؛ ويبقى التعليق الصوتي الموجود محفوظًا.</value></data>
+  <data name="Video_Deleted" xml:space="preserve"><value>✓ تم حذف الفيديو «{title}».</value></data>
+  <data name="Video_FormatMarkdown" xml:space="preserve"><value>ملف Markdown (*.md)</value></data>
+  <data name="Video_ScriptExported" xml:space="preserve"><value>✓ تم تصدير التعليق الصوتي: {file}</value></data>
+  <data name="Video_NoVideo" xml:space="preserve"><value>يرجى أولًا إنشاء فيديو أو تحديده.</value></data>
+  <data name="Video_AudioOutdated" xml:space="preserve"><value>تم تغيير التعليق الصوتي أو الشرائح – يرجى إعادة إنشاء الصوت (تتم معالجة المشاهد المتغيرة فقط) أو اختيار صوت النظام.</value></data>
+  <data name="Video_NoLivePlayback" xml:space="preserve"><value>لا تقرأ خدمة {provider} النص مباشرةً – يرجى أولًا إنشاء الصوت («{button}») أو اختيار صوت النظام.</value></data>
+  <data name="Video_NoNarration" xml:space="preserve"><value>لا يحتوي أي مشهد على تعليق صوتي.</value></data>
+  <data name="Video_EstimateScenes" xml:space="preserve"><value>{scenes} · {estimate}</value></data>
+  <data name="Video_ScenesOfTotal" xml:space="preserve"><value>{count} من أصل {total, plural, zero {# مشهد} one {مشهد واحد} two {مشهدين} few {# مشاهد} many {# مشهدًا} other {# مشهد}}</value></data>
+  <data name="Video_AudioAssembling" xml:space="preserve"><value>جارٍ دمج الصوت…</value></data>
+  <data name="Video_AudioPreparing" xml:space="preserve"><value>جارٍ تحضير الصوت…</value></data>
+  <data name="Video_AudioSceneProgress" xml:space="preserve"><value>جارٍ إنشاء المشهد {number} من {total} (الشريحة {slide})…</value></data>
+  <data name="Video_AudioNothingNew" xml:space="preserve"><value>لم يلزم إعادة إنشاء أي مشهد.</value></data>
+  <data name="Video_AudioScenesNew" xml:space="preserve"><value>تمت إعادة إنشاء {count, plural, zero {أي مشهد} one {مشهد واحد} two {مشهدين} few {# مشاهد} many {# مشهدًا} other {# مشهد}}.</value></data>
+  <data name="Video_AudioDone" xml:space="preserve"><value>✓ الصوت جاهز (المدة: {duration} دقيقة). {fresh} يمكن تشغيله عبر ▶.</value></data>
+  <data name="Video_AudioCancelled" xml:space="preserve"><value>تم إلغاء الإنشاء. المشاهد المكتملة: {done} من أصل {total, plural, zero {# مشهد} one {مشهد واحد} two {مشهدين} few {# مشاهد} many {# مشهدًا} other {# مشهد}}، وتبقى محفوظة – في المرة التالية تتم معالجة المشاهد المتبقية فقط. لم يتم حفظ أي ملف غير مكتمل.</value></data>
+  <data name="Video_AudioPartialTip" xml:space="preserve"><value>المشاهد المكتملة: {done} من أصل {total, plural, zero {# مشهد} one {مشهد واحد} two {مشهدين} few {# مشاهد} many {# مشهدًا} other {# مشهد}}، وتبقى محفوظة؛ لم يتم حفظ أي ملف غير مكتمل.</value></data>
+  <data name="Video_AudioFailed" xml:space="preserve"><value>⚠️ تعذّر إنشاء الصوت: {error}</value></data>
+  <data name="Video_AudioUnchangedTip" xml:space="preserve"><value>لم يتم حفظ أي ملف غير مكتمل؛ تبقى الملفات الصوتية الموجودة دون تغيير.</value></data>
+  <data name="Video_AudioDeleteFailed" xml:space="preserve"><value>⚠️ تعذّر حذف الملفات الصوتية (لا تزال قيد الاستخدام). يرجى إعادة المحاولة لاحقًا.</value></data>
+  <data name="Video_AudioDeleted" xml:space="preserve"><value>✓ تم حذف الصوت. يبقى التعليق الصوتي النصي محفوظًا.</value></data>
+  <data name="Video_SlideCount" xml:space="preserve"><value>{count, plural, zero {لا توجد شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}</value></data>
+  <data name="Video_SlidePosition" xml:space="preserve"><value>الشريحة {number} من {total}</value></data>
+  <data name="Video_Progress" xml:space="preserve"><value>{position} / {duration} · {scene}</value></data>
+  <data name="Video_ProgressApprox" xml:space="preserve"><value>{position} / حوالي {duration} · {scene}</value></data>
+  <data name="Video_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {scene} · ملف صوتي</value></data>
+  <data name="Video_HtmlEstimateAssemble" xml:space="preserve"><value>{size} · مع صوت ({format}) · يتم دمج الصوت مسبقًا مجانًا</value></data>
+  <data name="Video_HtmlEstimateAudio" xml:space="preserve"><value>{size} · مع صوت ({format})</value></data>
+  <data name="Video_HtmlEstimateSilent" xml:space="preserve"><value>{size} · بدون صوت</value></data>
+  <data name="Video_HtmlBusy" xml:space="preserve"><value>جارٍ إنشاء ملف HTML…</value></data>
+  <data name="Video_HtmlMp3Busy" xml:space="preserve"><value>جارٍ تحويل الصوت إلى MP3…</value></data>
+  <data name="Video_HtmlWriting" xml:space="preserve"><value>جارٍ كتابة ملف HTML…</value></data>
+  <data name="Video_HtmlSavedAudio" xml:space="preserve"><value>✓ تم حفظ ملف HTML (الحجم: {size} ميغابايت، مع صوت بتنسيق {format}): {file}</value></data>
+  <data name="Video_HtmlSavedSilent" xml:space="preserve"><value>✓ تم حفظ ملف HTML (الحجم: {size} ميغابايت، بدون صوت – تتقدم الشرائح بتوقيت ثابت): {file}</value></data>
+  <data name="Video_HtmlFailed" xml:space="preserve"><value>⚠️ تعذّر تصدير HTML: {error}</value></data>
+  <data name="Video_Mp4Unavailable" xml:space="preserve"><value>تصدير MP4 غير متاح في هذه البيئة.</value></data>
+  <data name="Video_Mp4CheckFailed" xml:space="preserve"><value>تعذّر التحقق من متطلبات MP4: {error}</value></data>
+  <data name="Video_Mp4Estimate" xml:space="preserve"><value>{slides} · المدة: {duration} دقيقة · حجم الملف: {size} · مدة التصدير: {time} · {audio}</value></data>
+  <data name="Video_Mp4WithAudio" xml:space="preserve"><value>مع صوت (AAC)</value></data>
+  <data name="Video_Mp4Silent" xml:space="preserve"><value>بدون صوت، توقيت ثابت</value></data>
+  <data name="Video_Mp4SavedAudio" xml:space="preserve"><value>✓ تم حفظ MP4 (الحجم: {size} ميغابايت، مع صوت): {file}</value></data>
+  <data name="Video_Mp4SavedSilent" xml:space="preserve"><value>✓ تم حفظ MP4 (الحجم: {size} ميغابايت، بدون صوت – تتقدم الشرائح بتوقيت ثابت): {file}</value></data>
+  <data name="Video_Mp4Busy" xml:space="preserve"><value>جارٍ إنشاء ملف MP4…</value></data>
+  <data name="Video_SelectVideo" xml:space="preserve"><value>يرجى أولًا تحديد فيديو.</value></data>
+  <data name="Video_AssembleFirst" xml:space="preserve"><value>يرجى أولًا استخدام «{button}».</value></data>
+  <data name="Video_GenerateAudioFirst" xml:space="preserve"><value>يرجى أولًا إنشاء الصوت باستخدام Gemini TTS.</value></data>
+  <data name="Video_Mp3TrackProgress" xml:space="preserve"><value>جارٍ تحويل المسار الصوتي ({percent}%)…</value></data>
+  <data name="Video_Mp3TrackSaved" xml:space="preserve"><value>✓ تم حفظ المسار الصوتي بتنسيق MP3: {file}</value></data>
+  <data name="Video_Mp3TrackBusy" xml:space="preserve"><value>جارٍ حفظ المسار الصوتي بتنسيق MP3…</value></data>
+  <data name="Video_ExportCancelled" xml:space="preserve"><value>تم إلغاء التصدير. لم يتم حفظ أي ملف غير مكتمل؛ وتم حذف الملفات المؤقتة.</value></data>
+  <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ لم يعد الفيديو المذكور في التقرير موجودًا (تم حذفه أو موجود في ملف تعريف آخر).</value></data>
+  <data name="Speech_Recheck" xml:space="preserve"><value>↻ إعادة التحقق</value></data>
+  <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>لتثبيت {language, select, de {صوت ألماني} en {صوت إنجليزي} fr {صوت فرنسي} es {صوت إسباني} it {صوت إيطالي} pt {صوت برتغالي} nl {صوت هولندي} pl {صوت بولندي} sv {صوت سويدي} da {صوت دنماركي} nb {صوت نرويجي} fi {صوت فنلندي} cs {صوت تشيكي} sk {صوت سلوفاكي} hu {صوت مجري} ro {صوت روماني} el {صوت يوناني} bg {صوت بلغاري} hr {صوت كرواتي} sl {صوت سلوفيني} uk {صوت أوكراني} ru {صوت روسي} ar {صوت عربي} other {صوت للغة}} في Windows: الإعدادات › الوقت واللغة › اللغة والمنطقة › {language, select, de {الألمانية} en {الإنجليزية} fr {الفرنسية} es {الإسبانية} it {الإيطالية} pt {البرتغالية} nl {الهولندية} pl {البولندية} sv {السويدية} da {الدنماركية} nb {النرويجية (بوكمال)} fi {الفنلندية} cs {التشيكية} sk {السلوفاكية} hu {المجرية} ro {الرومانية} el {اليونانية} bg {البلغارية} hr {الكرواتية} sl {السلوفينية} uk {الأوكرانية} ru {الروسية} ar {العربية} other {اللغة}} (إذا لم تكن موجودة، يلزم أولًا «إضافة لغة») › خيارات اللغة › تنزيل «تحويل النص إلى كلام» (في Windows 11 بدلًا من ذلك: الوقت واللغة › الكلام › إدارة الأصوات › إضافة أصوات). ثم إعادة تشغيل StudyScope.</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>في Linux، غالبًا لا يدعم مكوّن المستعرض المضمّن (WebKitGTK) تحويل النص إلى كلام. يمكن استخدام Gemini TTS بدلًا من ذلك – وينتج عنه ملف صوتي أيضًا.</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>في Linux، غالبًا لا يدعم مكوّن المستعرض المضمّن (WebKitGTK) تحويل النص إلى كلام. يمكن استخدام الصوت دون اتصال أو Gemini TTS بدلًا من ذلك – وينتج عنهما ملف صوتي أيضًا.</value></data>
+  <data name="Voice_NotSupported" xml:space="preserve"><value>لا يوفّر النظام تحويل النص إلى كلام.</value></data>
+  <data name="Voice_UseGemini" xml:space="preserve"><value>يمكن استخدام Gemini TTS لإنشاء الحلقة كملف صوتي.</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>يمكن استخدام الصوت دون اتصال أو Gemini TTS لإنشاء الحلقة كملف صوتي.</value></data>
+  <data name="Voice_NoneInstalled" xml:space="preserve"><value>لا يوجد أي صوت مثبّت.</value></data>
+  <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>جاهز – لكن لم يتم العثور على {language, select, de {صوت ألماني} en {صوت إنجليزي} fr {صوت فرنسي} es {صوت إسباني} it {صوت إيطالي} pt {صوت برتغالي} nl {صوت هولندي} pl {صوت بولندي} sv {صوت سويدي} da {صوت دنماركي} nb {صوت نرويجي} fi {صوت فنلندي} cs {صوت تشيكي} sk {صوت سلوفاكي} hu {صوت مجري} ro {صوت روماني} el {صوت يوناني} bg {صوت بلغاري} hr {صوت كرواتي} sl {صوت سلوفيني} uk {صوت أوكراني} ru {صوت روسي} ar {صوت عربي} other {صوت مناسب للغة}}؛ ستتم قراءة النص بصوت للغة أخرى.</value></data>
+  <data name="Voice_OnlyOnline" xml:space="preserve"><value>جاهز – {count, plural, zero {لا تتوفر أصوات عبر الإنترنت {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}} one {يتوفر صوت واحد عبر الإنترنت {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}} two {يتوفر صوتان عبر الإنترنت {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}} few {يتوفر # أصوات عبر الإنترنت {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}} many {يتوفر # صوتًا عبر الإنترنت {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}} other {يتوفر # صوت عبر الإنترنت {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}}}. ترسل الأصوات عبر الإنترنت النص إلى الشركة المصنّعة (Microsoft)؛ ولا يوجد {language, select, de {صوت ألماني} en {صوت إنجليزي} fr {صوت فرنسي} es {صوت إسباني} it {صوت إيطالي} pt {صوت برتغالي} nl {صوت هولندي} pl {صوت بولندي} sv {صوت سويدي} da {صوت دنماركي} nb {صوت نرويجي} fi {صوت فنلندي} cs {صوت تشيكي} sk {صوت سلوفاكي} hu {صوت مجري} ro {صوت روماني} el {صوت يوناني} bg {صوت بلغاري} hr {صوت كرواتي} sl {صوت سلوفيني} uk {صوت أوكراني} ru {صوت روسي} ar {صوت عربي} other {صوت مناسب}} مثبّت دون اتصال.</value></data>
+  <data name="Voice_Ready" xml:space="preserve"><value>جاهز – {count, plural, zero {لا تتوفر أصوات {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}} one {يتوفر صوت واحد {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}} two {يتوفر صوتان {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}} few {يتوفر # أصوات {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}} many {يتوفر # صوتًا {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}} other {يتوفر # صوت {language, select, de {باللغة الألمانية} en {باللغة الإنجليزية} fr {باللغة الفرنسية} es {باللغة الإسبانية} it {باللغة الإيطالية} pt {باللغة البرتغالية} nl {باللغة الهولندية} pl {باللغة البولندية} sv {باللغة السويدية} da {باللغة الدنماركية} nb {باللغة النرويجية} fi {باللغة الفنلندية} cs {باللغة التشيكية} sk {باللغة السلوفاكية} hu {باللغة المجرية} ro {باللغة الرومانية} el {باللغة اليونانية} bg {باللغة البلغارية} hr {باللغة الكرواتية} sl {باللغة السلوفينية} uk {باللغة الأوكرانية} ru {باللغة الروسية} ar {باللغة العربية} other {باللغة المطلوبة}}}}.</value></data>
+  <data name="Voice_WindowsMoreVoices" xml:space="preserve"><value>لمزيد من {language, select, de {الأصوات الألمانية (مثل «Stefan»)} en {الأصوات الإنجليزية (مثل «David»)} fr {الأصوات الفرنسية} es {الأصوات الإسبانية} it {الأصوات الإيطالية} pt {الأصوات البرتغالية} nl {الأصوات الهولندية} pl {الأصوات البولندية} sv {الأصوات السويدية} da {الأصوات الدنماركية} nb {الأصوات النرويجية} fi {الأصوات الفنلندية} cs {الأصوات التشيكية} sk {الأصوات السلوفاكية} hu {الأصوات المجرية} ro {الأصوات الرومانية} el {الأصوات اليونانية} bg {الأصوات البلغارية} hr {الأصوات الكرواتية} sl {الأصوات السلوفينية} uk {الأصوات الأوكرانية} ru {الأصوات الروسية} ar {الأصوات العربية} other {أصوات اللغة}} في Windows: الإعدادات › الوقت واللغة › اللغة والمنطقة › {language, select, de {الألمانية} en {الإنجليزية} fr {الفرنسية} es {الإسبانية} it {الإيطالية} pt {البرتغالية} nl {الهولندية} pl {البولندية} sv {السويدية} da {الدنماركية} nb {النرويجية (بوكمال)} fi {الفنلندية} cs {التشيكية} sk {السلوفاكية} hu {المجرية} ro {الرومانية} el {اليونانية} bg {البلغارية} hr {الكرواتية} sl {السلوفينية} uk {الأوكرانية} ru {الروسية} ar {العربية} other {اللغة}} › خيارات اللغة › تنزيل «تحويل النص إلى كلام». ثم النقر هنا على «{recheck}» أو إعادة تشغيل StudyScope.</value></data>
+  <data name="Voice_OnlyOneVoice" xml:space="preserve"><value>لا يوجد سوى {language, select, de {صوت ألماني واحد} en {صوت إنجليزي واحد} fr {صوت فرنسي واحد} es {صوت إسباني واحد} it {صوت إيطالي واحد} pt {صوت برتغالي واحد} nl {صوت هولندي واحد} pl {صوت بولندي واحد} sv {صوت سويدي واحد} da {صوت دنماركي واحد} nb {صوت نرويجي واحد} fi {صوت فنلندي واحد} cs {صوت تشيكي واحد} sk {صوت سلوفاكي واحد} hu {صوت مجري واحد} ro {صوت روماني واحد} el {صوت يوناني واحد} bg {صوت بلغاري واحد} hr {صوت كرواتي واحد} sl {صوت سلوفيني واحد} uk {صوت أوكراني واحد} ru {صوت روسي واحد} ar {صوت عربي واحد} other {صوت مناسب واحد}} مثبّت لمتحدثين – سيبدو الصوتان متطابقين.</value></data>
+  <data name="Voice_NoMatchingGender" xml:space="preserve"><value>لا يوجد صوت {gender, select, male {ذكوري} other {أنثوي}} {language, select, de {ألماني} en {إنجليزي} fr {فرنسي} es {إسباني} it {إيطالي} pt {برتغالي} nl {هولندي} pl {بولندي} sv {سويدي} da {دنماركي} nb {نرويجي} fi {فنلندي} cs {تشيكي} sk {سلوفاكي} hu {مجري} ro {روماني} el {يوناني} bg {بلغاري} hr {كرواتي} sl {سلوفيني} uk {أوكراني} ru {روسي} ar {عربي} other {مناسب}} مثبّت لـ«{role}» – يتم استخدام «{voice}».</value></data>
+  <data name="Appearance_LanguageSystem" xml:space="preserve"><value>حسب النظام</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>افتراضي</value></data>
+  <data name="OutputLanguage_FollowUi" xml:space="preserve"><value>مثل الواجهة</value></data>
+  <data name="OutputLanguage_FollowDocuments" xml:space="preserve"><value>مثل المواد</value></data>
+  <data name="OutputLanguage_Hint" xml:space="preserve"><value>ينطبق على النتائج الجديدة في ملف التعريف هذا، وفي الدردشة بدءًا من السؤال التالي. تحتفظ النتائج الموجودة بلغتها، حتى عند الإضافة إليها.</value></data>
+  <data name="OutputLanguage_DocumentsHint" xml:space="preserve"><value>يمكن حاليًا التعرف على هذه اللغات فقط: {languages}. إذا لم تكن لغة المواد واضحة، فتستخدم لغة الواجهة.</value></data>
+  <data name="OutputLanguage_BadgeTooltip" xml:space="preserve"><value>لغة المحتوى: {language}</value></data>
+  <data name="Fallback_Titled" xml:space="preserve"><value>{kind}: {source}</value></data>
+  <data name="Fallback_Documents" xml:space="preserve"><value>المواد: {profile}</value></data>
+  <data name="Settings_NumberedLabel" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="OutputLanguage_Saved" xml:space="preserve"><value>✓ تم الحفظ</value></data>
+  <data name="OutputLanguage_SaveFailed" xml:space="preserve"><value>تعذّر حفظ اللغة: {error}</value></data>
+  <data name="Menu_SettingsWebSearch" xml:space="preserve"><value>البحث على الويب</value></data>
+  <data name="WebSearch_ProviderNone" xml:space="preserve"><value>بلا خدمة بحث</value></data>
+  <data name="WebSearch_TestOk" xml:space="preserve"><value>✓ الاتصال بـ {provider} يعمل ({count, plural, zero {لا توجد نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}} لـ «StudyScope»).</value></data>
+  <data name="WebSearch_TestFailed" xml:space="preserve"><value>فشل الاختبار: {error}</value></data>
+  <data name="WebSearch_Saved" xml:space="preserve"><value>✓ تم حفظ إعدادات البحث على الويب.</value></data>
+  <data name="WebSearch_KeyMissing" xml:space="preserve"><value>يرجى إدخال مفتاح API الخاص بـ Tavily.</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>يرجى إدخال عنوان صالح لمثيل SearXNG (http أو https، مثل http://localhost:8888).</value></data>
+  <data name="WebSearch_Verifying" xml:space="preserve"><value>جارٍ التحقق من الوصول إلى {provider}…</value></data>
+  <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ تم التحقق من الوصول إلى {provider} وحفظ الإعدادات.</value></data>
+  <data name="WebSearch_Usage" xml:space="preserve"><value>المستخدم هذا الشهر وفقًا لـ Tavily: {used} من أصل {limitCount, plural, zero {{limit} رصيد} one {رصيد واحد} two {رصيدين} few {{limit} أرصدة} many {{limit} رصيدًا} other {{limit} رصيد}}. قد يحتسب Tavily بعض عمليات البحث الجديدة لاحقًا.</value></data>
+  <data name="WebSearch_UsageNoLimit" xml:space="preserve"><value>المستخدم هذا الشهر وفقًا لـ Tavily: {usedCount, plural, zero {{used} رصيد} one {رصيد واحد} two {رصيدان} few {{used} أرصدة} many {{used} رصيدًا} other {{used} رصيد}}. قد يحتسب Tavily بعض عمليات البحث الجديدة لاحقًا.</value></data>
+  <data name="WebSearch_CheckUsedCredit" xml:space="preserve"><value>لم يكن التحقق بدون بحث متاحًا – تطلّب التحقق عملية بحث واحدة (رصيد واحد).</value></data>
+  <data name="WebSearch_VerifyRejected" xml:space="preserve"><value>لم يتم الحفظ: {error}</value></data>
+  <data name="WebSearch_VerifyUnreachable" xml:space="preserve"><value>تعذّر التحقق من الوصول: {error} يمكن حفظ الإعدادات على أي حال.</value></data>
+  <data name="WebSearch_SavedLimit" xml:space="preserve"><value>تم الحفظ – الوصول صالح، لكن: {error}</value></data>
+  <data name="WebSearch_SavedUnverified" xml:space="preserve"><value>تم الحفظ دون تحقق. سيتضح عند البحث التالي على الويب ما إذا كان الوصول يعمل.</value></data>
+  <data name="WebSearch_KeyFormatWarning" xml:space="preserve"><value>تبدأ مفاتيح Tavily عادةً بـ «tvly-». يرجى التحقق من لصق المفتاح كاملًا.</value></data>
+  <data name="KeyProtection_WindowsAccount" xml:space="preserve"><value>🔒 يتم حفظ المفتاح مشفّرًا ومرتبطًا بحساب Windows الخاص بك.</value></data>
+  <data name="KeyProtection_Fallback" xml:space="preserve"><value>على هذا النظام، يتم حفظ المفاتيح بشكل مموّه فقط، دون حماية من نظام التشغيل. يمكن لأي شخص ينسخ بيانات المستخدم قراءتها.</value></data>
+  <data name="KeyProtection_Unreadable" xml:space="preserve"><value>تتعذّر قراءة المفتاح المحفوظ هنا لأنه حفظ على كمبيوتر آخر أو ضمن حساب مستخدم آخر. يرجى إدخاله من جديد.</value></data>
+  <data name="KeyProtection_Discard" xml:space="preserve"><value>إزالة المفتاح المحفوظ</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 يتم حفظ المفتاح مشفّرًا؛ ويحفظ مفتاح التشفير في حلقة المفاتيح الخاصة بحساب Linux.</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 محمي عبر حلقة المفاتيح الخاصة بحساب Linux (مقفلة حاليًا).</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>لم يتم العثور على خدمة حلقة مفاتيح (مثل GNOME Keyring أو KWallet): يتم حفظ المفاتيح بشكل مموّه فقط. يمكن لأي شخص ينسخ بيانات المستخدم قراءتها.</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>لم يتم إعداد حلقة مفاتيح افتراضية (مثلًا دون تسجيل الدخول إلى سطح المكتب): يتم حفظ المفاتيح بشكل مموّه فقط. يمكن لأي شخص ينسخ بيانات المستخدم قراءتها.</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>المفتاح المحفوظ موجود في حلقة المفاتيح المقفلة. يبقى محفوظًا وسيتم إلغاء قفله عند الحفظ أو عند اختبار الاتصال.</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ بقيت حلقة المفاتيح مقفلة – المفتاح المحفوظ غير متاح. يرجى إلغاء قفلها عندما يطلب StudyScope ذلك.</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 في انتظار إلغاء قفل حلقة المفاتيح… يرجى التأكيد في نافذة حلقة المفاتيح.</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>صوت دون اتصال (مجاني، محلي، ملف صوتي)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} من الصوت · حوالي {size} ميغابايت (WAV) · مجاني، دون إنترنت</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>البرنامج (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>البرنامج والصوت «{voice}»</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>الصوت «{voice}»</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>تم التنزيل</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>لم يتم التنزيل</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>أنثى</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>ذكر</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>حوالي {size} ميغابايت</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>تنزيل {item}؟ حوالي {size} ميغابايت من {source}. لا يرسل أي نص عبر الإنترنت – يتم جلب الملفات فقط. يتم التحقق من كل ملف باستخدام المجموع الاختباري الخاص به.</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (إصدار StudyScope)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub وHugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {percent}% من {size} ميغابايت</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>تم تنزيل {item} والتحقق منه.</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>تم إلغاء التنزيل – وتمت إزالة الملفات غير المكتملة.</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>تمت إزالة {item}.</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>تعذّرت إزالة {item} بالكامل (هل الملف قيد الاستخدام؟). يرجى إنهاء عمليات الإنشاء الجارية وإعادة المحاولة.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>يتوفر الصوت دون اتصال (ملفات صوتية تنشأ محليًا ومجانًا) لنظامي Windows وLinux (64 بت، x64). على هذا النظام، يمكن استخدام صوت النظام أو Gemini TTS.</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>نظام Linux هذا قديم جدًا بالنسبة إلى الصوت دون اتصال (glibc {found}، والمطلوب {required} أو أحدث). يعمل على Ubuntu 22.04 أو Debian 12 أو Fedora 35 أو أحدث – وحتى ذلك الحين يمكن استخدام صوت النظام أو Gemini TTS.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>مكتبة وقت تشغيل Microsoft Visual C++ (x64) اللازمة للصوت دون اتصال مفقودة. لا يتضمنها StudyScope – يرجى تثبيتها باستخدام برنامج التثبيت الرسمي من Microsoft، ثم إعادة التحقق.</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>برنامج الصوت دون اتصال غير متاح بعد لهذا الإصدار من StudyScope.</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>تعذّر فتح العنوان: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>لا حاجة إلى البرنامج إلا مع الأصوات؛ يمكن إزالته عند التوقف عن استخدام الصوت دون اتصال.</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>تم تنزيل البرنامج والصوت «{voice}» والتحقق منهما.</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>يتوفر تحديث للبرنامج (حوالي {size} ميغابايت)</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>تحديث البرنامج (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>تنزيل {item}؟ حوالي {size} ميغابايت من {source}. لا يرسل أي نص عبر الإنترنت – يتم جلب الملفات فقط. يتم التحقق من كل ملف باستخدام المجموع الاختباري الخاص به. لا تتم إزالة الإصدار السابق (Piper {old}) إلا بعد اكتمال التحديث بنجاح؛ وتبقى الأصوات محفوظة.</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>تم تحديث البرنامج (Piper {version}) والتحقق منه. تبقى الأصوات محفوظة.</value></data>
+  <data name="Menu_ReportTranslation" xml:space="preserve"><value>الإبلاغ عن خطأ في الترجمة</value></data>
+</root>

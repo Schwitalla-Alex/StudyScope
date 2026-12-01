@@ -1,0 +1,7 @@
+# Date words for recognising dates in data tables (sorting, Excel export). Format: see de/dates.txt.
+# Not included on purpose: "م" (ميلادي – also the unit metre) and "century": Arabic writes the word before the
+# number ("القرن 19"), the century pattern expects the number first.
+before = ق. م. | قبل الميلاد
+after = بعد الميلاد | ميلاديا | ميلادية
+prefix = حوالي | نحو | قرابة | منذ | حتى | قبل | بعد | في | عام | سنة | العام | بداية | منتصف | نهاية | أواخر | أوائل | ربيع | صيف | خريف | شتاء
+range = إلى | حتى

@@ -1,4 +1,4 @@
-using StudyScope.Core.Localization;
+﻿using StudyScope.Core.Localization;
 
 namespace StudyScope.Core.Models;
 
@@ -187,7 +187,13 @@ public static class PiperCatalog
             63221984, "9ed9941bac7373f2ec1be36627e0e71a349a59ca5522d4363fd50701db05193a",
             6197, "c3741c9c1558fc38e902fd80d39155c32a7d019d7d17e3a43eac66b7bd3fbe09",
             454, "4da875aca6642bd96f0327705e874cbbcc44bc1790ee1d08b3fc0eb266523e5d",
-            "CC-BY-4.0", "OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/")
+            "CC-BY-4.0", "OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/"),
+        // Welle 3: klassischer Vortragsstil (Hörbuch mit vollständigen Kasusendungen), braucht vokalisierten Text
+        Voice("ar_JO-clartts-medium", "ar", "ClArTTS", "ar/ar_JO/clartts/medium",
+            63221984, "51b34b7b88800a6c76ec6e7ea9a6f968b7c8a76803ca7cf4410b0fc801bc8a09",
+            6064, "45a33261eefcb92547bda8a2dd3b3071dc3be1b55a9bdaed266a0dd2deb189bd",
+            546, "68b981cddd95b10f36f71ae395d7c6210d844111073fee309381e1ed023ac1f7",
+            "CC-BY-4.0", "ClArTTS – Classical Arabic Text-to-Speech Corpus (Hörbuch, ein Sprecher), CC BY 4.0, https://www.clartts.com/; Basismodell rdh (CC0)")
     };
 
     // remoteKey: Name auf Hugging Face, wenn er vom lokalen Schlüssel abweicht (URL-kodiert, z. B. „tug%C3%A3o“).

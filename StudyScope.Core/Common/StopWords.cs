@@ -1,4 +1,4 @@
-using StudyScope.Core.Localization;
+﻿using StudyScope.Core.Localization;
 
 namespace StudyScope.Core.Common;
 
@@ -13,7 +13,7 @@ public static class StopWords
     private static readonly Lazy<HashSet<string>> Words = new(() =>
         LanguageData.Languages(FileName)
             .SelectMany(lang => LanguageData.ReadLines(lang, FileName))
-            .Select(w => w.ToLowerInvariant())
+            .Select(SearchText.Fold)
             .ToHashSet(StringComparer.OrdinalIgnoreCase));
 
     public static IReadOnlySet<string> All => Words.Value;

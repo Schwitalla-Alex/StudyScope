@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Security.Cryptography;
 using StudyScope.Core.Interfaces;
 using StudyScope.Core.Models;
@@ -142,6 +142,8 @@ public class PiperIntegrationTests
     [TestCase("sl", "Fotosinteza pretvarja svetlobno energijo v kemično energijo v kloroplastih zelenih rastlin in alg.")]
     [TestCase("uk", "Фотосинтез перетворює світлову енергію на хімічну енергію в хлоропластах зелених рослин і водоростей.")]
     [TestCase("ru", "Фотосинтез преобразует световую энергию в химическую энергию в хлоропластах зелёных растений и водорослей.")]
+    // Welle 3: clartts braucht vokalisierten Text (Audio-/Video-Skripte auf Arabisch werden vokalisiert erzeugt)
+    [TestCase("ar", "يُحَوِّلُ التَّمْثِيلُ الضَّوْئِيُّ طَاقَةَ الضَّوْءِ إِلَى طَاقَةٍ كِيمْيَائِيَّةٍ فِي الْبَلَاسْتِيدَاتِ الْخَضْرَاءِ لِلنَّبَاتَاتِ.")]
     public async Task RealPiper_FurtherLanguages_SpeakPlausibly(string language, string sentence)
     {
         var manager = await InstallAsync();
