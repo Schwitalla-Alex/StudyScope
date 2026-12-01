@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Folder_Empty" xml:space="preserve"><value>Изберете папка за инсталиране.</value></data>
+  <data name="Folder_InvalidChars" xml:space="preserve"><value>Пътят съдържа недопустими знаци.</value></data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve"><value>Въведете пълен път (например {example}).</value></data>
+  <data name="Folder_Invalid" xml:space="preserve"><value>Пътят е невалиден.</value></data>
+  <data name="Folder_DriveRoot" xml:space="preserve"><value>Изберете подпапка вместо цяло устройство.</value></data>
+  <data name="Folder_HomeDirectory" xml:space="preserve"><value>Изберете подпапка вместо потребителската си папка.</value></data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve"><value>Папката за инсталиране не може да съвпада с папката за вашите профили и настройки ({path}).</value></data>
+  <data name="Folder_IsFile" xml:space="preserve"><value>На този път вече съществува файл.</value></data>
+  <data name="Folder_NotEmpty" xml:space="preserve"><value>Папката не е празна. Изберете празна или нова папка.</value></data>
+  <data name="Install_NoPayload" xml:space="preserve"><value>Тази инсталационна програма не съдържа инсталационен пакет (версия за разработчици без пакет).</value></data>
+  <data name="Install_AppRunning" xml:space="preserve"><value>StudyScope все още работи. Затворете StudyScope и опитайте отново.</value></data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve"><value>Инсталационният пакет е невалиден (недопустим път: {path}).</value></data>
+  <data name="Install_Cancelled" xml:space="preserve"><value>Инсталирането е отменено.</value></data>
+  <data name="Install_Failed" xml:space="preserve"><value>Инсталирането е неуспешно.</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>Подготовка на инсталирането…</value></data>
+  <data name="Progress_Copying" xml:space="preserve"><value>Копиране на {file}</value></data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve"><value>Премахване на остарели файлове…</value></data>
+  <data name="Progress_SettingPermissions" xml:space="preserve"><value>Задаване на права за файловете…</value></data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve"><value>Създаване на преки пътища…</value></data>
+  <data name="Progress_Registering" xml:space="preserve"><value>Регистриране на инсталацията…</value></data>
+  <data name="Progress_UpdateDone" xml:space="preserve"><value>Актуализацията е завършена.</value></data>
+  <data name="Progress_InstallDone" xml:space="preserve"><value>Инсталирането е завършено.</value></data>
+  <data name="Error_NoWriteAccess" xml:space="preserve"><value>Няма права за запис в папката за инсталиране. Изберете друга папка.</value></data>
+  <data name="Error_FileInUse" xml:space="preserve"><value>Файл в момента се използва. Затворете StudyScope и опитайте отново.</value></data>
+  <data name="Error_CopyFailed" xml:space="preserve"><value>Възникна грешка при копирането: {error}</value></data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve"><value>Възникна грешка при копирането: {error} Стартирайте инсталирането отново.</value></data>
+  <data name="Error_PackageCorrupt" xml:space="preserve"><value>Инсталационният пакет е повреден.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Неочаквана грешка: {error}</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>В тази папка не е намерена инсталация на StudyScope.</value></data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve"><value>Премахване на преки пътища…</value></data>
+  <data name="Progress_Removing" xml:space="preserve"><value>Премахване на {file}</value></data>
+  <data name="Progress_RemovingCaches" xml:space="preserve"><value>Премахване на кеширани данни…</value></data>
+  <data name="Progress_RemovingUserData" xml:space="preserve"><value>Премахване на профили и настройки…</value></data>
+  <data name="Progress_Removed" xml:space="preserve"><value>StudyScope е премахнат.</value></data>
+  <data name="Shortcut_MenuWindows" xml:space="preserve"><value>Пряк път в менюто „Старт“</value></data>
+  <data name="Shortcut_MenuLinux" xml:space="preserve"><value>Запис в менюто с приложения (с „{action}“)</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>StudyScope – софтуер за учене с помощта на ИИ</value></data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve"><value>На тази система не могат да се създават преки пътища (липсва WScript.Shell).</value></data>
+  <data name="Desktop_GenericName" xml:space="preserve"><value>Софтуер за учене</value></data>
+  <data name="Desktop_Comment" xml:space="preserve"><value>Учете от собствените си материали с ИИ: чат, флаш карти, мисловна карта, тест и още</value></data>
+  <data name="Desktop_Keywords" xml:space="preserve"><value>Учене;Флаш карти;PDF;ИИ;Мисловна карта;Тест;Презентация;Доклад;Таблица;Аудио;Подкаст;Видео;</value></data>
+  <data name="Desktop_UninstallAction" xml:space="preserve"><value>Деинсталиране на StudyScope</value></data>
+  <data name="Prerequisite_WebView2Missing" xml:space="preserve"><value>StudyScope изисква Microsoft Edge WebView2 Runtime, която не е намерена на този компютър.
+
+Инсталирайте я от уебсайта на Microsoft и след това стартирайте инсталирането отново.</value></data>
+  <data name="Prerequisite_WebKitMissing" xml:space="preserve"><value>WebKitGTK 4.1 не е намерен. Инсталирайте го, например в Ubuntu:
+  {command}
+и след това стартирайте инсталирането отново (за предпочитане чрез install.sh).</value></data>
+</root>

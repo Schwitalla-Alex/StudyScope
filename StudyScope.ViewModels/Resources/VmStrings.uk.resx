@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Chat" xml:space="preserve"><value>Чат і запитання</value></data>
+  <data name="Tab_Cards" xml:space="preserve"><value>Картки</value></data>
+  <data name="Tab_Mindmap" xml:space="preserve"><value>Інтелект-карта</value></data>
+  <data name="Tab_Presentation" xml:space="preserve"><value>Презентація</value></data>
+  <data name="Tab_Quiz" xml:space="preserve"><value>Тест</value></data>
+  <data name="Tab_Tables" xml:space="preserve"><value>Таблиця даних</value></data>
+  <data name="Tab_Audio" xml:space="preserve"><value>Аудіо</value></data>
+  <data name="Tab_Video" xml:space="preserve"><value>Відео</value></data>
+  <data name="Tab_Reports" xml:space="preserve"><value>Звіти</value></data>
+  <data name="Menu_SettingsAi" xml:space="preserve"><value>Модель ШІ</value></data>
+  <data name="Menu_SettingsSpeech" xml:space="preserve"><value>Озвучення</value></data>
+  <data name="Menu_SettingsExport" xml:space="preserve"><value>Експорт</value></data>
+  <data name="Menu_SettingsAppearance" xml:space="preserve"><value>Вигляд</value></data>
+  <data name="Menu_About" xml:space="preserve"><value>Про StudyScope</value></data>
+  <data name="Menu_Support" xml:space="preserve"><value>Підтримати StudyScope ❤</value></data>
+  <data name="Menu_OpenFile" xml:space="preserve"><value>Відкрити файл…</value></data>
+  <data name="Menu_NewProfile" xml:space="preserve"><value>Новий профіль…</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Довідка</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Вийти</value></data>
+  <data name="Layout_ShowSidebarAuto" xml:space="preserve"><value>Показати бічну панель (Ctrl+B) – у вузькому вікні приховується автоматично</value></data>
+  <data name="Layout_ShowSidebar" xml:space="preserve"><value>Показати бічну панель (Ctrl+B)</value></data>
+  <data name="Layout_HideSidebar" xml:space="preserve"><value>Приховати бічну панель (Ctrl+B)</value></data>
+  <data name="Layout_Badge_Profile" xml:space="preserve"><value>Профіль: {profile}</value></data>
+  <data name="Layout_Badge_NoDocuments" xml:space="preserve"><value>Документи не завантажено</value></data>
+  <data name="Layout_Badge_NoneActive" xml:space="preserve"><value>{total, plural, one {Активних документів немає (усього: #)} few {Активних документів немає (усього: #)} many {Активних документів немає (усього: #)} other {Активних документів немає (усього: #)}}</value></data>
+  <data name="Layout_Badge_Active" xml:space="preserve"><value>Активні ({active} з {total}):</value></data>
+  <data name="Layout_Badge_More" xml:space="preserve"><value>… і ще {count}</value></data>
+  <data name="Layout_Badge_ClickToShow" xml:space="preserve"><value>Клацніть, щоб показати</value></data>
+  <data name="Layout_Badge_WebOn" xml:space="preserve"><value>🌐 Пошук в інтернеті в чаті ввімкнено</value></data>
+  <data name="Docs_LoadingModel" xml:space="preserve"><value>Завантаження моделі…</value></data>
+  <data name="Docs_NoAiConfigured" xml:space="preserve"><value>ШІ не налаштовано</value></data>
+  <data name="Docs_ProfileExists" xml:space="preserve"><value>Профіль «{name}» уже існує. Виберіть його у списку вгорі або введіть інше ім’я.</value></data>
+  <data name="Appearance_System" xml:space="preserve"><value>Як у системі</value></data>
+  <data name="Appearance_System_Hint" xml:space="preserve"><value>Відповідає параметру Windows або Linux, навіть якщо він змінюється.</value></data>
+  <data name="Appearance_Light" xml:space="preserve"><value>Світла</value></data>
+  <data name="Appearance_Light_Hint" xml:space="preserve"><value>Завжди світлий вигляд.</value></data>
+  <data name="Appearance_Dark" xml:space="preserve"><value>Темна</value></data>
+  <data name="Appearance_Dark_Hint" xml:space="preserve"><value>Завжди темний вигляд.</value></data>
+  <data name="Appearance_Saved" xml:space="preserve"><value>Вигляд збережено.</value></data>
+  <data name="Export_CheckFailed" xml:space="preserve"><value>⚠️ Не вдалося виконати перевірку: {error}</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>✓ Збережено. {status}</value></data>
+  <data name="Export_SavedNotFound" xml:space="preserve"><value>Збережено, але ffmpeg не знайдено.</value></data>
+  <data name="Common_SaveFailed" xml:space="preserve"><value>⚠️ Не вдалося зберегти: {error}</value></data>
+  <data name="Speech_VoiceFemale" xml:space="preserve"><value>{voice} (жіночий)</value></data>
+  <data name="Speech_VoiceMale" xml:space="preserve"><value>{voice} (чоловічий)</value></data>
+  <data name="Speech_KeyFromChat" xml:space="preserve"><value>Використовується ключ Gemini з налаштувань ШІ цього профілю. Окремий ключ не потрібен.</value></data>
+  <data name="Speech_NoKey" xml:space="preserve"><value>Ключа ще немає – Gemini TTS неактивний на вкладці «Аудіо». Ключ можна безкоштовно отримати в Google AI Studio.</value></data>
+  <data name="Speech_OwnKey" xml:space="preserve"><value>Використовується цей окремий ключ (зберігається в профілі в зашифрованому вигляді). ШІ чату не змінюється.</value></data>
+  <data name="Speech_Saved" xml:space="preserve"><value>✓ Налаштування озвучення збережено для профілю «{profile}».</value></data>
+  <data name="Speech_TestFailed" xml:space="preserve"><value>⚠️ Не вдалося перевірити з’єднання: {error}</value></data>
+  <data name="Provider_FakeAi" xml:space="preserve"><value>Імітація ШІ (тестовий режим)</value></data>
+  <data name="Provider_Ollama" xml:space="preserve"><value>Ollama (локально)</value></data>
+  <data name="Provider_LmStudio" xml:space="preserve"><value>LM Studio (локально)</value></data>
+  <data name="Provider_OpenAi" xml:space="preserve"><value>OpenAI (GPT-4)</value></data>
+  <data name="Provider_Gemini" xml:space="preserve"><value>Google Gemini</value></data>
+  <data name="Provider_Mistral" xml:space="preserve"><value>Mistral AI</value></data>
+  <data name="Provider_Custom" xml:space="preserve"><value>Власний</value></data>
+  <data name="Provider_Unknown" xml:space="preserve"><value>Невідомо</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Перевірка з’єднання…</value></data>
+  <data name="Settings_ConnectFailed" xml:space="preserve"><value>Помилка: не вдалося підключитися. Перевірте налаштування.</value></data>
+  <data name="Settings_ConnectedSaved" xml:space="preserve"><value>Підключено й збережено.</value></data>
+  <data name="Settings_ConnectFailedDetail" xml:space="preserve"><value>Не вдалося підключитися: {error}</value></data>
+  <data name="Settings_ModelsFound" xml:space="preserve"><value>{count, plural, one {✓ Підключено. Знайдено # модель.} few {✓ Підключено. Знайдено # моделі.} many {✓ Підключено. Знайдено # моделей.} other {✓ Підключено. Знайдено # моделі.}}</value></data>
+  <data name="Settings_NoModels" xml:space="preserve"><value>⚠️ Моделей не знайдено. Перевірте ключ API або URL-адресу сервера.</value></data>
+  <data name="Common_WarningDetail" xml:space="preserve"><value>⚠️ {message}</value></data>
+  <data name="Common_ErrorDetail" xml:space="preserve"><value>Помилка: {message}</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>Мовна модель не надіслала відповіді.</value></data>
+  <data name="Chat_Cancelled" xml:space="preserve"><value>Запит скасовано користувачем.</value></data>
+  <data name="Chat_RequestFailed" xml:space="preserve"><value>Помилка запиту: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Примітка: ще немає історії розмови для експорту.</value></data>
+  <data name="Chat_LogFilePrefix" xml:space="preserve"><value>ЖурналЧату</value></data>
+  <data name="Chat_LogSaved" xml:space="preserve"><value>Журнал збережено:
+{path}</value></data>
+  <data name="Chat_SaveFailed" xml:space="preserve"><value>Не вдалося зберегти: {error}</value></data>
+  <data name="Chat_Log_Title" xml:space="preserve"><value>ЖУРНАЛ ЧАТУ STUDYSCOPE</value></data>
+  <data name="Chat_Log_Created" xml:space="preserve"><value>Створено: {date}</value></data>
+  <data name="Chat_Log_Messages" xml:space="preserve"><value>Повідомлень: {count}</value></data>
+  <data name="Chat_Log_User" xml:space="preserve"><value>КОРИСТУВАЧ</value></data>
+  <data name="Chat_Log_Assistant" xml:space="preserve"><value>АСИСТЕНТ (ШІ)</value></data>
+  <data name="Chat_Log_System" xml:space="preserve"><value>СИСТЕМА</value></data>
+  <data name="Chat_Log_Liked" xml:space="preserve"><value>👍 Корисно / добре</value></data>
+  <data name="Chat_Log_Disliked" xml:space="preserve"><value>👎 Некорисно / потребує покращення</value></data>
+  <data name="Chat_Log_Unrated" xml:space="preserve"><value>— Без оцінки</value></data>
+  <data name="Chat_Log_Rating" xml:space="preserve"><value>[Оцінка: {rating}]</value></data>
+  <data name="Chat_Log_Sources" xml:space="preserve"><value>Джерела:</value></data>
+  <data name="Chat_Web_SkippedMindmap" xml:space="preserve"><value>Без пошуку в інтернеті, бо запитання надійшло з інтелект-карти. Щоб шукати в інтернеті, введіть запитання самостійно.</value></data>
+  <data name="Chat_Web_NoResults" xml:space="preserve"><value>Немає результатів з інтернету – відповідь ґрунтується лише на ваших матеріалах.</value></data>
+  <data name="Chat_Web_Unavailable" xml:space="preserve"><value>Пошук в інтернеті недоступний: {error} Відповідь ґрунтується лише на ваших матеріалах.</value></data>
+  <data name="Speech_PrivacyHint" xml:space="preserve"><value>Конфіденційність: у Gemini TTS текст сценарію надсилається в Google. На безкоштовному рівні Google може використовувати введені дані для покращення своїх служб.</value></data>
+  <data name="Common_Regenerate" xml:space="preserve"><value>Створити повторно</value></data>
+  <data name="GenStatus_TipFewerDocuments" xml:space="preserve"><value>Позначте менше документів одночасно, щоб відповідь була коротшою.</value></data>
+  <data name="GenStatus_TipOtherModel" xml:space="preserve"><value>Виберіть у налаштуваннях більшу або іншу модель. Малі локальні моделі часто обривають довгі відповіді.</value></data>
+  <data name="GenStatus_TipCheckSettings" xml:space="preserve"><value>Перевірте в налаштуваннях з’єднання, модель і за потреби ключ API («Зберегти й підключити»).</value></data>
+  <data name="GenStatus_TipRetry" xml:space="preserve"><value>Натисніть «{button}» ще раз – ШІ щоразу відповідає трохи інакше.</value></data>
+  <data name="GenStatus_NoContent" xml:space="preserve"><value>⚠️ Не вдалося прочитати текст із вибраних документів.</value></data>
+  <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>Перевірте, чи файли досі існують і містять текст (скановані PDF без розпізнавання тексту містять лише зображення).</value></data>
+  <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ ШІ не надіслав відповіді.</value></data>
+  <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>Для локальних моделей: чи запущено Ollama або LM Studio і чи завантажено модель?</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ Служба ШІ повідомила про помилку, тому не вдалося створити {subject, select, mindmap {інтелект-карту} presentation {презентацію} topicList {список тем} quiz {тест} audioScript {аудіосценарій} dataTable {таблицю даних} newRows {нові рядки} report {звіт} videoScript {відеосценарій} other {результат}}.</value></data>
+  <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>Повідомлення служби: «{message}»</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ ШІ відповів звичайним текстом замість {subject, select, mindmap {інтелект-карти} presentation {презентації} topicList {списку тем} quiz {тесту} audioScript {аудіосценарію} dataTable {таблиці даних} newRows {нових рядків} report {звіту} videoScript {відеосценарію} other {очікуваного результату}}.</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ ШІ не знайшов у документах тем для {subject, select, mindmap {інтелект-карти} presentation {презентації} topicList {списку тем} quiz {тесту} audioScript {аудіосценарію} dataTable {таблиці даних} newRows {нових рядків} report {звіту} videoScript {відеосценарію} other {результату}}.</value></data>
+  <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>Використовуйте документи з більшою кількістю суцільного тексту.</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ Відповідь ШІ була неповною або помилковою, тому не вдалося створити {subject, select, mindmap {інтелект-карту} presentation {презентацію} topicList {список тем} quiz {тест} audioScript {аудіосценарій} dataTable {таблицю даних} newRows {нові рядки} report {звіт} videoScript {відеосценарій} other {результат}}.</value></data>
+  <data name="Mindmap_Create" xml:space="preserve"><value>Створити інтелект-карту</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ Створено інтелект-карту з {count, plural, one {# темою} few {# темами} many {# темами} other {# теми}}. Клацніть тему, щоб переглянути подробиці.</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ Створено інтелект-карту з {count, plural, one {# темою} few {# темами} many {# темами} other {# теми}}. Проте відповідь ШІ була неповною або помилковою, тому деяких тем може бракувати.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>Щоб отримати повну інтелект-карту, натисніть «{button}» – ШІ щоразу відповідає трохи інакше.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>Лише для дуже об’ємних матеріалів: позначте менше документів, щоб відповідь була коротшою.</value></data>
+  <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ Виберіть ліворуч принаймні один документ, щоб створити інтелект-карту.</value></data>
+  <data name="Mindmap_Cancelled" xml:space="preserve"><value>Створення інтелект-карти скасовано.</value></data>
+  <data name="Mindmap_Error" xml:space="preserve"><value>⚠️ Не вдалося створити інтелект-карту: {error}</value></data>
+  <data name="Mindmap_Deleted" xml:space="preserve"><value>✓ Інтелект-карту цього профілю видалено.</value></data>
+  <data name="Mindmap_SourceInfo" xml:space="preserve"><value>Створено {date}</value></data>
+  <data name="Mindmap_SourceInfoWithSources" xml:space="preserve"><value>Створено {date} на основі: {sources}</value></data>
+  <data name="Mindmap_Zoom" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Mindmap_QuestionOverview" xml:space="preserve"><value>Дай мені огляд теми «{topic}» на основі моїх матеріалів.</value></data>
+  <data name="Mindmap_QuestionInContext" xml:space="preserve"><value>Поясни мені «{topic}» у контексті «{parent}» на основі моїх матеріалів.</value></data>
+  <data name="Presentation_GenerateAi" xml:space="preserve"><value>Створити за допомогою ШІ</value></data>
+  <data name="Presentation_Present" xml:space="preserve"><value>▶ Показати</value></data>
+  <data name="Presentation_DefaultFileName" xml:space="preserve"><value>Презентація</value></data>
+  <data name="Presentation_SourceInfo" xml:space="preserve"><value>{count, plural, one {# слайд} few {# слайди} many {# слайдів} other {# слайда}}, створено {date} {origin, select, mindmap {з інтелект-карти} other {за допомогою ШІ}}</value></data>
+  <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, one {# слайд} few {# слайди} many {# слайдів} other {# слайда}}, створено {date} {origin, select, mindmap {з інтелект-карти} other {за допомогою ШІ}} – джерела: {sources}</value></data>
+  <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ Виберіть ліворуч принаймні один документ, щоб створити презентацію.</value></data>
+  <data name="Presentation_Cancelled" xml:space="preserve"><value>Створення презентації скасовано.</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ Створено презентацію з {count, plural, one {# слайдом} few {# слайдами} many {# слайдами} other {# слайда}}. Натисніть «{button}», щоб перейти в режим доповіді.</value></data>
+  <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ Створено презентацію з {count, plural, one {# слайдом} few {# слайдами} many {# слайдами} other {# слайда}}. Проте відповідь ШІ була неповною або помилковою, тому деяких слайдів може бракувати.</value></data>
+  <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>Щоб отримати повну презентацію, створіть її повторно або виберіть менше слайдів чи документів.</value></data>
+  <data name="Presentation_Error" xml:space="preserve"><value>⚠️ Не вдалося створити презентацію: {error}</value></data>
+  <data name="Presentation_NoMindmap" xml:space="preserve"><value>⚠️ Для цього профілю ще немає інтелект-карти.</value></data>
+  <data name="Presentation_NoMindmap_TipCreate" xml:space="preserve"><value>Спочатку створіть інтелект-карту на вкладці «🧠 {tab}».</value></data>
+  <data name="Presentation_NoMindmap_TipAi" xml:space="preserve"><value>Або натисніть «✨ {button}», щоб створити презентацію безпосередньо з документів.</value></data>
+  <data name="Presentation_FromMindmapDone" xml:space="preserve"><value>✓ Створено презентацію з {count, plural, one {# слайдом} few {# слайдами} many {# слайдами} other {# слайда}} на основі інтелект-карти.</value></data>
+  <data name="Presentation_Deleted" xml:space="preserve"><value>✓ Презентацію цього профілю видалено.</value></data>
+  <data name="Presentation_PptxExported" xml:space="preserve"><value>✓ Експортовано в PowerPoint: {file}</value></data>
+  <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ Не вдалося експортувати в PowerPoint: {error}</value></data>
+  <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>Файл досі відкрито в PowerPoint? Закрийте його й експортуйте ще раз.</value></data>
+  <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ Нова тема</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ Запропонувати теми</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>▶ Почати тест</value></data>
+  <data name="Quiz_FormNameMissing" xml:space="preserve"><value>Введіть назву теми.</value></data>
+  <data name="Quiz_FormNameExists" xml:space="preserve"><value>Тема «{name}» уже існує.</value></data>
+  <data name="Quiz_FormNoDocuments" xml:space="preserve"><value>Виберіть принаймні один документ, з якого братимуться запитання.</value></data>
+  <data name="Quiz_TopicSaved" xml:space="preserve"><value>✓ Тему «{name}» збережено.</value></data>
+  <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ Тему «{name}» створено. Запитання буде створено для першого тесту.</value></data>
+  <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ Тему «{name}» видалено.</value></data>
+  <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ Запитання до теми «{name}» відкинуто. Для наступного тесту буде створено нові.</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ Виберіть ліворуч принаймні один документ, щоб ШІ міг запропонувати теми.</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 ШІ читає документи й шукає теми…</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>Пошук тем скасовано.</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>ШІ знайшов лише теми, які вже існують.</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ Не вдалося знайти теми: {error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ Додано {count, plural, one {# тему} few {# теми} many {# тем} other {# теми}} і вибрано для наступного тесту.</value></data>
+  <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ Виберіть принаймні одну тему для тесту.</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>Створіть тему кнопкою «{newTopic}» або доручіть ШІ створити теми кнопкою «{suggest}».</value></data>
+  <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ Виберіть принаймні один тип запитань.</value></data>
+  <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ ШІ створює запитання на тему «{topic}»… (нові запитання: {done} з {total})</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ Для вибраних тем і типів запитань немає запитань.</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>Виберіть більше типів запитань або тем.</value></data>
+  <data name="Quiz_Partial" xml:space="preserve"><value>Вдалося створити лише частину запитань ({count} з {requested}) – тест почнеться з ними.</value></data>
+  <data name="Quiz_Partial_Tip" xml:space="preserve"><value>Щоб отримати більше запитань, додайте до теми інші документи або виберіть більшу модель.</value></data>
+  <data name="Quiz_RunningNote" xml:space="preserve"><value>Тест триває. Примітка:</value></data>
+  <data name="Quiz_RepairedNote" xml:space="preserve"><value>Одна з відповідей ШІ була неповною або помилковою; збережено лише повні запитання.</value></data>
+  <data name="Quiz_GenerateCancelled" xml:space="preserve"><value>Створення запитань скасовано. Уже створені запитання залишаються в наборі запитань.</value></data>
+  <data name="Quiz_StartError" xml:space="preserve"><value>⚠️ Не вдалося почати тест: {error}</value></data>
+  <data name="Quiz_MissingDocuments" xml:space="preserve"><value>Не знайдено (переміщено чи видалено?): {files}. Змініть документи теми за допомогою ✏️.</value></data>
+  <data name="Quiz_NoWrongQuestions" xml:space="preserve"><value>Немає запитань із неправильними відповідями, які можна повторити.</value></data>
+  <data name="Quiz_HistoryCleared" xml:space="preserve"><value>✓ Історію видалено.</value></data>
+  <data name="Quiz_Verdict_Excellent" xml:space="preserve"><value>Чудово! 🎉</value></data>
+  <data name="Quiz_Verdict_VeryGood" xml:space="preserve"><value>Дуже добре! 👍</value></data>
+  <data name="Quiz_Verdict_Good" xml:space="preserve"><value>Добре – ще трохи повторення, і все запам’ятається. 💪</value></data>
+  <data name="Quiz_Verdict_KeepGoing" xml:space="preserve"><value>Можна краще – повторіть запитання з помилками. 📚</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>Терміни й визначення</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>Порівняння</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>Хронологія</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>Особи та їхній внесок</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>Формули й показники</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>Власні інструкції</value></data>
+  <data name="DtTemplate_Terms_Desc" xml:space="preserve"><value>Фахові терміни з коротким визначенням і прикладом.</value></data>
+  <data name="DtTemplate_Comparison_Desc" xml:space="preserve"><value>Порівняння теорій, методів або моделей за їхніми ознаками.</value></data>
+  <data name="DtTemplate_Timeline_Desc" xml:space="preserve"><value>Події з датою та значенням у хронологічному порядку.</value></data>
+  <data name="DtTemplate_People_Desc" xml:space="preserve"><value>Особи з їхнім внеском, творами та епохою.</value></data>
+  <data name="DtTemplate_Formulas_Desc" xml:space="preserve"><value>Формули, показники й величини зі значенням та одиницею виміру.</value></data>
+  <data name="DtTemplate_Custom_Desc" xml:space="preserve"><value>Ви самі описуєте, що має містити таблиця, – за бажанням зі стовпцями.</value></data>
+  <data name="DtTemplate_Terms_Columns" xml:space="preserve"><value>Термін, Визначення, Приклад</value></data>
+  <data name="DtTemplate_Comparison_Columns" xml:space="preserve"><value>Предмет, Основна ідея, Ознаки, Переваги, Недоліки</value></data>
+  <data name="DtTemplate_Timeline_Columns" xml:space="preserve"><value>Дата, Подія, Значення</value></data>
+  <data name="DtTemplate_People_Columns" xml:space="preserve"><value>Особа, Роки життя, Внесок, Твір / Відомий завдяки</value></data>
+  <data name="DtTemplate_Formulas_Columns" xml:space="preserve"><value>Назва, Формула / Значення, Сенс, Одиниця</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>Посібник для навчання</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>Підсумок / брифінг</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>Глосарій</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>Поширені запитання</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>Власні інструкції</value></data>
+  <data name="ReportTemplate_StudyGuide_Desc" xml:space="preserve"><value>Узагальнює ключові поняття з термінами, тезами для запам’ятовування й запитаннями для повторення – ідеально для навчання.</value></data>
+  <data name="ReportTemplate_Briefing_Desc" xml:space="preserve"><value>Основні тези стисло для швидкого огляду, з висновком.</value></data>
+  <data name="ReportTemplate_Glossary_Desc" xml:space="preserve"><value>Важливі фахові терміни зі зрозумілим поясненням, згруповані за темами.</value></data>
+  <data name="ReportTemplate_Faq_Desc" xml:space="preserve"><value>Поширені запитання щодо матеріалу з докладними відповідями.</value></data>
+  <data name="ReportTemplate_Custom_Desc" xml:space="preserve"><value>Ви самі описуєте, що має містити звіт.</value></data>
+  <data name="DataTable_Generate" xml:space="preserve"><value>✨ Створити таблицю</value></data>
+  <data name="DataTable_AddMoreRows" xml:space="preserve"><value>✨ Додати ще рядки</value></data>
+  <data name="DataTable_RowLimitHint" xml:space="preserve"><value>Таблиця досягла максимальної кількості рядків ({max}). Видаліть рядки або створіть нову таблицю (наприклад, обмежену однією темою).</value></data>
+  <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ Виберіть ліворуч принаймні один документ – на його основі буде створено таблицю.</value></data>
+  <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ Для шаблону «{custom}» опишіть, що має містити таблиця, або вкажіть потрібні стовпці.</value></data>
+  <data name="DataTable_Cancelled" xml:space="preserve"><value>Створення таблиці скасовано.</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>Введіть, що шукати в інтернеті, – або зніміть прапорець «Шукати також в інтернеті».</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>Пошукову службу змінено. Знову встановіть прапорець «Шукати також в інтернеті» й підтвердьте примітку.</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>Пошук в інтернеті недоступний: {error} Використано лише ваші матеріали.</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>Пошук в інтернеті не дав результатів. Використано лише ваші матеріали.</value></data>
+  <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, =0 {Жоден рядок не спирається на інтернет.} one {# рядок спирається на інтернет.} few {# рядки спираються на інтернет.} many {# рядків спираються на інтернет.} other {# рядка спираються на інтернет.}}</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>До {provider} надсилається лише цей пошуковий текст – жодних уривків, назв файлів чи заголовків.</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>До Tavily надсилається лише цей пошуковий текст – жодних уривків, назв файлів чи заголовків. Вартість: 1 кредит за звіт.</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, =0 {ШІ не використав жодних даних з інтернету.} one {Процитовано # джерело з інтернету.} few {Процитовано # джерела з інтернету.} many {Процитовано # джерел з інтернету.} other {Процитовано # джерела з інтернету.}}</value></data>
+  <data name="DataTable_WebHintTavily" xml:space="preserve"><value>До Tavily надсилається лише цей пошуковий текст – жодних уривків, назв файлів чи заголовків. Вартість: 1 кредит за кожне створення або доповнення.</value></data>
+  <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ Створено таблицю: {count, plural, one {# рядок} few {# рядки} many {# рядків} other {# рядка}}. Проте відповідь ШІ була неповною, тому деяких рядків може бракувати.</value></data>
+  <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>Доповнити таблицю можна кнопкою «{button}».</value></data>
+  <data name="DataTable_TipTopicShorter" xml:space="preserve"><value>Для дуже об’ємних матеріалів: укажіть тему, щоб відповідь була коротшою.</value></data>
+  <data name="DataTable_Created" xml:space="preserve"><value>✓ Створено таблицю «{title}»: {rows, plural, one {# рядок} few {# рядки} many {# рядків} other {# рядка}}, {columns, plural, one {# стовпець} few {# стовпці} many {# стовпців} other {# стовпця}}.</value></data>
+  <data name="DataTable_GenerateFailed" xml:space="preserve"><value>⚠️ Не вдалося створити таблицю: {error}</value></data>
+  <data name="DataTable_SourcesMissing" xml:space="preserve"><value>⚠️ Вихідних документів таблиці більше немає. Позначте документи ліворуч.</value></data>
+  <data name="DataTable_AppendCancelled" xml:space="preserve"><value>Доповнення скасовано.</value></data>
+  <data name="DataTable_OnlyDuplicates" xml:space="preserve"><value>ШІ повернув лише рядки, які вже є в таблиці ({count}). Таблиця залишається без змін.</value></data>
+  <data name="DataTable_NoNewRows" xml:space="preserve"><value>ШІ не знайшов нових рядків. Таблиця залишається без змін.</value></data>
+  <data name="DataTable_TipRetryOtherExcerpt" xml:space="preserve"><value>Спробуйте ще раз – щоразу читається інший уривок документів.</value></data>
+  <data name="DataTable_TipMoreDocuments" xml:space="preserve"><value>Позначте більше документів або створіть нову таблицю з іншою темою.</value></data>
+  <data name="DataTable_RowsAdded" xml:space="preserve"><value>✓ Додано {count, plural, one {# новий рядок} few {# нові рядки} many {# нових рядків} other {# нового рядка}}.</value></data>
+  <data name="DataTable_RowsAddedWithDuplicates" xml:space="preserve"><value>✓ Додано {count, plural, one {# новий рядок} few {# нові рядки} many {# нових рядків} other {# нового рядка}} (пропущено {duplicates, plural, one {# дублікат} few {# дублікати} many {# дублікатів} other {# дубліката}}).</value></data>
+  <data name="DataTable_AppendFailed" xml:space="preserve"><value>⚠️ Не вдалося доповнити таблицю: {error}</value></data>
+  <data name="DataTable_Deleted" xml:space="preserve"><value>✓ Таблицю «{title}» видалено.</value></data>
+  <data name="DataTable_ColumnNameEmpty" xml:space="preserve"><value>Введіть назву стовпця.</value></data>
+  <data name="DataTable_ColumnNameTooLong" xml:space="preserve"><value>Назва стовпця задовга (не більше ніж {max} символів).</value></data>
+  <data name="DataTable_ColumnNameReserved" xml:space="preserve"><value>Назву «{name}» зарезервовано для стовпця джерел.</value></data>
+  <data name="DataTable_ColumnNameExists" xml:space="preserve"><value>Стовпець «{name}» уже існує.</value></data>
+  <data name="DataTable_MaxColumns" xml:space="preserve"><value>⚠️ Таблиця може мати не більше ніж {max} стовпців.</value></data>
+  <data name="DataTable_LastColumn" xml:space="preserve"><value>⚠️ Останній стовпець не можна видалити.</value></data>
+  <data name="DataTable_FormatCsv" xml:space="preserve"><value>CSV для Excel (*.csv)</value></data>
+  <data name="DataTable_FormatExcel" xml:space="preserve"><value>Книга Excel (*.xlsx)</value></data>
+  <data name="DataTable_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="DataTable_Exported" xml:space="preserve"><value>✓ Експортовано у формат {format}: {file} – {rows, plural, one {# рядок} few {# рядки} many {# рядків} other {# рядка}}</value></data>
+  <data name="DataTable_ExportedFiltered" xml:space="preserve"><value>✓ Експортовано у формат {format}: {file} – {rows} з {total, plural, one {# рядка} few {# рядків} many {# рядків} other {# рядка}} (відфільтровано)</value></data>
+  <data name="DataTable_ExportFailed" xml:space="preserve"><value>⚠️ Не вдалося експортувати: {error}</value></data>
+  <data name="DataTable_TipFileOpenExcel" xml:space="preserve"><value>Файл досі відкрито в іншій програмі (наприклад, Excel)? Закрийте його й експортуйте ще раз.</value></data>
+  <data name="Report_Generate" xml:space="preserve"><value>✨ Створити звіт</value></data>
+  <data name="Report_SelectDocument" xml:space="preserve"><value>⚠️ Виберіть ліворуч принаймні один документ – на його основі буде створено звіт.</value></data>
+  <data name="Report_CustomMissing" xml:space="preserve"><value>⚠️ Для шаблону «{custom}» опишіть, що має містити звіт.</value></data>
+  <data name="Report_Cancelled" xml:space="preserve"><value>Створення звіту скасовано.</value></data>
+  <data name="Report_CreatedRepaired" xml:space="preserve"><value>✓ Звіт створено. Проте відповідь ШІ була неповною або помилковою, тому деяких розділів може бракувати.</value></data>
+  <data name="Report_TipRegenerate" xml:space="preserve"><value>Створіть повторно – ШІ щоразу відповідає трохи інакше.</value></data>
+  <data name="Report_TipFewerDocuments" xml:space="preserve"><value>Лише для дуже об’ємних матеріалів: позначте менше документів, щоб відповідь була коротшою.</value></data>
+  <data name="Report_Created" xml:space="preserve"><value>✓ Створено звіт «{title}»: {sections, plural, one {# розділ} few {# розділи} many {# розділів} other {# розділу}}.</value></data>
+  <data name="Report_GenerateFailed" xml:space="preserve"><value>⚠️ Не вдалося створити звіт: {error}</value></data>
+  <data name="Report_Deleted" xml:space="preserve"><value>✓ Звіт «{title}» видалено.</value></data>
+  <data name="Report_VideoCount" xml:space="preserve"><value>{count, plural, one {# відео} few {# відео} many {# відео} other {# відео}}</value></data>
+  <data name="Report_AudioNone" xml:space="preserve"><value>без звуку (фіксований темп)</value></data>
+  <data name="Report_AudioAll" xml:space="preserve"><value>зі звуком ({format})</value></data>
+  <data name="Report_AudioMixed" xml:space="preserve"><value>{withAudio} зі звуком ({format}), {silent} без звуку (фіксований темп)</value></data>
+  <data name="Report_PlayersEstimate" xml:space="preserve"><value>Файл HTML {size} · {videos} {audio}</value></data>
+  <data name="Report_FormatWord" xml:space="preserve"><value>Документ Word (*.docx)</value></data>
+  <data name="Report_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Report_FormatText" xml:space="preserve"><value>Текстовий файл (*.txt)</value></data>
+  <data name="Report_FormatHtml" xml:space="preserve"><value>Інтерактивна вебсторінка (*.html)</value></data>
+  <data name="Report_Exported" xml:space="preserve"><value>✓ Експортовано у формат {format}: {file}</value></data>
+  <data name="Report_ExportFailed" xml:space="preserve"><value>⚠️ Не вдалося експортувати: {error}</value></data>
+  <data name="Report_TipFileOpen" xml:space="preserve"><value>Файл досі відкрито в іншій програмі? Закрийте його й експортуйте ще раз.</value></data>
+  <data name="Media_GeminiEstimate" xml:space="preserve"><value>{minutes} аудіо · бл. {size} МБ (WAV) · орієнтовно {usd} дол. США за платного використання. На безкоштовному рівні Google AI Studio витрат немає (денні ліміти).</value></data>
+  <data name="Media_SettingSaveFailed" xml:space="preserve"><value>⚠️ Не вдалося зберегти параметр озвучення: {error}</value></data>
+  <data name="Media_Busy" xml:space="preserve"><value>Зачекайте, доки завершиться поточне створення.</value></data>
+  <data name="Media_BusyOperation" xml:space="preserve"><value>Зачекайте, доки завершиться поточна операція.</value></data>
+  <data name="Media_SpeechUnavailable" xml:space="preserve"><value>Вибраний варіант озвучення недоступний.</value></data>
+  <data name="Media_PlayerUnavailable" xml:space="preserve"><value>Аудіопрогравач недоступний у цьому середовищі.</value></data>
+  <data name="Media_PlayerLoading" xml:space="preserve"><value>Аудіопрогравач ще завантажується…</value></data>
+  <data name="Media_FilePlaybackFailed" xml:space="preserve"><value>⚠️ Не вдалося відтворити аудіофайл: {error}</value></data>
+  <data name="Media_FfmpegSearching" xml:space="preserve"><value>Пошук ffmpeg…</value></data>
+  <data name="Media_Mp3Unavailable" xml:space="preserve"><value>Експорт у MP3 недоступний у цьому середовищі.</value></data>
+  <data name="Media_FfmpegCheckFailed" xml:space="preserve"><value>Не вдалося перевірити ffmpeg: {error}</value></data>
+  <data name="Media_NoHalfFile" xml:space="preserve"><value>Неповний файл не збережено.</value></data>
+  <data name="Media_FileOpenTip" xml:space="preserve"><value>Файл досі відкрито в іншій програмі? Закрийте його й експортуйте ще раз.</value></data>
+  <data name="Media_ExportFailed" xml:space="preserve"><value>⚠️ Не вдалося експортувати: {error}</value></data>
+  <data name="Media_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Media_FormatText" xml:space="preserve"><value>Текстовий файл (*.txt)</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>Підсумок</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>Розмова-подкаст</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>Короткий брифінг</value></data>
+  <data name="AudioFormat_Summary_Desc" xml:space="preserve"><value>Дикторка зрозуміло й послідовно підсумовує матеріали.</value></data>
+  <data name="AudioFormat_Podcast_Desc" xml:space="preserve"><value>Два голоси: ведуча ставить запитання, експерт пояснює – невимушений діалог.</value></data>
+  <data name="AudioFormat_Briefing_Desc" xml:space="preserve"><value>Найважливіше стисло: основні тези й думки для запам’ятовування, ідеально для повторення.</value></data>
+  <data name="AudioLength_Short" xml:space="preserve"><value>коротка (бл. 3 хв)</value></data>
+  <data name="AudioLength_Medium" xml:space="preserve"><value>середня (бл. 8 хв)</value></data>
+  <data name="AudioLength_Long" xml:space="preserve"><value>довга (бл. 15 хв)</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>Дикторка</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>Ведуча</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>Експерт</value></data>
+  <data name="SpeechProvider_System" xml:space="preserve"><value>Системний голос (безкоштовно, офлайн)</value></data>
+  <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (хмара, аудіофайл)</value></data>
+  <data name="Speech_LocalAiHint" xml:space="preserve"><value>Сценарій пише ваш локальний ШІ. Щоб прочитати його вголос, використовуйте системний голос (офлайн) або Gemini TTS (аудіофайл, подкаст із двома голосами).</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>Системний голос не експортує файли – він лише читає вголос. Для аудіофайлу (WAV) виберіть Gemini TTS.</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>Системний голос не експортує файли – він лише читає вголос. Для аудіофайлу (WAV) виберіть офлайн-голос або Gemini TTS.</value></data>
+  <data name="Speech_NotIncluded" xml:space="preserve"><value>Цей варіант озвучення не входить до цієї версії.</value></data>
+  <data name="Speech_CheckFailed" xml:space="preserve"><value>Не вдалося перевірити: {error}</value></data>
+  <data name="Speech_Checking" xml:space="preserve"><value>Озвучення ще перевіряється…</value></data>
+  <data name="Audio_GenerateScript" xml:space="preserve"><value>✨ Створити сценарій</value></data>
+  <data name="Audio_GenerateFile" xml:space="preserve"><value>🎙️ Створити аудіофайл</value></data>
+  <data name="Audio_NoScript" xml:space="preserve"><value>Спочатку створіть або виберіть сценарій.</value></data>
+  <data name="Audio_NoLivePlayback" xml:space="preserve"><value>{provider} не читає вголос безпосередньо – спочатку створіть аудіофайл («{button}») або виберіть системний голос.</value></data>
+  <data name="Audio_SegmentCount" xml:space="preserve"><value>{count, plural, one {# фрагмент} few {# фрагменти} many {# фрагментів} other {# фрагмента}}</value></data>
+  <data name="Audio_SegmentPosition" xml:space="preserve"><value>Фрагмент {number} з {total}</value></data>
+  <data name="Audio_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {segments} · аудіофайл</value></data>
+  <data name="Audio_ProgressLive" xml:space="preserve"><value>{segments} · {minutes}</value></data>
+  <data name="Audio_ProgressLiveRemaining" xml:space="preserve"><value>{segments} · залишилося {minutes}</value></data>
+  <data name="Audio_FilePreparing" xml:space="preserve"><value>Підготовка аудіофайлу…</value></data>
+  <data name="Audio_FilePart" xml:space="preserve"><value>Створення частини {number} з {total}…</value></data>
+  <data name="Audio_FileSaving" xml:space="preserve"><value>Збереження аудіофайлу…</value></data>
+  <data name="Audio_FileCreated" xml:space="preserve"><value>✓ Аудіофайл створено ({duration} хв, {size} МБ). Відтворіть його кнопкою ▶ або експортуйте у WAV.</value></data>
+  <data name="Audio_FileCancelled" xml:space="preserve"><value>Створення аудіофайлу скасовано. Файл не збережено; наявний аудіофайл залишається без змін.</value></data>
+  <data name="Audio_FileUnchangedTip" xml:space="preserve"><value>Неповний файл не збережено; наявний аудіофайл залишається без змін.</value></data>
+  <data name="Audio_FileFailed" xml:space="preserve"><value>⚠️ Не вдалося створити аудіофайл: {error}</value></data>
+  <data name="Audio_FileDeleteFailed" xml:space="preserve"><value>⚠️ Не вдалося видалити аудіофайл (він досі використовується). Спробуйте ще раз пізніше.</value></data>
+  <data name="Audio_FileDeleted" xml:space="preserve"><value>✓ Аудіофайл видалено. Сценарій збережено.</value></data>
+  <data name="Audio_FileExported" xml:space="preserve"><value>✓ Аудіофайл експортовано: {file}</value></data>
+  <data name="Audio_FileExportFailed" xml:space="preserve"><value>⚠️ Не вдалося експортувати аудіофайл: {error}</value></data>
+  <data name="Audio_SelectDocument" xml:space="preserve"><value>⚠️ Виберіть ліворуч принаймні один документ – на його основі буде створено аудіовипуск.</value></data>
+  <data name="Audio_ScriptCancelled" xml:space="preserve"><value>Створення сценарію скасовано.</value></data>
+  <data name="Audio_ScriptInfo" xml:space="preserve"><value>{segments}, {minutes}</value></data>
+  <data name="Audio_ScriptCreatedRepaired" xml:space="preserve"><value>✓ Сценарій створено ({info}). Проте відповідь ШІ була неповною – можливо, бракує кінця.</value></data>
+  <data name="Audio_TipEditScript" xml:space="preserve"><value>Сценарій можна безпосередньо редагувати й доповнювати.</value></data>
+  <data name="Audio_TipShorter" xml:space="preserve"><value>Щоб отримувати повні відповіді, виберіть меншу тривалість або вкажіть основну тему.</value></data>
+  <data name="Audio_ScriptCreatedPlain" xml:space="preserve"><value>✓ Сценарій створено ({info}). ШІ повернув звичайний текст; його поділено на фрагменти.</value></data>
+  <data name="Audio_TipCheckSpeakers" xml:space="preserve"><value>Перевірте дикторів і фрагменти та за потреби змініть їх.</value></data>
+  <data name="Audio_ScriptCreated" xml:space="preserve"><value>✓ Сценарій «{title}» створено ({info}).</value></data>
+  <data name="Audio_ScriptFailed" xml:space="preserve"><value>⚠️ Не вдалося створити сценарій: {error}</value></data>
+  <data name="Audio_Deleted" xml:space="preserve"><value>✓ Випуск «{title}» видалено.</value></data>
+  <data name="Audio_NewSegmentText" xml:space="preserve"><value>Новий фрагмент.</value></data>
+  <data name="Audio_SaveFailed" xml:space="preserve"><value>⚠️ Не вдалося зберегти: {error}</value></data>
+  <data name="Audio_ScriptExported" xml:space="preserve"><value>✓ Сценарій експортовано у формат {format}: {file}</value></data>
+  <data name="Audio_Mp3NeedsFile" xml:space="preserve"><value>Спочатку створіть аудіофайл (Gemini TTS).</value></data>
+  <data name="Audio_Mp3Estimate" xml:space="preserve"><value>бл. {size} МБ (MP3, {kbps} кбіт/с, моно)</value></data>
+  <data name="Audio_Mp3Exported" xml:space="preserve"><value>✓ MP3 експортовано: {file}</value></data>
+  <data name="Audio_Mp3Cancelled" xml:space="preserve"><value>Експорт у MP3 скасовано. Неповний файл не збережено.</value></data>
+  <data name="Audio_Mp3Failed" xml:space="preserve"><value>⚠️ Не вдалося експортувати в MP3: {error}</value></data>
+  <data name="Video_Generate" xml:space="preserve"><value>🎬 Створити відео</value></data>
+  <data name="Video_GenerateAudio" xml:space="preserve"><value>🎙️ Створити аудіо</value></data>
+  <data name="Video_AssembleAudio" xml:space="preserve"><value>Об’єднати аудіо</value></data>
+  <data name="Video_SourcesUnknown" xml:space="preserve"><value>Не збережено, з яких документів створено презентацію (старіша презентація). Перевірте слайди, перш ніж створювати відео.</value></data>
+  <data name="Video_SourcesMatch" xml:space="preserve"><value>Створено з: {sources}</value></data>
+  <data name="Video_SourcesMismatch" xml:space="preserve"><value>Джерела презентації: {sources}. Позначено: {selected}.</value></data>
+  <data name="Video_NoDocumentChecked" xml:space="preserve"><value>жодного документа</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ Для цього профілю ще немає презентації. Створіть її на вкладці «Презентація» або створіть тут нові слайди.</value></data>
+  <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ Виберіть ліворуч принаймні один документ, щоб створити нові слайди.</value></data>
+  <data name="Video_BusySlides" xml:space="preserve"><value>ШІ структурує вміст і формулює слайди…</value></data>
+  <data name="Video_BusyNarration" xml:space="preserve"><value>ШІ пише текст диктора до слайдів…</value></data>
+  <data name="Video_SceneCount" xml:space="preserve"><value>{count, plural, one {# сцена} few {# сцени} many {# сцен} other {# сцени}}</value></data>
+  <data name="Video_CreatedInfo" xml:space="preserve"><value>{scenes}, {minutes}</value></data>
+  <data name="Video_FilledFromNotes" xml:space="preserve"><value>Для {count, plural, one {# слайда} few {# слайдів} many {# слайдів} other {# слайда}} ШІ не повернув тексту; там використано текст із нотаток доповідача або пунктів.</value></data>
+  <data name="Video_ResponseIncomplete" xml:space="preserve"><value>Проте відповідь ШІ була неповною.</value></data>
+  <data name="Video_CreatedWithNote" xml:space="preserve"><value>✓ Відео «{title}» створено ({info}). {note}</value></data>
+  <data name="Video_TipEditNarration" xml:space="preserve"><value>Текст диктора кожної сцени можна редагувати подвійним клацанням.</value></data>
+  <data name="Video_Created" xml:space="preserve"><value>✓ Відео «{title}» створено ({info}). Відтворіть його кнопкою ▶.</value></data>
+  <data name="Video_Cancelled" xml:space="preserve"><value>Створення відео скасовано.</value></data>
+  <data name="Video_Failed" xml:space="preserve"><value>⚠️ Не вдалося створити відео: {error}</value></data>
+  <data name="Video_SlidesRefreshed" xml:space="preserve"><value>✓ Слайди оновлено ({count, plural, one {# слайд} few {# слайди} many {# слайдів} other {# слайда}}). Нові слайди отримали текст із нотаток доповідача; наявний текст диктора збережено.</value></data>
+  <data name="Video_Deleted" xml:space="preserve"><value>✓ Відео «{title}» видалено.</value></data>
+  <data name="Video_FormatMarkdown" xml:space="preserve"><value>Файл Markdown (*.md)</value></data>
+  <data name="Video_ScriptExported" xml:space="preserve"><value>✓ Текст диктора експортовано: {file}</value></data>
+  <data name="Video_NoVideo" xml:space="preserve"><value>Спочатку створіть або виберіть відео.</value></data>
+  <data name="Video_AudioOutdated" xml:space="preserve"><value>Текст диктора або слайди змінено – створіть аудіо повторно (обробляються лише змінені сцени) або виберіть системний голос.</value></data>
+  <data name="Video_NoLivePlayback" xml:space="preserve"><value>{provider} не читає вголос безпосередньо – спочатку створіть аудіо («{button}») або виберіть системний голос.</value></data>
+  <data name="Video_NoNarration" xml:space="preserve"><value>У жодній сцені немає тексту диктора.</value></data>
+  <data name="Video_EstimateScenes" xml:space="preserve"><value>{scenes} · {estimate}</value></data>
+  <data name="Video_ScenesOfTotal" xml:space="preserve"><value>{count} з {total, plural, one {# сцени} few {# сцен} many {# сцен} other {# сцени}}</value></data>
+  <data name="Video_AudioAssembling" xml:space="preserve"><value>Об’єднання аудіо…</value></data>
+  <data name="Video_AudioPreparing" xml:space="preserve"><value>Підготовка аудіо…</value></data>
+  <data name="Video_AudioSceneProgress" xml:space="preserve"><value>Створення сцени {number} з {total} (слайд {slide})…</value></data>
+  <data name="Video_AudioNothingNew" xml:space="preserve"><value>Жодну сцену не потрібно було створювати повторно.</value></data>
+  <data name="Video_AudioScenesNew" xml:space="preserve"><value>Повторно створено: {count, plural, one {# сцена} few {# сцени} many {# сцен} other {# сцени}}.</value></data>
+  <data name="Video_AudioDone" xml:space="preserve"><value>✓ Аудіо готове ({duration} хв). {fresh} Відтворіть його кнопкою ▶.</value></data>
+  <data name="Video_AudioCancelled" xml:space="preserve"><value>Створення скасовано. Готово {done} з {total, plural, one {# сцени} few {# сцен} many {# сцен} other {# сцени}}, їх збережено – наступного разу буде оброблено лише решту. Неповний файл не збережено.</value></data>
+  <data name="Video_AudioPartialTip" xml:space="preserve"><value>Готово {done} з {total, plural, one {# сцени} few {# сцен} many {# сцен} other {# сцени}}, їх збережено; неповний файл не збережено.</value></data>
+  <data name="Video_AudioFailed" xml:space="preserve"><value>⚠️ Не вдалося створити аудіо: {error}</value></data>
+  <data name="Video_AudioUnchangedTip" xml:space="preserve"><value>Неповний файл не збережено; наявні аудіофайли залишаються без змін.</value></data>
+  <data name="Video_AudioDeleteFailed" xml:space="preserve"><value>⚠️ Не вдалося видалити аудіофайли (вони досі використовуються). Спробуйте ще раз пізніше.</value></data>
+  <data name="Video_AudioDeleted" xml:space="preserve"><value>✓ Аудіо видалено. Текст диктора збережено.</value></data>
+  <data name="Video_SlideCount" xml:space="preserve"><value>{count, plural, one {# слайд} few {# слайди} many {# слайдів} other {# слайда}}</value></data>
+  <data name="Video_SlidePosition" xml:space="preserve"><value>Слайд {number} з {total}</value></data>
+  <data name="Video_Progress" xml:space="preserve"><value>{position} / {duration} · {scene}</value></data>
+  <data name="Video_ProgressApprox" xml:space="preserve"><value>{position} / бл. {duration} · {scene}</value></data>
+  <data name="Video_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {scene} · аудіофайл</value></data>
+  <data name="Video_HtmlEstimateAssemble" xml:space="preserve"><value>{size} · зі звуком ({format}) · аудіо буде заздалегідь безкоштовно об’єднано</value></data>
+  <data name="Video_HtmlEstimateAudio" xml:space="preserve"><value>{size} · зі звуком ({format})</value></data>
+  <data name="Video_HtmlEstimateSilent" xml:space="preserve"><value>{size} · без звуку</value></data>
+  <data name="Video_HtmlBusy" xml:space="preserve"><value>Створення файлу HTML…</value></data>
+  <data name="Video_HtmlMp3Busy" xml:space="preserve"><value>Перетворення звуку в MP3…</value></data>
+  <data name="Video_HtmlWriting" xml:space="preserve"><value>Запис файлу HTML…</value></data>
+  <data name="Video_HtmlSavedAudio" xml:space="preserve"><value>✓ Файл HTML збережено ({size} МБ, звук у форматі {format}): {file}</value></data>
+  <data name="Video_HtmlSavedSilent" xml:space="preserve"><value>✓ Файл HTML збережено ({size} МБ, без звуку – слайди змінюються з фіксованим темпом): {file}</value></data>
+  <data name="Video_HtmlFailed" xml:space="preserve"><value>⚠️ Не вдалося експортувати в HTML: {error}</value></data>
+  <data name="Video_Mp4Unavailable" xml:space="preserve"><value>Експорт у MP4 недоступний у цьому середовищі.</value></data>
+  <data name="Video_Mp4CheckFailed" xml:space="preserve"><value>Не вдалося перевірити вимоги для MP4: {error}</value></data>
+  <data name="Video_Mp4Estimate" xml:space="preserve"><value>{slides} · {duration} хв · файл {size} · експорт триватиме {time} · {audio}</value></data>
+  <data name="Video_Mp4WithAudio" xml:space="preserve"><value>зі звуком (AAC)</value></data>
+  <data name="Video_Mp4Silent" xml:space="preserve"><value>без звуку, фіксований темп</value></data>
+  <data name="Video_Mp4SavedAudio" xml:space="preserve"><value>✓ MP4 збережено ({size} МБ, зі звуком): {file}</value></data>
+  <data name="Video_Mp4SavedSilent" xml:space="preserve"><value>✓ MP4 збережено ({size} МБ, без звуку – слайди змінюються з фіксованим темпом): {file}</value></data>
+  <data name="Video_Mp4Busy" xml:space="preserve"><value>Створення файлу MP4…</value></data>
+  <data name="Video_SelectVideo" xml:space="preserve"><value>Спочатку виберіть відео.</value></data>
+  <data name="Video_AssembleFirst" xml:space="preserve"><value>Спочатку натисніть «{button}».</value></data>
+  <data name="Video_GenerateAudioFirst" xml:space="preserve"><value>Спочатку створіть аудіо за допомогою Gemini TTS.</value></data>
+  <data name="Video_Mp3TrackProgress" xml:space="preserve"><value>Перетворення звукової доріжки ({percent}%)…</value></data>
+  <data name="Video_Mp3TrackSaved" xml:space="preserve"><value>✓ Звукову доріжку збережено як MP3: {file}</value></data>
+  <data name="Video_Mp3TrackBusy" xml:space="preserve"><value>Збереження звукової доріжки як MP3…</value></data>
+  <data name="Video_ExportCancelled" xml:space="preserve"><value>Експорт скасовано. Неповний файл не збережено; тимчасові файли видалено.</value></data>
+  <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ Відео зі звіту більше не існує (видалено або перебуває в іншому профілі).</value></data>
+  <data name="Speech_Recheck" xml:space="preserve"><value>↻ Перевірити знову</value></data>
+  <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>Інсталюйте {language, select, de {німецький голос} en {англійський голос} fr {французький голос} es {іспанський голос} it {італійський голос} pt {португальський голос} nl {нідерландський голос} pl {польський голос} sv {шведський голос} da {данський голос} nb {норвезький голос} fi {фінський голос} cs {чеський голос} sk {словацький голос} hu {угорський голос} ro {румунський голос} el {грецький голос} bg {болгарський голос} hr {хорватський голос} sl {словенський голос} uk {український голос} ru {російський голос} other {голос для потрібної мови}} у Windows: Параметри › Час і мова › Мова й регіон › {language, select, de {Німецька} en {Англійська} fr {Французька} es {Іспанська} it {Італійська} pt {Португальська} nl {Нідерландська} pl {Польська} sv {Шведська} da {Данська} nb {Норвезька (букмол)} fi {Фінська} cs {Чеська} sk {Словацька} hu {Угорська} ro {Румунська} el {Грецька} bg {Болгарська} hr {Хорватська} sl {Словенська} uk {Українська} ru {Російська} other {потрібна мова}} (якщо її немає, спочатку «Додати мову») › Параметри мови › завантажте «Перетворення тексту на мовлення» (у Windows 11 також: Час і мова › Мовлення › Керування голосами › Додати голоси). Потім перезапустіть StudyScope.</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>У Linux вбудований компонент браузера (WebKitGTK) часто не підтримує озвучення. Натомість використовуйте Gemini TTS – так ви одразу отримаєте аудіофайл.</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>У Linux вбудований компонент браузера (WebKitGTK) часто не підтримує озвучення. Натомість використовуйте офлайн-голос або Gemini TTS – так ви одразу отримаєте аудіофайл.</value></data>
+  <data name="Voice_NotSupported" xml:space="preserve"><value>Ваша система не підтримує озвучення.</value></data>
+  <data name="Voice_UseGemini" xml:space="preserve"><value>Використовуйте Gemini TTS, щоб створити випуск як аудіофайл.</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>Використовуйте офлайн-голос або Gemini TTS, щоб створити випуск як аудіофайл.</value></data>
+  <data name="Voice_NoneInstalled" xml:space="preserve"><value>Не інстальовано жодного голосу.</value></data>
+  <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>Готово, але не знайдено {language, select, de {німецького} en {англійського} fr {французького} es {іспанського} it {італійського} pt {португальського} nl {нідерландського} pl {польського} sv {шведського} da {данського} nb {норвезького} fi {фінського} cs {чеського} sk {словацького} hu {угорського} ro {румунського} el {грецького} bg {болгарського} hr {хорватського} sl {словенського} uk {українського} ru {російського} other {відповідного}} голосу; текст буде прочитано голосом іншої мови.</value></data>
+  <data name="Voice_OnlyOnline" xml:space="preserve"><value>Готово – {count, plural, one {# {language, select, de {німецький} en {англійський} fr {французький} es {іспанський} it {італійський} pt {португальський} nl {нідерландський} pl {польський} sv {шведський} da {данський} nb {норвезький} fi {фінський} cs {чеський} sk {словацький} hu {угорський} ro {румунський} el {грецький} bg {болгарський} hr {хорватський} sl {словенський} uk {український} ru {російський} other {відповідний}} онлайн-голос} few {# {language, select, de {німецькі} en {англійські} fr {французькі} es {іспанські} it {італійські} pt {португальські} nl {нідерландські} pl {польські} sv {шведські} da {данські} nb {норвезькі} fi {фінські} cs {чеські} sk {словацькі} hu {угорські} ro {румунські} el {грецькі} bg {болгарські} hr {хорватські} sl {словенські} uk {українські} ru {російські} other {відповідні}} онлайн-голоси} many {# {language, select, de {німецьких} en {англійських} fr {французьких} es {іспанських} it {італійських} pt {португальських} nl {нідерландських} pl {польських} sv {шведських} da {данських} nb {норвезьких} fi {фінських} cs {чеських} sk {словацьких} hu {угорських} ro {румунських} el {грецьких} bg {болгарських} hr {хорватських} sl {словенських} uk {українських} ru {російських} other {відповідних}} онлайн-голосів} other {# {language, select, de {німецького} en {англійського} fr {французького} es {іспанського} it {італійського} pt {португальського} nl {нідерландського} pl {польського} sv {шведського} da {данського} nb {норвезького} fi {фінського} cs {чеського} sk {словацького} hu {угорського} ro {румунського} el {грецького} bg {болгарського} hr {хорватського} sl {словенського} uk {українського} ru {російського} other {відповідного}} онлайн-голосу}}. Онлайн-голоси надсилають текст виробникові (Microsoft); жодного {language, select, de {німецького} en {англійського} fr {французького} es {іспанського} it {італійського} pt {португальського} nl {нідерландського} pl {польського} sv {шведського} da {данського} nb {норвезького} fi {фінського} cs {чеського} sk {словацького} hu {угорського} ro {румунського} el {грецького} bg {болгарського} hr {хорватського} sl {словенського} uk {українського} ru {російського} other {відповідного}} офлайн-голосу не інстальовано.</value></data>
+  <data name="Voice_Ready" xml:space="preserve"><value>Готово – доступно: {count, plural, one {# {language, select, de {німецький} en {англійський} fr {французький} es {іспанський} it {італійський} pt {португальський} nl {нідерландський} pl {польський} sv {шведський} da {данський} nb {норвезький} fi {фінський} cs {чеський} sk {словацький} hu {угорський} ro {румунський} el {грецький} bg {болгарський} hr {хорватський} sl {словенський} uk {український} ru {російський} other {відповідний}} голос} few {# {language, select, de {німецькі} en {англійські} fr {французькі} es {іспанські} it {італійські} pt {португальські} nl {нідерландські} pl {польські} sv {шведські} da {данські} nb {норвезькі} fi {фінські} cs {чеські} sk {словацькі} hu {угорські} ro {румунські} el {грецькі} bg {болгарські} hr {хорватські} sl {словенські} uk {українські} ru {російські} other {відповідні}} голоси} many {# {language, select, de {німецьких} en {англійських} fr {французьких} es {іспанських} it {італійських} pt {португальських} nl {нідерландських} pl {польських} sv {шведських} da {данських} nb {норвезьких} fi {фінських} cs {чеських} sk {словацьких} hu {угорських} ro {румунських} el {грецьких} bg {болгарських} hr {хорватських} sl {словенських} uk {українських} ru {російських} other {відповідних}} голосів} other {# {language, select, de {німецького} en {англійського} fr {французького} es {іспанського} it {італійського} pt {португальського} nl {нідерландського} pl {польського} sv {шведського} da {данського} nb {норвезького} fi {фінського} cs {чеського} sk {словацького} hu {угорського} ro {румунського} el {грецького} bg {болгарського} hr {хорватського} sl {словенського} uk {українського} ru {російського} other {відповідного}} голосу}}.</value></data>
+  <data name="Voice_WindowsMoreVoices" xml:space="preserve"><value>Інші {language, select, de {німецькі голоси (напр., «Stefan»)} en {англійські голоси (напр., «David»)} fr {французькі голоси} es {іспанські голоси} it {італійські голоси} pt {португальські голоси} nl {нідерландські голоси} pl {польські голоси} sv {шведські голоси} da {данські голоси} nb {норвезькі голоси} fi {фінські голоси} cs {чеські голоси} sk {словацькі голоси} hu {угорські голоси} ro {румунські голоси} el {грецькі голоси} bg {болгарські голоси} hr {хорватські голоси} sl {словенські голоси} uk {українські голоси} ru {російські голоси} other {голоси потрібної мови}} у Windows: Параметри › Час і мова › Мова й регіон › {language, select, de {Німецька} en {Англійська} fr {Французька} es {Іспанська} it {Італійська} pt {Португальська} nl {Нідерландська} pl {Польська} sv {Шведська} da {Данська} nb {Норвезька (букмол)} fi {Фінська} cs {Чеська} sk {Словацька} hu {Угорська} ro {Румунська} el {Грецька} bg {Болгарська} hr {Хорватська} sl {Словенська} uk {Українська} ru {Російська} other {потрібна мова}} › Параметри мови › завантажте «Перетворення тексту на мовлення». Потім натисніть тут «{recheck}» або перезапустіть StudyScope.</value></data>
+  <data name="Voice_OnlyOneVoice" xml:space="preserve"><value>Для двох дикторів інстальовано лише один {language, select, de {німецький} en {англійський} fr {французький} es {іспанський} it {італійський} pt {португальський} nl {нідерландський} pl {польський} sv {шведський} da {данський} nb {норвезький} fi {фінський} cs {чеський} sk {словацький} hu {угорський} ro {румунський} el {грецький} bg {болгарський} hr {хорватський} sl {словенський} uk {український} ru {російський} other {відповідний}} голос – обидва звучатимуть однаково.</value></data>
+  <data name="Voice_NoMatchingGender" xml:space="preserve"><value>Не інстальовано {gender, select, male {чоловічого} other {жіночого}} {language, select, de {німецького} en {англійського} fr {французького} es {іспанського} it {італійського} pt {португальського} nl {нідерландського} pl {польського} sv {шведського} da {данського} nb {норвезького} fi {фінського} cs {чеського} sk {словацького} hu {угорського} ro {румунського} el {грецького} bg {болгарського} hr {хорватського} sl {словенського} uk {українського} ru {російського} other {відповідного}} голосу для ролі «{role}» – використовується «{voice}».</value></data>
+  <data name="Appearance_LanguageSystem" xml:space="preserve"><value>Як у системі</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>Стандартний</value></data>
+  <data name="OutputLanguage_FollowUi" xml:space="preserve"><value>Як інтерфейс</value></data>
+  <data name="OutputLanguage_FollowDocuments" xml:space="preserve"><value>Як у документах</value></data>
+  <data name="OutputLanguage_Hint" xml:space="preserve"><value>Застосовується до нових результатів цього профілю, у чаті – з наступного запитання. Наявні результати зберігають свою мову, навіть якщо ви їх доповнюєте.</value></data>
+  <data name="OutputLanguage_DocumentsHint" xml:space="preserve"><value>Наразі розпізнаються лише такі мови: {languages}. Якщо мова матеріалів неоднозначна, використовується мова інтерфейсу.</value></data>
+  <data name="OutputLanguage_BadgeTooltip" xml:space="preserve"><value>Мова вмісту: {language}</value></data>
+  <data name="Fallback_Titled" xml:space="preserve"><value>{kind}: {source}</value></data>
+  <data name="Fallback_Documents" xml:space="preserve"><value>Матеріали: {profile}</value></data>
+  <data name="Settings_NumberedLabel" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="OutputLanguage_Saved" xml:space="preserve"><value>✓ Збережено</value></data>
+  <data name="OutputLanguage_SaveFailed" xml:space="preserve"><value>Не вдалося зберегти мову: {error}</value></data>
+  <data name="Menu_SettingsWebSearch" xml:space="preserve"><value>Пошук в інтернеті</value></data>
+  <data name="WebSearch_ProviderNone" xml:space="preserve"><value>Без пошукової служби</value></data>
+  <data name="WebSearch_TestOk" xml:space="preserve"><value>✓ З’єднання з {provider} працює ({count, plural, one {# результат} few {# результати} many {# результатів} other {# результату}} для «StudyScope»).</value></data>
+  <data name="WebSearch_TestFailed" xml:space="preserve"><value>Не вдалося виконати перевірку: {error}</value></data>
+  <data name="WebSearch_Saved" xml:space="preserve"><value>✓ Налаштування пошуку в інтернеті збережено.</value></data>
+  <data name="WebSearch_KeyMissing" xml:space="preserve"><value>Введіть ключ API Tavily.</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>Введіть дійсну адресу екземпляра SearXNG (http або https, наприклад http://localhost:8888).</value></data>
+  <data name="WebSearch_Verifying" xml:space="preserve"><value>Перевірка доступу до {provider}…</value></data>
+  <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ Доступ до {provider} перевірено, налаштування збережено.</value></data>
+  <data name="WebSearch_Usage" xml:space="preserve"><value>Використано цього місяця за даними Tavily: {used} з {limitCount, plural, one {{limit} кредиту} few {{limit} кредитів} many {{limit} кредитів} other {{limit} кредиту}}. Нові пошуки Tavily інколи враховує із запізненням.</value></data>
+  <data name="WebSearch_UsageNoLimit" xml:space="preserve"><value>Використано цього місяця за даними Tavily: {usedCount, plural, one {{used} кредит} few {{used} кредити} many {{used} кредитів} other {{used} кредиту}}. Нові пошуки Tavily інколи враховує із запізненням.</value></data>
+  <data name="WebSearch_CheckUsedCredit" xml:space="preserve"><value>Перевірка без пошуку була недоступна – для перевірки знадобився один пошук (1 кредит).</value></data>
+  <data name="WebSearch_VerifyRejected" xml:space="preserve"><value>Не збережено: {error}</value></data>
+  <data name="WebSearch_VerifyUnreachable" xml:space="preserve"><value>Не вдалося перевірити доступ: {error} Ви все одно можете зберегти налаштування.</value></data>
+  <data name="WebSearch_SavedLimit" xml:space="preserve"><value>Збережено – доступ дійсний, але: {error}</value></data>
+  <data name="WebSearch_SavedUnverified" xml:space="preserve"><value>Збережено, але не перевірено. Під час наступного пошуку в інтернеті з’ясується, чи працює доступ.</value></data>
+  <data name="WebSearch_KeyFormatWarning" xml:space="preserve"><value>Ключі Tavily зазвичай починаються з «tvly-». Перевірте, чи ключ вставлено повністю.</value></data>
+  <data name="KeyProtection_WindowsAccount" xml:space="preserve"><value>🔒 Ключ зберігається в зашифрованому вигляді й прив’язаний до вашого облікового запису Windows.</value></data>
+  <data name="KeyProtection_Fallback" xml:space="preserve"><value>У цій системі ключі лише маскуються, але не захищаються операційною системою. Будь-хто, хто скопіює ваші дані користувача, зможе їх прочитати.</value></data>
+  <data name="KeyProtection_Unreadable" xml:space="preserve"><value>Збережений ключ неможливо прочитати тут, бо його збережено на іншому комп’ютері або в іншому обліковому записі користувача. Введіть його знову.</value></data>
+  <data name="KeyProtection_Discard" xml:space="preserve"><value>Видалити збережений ключ</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 Ключ зберігається в зашифрованому вигляді; ключ до нього зберігає в’язка ключів вашого облікового запису Linux.</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 Захищено в’язкою ключів вашого облікового запису Linux (зараз заблоковано).</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>Службу в’язки ключів не знайдено (наприклад, GNOME Keyring або KWallet): ключі лише маскуються. Будь-хто, хто скопіює ваші дані користувача, зможе їх прочитати.</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>Стандартну в’язку ключів не налаштовано (наприклад, без входу в робочий стіл): ключі лише маскуються. Будь-хто, хто скопіює ваші дані користувача, зможе їх прочитати.</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>Збережений ключ розташовано в заблокованій в’язці ключів. Він зберігається й буде розблокований під час збереження або перевірки з’єднання.</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ В’язка ключів залишилася заблокованою – збережений ключ недоступний. Розблокуйте її, коли StudyScope попросить.</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 Очікування розблокування в’язки ключів… Підтвердьте у вікні в’язки ключів.</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>Офлайн-голос (безкоштовно, локально, аудіофайл)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} аудіо · бл. {size} МБ (WAV) · безкоштовно, без інтернету</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Програма (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Програма й голос «{voice}»</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Голос «{voice}»</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>Завантажено</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Не завантажено</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>жіночий</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>чоловічий</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>бл. {size} МБ</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>Завантажити: {item}? Бл. {size} МБ із {source}. Жодні тексти не надсилаються в мережу – лише завантажуються файли. Кожен файл перевіряється за контрольною сумою.</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (випуск StudyScope)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub і Hugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {percent}% з {size} МБ</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>{item}: завантажено й перевірено.</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>Завантаження скасовано – неповні файли видалено.</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>{item}: видалено.</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>{item}: не вдалося видалити повністю (файл використовується?). Дочекайтеся завершення поточного створення аудіо й спробуйте ще раз.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>Офлайн-голос (аудіофайли, створені локально й безкоштовно) доступний для Windows і Linux (64-розрядні, x64). У цій системі можна використовувати системний голос або Gemini TTS.</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>Ця система Linux застаріла для офлайн-голосу (glibc {found}, потрібно {required} або новіша). Він працює в Ubuntu 22.04, Debian 12, Fedora 35 або новіших – а доти можна використовувати системний голос або Gemini TTS.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>Для офлайн-голосу бракує середовища виконання Microsoft Visual C++ (x64). StudyScope не постачається з ним – інсталюйте його за допомогою офіційного інсталятора Microsoft, а потім перевірте ще раз.</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>Програма офлайн-голосу для цієї версії StudyScope ще недоступна.</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>Не вдалося відкрити адресу: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>Програма потрібна лише разом із голосами; видаліть її, якщо більше не користуєтеся офлайн-голосом.</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>Програму й голос «{voice}» завантажено й перевірено.</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>Доступне оновлення програми (бл. {size} МБ)</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>Оновлення програми (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>Завантажити: {item}? Бл. {size} МБ із {source}. Жодні тексти не надсилаються в мережу – лише завантажуються файли. Кожен файл перевіряється за контрольною сумою. Попередня версія (Piper {old}) буде видалена лише після успішного завершення; ваші голоси збережуться.</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>Програму оновлено (Piper {version}) і перевірено. Ваші голоси збережено.</value></data>
+  <data name="Menu_ReportTranslation" xml:space="preserve"><value>Повідомити про помилку перекладу</value></data>
+</root>

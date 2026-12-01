@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu_Trigger" xml:space="preserve"><value>Menü</value></data>
+  <data name="Menu_TriggerTitle" xml:space="preserve"><value>Menü (fájl, beállítások, súgó)</value></data>
+  <data name="Tabs_Label" xml:space="preserve"><value>Részek</value></data>
+  <data name="Tabs_More" xml:space="preserve"><value>» Továbbiak</value></data>
+  <data name="Tabs_MoreLabel" xml:space="preserve"><value>További részek</value></data>
+  <data name="Status_Documents" xml:space="preserve"><value>Dokumentumok: &lt;b&gt;{total}&lt;/b&gt; ({active} aktív)</value></data>
+  <data name="Status_Chunks" xml:space="preserve"><value>Betöltött szövegrészek: &lt;b&gt;{count}&lt;/b&gt;</value></data>
+  <data name="Status_AudioTitle" xml:space="preserve"><value>Hangos epizód lejátszása folyik (minden lapon folytatódik)</value></data>
+  <data name="Status_AudioPaused" xml:space="preserve"><value>szüneteltetve</value></data>
+  <data name="Status_AudioPlaying" xml:space="preserve"><value>lejátszás alatt</value></data>
+  <data name="Status_VideoTitle" xml:space="preserve"><value>Videó lejátszása folyik (minden lapon folytatódik)</value></data>
+  <data name="Status_ZoomTitle" xml:space="preserve"><value>A felület nagyítása: {percent}. Kattintson az alapméret visszaállításához.</value></data>
+  <data name="Status_VideoPaused" xml:space="preserve"><value>szüneteltetve</value></data>
+  <data name="Status_VideoPlaying" xml:space="preserve"><value>lejátszás alatt</value></data>
+  <data name="Status_Ai" xml:space="preserve"><value>MI:</value></data>
+  <data name="Status_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Status_WebOn" xml:space="preserve"><value>🌐 Web be</value></data>
+  <data name="Status_WebOnTitle" xml:space="preserve"><value>A webes keresés a csevegésben be van kapcsolva ehhez a profilhoz ({provider}).</value></data>
+  <data name="Common_Resume" xml:space="preserve"><value>Folytatás</value></data>
+  <data name="Common_Pause" xml:space="preserve"><value>Szünet</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>Leállítás</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Bezárás</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Mentés</value></data>
+  <data name="Common_Create" xml:space="preserve"><value>Létrehozás</value></data>
+  <data name="NewProfile_Title" xml:space="preserve"><value>Új profil létrehozása</value></data>
+  <data name="NewProfile_Prompt" xml:space="preserve"><value>Adja meg az új témakör nevét:</value></data>
+  <data name="NewProfile_Placeholder" xml:space="preserve"><value>pl. Polgári jog, Adójog, Fizika…</value></data>
+  <data name="Support_Title" xml:space="preserve"><value>❤ A StudyScope támogatása</value></data>
+  <data name="Support_Text1" xml:space="preserve"><value>A StudyScope ingyenes, nyílt forráskódú projekt az Apache License 2.0 licenc alatt. A szoftver ingyenes marad – nincs reklám, nincs előfizetés, és nincsenek csak adomány után feloldható funkciók.</value></data>
+  <data name="Support_Text2" xml:space="preserve"><value>Ha a StudyScope segít a tanulásban, örülnék egy önkéntes hozzájárulásnak. Ez segít a program továbbfejlesztésében és karbantartásában Windowsra és Linuxra.</value></data>
+  <data name="Support_Text3" xml:space="preserve"><value>Az adományokat a PayPal kezeli. A gomb a böngészőben nyitja meg az adományozási oldalt; maga a StudyScope nem továbbít adatokat.</value></data>
+  <data name="Support_OpenFailed" xml:space="preserve"><value>Nem sikerült megnyitni a böngészőt. A címet kimásolhatja:</value></data>
+  <data name="Support_Open" xml:space="preserve"><value>❤ Megnyitás böngészőben</value></data>
+  <data name="About_Title" xml:space="preserve"><value>A StudyScope névjegye</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>Asztali tanulószoftver helyi LLM-támogatással.</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>Fejlesztő:</value></data>
+  <data name="About_DeveloperValue" xml:space="preserve"><value>Alexander Schwitalla (Forchheim, Felső-Frankföld, Németország)</value></data>
+  <data name="About_Formats" xml:space="preserve"><value>Támogatott formátumok:</value></data>
+  <data name="About_Architecture" xml:space="preserve"><value>Architektúra:</value></data>
+  <data name="About_Description" xml:space="preserve"><value>Célzott tudásszerzéshez készült a saját tananyagaiból – dokumentum-csevegéssel, tanulókártyákkal, gondolattérképpel, bemutatóval, kvízzel, adattáblákkal, jelentésekkel, hangos összefoglalókkal és narrált magyarázó videókkal.</value></data>
+  <data name="About_License" xml:space="preserve"><value>Licenc:</value></data>
+  <data name="About_LicensedUnder" xml:space="preserve"><value>nyílt forráskód,</value></data>
+  <data name="About_Source" xml:space="preserve"><value>Forráskód:</value></data>
+  <data name="About_Contact" xml:space="preserve"><value>Kapcsolat / visszajelzés:</value></data>
+  <data name="Sidebar_ResizerLabel" xml:space="preserve"><value>Oldalsáv szélessége</value></data>
+  <data name="Sidebar_ResizerTitle" xml:space="preserve"><value>Húzza a szélesség módosításához, dupla kattintás: alapértelmezett szélesség</value></data>
+  <data name="Sidebar_Show" xml:space="preserve"><value>Oldalsáv megjelenítése</value></data>
+  <data name="Sidebar_Hide" xml:space="preserve"><value>Oldalsáv elrejtése</value></data>
+  <data name="Sidebar_ActiveDocsShow" xml:space="preserve"><value>Aktív dokumentumok – oldalsáv megjelenítése</value></data>
+  <data name="Sidebar_ProfileLabel" xml:space="preserve"><value>Profil / téma:</value></data>
+  <data name="Sidebar_NewProfile" xml:space="preserve"><value>Új profil létrehozása</value></data>
+  <data name="Sidebar_DeleteProfile" xml:space="preserve"><value>Aktuális profil törlése</value></data>
+  <data name="Sidebar_SearchPlaceholder" xml:space="preserve"><value>Keresés a dokumentumokban…</value></data>
+  <data name="Sidebar_SelectAllTitle" xml:space="preserve"><value>Az összes dokumentum kijelölése a kérdésekhez</value></data>
+  <data name="Sidebar_WebSearch" xml:space="preserve"><value>🌐 Keresés az interneten is</value></data>
+  <data name="Sidebar_WebSearchTitle" xml:space="preserve"><value>A csevegőkérdésekre webes kereséssel is válaszol. Csak a beírt kérdés kerül az internetre, a dokumentumai soha.</value></data>
+  <data name="Sidebar_WebSearchSetupTitle" xml:space="preserve"><value>Nincs beállítva keresőszolgáltatás – kattintson a Beállítások › Webes keresés megnyitásához.</value></data>
+  <data name="WebNotice_Title" xml:space="preserve"><value>Bekapcsolja a webes keresést?</value></data>
+  <data name="WebNotice_Question" xml:space="preserve"><value>&lt;b&gt;Csak a saját maga által beírt szöveg&lt;/b&gt; – a csevegőkérdése, illetve adattábla vagy jelentés létrehozásakor a keresőszöveg – kerül el a keresőszolgáltatáshoz (&lt;b&gt;{provider}&lt;/b&gt;). A dokumentumai, a belőlük vett részletek és a fájlnevek ezen az eszközön maradnak.</value></data>
+  <data name="WebNotice_Storage" xml:space="preserve"><value>A keresőszolgáltatás tárolhatja és elemezheti a kereséseit.</value></data>
+  <data name="WebNotice_Tavily" xml:space="preserve"><value>Adatvédelmi irányelvei szerint a Tavily a kereséseket szolgáltatása fejlesztésére is használja, és továbbadhatja őket más cégek keresési indexeinek (pl. Google).</value></data>
+  <data name="WebNotice_LocalAi" xml:space="preserve"><value>A csevegő MI helyben fut. Webes kereséssel a válaszok már nem teljesen offline készülnek.</value></data>
+  <data name="WebNotice_Mindmap" xml:space="preserve"><value>A gondolattérképről érkező kérdések soha nem keresnek az interneten.</value></data>
+  <data name="WebNotice_Profile" xml:space="preserve"><value>A beállítás csak erre a profilra vonatkozik: &lt;b&gt;{profile}&lt;/b&gt;, és bármikor kikapcsolható.</value></data>
+  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>A megerősítés erre a profilra vonatkozik: &lt;b&gt;{profile}&lt;/b&gt;. A csevegés „Keresés az interneten is” jelölőnégyzete nem változik.</value></data>
+  <data name="WebNotice_Accept" xml:space="preserve"><value>Értem, bekapcsolás</value></data>
+  <data name="Sidebar_SelectAll" xml:space="preserve"><value>✓ Mind</value></data>
+  <data name="Sidebar_DeselectAllTitle" xml:space="preserve"><value>Az összes dokumentum kijelölésének megszüntetése</value></data>
+  <data name="Sidebar_DeselectAll" xml:space="preserve"><value>✕ Egyik sem</value></data>
+  <data name="Sidebar_NoMatches" xml:space="preserve"><value>Nincs találat erre: „{search}”</value></data>
+  <data name="Sidebar_NoDocuments" xml:space="preserve"><value>Nincs betöltött dokumentum</value></data>
+  <data name="Sidebar_OpenHint" xml:space="preserve"><value>Megnyitás dupla kattintással: {path}</value></data>
+  <data name="Sidebar_Remove" xml:space="preserve"><value>Eltávolítás</value></data>
+  <data name="Sidebar_AddDocument" xml:space="preserve"><value>+ Dokumentum hozzáadása</value></data>
+  <data name="Sidebar_NewProfilePlaceholder" xml:space="preserve"><value>pl. Polgári jog, Adójog, Projekt…</value></data>
+  <data name="Sidebar_CreateAndConfigure" xml:space="preserve"><value>Létrehozás és beállítás</value></data>
+  <data name="Chat_Header" xml:space="preserve"><value>{count, plural, one {Beszélgetési előzmények (# üzenet)} other {Beszélgetési előzmények (# üzenet)}}</value></data>
+  <data name="Chat_Clear" xml:space="preserve"><value>Előzmények törlése</value></data>
+  <data name="Chat_Export" xml:space="preserve"><value>Napló exportálása</value></data>
+  <data name="Chat_Empty" xml:space="preserve"><value>Tegyen fel kérdést a bejelölt dokumentumokról…</value></data>
+  <data name="Chat_Role_User" xml:space="preserve"><value>Ön</value></data>
+  <data name="Chat_Role_Assistant" xml:space="preserve"><value>Asszisztens (MI)</value></data>
+  <data name="Chat_Role_System" xml:space="preserve"><value>Rendszer</value></data>
+  <data name="Chat_CopyTitle" xml:space="preserve"><value>Másolás a vágólapra</value></data>
+  <data name="Chat_Copied" xml:space="preserve"><value>✓ Másolva</value></data>
+  <data name="Chat_Copy" xml:space="preserve"><value>📋 Másolás</value></data>
+  <data name="Chat_Helpful" xml:space="preserve"><value>Hasznos</value></data>
+  <data name="Chat_NotHelpful" xml:space="preserve"><value>Nem hasznos</value></data>
+  <data name="Chat_RegenerateTitle" xml:space="preserve"><value>Újragenerálás</value></data>
+  <data name="Chat_Regenerate" xml:space="preserve"><value>↻ Újragenerálás</value></data>
+  <data name="Chat_SourcesDocuments" xml:space="preserve"><value>📄 Dokumentumok:</value></data>
+  <data name="Chat_SourcesWeb" xml:space="preserve"><value>🌐 Web:</value></data>
+  <data name="Chat_SourceOpenTitle" xml:space="preserve"><value>Megnyitás böngészőben: {url}</value></data>
+  <data name="Chat_SourceOpenFailed" xml:space="preserve"><value>Nem sikerült megnyitni a címet: {url}</value></data>
+  <data name="Chat_Thinking" xml:space="preserve"><value>A StudyScope gondolkodik…</value></data>
+  <data name="Chat_CancelTitle" xml:space="preserve"><value>A folyamatban lévő kérés megszakítása</value></data>
+  <data name="Chat_Cancel" xml:space="preserve"><value>✕ Megszakítás</value></data>
+  <data name="Chat_PlaceholderBusy" xml:space="preserve"><value>Várjon, a válasz készül…</value></data>
+  <data name="Chat_Placeholder" xml:space="preserve"><value>Írja ide a kérdését az MI-csevegőrobotnak…</value></data>
+  <data name="Chat_Answering" xml:space="preserve"><value>Válasz generálása…</value></data>
+  <data name="Chat_Send" xml:space="preserve"><value>Küldés</value></data>
+  <data name="Chat_CopyFailed" xml:space="preserve"><value>Nem sikerült másolni: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Megjegyzés: még nincsenek exportálható beszélgetési előzmények.</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>Üzenet bezárása</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>⚙️ Beállítások</value></data>
+  <data name="Settings_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Settings_Tab_Ai" xml:space="preserve"><value>🤖 MI-modell</value></data>
+  <data name="Settings_Tab_Speech" xml:space="preserve"><value>🔊 Felolvasás</value></data>
+  <data name="Settings_Tab_Export" xml:space="preserve"><value>🎞️ Exportálás</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>🎨 Megjelenés</value></data>
+  <data name="Settings_Provider" xml:space="preserve"><value>MI-modell / szolgáltató:</value></data>
+  <data name="Settings_Provider_FakeAi" xml:space="preserve"><value>Szimulált MI (tesztmód)</value></data>
+  <data name="Settings_Provider_Ollama" xml:space="preserve"><value>Ollama (helyi)</value></data>
+  <data name="Settings_Provider_LmStudio" xml:space="preserve"><value>LM Studio (helyi)</value></data>
+  <data name="Settings_Provider_Mistral" xml:space="preserve"><value>Mistral AI (felhő)</value></data>
+  <data name="Settings_Provider_Custom" xml:space="preserve"><value>Egyéni (OpenAI-kompatibilis)</value></data>
+  <data name="Settings_ServerCustom" xml:space="preserve"><value>Kiszolgáló címe (alap-URL, OpenAI-kompatibilis):</value></data>
+  <data name="Settings_Server" xml:space="preserve"><value>Kiszolgáló címe:</value></data>
+  <data name="Settings_ServerCustomPlaceholder" xml:space="preserve"><value>pl. https://api.groq.com/openai/v1</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Ellenőrzés…</value></data>
+  <data name="Settings_FindModels" xml:space="preserve"><value>🔍 Modellek keresése</value></data>
+  <data name="Settings_ApiKeyOptional" xml:space="preserve"><value>API-kulcs (nem kötelező, pl. helyi kiszolgálóhoz nem kell):</value></data>
+  <data name="Settings_ApiKey" xml:space="preserve"><value>API-kulcs ({provider}):</value></data>
+  <data name="Settings_ApiKeyPlaceholder" xml:space="preserve"><value>Írja ide az API-kulcsot…</value></data>
+  <data name="Settings_FetchModels" xml:space="preserve"><value>🔄 Modellek lekérése online</value></data>
+  <data name="Settings_Model" xml:space="preserve"><value>Modell kiválasztása:</value></data>
+  <data name="Settings_ModelCustomPlaceholder" xml:space="preserve"><value>pl. llama-3.3-70b-versatile, deepseek-chat…</value></data>
+  <data name="Settings_LocalHint" xml:space="preserve"><value>ℹ️ Győződjön meg róla, hogy fut a szolgáltatás ({provider}), majd kattintson fent a &lt;strong&gt;„Modellek keresése”&lt;/strong&gt; gombra.</value></data>
+  <data name="Settings_CloudHint" xml:space="preserve"><value>⚠️ Először adja meg az API-kulcsot, majd kattintson fent a &lt;strong&gt;„Modellek lekérése online”&lt;/strong&gt; gombra.</value></data>
+  <data name="Settings_ResetTitle" xml:space="preserve"><value>Az összes mező alaphelyzetbe állítása</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>🗑 Űrlap törlése</value></data>
+  <data name="Settings_Connecting" xml:space="preserve"><value>Csatlakozás…</value></data>
+  <data name="Settings_SaveConnect" xml:space="preserve"><value>Mentés és csatlakozás</value></data>
+  <data name="Appearance_ColorScheme" xml:space="preserve"><value>Színséma</value></data>
+  <data name="Appearance_Currently" xml:space="preserve"><value>Jelenleg: &lt;b&gt;{scheme}&lt;/b&gt;.</value></data>
+  <data name="Appearance_CurrentDark" xml:space="preserve"><value>sötét</value></data>
+  <data name="Appearance_CurrentLight" xml:space="preserve"><value>világos</value></data>
+  <data name="Appearance_Note" xml:space="preserve"><value>A megjelenés minden profilra vonatkozik. A diák, a nyomtatás/PDF és minden exportálás (HTML, Word, PowerPoint, MP4) mindig világos marad.</value></data>
+  <data name="Speech_Intro" xml:space="preserve"><value>A Gemini TTS hangfájlt (WAV) készít a forgatókönyvből, podcasthoz két hanggal. Magát a forgatókönyvet továbbra is a „🤖 MI-modell” részen beállított MI írja – helyi MI is megfelel. Hogy melyik felolvasást használja, azt a „🎧 Hang” lapon választhatja ki.</value></data>
+  <data name="Speech_KeyLabel" xml:space="preserve"><value>1. Gemini API-kulcs a felolvasáshoz:</value></data>
+  <data name="Speech_KeyNotNeeded" xml:space="preserve"><value>nem szükséges – a csevegő MI kulcsa lesz használva</value></data>
+  <data name="Speech_KeyPlaceholder" xml:space="preserve"><value>API-kulcs a Google AI Studióból…</value></data>
+  <data name="Speech_ModelLabel" xml:space="preserve"><value>2. Modell:</value></data>
+  <data name="Speech_DefaultModelTitle" xml:space="preserve"><value>Az alapértelmezett modell használata</value></data>
+  <data name="Speech_Default" xml:space="preserve"><value>Alapértelmezett</value></data>
+  <data name="Speech_DefaultHint" xml:space="preserve"><value>Alapértelmezett: &lt;code&gt;{model}&lt;/code&gt;. Csak akkor módosítsa a nevet, ha a Google átnevezi a modellt.</value></data>
+  <data name="Speech_VoicesLabel" xml:space="preserve"><value>3. Hangok:</value></data>
+  <data name="Speech_VoicePrimary" xml:space="preserve"><value>Narrátor / műsorvezető</value></data>
+  <data name="Speech_VoiceSecondary" xml:space="preserve"><value>Szakértő (podcast)</value></data>
+  <data name="Speech_TestTitle" xml:space="preserve"><value>Az ingyenes modelllekérdezéssel ellenőrzi a kulcsot és a modellt – beszéd nem készül</value></data>
+  <data name="Speech_Testing" xml:space="preserve"><value>Ellenőrzés…</value></data>
+  <data name="Speech_Test" xml:space="preserve"><value>🔌 Kapcsolat tesztelése</value></data>
+  <data name="Export_Searching" xml:space="preserve"><value>ffmpeg keresése…</value></data>
+  <data name="Export_PathLabel" xml:space="preserve"><value>Az ffmpeg elérési útja (nem kötelező):</value></data>
+  <data name="Export_PathPlaceholderLinux" xml:space="preserve"><value>üres = automatikus keresés (PATH, /usr/bin)</value></data>
+  <data name="Export_PathPlaceholderWindows" xml:space="preserve"><value>üres = automatikus keresés (PATH, WinGet-mappa)</value></data>
+  <data name="Export_PathHint" xml:space="preserve"><value>Csak akkor szükséges, ha az ffmpeg nem található automatikusan – pl. &lt;code&gt;{example}&lt;/code&gt; vagy az ffmpeget tartalmazó mappa.</value></data>
+  <data name="Export_InstallTitle" xml:space="preserve"><value>Az ffmpeg telepítése</value></data>
+  <data name="Export_InstallWindows" xml:space="preserve"><value>Windows: nyisson meg egy parancssort, és írja be: &lt;code&gt;{command}&lt;/code&gt;, majd indítsa újra a StudyScope alkalmazást (vagy használja itt az „ffmpeg keresése/tesztelése” gombot).</value></data>
+  <data name="Export_InstallLinux" xml:space="preserve"><value>Linux (Ubuntu/Debian): &lt;code&gt;{command}&lt;/code&gt;, Fedora: &lt;code&gt;sudo dnf install ffmpeg&lt;/code&gt;.</value></data>
+  <data name="Export_TestTitle" xml:space="preserve"><value>Megkeresi az ffmpeget a megadott elérési úton (üres = automatikus), és ellenőrzi az MP4/MP3 támogatást – mentés nélkül</value></data>
+  <data name="Export_Testing" xml:space="preserve"><value>Keresés…</value></data>
+  <data name="Export_Test" xml:space="preserve"><value>🔎 ffmpeg keresése/tesztelése</value></data>
+  <data name="Dialog_MarkdownFiles" xml:space="preserve"><value>Markdown-fájlok (*.md)</value></data>
+  <data name="Dialog_ExportAs" xml:space="preserve"><value>Exportálás másként…</value></data>
+  <data name="Dialog_AllFiles" xml:space="preserve"><value>Minden fájl (*.*)</value></data>
+  <data name="Dialog_SupportedDocuments" xml:space="preserve"><value>Támogatott dokumentumok (*.pdf, *.txt, *.csv)</value></data>
+  <data name="Dialog_PdfFiles" xml:space="preserve"><value>PDF-fájlok (*.pdf)</value></data>
+  <data name="Dialog_TextFiles" xml:space="preserve"><value>Szövegfájlok (*.txt)</value></data>
+  <data name="Dialog_CsvFiles" xml:space="preserve"><value>CSV-fájlok (*.csv)</value></data>
+  <data name="Dialog_SelectDocument" xml:space="preserve"><value>Dokumentum kiválasztása</value></data>
+  <data name="Common_PrintPdf" xml:space="preserve"><value>🖨️ Nyomtatás / PDF</value></data>
+  <data name="Common_ExportMd" xml:space="preserve"><value>📄 Exportálás (.md)</value></data>
+  <data name="Common_ExportMdTitle" xml:space="preserve"><value>Exportálás Markdownként</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Vissza</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>Tovább</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Törlés</value></data>
+  <data name="Common_WhatYouCanDo" xml:space="preserve"><value>Mit tehet:</value></data>
+  <data name="Common_Tip" xml:space="preserve"><value>Tipp:</value></data>
+  <data name="Common_TechnicalDetailsAi" xml:space="preserve"><value>Technikai részletek (MI-válasz)</value></data>
+  <data name="Common_PrintDialogFailed" xml:space="preserve"><value>⚠️ Nem sikerült megnyitni a nyomtatási párbeszédpanelt: {error}</value></data>
+  <data name="Common_Exported" xml:space="preserve"><value>✓ Exportálva: {file}</value></data>
+  <data name="Common_ExportFailed" xml:space="preserve"><value>⚠️ Nem sikerült exportálni: {error}</value></data>
+  <data name="Common_GenerationWait" xml:space="preserve"><value>A modelltől és a dokumentumok méretétől függően ez eltarthat egy ideig.</value></data>
+  <data name="Flashcards_Title" xml:space="preserve"><value>Tanulókártyák: {profile}</value></data>
+  <data name="Flashcards_Summary" xml:space="preserve"><value>{count, plural, one {# kártya} other {# kártya}} | Kártya: {progress}</value></data>
+  <data name="Flashcards_Count" xml:space="preserve"><value>Darab:</value></data>
+  <data name="Flashcards_Generating" xml:space="preserve"><value>Generálás…</value></data>
+  <data name="Flashcards_Generate" xml:space="preserve"><value>✨ Új kártyák létrehozása</value></data>
+  <data name="Flashcards_PrintTitle" xml:space="preserve"><value>Nyomtatás vagy mentés PDF-ként</value></data>
+  <data name="Flashcards_DeleteAll" xml:space="preserve"><value>🗑️ Összes törlése</value></data>
+  <data name="Flashcards_DeleteAllTitle" xml:space="preserve"><value>A profil összes kártyájának törlése</value></data>
+  <data name="Flashcards_Mode_Title" xml:space="preserve"><value>Új kártyák létrehozása</value></data>
+  <data name="Flashcards_Mode_Question" xml:space="preserve"><value>{existing, plural, one {Már van # kártya.} other {Már van # kártya.}} Hogyan kerüljön be a pakliba {count} új kártya?</value></data>
+  <data name="Flashcards_Mode_Append" xml:space="preserve"><value>&lt;strong&gt;Hozzáadás a paklihoz&lt;/strong&gt; (ajánlott)</value></data>
+  <data name="Flashcards_Mode_AppendHint" xml:space="preserve"><value>A meglévő kártyák és a tanulási előrehaladás megmaradnak. A már létező kérdések kimaradnak.</value></data>
+  <data name="Flashcards_Mode_Replace" xml:space="preserve"><value>Pakli cseréje</value></data>
+  <data name="Flashcards_Mode_ReplaceHint" xml:space="preserve"><value>Az összes meglévő kártyát az újak váltják fel.</value></data>
+  <data name="Flashcards_Mode_ReplaceWarning" xml:space="preserve"><value>⚠️ Figyelem: {count, plural, one {a meglévő kártya törlődik} other {a # meglévő kártya törlődik}} – a tanulási előrehaladással együtt ({known} megtanult, {difficult} ismétlendő). Ez nem vonható vissza.</value></data>
+  <data name="Flashcards_Mode_AddCards" xml:space="preserve"><value>Kártyák hozzáadása</value></data>
+  <data name="Flashcards_GeneratingInfo" xml:space="preserve"><value>🧠 Az MI elemzi a szövegrészeket, és tanulókártyákat ír…</value></data>
+  <data name="Flashcards_GeneratingWait" xml:space="preserve"><value>A hardvertől és a kontextus méretétől függően ez néhány másodpercig tarthat.</value></data>
+  <data name="Flashcards_Filter_All" xml:space="preserve"><value>Összes ({count})</value></data>
+  <data name="Flashcards_Filter_Difficult" xml:space="preserve"><value>🔴 Ismétlendő ({count})</value></data>
+  <data name="Flashcards_Filter_New" xml:space="preserve"><value>⚪ Új ({count})</value></data>
+  <data name="Flashcards_Filter_Known" xml:space="preserve"><value>🟢 Megtanult ({count})</value></data>
+  <data name="Flashcards_Empty" xml:space="preserve"><value>Nincs megfelelő tanulókártya.</value></data>
+  <data name="Flashcards_EmptyHint" xml:space="preserve"><value>Jelöljön be bal oldalt legalább egy dokumentumot, és kattintson fent az „✨ Új kártyák létrehozása” gombra.</value></data>
+  <data name="Flashcards_Answer" xml:space="preserve"><value>VÁLASZ</value></data>
+  <data name="Flashcards_Question" xml:space="preserve"><value>KÉRDÉS</value></data>
+  <data name="Flashcards_Status" xml:space="preserve"><value>Állapot: {status}</value></data>
+  <data name="Flashcards_Status_Known" xml:space="preserve"><value>🟢 Megtanult</value></data>
+  <data name="Flashcards_Status_Difficult" xml:space="preserve"><value>🔴 Ismétlendő</value></data>
+  <data name="Flashcards_Status_New" xml:space="preserve"><value>⚪ Új</value></data>
+  <data name="Flashcards_FlipHint" xml:space="preserve"><value>Megfordítás: kattintás vagy [Szóköz]</value></data>
+  <data name="Flashcards_DidNotKnow" xml:space="preserve"><value>✕ Nem tudtam [1]</value></data>
+  <data name="Flashcards_Knew" xml:space="preserve"><value>✓ Tudtam [2]</value></data>
+  <data name="Flashcards_Reveal" xml:space="preserve"><value>Felfedés [Szóköz]</value></data>
+  <data name="Flashcards_KeyboardHelp" xml:space="preserve"><value>Billentyűzetes navigáció aktív: &lt;b&gt;Szóköz&lt;/b&gt;: megfordítás | &lt;b&gt;← / →&lt;/b&gt;: következő/előző | &lt;b&gt;1&lt;/b&gt;: nem tudtam | &lt;b&gt;2&lt;/b&gt;: tudtam</value></data>
+  <data name="Flashcards_PrintQuestion" xml:space="preserve"><value>Kérdés:</value></data>
+  <data name="Flashcards_PrintAnswer" xml:space="preserve"><value>Válasz:</value></data>
+  <data name="Flashcards_NoDocuments" xml:space="preserve"><value>⚠️ Tanulókártyák létrehozásához jelöljön be legalább egy dokumentumot a bal oldali listában.</value></data>
+  <data name="Flashcards_SkippedDuplicates" xml:space="preserve"><value>{count, plural, one {# ismétlődő kérdés kimaradt.} other {# ismétlődő kérdés kimaradt.}}</value></data>
+  <data name="Flashcards_Replaced" xml:space="preserve"><value>✓ A paklit {count, plural, one {# új tanulókártya} other {# új tanulókártya}} váltotta fel.</value></data>
+  <data name="Flashcards_Added" xml:space="preserve"><value>✓ {count, plural, one {# új tanulókártya hozzáadva.} other {# új tanulókártya hozzáadva.}}</value></data>
+  <data name="Flashcards_OnlyDuplicates" xml:space="preserve"><value>⚠️ Az MI csak a pakliban már meglévő kérdéseket adott vissza – semmi sem került hozzáadásra. Próbálja újra, vagy jelöljön be más dokumentumokat.</value></data>
+  <data name="Flashcards_NothingUsable" xml:space="preserve"><value>⚠️ Az MI nem adott vissza használható tanulókártyát. Kattintson ismét az „Új kártyák létrehozása” gombra.</value></data>
+  <data name="Flashcards_KeptExisting" xml:space="preserve"><value>A meglévő kártyái nem változtak.</value></data>
+  <data name="Flashcards_Error" xml:space="preserve"><value>⚠️ Nem sikerült létrehozni a tanulókártyákat: {error}</value></data>
+  <data name="Flashcards_ExportFileName" xml:space="preserve"><value>Tanulókártyák_{profile}_{stamp}.md</value></data>
+  <data name="Flashcards_ExportTitle" xml:space="preserve"><value>Tanulókártyák exportálása másként…</value></data>
+  <data name="Flashcards_Cleared" xml:space="preserve"><value>✓ A profil összes tanulókártyája törölve.</value></data>
+  <data name="Mindmap_Title" xml:space="preserve"><value>Gondolattérkép: {name}</value></data>
+  <data name="Mindmap_NoneForProfile" xml:space="preserve"><value>Ehhez a profilhoz még nincs gondolattérkép</value></data>
+  <data name="Mindmap_CreateTitle" xml:space="preserve"><value>Gondolattérkép létrehozása a bal oldalon bejelölt dokumentumokból</value></data>
+  <data name="Mindmap_ExpandAll" xml:space="preserve"><value>⊞ Összes kibontása</value></data>
+  <data name="Mindmap_ExpandAllTitle" xml:space="preserve"><value>Az összes ág kibontása</value></data>
+  <data name="Mindmap_CollapseAll" xml:space="preserve"><value>⊟ Összes összecsukása</value></data>
+  <data name="Mindmap_CollapseAllTitle" xml:space="preserve"><value>Csak a főágak megjelenítése</value></data>
+  <data name="Mindmap_ZoomOut" xml:space="preserve"><value>Kicsinyítés</value></data>
+  <data name="Mindmap_ZoomReset" xml:space="preserve"><value>Nagyítás visszaállítása</value></data>
+  <data name="Mindmap_ZoomIn" xml:space="preserve"><value>Nagyítás</value></data>
+  <data name="Mindmap_PrintTitle" xml:space="preserve"><value>A gondolattérkép nyomtatása grafikaként vagy mentése PDF-ként (az aktuális nézet kerül nyomtatásra – szükség esetén előbb kattintson az „Összes kibontása” gombra)</value></data>
+  <data name="Mindmap_ExportTitle" xml:space="preserve"><value>Exportálás Markdown-vázlatként</value></data>
+  <data name="Mindmap_DeleteTitle" xml:space="preserve"><value>A profil gondolattérképének törlése</value></data>
+  <data name="Mindmap_GeneratingInfo" xml:space="preserve"><value>🧠 Az MI elemzi a dokumentumokat, és rendszerezi a témákat…</value></data>
+  <data name="Mindmap_Empty" xml:space="preserve"><value>Még nincs gondolattérkép.</value></data>
+  <data name="Mindmap_EmptyHint" xml:space="preserve"><value>Jelöljön be bal oldalt egy vagy több dokumentumot, és kattintson fent erre: „✨ {button}”. Az MI ezután témafaként rendezi el a tartalmat.</value></data>
+  <data name="Mindmap_PrintSource" xml:space="preserve"><value>{source} · Profil: {profile}</value></data>
+  <data name="Mindmap_Collapse" xml:space="preserve"><value>Összecsukás</value></data>
+  <data name="Mindmap_ExpandChildren" xml:space="preserve"><value>{count, plural, one {# altéma kibontása} other {# altéma kibontása}}</value></data>
+  <data name="Mindmap_NoSummary" xml:space="preserve"><value>Nincs rövid leírás.</value></data>
+  <data name="Mindmap_Subtopics" xml:space="preserve"><value>Altémák:</value></data>
+  <data name="Mindmap_AskInChat" xml:space="preserve"><value>💬 Magyarázat a csevegésben</value></data>
+  <data name="Mindmap_AskInChatTitle" xml:space="preserve"><value>Kérdezzen erről a témáról a csevegésben (a dokumentumai alapján)</value></data>
+  <data name="Mindmap_DoubleClickTip" xml:space="preserve"><value>Tipp: dupla kattintással kibonthat vagy összecsukhat egy témát.</value></data>
+  <data name="Mindmap_ExportFileName" xml:space="preserve"><value>Gondolattérkép_{profile}_{stamp}.md</value></data>
+  <data name="Mindmap_ExportDialogTitle" xml:space="preserve"><value>Gondolattérkép exportálása másként…</value></data>
+  <data name="Presentation_Title" xml:space="preserve"><value>Bemutató: {profile}</value></data>
+  <data name="Presentation_NoneForProfile" xml:space="preserve"><value>Ehhez a profilhoz még nincs bemutató</value></data>
+  <data name="Presentation_ReplaceWarning" xml:space="preserve"><value>A meglévő bemutató lecserélődik.</value></data>
+  <data name="Presentation_Replace" xml:space="preserve"><value>Csere</value></data>
+  <data name="Presentation_Slides" xml:space="preserve"><value>Diák:</value></data>
+  <data name="Presentation_SlidesTitle" xml:space="preserve"><value>A tartalmi diák száma ehhez: „{button}”</value></data>
+  <data name="Presentation_GenerateTitle" xml:space="preserve"><value>Az MI listajelpontokat és előadói jegyzeteket tartalmazó diákat készít a bal oldalon bejelölt dokumentumokból</value></data>
+  <data name="Presentation_FromMindmap" xml:space="preserve"><value>🧠 Gondolattérképből</value></data>
+  <data name="Presentation_FromMindmapTitle" xml:space="preserve"><value>Diák létrehozása a profil gondolattérképéből (MI nélkül, azonnal)</value></data>
+  <data name="Presentation_PresentTitle" xml:space="preserve"><value>Előadás indítása az első diától (kilépés: Esc)</value></data>
+  <data name="Presentation_PrintTitle" xml:space="preserve"><value>Diák nyomtatása vagy mentése PDF-ként (oldalanként egy dia)</value></data>
+  <data name="Presentation_PptxTitle" xml:space="preserve"><value>Mentés PowerPoint-fájlként (.pptx) – előadói jegyzetekkel</value></data>
+  <data name="Presentation_DeleteTitle" xml:space="preserve"><value>A profil bemutatójának törlése</value></data>
+  <data name="Presentation_GeneratingInfo" xml:space="preserve"><value>📽️ Az MI rendszerezi a tartalmat, és megírja a diákat…</value></data>
+  <data name="Presentation_Empty" xml:space="preserve"><value>Még nincs bemutató.</value></data>
+  <data name="Presentation_EmptyHint" xml:space="preserve"><value>&lt;b&gt;✨ {ai}:&lt;/b&gt; Az MI listajelpontokat és előadói jegyzeteket tartalmazó diákat ír a bal oldalon bejelölt dokumentumokból.&lt;br /&gt;&lt;b&gt;{mindmap}:&lt;/b&gt; A profil gondolattérképe azonnal diákká alakul – minden főágból egy dia lesz.</value></data>
+  <data name="Presentation_SlideOf" xml:space="preserve"><value>Dia: {progress}</value></data>
+  <data name="Presentation_PresentFromHere" xml:space="preserve"><value>▶ Előadás innen</value></data>
+  <data name="Presentation_PresentFromHereTitle" xml:space="preserve"><value>Előadás indítása ettől a diától</value></data>
+  <data name="Presentation_SpeakerNotes" xml:space="preserve"><value>Előadói jegyzetek</value></data>
+  <data name="Presentation_NoNotes" xml:space="preserve"><value>Ehhez a diához nincs jegyzet.</value></data>
+  <data name="Presentation_PresentHint" xml:space="preserve"><value>{progress} · → / kattintás: következő · ←: vissza · Esc: kilépés</value></data>
+  <data name="Presentation_PptxFilter" xml:space="preserve"><value>PowerPoint-bemutató (*.pptx)</value></data>
+  <data name="Presentation_SaveAs" xml:space="preserve"><value>Bemutató mentése másként…</value></data>
+  <data name="Quiz_Title" xml:space="preserve"><value>Kvíz: {profile}</value></data>
+  <data name="Quiz_NoTopicsYet" xml:space="preserve"><value>Még nincsenek témák</value></data>
+  <data name="Quiz_Summary" xml:space="preserve"><value>{topics, plural, one {# téma} other {# téma}} · {questions, plural, one {# kérdés} other {# kérdés}} a kérdésbankban · {runs, plural, one {# kör} other {# kör}} az előzményekben</value></data>
+  <data name="Quiz_NewTopicTitle" xml:space="preserve"><value>Saját téma létrehozása dokumentumokkal</value></data>
+  <data name="Quiz_SuggestTitle" xml:space="preserve"><value>Az MI témákat javasol a bal oldalon bejelölt dokumentumokból</value></data>
+  <data name="Quiz_BusyHint" xml:space="preserve"><value>A kérdések elkészülésük után mentésre kerülnek, és a későbbi kvízkörökben újra felhasználhatók.</value></data>
+  <data name="Quiz_EditTopic" xml:space="preserve"><value>✏️ Téma szerkesztése</value></data>
+  <data name="Quiz_Name" xml:space="preserve"><value>Név</value></data>
+  <data name="Quiz_NamePlaceholder" xml:space="preserve"><value>pl. Fotoszintézis</value></data>
+  <data name="Quiz_Description" xml:space="preserve"><value>Miről szól?</value></data>
+  <data name="Quiz_DescriptionHint" xml:space="preserve"><value>(nem kötelező – segít az MI-nek megtalálni a megfelelő szövegrészeket)</value></data>
+  <data name="Quiz_DescriptionPlaceholder" xml:space="preserve"><value>pl. fényszakasz, Calvin-ciklus és kloroplasztiszok</value></data>
+  <data name="Quiz_Documents" xml:space="preserve"><value>Dokumentumok, amelyekből a kérdések származnak</value></data>
+  <data name="Quiz_NoDocuments" xml:space="preserve"><value>Ennek a profilnak még nincsenek dokumentumai. Előbb adjon hozzá dokumentumokat bal oldalt.</value></data>
+  <data name="Quiz_NotFound" xml:space="preserve"><value>(nem található)</value></data>
+  <data name="Quiz_Suggestions" xml:space="preserve"><value>✨ Az MI témajavaslatai</value></data>
+  <data name="Quiz_SuggestionsHint" xml:space="preserve"><value>Jelölje be a hozzáadni kívánt témákat. A jelenleg bejelölt dokumentumokon alapulnak.</value></data>
+  <data name="Quiz_AcceptSelected" xml:space="preserve"><value>Kijelöltek hozzáadása</value></data>
+  <data name="Quiz_Dismiss" xml:space="preserve"><value>Elvetés</value></data>
+  <data name="Quiz_Topics" xml:space="preserve"><value>📚 Témák</value></data>
+  <data name="Quiz_SelectAll" xml:space="preserve"><value>mind</value></data>
+  <data name="Quiz_SelectNone" xml:space="preserve"><value>egyik sem</value></data>
+  <data name="Quiz_Empty" xml:space="preserve"><value>&lt;b&gt;Még nincsenek témák.&lt;/b&gt;&lt;br /&gt;Hozzon létre saját témát ezzel: &lt;b&gt;{newTopic}&lt;/b&gt; (név + dokumentumok),&lt;br /&gt;vagy kerestessen témákat az MI-vel a bal oldalon bejelölt dokumentumokban ezzel: &lt;b&gt;{suggest}&lt;/b&gt;.</value></data>
+  <data name="Quiz_SelectForQuiz" xml:space="preserve"><value>Kiválasztás a kvízhez</value></data>
+  <data name="Quiz_AiBadge" xml:space="preserve"><value>MI</value></data>
+  <data name="Quiz_TopicPool" xml:space="preserve"><value>❓ {count, plural, one {# kérdés} other {# kérdés}} a kérdésbankban</value></data>
+  <data name="Quiz_TopicStats" xml:space="preserve"><value>{count, plural, one {# válasz} other {# válasz}} alapján</value></data>
+  <data name="Quiz_Percent" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Quiz_DeleteConfirm" xml:space="preserve"><value>Törli?</value></data>
+  <data name="Quiz_DontDelete" xml:space="preserve"><value>Ne törölje</value></data>
+  <data name="Quiz_EditTopicTitle" xml:space="preserve"><value>Téma szerkesztése (név, leírás, dokumentumok)</value></data>
+  <data name="Quiz_ResetQuestionsTitle" xml:space="preserve"><value>Kérdésbank elvetése – a következő kvízhez az MI új kérdéseket készít</value></data>
+  <data name="Quiz_DeleteTopicTitle" xml:space="preserve"><value>Téma törlése</value></data>
+  <data name="Quiz_SelectedTopics" xml:space="preserve"><value>Kiválasztott témák: &lt;b&gt;{selected}&lt;/b&gt;/{total}</value></data>
+  <data name="Quiz_QuestionCount" xml:space="preserve"><value>Kérdések száma ({min}–{max})</value></data>
+  <data name="Quiz_Mode" xml:space="preserve"><value>Mód</value></data>
+  <data name="Quiz_LearnMode" xml:space="preserve"><value>🎓 Gyakorló mód</value></data>
+  <data name="Quiz_LearnModeHint" xml:space="preserve"><value>Visszajelzés és magyarázat minden kérdés után</value></data>
+  <data name="Quiz_ExamMode" xml:space="preserve"><value>📝 Vizsgamód</value></data>
+  <data name="Quiz_ExamModeHint" xml:space="preserve"><value>Minden kérdés megválaszolása, eredmény a végén</value></data>
+  <data name="Quiz_QuestionTypes" xml:space="preserve"><value>Kérdéstípusok</value></data>
+  <data name="Quiz_Type_Single" xml:space="preserve"><value>Feleletválasztós – egy helyes válasz</value></data>
+  <data name="Quiz_Type_TrueFalse" xml:space="preserve"><value>Igaz / hamis</value></data>
+  <data name="Quiz_Type_Multiple" xml:space="preserve"><value>Több helyes válasz</value></data>
+  <data name="Quiz_StartWithCount" xml:space="preserve"><value>▶ Kvíz indítása {count, plural, one {# kérdéssel} other {# kérdéssel}}</value></data>
+  <data name="Quiz_StartHint" xml:space="preserve"><value>Az MI a hiányzó kérdéseket automatikusan elkészíti (10-es csomagokban). Az elkészült kérdések mentésre és újrafelhasználásra kerülnek – az új és a nemrég elrontott kérdések előre kerülnek.</value></data>
+  <data name="Quiz_History" xml:space="preserve"><value>📈 Előzmények</value></data>
+  <data name="Quiz_ReallyDelete" xml:space="preserve"><value>Biztosan törli</value></data>
+  <data name="Quiz_No" xml:space="preserve"><value>Nem</value></data>
+  <data name="Quiz_ClearHistory" xml:space="preserve"><value>Előzmények törlése</value></data>
+  <data name="Quiz_NoHistory" xml:space="preserve"><value>Még nem volt kvízkör.</value></data>
+  <data name="Quiz_HistoryDateFormat" xml:space="preserve"><value>MM. dd. H:mm</value></data>
+  <data name="Quiz_ShowLess" xml:space="preserve"><value>kevesebb</value></data>
+  <data name="Quiz_ShowAll" xml:space="preserve"><value>összes megjelenítése ({count})</value></data>
+  <data name="Quiz_QuestionOf" xml:space="preserve"><value>{number}/{total}. kérdés</value></data>
+  <data name="Quiz_CorrectSoFar" xml:space="preserve"><value>{correct}/{checked} helyes</value></data>
+  <data name="Quiz_AbortConfirm" xml:space="preserve"><value>Megszakítja a kvízt? Az eredmény nem lesz mentve.</value></data>
+  <data name="Quiz_AbortYes" xml:space="preserve"><value>Igen, megszakítás</value></data>
+  <data name="Quiz_KeepPlaying" xml:space="preserve"><value>Folytatás</value></data>
+  <data name="Quiz_Abort" xml:space="preserve"><value>Kvíz megszakítása</value></data>
+  <data name="Quiz_DotTitle" xml:space="preserve"><value>{number}. kérdés</value></data>
+  <data name="Quiz_DotTitleAnswered" xml:space="preserve"><value>{number}. kérdés (megválaszolva)</value></data>
+  <data name="Quiz_Hint_TrueFalse" xml:space="preserve"><value>Igaz vagy hamis az állítás?</value></data>
+  <data name="Quiz_Hint_Multiple" xml:space="preserve"><value>Több válasz is helyes ({count}) – jelölje be az összes helyeset.</value></data>
+  <data name="Quiz_Hint_Single" xml:space="preserve"><value>Egy válasz helyes.</value></data>
+  <data name="Quiz_Correct" xml:space="preserve"><value>✓ Helyes!</value></data>
+  <data name="Quiz_Wrong" xml:space="preserve"><value>✗ Helytelen.</value></data>
+  <data name="Quiz_NotAnswered" xml:space="preserve"><value>✗ Nincs megválaszolva.</value></data>
+  <data name="Quiz_KeyboardLearn" xml:space="preserve"><value>Billentyűzet: választás: {keys}, ellenőrzés/tovább: Enter</value></data>
+  <data name="Quiz_KeyboardExam" xml:space="preserve"><value>Billentyűzet: választás: {keys}, tovább: Enter</value></data>
+  <data name="Quiz_CheckAnswer" xml:space="preserve"><value>Válasz ellenőrzése</value></data>
+  <data name="Quiz_ShowResult" xml:space="preserve"><value>Eredmény megjelenítése</value></data>
+  <data name="Quiz_Unanswered" xml:space="preserve"><value>{count, plural, one {# kérdés megválaszolatlan – helytelennek számít.} other {# kérdés megválaszolatlan – helytelennek számít.}}</value></data>
+  <data name="Quiz_SubmitAnyway" xml:space="preserve"><value>Beadás mégis</value></data>
+  <data name="Quiz_Submit" xml:space="preserve"><value>✔ Beadás</value></data>
+  <data name="Quiz_ScoreOf" xml:space="preserve"><value>{correct}/{total}</value></data>
+  <data name="Quiz_RetryWrong" xml:space="preserve"><value>🔁 Hibásak ismétlése ({count})</value></data>
+  <data name="Quiz_BackToLibrary" xml:space="preserve"><value>Vissza az áttekintéshez / új kvíz</value></data>
+  <data name="Quiz_AllWithSolutions" xml:space="preserve"><value>Minden kérdés megoldásokkal</value></data>
+  <data name="Quiz_OnlyWrong" xml:space="preserve"><value>csak a hibásak</value></data>
+  <data name="Quiz_YourAnswer" xml:space="preserve"><value>← Az Ön válasza</value></data>
+  <data name="Common_Apply" xml:space="preserve"><value>Alkalmaz</value></data>
+  <data name="Common_Rename" xml:space="preserve"><value>Átnevezés</value></data>
+  <data name="Common_DeleteConfirm" xml:space="preserve"><value>Törli?</value></data>
+  <data name="Common_DontDelete" xml:space="preserve"><value>Ne törölje</value></data>
+  <data name="Common_Template" xml:space="preserve"><value>Sablon</value></data>
+  <data name="Common_YourInstructions" xml:space="preserve"><value>Az Ön utasításai</value></data>
+  <data name="Common_ActivateDocument" xml:space="preserve"><value>Jelöljön be bal oldalt legalább egy dokumentumot.</value></data>
+  <data name="DataTable_Title" xml:space="preserve"><value>Adattáblák: {profile}</value></data>
+  <data name="DataTable_New" xml:space="preserve"><value>➕ Új táblázat</value></data>
+  <data name="DataTable_BusyAppending" xml:space="preserve"><value>📊 Az MI további sorokat keres a dokumentumokban…</value></data>
+  <data name="DataTable_BusyGenerating" xml:space="preserve"><value>📊 Az MI olvassa a dokumentumokat, és összeállítja a táblázatot ({template})…</value></data>
+  <data name="DataTable_FormTitle" xml:space="preserve"><value>➕ Új adattábla</value></data>
+  <data name="DataTable_ColumnsExample" xml:space="preserve"><value>Oszlopok, pl.: {columns}</value></data>
+  <data name="DataTable_CustomPlaceholder" xml:space="preserve"><value>pl. Az összes adófajta adókulccsal, adóalappal és példával</value></data>
+  <data name="DataTable_ColumnsPlaceholder" xml:space="preserve"><value>pl. Adófajta, Adókulcs, Példa</value></data>
+  <data name="DataTable_ColumnsHint" xml:space="preserve"><value>Ha üresen hagyja, az MI javasol megfelelő oszlopokat. A forrásoszlop („{source}”) mindig automatikusan hozzáadódik.</value></data>
+  <data name="DataTable_TopicPlaceholder" xml:space="preserve"><value>pl. Fotoszintézis</value></data>
+  <data name="DataTable_TopicHint" xml:space="preserve"><value>A táblázatot a megfelelő szövegrészekre szűkíti; különben a teljes anyag felhasználásra kerül.</value></data>
+  <data name="Report_WebQueryPlaceholder" xml:space="preserve"><value>pl. a C4-es növények legújabb kutatásai</value></data>
+  <data name="WebForm_Title" xml:space="preserve"><value>Létrehozáskor az interneten is keres. Csak az alább megadott keresőszöveg kerül elküldésre – a dokumentumai soha.</value></data>
+  <data name="DataTable_AppendWebSearch" xml:space="preserve"><value>🌐 Sorok hozzáadásakor keresés az interneten is</value></data>
+  <data name="WebForm_QueryLabel" xml:space="preserve"><value>Keresés az interneten:</value></data>
+  <data name="WebForm_QueryPlaceholder" xml:space="preserve"><value>pl. fotoszintézis kulcsadatok C4-es növények</value></data>
+  <data name="WebForm_QueryMeta" xml:space="preserve"><value>Webes keresés: „{query}”</value></data>
+  <data name="WebForm_BadgeTitle" xml:space="preserve"><value>Internetről származó információkat tartalmaz</value></data>
+  <data name="WebForm_Busy" xml:space="preserve"><value>🌐 Keresés az interneten…</value></data>
+  <data name="DataTable_Saved" xml:space="preserve"><value>📊 Mentett táblázatok</value></data>
+  <data name="DataTable_ItemMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# sor} other {# sor}} · {date}</value></data>
+  <data name="DataTable_DeleteTable" xml:space="preserve"><value>Táblázat törlése</value></data>
+  <data name="DataTable_ShowList" xml:space="preserve"><value>Táblázatlista megjelenítése</value></data>
+  <data name="DataTable_HideList" xml:space="preserve"><value>Táblázatlista elrejtése – több hely a táblázatnak</value></data>
+  <data name="DataTable_TopicMeta" xml:space="preserve"><value>Téma: {topic}</value></data>
+  <data name="DataTable_SizeMeta" xml:space="preserve"><value>{rows}/{max, plural, one {# sor} other {# sor}} · {columns, plural, one {# oszlop} other {# oszlop}}</value></data>
+  <data name="DataTable_SourcesMeta" xml:space="preserve"><value>Források: {sources}</value></data>
+  <data name="DataTable_AddMoreRowsTitle" xml:space="preserve"><value>Az MI további sorokat keres a dokumentumokban; az ismétlődések kimaradnak</value></data>
+  <data name="DataTable_AddRow" xml:space="preserve"><value>➕ Sor</value></data>
+  <data name="DataTable_AddRowTitle" xml:space="preserve"><value>Üres sor hozzáfűzése</value></data>
+  <data name="DataTable_AddColumn" xml:space="preserve"><value>➕ Oszlop</value></data>
+  <data name="DataTable_AddColumnTitle" xml:space="preserve"><value>Oszlop hozzáadása</value></data>
+  <data name="DataTable_NewColumnPlaceholder" xml:space="preserve"><value>Az új oszlop neve</value></data>
+  <data name="DataTable_Add" xml:space="preserve"><value>Hozzáadás</value></data>
+  <data name="DataTable_FilterPlaceholder" xml:space="preserve"><value>🔍 Szűrő (minden szónak szerepelnie kell)</value></data>
+  <data name="DataTable_FilterCount" xml:space="preserve"><value>{visible}/{total, plural, one {# sor} other {# sor}}</value></data>
+  <data name="DataTable_ClearFilter" xml:space="preserve"><value>Szűrő törlése</value></data>
+  <data name="DataTable_ExportFilteredTitle" xml:space="preserve"><value>Különben az összes sor exportálásra kerül (az aktuális rendezés szerint)</value></data>
+  <data name="DataTable_ExportFilteredOnly" xml:space="preserve"><value>Csak a szűrt sorok exportálása</value></data>
+  <data name="DataTable_ClearSort" xml:space="preserve"><value>Rendezés törlése</value></data>
+  <data name="DataTable_ExcelTitle" xml:space="preserve"><value>Mentés Excel-munkafüzetként</value></data>
+  <data name="DataTable_CsvTitle" xml:space="preserve"><value>Mentés CSV-fájlként (pontosvessző, Excelhez)</value></data>
+  <data name="DataTable_MarkdownTitle" xml:space="preserve"><value>Mentés Markdown-táblázatként</value></data>
+  <data name="DataTable_PdfTitle" xml:space="preserve"><value>Nyomtatás vagy mentés PDF-ként (aktuális nézet)</value></data>
+  <data name="DataTable_PrintMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# sor} other {# sor}} · StudyScope, {date}</value></data>
+  <data name="DataTable_DeleteColumnConfirm" xml:space="preserve"><value>Törli az oszlopot: „{name}”?</value></data>
+  <data name="DataTable_Sort" xml:space="preserve"><value>Rendezés</value></data>
+  <data name="DataTable_RenameColumn" xml:space="preserve"><value>Oszlop átnevezése</value></data>
+  <data name="DataTable_DeleteColumn" xml:space="preserve"><value>Oszlop törlése</value></data>
+  <data name="DataTable_SortBySource" xml:space="preserve"><value>Rendezés forrás szerint</value></data>
+  <data name="DataTable_DeleteRow" xml:space="preserve"><value>Sor törlése</value></data>
+  <data name="DataTable_NoFilterMatch" xml:space="preserve"><value>Egyik sor sem felel meg a szűrőnek.</value></data>
+  <data name="DataTable_NoRows" xml:space="preserve"><value>A táblázatnak még nincsenek sorai.</value></data>
+  <data name="DataTable_EditHint" xml:space="preserve"><value>Cella szerkesztéséhez kattintson duplán – Enter: alkalmaz, Esc: mégse. A módosítások azonnal mentésre kerülnek.</value></data>
+  <data name="DataTable_SourceCellTitle" xml:space="preserve"><value>Forrásdokumentum – módosítás dupla kattintással</value></data>
+  <data name="DataTable_EmptyTitle" xml:space="preserve"><value>Még nincs kiválasztott táblázat.</value></data>
+  <data name="DataTable_EmptyHint" xml:space="preserve"><value>Jelölje be bal oldalt a dokumentumokat, válasszon sablont, és kattintson erre: „{button}”. Az MI kigyűjti az információkat az anyagából – minden sort a forrásával. A táblázat rendezhető, szűrhető, szerkeszthető, és menthető Excel, CSV, Markdown vagy PDF formátumban.</value></data>
+  <data name="DataTable_PrintTip" xml:space="preserve"><value>Másik lehetőség: mentse a táblázatot ezzel: „{button}”, és nyomtassa ki onnan.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Jelentések: {profile}</value></data>
+  <data name="Report_New" xml:space="preserve"><value>➕ Új jelentés</value></data>
+  <data name="Report_Busy" xml:space="preserve"><value>📑 Az MI olvassa a dokumentumokat, és megírja a jelentést ({template})…</value></data>
+  <data name="Report_FormTitle" xml:space="preserve"><value>➕ Új jelentés</value></data>
+  <data name="Report_CustomPlaceholder" xml:space="preserve"><value>pl. Hasonlítsa össze az adófajtákat egy áttekintésben előnyökkel és hátrányokkal</value></data>
+  <data name="Report_EmbedTitle" xml:space="preserve"><value>Stúdiótartalmak beágyazása</value></data>
+  <data name="Report_EmbedMindmapFull" xml:space="preserve"><value>🧠 Gondolattérkép</value></data>
+  <data name="Report_EmbedFlashcardsFull" xml:space="preserve"><value>🎴 Tanulókártyák</value></data>
+  <data name="Report_EmbedQuizFull" xml:space="preserve"><value>❓ Önellenőrzés (kvízkérdések)</value></data>
+  <data name="Report_EmbedPresentationFull" xml:space="preserve"><value>📽️ Bemutató</value></data>
+  <data name="Report_EmbedDataTablesFull" xml:space="preserve"><value>📊 Adattáblák</value></data>
+  <data name="Report_EmbedAudioFull" xml:space="preserve"><value>🎧 Hangos forgatókönyvek (szöveg)</value></data>
+  <data name="Report_EmbedVideoFull" xml:space="preserve"><value>🎬 Videó-forgatókönyvek (szöveg)</value></data>
+  <data name="Report_MindmapPresent" xml:space="preserve"><value>elérhető</value></data>
+  <data name="Report_MindmapMissing" xml:space="preserve"><value>még nincs</value></data>
+  <data name="Report_SlideCount" xml:space="preserve"><value>{count, plural, one {# dia} other {# dia}}</value></data>
+  <data name="Report_EmbedHint" xml:space="preserve"><value>A hiányzó tartalmakat a Gondolattérkép, Tanulókártyák, Kvíz, Bemutató, Adattábla, Hang és Videó lapon hozhatja létre.</value></data>
+  <data name="Report_Saved" xml:space="preserve"><value>📑 Mentett jelentések</value></data>
+  <data name="Report_ItemMeta" xml:space="preserve"><value>{template} · {date}</value></data>
+  <data name="Report_DeleteReport" xml:space="preserve"><value>Jelentés törlése</value></data>
+  <data name="Report_Embedded" xml:space="preserve"><value>Beágyazva:</value></data>
+  <data name="Report_EmbedMindmap" xml:space="preserve"><value>Gondolattérkép</value></data>
+  <data name="Report_EmbedFlashcards" xml:space="preserve"><value>Tanulókártyák</value></data>
+  <data name="Report_EmbedQuiz" xml:space="preserve"><value>Önellenőrzés</value></data>
+  <data name="Report_EmbedPresentation" xml:space="preserve"><value>Bemutató</value></data>
+  <data name="Report_EmbedDataTables" xml:space="preserve"><value>Adattáblák</value></data>
+  <data name="Report_EmbedAudio" xml:space="preserve"><value>Hangos forgatókönyvek</value></data>
+  <data name="Report_EmbedVideo" xml:space="preserve"><value>Videó-forgatókönyvek</value></data>
+  <data name="Report_WordTitle" xml:space="preserve"><value>Mentés Word-dokumentumként</value></data>
+  <data name="Report_PdfTitle" xml:space="preserve"><value>Nyomtatás vagy mentés PDF-ként (minden kibontva, megoldásokkal)</value></data>
+  <data name="Report_MarkdownTitle" xml:space="preserve"><value>Mentés Markdown-fájlként</value></data>
+  <data name="Report_TextTitle" xml:space="preserve"><value>Mentés egyszerű szövegfájlként</value></data>
+  <data name="Report_HtmlTitle" xml:space="preserve"><value>Mentés interaktív weblapként – a böngészőben StudyScope nélkül is működik</value></data>
+  <data name="Report_EmbedPlayersTitle" xml:space="preserve"><value>Csak ehhez: „{button}”: videónként egy lejátszó diákkal, listajelpontokkal és hanggal. Hang csak naprakész Gemini-hangfájllal, különben hang nélkül, állandó ütemben.</value></data>
+  <data name="Report_EmbedPlayers" xml:space="preserve"><value>🎬 Videók beágyazása a HTML-jelentésbe (lejátszó diákkal és hanggal)</value></data>
+  <data name="Report_UseMp3" xml:space="preserve"><value>Hang MP3-ként (kisebb)</value></data>
+  <data name="Report_FrameTitle" xml:space="preserve"><value>Jelentés</value></data>
+  <data name="Report_EmptyTitle" xml:space="preserve"><value>Még nincs kiválasztott jelentés.</value></data>
+  <data name="Report_EmptyHint" xml:space="preserve"><value>Jelölje be bal oldalt a dokumentumokat, válasszon sablont, és kattintson erre: „{button}”. A jelentés interaktívan jelenik meg – gondolattérképpel, tanulókártyákkal, önellenőrzéssel, diákkal és adattáblákkal –, és menthető Word, PDF, Markdown, szöveg vagy HTML formátumban.</value></data>
+  <data name="Report_EmbedUnavailable" xml:space="preserve"><value>Még nem érhető el – hozza létre a megfelelő lapon</value></data>
+  <data name="Report_PrintTip" xml:space="preserve"><value>Másik lehetőség: mentse a jelentést ezzel: „{button}”, nyissa meg a böngészőben, és onnan nyomtassa ki vagy mentse PDF-ként.</value></data>
+  <data name="Report_HtmlButton" xml:space="preserve"><value>🌐 HTML</value></data>
+  <data name="DataTable_ExcelButton" xml:space="preserve"><value>📗 Excel</value></data>
+  <data name="Common_TitleLabel" xml:space="preserve"><value>Cím</value></data>
+  <data name="Common_TitleOptionalHint" xml:space="preserve"><value>(nem kötelező – különben az MI választ egyet)</value></data>
+  <data name="Common_OptionalHint" xml:space="preserve"><value>(nem kötelező)</value></data>
+  <data name="Common_NoActiveDocument" xml:space="preserve"><value>nincs bejelölt dokumentum</value></data>
+  <data name="Common_ActiveDocuments" xml:space="preserve"><value>{count, plural, one {# bejelölt dokumentum} other {# bejelölt dokumentum}}</value></data>
+  <data name="Common_BasedOn" xml:space="preserve"><value>{items} · Alapja: {documents}</value></data>
+  <data name="DataTable_NoTables" xml:space="preserve"><value>Még nincsenek táblázatok</value></data>
+  <data name="DataTable_TableCount" xml:space="preserve"><value>{count, plural, one {# táblázat} other {# táblázat}}</value></data>
+  <data name="DataTable_ColumnsLabel" xml:space="preserve"><value>Oszlopok</value></data>
+  <data name="DataTable_ColumnsLabelHint" xml:space="preserve"><value>(nem kötelező – vesszővel elválasztva)</value></data>
+  <data name="DataTable_TopicLabel" xml:space="preserve"><value>Téma / keresőkifejezés</value></data>
+  <data name="DataTable_SaveAsTitle" xml:space="preserve"><value>Adattábla mentése másként…</value></data>
+  <data name="Report_NoReports" xml:space="preserve"><value>Még nincsenek jelentések</value></data>
+  <data name="Report_ReportCount" xml:space="preserve"><value>{count, plural, one {# jelentés} other {# jelentés}}</value></data>
+  <data name="Report_SaveAsTitle" xml:space="preserve"><value>Jelentés mentése másként…</value></data>
+  <data name="Common_TechnicalDetails" xml:space="preserve"><value>Technikai részletek</value></data>
+  <data name="Common_Play" xml:space="preserve"><value>Lejátszás</value></data>
+  <data name="Common_Paused" xml:space="preserve"><value>szüneteltetve</value></data>
+  <data name="Common_Tempo" xml:space="preserve"><value>Sebesség</value></data>
+  <data name="Common_TempoTitle" xml:space="preserve"><value>Beszédsebesség</value></data>
+  <data name="Common_EditHintCtrlEnter" xml:space="preserve"><value>Ctrl+Enter: alkalmaz, Esc: mégse.</value></data>
+  <data name="Common_DoubleClickToEdit" xml:space="preserve"><value>Szerkesztés dupla kattintással</value></data>
+  <data name="Common_SourcesMeta" xml:space="preserve"><value>Források: {sources}</value></data>
+  <data name="Common_CreatedOn" xml:space="preserve"><value>létrehozva: {date}</value></data>
+  <data name="Common_GenerateNow" xml:space="preserve"><value>Létrehozás most</value></data>
+  <data name="Common_EstimatePrefix" xml:space="preserve"><value>Becslés: {estimate}</value></data>
+  <data name="Speech_PanelTitle" xml:space="preserve"><value>🔊 Felolvasás</value></data>
+  <data name="Speech_RecheckTitle" xml:space="preserve"><value>Az elérhetőség és a hangok újbóli ellenőrzése (pl. egy hang telepítése után)</value></data>
+  <data name="Speech_NotAvailableTitle" xml:space="preserve"><value>Nem érhető el: {message} {hint}</value></data>
+  <data name="Speech_Current" xml:space="preserve"><value>Jelenleg:</value></data>
+  <data name="Speech_SetupGemini" xml:space="preserve"><value>⚙️ Gemini TTS beállítása (Beállítások › Felolvasás)</value></data>
+  <data name="Speech_Voice" xml:space="preserve"><value>Hang</value></data>
+  <data name="Speech_VoiceFor" xml:space="preserve"><value>Hang – {role}</value></data>
+  <data name="Speech_VoiceAuto" xml:space="preserve"><value>Automatikus ({voice})</value></data>
+  <data name="Speech_VoiceDefault" xml:space="preserve"><value>Alapértelmezett</value></data>
+  <data name="Speech_VoiceOnline" xml:space="preserve"><value>online</value></data>
+  <data name="Speech_FileExport" xml:space="preserve"><value>💾 Fájlexportálás: {hint}</value></data>
+  <data name="Speech_SettingsTitle" xml:space="preserve"><value>Kulcs, modell és hangok módosítása</value></data>
+  <data name="Speech_Settings" xml:space="preserve"><value>⚙️ Kulcs, modell, hangok</value></data>
+  <data name="Speech_LocalAiNote" xml:space="preserve"><value>ℹ️ {hint} Az Ollama és az LM Studio maga nem tud beszédet előállítani.</value></data>
+  <data name="Speech_SetupFfmpeg" xml:space="preserve"><value>⚙️ ffmpeg beállítása</value></data>
+  <data name="SystemVoice_NotReady" xml:space="preserve"><value>A felolvasás még nem áll készen. Nyissa meg újra a lapot.</value></data>
+  <data name="SystemVoice_NotSupported" xml:space="preserve"><value>A rendszere nem biztosít felolvasást.</value></data>
+  <data name="SystemVoice_VoiceUnavailable" xml:space="preserve"><value>A kiválasztott hang nem érhető el. Válasszon másik hangot.</value></data>
+  <data name="SystemVoice_LanguageUnavailable" xml:space="preserve"><value>Ehhez a nyelvhez nincs telepítve hang. Telepítsen hangot az epizód nyelvéhez, vagy válasszon másik hangot.</value></data>
+  <data name="SystemVoice_NoAudioDevice" xml:space="preserve"><value>Nem sikerült elindítani a felolvasást. Csatlakoztatva és engedélyezve van hangeszköz?</value></data>
+  <data name="SystemVoice_Network" xml:space="preserve"><value>A kiválasztott online hang nem érhető el. Válasszon offline hangot, vagy ellenőrizze az internetkapcsolatot.</value></data>
+  <data name="SystemVoice_Blocked" xml:space="preserve"><value>A rendszer letiltotta a felolvasást. Kattintson ismét erre: „{button}”.</value></data>
+  <data name="SystemVoice_Failed" xml:space="preserve"><value>A felolvasás sikertelen ({code}).</value></data>
+  <data name="Audio_Title" xml:space="preserve"><value>Hangos összefoglaló: {profile}</value></data>
+  <data name="Audio_NoItems" xml:space="preserve"><value>Még nincsenek epizódok</value></data>
+  <data name="Audio_ItemCount" xml:space="preserve"><value>{count, plural, one {# epizód} other {# epizód}}</value></data>
+  <data name="Audio_New" xml:space="preserve"><value>➕ Új epizód</value></data>
+  <data name="Audio_Mp3Saving" xml:space="preserve"><value>🎵 MP3 mentése… {percent}%</value></data>
+  <data name="Audio_CancelNoHalfFile" xml:space="preserve"><value>Megszakításkor nem marad részleges fájl.</value></data>
+  <data name="Audio_Generating" xml:space="preserve"><value>🎙️ A hangfájl készül ({provider})… {progress}</value></data>
+  <data name="Audio_GeneratingHint" xml:space="preserve"><value>A hosszú forgatókönyvek több részben készülnek. Megszakításkor nem lesz fájl mentve.</value></data>
+  <data name="Audio_BusyScript" xml:space="preserve"><value>🎧 Az MI olvassa a dokumentumokat, és megírja a forgatókönyvet ({format}, {length})…</value></data>
+  <data name="Audio_BusyHint" xml:space="preserve"><value>A modelltől és a hossztól függően ez eltarthat egy ideig.</value></data>
+  <data name="Audio_FormTitle" xml:space="preserve"><value>➕ Új hangos epizód</value></data>
+  <data name="Audio_Format" xml:space="preserve"><value>Formátum</value></data>
+  <data name="Audio_Length" xml:space="preserve"><value>Hossz</value></data>
+  <data name="Audio_TopicLabel" xml:space="preserve"><value>Fókusz / téma</value></data>
+  <data name="Audio_TopicPlaceholder" xml:space="preserve"><value>pl. Fotoszintézis</value></data>
+  <data name="Audio_TopicHint" xml:space="preserve"><value>Az epizódot a megfelelő szövegrészekre szűkíti; különben a teljes anyag felhasználásra kerül.</value></data>
+  <data name="Audio_FormHint" xml:space="preserve"><value>A forgatókönyvet a beállításokban megadott MI írja; a kiválasztott felolvasási lehetőség olvassa fel.</value></data>
+  <data name="Audio_Saved" xml:space="preserve"><value>🎧 Mentett epizódok</value></data>
+  <data name="Audio_ItemMeta" xml:space="preserve"><value>{format} · {minutes} · {date}</value></data>
+  <data name="Audio_DeleteItem" xml:space="preserve"><value>Epizód törlése (a hangfájllal együtt)</value></data>
+  <data name="Audio_HeadMeta" xml:space="preserve"><value>{format} · {segments} · {words, plural, one {# szó} other {# szó}} · {minutes}</value></data>
+  <data name="Audio_FocusMeta" xml:space="preserve"><value>Fókusz: {topic}</value></data>
+  <data name="Audio_ExportTextTitle" xml:space="preserve"><value>Forgatókönyv mentése szövegfájlként</value></data>
+  <data name="Audio_ExportMarkdownTitle" xml:space="preserve"><value>Forgatókönyv mentése Markdownként</value></data>
+  <data name="Audio_PreviousSegment" xml:space="preserve"><value>Előző szakasz</value></data>
+  <data name="Audio_NextSegment" xml:space="preserve"><value>Következő szakasz</value></data>
+  <data name="Audio_ChangeSpeaker" xml:space="preserve"><value>Beszélő módosítása</value></data>
+  <data name="Audio_PausedBadge" xml:space="preserve"><value>⏸ szüneteltetve</value></data>
+  <data name="Audio_Speaking" xml:space="preserve"><value>🔊 felolvasás…</value></data>
+  <data name="Audio_PlayFromHere" xml:space="preserve"><value>Felolvasás innen</value></data>
+  <data name="Audio_EditText" xml:space="preserve"><value>Szöveg szerkesztése</value></data>
+  <data name="Audio_InsertAfter" xml:space="preserve"><value>Szakasz beszúrása utána</value></data>
+  <data name="Audio_DeleteSegment" xml:space="preserve"><value>Szakasz törlése</value></data>
+  <data name="Audio_AppendSegment" xml:space="preserve"><value>➕ Szakasz hozzáadása a végére</value></data>
+  <data name="Audio_Empty" xml:space="preserve"><value>Válasszon ki bal oldalt egy epizódot, vagy hozzon létre újat.</value></data>
+  <data name="Audio_GeminiNote" xml:space="preserve"><value>☁️ A Gemini TTS hangfájlt (WAV) készít, podcasthoz két hanggal (narrátor/műsorvezető: &lt;b&gt;{primary}&lt;/b&gt;, szakértő: &lt;b&gt;{secondary}&lt;/b&gt;).</value></data>
+  <data name="Audio_FileLabel" xml:space="preserve"><value>🎵 Hangfájl:</value></data>
+  <data name="Audio_FileDuration" xml:space="preserve"><value>{duration} perc</value></data>
+  <data name="Audio_ExportWavTitle" xml:space="preserve"><value>Hangfájl (WAV) mentése másként…</value></data>
+  <data name="Audio_ExportWav" xml:space="preserve"><value>💾 WAV exportálása</value></data>
+  <data name="Audio_ExportMp3Title" xml:space="preserve"><value>Mentés MP3-ként – {estimate}</value></data>
+  <data name="Audio_ExportMp3" xml:space="preserve"><value>🎵 MP3 exportálása</value></data>
+  <data name="Audio_DeleteFileConfirm" xml:space="preserve"><value>Törli a hangfájlt?</value></data>
+  <data name="Audio_DeleteFileTitle" xml:space="preserve"><value>Csak a hangfájl törlése (a forgatókönyv megmarad)</value></data>
+  <data name="Audio_Mp3Reason" xml:space="preserve"><value>🎵 MP3: {reason}</value></data>
+  <data name="Audio_FileMissing" xml:space="preserve"><value>⚠️ A hangfájl nem található (áthelyezték vagy törölték). Szükség esetén hozza létre újra.</value></data>
+  <data name="Audio_FileOutdated" xml:space="preserve"><value>✏️ A forgatókönyv a létrehozás után módosult – a hangfájl még a régi változatot tartalmazza. Hozza létre újra, hogy a hang és a szöveg egyezzen.</value></data>
+  <data name="Audio_LiveWithSystemVoice" xml:space="preserve"><value>A ▶ a rendszerhanggal olvas fel. A hangfájl lejátszásához válassza fent a „Gemini TTS” lehetőséget.</value></data>
+  <data name="Audio_ConfirmGenerate" xml:space="preserve"><value>🎙️ Létrehozza a hangfájlt? ({provider})</value></data>
+  <data name="Audio_ReplaceHint" xml:space="preserve"><value>A meglévő hangfájl csak akkor cserélődik le, ha az új elkészült.</value></data>
+  <data name="Audio_SentToGoogle" xml:space="preserve"><value>🔒 A forgatókönyv szövege ehhez a Google-hoz kerül.</value></data>
+  <data name="Audio_GenerateFileTitle" xml:space="preserve"><value>Hangfájl létrehozása (a költségek és a méret előtte látszanak)</value></data>
+  <data name="Audio_RegenerateFile" xml:space="preserve"><value>🎙️ Hangfájl újbóli létrehozása</value></data>
+  <data name="Audio_FormatWav" xml:space="preserve"><value>WAV-hangfájl (*.wav)</value></data>
+  <data name="Audio_FormatMp3" xml:space="preserve"><value>MP3-hangfájl (*.mp3)</value></data>
+  <data name="Audio_SaveWavTitle" xml:space="preserve"><value>Hangfájl mentése másként…</value></data>
+  <data name="Audio_SaveMp3Title" xml:space="preserve"><value>Mentés MP3-ként…</value></data>
+  <data name="Audio_SaveScriptTitle" xml:space="preserve"><value>Forgatókönyv mentése másként…</value></data>
+  <data name="Video_Title" xml:space="preserve"><value>Videós áttekintés: {profile}</value></data>
+  <data name="Video_Subtitle" xml:space="preserve"><value>Narrált magyarázó videó bemutatóból – diánként egy narráció, videóként lejátszva.</value></data>
+  <data name="Video_New" xml:space="preserve"><value>➕ Új videó</value></data>
+  <data name="Video_ExportCancelHint" xml:space="preserve"><value>A megszakítás leállítja az ffmpeget; nem marad részleges fájl, az ideiglenes képek törlődnek.</value></data>
+  <data name="Video_AudioCancelHint" xml:space="preserve"><value>Megszakításkor a kész jelenetek megmaradnak; nem marad részleges fájl.</value></data>
+  <data name="Video_PleaseWait" xml:space="preserve"><value>Kérem, várjon…</value></data>
+  <data name="Video_Videos" xml:space="preserve"><value>🎬 Videók ({count})</value></data>
+  <data name="Video_ItemMeta" xml:space="preserve"><value>{slides} · {minutes} · {date}</value></data>
+  <data name="Video_SourcesTitle" xml:space="preserve"><value>A videó ezekből a dokumentumokból készült</value></data>
+  <data name="Video_SourceUnknown" xml:space="preserve"><value>Ismeretlen forrás</value></data>
+  <data name="Video_DeleteVideo" xml:space="preserve"><value>Videó törlése a hangfájlokkal együtt</value></data>
+  <data name="Video_HeadMeta" xml:space="preserve"><value>{slides} · {words, plural, one {# szó} other {# szó}} · {minutes}</value></data>
+  <data name="Video_NarrationFromNotes" xml:space="preserve"><value>Narráció az előadói jegyzetekből</value></data>
+  <data name="Video_NarrationFromAi" xml:space="preserve"><value>Narráció az MI-től</value></data>
+  <data name="Video_OwnSlides" xml:space="preserve"><value>saját diák</value></data>
+  <data name="Video_PresentationSlides" xml:space="preserve"><value>diák a bemutatóból</value></data>
+  <data name="Video_ExportTextTitle" xml:space="preserve"><value>Narráció mentése szövegfájlként</value></data>
+  <data name="Video_ExportMarkdownTitle" xml:space="preserve"><value>Narráció mentése Markdownként</value></data>
+  <data name="Video_HtmlTitle" xml:space="preserve"><value>Mentés interaktív weblapként – a diák, a listajelpontok és a hang a böngészőben StudyScope nélkül is működnek</value></data>
+  <data name="Video_Mp4Title" xml:space="preserve"><value>Mentés MP4-videóként (1920 × 1080, H.264) – bármilyen eszközön lejátszható és feltölthető</value></data>
+  <data name="Video_Mp4Reason" xml:space="preserve"><value>🎞️ MP4: {reason}</value></data>
+  <data name="Video_Mp4ConfirmTitle" xml:space="preserve"><value>🎞️ Videó mentése MP4-ként (1920 × 1080)</value></data>
+  <data name="Video_NoAudioHint" xml:space="preserve"><value>🔇 {reason} Ha hangot szeretne, előbb hozza létre a hangot a Gemini TTS-sel.</value></data>
+  <data name="Video_Mp4Explanation" xml:space="preserve"><value>A diák úgy néznek ki, mint ezen a lapon; a listajelpontok egymás után jelennek meg, a diák között áttűnéssel. Az idők és méretek becsült értékek.</value></data>
+  <data name="Video_SaveMp4" xml:space="preserve"><value>💾 MP4 mentése…</value></data>
+  <data name="Video_Mp3TrackTitle" xml:space="preserve"><value>Csak a hangsáv mentése MP3-ként (64 kbit/s, mono)</value></data>
+  <data name="Video_Mp3Track" xml:space="preserve"><value>🎵 Csak hangsáv (MP3)…</value></data>
+  <data name="Video_HtmlConfirmTitle" xml:space="preserve"><value>🌐 Videó mentése interaktív HTML-fájlként</value></data>
+  <data name="Video_HtmlSize" xml:space="preserve"><value>Becsült fájlméret: &lt;b&gt;{size}&lt;/b&gt;</value></data>
+  <data name="Video_HtmlUseMp3" xml:space="preserve"><value>Hang beágyazása MP3-ként (kisebb fájl, ffmpeggel)</value></data>
+  <data name="Video_HtmlWavHint" xml:space="preserve"><value>A hang WAV-ként kerül beágyazásra (≈ 3,9 MB percenként). Az ffmpeggel MP3 is lehetséges volna (sokkal kisebb).</value></data>
+  <data name="Video_Save" xml:space="preserve"><value>💾 Mentés…</value></data>
+  <data name="Video_PresentationChanged" xml:space="preserve"><value>📝 &lt;b&gt;A bemutató módosult.&lt;/b&gt; A videó még a létrehozáskori diákat mutatja. Ezzel átveheti az új diákat: „{button}”; a meglévő narráció megmarad, az új diák az előadói jegyzetek szövegét kapják.</value></data>
+  <data name="Video_RefreshSlides" xml:space="preserve"><value>🔄 Diák frissítése</value></data>
+  <data name="Video_PresentationMissing" xml:space="preserve"><value>ℹ️ A profil bemutatója törölve lett – a videó továbbra is a diák saját másolatát használja.</value></data>
+  <data name="Video_ShowSlide" xml:space="preserve"><value>Dia megjelenítése</value></data>
+  <data name="Video_SceneHeading" xml:space="preserve"><value>{number}. dia: {title}</value></data>
+  <data name="Video_Running" xml:space="preserve"><value>🔊 lejátszás…</value></data>
+  <data name="Video_SceneAudioTitle" xml:space="preserve"><value>A jelenet hangja</value></data>
+  <data name="Video_SceneAudioOutdated" xml:space="preserve"><value>✏️ Elavult hang</value></data>
+  <data name="Video_SceneNoAudio" xml:space="preserve"><value>○ még nincs hang</value></data>
+  <data name="Video_SceneAudioCurrent" xml:space="preserve"><value>🎵 Naprakész hang</value></data>
+  <data name="Video_PlayFromHere" xml:space="preserve"><value>Lejátszás innen</value></data>
+  <data name="Video_EditNarration" xml:space="preserve"><value>Narráció szerkesztése</value></data>
+  <data name="Video_EditHint" xml:space="preserve"><value>Ctrl+Enter: alkalmaz, Esc: mégse. Üres = dia hang nélkül (3 másodperc).</value></data>
+  <data name="Video_NoNarrationScene" xml:space="preserve"><value>(nincs narráció – a dia 3 másodpercig, hang nélkül látszik)</value></data>
+  <data name="Video_Empty" xml:space="preserve"><value>Válasszon ki bal oldalt egy videót, vagy hozzon létre újat.</value></data>
+  <data name="Video_HowTitle" xml:space="preserve"><value>Így készül a videós áttekintés</value></data>
+  <data name="Video_HowSteps" xml:space="preserve"><value>1. Alapja a profil bemutatója – vagy az MI csak ehhez a videóhoz készít új diákat.&lt;br /&gt;2. Az MI minden diához rövid narrációt ír (vagy közvetlenül az előadói jegyzetek kerülnek felhasználásra).&lt;br /&gt;3. Lejátszáskor minden dia addig látszik, ameddig a narrációja tart; a listajelpontok egymás után jelennek meg.&lt;br /&gt;4. A felolvasás a rendszerhanggal vagy a Gemini TTS-sel történik (hangfájl, pontosan illeszkedő diaváltásokkal).</value></data>
+  <data name="Video_PreviousSlide" xml:space="preserve"><value>Előző dia (←)</value></data>
+  <data name="Video_PauseKey" xml:space="preserve"><value>Szünet (Szóköz)</value></data>
+  <data name="Video_PlayKey" xml:space="preserve"><value>Lejátszás (Szóköz)</value></data>
+  <data name="Video_NextSlide" xml:space="preserve"><value>Következő dia (→)</value></data>
+  <data name="Video_SeekTitle" xml:space="preserve"><value>Ugrás kattintással vagy húzással</value></data>
+  <data name="Video_Ended" xml:space="preserve"><value>Vége</value></data>
+  <data name="Video_ExitFullScreenTitle" xml:space="preserve"><value>Kilépés a teljes képernyőből (Esc)</value></data>
+  <data name="Video_FullScreenTitle" xml:space="preserve"><value>Lejátszás teljes képernyőn (kilépés: Esc)</value></data>
+  <data name="Video_FullScreen" xml:space="preserve"><value>⛶ Teljes képernyő</value></data>
+  <data name="Video_FormTitle" xml:space="preserve"><value>➕ Új videó</value></data>
+  <data name="Video_Slides" xml:space="preserve"><value>Diák</value></data>
+  <data name="Video_ProfilePresentation" xml:space="preserve"><value>A profil bemutatója</value></data>
+  <data name="Video_PresentationInfo" xml:space="preserve"><value>„{title}” · {slides} – a videó a diák másolatát tárolja.</value></data>
+  <data name="Video_NoProfilePresentation" xml:space="preserve"><value>Még nincs bemutató (Bemutató lap).</value></data>
+  <data name="Video_NewSlidesAi" xml:space="preserve"><value>Új diák MI-vel</value></data>
+  <data name="Video_NewSlidesAiDesc" xml:space="preserve"><value>A bal oldalon bejelölt dokumentumokból – csak ehhez a videóhoz; a profil bemutatója nem változik.</value></data>
+  <data name="Video_MismatchTitle" xml:space="preserve"><value>⚠️ Más dokumentumok, mint a bejelöltek</value></data>
+  <data name="Video_MismatchUsePresentation" xml:space="preserve"><value>A videó a meglévő bemutató diáit használná.</value></data>
+  <data name="Video_MismatchRegenerate" xml:space="preserve"><value>✨ Létrehozás inkább a bejelölt dokumentumokból</value></data>
+  <data name="Video_MismatchNewSelected" xml:space="preserve"><value>Ezért a bejelölt dokumentumokból készülő „{newSlides}” van előre kiválasztva. Ha mégis a meglévő bemutatót szeretné használni, válassza fent ezt: „{presentation}”.</value></data>
+  <data name="Video_ContentSlides" xml:space="preserve"><value>Tartalmi diák:</value></data>
+  <data name="Video_ActiveDocuments" xml:space="preserve"><value>({count, plural, one {# bejelölt dokumentum} other {# bejelölt dokumentum}})</value></data>
+  <data name="Video_UseNotes" xml:space="preserve"><value>Előadói jegyzetek közvetlen használata</value></data>
+  <data name="Video_UseNotesDesc" xml:space="preserve"><value>A bemutató részletes jegyzeteket tartalmaz – ezek narrációként kerülnek felhasználásra, az MI hívása nélkül.</value></data>
+  <data name="Video_FormHint" xml:space="preserve"><value>A narrációt a beállításokban megadott MI írja; a kiválasztott felolvasási lehetőség olvassa fel.</value></data>
+  <data name="Video_SystemVoiceTiming" xml:space="preserve"><value>⏱️ A diaváltások az egyes narrációk végéhez igazodnak; a teljes időtartam eleinte becsült érték.</value></data>
+  <data name="Video_GeminiNote" xml:space="preserve"><value>☁️ A Gemini TTS előre elkészíti a hangot – diánként egy kéréssel, hogy a diaváltások pontosan illeszkedjenek a hanghoz (hang: &lt;b&gt;{voice}&lt;/b&gt;). Módosítás után csak a módosult jelenetek készülnek el újra.</value></data>
+  <data name="Video_AudioLabel" xml:space="preserve"><value>🎵 Hang:</value></data>
+  <data name="Video_DeleteAudioConfirm" xml:space="preserve"><value>Törli a hangot?</value></data>
+  <data name="Video_DeleteAudioTitle" xml:space="preserve"><value>A videó összes hangfájljának törlése (a narráció megmarad)</value></data>
+  <data name="Video_AudioFileMissing" xml:space="preserve"><value>⚠️ A hangfájl nem található (áthelyezték vagy törölték). Szükség esetén hozza létre újra a hangot.</value></data>
+  <data name="Video_AudioChangedScenes" xml:space="preserve"><value>✏️ A narráció vagy a diák a létrehozás után módosultak. {count, plural, one {# jelenetet} other {# jelenetet}} újra létre kell hozni – a többi megmarad.</value></data>
+  <data name="Video_AudioChangedAssemble" xml:space="preserve"><value>✏️ A narráció vagy a diák a létrehozás után módosultak. A hangot csak újra össze kell fűzni (ingyenes).</value></data>
+  <data name="Video_LiveWithSystemVoice" xml:space="preserve"><value>A ▶ a rendszerhanggal olvas fel. A Gemini-hang lejátszásához válassza fent a „Gemini TTS” lehetőséget.</value></data>
+  <data name="Video_ConfirmGenerate" xml:space="preserve"><value>🎙️ Létrehozza a hangot? ({provider})</value></data>
+  <data name="Video_ConfirmGenerateAll" xml:space="preserve"><value>🎙️ Újra létrehozza az összes jelenet hangját? ({provider})</value></data>
+  <data name="Video_OnlyAssemble" xml:space="preserve"><value>Minden jelenet naprakész – a hang csak újra összefűzésre kerül (ingyenes).</value></data>
+  <data name="Video_SentToGoogle" xml:space="preserve"><value>🔒 A narráció ehhez a Google-hoz kerül. Minden jelenet vagy teljesen elkészül, vagy egyáltalán nem.</value></data>
+  <data name="Video_GenerateAudioTitle" xml:space="preserve"><value>Hang létrehozása (a költségek és a méret előtte látszanak)</value></data>
+  <data name="Video_RegenerateChanged" xml:space="preserve"><value>🎙️ Módosult jelenetek újbóli létrehozása ({count})</value></data>
+  <data name="Video_AssembleButton" xml:space="preserve"><value>🎙️ {label}</value></data>
+  <data name="Video_AudioCurrent" xml:space="preserve"><value>✓ A hang naprakész.</value></data>
+  <data name="Video_RegenerateAllTitle" xml:space="preserve"><value>Pl. a hang vagy a modell módosítása után</value></data>
+  <data name="Video_RegenerateAll" xml:space="preserve"><value>Összes jelenet újbóli létrehozása</value></data>
+  <data name="Video_SaveScriptTitle" xml:space="preserve"><value>Narráció mentése másként…</value></data>
+  <data name="Video_FormatMp4" xml:space="preserve"><value>MP4-videó (*.mp4)</value></data>
+  <data name="Video_SaveMp4Title" xml:space="preserve"><value>Videó mentése MP4-ként…</value></data>
+  <data name="Video_SaveMp3Title" xml:space="preserve"><value>Hangsáv mentése MP3-ként…</value></data>
+  <data name="Video_FormatHtml" xml:space="preserve"><value>Interaktív weblap (*.html)</value></data>
+  <data name="Video_SaveHtmlTitle" xml:space="preserve"><value>Videó mentése HTML-ként…</value></data>
+  <data name="Appearance_Language" xml:space="preserve"><value>Nyelv</value></data>
+  <data name="Appearance_LanguageHint" xml:space="preserve"><value>Erre kattintva lép életbe: „{button}”. A csevegés, a dokumentumok és a folyamatban lévő lejátszás megmarad; a már megjelenített üzenetek az előző nyelven maradnak. Ha a rendszer nyelve nem támogatott, a StudyScope angolul jelenik meg.</value></data>
+  <data name="Appearance_Zoom" xml:space="preserve"><value>Nagyítás</value></data>
+  <data name="Appearance_ZoomIn" xml:space="preserve"><value>Nagyítás</value></data>
+  <data name="Appearance_ZoomOut" xml:space="preserve"><value>Kicsinyítés</value></data>
+  <data name="Appearance_ZoomReset" xml:space="preserve"><value>Alapméret</value></data>
+  <data name="Appearance_ZoomHint" xml:space="preserve"><value>A teljes felületet nagyítja vagy kicsinyíti, azonnal érvényes. Ctrl + egérgörgővel vagy Ctrl + Plusz / Ctrl + Mínusz billentyűkkel is; a Ctrl + 0 visszaállítja az alapméretet.</value></data>
+  <data name="Appearance_LanguageOverride" xml:space="preserve"><value>A nyelvet jelenleg egy környezeti változó ({variable}) állítja be erre: „{culture}”. A választása mentésre kerül, és akkor lép életbe, ha a változó már nincs beállítva.</value></data>
+  <data name="Settings_OutputLanguage" xml:space="preserve"><value>MI-eredmények nyelve:</value></data>
+  <data name="Settings_Tab_WebSearch" xml:space="preserve"><value>🌐 Webes keresés</value></data>
+  <data name="WebSearch_Intro" xml:space="preserve"><value>A webes keresés internetes találatokkal egészíti ki a csevegés válaszait. Minden profilban ki van kapcsolva, amíg be nem kapcsolja az oldalsáv „Keresés az interneten is” jelölőnégyzetével. Ezután csak a saját maga által beírt kérdés kerül a keresőszolgáltatáshoz – soha nem a dokumentumai részletei, fájlnevei vagy tartalma.</value></data>
+  <data name="WebSearch_ProviderLabel" xml:space="preserve"><value>Keresőszolgáltatás:</value></data>
+  <data name="WebSearch_NoneHint" xml:space="preserve"><value>Keresőszolgáltatás nélkül a webes keresés egyik profilban sem kapcsolható be.</value></data>
+  <data name="WebSearch_TavilyKeyLabel" xml:space="preserve"><value>Tavily API-kulcs:</value></data>
+  <data name="WebSearch_TavilyKeyPlaceholder" xml:space="preserve"><value>tvly-…</value></data>
+  <data name="WebSearch_TavilyHint" xml:space="preserve"><value>A Tavily felhőszolgáltatás ingyenes havi kvótával; minden keresés 1 creditbe kerül. A kulcsot a Tavilyn való regisztráció után kapja meg. Minden profilra érvényes.</value></data>
+  <data name="WebSearch_TavilySignup" xml:space="preserve"><value>Kulcs igénylése a Tavilytól</value></data>
+  <data name="WebSearch_TavilyPrivacy" xml:space="preserve"><value>A Tavily tárolja a keresési kérdéseket, és adatvédelmi irányelvei szerint szolgáltatása fejlesztésére használhatja, illetve továbbadhatja más cégek keresési indexeinek.</value></data>
+  <data name="WebSearch_SearxngUrlLabel" xml:space="preserve"><value>A SearXNG-példány címe:</value></data>
+  <data name="WebSearch_SearxngHint" xml:space="preserve"><value>A SearXNG metakereső, amelyet saját maga üzemeltet, vagy amelynek üzemeltetőjében megbízik. Nem kell hozzá kulcs; a JSON formátumot engedélyezni kell a példányban (&lt;code&gt;search › formats: json&lt;/code&gt; a &lt;code&gt;settings.yml&lt;/code&gt; fájlban). A példány a kérdést az ott beállított keresőmotoroknak továbbítja.</value></data>
+  <data name="WebSearch_MaxResultsLabel" xml:space="preserve"><value>Találatok kérdésenként:</value></data>
+  <data name="WebSearch_MaxResultsHint" xml:space="preserve"><value>Több találattal hosszabb lesz az MI-nek küldött kérés – főleg helyi modelleknél tovább tart a válasz.</value></data>
+  <data name="WebSearch_Test" xml:space="preserve"><value>🔌 Kapcsolat tesztelése</value></data>
+  <data name="WebSearch_Testing" xml:space="preserve"><value>Ellenőrzés…</value></data>
+  <data name="WebSearch_TestTitle" xml:space="preserve"><value>A megadott értékekkel egyszer rákeres erre: „StudyScope” (Tavily esetén 1 credit). Kérdés és dokumentumtartalom nem kerül elküldésre.</value></data>
+  <data name="WebSearch_SaveAnyway" xml:space="preserve"><value>Mentés mégis</value></data>
+  <data name="WebSearch_TavilyAccount" xml:space="preserve"><value>Tavily-fiók megnyitása</value></data>
+  <data name="WebSearch_SaveTitle" xml:space="preserve"><value>Mentés előtt ellenőrzi, hogy működik-e a hozzáférés (Tavily esetén keresés nélkül).</value></data>
+  <data name="Sidebar_WebSearchSettings" xml:space="preserve"><value>A webes keresés beállításai</value></data>
+  <data name="Chat_OpenWebSearchSettings" xml:space="preserve"><value>⚙ Beállítások megnyitása</value></data>
+  <data name="Offline_Title" xml:space="preserve"><value>💻 Offline hang (Piper)</value></data>
+  <data name="Offline_Intro" xml:space="preserve"><value>Hangfájlokat készít ezen a számítógépen – ingyenesen, és anélkül, hogy bármilyen szöveg elhagyná az eszközt. A program és a hangok egyszer töltődnek le; nem részei a telepítőnek. Hogy melyik felolvasást használja, azt a „Hang” vagy a „Videó” lapon választhatja ki.</value></data>
+  <data name="Offline_Program" xml:space="preserve"><value>Program</value></data>
+  <data name="Offline_Voices" xml:space="preserve"><value>Hangok</value></data>
+  <data name="Offline_Download" xml:space="preserve"><value>⬇️ Letöltés</value></data>
+  <data name="Offline_DownloadNow" xml:space="preserve"><value>Letöltés most</value></data>
+  <data name="Offline_Remove" xml:space="preserve"><value>Eltávolítás</value></data>
+  <data name="Offline_RemoveConfirm" xml:space="preserve"><value>Eltávolítás most</value></data>
+  <data name="Offline_Test" xml:space="preserve"><value>▶ Teszt</value></data>
+  <data name="Offline_TestTitle" xml:space="preserve"><value>Felolvas egy rövid mondatot ezen a számítógépen, és jelzi, hogy működik-e (internet nélkül).</value></data>
+  <data name="Offline_InstallRuntime" xml:space="preserve"><value>A Visual C++ futtatókörnyezet letöltése a Microsofttól</value></data>
+  <data name="Offline_Recheck" xml:space="preserve"><value>Újraellenőrzés</value></data>
+  <data name="Offline_License" xml:space="preserve"><value>Licenc: {license} · {attribution}</value></data>
+  <data name="Offline_Folder" xml:space="preserve"><value>Hely: {path}</value></data>
+  <data name="Offline_Notice" xml:space="preserve"><value>A Piper (piper1-gpl, GPL-3.0) különálló programként fut; a forráskód és a licencszövegek a StudyScope „piper-engine-{version}” kiadásában találhatók a GitHubon.</value></data>
+  <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
+  <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (felhő)</value></data>
+  <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Offline hang beállítása (Beállítások › Felolvasás)</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Az offline hang ezen a számítógépen készíti el a hangfájlt (WAV). Podcastban mindkét szerep ugyanazt a hangot használja.</value></data>
+  <data name="Video_PiperNote" xml:space="preserve"><value>💻 Az offline hang ezen a számítógépen, jelenetenként készíti el a hangot.</value></data>
+  <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 A forgatókönyv szövege ezen a számítógépen marad.</value></data>
+  <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 A narráció ezen a számítógépen marad. Minden jelenet vagy teljesen elkészül, vagy egyáltalán nem.</value></data>
+  <data name="Speech_ManageOffline" xml:space="preserve"><value>⚙️ Offline hang kezelése</value></data>
+  <data name="Speech_ManageOfflineTitle" xml:space="preserve"><value>A Beállítások › Felolvasás megnyitása (a program és a hangok letöltése vagy eltávolítása)</value></data>
+  <data name="Offline_Update" xml:space="preserve"><value>🔄 Frissítés</value></data>
+  <data name="Speech_UpdateOffline" xml:space="preserve"><value>⚙️ Offline hang frissítése (Beállítások › Felolvasás)</value></data>
+  <data name="Offline_UpdateNow" xml:space="preserve"><value>Frissítés most</value></data>
+  <data name="Common_FormatText" xml:space="preserve"><value>Szöveg</value></data>
+  <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, RAG-folyamat</value></data>
+</root>

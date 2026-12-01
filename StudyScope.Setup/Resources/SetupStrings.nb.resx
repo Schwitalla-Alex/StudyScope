@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Window_SetupTitle" xml:space="preserve"><value>StudyScope – installasjon</value></data>
+  <data name="Window_UninstallTitle" xml:space="preserve"><value>Avinstaller StudyScope</value></data>
+  <data name="Header_Version" xml:space="preserve"><value>Versjon {version}</value></data>
+  <data name="Header_Sandbox" xml:space="preserve"><value>Sandkasse</value></data>
+  <data name="Step_Welcome" xml:space="preserve"><value>Velkommen</value></data>
+  <data name="Step_Folder" xml:space="preserve"><value>Mappe</value></data>
+  <data name="Step_Options" xml:space="preserve"><value>Alternativer</value></data>
+  <data name="Step_Installation" xml:space="preserve"><value>Installasjon</value></data>
+  <data name="Step_Finished" xml:space="preserve"><value>Ferdig</value></data>
+  <data name="Step_Label" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Button_Back" xml:space="preserve"><value>Tilbake</value></data>
+  <data name="Button_Next" xml:space="preserve"><value>Neste</value></data>
+  <data name="Button_Install" xml:space="preserve"><value>Installer</value></data>
+  <data name="Button_Update" xml:space="preserve"><value>Oppdater</value></data>
+  <data name="Button_Retry" xml:space="preserve"><value>Prøv igjen</value></data>
+  <data name="Button_Finish" xml:space="preserve"><value>Fullfør</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Lukk</value></data>
+  <data name="Button_Uninstall" xml:space="preserve"><value>Avinstaller</value></data>
+  <data name="Button_Browse" xml:space="preserve"><value>Bla gjennom…</value></data>
+  <data name="Button_ConfirmDelete" xml:space="preserve"><value>Slett permanent</value></data>
+  <data name="Hint_ClickToContinue" xml:space="preserve"><value>Klikk «{button}» for å fortsette.</value></data>
+  <data name="Hint_ClickToStart" xml:space="preserve"><value>Klikk «{button}» for å starte.</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Velkommen</value></data>
+  <data name="Welcome_Lead" xml:space="preserve"><value>Denne veiviseren installerer &lt;strong&gt;StudyScope {version}&lt;/strong&gt; på datamaskinen din – læringsprogrammet for chat med dokumentene dine og studiekort, med støtte fra KI. Fra materialet ditt lager StudyScope også tankekart, presentasjoner, quizer, datatabeller, rapporter, lydsammendrag du kan lytte til, og forklaringsvideoer med fortellerstemme.</value></data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve"><value>Ingen installasjonspakke er inkludert.</value></data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve"><value>Dette installasjonsprogrammet ble bygd uten StudyScope-programfilene (utviklerversjon). Bruk installasjonsprogrammet fra byggeskriptet.</value></data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve"><value>StudyScope {version} er allerede installert.</value></data>
+  <data name="Welcome_UpdateText" xml:space="preserve"><value>Installasjonsprogrammet oppdaterer installasjonen i &lt;code&gt;{folder}&lt;/code&gt; til versjon {version}.</value></data>
+  <data name="Welcome_PerUser" xml:space="preserve"><value>Installeres bare for brukerkontoen din – krever ikke administratorrettigheter</value></data>
+  <data name="Welcome_KeepsData" xml:space="preserve"><value>Profilene og innstillingene dine beholdes ved oppdateringer</value></data>
+  <data name="Welcome_Uninstall" xml:space="preserve"><value>Kan når som helst avinstalleres via installasjonsprogrammet</value></data>
+  <data name="Welcome_Ffmpeg" xml:space="preserve"><value>Valgfritt: med gratisprogrammet ffmpeg eksporterer StudyScope videoer som MP4 og lyd som MP3 (installeres ikke sammen med StudyScope)</value></data>
+  <data name="Folder_Title" xml:space="preserve"><value>Installasjonsmappe</value></data>
+  <data name="Folder_LeadUpdate" xml:space="preserve"><value>Oppdateringen skrives til mappen for den eksisterende installasjonen.</value></data>
+  <data name="Folder_LeadNew" xml:space="preserve"><value>Velg hvor StudyScope skal installeres.</value></data>
+  <data name="Folder_Label" xml:space="preserve"><value>Målmappe</value></data>
+  <data name="Folder_UseDefault" xml:space="preserve"><value>Bruk standardmappen ({folder})</value></data>
+  <data name="Folder_DataSeparateTitle" xml:space="preserve"><value>Dataene dine holdes atskilt.</value></data>
+  <data name="Folder_DataSeparateText" xml:space="preserve"><value>Profiler, dokumentlister og KI-innstillinger lagres i &lt;code&gt;{folder}&lt;/code&gt; og endres ikke ved installasjon eller oppdateringer.</value></data>
+  <data name="Folder_PickerTitle" xml:space="preserve"><value>Velg installasjonsmappe</value></data>
+  <data name="Options_Title" xml:space="preserve"><value>Alternativer</value></data>
+  <data name="Options_Lead" xml:space="preserve"><value>Velg hvilke snarveier som skal opprettes.</value></data>
+  <data name="Options_DesktopShortcut" xml:space="preserve"><value>Snarvei på skrivebordet</value></data>
+  <data name="Options_Summary" xml:space="preserve"><value>Sammendrag</value></data>
+  <data name="Options_Action" xml:space="preserve"><value>Handling</value></data>
+  <data name="Options_ActionUpdate" xml:space="preserve"><value>Oppdatering fra {from} til {to}</value></data>
+  <data name="Options_ActionNew" xml:space="preserve"><value>Ny installasjon av versjon {version}</value></data>
+  <data name="Options_UserData" xml:space="preserve"><value>Brukerdata</value></data>
+  <data name="Options_UserDataKept" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; (beholdes)</value></data>
+  <data name="Progress_TitleInstall" xml:space="preserve"><value>Installerer StudyScope</value></data>
+  <data name="Progress_TitleUpdate" xml:space="preserve"><value>Oppdaterer StudyScope</value></data>
+  <data name="Progress_PleaseWait" xml:space="preserve"><value>Vent mens alle filene kopieres.</value></data>
+  <data name="Progress_ErrorTitle" xml:space="preserve"><value>Installasjonen kunne ikke fullføres.</value></data>
+  <data name="Progress_Percent" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Finish_TitleInstall" xml:space="preserve"><value>Installasjonen er fullført</value></data>
+  <data name="Finish_TitleUpdate" xml:space="preserve"><value>Oppdateringen er fullført</value></data>
+  <data name="Finish_LeadInstall" xml:space="preserve"><value>StudyScope {version} ble installert.</value></data>
+  <data name="Finish_LeadUpdate" xml:space="preserve"><value>StudyScope {version} ble oppdatert.</value></data>
+  <data name="Finish_InstalledIn" xml:space="preserve"><value>Installert i</value></data>
+  <data name="Finish_Uninstall" xml:space="preserve"><value>Avinstallering</value></data>
+  <data name="Finish_UninstallHintWindows" xml:space="preserve"><value>Via Innstillinger → Apper → Installerte apper → StudyScope</value></data>
+  <data name="Finish_UninstallHintLinux" xml:space="preserve"><value>Via menyoppføringen (høyreklikk → «{action}») eller «bash install.sh --uninstall»</value></data>
+  <data name="Finish_Launch" xml:space="preserve"><value>Start StudyScope nå</value></data>
+  <data name="Uninstall_HeaderVersion" xml:space="preserve"><value>Installert versjon {version}</value></data>
+  <data name="Uninstall_NotFoundTitle" xml:space="preserve"><value>Fant ingen installasjon</value></data>
+  <data name="Uninstall_NotFoundText" xml:space="preserve"><value>Fant ingen StudyScope-installasjon for brukerkontoen din på denne datamaskinen.</value></data>
+  <data name="Uninstall_ConfirmTitle" xml:space="preserve"><value>Fjerne StudyScope?</value></data>
+  <data name="Uninstall_ConfirmLead" xml:space="preserve"><value>Programfilene og snarveiene til StudyScope blir fjernet.</value></data>
+  <data name="Uninstall_Version" xml:space="preserve"><value>Versjon</value></data>
+  <data name="Uninstall_DeleteUserData" xml:space="preserve"><value>Slett også profilene og innstillingene mine</value></data>
+  <data name="Uninstall_KeepHint" xml:space="preserve"><value>Uten avmerking beholdes dataene dine, og de blir tilgjengelige igjen etter en ny installasjon.</value></data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve"><value>Fjerner StudyScope</value></data>
+  <data name="Uninstall_DoneTitle" xml:space="preserve"><value>StudyScope er fjernet</value></data>
+  <data name="Uninstall_DoneWithData" xml:space="preserve"><value>Programfilene, snarveiene og profilene og innstillingene dine er slettet.</value></data>
+  <data name="Uninstall_DoneKeptData" xml:space="preserve"><value>Programfilene og snarveiene er fjernet. Profilene og innstillingene dine er beholdt.</value></data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve"><value>Slette profiler og innstillinger permanent?</value></data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve"><value>Alle profiler, dokumentlister, KI-innstillinger og lagrede API-nøkler i &lt;code&gt;{folder}&lt;/code&gt; blir slettet permanent.</value></data>
+  <data name="Uninstall_OwnDocumentsKept" xml:space="preserve"><value>Dine egne dokumenter (PDF, TXT, CSV) berøres ikke.</value></data>
+  <data name="Platform_NotSupported" xml:space="preserve"><value>StudyScope-installasjonsprogrammet støtter Windows og Linux.</value></data>
+  <data name="Native_OpenDownloadPage" xml:space="preserve"><value>{message}
+
+Vil du åpne nedlastingssiden i nettleseren nå?
+{url}</value></data>
+  <data name="Uninstall_KeyringKept" xml:space="preserve"><value>Oppføringen «StudyScope – Schutz gespeicherter API-Schlüssel» i nøkkelringen kunne ikke fjernes fordi nøkkelringen var låst eller utilgjengelig. Uten de slettede innstillingene er den verdiløs; du kan slette den i systemets nøkkelringbehandling.</value></data>
+</root>

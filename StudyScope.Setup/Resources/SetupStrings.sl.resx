@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Window_SetupTitle" xml:space="preserve"><value>Namestitev aplikacije StudyScope</value></data>
+  <data name="Window_UninstallTitle" xml:space="preserve"><value>Odstrani StudyScope</value></data>
+  <data name="Header_Version" xml:space="preserve"><value>Različica {version}</value></data>
+  <data name="Header_Sandbox" xml:space="preserve"><value>Peskovnik</value></data>
+  <data name="Step_Welcome" xml:space="preserve"><value>Dobrodošli</value></data>
+  <data name="Step_Folder" xml:space="preserve"><value>Mapa</value></data>
+  <data name="Step_Options" xml:space="preserve"><value>Možnosti</value></data>
+  <data name="Step_Installation" xml:space="preserve"><value>Namestitev</value></data>
+  <data name="Step_Finished" xml:space="preserve"><value>Končano</value></data>
+  <data name="Step_Label" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Prekliči</value></data>
+  <data name="Button_Back" xml:space="preserve"><value>Nazaj</value></data>
+  <data name="Button_Next" xml:space="preserve"><value>Naprej</value></data>
+  <data name="Button_Install" xml:space="preserve"><value>Namesti</value></data>
+  <data name="Button_Update" xml:space="preserve"><value>Posodobi</value></data>
+  <data name="Button_Retry" xml:space="preserve"><value>Poskusi znova</value></data>
+  <data name="Button_Finish" xml:space="preserve"><value>Dokončaj</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Zapri</value></data>
+  <data name="Button_Uninstall" xml:space="preserve"><value>Odstrani</value></data>
+  <data name="Button_Browse" xml:space="preserve"><value>Prebrskaj …</value></data>
+  <data name="Button_ConfirmDelete" xml:space="preserve"><value>Trajno izbriši</value></data>
+  <data name="Hint_ClickToContinue" xml:space="preserve"><value>Za nadaljevanje kliknite „{button}“.</value></data>
+  <data name="Hint_ClickToStart" xml:space="preserve"><value>Za začetek kliknite „{button}“.</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Dobrodošli</value></data>
+  <data name="Welcome_Lead" xml:space="preserve"><value>Ta čarovnik v vaš računalnik namesti &lt;strong&gt;StudyScope {version}&lt;/strong&gt; – programsko opremo za učenje s klepetom z dokumenti in učnimi karticami, s podporo UI. Iz vaših gradiv StudyScope ustvari tudi miselne vzorce, predstavitve, kvize, podatkovne tabele, poročila, zvočne povzetke za poslušanje in ozvočene razlagalne videe.</value></data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve"><value>Namestitveni paket ni vključen.</value></data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve"><value>Ta namestitveni program je bil zgrajen brez programskih datotek StudyScope (razvojna različica). Uporabite namestitveni program, ki ga ustvari skript za gradnjo.</value></data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve"><value>StudyScope {version} je že nameščen.</value></data>
+  <data name="Welcome_UpdateText" xml:space="preserve"><value>Namestitveni program bo namestitev v mapi &lt;code&gt;{folder}&lt;/code&gt; posodobil na različico {version}.</value></data>
+  <data name="Welcome_PerUser" xml:space="preserve"><value>Namestitev samo za vaš uporabniški račun – skrbniške pravice niso potrebne</value></data>
+  <data name="Welcome_KeepsData" xml:space="preserve"><value>Vaši profili in nastavitve se pri posodobitvah ohranijo</value></data>
+  <data name="Welcome_Uninstall" xml:space="preserve"><value>Odstranitev je kadar koli mogoča prek namestitvenega programa</value></data>
+  <data name="Welcome_Ffmpeg" xml:space="preserve"><value>Izbirno: z brezplačnim programom ffmpeg StudyScope izvozi videe v MP4 in zvok v MP3 (ni nameščen skupaj s StudyScope)</value></data>
+  <data name="Folder_Title" xml:space="preserve"><value>Mapa namestitve</value></data>
+  <data name="Folder_LeadUpdate" xml:space="preserve"><value>Posodobitev se zapiše v mapo obstoječe namestitve.</value></data>
+  <data name="Folder_LeadNew" xml:space="preserve"><value>Izberite, kam naj se namesti StudyScope.</value></data>
+  <data name="Folder_Label" xml:space="preserve"><value>Ciljna mapa</value></data>
+  <data name="Folder_UseDefault" xml:space="preserve"><value>Uporabi privzeto mapo ({folder})</value></data>
+  <data name="Folder_DataSeparateTitle" xml:space="preserve"><value>Vaši podatki ostanejo ločeni.</value></data>
+  <data name="Folder_DataSeparateText" xml:space="preserve"><value>Profili, seznami dokumentov in nastavitve UI so shranjeni v mapi &lt;code&gt;{folder}&lt;/code&gt; in jih namestitev ali posodobitev ne spremeni.</value></data>
+  <data name="Folder_PickerTitle" xml:space="preserve"><value>Izberite mapo namestitve</value></data>
+  <data name="Options_Title" xml:space="preserve"><value>Možnosti</value></data>
+  <data name="Options_Lead" xml:space="preserve"><value>Izberite, katere bližnjice naj se ustvarijo.</value></data>
+  <data name="Options_DesktopShortcut" xml:space="preserve"><value>Bližnjica na namizju</value></data>
+  <data name="Options_Summary" xml:space="preserve"><value>Povzetek</value></data>
+  <data name="Options_Action" xml:space="preserve"><value>Dejanje</value></data>
+  <data name="Options_ActionUpdate" xml:space="preserve"><value>Posodobitev z {from} na {to}</value></data>
+  <data name="Options_ActionNew" xml:space="preserve"><value>Nova namestitev različice {version}</value></data>
+  <data name="Options_UserData" xml:space="preserve"><value>Uporabniški podatki</value></data>
+  <data name="Options_UserDataKept" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; (se ohranijo)</value></data>
+  <data name="Progress_TitleInstall" xml:space="preserve"><value>Nameščanje aplikacije StudyScope</value></data>
+  <data name="Progress_TitleUpdate" xml:space="preserve"><value>Posodabljanje aplikacije StudyScope</value></data>
+  <data name="Progress_PleaseWait" xml:space="preserve"><value>Počakajte, da se kopirajo vse datoteke.</value></data>
+  <data name="Progress_ErrorTitle" xml:space="preserve"><value>Namestitve ni bilo mogoče dokončati.</value></data>
+  <data name="Progress_Percent" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Finish_TitleInstall" xml:space="preserve"><value>Namestitev je končana</value></data>
+  <data name="Finish_TitleUpdate" xml:space="preserve"><value>Posodobitev je končana</value></data>
+  <data name="Finish_LeadInstall" xml:space="preserve"><value>StudyScope {version} je uspešno nameščen.</value></data>
+  <data name="Finish_LeadUpdate" xml:space="preserve"><value>StudyScope {version} je uspešno posodobljen.</value></data>
+  <data name="Finish_InstalledIn" xml:space="preserve"><value>Nameščeno v</value></data>
+  <data name="Finish_Uninstall" xml:space="preserve"><value>Odstranitev</value></data>
+  <data name="Finish_UninstallHintWindows" xml:space="preserve"><value>Prek Nastavitve → Aplikacije → Nameščene aplikacije → StudyScope</value></data>
+  <data name="Finish_UninstallHintLinux" xml:space="preserve"><value>Prek vnosa v meniju (desni klik → „{action}“) ali z ukazom „bash install.sh --uninstall“</value></data>
+  <data name="Finish_Launch" xml:space="preserve"><value>Zaženi StudyScope zdaj</value></data>
+  <data name="Uninstall_HeaderVersion" xml:space="preserve"><value>Nameščena različica {version}</value></data>
+  <data name="Uninstall_NotFoundTitle" xml:space="preserve"><value>Namestitve ni mogoče najti</value></data>
+  <data name="Uninstall_NotFoundText" xml:space="preserve"><value>V tem računalniku ni bilo mogoče najti namestitve aplikacije StudyScope za vaš uporabniški račun.</value></data>
+  <data name="Uninstall_ConfirmTitle" xml:space="preserve"><value>Želite odstraniti StudyScope?</value></data>
+  <data name="Uninstall_ConfirmLead" xml:space="preserve"><value>Programske datoteke in bližnjice aplikacije StudyScope bodo odstranjene.</value></data>
+  <data name="Uninstall_Version" xml:space="preserve"><value>Različica</value></data>
+  <data name="Uninstall_DeleteUserData" xml:space="preserve"><value>Izbriši tudi moje profile in nastavitve</value></data>
+  <data name="Uninstall_KeepHint" xml:space="preserve"><value>Če polje ni potrjeno, se vaši podatki ohranijo in so po ponovni namestitvi spet na voljo.</value></data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve"><value>Odstranjevanje aplikacije StudyScope</value></data>
+  <data name="Uninstall_DoneTitle" xml:space="preserve"><value>StudyScope je odstranjen</value></data>
+  <data name="Uninstall_DoneWithData" xml:space="preserve"><value>Programske datoteke, bližnjice ter vaši profili in nastavitve so izbrisani.</value></data>
+  <data name="Uninstall_DoneKeptData" xml:space="preserve"><value>Programske datoteke in bližnjice so odstranjene. Vaši profili in nastavitve so ohranjeni.</value></data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve"><value>Želite trajno izbrisati profile in nastavitve?</value></data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve"><value>Vsi profili, seznami dokumentov, nastavitve UI in shranjeni ključi API v mapi &lt;code&gt;{folder}&lt;/code&gt; bodo nepreklicno izbrisani.</value></data>
+  <data name="Uninstall_OwnDocumentsKept" xml:space="preserve"><value>Vaši lastni dokumenti (PDF, TXT, CSV) ostanejo nespremenjeni.</value></data>
+  <data name="Platform_NotSupported" xml:space="preserve"><value>Namestitveni program StudyScope podpira Windows in Linux.</value></data>
+  <data name="Native_OpenDownloadPage" xml:space="preserve"><value>{message}
+
+Želite zdaj odpreti stran za prenos v brskalniku?
+{url}</value></data>
+  <data name="Uninstall_KeyringKept" xml:space="preserve"><value>Vnosa „StudyScope – Schutz gespeicherter API-Schlüssel“ v zbirki ključev ni bilo mogoče odstraniti, ker je bila zbirka ključev zaklenjena ali nedosegljiva. Brez izbrisanih nastavitev je neuporaben; izbrišete ga lahko v upravitelju zbirke ključev v svojem sistemu.</value></data>
+</root>

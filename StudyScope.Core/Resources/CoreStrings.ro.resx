@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>Cererea a fost respinsă. Verificați modelul și setările.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>Cheia API a fost respinsă. Verificați cheia în setări.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>Modelul sau adresa nu a fost găsită. Verificați modelul și URL-ul serverului în setări.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>Serviciul IA nu a răspuns la timp. Reîncercați mai târziu.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>Prea multe cereri sau cota este epuizată. Așteptați puțin și reîncercați.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>Serviciul IA este momentan defect sau supraîncărcat. Reîncercați peste câteva minute.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>Serviciul IA nu a răspuns la cerere.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider} raportează o eroare (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>{provider} nu poate fi accesat. Verificați conexiunea la internet sau adresa serverului ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>Introduceți un nume.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>Numele este prea lung (număr maxim de caractere: {max}).</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>Numele conține caractere de control nepermise.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>Numele nu poate conține aceste caractere: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>Numele nu se poate termina cu punct.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>„{name}” este un nume rezervat de sistem și nu poate fi utilizat.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>Instalare ffmpeg: în terminal, rulați „{command}” (Fedora: „sudo dnf install ffmpeg”), apoi utilizați „Căutare/testare ffmpeg” în Setări › Export.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>Instalare ffmpeg: în linia de comandă, rulați „{command}”, apoi reporniți StudyScope sau utilizați „Căutare/testare ffmpeg” în Setări › Export. Alternativ, introduceți acolo calea către ffmpeg.exe.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>ffmpeg este un program gratuit pentru conversia audio și video. StudyScope nu îl include, dar îl utilizează dacă este instalat: pentru exportul MP4 al videoclipurilor și exportul MP3 al episoadelor audio (și ca pistă audio mai mică în exporturile HTML).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>Se verifică sinteza vocală…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>cca {count} min</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>sub 1 min</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>cca {size} MB</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>sub {size} MB</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>sub {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>Sursă</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>Diapozitivul {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>Diapozitivul {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>Contul nu are credit sau un plan de plată activ. Verificați facturarea la furnizor (de ex. adăugați credit sau o metodă de plată).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider} raportează o eroare (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>Interogarea a fost respinsă.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>Cheia API a fost respinsă. Verificați cheia în Setări › Căutare web.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>Adresa nu a fost găsită. Verificați adresa serviciului de căutare.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>Serviciul de căutare nu a răspuns la timp. Reîncercați mai târziu.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>Prea multe cereri într-un timp scurt. Așteptați puțin și reîncercați.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>Cota planului pentru luna aceasta este epuizată. Se resetează în prima zi a lunii; până atunci nu sunt posibile căutări (sau schimbați planul la furnizor).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>Limita de cheltuieli pay-as-you-go stabilită de dvs. a fost atinsă. Măriți limita la furnizor sau așteptați până luna viitoare.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>Serviciul de căutare este momentan defect sau supraîncărcat. Reîncercați peste câteva minute.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>Serviciul de căutare nu a răspuns la cerere.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>{provider} nu poate fi accesat. Verificați conexiunea la internet sau adresa ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider} nu a răspuns în {seconds} secunde. Reîncercați mai târziu.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider} a trimis un răspuns neașteptat.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Nu este configurat niciun serviciu de căutare. Alegeți un serviciu în Setări › Căutare web.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>Cheia salvată pentru {provider} nu poate fi citită aici, deoarece a fost salvată pe alt computer sau sub alt cont de utilizator. Introduceți-o din nou în ☰ › Setări.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>Cheia nouă nu a fost salvată, deoarece inelul de chei a rămas blocat. În Linux, StudyScope salvează cheile doar protejate prin inelul de chei, niciodată mai puțin sigur. Deblocați-l la următoarea salvare; cheia salvată anterior rămâne neschimbată.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>Cheia salvată pentru {provider} este protejată în inelul de chei, iar inelul de chei este blocat. Deblocați-l când vi se solicită și reîncercați.</value></data>
+</root>

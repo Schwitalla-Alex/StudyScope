@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Folder_Empty" xml:space="preserve"><value>Velg en installasjonsmappe.</value></data>
+  <data name="Folder_InvalidChars" xml:space="preserve"><value>Banen inneholder ugyldige tegn.</value></data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve"><value>Angi en fullstendig bane (f.eks. {example}).</value></data>
+  <data name="Folder_Invalid" xml:space="preserve"><value>Banen er ugyldig.</value></data>
+  <data name="Folder_DriveRoot" xml:space="preserve"><value>Velg en undermappe i stedet for en hel stasjon.</value></data>
+  <data name="Folder_HomeDirectory" xml:space="preserve"><value>Velg en undermappe i stedet for brukermappen din.</value></data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve"><value>Installasjonsmappen kan ikke overlappe mappen for profilene og innstillingene dine ({path}).</value></data>
+  <data name="Folder_IsFile" xml:space="preserve"><value>Det finnes allerede en fil i denne banen.</value></data>
+  <data name="Folder_NotEmpty" xml:space="preserve"><value>Mappen er ikke tom. Velg en tom eller ny mappe.</value></data>
+  <data name="Install_NoPayload" xml:space="preserve"><value>Dette installasjonsprogrammet inneholder ingen installasjonspakke (utviklerversjon uten nyttelast).</value></data>
+  <data name="Install_AppRunning" xml:space="preserve"><value>StudyScope kjører fortsatt. Lukk StudyScope og prøv igjen.</value></data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve"><value>Installasjonspakken er ugyldig (ulovlig bane: {path}).</value></data>
+  <data name="Install_Cancelled" xml:space="preserve"><value>Installasjonen ble avbrutt.</value></data>
+  <data name="Install_Failed" xml:space="preserve"><value>Installasjonen mislyktes.</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>Forbereder installasjonen…</value></data>
+  <data name="Progress_Copying" xml:space="preserve"><value>Kopierer {file}</value></data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve"><value>Fjerner utdaterte filer…</value></data>
+  <data name="Progress_SettingPermissions" xml:space="preserve"><value>Angir filtillatelser…</value></data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve"><value>Oppretter snarveier…</value></data>
+  <data name="Progress_Registering" xml:space="preserve"><value>Registrerer installasjonen…</value></data>
+  <data name="Progress_UpdateDone" xml:space="preserve"><value>Oppdateringen er fullført.</value></data>
+  <data name="Progress_InstallDone" xml:space="preserve"><value>Installasjonen er fullført.</value></data>
+  <data name="Error_NoWriteAccess" xml:space="preserve"><value>Ingen skrivetilgang i installasjonsmappen. Velg en annen mappe.</value></data>
+  <data name="Error_FileInUse" xml:space="preserve"><value>En fil er i bruk. Lukk StudyScope og prøv igjen.</value></data>
+  <data name="Error_CopyFailed" xml:space="preserve"><value>Det oppstod en feil under kopieringen: {error}</value></data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve"><value>Det oppstod en feil under kopieringen: {error} Kjør installasjonsprogrammet på nytt.</value></data>
+  <data name="Error_PackageCorrupt" xml:space="preserve"><value>Installasjonspakken er skadet.</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Uventet feil: {error}</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>Fant ingen StudyScope-installasjon i denne mappen.</value></data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve"><value>Fjerner snarveier…</value></data>
+  <data name="Progress_Removing" xml:space="preserve"><value>Fjerner {file}</value></data>
+  <data name="Progress_RemovingCaches" xml:space="preserve"><value>Fjerner hurtigbufrede data…</value></data>
+  <data name="Progress_RemovingUserData" xml:space="preserve"><value>Fjerner profiler og innstillinger…</value></data>
+  <data name="Progress_Removed" xml:space="preserve"><value>StudyScope er fjernet.</value></data>
+  <data name="Shortcut_MenuWindows" xml:space="preserve"><value>Snarvei på Start-menyen</value></data>
+  <data name="Shortcut_MenuLinux" xml:space="preserve"><value>Oppføring i programmenyen (med «{action}»)</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>StudyScope – læringsprogram med KI-støtte</value></data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve"><value>Snarveier kan ikke opprettes på dette systemet (WScript.Shell mangler).</value></data>
+  <data name="Desktop_GenericName" xml:space="preserve"><value>Læringsprogram</value></data>
+  <data name="Desktop_Comment" xml:space="preserve"><value>Lær av ditt eget materiale med KI: chat, studiekort, tankekart, quiz og mer</value></data>
+  <data name="Desktop_Keywords" xml:space="preserve"><value>Læring;Studiekort;PDF;KI;Tankekart;Quiz;Presentasjon;Rapport;Tabell;Lyd;Podkast;Video;</value></data>
+  <data name="Desktop_UninstallAction" xml:space="preserve"><value>Avinstaller StudyScope</value></data>
+  <data name="Prerequisite_WebView2Missing" xml:space="preserve"><value>StudyScope krever Microsoft Edge WebView2 Runtime, som ikke ble funnet på denne PC-en.
+
+Installer kjøretiden fra Microsofts nettsted, og start deretter installasjonsprogrammet på nytt.</value></data>
+  <data name="Prerequisite_WebKitMissing" xml:space="preserve"><value>Fant ikke WebKitGTK 4.1. Installer det, for eksempel på Ubuntu:
+  {command}
+og start deretter installasjonsprogrammet på nytt (helst via install.sh).</value></data>
+</root>

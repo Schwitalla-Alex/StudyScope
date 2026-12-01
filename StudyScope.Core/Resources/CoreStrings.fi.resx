@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>Pyyntö hylättiin. Tarkista malli ja asetukset.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>API-avain hylättiin. Tarkista avain asetuksista.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>Mallia tai osoitetta ei löytynyt. Tarkista malli ja palvelimen osoite asetuksista.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>Tekoälypalvelu ei vastannut ajoissa. Yritä myöhemmin uudelleen.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>Liikaa pyyntöjä tai kiintiö on käytetty loppuun. Odota hetki ja yritä uudelleen.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>Tekoälypalvelussa on häiriö tai se on ylikuormittunut. Yritä uudelleen muutaman minuutin kuluttua.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>Tekoälypalvelu ei vastannut pyyntöön.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider} ilmoittaa virheestä (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>{provider} ei ole tavoitettavissa. Tarkista internetyhteys tai palvelimen osoite ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>Anna nimi.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>Nimessä voi olla enintään {max} merkkiä.</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>Nimessä on kiellettyjä ohjausmerkkejä.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>Nimessä ei saa olla näitä merkkejä: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>Nimi ei voi päättyä pisteeseen.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>”{name}” on järjestelmän varattu nimi, eikä sitä voi käyttää.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>Asenna ffmpeg: suorita päätteessä ”{command}” (Fedora: ”sudo dnf install ffmpeg”) ja valitse sitten ”Etsi/testaa ffmpeg” kohdassa Asetukset › Vienti.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>Asenna ffmpeg: suorita komentokehotteessa ”{command}” ja käynnistä sitten StudyScope uudelleen tai valitse ”Etsi/testaa ffmpeg” kohdassa Asetukset › Vienti. Voit myös kirjoittaa sinne ffmpeg.exe-tiedoston polun.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>ffmpeg on maksuton ohjelma äänen ja videon muuntamiseen. StudyScope ei sisällä sitä, mutta käyttää sitä, jos se on asennettu: videoiden MP4-vientiin ja äänikoosteiden MP3-vientiin (myös pienempänä ääniraitana HTML-vienneissä).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>Tarkistetaan ääneenlukua…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>n. {count} min</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>alle 1 min</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>n. {size} Mt</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>alle {size} Mt</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>alle {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>Lähde</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>Dia {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>Dia {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>Tilillä ei ole saldoa tai aktiivista maksusopimusta. Tarkista laskutusasetukset palveluntarjoajalta (esim. lisää saldoa tai maksutapa).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider} ilmoittaa virheestä (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>Hakupyyntö hylättiin.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>API-avain hylättiin. Tarkista avain kohdassa Asetukset › Verkkohaku.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>Osoitetta ei löytynyt. Tarkista hakupalvelun osoite.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>Hakupalvelu ei vastannut ajoissa. Yritä myöhemmin uudelleen.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>Liikaa pyyntöjä lyhyessä ajassa. Odota hetki ja yritä uudelleen.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>Tilauksen tämän kuun kiintiö on käytetty loppuun. Se nollautuu kuun ensimmäisenä päivänä; siihen asti haut eivät ole mahdollisia (tai vaihda tilausta palveluntarjoajalla).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>Asettamasi pay-as-you-go-kulukatto on saavutettu. Nosta rajaa palveluntarjoajalla tai odota seuraavaan kuukauteen.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>Hakupalvelussa on häiriö tai se on ylikuormittunut. Yritä uudelleen muutaman minuutin kuluttua.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>Hakupalvelu ei vastannut pyyntöön.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>{provider} ei ole tavoitettavissa. Tarkista internetyhteys tai osoite ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider} ei vastannut {seconds} sekunnin kuluessa. Yritä myöhemmin uudelleen.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider} palautti odottamattoman vastauksen.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Hakupalvelua ei ole määritetty. Valitse palvelu kohdassa Asetukset › Verkkohaku.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>Palvelun {provider} tallennettua avainta ei voi lukea tässä, koska se tallennettiin toisella tietokoneella tai toisella käyttäjätilillä. Anna avain uudelleen kohdassa ☰ › Asetukset.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>Uutta avainta ei tallennettu, koska avainnippu pysyi lukittuna. Linuxissa StudyScope tallentaa avaimet vain avainnipun suojaamina, ei koskaan heikommin. Avaa avainnippu, kun tallennat seuraavan kerran; aiemmin tallennettu avain säilyy ennallaan.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>Palvelun {provider} tallennettu avain on suojattu avainnipussa, ja avainnippu on lukittu. Avaa se pyydettäessä ja yritä uudelleen.</value></data>
+</root>

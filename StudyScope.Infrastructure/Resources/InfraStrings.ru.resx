@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>Пользовательская служба ИИ</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>Служба {provider} не ответила вовремя (превышено время ожидания). Проверьте подключение к интернету и повторите попытку.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>Служба {provider} не ответила вовремя (время ожидания {seconds} с). Повторите попытку или выберите меньше документов.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Не настроен действующий поставщик ИИ.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>Служба {provider} вернула непредвиденный ответ. Проверьте модель и URL-адрес сервера в параметрах.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Для Google Gemini не сохранен ключ API. Введите его в параметрах.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (облако, аудиофайл)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Введите ключ API Gemini в разделе ⚙️ Параметры › Озвучивание (бесплатно в Google AI Studio). ИИ чата профиля можно не менять.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>ключ из параметров ИИ профиля (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>отдельный ключ для озвучивания</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>нет ключа</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Готово — ключ из параметров ИИ профиля (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Готово — отдельный ключ для озвучивания.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Нет ключа API для Gemini TTS.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Нет ключа API для Gemini TTS. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>многоязычный</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>Служба {provider} не ответила вовремя (время ожидания {seconds} с). Проверьте подключение к интернету и повторите попытку.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Подключение к Gemini TTS установлено — модель «{model}» доступна ({source}). Проверка была бесплатной.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>Сценарий пуст — читать нечего.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>Служба {provider} вернула аудио в непредвиденном формате. Повторите попытку.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>Служба {provider} вернула аудио в непредвиденном формате ({mime}). Повторите попытку.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>Служба {provider} не ответила вовремя (время ожидания {minutes, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}). Повторите попытку; очень длинные фрагменты сократите.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>Служба {provider} вернула непредвиденный ответ. Повторите попытку.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>Служба {provider} не вернула аудиоданные. Возможно, текст заблокирован фильтром содержимого или модель не синтезирует речь. Повторите попытку, переформулируйте фрагмент или проверьте имя модели в разделе ⚙️ Параметры › Озвучивание.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>Ключ API Gemini отклонен (недействителен или истек). Проверьте ключ в разделе ⚙️ Параметры › Озвучивание или в параметрах ИИ — новый ключ можно бесплатно получить в Google AI Studio.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>У ключа API Gemini нет доступа к синтезу речи (HTTP {status}). Проверьте в Google AI Studio, активен ли ключ и включен ли Gemini API для проекта.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>Модель «{model}» не найдена в Gemini. Проверьте имя модели в разделе ⚙️ Параметры › Озвучивание (по умолчанию: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Квота Gemini TTS исчерпана или запросов слишком много (HTTP 429). На бесплатном уровне действуют поминутные и суточные лимиты: подождите (или до завтра) и повторите попытку либо включите оплату в Google AI Studio.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>Gemini TTS недоступен в вашем регионе для этого ключа (HTTP 400). Проверьте доступность в Google AI Studio.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Gemini отклонил запрос (HTTP 400). Возможно, модель «{model}» не синтезирует речь — проверьте имя модели в разделе ⚙️ Параметры › Озвучивание (по умолчанию: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTS сейчас перегружен или недоступен (HTTP {status}). Повторите попытку через несколько минут.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>Указанный путь «{path}» не работает — используется автоматически найденный ffmpeg.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>Найден ffmpeg {version}: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>В этой сборке ffmpeg отсутствует: {codecs}. Установите полную сборку — {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>ffmpeg не найден по пути «{path}» или не запускается — и на этом компьютере его нигде больше нет.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>ffmpeg не найден на этом компьютере (PATH, папка WinGet).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>ffmpeg не найден на этом компьютере (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>Не удалось запустить ffmpeg: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpeg завершился с ошибкой (код {code}). Частичный файл не сохранен. Проверьте свободное место на диске и права на запись в целевой папке; техническое сообщение см. в подробностях.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>В этой сборке ffmpeg нет кодировщика MP3 (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Эта сборка ffmpeg не умеет записывать MP4 с H.264 и AAC.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>В Linux для экспорта в MP4 нужна библиотека fontconfig: «sudo apt install libfontconfig1», затем перезапустите StudyScope.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Переустановите StudyScope (файл libSkiaSharp отсутствует или поврежден).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>Не удается загрузить графическую библиотеку для изображений слайдов (SkiaSharp): {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharp отключен (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Готово — ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>В видео нет слайдов.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Отрисовка слайдов ({done} из {total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Кодирование видео…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Кодирование видео ({percent} %)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Готово.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Без звука: аудиофайл Gemini устарел (изменены текст диктора или слайды). Слайды сменяются в фиксированном темпе по оценочной длительности речи ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Без звука: аудиофайла Gemini нет (системный голос нельзя записать). Слайды сменяются в фиксированном темпе по оценочной длительности речи ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Отсутствует актуальный аудиофайл для слайда {number}. Создайте аудиофайл заново.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>В видео нет текста диктора — объединять нечего.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Неподдерживаемый формат аудио «{mime}».</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>WAV-файл сжат (формат {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>В данных WAV нет аудиоблока.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Неподдерживаемая разрядность ({bits} бит).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>Части аудио имеют разные форматы ({rate} Гц, каналов: {channels} и {otherRate} Гц, каналов: {otherChannels}).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>Отсутствует ключ API для Tavily. Введите его в разделе «Параметры › Поиск в интернете».</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>Недопустимый адрес экземпляра SearXNG. Разрешены только адреса http и https, например http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>Экземпляр SearXNG отклоняет запросы в формате JSON (HTTP 403). В экземпляре нужно включить формат JSON (search › formats: json в settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>Экземпляр SearXNG не вернул JSON. Проверьте адрес и включен ли формат JSON в экземпляре.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Готово — ключ находится в заблокированной связке ключей и будет разблокирован при создании аудио.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Офлайн-голос (Piper, локально, аудиофайл)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Готово — голос {voice}, офлайн и бесплатно</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Недоступно в этой системе.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Офлайн-голос доступен для Windows и Linux (64-разрядные, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Эта система Linux слишком старая для офлайн-голоса (glibc {found}, требуется {required} или новее).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Он работает в Ubuntu 22.04, Debian 12, Fedora 35 и новее. До тех пор можно использовать системный голос или Gemini TTS.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Программа офлайн-голоса не может работать в этой системе Linux, так как системная библиотека слишком старая ({requirement}). Для офлайн-голоса требуется Ubuntu 22.04, Debian 12, Fedora 35 или новее.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Программе офлайн-голоса не хватает библиотеки ({library}). Если это системная библиотека, установите ее с помощью диспетчера пакетов; иначе удалите программу в разделе ⚙️ Параметры › Озвучивание и загрузите ее заново.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Программе офлайн-голоса запрещен запуск. Возможно, ваша домашняя папка находится на диске, смонтированном с «noexec»? Иначе удалите программу в разделе ⚙️ Параметры › Озвучивание и загрузите ее заново.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Программа офлайн-голоса не подходит для этой системы. Требуется Linux (x64) с glibc, например Ubuntu, Debian или Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Программа офлайн-голоса остановлена системой (сигнал {signal}), например из-за нехватки памяти. Закройте другие программы и повторите попытку.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Программа офлайн-голоса не ответила при пробном запуске и не была настроена. Повторите попытку.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Отсутствует среда выполнения Microsoft Visual C++.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Установите ее в разделе ⚙️ Параметры › Озвучивание с помощью кнопки официального установщика Майкрософт, затем проверьте снова.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Еще не настроено.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Загрузите программу и голос один раз в разделе ⚙️ Параметры › Озвучивание (бесплатно; затем работает без интернета).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Нет офлайн-голоса для языка: {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Офлайн-голоса сейчас доступны для языков: {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>Голос для языка «{language}» еще не загружен.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>Офлайн-голосу не удалось создать аудиофайл (код ошибки {code}). Проверьте в разделе ⚙️ Параметры › Озвучивание, что программа и голос загружены полностью, и при необходимости загрузите их заново.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Не удалось запустить программу офлайн-голоса. Загрузите ее заново в разделе ⚙️ Параметры › Озвучивание.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Программе офлайн-голоса нужна среда выполнения Microsoft Visual C++. Установите ее в разделе ⚙️ Параметры › Озвучивание и повторите попытку.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>Офлайн-голос не завершил работу за {minutes, plural, one {# минуту} few {# минуты} many {# минут} other {# минуты}} и был остановлен. Повторите попытку; очень длинные сценарии разделите на части.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>Офлайн-голос не вернул аудио для фрагмента {number}. Повторите попытку.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>Офлайн-голос работает: {voice}, проба — {seconds} с речи.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Не удалось загрузить файл (HTTP {status}). Проверьте подключение к интернету и повторите попытку позже.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>Сервер загрузки недоступен. Проверьте подключение к интернету и повторите попытку.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Загруженный файл «{file}» не соответствует сохраненной контрольной сумме и был удален. Повторите попытку; если ошибка повторится, сообщите о ней.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Пакет программы офлайн-голоса недействителен и не был распакован.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Программа офлайн-голоса для этой версии StudyScope пока недоступна.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Не удалось сохранить файлы офлайн-голоса: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Этого голоса нет в каталоге StudyScope.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>Доступно обновление программы (около {size} МБ).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>Этой версии StudyScope нужна более новая версия программы. Обновите ее один раз в разделе ⚙️ Параметры › Озвучивание › Офлайн-голос — ваши голоса сохранятся.</value></data>
+</root>

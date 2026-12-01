@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Window_SetupTitle" xml:space="preserve"><value>StudyScope Setup</value></data>
+  <data name="Window_UninstallTitle" xml:space="preserve"><value>Poista StudyScope</value></data>
+  <data name="Header_Version" xml:space="preserve"><value>Versio {version}</value></data>
+  <data name="Header_Sandbox" xml:space="preserve"><value>Hiekkalaatikko</value></data>
+  <data name="Step_Welcome" xml:space="preserve"><value>Tervetuloa</value></data>
+  <data name="Step_Folder" xml:space="preserve"><value>Kansio</value></data>
+  <data name="Step_Options" xml:space="preserve"><value>Asetukset</value></data>
+  <data name="Step_Installation" xml:space="preserve"><value>Asennus</value></data>
+  <data name="Step_Finished" xml:space="preserve"><value>Valmis</value></data>
+  <data name="Step_Label" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>Peruuta</value></data>
+  <data name="Button_Back" xml:space="preserve"><value>Takaisin</value></data>
+  <data name="Button_Next" xml:space="preserve"><value>Seuraava</value></data>
+  <data name="Button_Install" xml:space="preserve"><value>Asenna</value></data>
+  <data name="Button_Update" xml:space="preserve"><value>Päivitä</value></data>
+  <data name="Button_Retry" xml:space="preserve"><value>Yritä uudelleen</value></data>
+  <data name="Button_Finish" xml:space="preserve"><value>Valmis</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>Sulje</value></data>
+  <data name="Button_Uninstall" xml:space="preserve"><value>Poista asennus</value></data>
+  <data name="Button_Browse" xml:space="preserve"><value>Selaa…</value></data>
+  <data name="Button_ConfirmDelete" xml:space="preserve"><value>Poista pysyvästi</value></data>
+  <data name="Hint_ClickToContinue" xml:space="preserve"><value>Jatka valitsemalla ”{button}”.</value></data>
+  <data name="Hint_ClickToStart" xml:space="preserve"><value>Aloita valitsemalla ”{button}”.</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>Tervetuloa</value></data>
+  <data name="Welcome_Lead" xml:space="preserve"><value>Tämä ohjattu toiminto asentaa tietokoneeseesi &lt;strong&gt;StudyScope {version}&lt;/strong&gt; -sovelluksen – oppimisohjelman, jolla voit keskustella asiakirjojesi kanssa ja opiskella muistikorteilla tekoälyn tuella. Aineistostasi StudyScope luo myös miellekarttoja, esityksiä, tietovisoja, tietotaulukoita, raportteja, kuunneltavia äänikoosteita ja äänitettyjä selitysvideoita.</value></data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve"><value>Asennuspakettia ei ole mukana.</value></data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve"><value>Tämä asennusohjelma koottiin ilman StudyScopen ohjelmatiedostoja (kehittäjäversio). Käytä koontiskriptin luomaa asennusohjelmaa.</value></data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve"><value>StudyScope {version} on jo asennettu.</value></data>
+  <data name="Welcome_UpdateText" xml:space="preserve"><value>Asennus päivittää kansiossa &lt;code&gt;{folder}&lt;/code&gt; olevan asennuksen versioon {version}.</value></data>
+  <data name="Welcome_PerUser" xml:space="preserve"><value>Asennus vain omalle käyttäjätilillesi – järjestelmänvalvojan oikeuksia ei tarvita</value></data>
+  <data name="Welcome_KeepsData" xml:space="preserve"><value>Profiilisi ja asetuksesi säilyvät päivityksissä</value></data>
+  <data name="Welcome_Uninstall" xml:space="preserve"><value>Asennuksen voi poistaa milloin tahansa asennusohjelmalla</value></data>
+  <data name="Welcome_Ffmpeg" xml:space="preserve"><value>Valinnainen: maksuttoman ffmpeg-ohjelman avulla StudyScope vie videot MP4-muodossa ja äänen MP3-muodossa (ei asenneta StudyScopen mukana)</value></data>
+  <data name="Folder_Title" xml:space="preserve"><value>Asennuskansio</value></data>
+  <data name="Folder_LeadUpdate" xml:space="preserve"><value>Päivitys kirjoitetaan nykyisen asennuksen kansioon.</value></data>
+  <data name="Folder_LeadNew" xml:space="preserve"><value>Valitse, mihin StudyScope asennetaan.</value></data>
+  <data name="Folder_Label" xml:space="preserve"><value>Kohdekansio</value></data>
+  <data name="Folder_UseDefault" xml:space="preserve"><value>Käytä oletuskansiota ({folder})</value></data>
+  <data name="Folder_DataSeparateTitle" xml:space="preserve"><value>Tietosi pysyvät erillään.</value></data>
+  <data name="Folder_DataSeparateText" xml:space="preserve"><value>Profiilit, asiakirjaluettelot ja tekoälyasetukset ovat kansiossa &lt;code&gt;{folder}&lt;/code&gt;, eikä asennus tai päivitys muuta niitä.</value></data>
+  <data name="Folder_PickerTitle" xml:space="preserve"><value>Valitse asennuskansio</value></data>
+  <data name="Options_Title" xml:space="preserve"><value>Asetukset</value></data>
+  <data name="Options_Lead" xml:space="preserve"><value>Valitse, mitkä pikakuvakkeet luodaan.</value></data>
+  <data name="Options_DesktopShortcut" xml:space="preserve"><value>Työpöydän pikakuvake</value></data>
+  <data name="Options_Summary" xml:space="preserve"><value>Yhteenveto</value></data>
+  <data name="Options_Action" xml:space="preserve"><value>Toiminto</value></data>
+  <data name="Options_ActionUpdate" xml:space="preserve"><value>Päivitys: {from} → {to}</value></data>
+  <data name="Options_ActionNew" xml:space="preserve"><value>Uusi asennus, versio {version}</value></data>
+  <data name="Options_UserData" xml:space="preserve"><value>Käyttäjätiedot</value></data>
+  <data name="Options_UserDataKept" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; (säilytetään)</value></data>
+  <data name="Progress_TitleInstall" xml:space="preserve"><value>Asennetaan StudyScopea</value></data>
+  <data name="Progress_TitleUpdate" xml:space="preserve"><value>Päivitetään StudyScopea</value></data>
+  <data name="Progress_PleaseWait" xml:space="preserve"><value>Odota, kunnes kaikki tiedostot on kopioitu.</value></data>
+  <data name="Progress_ErrorTitle" xml:space="preserve"><value>Asennusta ei voitu viedä loppuun.</value></data>
+  <data name="Progress_Percent" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Finish_TitleInstall" xml:space="preserve"><value>Asennus valmis</value></data>
+  <data name="Finish_TitleUpdate" xml:space="preserve"><value>Päivitys valmis</value></data>
+  <data name="Finish_LeadInstall" xml:space="preserve"><value>StudyScope {version} asennettiin onnistuneesti.</value></data>
+  <data name="Finish_LeadUpdate" xml:space="preserve"><value>StudyScope {version} päivitettiin onnistuneesti.</value></data>
+  <data name="Finish_InstalledIn" xml:space="preserve"><value>Asennuskansio</value></data>
+  <data name="Finish_Uninstall" xml:space="preserve"><value>Asennuksen poisto</value></data>
+  <data name="Finish_UninstallHintWindows" xml:space="preserve"><value>Kohdassa Asetukset → Sovellukset → Asennetut sovellukset → StudyScope</value></data>
+  <data name="Finish_UninstallHintLinux" xml:space="preserve"><value>Valikkokohteesta (napsauta hiiren kakkospainikkeella → ”{action}”) tai komennolla ”bash install.sh --uninstall”</value></data>
+  <data name="Finish_Launch" xml:space="preserve"><value>Käynnistä StudyScope nyt</value></data>
+  <data name="Uninstall_HeaderVersion" xml:space="preserve"><value>Asennettu versio {version}</value></data>
+  <data name="Uninstall_NotFoundTitle" xml:space="preserve"><value>Asennusta ei löytynyt</value></data>
+  <data name="Uninstall_NotFoundText" xml:space="preserve"><value>Tästä tietokoneesta ei löytynyt käyttäjätilillesi tehtyä StudyScope-asennusta.</value></data>
+  <data name="Uninstall_ConfirmTitle" xml:space="preserve"><value>Poistetaanko StudyScope?</value></data>
+  <data name="Uninstall_ConfirmLead" xml:space="preserve"><value>StudyScopen ohjelmatiedostot ja pikakuvakkeet poistetaan.</value></data>
+  <data name="Uninstall_Version" xml:space="preserve"><value>Versio</value></data>
+  <data name="Uninstall_DeleteUserData" xml:space="preserve"><value>Poista myös profiilini ja asetukseni</value></data>
+  <data name="Uninstall_KeepHint" xml:space="preserve"><value>Jos valinta ei ole käytössä, tietosi säilyvät ja ovat käytettävissä uuden asennuksen jälkeen.</value></data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve"><value>Poistetaan StudyScopea</value></data>
+  <data name="Uninstall_DoneTitle" xml:space="preserve"><value>StudyScope on poistettu</value></data>
+  <data name="Uninstall_DoneWithData" xml:space="preserve"><value>Ohjelmatiedostot, pikakuvakkeet sekä profiilisi ja asetuksesi on poistettu.</value></data>
+  <data name="Uninstall_DoneKeptData" xml:space="preserve"><value>Ohjelmatiedostot ja pikakuvakkeet on poistettu. Profiilisi ja asetuksesi on säilytetty.</value></data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve"><value>Poistetaanko profiilit ja asetukset pysyvästi?</value></data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve"><value>Kaikki kansion &lt;code&gt;{folder}&lt;/code&gt; profiilit, asiakirjaluettelot, tekoälyasetukset ja tallennetut API-avaimet poistetaan pysyvästi.</value></data>
+  <data name="Uninstall_OwnDocumentsKept" xml:space="preserve"><value>Omiin asiakirjoihisi (PDF, TXT, CSV) ei kosketa.</value></data>
+  <data name="Platform_NotSupported" xml:space="preserve"><value>StudyScopen asennusohjelma tukee Windowsia ja Linuxia.</value></data>
+  <data name="Native_OpenDownloadPage" xml:space="preserve"><value>{message}
+
+Avataanko lataussivu nyt selaimessa?
+{url}</value></data>
+  <data name="Uninstall_KeyringKept" xml:space="preserve"><value>Avainnipun kohdetta ”StudyScope – Schutz gespeicherter API-Schlüssel” ei voitu poistaa, koska avainnippu oli lukittu tai ei käytettävissä. Ilman poistettuja asetuksia se on hyödytön; voit poistaa sen järjestelmäsi avainnippujen hallinnasta.</value></data>
+</root>

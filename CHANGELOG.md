@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **14 weitere Sprachen der Oberfläche:** Schwedisch, Dänisch, Norwegisch (Bokmål), Finnisch, Tschechisch, Slowakisch, Ungarisch, Rumänisch, Griechisch, Bulgarisch, Kroatisch, Slowenisch, Ukrainisch und Russisch – wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache, auch im Installationsprogramm und in den Exporten. Wie in Welle 1 maschinell übersetzt (KI mit Glossar je Sprache, Sichtprüfung aller Ansichten bei 100 % und 150 %); Korrekturen über **☰ ➔ Hilfe ➔ Übersetzungsfehler melden**.
+
+### Behoben
+- **Englischer Stimmen-Hinweis:** „a Italian voice“ heißt jetzt „an Italian voice“.
+
 ## [1.8.0] – 2026-12-01
 
 StudyScope spricht jetzt acht Sprachen: Zu Deutsch und Englisch kommen Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch und Polnisch hinzu – in der Oberfläche, im Installationsprogramm, in den Exporten und mit eigener Offline-Stimme je Sprache.

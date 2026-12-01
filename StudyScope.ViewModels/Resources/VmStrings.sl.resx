@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Chat" xml:space="preserve"><value>Klepet in vprašanja</value></data>
+  <data name="Tab_Cards" xml:space="preserve"><value>Učne kartice</value></data>
+  <data name="Tab_Mindmap" xml:space="preserve"><value>Miselni vzorec</value></data>
+  <data name="Tab_Presentation" xml:space="preserve"><value>Predstavitev</value></data>
+  <data name="Tab_Quiz" xml:space="preserve"><value>Kviz</value></data>
+  <data name="Tab_Tables" xml:space="preserve"><value>Podatkovna tabela</value></data>
+  <data name="Tab_Audio" xml:space="preserve"><value>Zvok</value></data>
+  <data name="Tab_Video" xml:space="preserve"><value>Video</value></data>
+  <data name="Tab_Reports" xml:space="preserve"><value>Poročila</value></data>
+  <data name="Menu_SettingsAi" xml:space="preserve"><value>Model UI</value></data>
+  <data name="Menu_SettingsSpeech" xml:space="preserve"><value>Branje besedila</value></data>
+  <data name="Menu_SettingsExport" xml:space="preserve"><value>Izvoz</value></data>
+  <data name="Menu_SettingsAppearance" xml:space="preserve"><value>Videz</value></data>
+  <data name="Menu_About" xml:space="preserve"><value>O aplikaciji StudyScope</value></data>
+  <data name="Menu_Support" xml:space="preserve"><value>Podprite StudyScope ❤</value></data>
+  <data name="Menu_OpenFile" xml:space="preserve"><value>Odpri datoteko …</value></data>
+  <data name="Menu_NewProfile" xml:space="preserve"><value>Nov profil …</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>Nastavitve</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Pomoč</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Izhod</value></data>
+  <data name="Layout_ShowSidebarAuto" xml:space="preserve"><value>Pokaži stransko vrstico (Ctrl+B) – v ozkem oknu je samodejno skrita</value></data>
+  <data name="Layout_ShowSidebar" xml:space="preserve"><value>Pokaži stransko vrstico (Ctrl+B)</value></data>
+  <data name="Layout_HideSidebar" xml:space="preserve"><value>Skrij stransko vrstico (Ctrl+B)</value></data>
+  <data name="Layout_Badge_Profile" xml:space="preserve"><value>Profil: {profile}</value></data>
+  <data name="Layout_Badge_NoDocuments" xml:space="preserve"><value>Ni naloženih dokumentov</value></data>
+  <data name="Layout_Badge_NoneActive" xml:space="preserve"><value>{total, plural, one {Edini dokument ni aktiven} two {Noben od # dokumentov ni aktiven} few {Noben od # dokumentov ni aktiven} other {Noben od # dokumentov ni aktiven}}</value></data>
+  <data name="Layout_Badge_Active" xml:space="preserve"><value>Aktivni ({active} od {total}):</value></data>
+  <data name="Layout_Badge_More" xml:space="preserve"><value>… in še {count}</value></data>
+  <data name="Layout_Badge_ClickToShow" xml:space="preserve"><value>Kliknite za prikaz</value></data>
+  <data name="Layout_Badge_WebOn" xml:space="preserve"><value>🌐 Spletno iskanje v klepetu je vklopljeno</value></data>
+  <data name="Docs_LoadingModel" xml:space="preserve"><value>Nalaganje modela …</value></data>
+  <data name="Docs_NoAiConfigured" xml:space="preserve"><value>UI ni nastavljena</value></data>
+  <data name="Docs_ProfileExists" xml:space="preserve"><value>Profil „{name}“ že obstaja. Izberite ga na seznamu zgoraj ali izberite drugo ime.</value></data>
+  <data name="Appearance_System" xml:space="preserve"><value>Kot sistem</value></data>
+  <data name="Appearance_System_Hint" xml:space="preserve"><value>Sledi nastavitvi sistema Windows oziroma Linux, tudi ko se spremeni.</value></data>
+  <data name="Appearance_Light" xml:space="preserve"><value>Svetla</value></data>
+  <data name="Appearance_Light_Hint" xml:space="preserve"><value>Vedno svetel videz.</value></data>
+  <data name="Appearance_Dark" xml:space="preserve"><value>Temna</value></data>
+  <data name="Appearance_Dark_Hint" xml:space="preserve"><value>Vedno temen videz.</value></data>
+  <data name="Appearance_Saved" xml:space="preserve"><value>Videz je shranjen.</value></data>
+  <data name="Export_CheckFailed" xml:space="preserve"><value>⚠️ Preverjanje ni uspelo: {error}</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>✓ Shranjeno. {status}</value></data>
+  <data name="Export_SavedNotFound" xml:space="preserve"><value>Shranjeno – vendar programa ffmpeg ni mogoče najti.</value></data>
+  <data name="Common_SaveFailed" xml:space="preserve"><value>⚠️ Shranjevanje ni uspelo: {error}</value></data>
+  <data name="Speech_VoiceFemale" xml:space="preserve"><value>{voice} (ženski)</value></data>
+  <data name="Speech_VoiceMale" xml:space="preserve"><value>{voice} (moški)</value></data>
+  <data name="Speech_KeyFromChat" xml:space="preserve"><value>Uporabljen je ključ Gemini iz nastavitev UI tega profila. Ločen ključ ni potreben.</value></data>
+  <data name="Speech_NoKey" xml:space="preserve"><value>Ključa še ni – Gemini TTS je na zavihku Zvok onemogočen. Brezplačen ključ lahko dobite v Google AI Studio.</value></data>
+  <data name="Speech_OwnKey" xml:space="preserve"><value>Uporabljen je ta ločeni ključ (šifrirano shranjen v profilu). UI za klepet ostane nespremenjena.</value></data>
+  <data name="Speech_Saved" xml:space="preserve"><value>✓ Branje besedila je shranjeno za profil „{profile}“.</value></data>
+  <data name="Speech_TestFailed" xml:space="preserve"><value>⚠️ Preizkus povezave ni uspel: {error}</value></data>
+  <data name="Provider_FakeAi" xml:space="preserve"><value>Simulirana UI (preizkusni način)</value></data>
+  <data name="Provider_Ollama" xml:space="preserve"><value>Ollama (lokalno)</value></data>
+  <data name="Provider_LmStudio" xml:space="preserve"><value>LM Studio (lokalno)</value></data>
+  <data name="Provider_OpenAi" xml:space="preserve"><value>OpenAI (GPT-4)</value></data>
+  <data name="Provider_Gemini" xml:space="preserve"><value>Google Gemini</value></data>
+  <data name="Provider_Mistral" xml:space="preserve"><value>Mistral AI</value></data>
+  <data name="Provider_Custom" xml:space="preserve"><value>Po meri</value></data>
+  <data name="Provider_Unknown" xml:space="preserve"><value>Neznano</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Preverjanje povezave …</value></data>
+  <data name="Settings_ConnectFailed" xml:space="preserve"><value>Napaka: povezava ni uspela. Preverite nastavitve.</value></data>
+  <data name="Settings_ConnectedSaved" xml:space="preserve"><value>Povezano in shranjeno.</value></data>
+  <data name="Settings_ConnectFailedDetail" xml:space="preserve"><value>Povezava ni uspela: {error}</value></data>
+  <data name="Settings_ModelsFound" xml:space="preserve"><value>{count, plural, one {✓ Povezano. Najden je # model.} two {✓ Povezano. Najdena sta # modela.} few {✓ Povezano. Najdeni so # modeli.} other {✓ Povezano. Najdenih je # modelov.}}</value></data>
+  <data name="Settings_NoModels" xml:space="preserve"><value>⚠️ Ni najdenih modelov. Preverite ključ API oziroma URL strežnika.</value></data>
+  <data name="Common_WarningDetail" xml:space="preserve"><value>⚠️ {message}</value></data>
+  <data name="Common_ErrorDetail" xml:space="preserve"><value>Napaka: {message}</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>Od jezikovnega modela ni bilo odgovora.</value></data>
+  <data name="Chat_Cancelled" xml:space="preserve"><value>Uporabnik je preklical zahtevo.</value></data>
+  <data name="Chat_RequestFailed" xml:space="preserve"><value>Zahteva ni uspela: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Opomba: zgodovine pogovora, ki bi jo bilo mogoče izvoziti, še ni.</value></data>
+  <data name="Chat_LogFilePrefix" xml:space="preserve"><value>DnevnikKlepeta</value></data>
+  <data name="Chat_LogSaved" xml:space="preserve"><value>Dnevnik je shranjen v:
+{path}</value></data>
+  <data name="Chat_SaveFailed" xml:space="preserve"><value>Shranjevanje ni uspelo: {error}</value></data>
+  <data name="Chat_Log_Title" xml:space="preserve"><value>DNEVNIK KLEPETA STUDYSCOPE</value></data>
+  <data name="Chat_Log_Created" xml:space="preserve"><value>Ustvarjeno: {date}</value></data>
+  <data name="Chat_Log_Messages" xml:space="preserve"><value>Sporočila: {count}</value></data>
+  <data name="Chat_Log_User" xml:space="preserve"><value>UPORABNIK</value></data>
+  <data name="Chat_Log_Assistant" xml:space="preserve"><value>POMOČNIK (UI)</value></data>
+  <data name="Chat_Log_System" xml:space="preserve"><value>SISTEM</value></data>
+  <data name="Chat_Log_Liked" xml:space="preserve"><value>👍 Koristno / dobro</value></data>
+  <data name="Chat_Log_Disliked" xml:space="preserve"><value>👎 Ni koristno / potrebno izboljšave</value></data>
+  <data name="Chat_Log_Unrated" xml:space="preserve"><value>— Brez ocene</value></data>
+  <data name="Chat_Log_Rating" xml:space="preserve"><value>[Ocena: {rating}]</value></data>
+  <data name="Chat_Log_Sources" xml:space="preserve"><value>Viri:</value></data>
+  <data name="Chat_Web_SkippedMindmap" xml:space="preserve"><value>Brez spletnega iskanja, ker vprašanje izvira iz miselnega vzorca. Za iskanje v spletu vprašanje vnesite sami.</value></data>
+  <data name="Chat_Web_NoResults" xml:space="preserve"><value>Ni spletnih zadetkov – odgovor temelji samo na gradivih.</value></data>
+  <data name="Chat_Web_Unavailable" xml:space="preserve"><value>Spletno iskanje ni na voljo: {error} Odgovor temelji samo na gradivih.</value></data>
+  <data name="Speech_PrivacyHint" xml:space="preserve"><value>Zasebnost: pri Gemini TTS se besedilo scenarija pošlje Googlu. Na brezplačni ravni lahko Google vnose uporabi za izboljšanje svojih storitev.</value></data>
+  <data name="Common_Regenerate" xml:space="preserve"><value>Ustvari znova</value></data>
+  <data name="GenStatus_TipFewerDocuments" xml:space="preserve"><value>Izberite manj dokumentov hkrati, da bo odgovor krajši.</value></data>
+  <data name="GenStatus_TipOtherModel" xml:space="preserve"><value>V nastavitvah izberite večji ali drug model. Majhni lokalni modeli dolge odgovore pogosto prekinejo.</value></data>
+  <data name="GenStatus_TipCheckSettings" xml:space="preserve"><value>V nastavitvah preverite povezavo, model in po potrebi ključ API („Shrani in poveži“).</value></data>
+  <data name="GenStatus_TipRetry" xml:space="preserve"><value>Znova kliknite „{button}“ – UI vsakič odgovori nekoliko drugače.</value></data>
+  <data name="GenStatus_NoContent" xml:space="preserve"><value>⚠️ Iz izbranih dokumentov ni bilo mogoče prebrati besedila.</value></data>
+  <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>Preverite, ali datoteke še obstajajo in vsebujejo besedilo (skenirani PDF-ji brez prepoznavanja besedila vsebujejo samo slike).</value></data>
+  <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ UI ni vrnila odgovora.</value></data>
+  <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>Pri lokalnih modelih: ali se Ollama oziroma LM Studio izvaja in je model naložen?</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ Storitev UI je sporočila napako, zato ni bilo mogoče ustvariti {subject, select, mindmap {miselnega vzorca} presentation {predstavitve} topicList {seznama tem} quiz {kviza} audioScript {zvočnega scenarija} dataTable {podatkovne tabele} newRows {novih vrstic} report {poročila} videoScript {video scenarija} other {rezultata}}.</value></data>
+  <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>Sporočilo storitve: „{message}“</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ UI je odgovorila z navadnim besedilom namesto {subject, select, mindmap {miselnega vzorca} presentation {predstavitve} topicList {seznama tem} quiz {kviza} audioScript {zvočnega scenarija} dataTable {podatkovne tabele} newRows {novih vrstic} report {poročila} videoScript {video scenarija} other {pričakovanega rezultata}}.</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ UI v dokumentih ni našla tem za {subject, select, mindmap {miselni vzorec} presentation {predstavitev} topicList {seznam tem} quiz {kviz} audioScript {zvočni scenarij} dataTable {podatkovno tabelo} newRows {nove vrstice} report {poročilo} videoScript {video scenarij} other {rezultat}}.</value></data>
+  <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>Uporabite dokumente z več tekočega besedila.</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ Odgovor UI je bil nepopoln ali napačen, zato ni bilo mogoče ustvariti {subject, select, mindmap {miselnega vzorca} presentation {predstavitve} topicList {seznama tem} quiz {kviza} audioScript {zvočnega scenarija} dataTable {podatkovne tabele} newRows {novih vrstic} report {poročila} videoScript {video scenarija} other {rezultata}}.</value></data>
+  <data name="Mindmap_Create" xml:space="preserve"><value>Ustvari miselni vzorec</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ Miselni vzorec je ustvarjen: {count, plural, one {# tema} two {# temi} few {# teme} other {# tem}}. Za podrobnosti kliknite temo.</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ Miselni vzorec je ustvarjen: {count, plural, one {# tema} two {# temi} few {# teme} other {# tem}}. Odgovor UI je bil sicer nepopoln ali napačen, zato morda manjkajo nekatere teme.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>Za popoln miselni vzorec kliknite „{button}“ – UI vsakič odgovori nekoliko drugače.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>Samo pri zelo obsežnih gradivih: izberite manj dokumentov, da bo odgovor krajši.</value></data>
+  <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ Za ustvarjanje miselnega vzorca na levi izberite vsaj en dokument.</value></data>
+  <data name="Mindmap_Cancelled" xml:space="preserve"><value>Ustvarjanje miselnega vzorca je preklicano.</value></data>
+  <data name="Mindmap_Error" xml:space="preserve"><value>⚠️ Miselnega vzorca ni bilo mogoče ustvariti: {error}</value></data>
+  <data name="Mindmap_Deleted" xml:space="preserve"><value>✓ Miselni vzorec tega profila je izbrisan.</value></data>
+  <data name="Mindmap_SourceInfo" xml:space="preserve"><value>Ustvarjeno {date}</value></data>
+  <data name="Mindmap_SourceInfoWithSources" xml:space="preserve"><value>Ustvarjeno {date} iz: {sources}</value></data>
+  <data name="Mindmap_Zoom" xml:space="preserve"><value>{percent} %</value></data>
+  <data name="Mindmap_QuestionOverview" xml:space="preserve"><value>Na podlagi mojih gradiv mi daj pregled teme „{topic}“.</value></data>
+  <data name="Mindmap_QuestionInContext" xml:space="preserve"><value>Na podlagi mojih gradiv mi razloži „{topic}“ v povezavi s temo „{parent}“.</value></data>
+  <data name="Presentation_GenerateAi" xml:space="preserve"><value>Ustvari z UI</value></data>
+  <data name="Presentation_Present" xml:space="preserve"><value>▶ Predstavi</value></data>
+  <data name="Presentation_DefaultFileName" xml:space="preserve"><value>Predstavitev</value></data>
+  <data name="Presentation_SourceInfo" xml:space="preserve"><value>{count, plural, one {# prosojnica} two {# prosojnici} few {# prosojnice} other {# prosojnic}}, ustvarjeno {date} {origin, select, mindmap {iz miselnega vzorca} other {z UI}}</value></data>
+  <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, one {# prosojnica} two {# prosojnici} few {# prosojnice} other {# prosojnic}}, ustvarjeno {date} {origin, select, mindmap {iz miselnega vzorca} other {z UI}} – viri: {sources}</value></data>
+  <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ Za ustvarjanje predstavitve na levi izberite vsaj en dokument.</value></data>
+  <data name="Presentation_Cancelled" xml:space="preserve"><value>Ustvarjanje predstavitve je preklicano.</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ Predstavitev je ustvarjena: {count, plural, one {# prosojnica} two {# prosojnici} few {# prosojnice} other {# prosojnic}}. Z gumbom „{button}“ zaženete način predstavitve.</value></data>
+  <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ Predstavitev je ustvarjena: {count, plural, one {# prosojnica} two {# prosojnici} few {# prosojnice} other {# prosojnic}}. Odgovor UI je bil sicer nepopoln ali napačen, zato morda manjkajo nekatere prosojnice.</value></data>
+  <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>Za popolno predstavitev jo ustvarite znova ali izberite manj prosojnic oziroma dokumentov.</value></data>
+  <data name="Presentation_Error" xml:space="preserve"><value>⚠️ Predstavitve ni bilo mogoče ustvariti: {error}</value></data>
+  <data name="Presentation_NoMindmap" xml:space="preserve"><value>⚠️ Za ta profil še ni miselnega vzorca.</value></data>
+  <data name="Presentation_NoMindmap_TipCreate" xml:space="preserve"><value>Najprej ustvarite miselni vzorec na zavihku „🧠 {tab}“.</value></data>
+  <data name="Presentation_NoMindmap_TipAi" xml:space="preserve"><value>Ali pa z gumbom „✨ {button}“ ustvarite predstavitev neposredno iz dokumentov.</value></data>
+  <data name="Presentation_FromMindmapDone" xml:space="preserve"><value>✓ Predstavitev je ustvarjena iz miselnega vzorca: {count, plural, one {# prosojnica} two {# prosojnici} few {# prosojnice} other {# prosojnic}}.</value></data>
+  <data name="Presentation_Deleted" xml:space="preserve"><value>✓ Predstavitev tega profila je izbrisana.</value></data>
+  <data name="Presentation_PptxExported" xml:space="preserve"><value>✓ Izvoženo v PowerPoint: {file}</value></data>
+  <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ Izvoz v PowerPoint ni uspel: {error}</value></data>
+  <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>Je datoteka še odprta v PowerPointu? Zaprite jo in jo znova izvozite.</value></data>
+  <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ Nova tema</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ Predlagaj teme</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>▶ Začni kviz</value></data>
+  <data name="Quiz_FormNameMissing" xml:space="preserve"><value>Vnesite ime teme.</value></data>
+  <data name="Quiz_FormNameExists" xml:space="preserve"><value>Tema „{name}“ že obstaja.</value></data>
+  <data name="Quiz_FormNoDocuments" xml:space="preserve"><value>Izberite vsaj en dokument, iz katerega naj bodo vprašanja.</value></data>
+  <data name="Quiz_TopicSaved" xml:space="preserve"><value>✓ Tema „{name}“ je shranjena.</value></data>
+  <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ Tema „{name}“ je ustvarjena. Vprašanja bodo ustvarjena ob prvem kvizu.</value></data>
+  <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ Tema „{name}“ je izbrisana.</value></data>
+  <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ Vprašanja za temo „{name}“ so zavržena. Ob naslednjem kvizu bodo ustvarjena nova.</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ Na levi izberite vsaj en dokument, da lahko UI predlaga teme.</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 UI bere dokumente in išče teme …</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>Iskanje tem je preklicano.</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>UI je našla samo teme, ki že obstajajo.</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ Iskanje tem ni uspelo: {error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ {count, plural, one {# tema je dodana in izbrana} two {# temi sta dodani in izbrani} few {# teme so dodane in izbrane} other {# tem je dodanih in izbranih}} za naslednji kviz.</value></data>
+  <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ Izberite vsaj eno temo za kviz.</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>Z gumbom „{newTopic}“ ustvarite temo ali pa naj jih UI ustvari z gumbom „{suggest}“.</value></data>
+  <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ Izberite vsaj eno vrsto vprašanj.</value></data>
+  <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ UI ustvarja vprašanja o temi „{topic}“ … ({done} od {total} novih vprašanj)</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ Za izbrane teme in vrste vprašanj ni vprašanj.</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>Izberite več vrst vprašanj ali tem.</value></data>
+  <data name="Quiz_Partial" xml:space="preserve"><value>Ustvariti je bilo mogoče samo {count} od {requested} vprašanj – kviz se začne s temi.</value></data>
+  <data name="Quiz_Partial_Tip" xml:space="preserve"><value>Za več vprašanj: temi dodajte več dokumentov ali izberite večji model.</value></data>
+  <data name="Quiz_RunningNote" xml:space="preserve"><value>Kviz poteka. Opomba:</value></data>
+  <data name="Quiz_RepairedNote" xml:space="preserve"><value>Eden od odgovorov UI je bil nepopoln ali napačen; ohranjena so samo popolna vprašanja.</value></data>
+  <data name="Quiz_GenerateCancelled" xml:space="preserve"><value>Ustvarjanje vprašanj je preklicano. Že ustvarjena vprašanja ostanejo v naboru vprašanj.</value></data>
+  <data name="Quiz_StartError" xml:space="preserve"><value>⚠️ Kviza ni bilo mogoče začeti: {error}</value></data>
+  <data name="Quiz_MissingDocuments" xml:space="preserve"><value>Ni najdeno (premaknjeno ali izbrisano?): {files}. Dokumente teme prilagodite z ✏️.</value></data>
+  <data name="Quiz_NoWrongQuestions" xml:space="preserve"><value>Ni napačno odgovorjenih vprašanj za ponovitev.</value></data>
+  <data name="Quiz_HistoryCleared" xml:space="preserve"><value>✓ Zgodovina je izbrisana.</value></data>
+  <data name="Quiz_Verdict_Excellent" xml:space="preserve"><value>Odlično! 🎉</value></data>
+  <data name="Quiz_Verdict_VeryGood" xml:space="preserve"><value>Zelo dobro! 👍</value></data>
+  <data name="Quiz_Verdict_Good" xml:space="preserve"><value>Dobro – z malo ponavljanja bo kmalu utrjeno. 💪</value></data>
+  <data name="Quiz_Verdict_KeepGoing" xml:space="preserve"><value>Lahko še bolje – ponovite napačna vprašanja. 📚</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>Pojmi in definicije</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>Primerjava</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>Časovnica</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>Osebe in prispevki</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>Formule in ključni podatki</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>Navodila po meri</value></data>
+  <data name="DtTemplate_Terms_Desc" xml:space="preserve"><value>Strokovni izrazi s kratko definicijo in primerom.</value></data>
+  <data name="DtTemplate_Comparison_Desc" xml:space="preserve"><value>Teorije, postopki ali modeli, primerjani po značilnostih.</value></data>
+  <data name="DtTemplate_Timeline_Desc" xml:space="preserve"><value>Dogodki z datumom in pomenom v časovnem zaporedju.</value></data>
+  <data name="DtTemplate_People_Desc" xml:space="preserve"><value>Osebe z njihovimi prispevki, deli in obdobjem.</value></data>
+  <data name="DtTemplate_Formulas_Desc" xml:space="preserve"><value>Formule, ključni podatki in količine s pomenom in enoto.</value></data>
+  <data name="DtTemplate_Custom_Desc" xml:space="preserve"><value>Sami opišete, kaj naj tabela vsebuje – po želji s stolpci.</value></data>
+  <data name="DtTemplate_Terms_Columns" xml:space="preserve"><value>Pojem, definicija, primer</value></data>
+  <data name="DtTemplate_Comparison_Columns" xml:space="preserve"><value>Predmet, osrednja ideja, značilnosti, prednosti, slabosti</value></data>
+  <data name="DtTemplate_Timeline_Columns" xml:space="preserve"><value>Datum, dogodek, pomen</value></data>
+  <data name="DtTemplate_People_Columns" xml:space="preserve"><value>Oseba, življenjski podatki, prispevek, delo / znan po</value></data>
+  <data name="DtTemplate_Formulas_Columns" xml:space="preserve"><value>Oznaka, formula / vrednost, pomen, enota</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>Učni pregled</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>Povzetek / kratek pregled</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>Glosar</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>Pogosta vprašanja</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>Navodila po meri</value></data>
+  <data name="ReportTemplate_StudyGuide_Desc" xml:space="preserve"><value>Povzame ključne koncepte s pojmi, poudarki za zapomniti in vprašanji za ponavljanje – idealno za učenje.</value></data>
+  <data name="ReportTemplate_Briefing_Desc" xml:space="preserve"><value>Ključne trditve na kratko za hiter pregled, s sklepom.</value></data>
+  <data name="ReportTemplate_Glossary_Desc" xml:space="preserve"><value>Pomembni strokovni izrazi z razumljivo razlago, razvrščeni po temah.</value></data>
+  <data name="ReportTemplate_Faq_Desc" xml:space="preserve"><value>Pogosta vprašanja o snovi s podrobnimi odgovori.</value></data>
+  <data name="ReportTemplate_Custom_Desc" xml:space="preserve"><value>Sami opišete, kaj naj poročilo vsebuje.</value></data>
+  <data name="DataTable_Generate" xml:space="preserve"><value>✨ Ustvari tabelo</value></data>
+  <data name="DataTable_AddMoreRows" xml:space="preserve"><value>✨ Dodaj vrstice</value></data>
+  <data name="DataTable_RowLimitHint" xml:space="preserve"><value>Tabela je dosegla največje število vrstic ({max}). Izbrišite vrstice ali ustvarite novo tabelo (npr. omejeno na temo).</value></data>
+  <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ Na levi izberite vsaj en dokument – iz njega nastane tabela.</value></data>
+  <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ Pri predlogi „{custom}“ opišite, kaj naj tabela vsebuje, ali vnesite želene stolpce.</value></data>
+  <data name="DataTable_Cancelled" xml:space="preserve"><value>Ustvarjanje tabele je preklicano.</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>Vnesite, kaj naj se išče v spletu – ali pa počistite potrditveno polje „Išči tudi v spletu“.</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>Iskalna storitev se je spremenila. Znova potrdite polje „Išči tudi v spletu“ in potrdite obvestilo.</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>Spletno iskanje ni na voljo: {error} Uporabljena so bila samo vaša gradiva.</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>Spletno iskanje ni našlo zadetkov. Uporabljena so bila samo vaša gradiva.</value></data>
+  <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, =0 {Nobena vrstica ne temelji na spletu.} one {# vrstica temelji na spletu.} two {# vrstici temeljita na spletu.} few {# vrstice temeljijo na spletu.} other {# vrstic temelji na spletu.}}</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>Storitvi {provider} se pošlje samo to iskalno besedilo – brez izvlečkov, imen datotek ali naslovov.</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>Storitvi Tavily se pošlje samo to iskalno besedilo – brez izvlečkov, imen datotek ali naslovov. Stane 1 kredit na poročilo.</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, =0 {UI ni uporabila podatkov iz spleta.} one {Citiran je # spletni vir.} two {Citirana sta # spletna vira.} few {Citirani so # spletni viri.} other {Citiranih je # spletnih virov.}}</value></data>
+  <data name="DataTable_WebHintTavily" xml:space="preserve"><value>Storitvi Tavily se pošlje samo to iskalno besedilo – brez izvlečkov, imen datotek ali naslovov. Stane 1 kredit na ustvarjanje oziroma dodajanje.</value></data>
+  <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ Tabela je ustvarjena: {count, plural, one {# vrstica} two {# vrstici} few {# vrstice} other {# vrstic}}. Odgovor UI je bil sicer nepopoln, zato morda manjkajo nekatere vrstice.</value></data>
+  <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>Z gumbom „{button}“ lahko tabelo dopolnite.</value></data>
+  <data name="DataTable_TipTopicShorter" xml:space="preserve"><value>Pri zelo obsežnih gradivih: vnesite temo, da bo odgovor krajši.</value></data>
+  <data name="DataTable_Created" xml:space="preserve"><value>✓ Tabela „{title}“ je ustvarjena: {rows, plural, one {# vrstica} two {# vrstici} few {# vrstice} other {# vrstic}}, {columns, plural, one {# stolpec} two {# stolpca} few {# stolpci} other {# stolpcev}}.</value></data>
+  <data name="DataTable_GenerateFailed" xml:space="preserve"><value>⚠️ Tabele ni bilo mogoče ustvariti: {error}</value></data>
+  <data name="DataTable_SourcesMissing" xml:space="preserve"><value>⚠️ Izvorni dokumenti tabele ne obstajajo več. Na levi izberite dokumente.</value></data>
+  <data name="DataTable_AppendCancelled" xml:space="preserve"><value>Dodajanje vrstic je preklicano.</value></data>
+  <data name="DataTable_OnlyDuplicates" xml:space="preserve"><value>UI je vrnila samo vrstice, ki so že v tabeli ({count}). Tabela ostane nespremenjena.</value></data>
+  <data name="DataTable_NoNewRows" xml:space="preserve"><value>UI ni našla novih vrstic. Tabela ostane nespremenjena.</value></data>
+  <data name="DataTable_TipRetryOtherExcerpt" xml:space="preserve"><value>Poskusite znova – vsak poskus prebere drug izsek dokumentov.</value></data>
+  <data name="DataTable_TipMoreDocuments" xml:space="preserve"><value>Izberite več dokumentov ali ustvarite novo tabelo z drugo temo.</value></data>
+  <data name="DataTable_RowsAdded" xml:space="preserve"><value>✓ {count, plural, one {Dodana je # nova vrstica} two {Dodani sta # novi vrstici} few {Dodane so # nove vrstice} other {Dodanih je # novih vrstic}}.</value></data>
+  <data name="DataTable_RowsAddedWithDuplicates" xml:space="preserve"><value>✓ {count, plural, one {Dodana je # nova vrstica} two {Dodani sta # novi vrstici} few {Dodane so # nove vrstice} other {Dodanih je # novih vrstic}} ({duplicates, plural, one {izpuščen je # dvojnik} two {izpuščena sta # dvojnika} few {izpuščeni so # dvojniki} other {izpuščenih je # dvojnikov}}).</value></data>
+  <data name="DataTable_AppendFailed" xml:space="preserve"><value>⚠️ Vrstic ni bilo mogoče dodati v tabelo: {error}</value></data>
+  <data name="DataTable_Deleted" xml:space="preserve"><value>✓ Tabela „{title}“ je izbrisana.</value></data>
+  <data name="DataTable_ColumnNameEmpty" xml:space="preserve"><value>Vnesite ime stolpca.</value></data>
+  <data name="DataTable_ColumnNameTooLong" xml:space="preserve"><value>Ime stolpca je predolgo (največ {max} znakov).</value></data>
+  <data name="DataTable_ColumnNameReserved" xml:space="preserve"><value>„{name}“ je rezervirano za stolpec z viri.</value></data>
+  <data name="DataTable_ColumnNameExists" xml:space="preserve"><value>Stolpec „{name}“ že obstaja.</value></data>
+  <data name="DataTable_MaxColumns" xml:space="preserve"><value>⚠️ Tabela ima lahko največ {max} stolpcev.</value></data>
+  <data name="DataTable_LastColumn" xml:space="preserve"><value>⚠️ Zadnjega stolpca ni mogoče izbrisati.</value></data>
+  <data name="DataTable_FormatCsv" xml:space="preserve"><value>CSV za Excel (*.csv)</value></data>
+  <data name="DataTable_FormatExcel" xml:space="preserve"><value>Delovni zvezek Excel (*.xlsx)</value></data>
+  <data name="DataTable_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="DataTable_Exported" xml:space="preserve"><value>✓ Izvoženo kot {format}: {file} – {rows, plural, one {# vrstica} two {# vrstici} few {# vrstice} other {# vrstic}}</value></data>
+  <data name="DataTable_ExportedFiltered" xml:space="preserve"><value>✓ Izvoženo kot {format}: {file} – {rows} od {total, plural, one {# vrstice} two {# vrstic} few {# vrstic} other {# vrstic}} (filtrirano)</value></data>
+  <data name="DataTable_ExportFailed" xml:space="preserve"><value>⚠️ Izvoz ni uspel: {error}</value></data>
+  <data name="DataTable_TipFileOpenExcel" xml:space="preserve"><value>Je datoteka še odprta v drugem programu (npr. Excelu)? Zaprite jo in jo znova izvozite.</value></data>
+  <data name="Report_Generate" xml:space="preserve"><value>✨ Ustvari poročilo</value></data>
+  <data name="Report_SelectDocument" xml:space="preserve"><value>⚠️ Na levi izberite vsaj en dokument – iz njega nastane poročilo.</value></data>
+  <data name="Report_CustomMissing" xml:space="preserve"><value>⚠️ Pri predlogi „{custom}“ opišite, kaj naj poročilo vsebuje.</value></data>
+  <data name="Report_Cancelled" xml:space="preserve"><value>Ustvarjanje poročila je preklicano.</value></data>
+  <data name="Report_CreatedRepaired" xml:space="preserve"><value>✓ Poročilo je ustvarjeno. Odgovor UI je bil sicer nepopoln ali napačen, zato morda manjkajo nekateri razdelki.</value></data>
+  <data name="Report_TipRegenerate" xml:space="preserve"><value>Ustvarite znova – UI vsakič odgovori nekoliko drugače.</value></data>
+  <data name="Report_TipFewerDocuments" xml:space="preserve"><value>Samo pri zelo obsežnih gradivih: izberite manj dokumentov, da bo odgovor krajši.</value></data>
+  <data name="Report_Created" xml:space="preserve"><value>✓ Poročilo „{title}“ je ustvarjeno: {sections, plural, one {# razdelek} two {# razdelka} few {# razdelki} other {# razdelkov}}.</value></data>
+  <data name="Report_GenerateFailed" xml:space="preserve"><value>⚠️ Poročila ni bilo mogoče ustvariti: {error}</value></data>
+  <data name="Report_Deleted" xml:space="preserve"><value>✓ Poročilo „{title}“ je izbrisano.</value></data>
+  <data name="Report_VideoCount" xml:space="preserve"><value>{count, plural, one {# video} two {# videa} few {# videi} other {# videov}}</value></data>
+  <data name="Report_AudioNone" xml:space="preserve"><value>brez zvoka (stalni ritem)</value></data>
+  <data name="Report_AudioAll" xml:space="preserve"><value>z zvokom ({format})</value></data>
+  <data name="Report_AudioMixed" xml:space="preserve"><value>z zvokom: {withAudio} ({format}), brez zvoka: {silent} (stalni ritem)</value></data>
+  <data name="Report_PlayersEstimate" xml:space="preserve"><value>Datoteka HTML {size} · {videos} {audio}</value></data>
+  <data name="Report_FormatWord" xml:space="preserve"><value>Dokument Word (*.docx)</value></data>
+  <data name="Report_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Report_FormatText" xml:space="preserve"><value>Besedilna datoteka (*.txt)</value></data>
+  <data name="Report_FormatHtml" xml:space="preserve"><value>Interaktivna spletna stran (*.html)</value></data>
+  <data name="Report_Exported" xml:space="preserve"><value>✓ Izvoženo kot {format}: {file}</value></data>
+  <data name="Report_ExportFailed" xml:space="preserve"><value>⚠️ Izvoz ni uspel: {error}</value></data>
+  <data name="Report_TipFileOpen" xml:space="preserve"><value>Je datoteka še odprta v drugem programu? Zaprite jo in jo znova izvozite.</value></data>
+  <data name="Media_GeminiEstimate" xml:space="preserve"><value>{minutes} zvoka · pribl. {size} MB (WAV) · ocenjeno {usd} USD pri plačljivi uporabi. Na brezplačni ravni Google AI Studio ni stroškov (dnevne omejitve).</value></data>
+  <data name="Media_SettingSaveFailed" xml:space="preserve"><value>⚠️ Nastavitve branja besedila ni bilo mogoče shraniti: {error}</value></data>
+  <data name="Media_Busy" xml:space="preserve"><value>Počakajte, da se trenutno ustvarjanje konča.</value></data>
+  <data name="Media_BusyOperation" xml:space="preserve"><value>Počakajte, da se trenutni postopek konča.</value></data>
+  <data name="Media_SpeechUnavailable" xml:space="preserve"><value>Izbrano branje besedila ni na voljo.</value></data>
+  <data name="Media_PlayerUnavailable" xml:space="preserve"><value>Predvajalnik zvoka v tem okolju ni na voljo.</value></data>
+  <data name="Media_PlayerLoading" xml:space="preserve"><value>Predvajalnik zvoka se še nalaga …</value></data>
+  <data name="Media_FilePlaybackFailed" xml:space="preserve"><value>⚠️ Zvočne datoteke ni bilo mogoče predvajati: {error}</value></data>
+  <data name="Media_FfmpegSearching" xml:space="preserve"><value>Iskanje programa ffmpeg …</value></data>
+  <data name="Media_Mp3Unavailable" xml:space="preserve"><value>Izvoz MP3 v tem okolju ni na voljo.</value></data>
+  <data name="Media_FfmpegCheckFailed" xml:space="preserve"><value>Programa ffmpeg ni bilo mogoče preveriti: {error}</value></data>
+  <data name="Media_NoHalfFile" xml:space="preserve"><value>Nepopolna datoteka ni bila shranjena.</value></data>
+  <data name="Media_FileOpenTip" xml:space="preserve"><value>Je datoteka še odprta v drugem programu? Zaprite jo in jo znova izvozite.</value></data>
+  <data name="Media_ExportFailed" xml:space="preserve"><value>⚠️ Izvoz ni uspel: {error}</value></data>
+  <data name="Media_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Media_FormatText" xml:space="preserve"><value>Besedilna datoteka (*.txt)</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>Povzetek</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>Pogovor za podcast</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>Kratek pregled</value></data>
+  <data name="AudioFormat_Summary_Desc" xml:space="preserve"><value>Pripovedovalka razumljivo in povezano povzame gradiva.</value></data>
+  <data name="AudioFormat_Podcast_Desc" xml:space="preserve"><value>Dva glasova: voditeljica sprašuje, strokovnjak razlaga – sproščen dialog.</value></data>
+  <data name="AudioFormat_Briefing_Desc" xml:space="preserve"><value>Najpomembnejše na kratko: ključne trditve in poudarki, idealno za ponavljanje.</value></data>
+  <data name="AudioLength_Short" xml:space="preserve"><value>kratko (pribl. 3 min)</value></data>
+  <data name="AudioLength_Medium" xml:space="preserve"><value>srednje (pribl. 8 min)</value></data>
+  <data name="AudioLength_Long" xml:space="preserve"><value>dolgo (pribl. 15 min)</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>Pripovedovalka</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>Voditeljica</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>Strokovnjak</value></data>
+  <data name="SpeechProvider_System" xml:space="preserve"><value>Sistemski glas (brezplačno, brez povezave)</value></data>
+  <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (oblak, zvočna datoteka)</value></data>
+  <data name="Speech_LocalAiHint" xml:space="preserve"><value>Scenarij napiše vaša lokalna UI. Za branje uporabite sistemski glas (brez povezave) ali Gemini TTS (zvočna datoteka, podcast z dvema glasovoma).</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>S sistemskim glasom izvoz datoteke ni mogoč – samo neposredno bere. Za zvočno datoteko (WAV) izberite Gemini TTS.</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>S sistemskim glasom izvoz datoteke ni mogoč – samo neposredno bere. Za zvočno datoteko (WAV) izberite glas brez povezave ali Gemini TTS.</value></data>
+  <data name="Speech_NotIncluded" xml:space="preserve"><value>To branje besedila v tej različici ni vključeno.</value></data>
+  <data name="Speech_CheckFailed" xml:space="preserve"><value>Preverjanje ni uspelo: {error}</value></data>
+  <data name="Speech_Checking" xml:space="preserve"><value>Branje besedila se še preverja …</value></data>
+  <data name="Audio_GenerateScript" xml:space="preserve"><value>✨ Ustvari scenarij</value></data>
+  <data name="Audio_GenerateFile" xml:space="preserve"><value>🎙️ Ustvari zvočno datoteko</value></data>
+  <data name="Audio_NoScript" xml:space="preserve"><value>Najprej ustvarite ali izberite scenarij.</value></data>
+  <data name="Audio_NoLivePlayback" xml:space="preserve"><value>{provider} ne bere neposredno – najprej ustvarite zvočno datoteko („{button}“) ali izberite sistemski glas.</value></data>
+  <data name="Audio_SegmentCount" xml:space="preserve"><value>{count, plural, one {# odsek} two {# odseka} few {# odseki} other {# odsekov}}</value></data>
+  <data name="Audio_SegmentPosition" xml:space="preserve"><value>Odsek {number} od {total}</value></data>
+  <data name="Audio_ProgressFile" xml:space="preserve"><value>{position}/{duration} · {segments} · zvočna datoteka</value></data>
+  <data name="Audio_ProgressLive" xml:space="preserve"><value>{segments} · {minutes}</value></data>
+  <data name="Audio_ProgressLiveRemaining" xml:space="preserve"><value>{segments} · še {minutes}</value></data>
+  <data name="Audio_FilePreparing" xml:space="preserve"><value>Pripravljanje zvočne datoteke …</value></data>
+  <data name="Audio_FilePart" xml:space="preserve"><value>Ustvarjanje dela {number} od {total} …</value></data>
+  <data name="Audio_FileSaving" xml:space="preserve"><value>Shranjevanje zvočne datoteke …</value></data>
+  <data name="Audio_FileCreated" xml:space="preserve"><value>✓ Zvočna datoteka je ustvarjena ({duration} min, {size} MB). Predvajajte jo z ▶ ali jo izvozite kot WAV.</value></data>
+  <data name="Audio_FileCancelled" xml:space="preserve"><value>Ustvarjanje zvočne datoteke je preklicano. Nobena datoteka ni bila shranjena; obstoječa zvočna datoteka ostane nespremenjena.</value></data>
+  <data name="Audio_FileUnchangedTip" xml:space="preserve"><value>Nepopolna datoteka ni bila shranjena; obstoječa zvočna datoteka ostane nespremenjena.</value></data>
+  <data name="Audio_FileFailed" xml:space="preserve"><value>⚠️ Zvočne datoteke ni bilo mogoče ustvariti: {error}</value></data>
+  <data name="Audio_FileDeleteFailed" xml:space="preserve"><value>⚠️ Zvočne datoteke ni bilo mogoče izbrisati (še v uporabi). Poskusite znova pozneje.</value></data>
+  <data name="Audio_FileDeleted" xml:space="preserve"><value>✓ Zvočna datoteka je izbrisana. Scenarij ostane.</value></data>
+  <data name="Audio_FileExported" xml:space="preserve"><value>✓ Zvočna datoteka je izvožena: {file}</value></data>
+  <data name="Audio_FileExportFailed" xml:space="preserve"><value>⚠️ Izvoz zvočne datoteke ni uspel: {error}</value></data>
+  <data name="Audio_SelectDocument" xml:space="preserve"><value>⚠️ Na levi izberite vsaj en dokument – iz njega nastane zvočni prispevek.</value></data>
+  <data name="Audio_ScriptCancelled" xml:space="preserve"><value>Ustvarjanje scenarija je preklicano.</value></data>
+  <data name="Audio_ScriptInfo" xml:space="preserve"><value>{segments}, {minutes}</value></data>
+  <data name="Audio_ScriptCreatedRepaired" xml:space="preserve"><value>✓ Scenarij je ustvarjen ({info}). Odgovor UI je bil sicer nepopoln – konec morda manjka.</value></data>
+  <data name="Audio_TipEditScript" xml:space="preserve"><value>Scenarij lahko neposredno urejate in dopolnjujete.</value></data>
+  <data name="Audio_TipShorter" xml:space="preserve"><value>Za popolne odgovore izberite krajšo dolžino ali vnesite poudarek.</value></data>
+  <data name="Audio_ScriptCreatedPlain" xml:space="preserve"><value>✓ Scenarij je ustvarjen ({info}). UI je vrnila navadno besedilo; razdeljeno je bilo na odseke.</value></data>
+  <data name="Audio_TipCheckSpeakers" xml:space="preserve"><value>Preverite govorce in odseke ter jih po potrebi prilagodite.</value></data>
+  <data name="Audio_ScriptCreated" xml:space="preserve"><value>✓ Scenarij „{title}“ je ustvarjen ({info}).</value></data>
+  <data name="Audio_ScriptFailed" xml:space="preserve"><value>⚠️ Scenarija ni bilo mogoče ustvariti: {error}</value></data>
+  <data name="Audio_Deleted" xml:space="preserve"><value>✓ Prispevek „{title}“ je izbrisan.</value></data>
+  <data name="Audio_NewSegmentText" xml:space="preserve"><value>Nov odsek.</value></data>
+  <data name="Audio_SaveFailed" xml:space="preserve"><value>⚠️ Shranjevanje ni uspelo: {error}</value></data>
+  <data name="Audio_ScriptExported" xml:space="preserve"><value>✓ Scenarij je izvožen kot {format}: {file}</value></data>
+  <data name="Audio_Mp3NeedsFile" xml:space="preserve"><value>Najprej ustvarite zvočno datoteko (Gemini TTS).</value></data>
+  <data name="Audio_Mp3Estimate" xml:space="preserve"><value>pribl. {size} MB (MP3, {kbps} kbit/s mono)</value></data>
+  <data name="Audio_Mp3Exported" xml:space="preserve"><value>✓ MP3 je izvožen: {file}</value></data>
+  <data name="Audio_Mp3Cancelled" xml:space="preserve"><value>Izvoz MP3 je preklican. Nepopolna datoteka ni bila shranjena.</value></data>
+  <data name="Audio_Mp3Failed" xml:space="preserve"><value>⚠️ Izvoz MP3 ni uspel: {error}</value></data>
+  <data name="Video_Generate" xml:space="preserve"><value>🎬 Ustvari video</value></data>
+  <data name="Video_GenerateAudio" xml:space="preserve"><value>🎙️ Ustvari zvok</value></data>
+  <data name="Video_AssembleAudio" xml:space="preserve"><value>Združi zvok</value></data>
+  <data name="Video_SourcesUnknown" xml:space="preserve"><value>Iz katerih dokumentov je bila ustvarjena predstavitev, ni shranjeno (starejša predstavitev). Pred ustvarjanjem preverite prosojnice.</value></data>
+  <data name="Video_SourcesMatch" xml:space="preserve"><value>Ustvarjeno iz: {sources}</value></data>
+  <data name="Video_SourcesMismatch" xml:space="preserve"><value>Predstavitev izvira iz: {sources}. Izbrano je: {selected}.</value></data>
+  <data name="Video_NoDocumentChecked" xml:space="preserve"><value>noben dokument</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ Ta profil še nima predstavitve. Ustvarite jo na zavihku „Predstavitev“ ali pa tukaj ustvarite nove prosojnice.</value></data>
+  <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ Za ustvarjanje novih prosojnic na levi izberite vsaj en dokument.</value></data>
+  <data name="Video_BusySlides" xml:space="preserve"><value>UI razčlenjuje vsebino in oblikuje prosojnice …</value></data>
+  <data name="Video_BusyNarration" xml:space="preserve"><value>UI piše pripoved za prosojnice …</value></data>
+  <data name="Video_SceneCount" xml:space="preserve"><value>{count, plural, one {# prizor} two {# prizora} few {# prizori} other {# prizorov}}</value></data>
+  <data name="Video_CreatedInfo" xml:space="preserve"><value>{scenes}, {minutes}</value></data>
+  <data name="Video_FilledFromNotes" xml:space="preserve"><value>Za {count, plural, one {# prosojnico} two {# prosojnici} few {# prosojnice} other {# prosojnic}} UI ni vrnila besedila; tam je uporabljeno besedilo iz opomb govornika oziroma alinej.</value></data>
+  <data name="Video_ResponseIncomplete" xml:space="preserve"><value>Odgovor UI je bil sicer nepopoln.</value></data>
+  <data name="Video_CreatedWithNote" xml:space="preserve"><value>✓ Video „{title}“ je ustvarjen ({info}). {note}</value></data>
+  <data name="Video_TipEditNarration" xml:space="preserve"><value>Pripoved posameznega prizora lahko uredite z dvoklikom.</value></data>
+  <data name="Video_Created" xml:space="preserve"><value>✓ Video „{title}“ je ustvarjen ({info}). Predvajajte ga z ▶.</value></data>
+  <data name="Video_Cancelled" xml:space="preserve"><value>Ustvarjanje videa je preklicano.</value></data>
+  <data name="Video_Failed" xml:space="preserve"><value>⚠️ Videa ni bilo mogoče ustvariti: {error}</value></data>
+  <data name="Video_SlidesRefreshed" xml:space="preserve"><value>✓ Prosojnice so posodobljene ({count, plural, one {# prosojnica} two {# prosojnici} few {# prosojnice} other {# prosojnic}}). Nove prosojnice uporabijo besedilo iz opomb govornika; obstoječa pripoved se ohrani.</value></data>
+  <data name="Video_Deleted" xml:space="preserve"><value>✓ Video „{title}“ je izbrisan.</value></data>
+  <data name="Video_FormatMarkdown" xml:space="preserve"><value>Datoteka Markdown (*.md)</value></data>
+  <data name="Video_ScriptExported" xml:space="preserve"><value>✓ Pripoved je izvožena: {file}</value></data>
+  <data name="Video_NoVideo" xml:space="preserve"><value>Najprej ustvarite ali izberite video.</value></data>
+  <data name="Video_AudioOutdated" xml:space="preserve"><value>Pripoved ali prosojnice so bile spremenjene – znova ustvarite zvok (obdelani bodo samo spremenjeni prizori) ali izberite sistemski glas.</value></data>
+  <data name="Video_NoLivePlayback" xml:space="preserve"><value>{provider} ne bere neposredno – najprej ustvarite zvok („{button}“) ali izberite sistemski glas.</value></data>
+  <data name="Video_NoNarration" xml:space="preserve"><value>Noben prizor nima pripovedi.</value></data>
+  <data name="Video_EstimateScenes" xml:space="preserve"><value>{scenes} · {estimate}</value></data>
+  <data name="Video_ScenesOfTotal" xml:space="preserve"><value>{count} od {total, plural, one {# prizora} two {# prizorov} few {# prizorov} other {# prizorov}}</value></data>
+  <data name="Video_AudioAssembling" xml:space="preserve"><value>Združevanje zvoka …</value></data>
+  <data name="Video_AudioPreparing" xml:space="preserve"><value>Pripravljanje zvoka …</value></data>
+  <data name="Video_AudioSceneProgress" xml:space="preserve"><value>Ustvarjanje prizora {number} od {total} (prosojnica {slide}) …</value></data>
+  <data name="Video_AudioNothingNew" xml:space="preserve"><value>Nobenega prizora ni bilo treba znova ustvariti.</value></data>
+  <data name="Video_AudioScenesNew" xml:space="preserve"><value>{count, plural, one {Na novo je ustvarjen # prizor.} two {Na novo sta ustvarjena # prizora.} few {Na novo so ustvarjeni # prizori.} other {Na novo je ustvarjenih # prizorov.}}</value></data>
+  <data name="Video_AudioDone" xml:space="preserve"><value>✓ Zvok je pripravljen ({duration} min). {fresh} Predvajajte ga z ▶.</value></data>
+  <data name="Video_AudioCancelled" xml:space="preserve"><value>Ustvarjanje je preklicano. Končanih prizorov: {done} od {total, plural, one {# prizora} two {# prizorov} few {# prizorov} other {# prizorov}}; ostanejo shranjeni – naslednjič bodo obdelani samo preostali. Nepopolna datoteka ni bila shranjena.</value></data>
+  <data name="Video_AudioPartialTip" xml:space="preserve"><value>Končanih prizorov: {done} od {total, plural, one {# prizora} two {# prizorov} few {# prizorov} other {# prizorov}}; ostanejo shranjeni. Nepopolna datoteka ni bila shranjena.</value></data>
+  <data name="Video_AudioFailed" xml:space="preserve"><value>⚠️ Zvoka ni bilo mogoče ustvariti: {error}</value></data>
+  <data name="Video_AudioUnchangedTip" xml:space="preserve"><value>Nepopolna datoteka ni bila shranjena; obstoječe zvočne datoteke ostanejo nespremenjene.</value></data>
+  <data name="Video_AudioDeleteFailed" xml:space="preserve"><value>⚠️ Zvočnih datotek ni bilo mogoče izbrisati (še v uporabi). Poskusite znova pozneje.</value></data>
+  <data name="Video_AudioDeleted" xml:space="preserve"><value>✓ Zvok je izbrisan. Pripoved se ohrani.</value></data>
+  <data name="Video_SlideCount" xml:space="preserve"><value>{count, plural, one {# prosojnica} two {# prosojnici} few {# prosojnice} other {# prosojnic}}</value></data>
+  <data name="Video_SlidePosition" xml:space="preserve"><value>Prosojnica {number} od {total}</value></data>
+  <data name="Video_Progress" xml:space="preserve"><value>{position}/{duration} · {scene}</value></data>
+  <data name="Video_ProgressApprox" xml:space="preserve"><value>{position}/pribl. {duration} · {scene}</value></data>
+  <data name="Video_ProgressFile" xml:space="preserve"><value>{position}/{duration} · {scene} · zvočna datoteka</value></data>
+  <data name="Video_HtmlEstimateAssemble" xml:space="preserve"><value>{size} · z zvokom ({format}) · zvok se prej brezplačno združi</value></data>
+  <data name="Video_HtmlEstimateAudio" xml:space="preserve"><value>{size} · z zvokom ({format})</value></data>
+  <data name="Video_HtmlEstimateSilent" xml:space="preserve"><value>{size} · brez zvoka</value></data>
+  <data name="Video_HtmlBusy" xml:space="preserve"><value>Ustvarjanje datoteke HTML …</value></data>
+  <data name="Video_HtmlMp3Busy" xml:space="preserve"><value>Pretvarjanje zvoka v MP3 …</value></data>
+  <data name="Video_HtmlWriting" xml:space="preserve"><value>Zapisovanje datoteke HTML …</value></data>
+  <data name="Video_HtmlSavedAudio" xml:space="preserve"><value>✓ Datoteka HTML je shranjena ({size} MB, z zvokom v obliki {format}): {file}</value></data>
+  <data name="Video_HtmlSavedSilent" xml:space="preserve"><value>✓ Datoteka HTML je shranjena ({size} MB, brez zvoka – prosojnice se menjajo v stalnem ritmu): {file}</value></data>
+  <data name="Video_HtmlFailed" xml:space="preserve"><value>⚠️ Izvoz HTML ni uspel: {error}</value></data>
+  <data name="Video_Mp4Unavailable" xml:space="preserve"><value>Izvoz MP4 v tem okolju ni na voljo.</value></data>
+  <data name="Video_Mp4CheckFailed" xml:space="preserve"><value>Pogojev za MP4 ni bilo mogoče preveriti: {error}</value></data>
+  <data name="Video_Mp4Estimate" xml:space="preserve"><value>{slides} · {duration} min · datoteka {size} · izvoz traja {time} · {audio}</value></data>
+  <data name="Video_Mp4WithAudio" xml:space="preserve"><value>z zvokom (AAC)</value></data>
+  <data name="Video_Mp4Silent" xml:space="preserve"><value>brez zvoka, stalni ritem</value></data>
+  <data name="Video_Mp4SavedAudio" xml:space="preserve"><value>✓ MP4 je shranjen ({size} MB, z zvokom): {file}</value></data>
+  <data name="Video_Mp4SavedSilent" xml:space="preserve"><value>✓ MP4 je shranjen ({size} MB, brez zvoka – prosojnice se menjajo v stalnem ritmu): {file}</value></data>
+  <data name="Video_Mp4Busy" xml:space="preserve"><value>Ustvarjanje datoteke MP4 …</value></data>
+  <data name="Video_SelectVideo" xml:space="preserve"><value>Najprej izberite video.</value></data>
+  <data name="Video_AssembleFirst" xml:space="preserve"><value>Najprej uporabite „{button}“.</value></data>
+  <data name="Video_GenerateAudioFirst" xml:space="preserve"><value>Najprej ustvarite zvok z Gemini TTS.</value></data>
+  <data name="Video_Mp3TrackProgress" xml:space="preserve"><value>Pretvarjanje zvočnega posnetka ({percent} %) …</value></data>
+  <data name="Video_Mp3TrackSaved" xml:space="preserve"><value>✓ Zvočni posnetek je shranjen kot MP3: {file}</value></data>
+  <data name="Video_Mp3TrackBusy" xml:space="preserve"><value>Shranjevanje zvočnega posnetka kot MP3 …</value></data>
+  <data name="Video_ExportCancelled" xml:space="preserve"><value>Izvoz je preklican. Nepopolna datoteka ni bila shranjena; začasne datoteke so izbrisane.</value></data>
+  <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ Videa iz poročila ni več (izbrisan ali v drugem profilu).</value></data>
+  <data name="Speech_Recheck" xml:space="preserve"><value>↻ Preveri znova</value></data>
+  <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>Namestite {language, select, de {nemški glas} en {angleški glas} fr {francoski glas} es {španski glas} it {italijanski glas} pt {portugalski glas} nl {nizozemski glas} pl {poljski glas} sv {švedski glas} da {danski glas} nb {norveški glas} fi {finski glas} cs {češki glas} sk {slovaški glas} hu {madžarski glas} ro {romunski glas} el {grški glas} bg {bolgarski glas} hr {hrvaški glas} sl {slovenski glas} uk {ukrajinski glas} ru {ruski glas} other {glas za jezik}} v sistemu Windows: Nastavitve › Čas in jezik › Jezik in regija › {language, select, de {nemščina} en {angleščina} fr {francoščina} es {španščina} it {italijanščina} pt {portugalščina} nl {nizozemščina} pl {poljščina} sv {švedščina} da {danščina} nb {norveščina (bokmål)} fi {finščina} cs {češčina} sk {slovaščina} hu {madžarščina} ro {romunščina} el {grščina} bg {bolgarščina} hr {hrvaščina} sl {slovenščina} uk {ukrajinščina} ru {ruščina} other {jezik}} (če ga ni, najprej „Dodaj jezik“) › Jezikovne možnosti › prenesite „Pretvorba besedila v govor“ (v sistemu Windows 11 tudi: Čas in jezik › Govor › Upravljanje glasov › Dodaj glasove). Nato znova zaženite StudyScope.</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>V Linuxu vgrajena komponenta brskalnika (WebKitGTK) pogosto ne podpira branja besedila. Namesto tega uporabite Gemini TTS – tako nastane tudi zvočna datoteka.</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>V Linuxu vgrajena komponenta brskalnika (WebKitGTK) pogosto ne podpira branja besedila. Namesto tega uporabite glas brez povezave ali Gemini TTS – tako nastane tudi zvočna datoteka.</value></data>
+  <data name="Voice_NotSupported" xml:space="preserve"><value>Vaše sistemsko okolje ne zagotavlja branja besedila.</value></data>
+  <data name="Voice_UseGemini" xml:space="preserve"><value>Uporabite Gemini TTS, da prispevek ustvarite kot zvočno datoteko.</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>Uporabite glas brez povezave ali Gemini TTS, da prispevek ustvarite kot zvočno datoteko.</value></data>
+  <data name="Voice_NoneInstalled" xml:space="preserve"><value>Noben glas ni nameščen.</value></data>
+  <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>Pripravljeno – vendar ni najden noben {language, select, de {nemški} en {angleški} fr {francoski} es {španski} it {italijanski} pt {portugalski} nl {nizozemski} pl {poljski} sv {švedski} da {danski} nb {norveški} fi {finski} cs {češki} sk {slovaški} hu {madžarski} ro {romunski} el {grški} bg {bolgarski} hr {hrvaški} sl {slovenski} uk {ukrajinski} ru {ruski} other {ustrezen}} glas; besedilo bo prebrano z glasom za drug jezik.</value></data>
+  <data name="Voice_OnlyOnline" xml:space="preserve"><value>Pripravljeno – {count, plural, one {# {language, select, de {nemški} en {angleški} fr {francoski} es {španski} it {italijanski} pt {portugalski} nl {nizozemski} pl {poljski} sv {švedski} da {danski} nb {norveški} fi {finski} cs {češki} sk {slovaški} hu {madžarski} ro {romunski} el {grški} bg {bolgarski} hr {hrvaški} sl {slovenski} uk {ukrajinski} ru {ruski} other {ustrezen}} spletni glas} two {# {language, select, de {nemška} en {angleška} fr {francoska} es {španska} it {italijanska} pt {portugalska} nl {nizozemska} pl {poljska} sv {švedska} da {danska} nb {norveška} fi {finska} cs {češka} sk {slovaška} hu {madžarska} ro {romunska} el {grška} bg {bolgarska} hr {hrvaška} sl {slovenska} uk {ukrajinska} ru {ruska} other {ustrezna}} spletna glasova} few {# {language, select, de {nemški} en {angleški} fr {francoski} es {španski} it {italijanski} pt {portugalski} nl {nizozemski} pl {poljski} sv {švedski} da {danski} nb {norveški} fi {finski} cs {češki} sk {slovaški} hu {madžarski} ro {romunski} el {grški} bg {bolgarski} hr {hrvaški} sl {slovenski} uk {ukrajinski} ru {ruski} other {ustrezni}} spletni glasovi} other {# {language, select, de {nemških} en {angleških} fr {francoskih} es {španskih} it {italijanskih} pt {portugalskih} nl {nizozemskih} pl {poljskih} sv {švedskih} da {danskih} nb {norveških} fi {finskih} cs {čeških} sk {slovaških} hu {madžarskih} ro {romunskih} el {grških} bg {bolgarskih} hr {hrvaških} sl {slovenskih} uk {ukrajinskih} ru {ruskih} other {ustreznih}} spletnih glasov}}. Spletni glasovi pošiljajo besedilo proizvajalcu (Microsoft); brez povezave ni nameščen noben {language, select, de {nemški} en {angleški} fr {francoski} es {španski} it {italijanski} pt {portugalski} nl {nizozemski} pl {poljski} sv {švedski} da {danski} nb {norveški} fi {finski} cs {češki} sk {slovaški} hu {madžarski} ro {romunski} el {grški} bg {bolgarski} hr {hrvaški} sl {slovenski} uk {ukrajinski} ru {ruski} other {ustrezen}} glas.</value></data>
+  <data name="Voice_Ready" xml:space="preserve"><value>Pripravljeno – na voljo {count, plural, one {je # {language, select, de {nemški} en {angleški} fr {francoski} es {španski} it {italijanski} pt {portugalski} nl {nizozemski} pl {poljski} sv {švedski} da {danski} nb {norveški} fi {finski} cs {češki} sk {slovaški} hu {madžarski} ro {romunski} el {grški} bg {bolgarski} hr {hrvaški} sl {slovenski} uk {ukrajinski} ru {ruski} other {ustrezen}} glas} two {sta # {language, select, de {nemška} en {angleška} fr {francoska} es {španska} it {italijanska} pt {portugalska} nl {nizozemska} pl {poljska} sv {švedska} da {danska} nb {norveška} fi {finska} cs {češka} sk {slovaška} hu {madžarska} ro {romunska} el {grška} bg {bolgarska} hr {hrvaška} sl {slovenska} uk {ukrajinska} ru {ruska} other {ustrezna}} glasova} few {so # {language, select, de {nemški} en {angleški} fr {francoski} es {španski} it {italijanski} pt {portugalski} nl {nizozemski} pl {poljski} sv {švedski} da {danski} nb {norveški} fi {finski} cs {češki} sk {slovaški} hu {madžarski} ro {romunski} el {grški} bg {bolgarski} hr {hrvaški} sl {slovenski} uk {ukrajinski} ru {ruski} other {ustrezni}} glasovi} other {je # {language, select, de {nemških} en {angleških} fr {francoskih} es {španskih} it {italijanskih} pt {portugalskih} nl {nizozemskih} pl {poljskih} sv {švedskih} da {danskih} nb {norveških} fi {finskih} cs {čeških} sk {slovaških} hu {madžarskih} ro {romunskih} el {grških} bg {bolgarskih} hr {hrvaških} sl {slovenskih} uk {ukrajinskih} ru {ruskih} other {ustreznih}} glasov}}.</value></data>
+  <data name="Voice_WindowsMoreVoices" xml:space="preserve"><value>Več {language, select, de {nemških glasov (npr. „Stefan“)} en {angleških glasov (npr. „David“)} fr {francoskih glasov} es {španskih glasov} it {italijanskih glasov} pt {portugalskih glasov} nl {nizozemskih glasov} pl {poljskih glasov} sv {švedskih glasov} da {danskih glasov} nb {norveških glasov} fi {finskih glasov} cs {čeških glasov} sk {slovaških glasov} hu {madžarskih glasov} ro {romunskih glasov} el {grških glasov} bg {bolgarskih glasov} hr {hrvaških glasov} sl {slovenskih glasov} uk {ukrajinskih glasov} ru {ruskih glasov} other {glasov za jezik}} v sistemu Windows: Nastavitve › Čas in jezik › Jezik in regija › {language, select, de {nemščina} en {angleščina} fr {francoščina} es {španščina} it {italijanščina} pt {portugalščina} nl {nizozemščina} pl {poljščina} sv {švedščina} da {danščina} nb {norveščina (bokmål)} fi {finščina} cs {češčina} sk {slovaščina} hu {madžarščina} ro {romunščina} el {grščina} bg {bolgarščina} hr {hrvaščina} sl {slovenščina} uk {ukrajinščina} ru {ruščina} other {jezik}} › Jezikovne možnosti › prenesite „Pretvorba besedila v govor“. Nato tukaj kliknite „{recheck}“ ali znova zaženite StudyScope.</value></data>
+  <data name="Voice_OnlyOneVoice" xml:space="preserve"><value>Za dva govorca je nameščen samo en {language, select, de {nemški} en {angleški} fr {francoski} es {španski} it {italijanski} pt {portugalski} nl {nizozemski} pl {poljski} sv {švedski} da {danski} nb {norveški} fi {finski} cs {češki} sk {slovaški} hu {madžarski} ro {romunski} el {grški} bg {bolgarski} hr {hrvaški} sl {slovenski} uk {ukrajinski} ru {ruski} other {ustrezen}} glas – oba zvenita enako.</value></data>
+  <data name="Voice_NoMatchingGender" xml:space="preserve"><value>Za vlogo „{role}“ ni nameščen noben {gender, select, male {moški} other {ženski}} {language, select, de {nemški} en {angleški} fr {francoski} es {španski} it {italijanski} pt {portugalski} nl {nizozemski} pl {poljski} sv {švedski} da {danski} nb {norveški} fi {finski} cs {češki} sk {slovaški} hu {madžarski} ro {romunski} el {grški} bg {bolgarski} hr {hrvaški} sl {slovenski} uk {ukrajinski} ru {ruski} other {ustrezen}} glas – uporabljen bo „{voice}“.</value></data>
+  <data name="Appearance_LanguageSystem" xml:space="preserve"><value>Kot sistem</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>Privzeto</value></data>
+  <data name="OutputLanguage_FollowUi" xml:space="preserve"><value>Kot vmesnik</value></data>
+  <data name="OutputLanguage_FollowDocuments" xml:space="preserve"><value>Kot dokumenti</value></data>
+  <data name="OutputLanguage_Hint" xml:space="preserve"><value>Velja za nove rezultate tega profila, v klepetu od naslednjega vprašanja. Obstoječi rezultati ohranijo svoj jezik, tudi ko jih dopolnite.</value></data>
+  <data name="OutputLanguage_DocumentsHint" xml:space="preserve"><value>Trenutno je mogoče prepoznati samo te jezike: {languages}. Če jezik gradiv ni nedvoumen, velja jezik vmesnika.</value></data>
+  <data name="OutputLanguage_BadgeTooltip" xml:space="preserve"><value>Jezik vsebine: {language}</value></data>
+  <data name="Fallback_Titled" xml:space="preserve"><value>{kind}: {source}</value></data>
+  <data name="Fallback_Documents" xml:space="preserve"><value>Gradiva: {profile}</value></data>
+  <data name="Settings_NumberedLabel" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="OutputLanguage_Saved" xml:space="preserve"><value>✓ Shranjeno</value></data>
+  <data name="OutputLanguage_SaveFailed" xml:space="preserve"><value>Jezika ni bilo mogoče shraniti: {error}</value></data>
+  <data name="Menu_SettingsWebSearch" xml:space="preserve"><value>Spletno iskanje</value></data>
+  <data name="WebSearch_ProviderNone" xml:space="preserve"><value>Brez iskalne storitve</value></data>
+  <data name="WebSearch_TestOk" xml:space="preserve"><value>✓ Povezava s storitvijo {provider} deluje ({count, plural, one {# zadetek} two {# zadetka} few {# zadetki} other {# zadetkov}} za „StudyScope“).</value></data>
+  <data name="WebSearch_TestFailed" xml:space="preserve"><value>Preizkus ni uspel: {error}</value></data>
+  <data name="WebSearch_Saved" xml:space="preserve"><value>✓ Nastavitve spletnega iskanja so shranjene.</value></data>
+  <data name="WebSearch_KeyMissing" xml:space="preserve"><value>Vnesite ključ API za Tavily.</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>Vnesite veljaven naslov instance SearXNG (http ali https, npr. http://localhost:8888).</value></data>
+  <data name="WebSearch_Verifying" xml:space="preserve"><value>Preverjanje dostopa do storitve {provider} …</value></data>
+  <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ Dostop do storitve {provider} je preverjen, nastavitve so shranjene.</value></data>
+  <data name="WebSearch_Usage" xml:space="preserve"><value>Ta mesec porabljeno po podatkih Tavily: {used} od {limitCount, plural, one {{limit} kredita} two {{limit} kreditov} few {{limit} kreditov} other {{limit} kreditov}}. Nova iskanja Tavily včasih upošteva šele pozneje.</value></data>
+  <data name="WebSearch_UsageNoLimit" xml:space="preserve"><value>Ta mesec porabljeno po podatkih Tavily: {usedCount, plural, one {{used} kredit} two {{used} kredita} few {{used} krediti} other {{used} kreditov}}. Nova iskanja Tavily včasih upošteva šele pozneje.</value></data>
+  <data name="WebSearch_CheckUsedCredit" xml:space="preserve"><value>Preverjanje brez iskanja ni bilo na voljo – za preverjanje je bilo potrebno iskanje (1 kredit).</value></data>
+  <data name="WebSearch_VerifyRejected" xml:space="preserve"><value>Ni shranjeno: {error}</value></data>
+  <data name="WebSearch_VerifyUnreachable" xml:space="preserve"><value>Dostopa ni bilo mogoče preveriti: {error} Nastavitve lahko vseeno shranite.</value></data>
+  <data name="WebSearch_SavedLimit" xml:space="preserve"><value>Shranjeno – dostop je veljaven, vendar: {error}</value></data>
+  <data name="WebSearch_SavedUnverified" xml:space="preserve"><value>Shranjeno, vendar ne preverjeno. Ob naslednjem spletnem iskanju se bo pokazalo, ali dostop deluje.</value></data>
+  <data name="WebSearch_KeyFormatWarning" xml:space="preserve"><value>Ključi Tavily se običajno začnejo s „tvly-“. Preverite, ali je bil ključ prilepljen v celoti.</value></data>
+  <data name="KeyProtection_WindowsAccount" xml:space="preserve"><value>🔒 Ključ je shranjen šifrirano in vezan na vaš račun Windows.</value></data>
+  <data name="KeyProtection_Fallback" xml:space="preserve"><value>V tem sistemu so ključi shranjeni le zakrito, operacijski sistem jih ne ščiti. Kdor kopira vaše uporabniške podatke, jih lahko prebere.</value></data>
+  <data name="KeyProtection_Unreadable" xml:space="preserve"><value>Shranjenega ključa tukaj ni mogoče prebrati, ker je bil shranjen v drugem računalniku ali v drugem uporabniškem računu. Znova ga vnesite.</value></data>
+  <data name="KeyProtection_Discard" xml:space="preserve"><value>Odstrani shranjeni ključ</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 Ključ je shranjen šifrirano; ključ za to hrani zbirka ključev vašega računa Linux.</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 Zaščiteno z zbirko ključev vašega računa Linux (trenutno zaklenjena).</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>Storitve zbirke ključev ni mogoče najti (npr. GNOME Keyring ali KWallet): ključi so shranjeni le zakrito. Kdor kopira vaše uporabniške podatke, jih lahko prebere.</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>Privzeta zbirka ključev ni nastavljena (npr. brez prijave v namizje): ključi so shranjeni le zakrito. Kdor kopira vaše uporabniške podatke, jih lahko prebere.</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>Shranjeni ključ je v zaklenjeni zbirki ključev. Ohrani se in bo odklenjen ob shranjevanju ali preizkusu povezave.</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ Zbirka ključev je ostala zaklenjena – shranjeni ključ ni na voljo. Odklenite jo, ko vas StudyScope pozove.</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 Čakanje na odklepanje zbirke ključev … Potrdite v oknu zbirke ključev.</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>Glas brez povezave (brezplačno, lokalno, zvočna datoteka)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} zvoka · pribl. {size} MB (WAV) · brezplačno, brez interneta</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Program (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Program in glas „{voice}“</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Glas „{voice}“</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>Preneseno</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Ni preneseno</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>ženski</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>moški</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>pribl. {size} MB</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>Želite prenesti: {item}? Pribl. {size} MB iz vira {source}. V splet ne gre nobeno besedilo – samo prenos datotek. Vsaka datoteka se preveri s kontrolno vsoto.</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (izdaja StudyScope)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub in Hugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {percent} % od {size} MB</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>Preneseno in preverjeno: {item}.</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>Prenos je preklican – nepopolne datoteke so odstranjene.</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>Odstranjeno: {item}.</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>Ni bilo mogoče v celoti odstraniti: {item} (datoteka v uporabi?). Dokončajte tekoča ustvarjanja in poskusite znova.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>Glas brez povezave (lokalno in brezplačno ustvarjene zvočne datoteke) je na voljo za Windows in Linux (64-bitni, x64). V tem sistemu lahko uporabljate sistemski glas ali Gemini TTS.</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>Ta Linux je prestar za glas brez povezave (glibc {found}, potrebna je {required} ali novejša). Deluje v Ubuntu 22.04, Debian 12, Fedora 35 ali novejših – do takrat lahko uporabljate sistemski glas ali Gemini TTS.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>Za glas brez povezave manjka izvajalno okolje Microsoft Visual C++ (x64). StudyScope ga ne vključuje – namestite ga z uradnim Microsoftovim namestitvenim programom in nato znova preverite.</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>Program za glas brez povezave za to različico aplikacije StudyScope še ni na voljo.</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>Naslova ni bilo mogoče odpreti: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>Program je potreben samo skupaj z glasovi; odstranite ga, če glasu brez povezave ne uporabljate več.</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>Program in glas „{voice}“ sta prenesena in preverjena.</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>Na voljo je posodobitev programa (pribl. {size} MB)</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>Posodobitev programa (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>Želite prenesti: {item}? Pribl. {size} MB iz vira {source}. V splet ne gre nobeno besedilo – samo prenos datotek. Vsaka datoteka se preveri s kontrolno vsoto. Prejšnja različica (Piper {old}) bo odstranjena šele po uspešni posodobitvi; vaši glasovi se ohranijo.</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>Program je posodobljen (Piper {version}) in preverjen. Vaši glasovi se ohranijo.</value></data>
+  <data name="Menu_ReportTranslation" xml:space="preserve"><value>Prijavi napako v prevodu</value></data>
+</root>

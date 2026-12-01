@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>Den anpassade AI-tjänsten</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider} svarade inte i tid (tidsgränsen överskreds). Kontrollera internetanslutningen och försök igen.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider} svarade inte i tid (tidsgränsen överskreds efter {seconds} s). Försök igen eller aktivera färre dokument.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Ingen giltig AI-leverantör har konfigurerats.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider} returnerade ett oväntat svar. Kontrollera modellen och serveradressen i inställningarna.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Ingen API-nyckel har angetts för Google Gemini. Ange en i inställningarna.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (moln, ljudfil)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Ange en Gemini-API-nyckel under ⚙️ Inställningar › Talsyntes (kostnadsfri i Google AI Studio). Profilens chatt-AI kan vara kvar som den är.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>nyckel från profilens AI-inställningar (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>separat nyckel för talsyntes</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>ingen nyckel</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Redo – nyckel från profilens AI-inställningar (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Redo – separat nyckel för talsyntes.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Ingen API-nyckel för Gemini TTS.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Ingen API-nyckel för Gemini TTS. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>flerspråkig</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider} svarade inte i tid (tidsgränsen överskreds efter {seconds} s). Kontrollera internetanslutningen och försök igen.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Anslutningen till Gemini TTS fungerar – modellen ”{model}” är tillgänglig ({source}). Testet kostade ingenting.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>Manuset är tomt – det finns inget att läsa upp.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider} returnerade ljud i ett oväntat format. Försök igen.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider} returnerade ljud i ett oväntat format ({mime}). Försök igen.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider} svarade inte i tid (tidsgränsen överskreds efter {minutes, plural, one {# minut} other {# minuter}}). Försök igen; korta texten om segmenten är mycket långa.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider} returnerade ett oväntat svar. Försök igen.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider} returnerade inga ljuddata. Texten kan ha blockerats av innehållsfiltret, eller så genererar modellen inte tal. Försök igen, formulera om segmentet eller kontrollera modellnamnet under ⚙️ Inställningar › Talsyntes.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>Gemini-API-nyckeln avvisades (ogiltig eller har gått ut). Kontrollera nyckeln under ⚙️ Inställningar › Talsyntes eller i AI-inställningarna – en ny nyckel får du kostnadsfritt i Google AI Studio.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>Gemini-API-nyckeln har inte åtkomst till talsyntes (HTTP {status}). Kontrollera i Google AI Studio att nyckeln är aktiv och att Gemini API är aktiverat för projektet.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>Modellen ”{model}” hittades inte hos Gemini. Kontrollera modellnamnet under ⚙️ Inställningar › Talsyntes (standard: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Kvoten för Gemini TTS är förbrukad eller så har för många begäranden gjorts (HTTP 429). På den kostnadsfria nivån gäller gränser per minut och per dag: vänta en stund (eller till i morgon) och försök igen, eller aktivera fakturering i Google AI Studio.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>Gemini TTS är inte tillgängligt i din region för den här nyckeln (HTTP 400). Kontrollera tillgängligheten i Google AI Studio.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Gemini avvisade begäran (HTTP 400). Modellen ”{model}” kanske inte genererar tal – kontrollera modellnamnet under ⚙️ Inställningar › Talsyntes (standard: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTS är för närvarande överbelastat eller stört (HTTP {status}). Försök igen om några minuter.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>Den angivna sökvägen ”{path}” fungerar inte – den automatiskt hittade ffmpeg används.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>ffmpeg {version} hittades: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>Den här ffmpeg saknar {codecs}. Installera en fullständig version – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>ffmpeg hittades inte under ”{path}” eller startar inte – och finns inte heller någon annanstans på den här datorn.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>ffmpeg hittades inte på den här datorn (PATH, WinGet-mappen).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>ffmpeg hittades inte på den här datorn (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>Det gick inte att starta ffmpeg: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpeg avbröts med ett fel (kod {code}). Ingen ofullständig fil sparades. Kontrollera ledigt diskutrymme och skrivbehörighet i målmappen; det tekniska meddelandet finns i detaljerna.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>Den här ffmpeg saknar MP3-kodaren (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Den här ffmpeg kan inte skriva MP4 med H.264 och AAC.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>I Linux kräver MP4-exporten biblioteket fontconfig: ”sudo apt install libfontconfig1”, starta sedan om StudyScope.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Installera om StudyScope (filen libSkiaSharp saknas eller är skadad).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>Grafikbiblioteket för bildrutorna (SkiaSharp) kan inte läsas in: {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharp är inaktiverat (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Redo – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>Videon har inga bilder.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Ritar bildrutor ({done} av {total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Kodar video…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Kodar video ({percent} %)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Klart.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Utan ljud: Gemini-ljudfilen är inaktuell (berättartext eller bilder har ändrats). Bilderna växlar i fast takt efter den uppskattade taltiden ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Utan ljud: det finns ingen Gemini-ljudfil (systemrösten kan inte spelas in). Bilderna växlar i fast takt efter den uppskattade taltiden ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Den aktuella ljudfilen för bild {number} saknas. Skapa ljudfilen igen.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>Videon innehåller ingen berättartext – det finns inget att sammanfoga.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Ljudformatet ”{mime}” stöds inte.</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>WAV-filen är komprimerad (format {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>WAV-data innehåller ingen ljuddel.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Bitdjupet stöds inte ({bits} bitar).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>Ljuddelarna har olika format ({rate} Hz/{channels} kanal jämfört med {otherRate} Hz/{otherChannels} kanal).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>API-nyckeln för Tavily saknas. Ange den under Inställningar › Webbsökning.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>Adressen till SearXNG-instansen är ogiltig. Endast http- och https-adresser tillåts, t.ex. http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>SearXNG-instansen avvisar begäranden i JSON-format (HTTP 403). JSON-formatet måste vara aktiverat i instansen (search › formats: json i settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>SearXNG-instansen returnerade ingen JSON. Kontrollera adressen och att JSON-formatet är aktiverat i instansen.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Redo – nyckeln finns i den låsta nyckelringen och låses upp när ljud skapas.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Offlineröst (Piper, lokal, ljudfil)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Redo – röst {voice}, offline och kostnadsfri</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Inte tillgänglig på det här systemet.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Offlinerösten finns för Windows och Linux (64-bitars, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Det här Linux-systemet är för gammalt för offlinerösten (glibc {found}, kräver {required} eller senare).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Den fungerar med Ubuntu 22.04, Debian 12, Fedora 35 eller senare. Till dess kan du använda systemrösten eller Gemini TTS.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Offlineröstens program kan inte köras på det här Linux-systemet eftersom ett systembibliotek är för gammalt ({requirement}). Offlinerösten kräver Ubuntu 22.04, Debian 12, Fedora 35 eller senare.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Offlineröstens program saknar ett bibliotek ({library}). Om det är ett systembibliotek installerar du det med pakethanteraren; annars tar du bort programmet under ⚙️ Inställningar › Talsyntes och laddar ned det igen.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Offlineröstens program får inte köras. Ligger din hemmapp på en enhet som är monterad med ”noexec”? Annars tar du bort programmet under ⚙️ Inställningar › Talsyntes och laddar ned det igen.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Offlineröstens program passar inte det här systemet. Det kräver Linux (x64) med glibc, till exempel Ubuntu, Debian eller Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Offlineröstens program avslutades av systemet (signal {signal}), till exempel på grund av minnesbrist. Stäng andra program och försök igen.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Offlineröstens program svarade inte under provkörningen och konfigurerades inte. Försök igen.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Microsoft Visual C++-körningsmiljön saknas.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Installera den under ⚙️ Inställningar › Talsyntes med knappen till Microsofts officiella installationsprogram och kontrollera sedan igen.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Inte konfigurerad än.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Ladda ned programmet och rösten en gång under ⚙️ Inställningar › Talsyntes (kostnadsfritt, fungerar sedan utan internet).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Ingen offlineröst för {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Offlineröster finns för närvarande för {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>Rösten för {language} har inte laddats ned än.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>Offlinerösten kunde inte skapa ljudfilen (felkod {code}). Kontrollera under ⚙️ Inställningar › Talsyntes att programmet och rösten är fullständiga och ladda ned dem igen vid behov.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Det gick inte att starta offlineröstens program. Ladda ned det igen under ⚙️ Inställningar › Talsyntes.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Offlineröstens program kräver Microsoft Visual C++-körningsmiljön. Installera den under ⚙️ Inställningar › Talsyntes och försök igen.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>Offlinerösten blev inte klar inom {minutes, plural, one {# minut} other {# minuter}} och avbröts. Försök igen; dela upp mycket långa manus i mindre delar.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>Offlinerösten returnerade inget ljud för segment {number}. Försök igen.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>Offlinerösten fungerar: {voice}, prov med {seconds} s tal.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Nedladdningen misslyckades (HTTP {status}). Kontrollera internetanslutningen och försök igen senare.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>Det går inte att nå nedladdningsservern. Kontrollera internetanslutningen och försök igen.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Den nedladdade filen ”{file}” stämmer inte med den lagrade kontrollsumman och har tagits bort. Försök igen; rapportera gärna om det händer igen.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Offlineröstens programpaket är ogiltigt och packades inte upp.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Offlineröstens program är ännu inte tillgängligt för den här versionen av StudyScope.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Det gick inte att spara offlineröstens filer: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Den här rösten finns inte i StudyScopes katalog.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>Programuppdatering tillgänglig (ca {size} MB).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>Den här versionen av StudyScope kräver en nyare version av programmet. Uppdatera det en gång under ⚙️ Inställningar › Talsyntes › Offlineröst – dina röster behålls.</value></data>
+</root>

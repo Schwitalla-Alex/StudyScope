@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>Den brugerdefinerede AI-tjeneste</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider} svarede ikke i tide (timeout). Tjek internetforbindelsen, og prøv igen.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider} svarede ikke i tide (timeout efter {seconds} s). Prøv igen, eller markér færre dokumenter.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Der er ikke konfigureret nogen gyldig AI-udbyder.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider} returnerede et uventet svar. Tjek modellen og server-URL’en i indstillingerne.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Der er ikke gemt nogen API-nøgle til Google Gemini. Angiv en i indstillingerne.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (cloud, lydfil)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Angiv en Gemini-API-nøgle under ⚙️ Indstillinger › Oplæsning (fås gratis i Google AI Studio). Profilens chat-AI kan forblive, som den er.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>nøgle fra profilens AI-indstillinger (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>separat nøgle til oplæsning</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>ingen nøgle</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Klar – nøgle fra profilens AI-indstillinger (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Klar – separat nøgle til oplæsning.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Ingen API-nøgle til Gemini TTS.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Ingen API-nøgle til Gemini TTS. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>flersproget</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider} svarede ikke i tide (timeout efter {seconds} s). Tjek internetforbindelsen, og prøv igen.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Forbindelsen til Gemini TTS lykkedes – modellen »{model}« er tilgængelig ({source}). Testen kostede ikke noget.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>Manuskriptet er tomt – der er intet at læse op.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider} returnerede lyd i et uventet format. Prøv igen.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider} returnerede lyd i et uventet format ({mime}). Prøv igen.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider} svarede ikke i tide (timeout efter {minutes, plural, one {# minut} other {# minutter}}). Prøv igen; forkort teksten ved meget lange segmenter.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider} returnerede et uventet svar. Prøv igen.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider} returnerede ingen lyddata. Teksten er muligvis blevet blokeret af indholdsfilteret, eller modellen genererer ikke tale. Prøv igen, omformulér segmentet, eller tjek modelnavnet under ⚙️ Indstillinger › Oplæsning.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>Gemini-API-nøglen blev afvist (ugyldig eller udløbet). Tjek nøglen under ⚙️ Indstillinger › Oplæsning eller i AI-indstillingerne – du kan få en ny nøgle gratis i Google AI Studio.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>Gemini-API-nøglen har ikke adgang til oplæsning (HTTP {status}). Tjek i Google AI Studio, om nøglen er aktiv, og om Gemini API er aktiveret for projektet.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>Modellen »{model}« blev ikke fundet hos Gemini. Tjek modelnavnet under ⚙️ Indstillinger › Oplæsning (standard: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Kvoten for Gemini TTS er brugt op, eller der er sendt for mange forespørgsler (HTTP 429). Gratisniveauet har grænser pr. minut og pr. dag: Vent lidt (eller til i morgen), og prøv igen, eller aktivér fakturering i Google AI Studio.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>Gemini TTS er ikke tilgængelig i dit område for denne nøgle (HTTP 400). Tjek tilgængeligheden i Google AI Studio.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Gemini afviste forespørgslen (HTTP 400). Modellen »{model}« genererer muligvis ikke tale – tjek modelnavnet under ⚙️ Indstillinger › Oplæsning (standard: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTS er overbelastet eller nede lige nu (HTTP {status}). Prøv igen om et par minutter.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>Den angivne sti »{path}« virker ikke – den automatisk fundne ffmpeg bruges.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>ffmpeg {version} fundet: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>Denne ffmpeg mangler {codecs}. Installér en komplet udgave – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>ffmpeg blev ikke fundet under »{path}« eller starter ikke – og heller ikke andre steder på denne computer.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>ffmpeg blev ikke fundet på denne computer (PATH, WinGet-mappe).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>ffmpeg blev ikke fundet på denne computer (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>ffmpeg kunne ikke startes: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpeg stoppede med en fejl (kode {code}). Der blev ikke gemt nogen halv fil. Tjek ledig diskplads og skrivetilladelser i destinationsmappen; den tekniske meddelelse står i detaljerne.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>Denne ffmpeg mangler MP3-koderen (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Denne ffmpeg kan ikke skrive MP4 med H.264 og AAC.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>På Linux kræver MP4-eksporten biblioteket fontconfig: »sudo apt install libfontconfig1«, og genstart derefter StudyScope.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Geninstallér StudyScope (filen libSkiaSharp mangler eller er beskadiget).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>Grafikbiblioteket til diasbillederne (SkiaSharp) kan ikke indlæses: {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharp er deaktiveret (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Klar – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>Videoen har ingen dias.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Tegner diasbilleder ({done} af {total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Koder video…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Koder video ({percent} %)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Færdig.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Uden lyd: Gemini-lydfilen er forældet (speak eller dias er ændret). Diasene skifter i et fast tempo ud fra den anslåede taletid ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Uden lyd: Der findes ingen Gemini-lydfil (systemstemmen kan ikke optages). Diasene skifter i et fast tempo ud fra den anslåede taletid ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Den aktuelle lydfil til dias {number} mangler. Opret lydfilen igen.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>Videoen indeholder ingen speak – der er intet at sammensætte.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Lydformatet »{mime}« understøttes ikke.</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>WAV-filen er komprimeret (format {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>WAV-dataene indeholder ingen lyddel.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Bitdybden understøttes ikke ({bits} bit).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>Lyddelene har forskellige formater ({rate} Hz/{channels} kanal vs. {otherRate} Hz/{otherChannels} kanal).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>API-nøglen til Tavily mangler. Angiv den under Indstillinger › Websøgning.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>Adressen på SearXNG-instansen er ugyldig. Kun http- og https-adresser er tilladt, f.eks. http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>SearXNG-instansen afviser forespørgsler i JSON-format (HTTP 403). JSON-formatet skal være aktiveret i instansen (search › formats: json i settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>SearXNG-instansen returnerede ikke JSON. Tjek adressen, og om JSON-formatet er aktiveret i instansen.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Klar – nøglen ligger i den låste nøglering og låses op, når du opretter lyd.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Offlinestemme (Piper, lokal, lydfil)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Klar – stemme {voice}, offline og gratis</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Ikke tilgængelig på dette system.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>Offlinestemmen findes til Windows og Linux (64-bit, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Dette Linux er for gammelt til offlinestemmen (glibc {found}, kræver {required} eller nyere).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>Den kører på Ubuntu 22.04, Debian 12, Fedora 35 eller nyere. Indtil da kan du bruge systemstemmen eller Gemini TTS.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Offlinestemmens program kan ikke køre på dette Linux, fordi et systembibliotek er for gammelt ({requirement}). Offlinestemmen kræver Ubuntu 22.04, Debian 12, Fedora 35 eller nyere.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Offlinestemmens program mangler et bibliotek ({library}). Hvis det er et systembibliotek, skal du installere det via pakkehåndteringen; ellers skal du fjerne programmet under ⚙️ Indstillinger › Oplæsning og downloade det igen.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Offlinestemmens program må ikke køres. Ligger din hjemmemappe på et drev, der er monteret med »noexec«? Ellers skal du fjerne programmet under ⚙️ Indstillinger › Oplæsning og downloade det igen.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Offlinestemmens program passer ikke til dette system. Det kræver Linux (x64) med glibc, f.eks. Ubuntu, Debian eller Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Offlinestemmens program blev stoppet af systemet (signal {signal}), f.eks. fordi der var for lidt hukommelse. Luk andre programmer, og prøv igen.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Offlinestemmens program svarede ikke under testkørslen og blev ikke konfigureret. Prøv igen.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>Microsoft Visual C++-runtime mangler.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Installér den under ⚙️ Indstillinger › Oplæsning med knappen til Microsofts officielle installationsprogram, og tjek derefter igen.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Ikke konfigureret endnu.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Download programmet og stemmen én gang under ⚙️ Indstillinger › Oplæsning (gratis; virker derefter uden internet).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Ingen offlinestemme til {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Offlinestemmer findes i øjeblikket til {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>Stemmen til {language} er ikke downloadet endnu.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>Offlinestemmen kunne ikke oprette lydfilen (fejlkode {code}). Tjek under ⚙️ Indstillinger › Oplæsning, at programmet og stemmen er komplette, og download dem igen om nødvendigt.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Offlinestemmens program kunne ikke startes. Download det igen under ⚙️ Indstillinger › Oplæsning.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Offlinestemmens program kræver Microsoft Visual C++-runtime. Installér den under ⚙️ Indstillinger › Oplæsning, og prøv igen.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>Offlinestemmen blev ikke færdig inden for {minutes, plural, one {# minut} other {# minutter}} og blev stoppet. Prøv igen; del meget lange manuskripter op i mindre dele.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>Offlinestemmen returnerede ingen lyd for segment {number}. Prøv igen.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>Offlinestemmen virker: {voice}, prøve med {seconds} s tale.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Downloadet mislykkedes (HTTP {status}). Tjek internetforbindelsen, og prøv igen senere.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>Downloadserveren kan ikke nås. Tjek internetforbindelsen, og prøv igen.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Den downloadede fil »{file}« svarer ikke til den gemte kontrolsum og er blevet slettet. Prøv igen; hvis det sker igen, så rapportér det.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Offlinestemmens programpakke er ugyldig og blev ikke udpakket.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Offlinestemmens program er endnu ikke tilgængeligt for denne version af StudyScope.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>Offlinestemmens filer kunne ikke gemmes: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Denne stemme findes ikke i StudyScopes katalog.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>Programopdatering tilgængelig (ca. {size} MB).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>Denne version af StudyScope kræver en nyere version af programmet. Opdater det én gang under ⚙️ Indstillinger › Oplæsning › Offlinestemme – dine stemmer bevares.</value></data>
+</root>
