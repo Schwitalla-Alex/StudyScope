@@ -113,13 +113,20 @@ public class MenuNavigator : INotifyPropertyChanged
 
     private void CloseSubmenu()
     {
+        _openedByHover = false;
         SubmenuIndex = null;
         SubActiveIndex = -1;
     }
 
+    /// <summary>Das offene Untermenü ging durch Überfahren mit der Maus auf, nicht durch Klick oder Tastatur.</summary>
+    private bool _openedByHover;
+
     /// <summary>
     /// Klick auf einen Eintrag der obersten Ebene: öffnet bzw. schließt sein Untermenü oder löst ihn aus
-    /// (liefert dann die Kennung, das Menü ist geschlossen).
+    /// (liefert dann die Kennung, das Menü ist geschlossen). Hat das Überfahren mit der Maus das Untermenü gerade erst
+    /// geöffnet, bleibt es beim Klick offen – sonst schlösse der Klick, mit dem man es öffnen will, es gleich wieder
+    /// (fiel unter Arabisch auf, weil das Menü dort am rechten Rand oft direkt unter dem Mauszeiger aufgeht).
+    /// Erst ein weiterer Klick schließt es.
     /// </summary>
     public string? Click(int index)
     {
@@ -127,8 +134,9 @@ public class MenuNavigator : INotifyPropertyChanged
         ActiveIndex = index;
         if (Items[index].HasChildren)
         {
-            if (SubmenuIndex == index) CloseSubmenu();
-            else OpenSubmenu(index, focusFirst: false);
+            if (SubmenuIndex != index) OpenSubmenu(index, focusFirst: false);
+            else if (_openedByHover) _openedByHover = false;
+            else CloseSubmenu();
             return null;
         }
         Close();
@@ -149,7 +157,14 @@ public class MenuNavigator : INotifyPropertyChanged
     {
         if (!IsOpen || index < 0 || index >= Items.Count) return;
         ActiveIndex = index;
-        if (Items[index].HasChildren) { if (SubmenuIndex != index) OpenSubmenu(index, focusFirst: false); }
+        if (Items[index].HasChildren)
+        {
+            if (SubmenuIndex != index)
+            {
+                OpenSubmenu(index, focusFirst: false);
+                _openedByHover = true;
+            }
+        }
         else CloseSubmenu();
     }
 
@@ -162,6 +177,7 @@ public class MenuNavigator : INotifyPropertyChanged
 
     private void OpenSubmenu(int index, bool focusFirst)
     {
+        _openedByHover = false;
         SubmenuIndex = index;
         SubActiveIndex = focusFirst ? 0 : -1;
     }
