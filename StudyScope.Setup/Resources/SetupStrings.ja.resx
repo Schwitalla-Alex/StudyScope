@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Window_SetupTitle" xml:space="preserve"><value>StudyScope セットアップ</value></data>
+  <data name="Window_UninstallTitle" xml:space="preserve"><value>StudyScopeのアンインストール</value></data>
+  <data name="Header_Version" xml:space="preserve"><value>バージョン {version}</value></data>
+  <data name="Header_Sandbox" xml:space="preserve"><value>サンドボックス</value></data>
+  <data name="Step_Welcome" xml:space="preserve"><value>ようこそ</value></data>
+  <data name="Step_Folder" xml:space="preserve"><value>フォルダー</value></data>
+  <data name="Step_Options" xml:space="preserve"><value>オプション</value></data>
+  <data name="Step_Installation" xml:space="preserve"><value>インストール</value></data>
+  <data name="Step_Finished" xml:space="preserve"><value>完了</value></data>
+  <data name="Step_Label" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Button_Back" xml:space="preserve"><value>戻る</value></data>
+  <data name="Button_Next" xml:space="preserve"><value>次へ</value></data>
+  <data name="Button_Install" xml:space="preserve"><value>インストール</value></data>
+  <data name="Button_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="Button_Retry" xml:space="preserve"><value>再試行</value></data>
+  <data name="Button_Finish" xml:space="preserve"><value>完了</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Button_Uninstall" xml:space="preserve"><value>アンインストール</value></data>
+  <data name="Button_Browse" xml:space="preserve"><value>参照…</value></data>
+  <data name="Button_ConfirmDelete" xml:space="preserve"><value>完全に削除</value></data>
+  <data name="Hint_ClickToContinue" xml:space="preserve"><value>続行するには [{button}] をクリックしてください。</value></data>
+  <data name="Hint_ClickToStart" xml:space="preserve"><value>開始するには [{button}] をクリックしてください。</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>ようこそ</value></data>
+  <data name="Welcome_Lead" xml:space="preserve"><value>このウィザードは、&lt;strong&gt;StudyScope {version}&lt;/strong&gt; をコンピューターにインストールします。StudyScopeは、AIを活用してドキュメントとのチャットやフラッシュカードでの学習ができる学習ソフトウェアです。さらに、資料からマインドマップ、プレゼンテーション、クイズ、データ テーブル、レポート、聞いて学べる音声の要約、ナレーション付きの解説動画も作成します。</value></data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve"><value>インストール パッケージが含まれていません。</value></data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve"><value>このセットアップはStudyScopeのプログラム ファイルなしでビルドされています (開発者ビルド)。ビルド スクリプトで作成したセットアップを使用してください。</value></data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve"><value>StudyScope {version} は既にインストールされています。</value></data>
+  <data name="Welcome_UpdateText" xml:space="preserve"><value>セットアップは &lt;code&gt;{folder}&lt;/code&gt; のインストールをバージョン {version} に更新します。</value></data>
+  <data name="Welcome_PerUser" xml:space="preserve"><value>お使いのユーザー アカウントにのみインストール – 管理者権限は不要</value></data>
+  <data name="Welcome_KeepsData" xml:space="preserve"><value>プロファイルと設定は更新後も保持されます</value></data>
+  <data name="Welcome_Uninstall" xml:space="preserve"><value>セットアップからいつでもアンインストール可能</value></data>
+  <data name="Welcome_Ffmpeg" xml:space="preserve"><value>オプション: 無料のプログラムffmpegがあれば、StudyScopeで動画をMP4、音声をMP3としてエクスポートできます (同時にはインストールされません)</value></data>
+  <data name="Folder_Title" xml:space="preserve"><value>インストール先フォルダー</value></data>
+  <data name="Folder_LeadUpdate" xml:space="preserve"><value>更新は既存のインストールのフォルダーに書き込まれます。</value></data>
+  <data name="Folder_LeadNew" xml:space="preserve"><value>StudyScopeのインストール先を選択してください。</value></data>
+  <data name="Folder_Label" xml:space="preserve"><value>インストール先フォルダー</value></data>
+  <data name="Folder_UseDefault" xml:space="preserve"><value>既定のフォルダーを使用 ({folder})</value></data>
+  <data name="Folder_DataSeparateTitle" xml:space="preserve"><value>データは別に保存されます。</value></data>
+  <data name="Folder_DataSeparateText" xml:space="preserve"><value>プロファイル、ドキュメントの一覧、AIの設定は &lt;code&gt;{folder}&lt;/code&gt; に保存され、インストールや更新で変更されることはありません。</value></data>
+  <data name="Folder_PickerTitle" xml:space="preserve"><value>インストール先フォルダーの選択</value></data>
+  <data name="Options_Title" xml:space="preserve"><value>オプション</value></data>
+  <data name="Options_Lead" xml:space="preserve"><value>作成するショートカットを選択してください。</value></data>
+  <data name="Options_DesktopShortcut" xml:space="preserve"><value>デスクトップのショートカット</value></data>
+  <data name="Options_Summary" xml:space="preserve"><value>概要</value></data>
+  <data name="Options_Action" xml:space="preserve"><value>操作</value></data>
+  <data name="Options_ActionUpdate" xml:space="preserve"><value>{from} から {to} への更新</value></data>
+  <data name="Options_ActionNew" xml:space="preserve"><value>バージョン {version} の新規インストール</value></data>
+  <data name="Options_UserData" xml:space="preserve"><value>ユーザー データ</value></data>
+  <data name="Options_UserDataKept" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; (保持されます)</value></data>
+  <data name="Progress_TitleInstall" xml:space="preserve"><value>StudyScopeをインストールしています</value></data>
+  <data name="Progress_TitleUpdate" xml:space="preserve"><value>StudyScopeを更新しています</value></data>
+  <data name="Progress_PleaseWait" xml:space="preserve"><value>すべてのファイルがコピーされるまでお待ちください。</value></data>
+  <data name="Progress_ErrorTitle" xml:space="preserve"><value>インストールを完了できませんでした。</value></data>
+  <data name="Progress_Percent" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Finish_TitleInstall" xml:space="preserve"><value>インストール完了</value></data>
+  <data name="Finish_TitleUpdate" xml:space="preserve"><value>更新完了</value></data>
+  <data name="Finish_LeadInstall" xml:space="preserve"><value>StudyScope {version} のインストールが完了しました。</value></data>
+  <data name="Finish_LeadUpdate" xml:space="preserve"><value>StudyScope {version} の更新が完了しました。</value></data>
+  <data name="Finish_InstalledIn" xml:space="preserve"><value>インストール先</value></data>
+  <data name="Finish_Uninstall" xml:space="preserve"><value>アンインストール</value></data>
+  <data name="Finish_UninstallHintWindows" xml:space="preserve"><value>[設定] → [アプリ] → [インストールされているアプリ] → [StudyScope] から</value></data>
+  <data name="Finish_UninstallHintLinux" xml:space="preserve"><value>メニュー項目 (右クリック → 「{action}」) または「bash install.sh --uninstall」から</value></data>
+  <data name="Finish_Launch" xml:space="preserve"><value>今すぐStudyScopeを起動</value></data>
+  <data name="Uninstall_HeaderVersion" xml:space="preserve"><value>インストール済みのバージョン {version}</value></data>
+  <data name="Uninstall_NotFoundTitle" xml:space="preserve"><value>インストールが見つかりません</value></data>
+  <data name="Uninstall_NotFoundText" xml:space="preserve"><value>このコンピューターには、お使いのユーザー アカウント用のStudyScopeのインストールが見つかりませんでした。</value></data>
+  <data name="Uninstall_ConfirmTitle" xml:space="preserve"><value>StudyScopeを削除しますか?</value></data>
+  <data name="Uninstall_ConfirmLead" xml:space="preserve"><value>StudyScopeのプログラム ファイルとショートカットが削除されます。</value></data>
+  <data name="Uninstall_Version" xml:space="preserve"><value>バージョン</value></data>
+  <data name="Uninstall_DeleteUserData" xml:space="preserve"><value>プロファイルと設定も削除する</value></data>
+  <data name="Uninstall_KeepHint" xml:space="preserve"><value>チェックしない場合、データは保持され、再インストール後に再び使用できます。</value></data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve"><value>StudyScopeを削除しています</value></data>
+  <data name="Uninstall_DoneTitle" xml:space="preserve"><value>StudyScopeを削除しました</value></data>
+  <data name="Uninstall_DoneWithData" xml:space="preserve"><value>プログラム ファイル、ショートカット、プロファイルと設定を削除しました。</value></data>
+  <data name="Uninstall_DoneKeptData" xml:space="preserve"><value>プログラム ファイルとショートカットを削除しました。プロファイルと設定は保持されています。</value></data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve"><value>プロファイルと設定を完全に削除しますか?</value></data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; にあるすべてのプロファイル、ドキュメントの一覧、AIの設定、保存済みのAPIキーが完全に削除されます。元に戻すことはできません。</value></data>
+  <data name="Uninstall_OwnDocumentsKept" xml:space="preserve"><value>ご自身のドキュメント (PDF、TXT、CSV) には影響しません。</value></data>
+  <data name="Platform_NotSupported" xml:space="preserve"><value>StudyScopeのセットアップはWindowsとLinuxに対応しています。</value></data>
+  <data name="Native_OpenDownloadPage" xml:space="preserve"><value>{message}\n\nダウンロード ページを今すぐブラウザーで開きますか?\n{url}</value></data>
+  <data name="Uninstall_KeyringKept" xml:space="preserve"><value>キーリングがロックされていたか利用できなかったため、キーリングの項目「StudyScope – Schutz gespeicherter API-Schlüssel」を削除できませんでした。削除された設定がなければこの項目は役に立ちません。システムのキーリング管理ツールで削除できます。</value></data>
+</root>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Folder_Empty" xml:space="preserve"><value>请选择安装文件夹。</value></data>
+  <data name="Folder_InvalidChars" xml:space="preserve"><value>路径包含无效字符。</value></data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve"><value>请输入完整路径（例如 {example}）。</value></data>
+  <data name="Folder_Invalid" xml:space="preserve"><value>路径无效。</value></data>
+  <data name="Folder_DriveRoot" xml:space="preserve"><value>请选择子文件夹，而不是整个驱动器。</value></data>
+  <data name="Folder_HomeDirectory" xml:space="preserve"><value>请选择子文件夹，而不是你的用户文件夹。</value></data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve"><value>安装文件夹不能与存放配置文件和设置的文件夹（{path}）重叠。</value></data>
+  <data name="Folder_IsFile" xml:space="preserve"><value>此路径下已存在一个文件。</value></data>
+  <data name="Folder_NotEmpty" xml:space="preserve"><value>该文件夹不为空。请选择一个空文件夹或新文件夹。</value></data>
+  <data name="Install_NoPayload" xml:space="preserve"><value>此安装程序不包含安装包（不含有效负载的开发者版本）。</value></data>
+  <data name="Install_AppRunning" xml:space="preserve"><value>StudyScope 仍在运行。请关闭 StudyScope 后重试。</value></data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve"><value>安装包无效（非法路径：{path}）。</value></data>
+  <data name="Install_Cancelled" xml:space="preserve"><value>已取消安装。</value></data>
+  <data name="Install_Failed" xml:space="preserve"><value>安装失败。</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>正在准备安装…</value></data>
+  <data name="Progress_Copying" xml:space="preserve"><value>正在复制 {file}</value></data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve"><value>正在删除过时的文件…</value></data>
+  <data name="Progress_SettingPermissions" xml:space="preserve"><value>正在设置文件权限…</value></data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve"><value>正在创建快捷方式…</value></data>
+  <data name="Progress_Registering" xml:space="preserve"><value>正在注册安装…</value></data>
+  <data name="Progress_UpdateDone" xml:space="preserve"><value>更新已完成。</value></data>
+  <data name="Progress_InstallDone" xml:space="preserve"><value>安装已完成。</value></data>
+  <data name="Error_NoWriteAccess" xml:space="preserve"><value>没有安装文件夹的写入权限。请选择其他文件夹。</value></data>
+  <data name="Error_FileInUse" xml:space="preserve"><value>某个文件正在使用中。请关闭 StudyScope 后重试。</value></data>
+  <data name="Error_CopyFailed" xml:space="preserve"><value>复制时出错：{error}</value></data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve"><value>复制时出错：{error} 请重新运行安装程序。</value></data>
+  <data name="Error_PackageCorrupt" xml:space="preserve"><value>安装包已损坏。</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>意外错误：{error}</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>在此文件夹中未找到 StudyScope 安装。</value></data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve"><value>正在删除快捷方式…</value></data>
+  <data name="Progress_Removing" xml:space="preserve"><value>正在删除 {file}</value></data>
+  <data name="Progress_RemovingCaches" xml:space="preserve"><value>正在删除缓存数据…</value></data>
+  <data name="Progress_RemovingUserData" xml:space="preserve"><value>正在删除配置文件和设置…</value></data>
+  <data name="Progress_Removed" xml:space="preserve"><value>已删除 StudyScope。</value></data>
+  <data name="Shortcut_MenuWindows" xml:space="preserve"><value>“开始”菜单快捷方式</value></data>
+  <data name="Shortcut_MenuLinux" xml:space="preserve"><value>应用程序菜单项（含“{action}”）</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>StudyScope – AI 辅助学习软件</value></data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve"><value>无法在此系统上创建快捷方式（缺少 WScript.Shell）。</value></data>
+  <data name="Desktop_GenericName" xml:space="preserve"><value>学习软件</value></data>
+  <data name="Desktop_Comment" xml:space="preserve"><value>借助 AI 从你自己的资料中学习：聊天、抽认卡、思维导图、测验等</value></data>
+  <data name="Desktop_Keywords" xml:space="preserve"><value>学习;抽认卡;PDF;AI;思维导图;测验;演示文稿;报告;表格;音频;播客;视频;</value></data>
+  <data name="Desktop_UninstallAction" xml:space="preserve"><value>卸载 StudyScope</value></data>
+  <data name="Prerequisite_WebView2Missing" xml:space="preserve"><value>StudyScope 需要 Microsoft Edge WebView2 运行时，但在此电脑上未找到。
+
+请从 Microsoft 网站安装该运行时，然后重新启动安装程序。</value></data>
+  <data name="Prerequisite_WebKitMissing" xml:space="preserve"><value>未找到 WebKitGTK 4.1。请安装它，例如在 Ubuntu 上运行：
+  {command}
+然后重新启动安装程序（最好通过 install.sh）。</value></data>
+</root>

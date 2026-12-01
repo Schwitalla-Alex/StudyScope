@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Chat" xml:space="preserve"><value>チャットと質問</value></data>
+  <data name="Tab_Cards" xml:space="preserve"><value>フラッシュカード</value></data>
+  <data name="Tab_Mindmap" xml:space="preserve"><value>マインドマップ</value></data>
+  <data name="Tab_Presentation" xml:space="preserve"><value>プレゼンテーション</value></data>
+  <data name="Tab_Quiz" xml:space="preserve"><value>クイズ</value></data>
+  <data name="Tab_Tables" xml:space="preserve"><value>データ テーブル</value></data>
+  <data name="Tab_Audio" xml:space="preserve"><value>オーディオ</value></data>
+  <data name="Tab_Video" xml:space="preserve"><value>動画</value></data>
+  <data name="Tab_Reports" xml:space="preserve"><value>レポート</value></data>
+  <data name="Menu_SettingsAi" xml:space="preserve"><value>AIモデル</value></data>
+  <data name="Menu_SettingsSpeech" xml:space="preserve"><value>音声読み上げ</value></data>
+  <data name="Menu_SettingsExport" xml:space="preserve"><value>エクスポート</value></data>
+  <data name="Menu_SettingsAppearance" xml:space="preserve"><value>外観</value></data>
+  <data name="Menu_About" xml:space="preserve"><value>StudyScopeについて</value></data>
+  <data name="Menu_Support" xml:space="preserve"><value>StudyScopeを支援 ❤</value></data>
+  <data name="Menu_OpenFile" xml:space="preserve"><value>ファイルを開く…</value></data>
+  <data name="Menu_NewProfile" xml:space="preserve"><value>新しいプロファイル…</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>ヘルプ</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>終了</value></data>
+  <data name="Layout_ShowSidebarAuto" xml:space="preserve"><value>サイドバーを表示 (Ctrl+B) – ウィンドウの幅が狭いときは自動的に非表示になります</value></data>
+  <data name="Layout_ShowSidebar" xml:space="preserve"><value>サイドバーを表示 (Ctrl+B)</value></data>
+  <data name="Layout_HideSidebar" xml:space="preserve"><value>サイドバーを非表示 (Ctrl+B)</value></data>
+  <data name="Layout_Badge_Profile" xml:space="preserve"><value>プロファイル: {profile}</value></data>
+  <data name="Layout_Badge_NoDocuments" xml:space="preserve"><value>ドキュメントが読み込まれていません</value></data>
+  <data name="Layout_Badge_NoneActive" xml:space="preserve"><value>{total, plural, =1 {唯一のドキュメントが有効になっていません} other {#件のドキュメントがどれも有効になっていません}}</value></data>
+  <data name="Layout_Badge_Active" xml:space="preserve"><value>有効 ({total}件中{active}件):</value></data>
+  <data name="Layout_Badge_More" xml:space="preserve"><value>… ほか{count}件</value></data>
+  <data name="Layout_Badge_ClickToShow" xml:space="preserve"><value>クリックして表示</value></data>
+  <data name="Layout_Badge_WebOn" xml:space="preserve"><value>🌐 チャットのWeb検索: オン</value></data>
+  <data name="Docs_LoadingModel" xml:space="preserve"><value>モデルを読み込んでいます…</value></data>
+  <data name="Docs_NoAiConfigured" xml:space="preserve"><value>AIが構成されていません</value></data>
+  <data name="Docs_ProfileExists" xml:space="preserve"><value>プロファイル「{name}」は既に存在します。上の一覧から選択するか、別の名前を付けてください。</value></data>
+  <data name="Appearance_System" xml:space="preserve"><value>システム設定に従う</value></data>
+  <data name="Appearance_System_Hint" xml:space="preserve"><value>WindowsまたはLinuxの設定に従います。設定が変わった場合も追従します。</value></data>
+  <data name="Appearance_Light" xml:space="preserve"><value>ライト</value></data>
+  <data name="Appearance_Light_Hint" xml:space="preserve"><value>常にライト表示。</value></data>
+  <data name="Appearance_Dark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Appearance_Dark_Hint" xml:space="preserve"><value>常にダーク表示。</value></data>
+  <data name="Appearance_Saved" xml:space="preserve"><value>外観を保存しました。</value></data>
+  <data name="Export_CheckFailed" xml:space="preserve"><value>⚠️ 確認に失敗しました: {error}</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>✓ 保存しました。{status}</value></data>
+  <data name="Export_SavedNotFound" xml:space="preserve"><value>保存しました – ただし、ffmpegが見つかりませんでした。</value></data>
+  <data name="Common_SaveFailed" xml:space="preserve"><value>⚠️ 保存できませんでした: {error}</value></data>
+  <data name="Speech_VoiceFemale" xml:space="preserve"><value>{voice} (女性)</value></data>
+  <data name="Speech_VoiceMale" xml:space="preserve"><value>{voice} (男性)</value></data>
+  <data name="Speech_KeyFromChat" xml:space="preserve"><value>このプロファイルのAI設定にあるGeminiキーを使用します。専用のキーは必要ありません。</value></data>
+  <data name="Speech_NoKey" xml:space="preserve"><value>キーがまだありません – [オーディオ] タブではGemini TTSが灰色表示になります。キーはGoogle AI Studioで無料で取得できます。</value></data>
+  <data name="Speech_OwnKey" xml:space="preserve"><value>この専用のキーを使用します (プロファイルに暗号化して保存)。チャットAIは変更されません。</value></data>
+  <data name="Speech_Saved" xml:space="preserve"><value>✓ プロファイル「{profile}」の音声読み上げを保存しました。</value></data>
+  <data name="Speech_TestFailed" xml:space="preserve"><value>⚠️ 接続テストに失敗しました: {error}</value></data>
+  <data name="Provider_FakeAi" xml:space="preserve"><value>ダミーAI (テストモード)</value></data>
+  <data name="Provider_Ollama" xml:space="preserve"><value>Ollama (ローカル)</value></data>
+  <data name="Provider_LmStudio" xml:space="preserve"><value>LM Studio (ローカル)</value></data>
+  <data name="Provider_OpenAi" xml:space="preserve"><value>OpenAI (GPT-4)</value></data>
+  <data name="Provider_Gemini" xml:space="preserve"><value>Google Gemini</value></data>
+  <data name="Provider_Mistral" xml:space="preserve"><value>Mistral AI</value></data>
+  <data name="Provider_Custom" xml:space="preserve"><value>カスタム</value></data>
+  <data name="Provider_Unknown" xml:space="preserve"><value>不明</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>接続を確認しています…</value></data>
+  <data name="Settings_ConnectFailed" xml:space="preserve"><value>エラー: 接続に失敗しました。設定を確認してください。</value></data>
+  <data name="Settings_ConnectedSaved" xml:space="preserve"><value>接続して保存しました。</value></data>
+  <data name="Settings_ConnectFailedDetail" xml:space="preserve"><value>接続に失敗しました: {error}</value></data>
+  <data name="Settings_ModelsFound" xml:space="preserve"><value>{count, plural, other {✓ 接続しました。#個のモデルが見つかりました。}}</value></data>
+  <data name="Settings_NoModels" xml:space="preserve"><value>⚠️ モデルが見つかりませんでした。APIキーまたはサーバーのURLを確認してください。</value></data>
+  <data name="Common_WarningDetail" xml:space="preserve"><value>⚠️ {message}</value></data>
+  <data name="Common_ErrorDetail" xml:space="preserve"><value>エラー: {message}</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>言語モデルから応答がありませんでした。</value></data>
+  <data name="Chat_Cancelled" xml:space="preserve"><value>要求はユーザーによってキャンセルされました。</value></data>
+  <data name="Chat_RequestFailed" xml:space="preserve"><value>要求に失敗しました: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>注意: エクスポートできる会話履歴はまだありません。</value></data>
+  <data name="Chat_LogFilePrefix" xml:space="preserve"><value>ChatLog</value></data>
+  <data name="Chat_LogSaved" xml:space="preserve"><value>ログを保存しました:\n{path}</value></data>
+  <data name="Chat_SaveFailed" xml:space="preserve"><value>保存できませんでした: {error}</value></data>
+  <data name="Chat_Log_Title" xml:space="preserve"><value>STUDYSCOPE チャット ログ</value></data>
+  <data name="Chat_Log_Created" xml:space="preserve"><value>作成日時: {date}</value></data>
+  <data name="Chat_Log_Messages" xml:space="preserve"><value>メッセージ数: {count}</value></data>
+  <data name="Chat_Log_User" xml:space="preserve"><value>ユーザー</value></data>
+  <data name="Chat_Log_Assistant" xml:space="preserve"><value>アシスタント (AI)</value></data>
+  <data name="Chat_Log_System" xml:space="preserve"><value>システム</value></data>
+  <data name="Chat_Log_Liked" xml:space="preserve"><value>👍 役に立った / 良い</value></data>
+  <data name="Chat_Log_Disliked" xml:space="preserve"><value>👎 役に立たなかった / 改善が必要</value></data>
+  <data name="Chat_Log_Unrated" xml:space="preserve"><value>— 未評価</value></data>
+  <data name="Chat_Log_Rating" xml:space="preserve"><value>[評価: {rating}]</value></data>
+  <data name="Chat_Log_Sources" xml:space="preserve"><value>出典:</value></data>
+  <data name="Chat_Web_SkippedMindmap" xml:space="preserve"><value>質問がマインドマップからのものなので、Web検索は行いませんでした。インターネットで検索するには、質問を自分で入力してください。</value></data>
+  <data name="Chat_Web_NoResults" xml:space="preserve"><value>Webの検索結果なし – 回答は資料のみに基づいています。</value></data>
+  <data name="Chat_Web_Unavailable" xml:space="preserve"><value>Web検索を利用できません: {error} 回答は資料のみに基づいています。</value></data>
+  <data name="Speech_PrivacyHint" xml:space="preserve"><value>プライバシー: Gemini TTSでは、台本のテキストがGoogleに送信されます。無料枠では、Googleが入力内容をサービスの改善に使用する場合があります。</value></data>
+  <data name="Common_Regenerate" xml:space="preserve"><value>再生成</value></data>
+  <data name="GenStatus_TipFewerDocuments" xml:space="preserve"><value>応答が短くなるように、一度に選択するドキュメントを減らしてください。</value></data>
+  <data name="GenStatus_TipOtherModel" xml:space="preserve"><value>設定で、より大きなモデルか別のモデルを選択してください。小さなローカル モデルは長い応答を途中で打ち切ることがよくあります。</value></data>
+  <data name="GenStatus_TipCheckSettings" xml:space="preserve"><value>設定で接続、モデル、必要に応じてAPIキーを確認してください ([保存して接続])。</value></data>
+  <data name="GenStatus_TipRetry" xml:space="preserve"><value>もう一度 [{button}] をクリックしてください – AIの応答は毎回少しずつ異なります。</value></data>
+  <data name="GenStatus_NoContent" xml:space="preserve"><value>⚠️ 選択したドキュメントからテキストを読み取れませんでした。</value></data>
+  <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>ファイルがまだ存在し、テキストを含んでいるかを確認してください (文字認識なしでスキャンしたPDFには画像しか含まれていません)。</value></data>
+  <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ AIから応答がありませんでした。</value></data>
+  <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>ローカル モデルの場合: OllamaまたはLM Studioが実行中で、モデルが読み込まれていますか?</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ AIサービスがエラーを報告したため、{subject, select, mindmap {マインドマップ} presentation {プレゼンテーション} topicList {トピックの一覧} quiz {クイズ} audioScript {音声の台本} dataTable {データ テーブル} newRows {新しい行} report {レポート} videoScript {動画の台本} other {結果}}を作成できませんでした。</value></data>
+  <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>サービスからのメッセージ: 「{message}」</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ AIが、{subject, select, mindmap {マインドマップ} presentation {プレゼンテーション} topicList {トピックの一覧} quiz {クイズ} audioScript {音声の台本} dataTable {データ テーブル} newRows {新しい行} report {レポート} videoScript {動画の台本} other {想定した結果}}ではなく通常のテキストで応答しました。</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ AIは、ドキュメント内に{subject, select, mindmap {マインドマップ} presentation {プレゼンテーション} topicList {トピックの一覧} quiz {クイズ} audioScript {音声の台本} dataTable {データ テーブル} newRows {新しい行} report {レポート} videoScript {動画の台本} other {結果}}用のトピックを見つけられませんでした。</value></data>
+  <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>本文の多いドキュメントを使用してください。</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ AIの応答が不完全か正しくなかったため、{subject, select, mindmap {マインドマップ} presentation {プレゼンテーション} topicList {トピックの一覧} quiz {クイズ} audioScript {音声の台本} dataTable {データ テーブル} newRows {新しい行} report {レポート} videoScript {動画の台本} other {結果}}を作成できませんでした。</value></data>
+  <data name="Mindmap_Create" xml:space="preserve"><value>マインドマップを作成</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ {count, plural, other {#個のトピック}}を含むマインドマップを作成しました。詳細を表示するにはトピックをクリックしてください。</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ {count, plural, other {#個のトピック}}を含むマインドマップを作成しました。ただし、AIの応答が不完全か正しくなかったため、一部のトピックが欠けている可能性があります。</value></data>
+  <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>完全なマインドマップにするには [{button}] をクリックしてください – AIの応答は毎回少しずつ異なります。</value></data>
+  <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>資料が非常に多い場合のみ: 応答が短くなるように、選択するドキュメントを減らしてください。</value></data>
+  <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ マインドマップを作成するには、左側でドキュメントを1つ以上選択してください。</value></data>
+  <data name="Mindmap_Cancelled" xml:space="preserve"><value>マインドマップの作成はキャンセルされました。</value></data>
+  <data name="Mindmap_Error" xml:space="preserve"><value>⚠️ マインドマップを作成できませんでした: {error}</value></data>
+  <data name="Mindmap_Deleted" xml:space="preserve"><value>✓ このプロファイルのマインドマップを削除しました。</value></data>
+  <data name="Mindmap_SourceInfo" xml:space="preserve"><value>作成日: {date}</value></data>
+  <data name="Mindmap_SourceInfoWithSources" xml:space="preserve"><value>作成日: {date}、資料: {sources}</value></data>
+  <data name="Mindmap_Zoom" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Mindmap_QuestionOverview" xml:space="preserve"><value>私の資料に基づいて、「{topic}」の概要を教えてください。</value></data>
+  <data name="Mindmap_QuestionInContext" xml:space="preserve"><value>私の資料に基づいて、「{parent}」との関連で「{topic}」を説明してください。</value></data>
+  <data name="Presentation_GenerateAi" xml:space="preserve"><value>AIで作成</value></data>
+  <data name="Presentation_Present" xml:space="preserve"><value>▶ 発表</value></data>
+  <data name="Presentation_DefaultFileName" xml:space="preserve"><value>プレゼンテーション</value></data>
+  <data name="Presentation_SourceInfo" xml:space="preserve"><value>{count, plural, other {#枚のスライド}}、{date}に{origin, select, mindmap {マインドマップから} other {AIが}}作成</value></data>
+  <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, other {#枚のスライド}}、{date}に{origin, select, mindmap {マインドマップから} other {AIが}}作成 – 出典: {sources}</value></data>
+  <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ プレゼンテーションを作成するには、左側でドキュメントを1つ以上選択してください。</value></data>
+  <data name="Presentation_Cancelled" xml:space="preserve"><value>プレゼンテーションの作成はキャンセルされました。</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ {count, plural, other {#枚のスライド}}のプレゼンテーションを作成しました。[{button}] で発表者モードを開始します。</value></data>
+  <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ {count, plural, other {#枚のスライド}}のプレゼンテーションを作成しました。ただし、AIの応答が不完全か正しくなかったため、一部のスライドが欠けている可能性があります。</value></data>
+  <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>完全なプレゼンテーションにするには、もう一度作成するか、スライドやドキュメントの数を減らしてください。</value></data>
+  <data name="Presentation_Error" xml:space="preserve"><value>⚠️ プレゼンテーションを作成できませんでした: {error}</value></data>
+  <data name="Presentation_NoMindmap" xml:space="preserve"><value>⚠️ このプロファイルにはまだマインドマップがありません。</value></data>
+  <data name="Presentation_NoMindmap_TipCreate" xml:space="preserve"><value>まず [🧠 {tab}] タブでマインドマップを作成してください。</value></data>
+  <data name="Presentation_NoMindmap_TipAi" xml:space="preserve"><value>または、[✨ {button}] でドキュメントから直接プレゼンテーションを生成してください。</value></data>
+  <data name="Presentation_FromMindmapDone" xml:space="preserve"><value>✓ マインドマップから{count, plural, other {#枚のスライド}}のプレゼンテーションを作成しました。</value></data>
+  <data name="Presentation_Deleted" xml:space="preserve"><value>✓ このプロファイルのプレゼンテーションを削除しました。</value></data>
+  <data name="Presentation_PptxExported" xml:space="preserve"><value>✓ PowerPointにエクスポートしました: {file}</value></data>
+  <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ PowerPointにエクスポートできませんでした: {error}</value></data>
+  <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>ファイルがPowerPointで開いたままになっていませんか? その場合は閉じてから、もう一度エクスポートしてください。</value></data>
+  <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ 新しいトピック</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ トピックを提案</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>▶ クイズを開始</value></data>
+  <data name="Quiz_FormNameMissing" xml:space="preserve"><value>トピックの名前を入力してください。</value></data>
+  <data name="Quiz_FormNameExists" xml:space="preserve"><value>トピック「{name}」は既に存在します。</value></data>
+  <data name="Quiz_FormNoDocuments" xml:space="preserve"><value>問題の出典となるドキュメントを1つ以上選択してください。</value></data>
+  <data name="Quiz_TopicSaved" xml:space="preserve"><value>✓ トピック「{name}」を保存しました。</value></data>
+  <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ トピック「{name}」を作成しました。問題は最初のクイズのときに生成されます。</value></data>
+  <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ トピック「{name}」を削除しました。</value></data>
+  <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ 「{name}」の問題を破棄しました。次のクイズで新しい問題が生成されます。</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ AIがトピックを提案できるように、左側でドキュメントを1つ以上選択してください。</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 AIがドキュメントを読んでトピックを探しています…</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>トピックの検索はキャンセルされました。</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>AIが見つけたのは、既に存在するトピックだけでした。</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ トピックを検索できませんでした: {error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ {count, plural, other {#個のトピック}}を追加し、次のクイズ用に選択しました。</value></data>
+  <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ クイズのトピックを1つ以上選択してください。</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>[{newTopic}] でトピックを作成するか、[{suggest}] でAIに作成させてください。</value></data>
+  <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ 問題の種類を1つ以上選択してください。</value></data>
+  <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ AIが「{topic}」の問題を作成しています… (新しい問題 {total}問中{done}問)</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ 選択したトピックと問題の種類に該当する問題がありません。</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>問題の種類またはトピックを追加で選択してください。</value></data>
+  <data name="Quiz_Partial" xml:space="preserve"><value>作成できた問題は{requested}問中{count}問だけでした – これらの問題でクイズを開始します。</value></data>
+  <data name="Quiz_Partial_Tip" xml:space="preserve"><value>問題を増やすには: トピックにドキュメントを追加するか、より大きなモデルを選択してください。</value></data>
+  <data name="Quiz_RunningNote" xml:space="preserve"><value>クイズを実行中です。注意:</value></data>
+  <data name="Quiz_RepairedNote" xml:space="preserve"><value>AIの応答の一部が不完全か正しくなかったため、完全な問題のみを採用しました。</value></data>
+  <data name="Quiz_GenerateCancelled" xml:space="preserve"><value>問題の作成はキャンセルされました。既に生成された問題は問題プールに残ります。</value></data>
+  <data name="Quiz_StartError" xml:space="preserve"><value>⚠️ クイズを開始できませんでした: {error}</value></data>
+  <data name="Quiz_MissingDocuments" xml:space="preserve"><value>見つかりません (移動または削除された可能性があります): {files}。✏️ でトピックのドキュメントを調整してください。</value></data>
+  <data name="Quiz_NoWrongQuestions" xml:space="preserve"><value>再挑戦する間違えた問題はありません。</value></data>
+  <data name="Quiz_HistoryCleared" xml:space="preserve"><value>✓ 履歴を削除しました。</value></data>
+  <data name="Quiz_Verdict_Excellent" xml:space="preserve"><value>素晴らしい! 🎉</value></data>
+  <data name="Quiz_Verdict_VeryGood" xml:space="preserve"><value>よくできました! 👍</value></data>
+  <data name="Quiz_Verdict_Good" xml:space="preserve"><value>良好 – 少し復習すればすぐに身に付きます。💪</value></data>
+  <data name="Quiz_Verdict_KeepGoing" xml:space="preserve"><value>まだ伸びしろがあります – 間違えた問題に再挑戦しましょう。📚</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>用語と定義</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>比較</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>タイムライン</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>人物と業績</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>数式と主要な数値</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>カスタム指示</value></data>
+  <data name="DtTemplate_Terms_Desc" xml:space="preserve"><value>専門用語と簡単な定義、例。</value></data>
+  <data name="DtTemplate_Comparison_Desc" xml:space="preserve"><value>理論、手法、モデルを特徴ごとに比較します。</value></data>
+  <data name="DtTemplate_Timeline_Desc" xml:space="preserve"><value>出来事を日付と意義とともに時系列で示します。</value></data>
+  <data name="DtTemplate_People_Desc" xml:space="preserve"><value>人物とその業績、作品、時代。</value></data>
+  <data name="DtTemplate_Formulas_Desc" xml:space="preserve"><value>数式、主要な数値、量を意味と単位とともに示します。</value></data>
+  <data name="DtTemplate_Custom_Desc" xml:space="preserve"><value>テーブルに含める内容を自分で指定します (列の指定は任意)。</value></data>
+  <data name="DtTemplate_Terms_Columns" xml:space="preserve"><value>用語、定義、例</value></data>
+  <data name="DtTemplate_Comparison_Columns" xml:space="preserve"><value>対象、中心となる考え方、特徴、長所、短所</value></data>
+  <data name="DtTemplate_Timeline_Columns" xml:space="preserve"><value>日付、出来事、意義</value></data>
+  <data name="DtTemplate_People_Columns" xml:space="preserve"><value>人物、生没年、業績、作品 / 主な功績</value></data>
+  <data name="DtTemplate_Formulas_Columns" xml:space="preserve"><value>名称、数式 / 値、意味、単位</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>学習ガイド</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>要約 / ブリーフィング</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>用語集</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>FAQ</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>カスタム指示</value></data>
+  <data name="ReportTemplate_StudyGuide_Desc" xml:space="preserve"><value>重要な概念を用語、要点、復習問題とともにまとめます – 学習に最適です。</value></data>
+  <data name="ReportTemplate_Briefing_Desc" xml:space="preserve"><value>要点を簡潔にまとめ、すばやく概要を把握できるようにします (結論付き)。</value></data>
+  <data name="ReportTemplate_Glossary_Desc" xml:space="preserve"><value>重要な専門用語をわかりやすく説明し、トピックごとにまとめます。</value></data>
+  <data name="ReportTemplate_Faq_Desc" xml:space="preserve"><value>学習内容に関するよくある質問と詳しい回答。</value></data>
+  <data name="ReportTemplate_Custom_Desc" xml:space="preserve"><value>レポートに含める内容を自分で指定します。</value></data>
+  <data name="DataTable_Generate" xml:space="preserve"><value>✨ テーブルを作成</value></data>
+  <data name="DataTable_AddMoreRows" xml:space="preserve"><value>✨ 行を追加</value></data>
+  <data name="DataTable_RowLimitHint" xml:space="preserve"><value>テーブルの行数が上限の{max}行に達しました。行を削除するか、新しいテーブルを作成してください (例: トピックで絞り込む)。</value></data>
+  <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ 左側でドキュメントを1つ以上選択してください – そこからテーブルが作成されます。</value></data>
+  <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ [{custom}] では、テーブルに含める内容を説明するか、必要な列を入力してください。</value></data>
+  <data name="DataTable_Cancelled" xml:space="preserve"><value>テーブルの作成はキャンセルされました。</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>インターネットで検索する内容を入力するか、[インターネットも検索] チェック ボックスをオフにしてください。</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>検索サービスが変更されました。[インターネットも検索] をもう一度オンにして、注意事項を確認してください。</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>Web検索を利用できません: {error} 資料のみを使用しました。</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>Web検索で結果が見つかりませんでした。資料のみを使用しました。</value></data>
+  <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, =0 {インターネットに基づく行はありません。} other {#行がインターネットに基づいています。}}</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>{provider}に送信されるのはこの検索テキストのみです – 抜粋、ファイル名、タイトルは送信されません。</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>Tavilyに送信されるのはこの検索テキストのみです – 抜粋、ファイル名、タイトルは送信されません。レポート1件につき1クレジットかかります。</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, =0 {AIはインターネットの情報を使用しませんでした。} other {インターネット上の出典を#件引用しました。}}</value></data>
+  <data name="DataTable_WebHintTavily" xml:space="preserve"><value>Tavilyに送信されるのはこの検索テキストのみです – 抜粋、ファイル名、タイトルは送信されません。作成または追加1回につき1クレジットかかります。</value></data>
+  <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ {count, plural, other {#行}}のテーブルを作成しました。ただし、AIの応答が不完全だったため、一部の行が欠けている可能性があります。</value></data>
+  <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>[{button}] でテーブルを完成させることができます。</value></data>
+  <data name="DataTable_TipTopicShorter" xml:space="preserve"><value>資料が非常に多い場合: 応答が短くなるようにトピックを入力してください。</value></data>
+  <data name="DataTable_Created" xml:space="preserve"><value>✓ {rows, plural, other {#行}}、{columns, plural, other {#列}}のテーブル「{title}」を作成しました。</value></data>
+  <data name="DataTable_GenerateFailed" xml:space="preserve"><value>⚠️ テーブルを作成できませんでした: {error}</value></data>
+  <data name="DataTable_SourcesMissing" xml:space="preserve"><value>⚠️ テーブルのソース ドキュメントがもう存在しません。左側でドキュメントを選択してください。</value></data>
+  <data name="DataTable_AppendCancelled" xml:space="preserve"><value>行の追加はキャンセルされました。</value></data>
+  <data name="DataTable_OnlyDuplicates" xml:space="preserve"><value>AIが返したのは、既にテーブルにある行だけでした ({count}件)。テーブルは変更されません。</value></data>
+  <data name="DataTable_NoNewRows" xml:space="preserve"><value>AIは新しい行を見つけられませんでした。テーブルは変更されません。</value></data>
+  <data name="DataTable_TipRetryOtherExcerpt" xml:space="preserve"><value>もう一度お試しください – 実行するたびにドキュメントの別の部分を読み取ります。</value></data>
+  <data name="DataTable_TipMoreDocuments" xml:space="preserve"><value>ドキュメントを追加で選択するか、別のトピックで新しいテーブルを作成してください。</value></data>
+  <data name="DataTable_RowsAdded" xml:space="preserve"><value>✓ {count, plural, other {#行}}を新しく追加しました。</value></data>
+  <data name="DataTable_RowsAddedWithDuplicates" xml:space="preserve"><value>✓ {count, plural, other {#行}}を新しく追加しました ({duplicates, plural, other {#件の重複}}を除外)。</value></data>
+  <data name="DataTable_AppendFailed" xml:space="preserve"><value>⚠️ テーブルに行を追加できませんでした: {error}</value></data>
+  <data name="DataTable_Deleted" xml:space="preserve"><value>✓ テーブル「{title}」を削除しました。</value></data>
+  <data name="DataTable_ColumnNameEmpty" xml:space="preserve"><value>列の名前を入力してください。</value></data>
+  <data name="DataTable_ColumnNameTooLong" xml:space="preserve"><value>列の名前が長すぎます (最大{max}文字)。</value></data>
+  <data name="DataTable_ColumnNameReserved" xml:space="preserve"><value>「{name}」は出典の列用に予約されています。</value></data>
+  <data name="DataTable_ColumnNameExists" xml:space="preserve"><value>列「{name}」は既に存在します。</value></data>
+  <data name="DataTable_MaxColumns" xml:space="preserve"><value>⚠️ テーブルの列は最大{max}列です。</value></data>
+  <data name="DataTable_LastColumn" xml:space="preserve"><value>⚠️ 最後の列は削除できません。</value></data>
+  <data name="DataTable_FormatCsv" xml:space="preserve"><value>Excel用CSV (*.csv)</value></data>
+  <data name="DataTable_FormatExcel" xml:space="preserve"><value>Excelブック (*.xlsx)</value></data>
+  <data name="DataTable_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="DataTable_Exported" xml:space="preserve"><value>✓ {format}としてエクスポートしました: {file} – {rows, plural, other {#行}}</value></data>
+  <data name="DataTable_ExportedFiltered" xml:space="preserve"><value>✓ {format}としてエクスポートしました: {file} – {total, plural, other {#行}}中{rows}行 (フィルター適用)</value></data>
+  <data name="DataTable_ExportFailed" xml:space="preserve"><value>⚠️ エクスポートできませんでした: {error}</value></data>
+  <data name="DataTable_TipFileOpenExcel" xml:space="preserve"><value>ファイルがほかのプログラム (Excelなど) で開いたままになっていませんか? その場合は閉じてから、もう一度エクスポートしてください。</value></data>
+  <data name="Report_Generate" xml:space="preserve"><value>✨ レポートを作成</value></data>
+  <data name="Report_SelectDocument" xml:space="preserve"><value>⚠️ 左側でドキュメントを1つ以上選択してください – そこからレポートが作成されます。</value></data>
+  <data name="Report_CustomMissing" xml:space="preserve"><value>⚠️ [{custom}] では、レポートに含める内容を説明してください。</value></data>
+  <data name="Report_Cancelled" xml:space="preserve"><value>レポートの作成はキャンセルされました。</value></data>
+  <data name="Report_CreatedRepaired" xml:space="preserve"><value>✓ レポートを作成しました。ただし、AIの応答が不完全か正しくなかったため、一部のセクションが欠けている可能性があります。</value></data>
+  <data name="Report_TipRegenerate" xml:space="preserve"><value>もう一度作成してください – AIの応答は毎回少しずつ異なります。</value></data>
+  <data name="Report_TipFewerDocuments" xml:space="preserve"><value>資料が非常に多い場合のみ: 応答が短くなるように、選択するドキュメントを減らしてください。</value></data>
+  <data name="Report_Created" xml:space="preserve"><value>✓ {sections, plural, other {#個のセクション}}からなるレポート「{title}」を作成しました。</value></data>
+  <data name="Report_GenerateFailed" xml:space="preserve"><value>⚠️ レポートを作成できませんでした: {error}</value></data>
+  <data name="Report_Deleted" xml:space="preserve"><value>✓ レポート「{title}」を削除しました。</value></data>
+  <data name="Report_VideoCount" xml:space="preserve"><value>{count, plural, other {#本の動画}}</value></data>
+  <data name="Report_AudioNone" xml:space="preserve"><value>音声なし (一定の間隔)</value></data>
+  <data name="Report_AudioAll" xml:space="preserve"><value>音声あり ({format})</value></data>
+  <data name="Report_AudioMixed" xml:space="preserve"><value>音声あり{withAudio}本 ({format})、音声なし{silent}本 (一定の間隔)</value></data>
+  <data name="Report_PlayersEstimate" xml:space="preserve"><value>HTMLファイル {size} · {videos} {audio}</value></data>
+  <data name="Report_FormatWord" xml:space="preserve"><value>Word文書 (*.docx)</value></data>
+  <data name="Report_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Report_FormatText" xml:space="preserve"><value>テキスト ファイル (*.txt)</value></data>
+  <data name="Report_FormatHtml" xml:space="preserve"><value>インタラクティブなWebページ (*.html)</value></data>
+  <data name="Report_Exported" xml:space="preserve"><value>✓ {format}としてエクスポートしました: {file}</value></data>
+  <data name="Report_ExportFailed" xml:space="preserve"><value>⚠️ エクスポートできませんでした: {error}</value></data>
+  <data name="Report_TipFileOpen" xml:space="preserve"><value>ファイルがほかのプログラムで開いたままになっていませんか? その場合は閉じてから、もう一度エクスポートしてください。</value></data>
+  <data name="Media_GeminiEstimate" xml:space="preserve"><value>{minutes}の音声 · 約{size} MB (WAV) · 有料で使用した場合の見積もりは{usd}米ドルです。Google AI Studioの無料枠では料金は発生しません (1日あたりの上限あり)。</value></data>
+  <data name="Media_SettingSaveFailed" xml:space="preserve"><value>⚠️ 音声読み上げの設定を保存できませんでした: {error}</value></data>
+  <data name="Media_Busy" xml:space="preserve"><value>実行中の作成処理が完了するまでお待ちください。</value></data>
+  <data name="Media_BusyOperation" xml:space="preserve"><value>実行中の処理が完了するまでお待ちください。</value></data>
+  <data name="Media_SpeechUnavailable" xml:space="preserve"><value>選択した音声読み上げは利用できません。</value></data>
+  <data name="Media_PlayerUnavailable" xml:space="preserve"><value>この環境ではオーディオ プレーヤーを利用できません。</value></data>
+  <data name="Media_PlayerLoading" xml:space="preserve"><value>オーディオ プレーヤーを読み込んでいます…</value></data>
+  <data name="Media_FilePlaybackFailed" xml:space="preserve"><value>⚠️ オーディオ ファイルを再生できませんでした: {error}</value></data>
+  <data name="Media_FfmpegSearching" xml:space="preserve"><value>ffmpegを検索しています…</value></data>
+  <data name="Media_Mp3Unavailable" xml:space="preserve"><value>この環境ではMP3エクスポートを利用できません。</value></data>
+  <data name="Media_FfmpegCheckFailed" xml:space="preserve"><value>ffmpegを確認できませんでした: {error}</value></data>
+  <data name="Media_NoHalfFile" xml:space="preserve"><value>不完全なファイルは保存されていません。</value></data>
+  <data name="Media_FileOpenTip" xml:space="preserve"><value>ファイルがほかのプログラムで開いたままになっていませんか? その場合は閉じてから、もう一度エクスポートしてください。</value></data>
+  <data name="Media_ExportFailed" xml:space="preserve"><value>⚠️ エクスポートできませんでした: {error}</value></data>
+  <data name="Media_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Media_FormatText" xml:space="preserve"><value>テキスト ファイル (*.txt)</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>要約</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>ポッドキャスト形式の対話</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>短いブリーフィング</value></data>
+  <data name="AudioFormat_Summary_Desc" xml:space="preserve"><value>ナレーターが資料をわかりやすく、まとまった形で要約します。</value></data>
+  <data name="AudioFormat_Podcast_Desc" xml:space="preserve"><value>2人の声: 司会者が質問し、専門家が説明します – 気軽な対話形式です。</value></data>
+  <data name="AudioFormat_Briefing_Desc" xml:space="preserve"><value>要点を簡潔に: 主なポイントと要点をまとめ、復習に最適です。</value></data>
+  <data name="AudioLength_Short" xml:space="preserve"><value>短い (約3分)</value></data>
+  <data name="AudioLength_Medium" xml:space="preserve"><value>中程度 (約8分)</value></data>
+  <data name="AudioLength_Long" xml:space="preserve"><value>長い (約15分)</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>ナレーター</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>司会者</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>専門家</value></data>
+  <data name="SpeechProvider_System" xml:space="preserve"><value>システム音声 (無料、オフライン)</value></data>
+  <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (クラウド、オーディオ ファイル)</value></data>
+  <data name="Speech_LocalAiHint" xml:space="preserve"><value>台本はローカルAIが作成します。読み上げには、システム音声 (オフライン) またはGemini TTS (オーディオ ファイル、2人の声によるポッドキャスト) を使用してください。</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>システム音声ではファイルをエクスポートできません – 直接読み上げるだけです。オーディオ ファイル (WAV) が必要な場合は、Gemini TTSを選択してください。</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>システム音声ではファイルをエクスポートできません – 直接読み上げるだけです。オーディオ ファイル (WAV) が必要な場合は、オフライン音声またはGemini TTSを選択してください。</value></data>
+  <data name="Speech_NotIncluded" xml:space="preserve"><value>この音声読み上げは、このバージョンには含まれていません。</value></data>
+  <data name="Speech_CheckFailed" xml:space="preserve"><value>確認に失敗しました: {error}</value></data>
+  <data name="Speech_Checking" xml:space="preserve"><value>音声読み上げを確認しています…</value></data>
+  <data name="Audio_GenerateScript" xml:space="preserve"><value>✨ 台本を作成</value></data>
+  <data name="Audio_GenerateFile" xml:space="preserve"><value>🎙️ オーディオ ファイルを生成</value></data>
+  <data name="Audio_NoScript" xml:space="preserve"><value>先に台本を作成するか選択してください。</value></data>
+  <data name="Audio_NoLivePlayback" xml:space="preserve"><value>{provider}は直接読み上げを行いません – 先にオーディオ ファイルを生成する ([{button}]) か、システム音声を選択してください。</value></data>
+  <data name="Audio_SegmentCount" xml:space="preserve"><value>{count, plural, other {#個のセグメント}}</value></data>
+  <data name="Audio_SegmentPosition" xml:space="preserve"><value>セグメント {number} / {total}</value></data>
+  <data name="Audio_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {segments} · オーディオ ファイル</value></data>
+  <data name="Audio_ProgressLive" xml:space="preserve"><value>{segments} · {minutes}</value></data>
+  <data name="Audio_ProgressLiveRemaining" xml:space="preserve"><value>{segments} · 残り{minutes}</value></data>
+  <data name="Audio_FilePreparing" xml:space="preserve"><value>オーディオ ファイルを準備しています…</value></data>
+  <data name="Audio_FilePart" xml:space="preserve"><value>パート {number} / {total} を生成しています…</value></data>
+  <data name="Audio_FileSaving" xml:space="preserve"><value>オーディオ ファイルを保存しています…</value></data>
+  <data name="Audio_FileCreated" xml:space="preserve"><value>✓ オーディオ ファイルを生成しました ({duration}分、{size} MB)。▶ で再生するか、WAVとしてエクスポートしてください。</value></data>
+  <data name="Audio_FileCancelled" xml:space="preserve"><value>オーディオ ファイルの生成はキャンセルされました。ファイルは保存されていません。既存のオーディオ ファイルは変更されません。</value></data>
+  <data name="Audio_FileUnchangedTip" xml:space="preserve"><value>不完全なファイルは保存されていません。既存のオーディオ ファイルは変更されません。</value></data>
+  <data name="Audio_FileFailed" xml:space="preserve"><value>⚠️ オーディオ ファイルを生成できませんでした: {error}</value></data>
+  <data name="Audio_FileDeleteFailed" xml:space="preserve"><value>⚠️ オーディオ ファイルを削除できませんでした (使用中)。後でもう一度お試しください。</value></data>
+  <data name="Audio_FileDeleted" xml:space="preserve"><value>✓ オーディオ ファイルを削除しました。台本は保持されます。</value></data>
+  <data name="Audio_FileExported" xml:space="preserve"><value>✓ オーディオ ファイルをエクスポートしました: {file}</value></data>
+  <data name="Audio_FileExportFailed" xml:space="preserve"><value>⚠️ オーディオ ファイルをエクスポートできませんでした: {error}</value></data>
+  <data name="Audio_SelectDocument" xml:space="preserve"><value>⚠️ 左側でドキュメントを1つ以上選択してください – そこから音声エピソードが作成されます。</value></data>
+  <data name="Audio_ScriptCancelled" xml:space="preserve"><value>台本の作成はキャンセルされました。</value></data>
+  <data name="Audio_ScriptInfo" xml:space="preserve"><value>{segments}、{minutes}</value></data>
+  <data name="Audio_ScriptCreatedRepaired" xml:space="preserve"><value>✓ 台本を作成しました ({info})。ただし、AIの応答が不完全だったため、最後の部分が欠けている可能性があります。</value></data>
+  <data name="Audio_TipEditScript" xml:space="preserve"><value>台本は直接編集したり、追記したりできます。</value></data>
+  <data name="Audio_TipShorter" xml:space="preserve"><value>完全な応答を得るには、短めの長さを選択するか、重点を入力してください。</value></data>
+  <data name="Audio_ScriptCreatedPlain" xml:space="preserve"><value>✓ 台本を作成しました ({info})。AIから通常のテキストが返されたため、セグメントに分割しました。</value></data>
+  <data name="Audio_TipCheckSpeakers" xml:space="preserve"><value>話者とセグメントを確認し、必要に応じて調整してください。</value></data>
+  <data name="Audio_ScriptCreated" xml:space="preserve"><value>✓ 台本「{title}」を作成しました ({info})。</value></data>
+  <data name="Audio_ScriptFailed" xml:space="preserve"><value>⚠️ 台本を作成できませんでした: {error}</value></data>
+  <data name="Audio_Deleted" xml:space="preserve"><value>✓ エピソード「{title}」を削除しました。</value></data>
+  <data name="Audio_NewSegmentText" xml:space="preserve"><value>新しいセグメント。</value></data>
+  <data name="Audio_SaveFailed" xml:space="preserve"><value>⚠️ 保存できませんでした: {error}</value></data>
+  <data name="Audio_ScriptExported" xml:space="preserve"><value>✓ 台本を{format}としてエクスポートしました: {file}</value></data>
+  <data name="Audio_Mp3NeedsFile" xml:space="preserve"><value>先にオーディオ ファイルを生成してください (Gemini TTS)。</value></data>
+  <data name="Audio_Mp3Estimate" xml:space="preserve"><value>約{size} MB (MP3、{kbps} kbps モノラル)</value></data>
+  <data name="Audio_Mp3Exported" xml:space="preserve"><value>✓ MP3をエクスポートしました: {file}</value></data>
+  <data name="Audio_Mp3Cancelled" xml:space="preserve"><value>MP3のエクスポートはキャンセルされました。不完全なファイルは保存されていません。</value></data>
+  <data name="Audio_Mp3Failed" xml:space="preserve"><value>⚠️ MP3をエクスポートできませんでした: {error}</value></data>
+  <data name="Video_Generate" xml:space="preserve"><value>🎬 動画を作成</value></data>
+  <data name="Video_GenerateAudio" xml:space="preserve"><value>🎙️ 音声を生成</value></data>
+  <data name="Video_AssembleAudio" xml:space="preserve"><value>音声を結合</value></data>
+  <data name="Video_SourcesUnknown" xml:space="preserve"><value>プレゼンテーションの作成元のドキュメントは保存されていません (以前のプレゼンテーション)。作成する前にスライドを確認してください。</value></data>
+  <data name="Video_SourcesMatch" xml:space="preserve"><value>作成元: {sources}</value></data>
+  <data name="Video_SourcesMismatch" xml:space="preserve"><value>プレゼンテーションの作成元: {sources}。選択中: {selected}。</value></data>
+  <data name="Video_NoDocumentChecked" xml:space="preserve"><value>ドキュメントなし</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ このプロファイルにはまだプレゼンテーションがありません。[プレゼンテーション] タブで作成するか、ここで新しいスライドを生成してください。</value></data>
+  <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ 新しいスライドを生成するには、左側でドキュメントを1つ以上選択してください。</value></data>
+  <data name="Video_BusySlides" xml:space="preserve"><value>AIが内容を構成し、スライドを作成しています…</value></data>
+  <data name="Video_BusyNarration" xml:space="preserve"><value>AIがスライドのナレーションを作成しています…</value></data>
+  <data name="Video_SceneCount" xml:space="preserve"><value>{count, plural, other {#個のシーン}}</value></data>
+  <data name="Video_CreatedInfo" xml:space="preserve"><value>{scenes}、{minutes}</value></data>
+  <data name="Video_FilledFromNotes" xml:space="preserve"><value>{count, plural, other {#枚のスライド}}についてはAIがテキストを返さなかったため、ノートまたは箇条書きのテキストを使用しています。</value></data>
+  <data name="Video_ResponseIncomplete" xml:space="preserve"><value>ただし、AIの応答は不完全でした。</value></data>
+  <data name="Video_CreatedWithNote" xml:space="preserve"><value>✓ 動画「{title}」を作成しました ({info})。{note}</value></data>
+  <data name="Video_TipEditNarration" xml:space="preserve"><value>各シーンのナレーションは、ダブルクリックして編集できます。</value></data>
+  <data name="Video_Created" xml:space="preserve"><value>✓ 動画「{title}」を作成しました ({info})。▶ で再生できます。</value></data>
+  <data name="Video_Cancelled" xml:space="preserve"><value>動画の作成はキャンセルされました。</value></data>
+  <data name="Video_Failed" xml:space="preserve"><value>⚠️ 動画を作成できませんでした: {error}</value></data>
+  <data name="Video_SlidesRefreshed" xml:space="preserve"><value>✓ スライドを更新しました ({count, plural, other {#枚}})。新しいスライドにはノートのテキストが使用されます。既存のナレーションは保持されます。</value></data>
+  <data name="Video_Deleted" xml:space="preserve"><value>✓ 動画「{title}」を削除しました。</value></data>
+  <data name="Video_FormatMarkdown" xml:space="preserve"><value>Markdownファイル (*.md)</value></data>
+  <data name="Video_ScriptExported" xml:space="preserve"><value>✓ ナレーションをエクスポートしました: {file}</value></data>
+  <data name="Video_NoVideo" xml:space="preserve"><value>先に動画を作成するか選択してください。</value></data>
+  <data name="Video_AudioOutdated" xml:space="preserve"><value>ナレーションまたはスライドが変更されました – 音声を再生成する (変更されたシーンのみ処理されます) か、システム音声を選択してください。</value></data>
+  <data name="Video_NoLivePlayback" xml:space="preserve"><value>{provider}は直接読み上げを行いません – 先に音声を生成する ([{button}]) か、システム音声を選択してください。</value></data>
+  <data name="Video_NoNarration" xml:space="preserve"><value>ナレーションのあるシーンがありません。</value></data>
+  <data name="Video_EstimateScenes" xml:space="preserve"><value>{scenes} · {estimate}</value></data>
+  <data name="Video_ScenesOfTotal" xml:space="preserve"><value>{total, plural, other {#個のシーン}}中{count}個</value></data>
+  <data name="Video_AudioAssembling" xml:space="preserve"><value>音声を結合しています…</value></data>
+  <data name="Video_AudioPreparing" xml:space="preserve"><value>音声を準備しています…</value></data>
+  <data name="Video_AudioSceneProgress" xml:space="preserve"><value>シーン {number} / {total} (スライド {slide}) を生成しています…</value></data>
+  <data name="Video_AudioNothingNew" xml:space="preserve"><value>再生成が必要なシーンはありませんでした。</value></data>
+  <data name="Video_AudioScenesNew" xml:space="preserve"><value>{count, plural, other {#個のシーン}}を再生成しました。</value></data>
+  <data name="Video_AudioDone" xml:space="preserve"><value>✓ 音声の準備ができました ({duration}分)。{fresh} ▶ で再生できます。</value></data>
+  <data name="Video_AudioCancelled" xml:space="preserve"><value>生成はキャンセルされました。{total, plural, other {#個のシーン}}中{done}個が完了し、保存されています – 次回は残りのシーンのみ処理されます。不完全なファイルは保存されていません。</value></data>
+  <data name="Video_AudioPartialTip" xml:space="preserve"><value>{total, plural, other {#個のシーン}}中{done}個が完了し、保存されています。不完全なファイルは保存されていません。</value></data>
+  <data name="Video_AudioFailed" xml:space="preserve"><value>⚠️ 音声を生成できませんでした: {error}</value></data>
+  <data name="Video_AudioUnchangedTip" xml:space="preserve"><value>不完全なファイルは保存されていません。既存のオーディオ ファイルは変更されません。</value></data>
+  <data name="Video_AudioDeleteFailed" xml:space="preserve"><value>⚠️ オーディオ ファイルを削除できませんでした (使用中)。後でもう一度お試しください。</value></data>
+  <data name="Video_AudioDeleted" xml:space="preserve"><value>✓ 音声を削除しました。ナレーションは保持されます。</value></data>
+  <data name="Video_SlideCount" xml:space="preserve"><value>{count, plural, other {#枚のスライド}}</value></data>
+  <data name="Video_SlidePosition" xml:space="preserve"><value>スライド {number} / {total}</value></data>
+  <data name="Video_Progress" xml:space="preserve"><value>{position} / {duration} · {scene}</value></data>
+  <data name="Video_ProgressApprox" xml:space="preserve"><value>{position} / 約{duration} · {scene}</value></data>
+  <data name="Video_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {scene} · オーディオ ファイル</value></data>
+  <data name="Video_HtmlEstimateAssemble" xml:space="preserve"><value>{size} · 音声あり ({format}) · 事前に音声が無料で結合されます</value></data>
+  <data name="Video_HtmlEstimateAudio" xml:space="preserve"><value>{size} · 音声あり ({format})</value></data>
+  <data name="Video_HtmlEstimateSilent" xml:space="preserve"><value>{size} · 音声なし</value></data>
+  <data name="Video_HtmlBusy" xml:space="preserve"><value>HTMLファイルを作成しています…</value></data>
+  <data name="Video_HtmlMp3Busy" xml:space="preserve"><value>音声をMP3に変換しています…</value></data>
+  <data name="Video_HtmlWriting" xml:space="preserve"><value>HTMLファイルを書き込んでいます…</value></data>
+  <data name="Video_HtmlSavedAudio" xml:space="preserve"><value>✓ HTMLファイルを保存しました ({size} MB、音声は{format}): {file}</value></data>
+  <data name="Video_HtmlSavedSilent" xml:space="preserve"><value>✓ HTMLファイルを保存しました ({size} MB、音声なし – スライドは一定の間隔で切り替わります): {file}</value></data>
+  <data name="Video_HtmlFailed" xml:space="preserve"><value>⚠️ HTMLをエクスポートできませんでした: {error}</value></data>
+  <data name="Video_Mp4Unavailable" xml:space="preserve"><value>この環境ではMP4エクスポートを利用できません。</value></data>
+  <data name="Video_Mp4CheckFailed" xml:space="preserve"><value>MP4の要件を確認できませんでした: {error}</value></data>
+  <data name="Video_Mp4Estimate" xml:space="preserve"><value>{slides} · {duration}分 · ファイル {size} · エクスポート所要時間 {time} · {audio}</value></data>
+  <data name="Video_Mp4WithAudio" xml:space="preserve"><value>音声あり (AAC)</value></data>
+  <data name="Video_Mp4Silent" xml:space="preserve"><value>音声なし、一定の間隔</value></data>
+  <data name="Video_Mp4SavedAudio" xml:space="preserve"><value>✓ MP4を保存しました ({size} MB、音声あり): {file}</value></data>
+  <data name="Video_Mp4SavedSilent" xml:space="preserve"><value>✓ MP4を保存しました ({size} MB、音声なし – スライドは一定の間隔で切り替わります): {file}</value></data>
+  <data name="Video_Mp4Busy" xml:space="preserve"><value>MP4ファイルを作成しています…</value></data>
+  <data name="Video_SelectVideo" xml:space="preserve"><value>先に動画を選択してください。</value></data>
+  <data name="Video_AssembleFirst" xml:space="preserve"><value>先に [{button}] を実行してください。</value></data>
+  <data name="Video_GenerateAudioFirst" xml:space="preserve"><value>先にGemini TTSで音声を生成してください。</value></data>
+  <data name="Video_Mp3TrackProgress" xml:space="preserve"><value>オーディオ トラックを変換しています ({percent}%)…</value></data>
+  <data name="Video_Mp3TrackSaved" xml:space="preserve"><value>✓ オーディオ トラックをMP3として保存しました: {file}</value></data>
+  <data name="Video_Mp3TrackBusy" xml:space="preserve"><value>オーディオ トラックをMP3として保存しています…</value></data>
+  <data name="Video_ExportCancelled" xml:space="preserve"><value>エクスポートはキャンセルされました。不完全なファイルは保存されていません。一時ファイルは削除されました。</value></data>
+  <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ レポートの動画はもう存在しません (削除されたか、別のプロファイルにあります)。</value></data>
+  <data name="Speech_Recheck" xml:space="preserve"><value>↻ 再確認</value></data>
+  <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>Windowsで{language, select, de {ドイツ語の音声} en {英語の音声} fr {フランス語の音声} es {スペイン語の音声} it {イタリア語の音声} pt {ポルトガル語の音声} nl {オランダ語の音声} pl {ポーランド語の音声} sv {スウェーデン語の音声} da {デンマーク語の音声} nb {ノルウェー語の音声} fi {フィンランド語の音声} cs {チェコ語の音声} sk {スロバキア語の音声} hu {ハンガリー語の音声} ro {ルーマニア語の音声} el {ギリシャ語の音声} bg {ブルガリア語の音声} hr {クロアチア語の音声} sl {スロベニア語の音声} uk {ウクライナ語の音声} ru {ロシア語の音声} ar {アラビア語の音声} zh {中国語の音声} ja {日本語の音声} other {この言語の音声}}をインストールするには: [設定] › [時刻と言語] › [言語と地域] › [{language, select, de {ドイツ語} en {英語} fr {フランス語} es {スペイン語} it {イタリア語} pt {ポルトガル語} nl {オランダ語} pl {ポーランド語} sv {スウェーデン語} da {デンマーク語} nb {ノルウェー語 (ブークモール)} fi {フィンランド語} cs {チェコ語} sk {スロバキア語} hu {ハンガリー語} ro {ルーマニア語} el {ギリシャ語} bg {ブルガリア語} hr {クロアチア語} sl {スロベニア語} uk {ウクライナ語} ru {ロシア語} ar {アラビア語} zh {中国語 (簡体字)} ja {日本語} other {該当する言語}}] (表示されない場合は先に [言語の追加]) › [言語のオプション] › [テキスト読み上げ] をダウンロードします (Windows 11では [時刻と言語] › [音声認識] › [音声の管理] › [音声を追加] でも追加できます)。その後、StudyScopeを再起動してください。</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>Linuxでは、組み込みのブラウザー コンポーネント (WebKitGTK) が音声読み上げに対応していないことがよくあります。代わりにGemini TTSを使用してください – オーディオ ファイルも同時に作成されます。</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>Linuxでは、組み込みのブラウザー コンポーネント (WebKitGTK) が音声読み上げに対応していないことがよくあります。代わりにオフライン音声またはGemini TTSを使用してください – オーディオ ファイルも同時に作成されます。</value></data>
+  <data name="Voice_NotSupported" xml:space="preserve"><value>お使いのシステムには音声読み上げ機能がありません。</value></data>
+  <data name="Voice_UseGemini" xml:space="preserve"><value>Gemini TTSを使用して、エピソードをオーディオ ファイルとして生成してください。</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>オフライン音声またはGemini TTSを使用して、エピソードをオーディオ ファイルとして生成してください。</value></data>
+  <data name="Voice_NoneInstalled" xml:space="preserve"><value>音声がインストールされていません。</value></data>
+  <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>準備完了 – ただし、{language, select, de {ドイツ語の} en {英語の} fr {フランス語の} es {スペイン語の} it {イタリア語の} pt {ポルトガル語の} nl {オランダ語の} pl {ポーランド語の} sv {スウェーデン語の} da {デンマーク語の} nb {ノルウェー語の} fi {フィンランド語の} cs {チェコ語の} sk {スロバキア語の} hu {ハンガリー語の} ro {ルーマニア語の} el {ギリシャ語の} bg {ブルガリア語の} hr {クロアチア語の} sl {スロベニア語の} uk {ウクライナ語の} ru {ロシア語の} ar {アラビア語の} zh {中国語の} ja {日本語の} other {対応する}}音声が見つからないため、別の言語の音声でテキストを読み上げます。</value></data>
+  <data name="Voice_OnlyOnline" xml:space="preserve"><value>準備完了 – {count, plural, other {{language, select, de {ドイツ語の} en {英語の} fr {フランス語の} es {スペイン語の} it {イタリア語の} pt {ポルトガル語の} nl {オランダ語の} pl {ポーランド語の} sv {スウェーデン語の} da {デンマーク語の} nb {ノルウェー語の} fi {フィンランド語の} cs {チェコ語の} sk {スロバキア語の} hu {ハンガリー語の} ro {ルーマニア語の} el {ギリシャ語の} bg {ブルガリア語の} hr {クロアチア語の} sl {スロベニア語の} uk {ウクライナ語の} ru {ロシア語の} ar {アラビア語の} zh {中国語の} ja {日本語の} other {対応する}}オンライン音声が#個}}あります。オンライン音声はテキストを製造元 (Microsoft) に送信します。{language, select, de {ドイツ語の} en {英語の} fr {フランス語の} es {スペイン語の} it {イタリア語の} pt {ポルトガル語の} nl {オランダ語の} pl {ポーランド語の} sv {スウェーデン語の} da {デンマーク語の} nb {ノルウェー語の} fi {フィンランド語の} cs {チェコ語の} sk {スロバキア語の} hu {ハンガリー語の} ro {ルーマニア語の} el {ギリシャ語の} bg {ブルガリア語の} hr {クロアチア語の} sl {スロベニア語の} uk {ウクライナ語の} ru {ロシア語の} ar {アラビア語の} zh {中国語の} ja {日本語の} other {対応する}}オフライン音声はインストールされていません。</value></data>
+  <data name="Voice_Ready" xml:space="preserve"><value>準備完了 – {count, plural, other {{language, select, de {ドイツ語の} en {英語の} fr {フランス語の} es {スペイン語の} it {イタリア語の} pt {ポルトガル語の} nl {オランダ語の} pl {ポーランド語の} sv {スウェーデン語の} da {デンマーク語の} nb {ノルウェー語の} fi {フィンランド語の} cs {チェコ語の} sk {スロバキア語の} hu {ハンガリー語の} ro {ルーマニア語の} el {ギリシャ語の} bg {ブルガリア語の} hr {クロアチア語の} sl {スロベニア語の} uk {ウクライナ語の} ru {ロシア語の} ar {アラビア語の} zh {中国語の} ja {日本語の} other {対応する}}音声を#個}}利用できます。</value></data>
+  <data name="Voice_WindowsMoreVoices" xml:space="preserve"><value>Windowsで{language, select, de {ドイツ語の音声 (例: 「Stefan」)} en {英語の音声 (例: 「David」)} fr {フランス語の音声} es {スペイン語の音声} it {イタリア語の音声} pt {ポルトガル語の音声} nl {オランダ語の音声} pl {ポーランド語の音声} sv {スウェーデン語の音声} da {デンマーク語の音声} nb {ノルウェー語の音声} fi {フィンランド語の音声} cs {チェコ語の音声} sk {スロバキア語の音声} hu {ハンガリー語の音声} ro {ルーマニア語の音声} el {ギリシャ語の音声} bg {ブルガリア語の音声} hr {クロアチア語の音声} sl {スロベニア語の音声} uk {ウクライナ語の音声} ru {ロシア語の音声} ar {アラビア語の音声} zh {中国語の音声} ja {日本語の音声} other {この言語の音声}}を追加するには: [設定] › [時刻と言語] › [言語と地域] › [{language, select, de {ドイツ語} en {英語} fr {フランス語} es {スペイン語} it {イタリア語} pt {ポルトガル語} nl {オランダ語} pl {ポーランド語} sv {スウェーデン語} da {デンマーク語} nb {ノルウェー語 (ブークモール)} fi {フィンランド語} cs {チェコ語} sk {スロバキア語} hu {ハンガリー語} ro {ルーマニア語} el {ギリシャ語} bg {ブルガリア語} hr {クロアチア語} sl {スロベニア語} uk {ウクライナ語} ru {ロシア語} ar {アラビア語} zh {中国語 (簡体字)} ja {日本語} other {該当する言語}}] › [言語のオプション] › [テキスト読み上げ] をダウンロードします。その後、ここで [{recheck}] をクリックするか、StudyScopeを再起動してください。</value></data>
+  <data name="Voice_OnlyOneVoice" xml:space="preserve"><value>2人の話者に対して、{language, select, de {ドイツ語の} en {英語の} fr {フランス語の} es {スペイン語の} it {イタリア語の} pt {ポルトガル語の} nl {オランダ語の} pl {ポーランド語の} sv {スウェーデン語の} da {デンマーク語の} nb {ノルウェー語の} fi {フィンランド語の} cs {チェコ語の} sk {スロバキア語の} hu {ハンガリー語の} ro {ルーマニア語の} el {ギリシャ語の} bg {ブルガリア語の} hr {クロアチア語の} sl {スロベニア語の} uk {ウクライナ語の} ru {ロシア語の} ar {アラビア語の} zh {中国語の} ja {日本語の} other {対応する}}音声が1つしかインストールされていません – 両方とも同じ声になります。</value></data>
+  <data name="Voice_NoMatchingGender" xml:space="preserve"><value>「{role}」用の{gender, select, male {男性} other {女性}}の{language, select, de {ドイツ語の} en {英語の} fr {フランス語の} es {スペイン語の} it {イタリア語の} pt {ポルトガル語の} nl {オランダ語の} pl {ポーランド語の} sv {スウェーデン語の} da {デンマーク語の} nb {ノルウェー語の} fi {フィンランド語の} cs {チェコ語の} sk {スロバキア語の} hu {ハンガリー語の} ro {ルーマニア語の} el {ギリシャ語の} bg {ブルガリア語の} hr {クロアチア語の} sl {スロベニア語の} uk {ウクライナ語の} ru {ロシア語の} ar {アラビア語の} zh {中国語の} ja {日本語の} other {対応する}}音声がインストールされていません – 「{voice}」を使用します。</value></data>
+  <data name="Appearance_LanguageSystem" xml:space="preserve"><value>システム設定に従う</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>既定</value></data>
+  <data name="OutputLanguage_FollowUi" xml:space="preserve"><value>インターフェイスと同じ</value></data>
+  <data name="OutputLanguage_FollowDocuments" xml:space="preserve"><value>ドキュメントと同じ</value></data>
+  <data name="OutputLanguage_Hint" xml:space="preserve"><value>このプロファイルの新しい結果に適用されます。チャットでは次の質問から適用されます。既存の結果は、追加した場合も元の言語のままです。</value></data>
+  <data name="OutputLanguage_DocumentsHint" xml:space="preserve"><value>現在検出できるのは次の言語のみです: {languages}。資料の言語がはっきりしない場合は、インターフェイスの言語が使用されます。</value></data>
+  <data name="OutputLanguage_BadgeTooltip" xml:space="preserve"><value>コンテンツの言語: {language}</value></data>
+  <data name="Fallback_Titled" xml:space="preserve"><value>{kind}: {source}</value></data>
+  <data name="Fallback_Documents" xml:space="preserve"><value>資料: {profile}</value></data>
+  <data name="Settings_NumberedLabel" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="OutputLanguage_Saved" xml:space="preserve"><value>✓ 保存しました</value></data>
+  <data name="OutputLanguage_SaveFailed" xml:space="preserve"><value>言語を保存できませんでした: {error}</value></data>
+  <data name="Menu_SettingsWebSearch" xml:space="preserve"><value>Web検索</value></data>
+  <data name="WebSearch_ProviderNone" xml:space="preserve"><value>検索サービスなし</value></data>
+  <data name="WebSearch_TestOk" xml:space="preserve"><value>✓ {provider}への接続は正常です (「StudyScope」の検索結果: {count, plural, other {#件}})。</value></data>
+  <data name="WebSearch_TestFailed" xml:space="preserve"><value>テストに失敗しました: {error}</value></data>
+  <data name="WebSearch_Saved" xml:space="preserve"><value>✓ Web検索の設定を保存しました。</value></data>
+  <data name="WebSearch_KeyMissing" xml:space="preserve"><value>TavilyのAPIキーを入力してください。</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>SearXNGインスタンスの有効なアドレスを入力してください (httpまたはhttps、例: http://localhost:8888)。</value></data>
+  <data name="WebSearch_Verifying" xml:space="preserve"><value>{provider}へのアクセスを確認しています…</value></data>
+  <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ {provider}へのアクセスを確認し、設定を保存しました。</value></data>
+  <data name="WebSearch_Usage" xml:space="preserve"><value>Tavilyによる今月の使用量: {limitCount, plural, other {{limit}クレジット}}中{used}。新しい検索がTavilyで集計されるまでに時間がかかる場合があります。</value></data>
+  <data name="WebSearch_UsageNoLimit" xml:space="preserve"><value>Tavilyによる今月の使用量: {usedCount, plural, other {{used}クレジット}}。新しい検索がTavilyで集計されるまでに時間がかかる場合があります。</value></data>
+  <data name="WebSearch_CheckUsedCredit" xml:space="preserve"><value>検索を伴わない確認方法を利用できなかったため、確認のために検索を1回実行しました (1クレジット)。</value></data>
+  <data name="WebSearch_VerifyRejected" xml:space="preserve"><value>保存されていません: {error}</value></data>
+  <data name="WebSearch_VerifyUnreachable" xml:space="preserve"><value>アクセスを確認できませんでした: {error} このまま設定を保存することもできます。</value></data>
+  <data name="WebSearch_SavedLimit" xml:space="preserve"><value>保存しました – アクセスは有効ですが、次の問題があります: {error}</value></data>
+  <data name="WebSearch_SavedUnverified" xml:space="preserve"><value>保存しましたが、確認はされていません。アクセスが機能するかどうかは、次回のWeb検索でわかります。</value></data>
+  <data name="WebSearch_KeyFormatWarning" xml:space="preserve"><value>Tavilyのキーは通常「tvly-」で始まります。キー全体が貼り付けられているか確認してください。</value></data>
+  <data name="KeyProtection_WindowsAccount" xml:space="preserve"><value>🔒 キーは暗号化され、お使いのWindowsアカウントに関連付けて保存されます。</value></data>
+  <data name="KeyProtection_Fallback" xml:space="preserve"><value>このシステムでは、キーは難読化して保存されるだけで、オペレーティング システムによって保護されません。ユーザー データをコピーした人はキーを読み取ることができます。</value></data>
+  <data name="KeyProtection_Unreadable" xml:space="preserve"><value>保存されたキーは、別のコンピューターまたは別のユーザー アカウントで保存されたため、ここでは読み取れません。もう一度入力してください。</value></data>
+  <data name="KeyProtection_Discard" xml:space="preserve"><value>保存されたキーを削除</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 キーは暗号化して保存されます。その暗号化キーは、お使いのLinuxアカウントのキーリングで保管されます。</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 お使いのLinuxアカウントのキーリングで保護されています (現在ロック中)。</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>キーリング サービス (GNOMEキーリング、KWalletなど) が見つかりません: キーは難読化して保存されるだけです。ユーザー データをコピーした人はキーを読み取ることができます。</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>既定のキーリングが設定されていません (デスクトップにサインインしていない場合など): キーは難読化して保存されるだけです。ユーザー データをコピーした人はキーを読み取ることができます。</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>保存されたキーはロックされたキーリングにあります。キーは保持され、保存時または接続のテスト時にロックが解除されます。</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ キーリングがロックされたままのため、保存されたキーを使用できません。StudyScopeから求められたらロックを解除してください。</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 キーリングのロック解除を待っています… キーリングのウィンドウで確認してください。</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>オフライン音声 (無料、ローカル、オーディオ ファイル)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes}の音声 · 約{size} MB (WAV) · 無料、インターネット不要</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>プログラム (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>プログラムと音声「{voice}」</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>音声「{voice}」</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>ダウンロード済み</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>未ダウンロード</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>女性</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>男性</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>約{size} MB</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>{item}をダウンロードしますか? {source}から約{size} MBです。テキストがネットワークに送信されることはありません – ファイルを取得するだけです。各ファイルはチェックサムで検証されます。</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (StudyScopeのリリース)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHubとHugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {size} MB中{percent}%</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>{item}をダウンロードして検証しました。</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>ダウンロードはキャンセルされました – 不完全なファイルは削除されました。</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>{item}を削除しました。</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>{item}を完全には削除できませんでした (ファイルが使用中の可能性があります)。実行中の生成処理を終了してから、もう一度お試しください。</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>オフライン音声 (ローカルで無料で生成されるオーディオ ファイル) は、WindowsとLinux (いずれも64ビット、x64) で利用できます。このシステムでは、システム音声またはGemini TTSを使用できます。</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>このLinuxはオフライン音声を使用するには古すぎます (glibc {found}、{required}以降が必要)。Ubuntu 22.04、Debian 12、Fedora 35以降で動作します – それまではシステム音声またはGemini TTSを使用できます。</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>オフライン音声に必要なMicrosoft Visual C++ ランタイム (x64) がありません。StudyScopeには同梱されていません – Microsoftの公式インストーラーでインストールしてから、もう一度確認してください。</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>このバージョンのStudyScope用のオフライン音声のプログラムはまだ用意されていません。</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>アドレスを開けませんでした: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>プログラムは音声と一緒に使用する場合にのみ必要です。オフライン音声を使用しなくなった場合は削除してください。</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>プログラムと音声「{voice}」をダウンロードして検証しました。</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>プログラムの更新があります (約{size} MB)</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>プログラムの更新 (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>{item}をダウンロードしますか? {source}から約{size} MBです。テキストがネットワークに送信されることはありません – ファイルを取得するだけです。各ファイルはチェックサムで検証されます。以前のバージョン (Piper {old}) は、更新が正常に完了してから削除されます。音声はそのまま保持されます。</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>プログラムを更新し (Piper {version})、検証しました。音声はそのまま保持されます。</value></data>
+  <data name="Menu_ReportTranslation" xml:space="preserve"><value>翻訳の誤りを報告</value></data>
+</root>

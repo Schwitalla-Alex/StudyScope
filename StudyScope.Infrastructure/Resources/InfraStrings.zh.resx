@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>自定义 AI 服务</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider} 未及时响应（超时）。请检查网络连接后重试。</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider} 未及时响应（{seconds} 秒后超时）。请重试或减少选中的文档。</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>未配置有效的 AI 提供商。</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider} 返回了意外的响应。请在设置中检查模型和服务器地址。</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>尚未为 Google Gemini 保存 API 密钥。请在设置中输入。</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS（云端，音频文件）</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>请在“⚙️ 设置 › 文本转语音”中输入 Gemini API 密钥（可在 Google AI Studio 免费获取）。配置文件的聊天 AI 可以保持不变。</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>来自配置文件 AI 设置的密钥（Google Gemini）</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>文本转语音的单独密钥</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>无密钥</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>就绪 – 使用配置文件 AI 设置中的密钥（Google Gemini）。</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>就绪 – 使用文本转语音的单独密钥。</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>没有 Gemini TTS 的 API 密钥。</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>没有 Gemini TTS 的 API 密钥。{hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>多语言</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider} 未及时响应（{seconds} 秒后超时）。请检查网络连接后重试。</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ 已成功连接到 Gemini TTS – 模型“{model}”可用（{source}）。此测试未产生任何费用。</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>脚本为空，没有可朗读的内容。</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider} 返回的音频格式不符合预期。请重试。</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider} 返回的音频格式不符合预期（{mime}）。请重试。</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider} 未及时响应（{minutes, plural, other {# 分钟}}后超时）。请重试；如果段落很长，请缩短文本。</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider} 返回了意外的响应。请重试。</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider} 未返回音频数据。可能是文本被内容筛选器拦截，或该模型不生成语音。请重试、改写该段落，或在“⚙️ 设置 › 文本转语音”中检查模型名称。</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>Gemini API 密钥被拒绝（无效或已过期）。请在“⚙️ 设置 › 文本转语音”或 AI 设置中检查密钥——可在 Google AI Studio 免费获取新密钥。</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>Gemini API 密钥无权访问文本转语音（HTTP {status}）。请在 Google AI Studio 中检查密钥是否有效，以及是否已为项目启用 Gemini API。</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>在 Gemini 中找不到模型“{model}”。请在“⚙️ 设置 › 文本转语音”中检查模型名称（默认：{default}）。</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Gemini TTS 配额已用完或请求过多（HTTP 429）。免费层级有每分钟和每日限制：请稍等片刻（或等到明天）后重试，或在 Google AI Studio 中启用结算。</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>此密钥在你所在的区域无法使用 Gemini TTS（HTTP 400）。请在 Google AI Studio 中检查可用性。</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Gemini 拒绝了请求（HTTP 400）。模型“{model}”可能不生成语音——请在“⚙️ 设置 › 文本转语音”中检查模型名称（默认：{default}）。</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTS 当前负载过高或出现故障（HTTP {status}）。请几分钟后重试。</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>输入的路径“{path}”无效，将使用自动找到的 ffmpeg。</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>已找到 ffmpeg {version}：{path}（{abilities}）。</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>此 ffmpeg 缺少 {codecs}。请安装完整版本——{hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>在“{path}”中找不到 ffmpeg 或无法启动，而且在此计算机的其他位置也找不到。</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>在此计算机上找不到 ffmpeg（PATH、WinGet 文件夹）。</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>在此计算机上找不到 ffmpeg（PATH、/usr/bin）。</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>无法启动 ffmpeg：{error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpeg 因错误而中止（代码 {code}）。未保存不完整的文件。请检查目标文件夹的可用磁盘空间和写入权限；技术信息见详细信息。</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>此 ffmpeg 缺少 MP3 编码器（libmp3lame）。{hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>此 ffmpeg 无法写入使用 H.264 和 AAC 的 MP4。</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>在 Linux 上，MP4 导出需要 fontconfig 库：运行“sudo apt install libfontconfig1”，然后重启 StudyScope。</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>请重新安装 StudyScope（libSkiaSharp 文件缺失或已损坏）。</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>无法加载用于绘制幻灯片图像的图形库（SkiaSharp）：{error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharp 已禁用（STUDYSCOPE_DISABLE_SKIA=1）。</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>就绪 – ffmpeg {version}。</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>该视频没有幻灯片。</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>正在绘制幻灯片图像（{done}/{total}）…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>正在编码视频…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>正在编码视频（{percent}%）…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>完成。</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>无声：Gemini 音频文件已过时（旁白或幻灯片已更改）。幻灯片将按估算的朗读时长以固定节奏播放（{minutes}）。</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>无声：没有 Gemini 音频文件（系统语音无法录制）。幻灯片将按估算的朗读时长以固定节奏播放（{minutes}）。</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>缺少幻灯片 {number} 的最新音频文件。请重新生成音频文件。</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>该视频不包含旁白，没有可合并的内容。</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>不支持的音频格式“{mime}”。</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>该 WAV 文件已压缩（格式 {format}）。</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>WAV 数据不包含音频块。</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>不支持的位深度（{bits} 位）。</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>各音频部分的格式不同（{rate} Hz/{channels} 声道与 {otherRate} Hz/{otherChannels} 声道）。</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>缺少 Tavily 的 API 密钥。请在“设置 › 网络搜索”中输入。</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>SearXNG 实例的地址无效。仅允许 http 和 https 地址，例如 http://localhost:8888。</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>SearXNG 实例拒绝 JSON 格式的请求（HTTP 403）。必须在该实例中启用 JSON 格式（settings.yml 中的 search › formats: json）。</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>SearXNG 实例未返回 JSON。请检查地址，以及该实例是否已启用 JSON 格式。</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>就绪 – 密钥位于已锁定的密钥环中，将在生成时解锁。</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>离线语音（Piper，本地，音频文件）</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>就绪 – 语音 {voice}，离线且免费</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>在此系统上不可用。</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>离线语音适用于 Windows 和 Linux（均为 64 位，x64）。</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>此 Linux 系统版本过旧，无法使用离线语音（glibc {found}，需要 {required} 或更高版本）。</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>它可在 Ubuntu 22.04、Debian 12、Fedora 35 或更高版本上运行。在此之前，你可以使用系统语音或 Gemini TTS。</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>离线语音程序无法在此 Linux 系统上运行，因为某个系统库版本过旧（{requirement}）。离线语音需要 Ubuntu 22.04、Debian 12、Fedora 35 或更高版本。</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>离线语音程序缺少一个库（{library}）。如果它是系统库，请通过包管理器安装；否则请在“⚙️ 设置 › 文本转语音”中删除该程序并重新下载。</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>不允许运行离线语音程序。你的主文件夹是否位于以“noexec”方式挂载的驱动器上？如果不是，请在“⚙️ 设置 › 文本转语音”中删除该程序并重新下载。</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>离线语音程序与此系统不匹配。它需要带有 glibc 的 Linux（x64），例如 Ubuntu、Debian 或 Fedora。</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>离线语音程序已被系统终止（信号 {signal}），例如由于内存不足。请关闭其他程序后重试。</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>离线语音程序在试运行时未响应，因此未完成设置。请重试。</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>缺少 Microsoft Visual C++ 运行时。</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>请在“⚙️ 设置 › 文本转语音”中通过指向 Microsoft 官方安装程序的按钮进行安装，然后重新检查。</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>尚未设置。</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>请在“⚙️ 设置 › 文本转语音”中一次性下载程序和语音（免费，之后无需联网即可使用）。</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>没有适用于{language}的离线语音。</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>目前提供离线语音的语言：{languages}。</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>尚未下载{language}的语音。</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>离线语音无法生成音频文件（错误代码 {code}）。请在“⚙️ 设置 › 文本转语音”中检查程序和语音是否完整，如有需要请重新下载。</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>无法启动离线语音程序。请在“⚙️ 设置 › 文本转语音”中重新下载。</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>离线语音程序需要 Microsoft Visual C++ 运行时。请在“⚙️ 设置 › 文本转语音”中安装，然后重试。</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>离线语音在 {minutes, plural, other {# 分钟}}内未完成，已被中止。请重试；如果脚本很长，请拆分成较小的部分。</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>离线语音未返回段落 {number} 的音频。请重试。</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>离线语音工作正常：{voice}，试听语音时长 {seconds} 秒。</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>下载失败（HTTP {status}）。请检查网络连接，稍后重试。</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>无法访问下载服务器。请检查网络连接后重试。</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>下载的文件“{file}”与存储的校验和不匹配，已被删除。请重试；如果再次出现此问题，请报告。</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>离线语音的程序包无效，未解压。</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>此版本的 StudyScope 尚未提供离线语音程序。</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>无法保存离线语音文件：{error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>此语音不在 StudyScope 的目录中。</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>有可用的程序更新（约 {size} MB）。</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>此版本的 StudyScope 需要更新版本的程序。请在“⚙️ 设置 › 文本转语音 › 离线语音”中进行一次更新——你的语音将被保留。</value></data>
+</root>
