@@ -1,7 +1,7 @@
-@* Einheitliche Darstellung einer Folie für Präsentation (Übersicht, Hauptansicht, Vortrag, Druck) und Video.
+﻿@* Einheitliche Darstellung einer Folie für Präsentation (Übersicht, Hauptansicht, Vortrag, Druck) und Video.
    Maße in cqw (relativ zur Folienbreite), Stil in wwwroot/css/studyscope-slides.css. *@
 
-<div class="@CssClass">
+<div class="@CssClass" lang="@Language" dir="@TextDirection.Of(Language)">
     <div class="pp-slide-content">
         @if (Slide.Kind == SlideKind.Title)
         {
@@ -40,6 +40,9 @@
 
     /// <summary>Anzahl sichtbarer Stichpunkte (null = alle); weitere werden ausgeblendet und sanft eingeblendet.</summary>
     [Parameter] public int? VisibleBullets { get; set; }
+
+    /// <summary>Sprache der Folien (Ergebnissprache, z. B. „ar“) – bestimmt <c>lang</c> und Schreibrichtung; null = wie Umgebung.</summary>
+    [Parameter] public string? Language { get; set; }
 
     private string CssClass => SlideLayout.CssClass(Slide);
 }

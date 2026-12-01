@@ -1,4 +1,4 @@
-@using System.Globalization
+﻿@using System.Globalization
 @using Microsoft.JSInterop
 @using StudyScope.Core.Interfaces
 @using StudyScope.UI.Services
@@ -258,7 +258,7 @@
                 </div>
 
                 <!-- Szenen -->
-                <div class="vd-scenes">
+                <div class="vd-scenes" lang="@video.Language" dir="@TextDirection.Of(video.Language)">
                     @for (var i = 0; i < total; i++)
                     {
                         var index = i;
@@ -269,7 +269,7 @@
                             <div class="vd-scene-thumb" title="@UiStrings.Video_ShowSlide" @onclick="() => VdVm.GoToSceneAsync(index)">
                                 @if (slide != null)
                                 {
-                                    <SlideView Slide="slide" Number="index + 1" Total="total" PresentationTitle="@video.PresentationTitle" />
+                                    <SlideView Slide="slide" Number="index + 1" Total="total" PresentationTitle="@video.PresentationTitle" Language="@video.Language" />
                                 }
                             </div>
                             <div class="vd-scene-body">
@@ -466,14 +466,15 @@
         var slide = video.SlideAt(index);
         if (slide == null) return;
         <div class="vd-fade" @key="@($"{video.Id}-{index}")">
-            <SlideView Slide="slide" Number="index + 1" Total="video.Scenes.Count" PresentationTitle="@video.PresentationTitle" VisibleBullets="VdVm.VisibleBulletCount" />
+            <SlideView Slide="slide" Number="index + 1" Total="video.Scenes.Count" PresentationTitle="@video.PresentationTitle" Language="@video.Language" VisibleBullets="VdVm.VisibleBulletCount" />
         </div>
     };
 
     /// <summary>Steuerleiste: ⏮ ▶/⏸ ⏭ ⏹, Fortschritt (zum Springen ziehen/klicken), Tempo, Vollbild.</summary>
     private RenderFragment PlayerControls(bool presenting) => __builder =>
     {
-        <div class="vd-player">
+        @* Mediensteuerung und Zeitleiste immer links nach rechts (auch bei Arabisch), Texte mit dir="auto" *@
+        <div class="vd-player" dir="ltr">
             <button class="vd-play-btn" title="@UiStrings.Video_PreviousSlide" aria-label="@UiStrings.Video_PreviousSlide" disabled="@(!VdVm.CanPlay || !VdVm.CanGoPrevious)" @onclick="VdVm.PreviousAsync">⏮</button>
             <button class="vd-play-btn main" title="@(VdVm.PlayDisabledReason ?? (VdVm.IsPlaying && !VdVm.IsPaused ? UiStrings.Video_PauseKey : UiStrings.Video_PlayKey))"
                     disabled="@(!VdVm.CanPlay)" @onclick="VdVm.TogglePlayPauseAsync">
@@ -484,9 +485,9 @@
             <div style="flex: 1; min-width: 160px;">
                 <input type="range" class="vd-range" min="0" max="1000" step="1" value="@((int)Math.Round(VdVm.Progress * 1000))"
                        title="@UiStrings.Video_SeekTitle" disabled="@(!VdVm.HasVideo)" @onchange="SeekAsync" />
-                <div class="vd-meta" style="margin-top: 1px;">@VdVm.ProgressText @(VdVm.IsPaused ? $"· {UiStrings.Common_Paused}" : "") @(VdVm.IsEnded ? $"· {UiStrings.Video_Ended}" : "")</div>
+                <div class="vd-meta" dir="auto" style="margin-top: 1px;">@VdVm.ProgressText @(VdVm.IsPaused ? $"· {UiStrings.Common_Paused}" : "") @(VdVm.IsEnded ? $"· {UiStrings.Video_Ended}" : "")</div>
             </div>
-            <label class="vd-meta" style="display: inline-flex; align-items: center; gap: 6px;" title="@UiStrings.Common_TempoTitle">
+            <label class="vd-meta" dir="auto" style="display: inline-flex; align-items: center; gap: 6px;" title="@UiStrings.Common_TempoTitle">
                 @UiStrings.Common_Tempo
                 <select class="vd-select" value="@VdVm.Rate.ToString("0.##", CultureInfo.InvariantCulture)" @onchange="RateChangedAsync">
                     @foreach (var rate in Rates)

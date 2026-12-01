@@ -1,4 +1,4 @@
-@using System.Globalization
+﻿@using System.Globalization
 @using Microsoft.JSInterop
 @using StudyScope.Core.Interfaces
 @using StudyScope.UI.Services
@@ -221,8 +221,9 @@
                         </div>
                     </div>
 
-                    <!-- Player -->
-                    <div class="au-player">
+                    <!-- Player: Mediensteuerung und Fortschritt immer links nach rechts (auch bei Arabisch, wie übliche Player);
+                         Texte darin folgen mit dir="auto" ihrem Inhalt -->
+                    <div class="au-player" dir="ltr">
                         <button class="au-play-btn" title="@UiStrings.Audio_PreviousSegment" aria-label="@UiStrings.Audio_PreviousSegment" disabled="@(!AuVm.CanPlay || !AuVm.CanGoPrevious)" @onclick="AuVm.PreviousAsync">⏮</button>
                         <button class="au-play-btn main" title="@(AuVm.PlayDisabledReason ?? (AuVm.IsPlaying && !AuVm.IsPaused ? UiStrings.Common_Pause : UiStrings.Common_Play))"
                                 disabled="@(!AuVm.CanPlay)" @onclick="AuVm.TogglePlayPauseAsync">
@@ -232,9 +233,9 @@
                         <button class="au-play-btn" title="@UiStrings.Common_Stop" aria-label="@UiStrings.Common_Stop" disabled="@(!AuVm.IsPlaying)" @onclick="AuVm.StopAsync">⏹</button>
                         <div style="flex: 1; min-width: 160px;">
                             <div class="au-bar"><div class="au-bar-fill" style="width: @(Percent(AuVm.Progress))%;"></div></div>
-                            <div class="au-meta" style="margin-top: 3px;">@AuVm.ProgressText @(AuVm.IsPaused ? $"· {UiStrings.Common_Paused}" : "")</div>
+                            <div class="au-meta" dir="auto" style="margin-top: 3px;">@AuVm.ProgressText @(AuVm.IsPaused ? $"· {UiStrings.Common_Paused}" : "")</div>
                         </div>
-                        <label class="au-meta" style="display: inline-flex; align-items: center; gap: 6px;" title="@UiStrings.Common_TempoTitle">
+                        <label class="au-meta" dir="auto" style="display: inline-flex; align-items: center; gap: 6px;" title="@UiStrings.Common_TempoTitle">
                             @UiStrings.Common_Tempo
                             <select class="au-select" value="@AuVm.Rate.ToString("0.##", CultureInfo.InvariantCulture)" @onchange="RateChangedAsync">
                                 @foreach (var rate in Rates)
@@ -253,7 +254,7 @@
                 </div>
 
                 <!-- Skript -->
-                <div class="au-script">
+                <div class="au-script" lang="@summary.Language" dir="@TextDirection.Of(summary.Language)">
                     @for (var i = 0; i < summary.Segments.Count; i++)
                     {
                         var index = i;

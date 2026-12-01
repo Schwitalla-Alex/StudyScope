@@ -454,9 +454,9 @@
                         _ => UiStrings.Quiz_Hint_Single
                     })
                 </div>
-                <div class="qz-question">@question.Text</div>
+                <div class="qz-question" lang="@question.Language" dir="@TextDirection.Of(question.Language)">@question.Text</div>
 
-                <div class="qz-options">
+                <div class="qz-options" lang="@question.Language" dir="@TextDirection.Of(question.Language)">
                     @for (var i = 0; i < question.Options.Count; i++)
                     {
                         var index = i;
@@ -742,7 +742,7 @@
         if (QuizVm.Screen != QuizScreen.Running || QuizVm.Session is not { Current: { } item } session)
             return;
 
-        var key = e.Key ?? string.Empty;
+        var key = TextDirection.LogicalArrowKey(e.Key ?? string.Empty, TextDirection.UiIsRightToLeft);
         if (key.Length == 1)
         {
             var c = char.ToUpperInvariant(key[0]);

@@ -1,4 +1,4 @@
-@using Microsoft.JSInterop
+﻿@using Microsoft.JSInterop
 @using StudyScope.UI.Services
 @using StudyScope.ViewModels.DataTable
 @inject DataTableViewModel DtVm
@@ -286,7 +286,7 @@
                     </div>
 
                     <div class="dt-scroll">
-                        <table class="dt-table">
+                        <table class="dt-table" lang="@selected.Language" dir="@TextDirection.Of(selected.Language)">
                             <thead>
                                 <tr>
                                     @for (var c = 0; c < selected.Columns.Count; c++)

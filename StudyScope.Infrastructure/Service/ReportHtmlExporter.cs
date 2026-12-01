@@ -711,8 +711,11 @@ table.dt .src { color: var(--muted); font-size: 12px; }
   if (deck) {
     deck.addEventListener('click', function () { moveSlide(1); });
     deck.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); moveSlide(1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); moveSlide(-1); }
+      // Rechts nach links (Arabisch): „←“ blättert weiter, wie die gespiegelte Knopfreihe
+      var fwd = getComputedStyle(deck).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+      var back = fwd === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
+      if (e.key === fwd || e.key === ' ') { e.preventDefault(); moveSlide(1); }
+      if (e.key === back) { e.preventDefault(); moveSlide(-1); }
     });
   }
 

@@ -215,7 +215,7 @@
 
                 <!-- Karten-Inhalt -->
                 <div style="flex: 1; padding: 28px 24px; display: flex; justify-content: center; align-items: center; text-align: center;">
-                    <p style="font-size: 17px; line-height: 1.6; color: var(--ss-text); margin: 0; white-space: pre-wrap;">
+                    <p lang="@FlashVm.CurrentCard.Language" dir="@(TextDirection.Of(FlashVm.CurrentCard.Language) ?? "auto")" style="font-size: 17px; line-height: 1.6; color: var(--ss-text); margin: 0; white-space: pre-wrap;">
                         @(FlashVm.IsAnswerRevealed ? FlashVm.CurrentCard.Answer : FlashVm.CurrentCard.Question)
                     </p>
                 </div>
@@ -241,7 +241,7 @@
                         @onclick="PreviousCardAsync">
                     <span class="ss-flip-rtl">◀</span>
                     <span>@UiStrings.Common_Back</span>
-                    <span style="font-size: 11px; color: var(--ss-text-muted); font-weight: normal;">[←]</span>
+                    <span style="font-size: 11px; color: var(--ss-text-muted); font-weight: normal;">[@TextDirection.BackArrow(TextDirection.UiIsRightToLeft)]</span>
                 </button>
 
                 <!-- Bewertungstasten / Hauptaktion -->
@@ -275,7 +275,7 @@
                         disabled="@(!FlashVm.HasNextCard)"
                         @onclick="NextCardAsync">
                     <span>@UiStrings.Common_Next</span>
-                    <span style="font-size: 11px; color: var(--ss-text-muted); font-weight: normal;">[→]</span>
+                    <span style="font-size: 11px; color: var(--ss-text-muted); font-weight: normal;">[@TextDirection.NextArrow(TextDirection.UiIsRightToLeft)]</span>
                     <span class="ss-flip-rtl">▶</span>
                 </button>
             </div>
@@ -621,7 +621,8 @@
         if (FlashVm.CurrentCard == null || FlashVm.IsGenerating)
             return;
 
-        switch (e.Key)
+        // Pfeiltasten in der Richtung der Oberfläche (bei Arabisch blättert „←“ weiter, wie die gespiegelten Knöpfe)
+        switch (TextDirection.LogicalArrowKey(e.Key, TextDirection.UiIsRightToLeft))
         {
             case " ":
                 FlashVm.FlipCard();

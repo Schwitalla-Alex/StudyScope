@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using StudyScope.Core.Interfaces;
 using StudyScope.Core.Models;
@@ -327,7 +327,9 @@ public class MindmapViewModel : INotifyPropertyChanged
         RebuildLayout();
     }
 
-    private void RebuildLayout() => Layout = MindmapLayout.Calculate(Mindmap?.Root, IsExpanded);
+    /// <summary>Layout in der Schreibrichtung der Mindmap (Ergebnissprache, ältere Daten: Oberfläche).</summary>
+    private void RebuildLayout() =>
+        Layout = MindmapLayout.Calculate(Mindmap?.Root, IsExpanded, TextDirection.IsRightToLeft(Mindmap?.Language));
 
     private IReadOnlyList<MindmapNode> GetPath(MindmapNode node)
     {

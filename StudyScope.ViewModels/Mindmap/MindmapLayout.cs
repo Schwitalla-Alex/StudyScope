@@ -1,4 +1,4 @@
-using StudyScope.Core.Models;
+﻿using StudyScope.Core.Models;
 
 namespace StudyScope.ViewModels.Mindmap;
 
@@ -19,21 +19,35 @@ public sealed record MindmapLayoutNode(
     public double Right => X + Width;
 }
 
-/// <summary>Verbindungslinie von der rechten Kante des Elternknotens zur linken Kante des Kindknotens.</summary>
+/// <summary>
+/// Verbindungslinie von der äußeren Kante des Elternknotens (links nach rechts: rechte Kante) zur inneren Kante des
+/// Kindknotens (linke Kante); bei rechts-nach-links-Inhalten gespiegelt.
+/// </summary>
 public sealed record MindmapLayoutEdge(double FromX, double FromY, double ToX, double ToY, int BranchIndex);
 
 public sealed record MindmapLayoutResult(
     IReadOnlyList<MindmapLayoutNode> Nodes,
     IReadOnlyList<MindmapLayoutEdge> Edges,
     double Width,
-    double Height)
+    double Height,
+    bool RightToLeft = false)
 {
     public static readonly MindmapLayoutResult Empty = new(Array.Empty<MindmapLayoutNode>(), Array.Empty<MindmapLayoutEdge>(), 0, 0);
+
+    /// <summary>Richtung nach außen (zu den Kindern): +1 links nach rechts, −1 gespiegelt.</summary>
+    public int Outward => RightToLeft ? -1 : 1;
+
+    /// <summary>Kante eines Knotens, an der Kinder anschließen und der Auf-/Zuklapp-Knopf sitzt.</summary>
+    public double OuterEdge(MindmapLayoutNode node) => RightToLeft ? node.X : node.Right;
+
+    /// <summary>Anfang des Titels: links nach rechts die linke Kante, gespiegelt die rechte.</summary>
+    public double TextStart(MindmapLayoutNode node, double inset) => RightToLeft ? node.Right - inset : node.X + inset;
 }
 
 /// <summary>
 /// Berechnet ein horizontales Baum-Layout wie bei NotebookLM: Wurzel links, Unterthemen rechts daneben,
-/// jeder Elternknoten vertikal mittig zu seinen Kindern. Reine Berechnung ohne UI – dadurch testbar.
+/// jeder Elternknoten vertikal mittig zu seinen Kindern. Bei rechts-nach-links-Inhalten (Arabisch) gespiegelt:
+/// Wurzel rechts, Unterthemen nach links. Reine Berechnung ohne UI – dadurch testbar.
 /// </summary>
 public static class MindmapLayout
 {
@@ -50,7 +64,7 @@ public static class MindmapLayout
     /// <summary>Platz für Innenabstand und den Auf-/Zuklapp-Knopf.</summary>
     private const double NodeChrome = 40;
 
-    public static MindmapLayoutResult Calculate(MindmapNode? root, Func<MindmapNode, bool> isExpanded)
+    public static MindmapLayoutResult Calculate(MindmapNode? root, Func<MindmapNode, bool> isExpanded, bool rightToLeft = false)
     {
         if (root == null)
             return MindmapLayoutResult.Empty;
@@ -107,7 +121,13 @@ public static class MindmapLayout
 
         var totalWidth = nodes.Max(n => n.Right) + Padding;
         var totalHeight = nodes.Max(n => n.Y + n.Height) + Padding;
-        return new MindmapLayoutResult(nodes, edges, totalWidth, totalHeight);
+        if (!rightToLeft)
+            return new MindmapLayoutResult(nodes, edges, totalWidth, totalHeight);
+
+        // Spiegeln: x → Breite − x (Knoten über ihre rechte Kante, Linien an beiden Enden)
+        var mirroredNodes = nodes.Select(n => n with { X = totalWidth - n.Right }).ToList();
+        var mirroredEdges = edges.Select(e => e with { FromX = totalWidth - e.FromX, ToX = totalWidth - e.ToX }).ToList();
+        return new MindmapLayoutResult(mirroredNodes, mirroredEdges, totalWidth, totalHeight, RightToLeft: true);
     }
 
     private static void Collect(
