@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Window_SetupTitle" xml:space="preserve"><value>StudyScope Setup</value></data>
+  <data name="Window_UninstallTitle" xml:space="preserve"><value>إلغاء تثبيت StudyScope</value></data>
+  <data name="Header_Version" xml:space="preserve"><value>الإصدار {version}</value></data>
+  <data name="Header_Sandbox" xml:space="preserve"><value>بيئة معزولة</value></data>
+  <data name="Step_Welcome" xml:space="preserve"><value>مرحبًا</value></data>
+  <data name="Step_Folder" xml:space="preserve"><value>المجلد</value></data>
+  <data name="Step_Options" xml:space="preserve"><value>الخيارات</value></data>
+  <data name="Step_Installation" xml:space="preserve"><value>التثبيت</value></data>
+  <data name="Step_Finished" xml:space="preserve"><value>تم</value></data>
+  <data name="Step_Label" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Button_Back" xml:space="preserve"><value>السابق</value></data>
+  <data name="Button_Next" xml:space="preserve"><value>التالي</value></data>
+  <data name="Button_Install" xml:space="preserve"><value>تثبيت</value></data>
+  <data name="Button_Update" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Button_Retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="Button_Finish" xml:space="preserve"><value>إنهاء</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Button_Uninstall" xml:space="preserve"><value>إلغاء التثبيت</value></data>
+  <data name="Button_Browse" xml:space="preserve"><value>استعراض…</value></data>
+  <data name="Button_ConfirmDelete" xml:space="preserve"><value>حذف نهائي</value></data>
+  <data name="Hint_ClickToContinue" xml:space="preserve"><value>انقر فوق «{button}» للمتابعة.</value></data>
+  <data name="Hint_ClickToStart" xml:space="preserve"><value>انقر فوق «{button}» للبدء.</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>مرحبًا</value></data>
+  <data name="Welcome_Lead" xml:space="preserve"><value>يثبّت هذا المعالج &lt;strong&gt;StudyScope {version}&lt;/strong&gt; على الكمبيوتر – البرنامج التعليمي للدردشة مع المستندات والبطاقات التعليمية بدعم من الذكاء الاصطناعي. كما ينشئ StudyScope من موادك خرائط ذهنية وعروضًا تقديمية واختبارات وجداول بيانات وتقارير وملخصات صوتية للاستماع إليها ومقاطع فيديو توضيحية مع تعليق صوتي.</value></data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve"><value>لا توجد حزمة تثبيت مضمّنة.</value></data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve"><value>تم إنشاء برنامج الإعداد هذا بدون ملفات برنامج StudyScope (إصدار المطوّرين). يرجى استخدام برنامج الإعداد الذي ينشئه البرنامج النصي للبناء.</value></data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve"><value>StudyScope {version} مثبت بالفعل.</value></data>
+  <data name="Welcome_UpdateText" xml:space="preserve"><value>سيحدّث برنامج الإعداد التثبيت الموجود في &lt;code&gt;{folder}&lt;/code&gt; إلى الإصدار {version}.</value></data>
+  <data name="Welcome_PerUser" xml:space="preserve"><value>التثبيت لحساب المستخدم الحالي فقط – لا يلزم امتلاك حقوق المسؤول</value></data>
+  <data name="Welcome_KeepsData" xml:space="preserve"><value>تبقى ملفات التعريف والإعدادات محفوظة عند التحديث</value></data>
+  <data name="Welcome_Uninstall" xml:space="preserve"><value>يمكن إلغاء التثبيت في أي وقت عبر برنامج الإعداد</value></data>
+  <data name="Welcome_Ffmpeg" xml:space="preserve"><value>اختياري: باستخدام البرنامج المجاني ffmpeg يصدّر StudyScope مقاطع الفيديو بتنسيق MP4 والصوت بتنسيق MP3 (لا يتم تثبيته مع StudyScope)</value></data>
+  <data name="Folder_Title" xml:space="preserve"><value>مجلد التثبيت</value></data>
+  <data name="Folder_LeadUpdate" xml:space="preserve"><value>تتم كتابة التحديث في مجلد التثبيت الموجود.</value></data>
+  <data name="Folder_LeadNew" xml:space="preserve"><value>يرجى تحديد مكان تثبيت StudyScope.</value></data>
+  <data name="Folder_Label" xml:space="preserve"><value>المجلد الوجهة</value></data>
+  <data name="Folder_UseDefault" xml:space="preserve"><value>استخدام المجلد الافتراضي ({folder})</value></data>
+  <data name="Folder_DataSeparateTitle" xml:space="preserve"><value>تبقى بياناتك منفصلة.</value></data>
+  <data name="Folder_DataSeparateText" xml:space="preserve"><value>تُخزَّن ملفات التعريف وقوائم المستندات وإعدادات الذكاء الاصطناعي في &lt;code&gt;{folder}&lt;/code&gt; ولا يغيّرها التثبيت أو التحديث.</value></data>
+  <data name="Folder_PickerTitle" xml:space="preserve"><value>تحديد مجلد التثبيت</value></data>
+  <data name="Options_Title" xml:space="preserve"><value>الخيارات</value></data>
+  <data name="Options_Lead" xml:space="preserve"><value>يرجى تحديد الاختصارات المطلوب إنشاؤها.</value></data>
+  <data name="Options_DesktopShortcut" xml:space="preserve"><value>اختصار على سطح المكتب</value></data>
+  <data name="Options_Summary" xml:space="preserve"><value>ملخص</value></data>
+  <data name="Options_Action" xml:space="preserve"><value>الإجراء</value></data>
+  <data name="Options_ActionUpdate" xml:space="preserve"><value>التحديث من {from} إلى {to}</value></data>
+  <data name="Options_ActionNew" xml:space="preserve"><value>تثبيت جديد للإصدار {version}</value></data>
+  <data name="Options_UserData" xml:space="preserve"><value>بيانات المستخدم</value></data>
+  <data name="Options_UserDataKept" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; (تبقى محفوظة)</value></data>
+  <data name="Progress_TitleInstall" xml:space="preserve"><value>جارٍ تثبيت StudyScope</value></data>
+  <data name="Progress_TitleUpdate" xml:space="preserve"><value>جارٍ تحديث StudyScope</value></data>
+  <data name="Progress_PleaseWait" xml:space="preserve"><value>يرجى الانتظار حتى يتم نسخ جميع الملفات.</value></data>
+  <data name="Progress_ErrorTitle" xml:space="preserve"><value>تعذّر إكمال التثبيت.</value></data>
+  <data name="Progress_Percent" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Finish_TitleInstall" xml:space="preserve"><value>اكتمل التثبيت</value></data>
+  <data name="Finish_TitleUpdate" xml:space="preserve"><value>اكتمل التحديث</value></data>
+  <data name="Finish_LeadInstall" xml:space="preserve"><value>تم تثبيت StudyScope {version} بنجاح.</value></data>
+  <data name="Finish_LeadUpdate" xml:space="preserve"><value>تم تحديث StudyScope {version} بنجاح.</value></data>
+  <data name="Finish_InstalledIn" xml:space="preserve"><value>مكان التثبيت</value></data>
+  <data name="Finish_Uninstall" xml:space="preserve"><value>إلغاء التثبيت</value></data>
+  <data name="Finish_UninstallHintWindows" xml:space="preserve"><value>عبر الإعدادات › التطبيقات › التطبيقات المثبتة › StudyScope</value></data>
+  <data name="Finish_UninstallHintLinux" xml:space="preserve"><value>عبر إدخال القائمة (النقر بزر الماوس الأيمن › «{action}») أو «bash install.sh --uninstall»</value></data>
+  <data name="Finish_Launch" xml:space="preserve"><value>تشغيل StudyScope الآن</value></data>
+  <data name="Uninstall_HeaderVersion" xml:space="preserve"><value>الإصدار المثبت {version}</value></data>
+  <data name="Uninstall_NotFoundTitle" xml:space="preserve"><value>لم يتم العثور على أي تثبيت</value></data>
+  <data name="Uninstall_NotFoundText" xml:space="preserve"><value>لم يتم العثور على تثبيت لـ StudyScope لحساب المستخدم الحالي على هذا الكمبيوتر.</value></data>
+  <data name="Uninstall_ConfirmTitle" xml:space="preserve"><value>إزالة StudyScope؟</value></data>
+  <data name="Uninstall_ConfirmLead" xml:space="preserve"><value>ستتم إزالة ملفات برنامج StudyScope واختصاراته.</value></data>
+  <data name="Uninstall_Version" xml:space="preserve"><value>الإصدار</value></data>
+  <data name="Uninstall_DeleteUserData" xml:space="preserve"><value>حذف ملفات التعريف والإعدادات أيضًا</value></data>
+  <data name="Uninstall_KeepHint" xml:space="preserve"><value>بدون تحديد هذا الخيار تبقى بياناتك محفوظة وتصبح متاحة مرة أخرى بعد إعادة التثبيت.</value></data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve"><value>جارٍ إزالة StudyScope</value></data>
+  <data name="Uninstall_DoneTitle" xml:space="preserve"><value>تمت إزالة StudyScope</value></data>
+  <data name="Uninstall_DoneWithData" xml:space="preserve"><value>تم حذف ملفات البرنامج والاختصارات وملفات التعريف والإعدادات.</value></data>
+  <data name="Uninstall_DoneKeptData" xml:space="preserve"><value>تمت إزالة ملفات البرنامج والاختصارات. وبقيت ملفات التعريف والإعدادات محفوظة.</value></data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve"><value>حذف ملفات التعريف والإعدادات نهائيًا؟</value></data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve"><value>سيتم حذف جميع ملفات التعريف وقوائم المستندات وإعدادات الذكاء الاصطناعي ومفاتيح API المحفوظة في &lt;code&gt;{folder}&lt;/code&gt; بشكل نهائي لا يمكن التراجع عنه.</value></data>
+  <data name="Uninstall_OwnDocumentsKept" xml:space="preserve"><value>لن تتأثر مستنداتك الخاصة (PDF وTXT وCSV).</value></data>
+  <data name="Platform_NotSupported" xml:space="preserve"><value>يدعم برنامج إعداد StudyScope نظامي Windows وLinux.</value></data>
+  <data name="Native_OpenDownloadPage" xml:space="preserve"><value>{message}
+
+فتح صفحة التنزيل في المستعرض الآن؟
+{url}</value></data>
+  <data name="Uninstall_KeyringKept" xml:space="preserve"><value>تعذّرت إزالة الإدخال «StudyScope – Schutz gespeicherter API-Schlüssel» من حلقة المفاتيح، لأن حلقة المفاتيح كانت مقفلة أو غير متاحة. لا قيمة لهذا الإدخال بدون الإعدادات المحذوفة، ويمكن حذفه من أداة إدارة حلقة المفاتيح في النظام.</value></data>
+</root>

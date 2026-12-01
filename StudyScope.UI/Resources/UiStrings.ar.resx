@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu_Trigger" xml:space="preserve"><value>القائمة</value></data>
+  <data name="Menu_TriggerTitle" xml:space="preserve"><value>القائمة (ملف، الإعدادات، تعليمات)</value></data>
+  <data name="Tabs_Label" xml:space="preserve"><value>الأقسام</value></data>
+  <data name="Tabs_More" xml:space="preserve"><value>» المزيد</value></data>
+  <data name="Tabs_MoreLabel" xml:space="preserve"><value>أقسام أخرى</value></data>
+  <data name="Status_Documents" xml:space="preserve"><value>المستندات: &lt;b&gt;{total}&lt;/b&gt; (النشطة: {active})</value></data>
+  <data name="Status_Chunks" xml:space="preserve"><value>المقاطع المحمّلة: &lt;b&gt;{count}&lt;/b&gt;</value></data>
+  <data name="Status_AudioTitle" xml:space="preserve"><value>جارٍ تشغيل الحلقة الصوتية (يستمر التشغيل في كل علامات التبويب)</value></data>
+  <data name="Status_AudioPaused" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="Status_AudioPlaying" xml:space="preserve"><value>قيد التشغيل</value></data>
+  <data name="Status_VideoTitle" xml:space="preserve"><value>جارٍ تشغيل الفيديو (يستمر التشغيل في كل علامات التبويب)</value></data>
+  <data name="Status_ZoomTitle" xml:space="preserve"><value>تكبير/تصغير الواجهة: {percent}. النقر يعيد الحجم الافتراضي.</value></data>
+  <data name="Status_VideoPaused" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="Status_VideoPlaying" xml:space="preserve"><value>قيد التشغيل</value></data>
+  <data name="Status_Ai" xml:space="preserve"><value>الذكاء الاصطناعي:</value></data>
+  <data name="Status_Profile" xml:space="preserve"><value>ملف التعريف:</value></data>
+  <data name="Status_WebOn" xml:space="preserve"><value>🌐 الويب مفعّل</value></data>
+  <data name="Status_WebOnTitle" xml:space="preserve"><value>البحث على الويب في الدردشة مفعّل لملف التعريف هذا ({provider}).</value></data>
+  <data name="Common_Resume" xml:space="preserve"><value>متابعة</value></data>
+  <data name="Common_Pause" xml:space="preserve"><value>إيقاف مؤقت</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>إيقاف</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Common_Create" xml:space="preserve"><value>إنشاء</value></data>
+  <data name="NewProfile_Title" xml:space="preserve"><value>إنشاء ملف تعريف جديد</value></data>
+  <data name="NewProfile_Prompt" xml:space="preserve"><value>يرجى إدخال اسم للمجال الدراسي الجديد:</value></data>
+  <data name="NewProfile_Placeholder" xml:space="preserve"><value>مثل: القانون المدني، قانون الضرائب، الفيزياء…</value></data>
+  <data name="Support_Title" xml:space="preserve"><value>❤ دعم StudyScope</value></data>
+  <data name="Support_Text1" xml:space="preserve"><value>تطبيق StudyScope مشروع حر مفتوح المصدر بموجب ترخيص Apache License 2.0. يبقى البرنامج مجانيًا – بلا إعلانات، وبلا اشتراك، وبلا ميزات لا تُتاح إلا بعد التبرع.</value></data>
+  <data name="Support_Text2" xml:space="preserve"><value>إذا كان StudyScope يساعد في التعلم، فسيسعدني الحصول على دعم طوعي. فهو يساعد على مواصلة تطوير البرنامج وصيانته لنظامي Windows وLinux.</value></data>
+  <data name="Support_Text3" xml:space="preserve"><value>تتم التبرعات عبر PayPal. يفتح الزر صفحة التبرع في المستعرض، ولا ينقل StudyScope نفسه أي بيانات.</value></data>
+  <data name="Support_OpenFailed" xml:space="preserve"><value>تعذّر فتح المستعرض. يمكن نسخ العنوان:</value></data>
+  <data name="Support_Open" xml:space="preserve"><value>❤ فتح في المستعرض</value></data>
+  <data name="About_Title" xml:space="preserve"><value>حول StudyScope</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>برنامج تعليمي لسطح المكتب بدعم من نماذج اللغة الكبيرة المحلية.</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>المطوّر:</value></data>
+  <data name="About_DeveloperValue" xml:space="preserve"><value>Alexander Schwitalla (فورشهايم، فرانكونيا العليا، ألمانيا)</value></data>
+  <data name="About_Formats" xml:space="preserve"><value>التنسيقات المدعومة:</value></data>
+  <data name="About_Architecture" xml:space="preserve"><value>البنية:</value></data>
+  <data name="About_Description" xml:space="preserve"><value>مصمَّم لاسترجاع المعرفة بدقة من موادك الخاصة – مع دردشة المستندات والبطاقات التعليمية والخريطة الذهنية والعرض التقديمي والاختبار وجداول البيانات والتقارير والملخصات الصوتية ومقاطع الفيديو التوضيحية مع تعليق صوتي.</value></data>
+  <data name="About_License" xml:space="preserve"><value>الترخيص:</value></data>
+  <data name="About_LicensedUnder" xml:space="preserve"><value>مرخّص بموجب</value></data>
+  <data name="About_Source" xml:space="preserve"><value>التعليمات البرمجية المصدر:</value></data>
+  <data name="About_Contact" xml:space="preserve"><value>التواصل / الملاحظات:</value></data>
+  <data name="Sidebar_ResizerLabel" xml:space="preserve"><value>عرض الشريط الجانبي</value></data>
+  <data name="Sidebar_ResizerTitle" xml:space="preserve"><value>اسحب لتغيير العرض، نقر مزدوج: العرض الافتراضي</value></data>
+  <data name="Sidebar_Show" xml:space="preserve"><value>إظهار الشريط الجانبي</value></data>
+  <data name="Sidebar_Hide" xml:space="preserve"><value>إخفاء الشريط الجانبي</value></data>
+  <data name="Sidebar_ActiveDocsShow" xml:space="preserve"><value>المستندات النشطة – إظهار الشريط الجانبي</value></data>
+  <data name="Sidebar_ProfileLabel" xml:space="preserve"><value>ملف التعريف / الموضوع:</value></data>
+  <data name="Sidebar_NewProfile" xml:space="preserve"><value>إنشاء ملف تعريف جديد</value></data>
+  <data name="Sidebar_DeleteProfile" xml:space="preserve"><value>حذف ملف التعريف الحالي</value></data>
+  <data name="Sidebar_SearchPlaceholder" xml:space="preserve"><value>البحث في المستندات…</value></data>
+  <data name="Sidebar_SelectAllTitle" xml:space="preserve"><value>تحديد كل المستندات للاستعلامات</value></data>
+  <data name="Sidebar_WebSearch" xml:space="preserve"><value>🌐 البحث على الويب أيضًا</value></data>
+  <data name="Sidebar_WebSearchTitle" xml:space="preserve"><value>يجيب عن أسئلة الدردشة بالاستعانة بالبحث على الويب أيضًا. لا يُرسل إلى الإنترنت إلا السؤال الذي تكتبه، ولا تُرسل مستنداتك أبدًا.</value></data>
+  <data name="Sidebar_WebSearchSetupTitle" xml:space="preserve"><value>لم يتم إعداد خدمة بحث – النقر يفتح الإعدادات › البحث على الويب.</value></data>
+  <data name="WebNotice_Title" xml:space="preserve"><value>تشغيل البحث على الويب؟</value></data>
+  <data name="WebNotice_Question" xml:space="preserve"><value>لا يُرسل إلى خدمة البحث &lt;b&gt;{provider}&lt;/b&gt; إلا &lt;b&gt;النص الذي تكتبه بنفسك&lt;/b&gt; – سؤال الدردشة أو نص البحث عند إنشاء جدول بيانات أو تقرير. تبقى مستنداتك والمقتطفات منها وأسماء الملفات على هذا الجهاز.</value></data>
+  <data name="WebNotice_Storage" xml:space="preserve"><value>قد تحفظ خدمة البحث استعلاماتك وتحللها.</value></data>
+  <data name="WebNotice_Tavily" xml:space="preserve"><value>وفقًا لسياسة الخصوصية، تستخدم Tavily الاستعلامات أيضًا لتحسين خدمتها وقد تمررها إلى فهارس بحث تابعة لجهات خارجية (مثل Google).</value></data>
+  <data name="WebNotice_LocalAi" xml:space="preserve"><value>يعمل الذكاء الاصطناعي للدردشة محليًا. مع البحث على الويب لا تُنشأ الإجابة دون اتصال بالكامل.</value></data>
+  <data name="WebNotice_Mindmap" xml:space="preserve"><value>الأسئلة الواردة من الخريطة الذهنية لا تبحث على الويب أبدًا.</value></data>
+  <data name="WebNotice_Profile" xml:space="preserve"><value>ينطبق هذا الإعداد على ملف التعريف &lt;b&gt;{profile}&lt;/b&gt; فقط، ويمكن إيقاف تشغيله في أي وقت.</value></data>
+  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>ينطبق التأكيد على ملف التعريف &lt;b&gt;{profile}&lt;/b&gt;. تبقى خانة الاختيار «البحث على الويب أيضًا» في الدردشة دون تغيير.</value></data>
+  <data name="WebNotice_Accept" xml:space="preserve"><value>مفهوم، تشغيل</value></data>
+  <data name="Sidebar_SelectAll" xml:space="preserve"><value>✓ تحديد الكل</value></data>
+  <data name="Sidebar_DeselectAllTitle" xml:space="preserve"><value>إلغاء تحديد كل المستندات</value></data>
+  <data name="Sidebar_DeselectAll" xml:space="preserve"><value>✕ إلغاء تحديد الكل</value></data>
+  <data name="Sidebar_NoMatches" xml:space="preserve"><value>لا توجد نتائج لـ «{search}»</value></data>
+  <data name="Sidebar_NoDocuments" xml:space="preserve"><value>لم يتم تحميل أي مستندات</value></data>
+  <data name="Sidebar_OpenHint" xml:space="preserve"><value>انقر نقرًا مزدوجًا للفتح: {path}</value></data>
+  <data name="Sidebar_Remove" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Sidebar_AddDocument" xml:space="preserve"><value>+ إضافة مستند</value></data>
+  <data name="Sidebar_NewProfilePlaceholder" xml:space="preserve"><value>مثل: القانون المدني، قانون الضرائب، مشروع…</value></data>
+  <data name="Sidebar_CreateAndConfigure" xml:space="preserve"><value>إنشاء وتكوين</value></data>
+  <data name="Chat_Header" xml:space="preserve"><value>{count, plural, zero {سجل المحادثة (لا توجد رسائل)} one {سجل المحادثة (رسالة واحدة)} two {سجل المحادثة (رسالتان)} few {سجل المحادثة (# رسائل)} many {سجل المحادثة (# رسالة)} other {سجل المحادثة (# رسالة)}}</value></data>
+  <data name="Chat_Clear" xml:space="preserve"><value>مسح السجل</value></data>
+  <data name="Chat_Export" xml:space="preserve"><value>تصدير المحضر</value></data>
+  <data name="Chat_Empty" xml:space="preserve"><value>يمكن طرح سؤال حول المستندات المحددة…</value></data>
+  <data name="Chat_Role_User" xml:space="preserve"><value>أنت</value></data>
+  <data name="Chat_Role_Assistant" xml:space="preserve"><value>المساعد (الذكاء الاصطناعي)</value></data>
+  <data name="Chat_Role_System" xml:space="preserve"><value>النظام</value></data>
+  <data name="Chat_CopyTitle" xml:space="preserve"><value>نسخ إلى الحافظة</value></data>
+  <data name="Chat_Copied" xml:space="preserve"><value>✓ تم النسخ</value></data>
+  <data name="Chat_Copy" xml:space="preserve"><value>📋 نسخ</value></data>
+  <data name="Chat_Helpful" xml:space="preserve"><value>مفيد</value></data>
+  <data name="Chat_NotHelpful" xml:space="preserve"><value>غير مفيد</value></data>
+  <data name="Chat_RegenerateTitle" xml:space="preserve"><value>إعادة الإنشاء</value></data>
+  <data name="Chat_Regenerate" xml:space="preserve"><value>↻ إعادة الإنشاء</value></data>
+  <data name="Chat_SourcesDocuments" xml:space="preserve"><value>📄 المواد:</value></data>
+  <data name="Chat_SourcesWeb" xml:space="preserve"><value>🌐 الويب:</value></data>
+  <data name="Chat_SourceOpenTitle" xml:space="preserve"><value>فتح في المستعرض: {url}</value></data>
+  <data name="Chat_SourceOpenFailed" xml:space="preserve"><value>تعذّر فتح العنوان: {url}</value></data>
+  <data name="Chat_Thinking" xml:space="preserve"><value>جارٍ التفكير…</value></data>
+  <data name="Chat_CancelTitle" xml:space="preserve"><value>إلغاء الطلب الحالي</value></data>
+  <data name="Chat_Cancel" xml:space="preserve"><value>✕ إلغاء</value></data>
+  <data name="Chat_PlaceholderBusy" xml:space="preserve"><value>يرجى الانتظار، جارٍ إنشاء الإجابة…</value></data>
+  <data name="Chat_Placeholder" xml:space="preserve"><value>اكتب هنا سؤالك لروبوت الدردشة بالذكاء الاصطناعي…</value></data>
+  <data name="Chat_Answering" xml:space="preserve"><value>جارٍ إنشاء الإجابة…</value></data>
+  <data name="Chat_Send" xml:space="preserve"><value>إرسال</value></data>
+  <data name="Chat_CopyFailed" xml:space="preserve"><value>تعذّر النسخ: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>ملاحظة: لا يوجد سجل محادثة لتصديره حتى الآن.</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>تجاهل الرسالة</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>⚙️ الإعدادات</value></data>
+  <data name="Settings_Profile" xml:space="preserve"><value>ملف التعريف:</value></data>
+  <data name="Settings_Tab_Ai" xml:space="preserve"><value>🤖 نموذج الذكاء الاصطناعي</value></data>
+  <data name="Settings_Tab_Speech" xml:space="preserve"><value>🔊 تحويل النص إلى كلام</value></data>
+  <data name="Settings_Tab_Export" xml:space="preserve"><value>🎞️ تصدير</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>🎨 المظهر</value></data>
+  <data name="Settings_Provider" xml:space="preserve"><value>نموذج الذكاء الاصطناعي / الموفّر:</value></data>
+  <data name="Settings_Provider_FakeAi" xml:space="preserve"><value>ذكاء اصطناعي وهمي (وضع الاختبار)</value></data>
+  <data name="Settings_Provider_Ollama" xml:space="preserve"><value>Ollama (محلي)</value></data>
+  <data name="Settings_Provider_LmStudio" xml:space="preserve"><value>LM Studio (محلي)</value></data>
+  <data name="Settings_Provider_Mistral" xml:space="preserve"><value>Mistral AI (سحابي)</value></data>
+  <data name="Settings_Provider_Custom" xml:space="preserve"><value>مخصص (متوافق مع OpenAI)</value></data>
+  <data name="Settings_ServerCustom" xml:space="preserve"><value>عنوان الخادم (عنوان URL الأساسي، متوافق مع OpenAI):</value></data>
+  <data name="Settings_Server" xml:space="preserve"><value>عنوان الخادم (URL):</value></data>
+  <data name="Settings_ServerCustomPlaceholder" xml:space="preserve"><value>مثل: https://api.groq.com/openai/v1</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>جارٍ التحقق…</value></data>
+  <data name="Settings_FindModels" xml:space="preserve"><value>🔍 البحث عن النماذج</value></data>
+  <data name="Settings_ApiKeyOptional" xml:space="preserve"><value>مفتاح API (اختياري، غير مطلوب مثلًا للخوادم المحلية):</value></data>
+  <data name="Settings_ApiKey" xml:space="preserve"><value>مفتاح API ({provider}):</value></data>
+  <data name="Settings_ApiKeyPlaceholder" xml:space="preserve"><value>أدخل مفتاح API هنا…</value></data>
+  <data name="Settings_FetchModels" xml:space="preserve"><value>🔄 جلب النماذج عبر الإنترنت</value></data>
+  <data name="Settings_Model" xml:space="preserve"><value>تحديد النموذج:</value></data>
+  <data name="Settings_ModelCustomPlaceholder" xml:space="preserve"><value>مثل: llama-3.3-70b-versatile، deepseek-chat…</value></data>
+  <data name="Settings_LocalHint" xml:space="preserve"><value>ℹ️ يرجى التأكد من تشغيل {provider}، ثم النقر على &lt;strong&gt;«البحث عن النماذج»&lt;/strong&gt; في الأعلى.</value></data>
+  <data name="Settings_CloudHint" xml:space="preserve"><value>⚠️ يرجى إدخال مفتاح API أولًا، ثم النقر على &lt;strong&gt;«جلب النماذج عبر الإنترنت»&lt;/strong&gt; في الأعلى.</value></data>
+  <data name="Settings_ResetTitle" xml:space="preserve"><value>إعادة تعيين كل الحقول</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>مسح الحقول</value></data>
+  <data name="Settings_Connecting" xml:space="preserve"><value>جارٍ الاتصال…</value></data>
+  <data name="Settings_SaveConnect" xml:space="preserve"><value>حفظ واتصال</value></data>
+  <data name="Appearance_ColorScheme" xml:space="preserve"><value>نظام الألوان</value></data>
+  <data name="Appearance_Currently" xml:space="preserve"><value>حاليًا: &lt;b&gt;{scheme}&lt;/b&gt;.</value></data>
+  <data name="Appearance_CurrentDark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Appearance_CurrentLight" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Appearance_Note" xml:space="preserve"><value>ينطبق المظهر على كل ملفات التعريف. تبقى الشرائح والطباعة/PDF وكل عمليات التصدير (HTML وWord وPowerPoint وMP4) فاتحة دائمًا.</value></data>
+  <data name="Speech_Intro" xml:space="preserve"><value>تنشئ خدمة Gemini TTS ملفًا صوتيًا (WAV) من النص، وفي البودكاست بصوتين. أما النص نفسه فيكتبه الذكاء الاصطناعي المحدد في «🤖 نموذج الذكاء الاصطناعي» – ويصلح لذلك أيضًا ذكاء اصطناعي محلي. يتم اختيار خيار تحويل النص إلى كلام في علامة التبويب «🎧 الصوت».</value></data>
+  <data name="Speech_KeyLabel" xml:space="preserve"><value>1. مفتاح Gemini API لتحويل النص إلى كلام:</value></data>
+  <data name="Speech_KeyNotNeeded" xml:space="preserve"><value>غير مطلوب – يُستخدم مفتاح الذكاء الاصطناعي للدردشة</value></data>
+  <data name="Speech_KeyPlaceholder" xml:space="preserve"><value>مفتاح API من Google AI Studio…</value></data>
+  <data name="Speech_ModelLabel" xml:space="preserve"><value>2. النموذج:</value></data>
+  <data name="Speech_DefaultModelTitle" xml:space="preserve"><value>استخدام النموذج الافتراضي</value></data>
+  <data name="Speech_Default" xml:space="preserve"><value>افتراضي</value></data>
+  <data name="Speech_DefaultHint" xml:space="preserve"><value>الافتراضي: &lt;code&gt;{model}&lt;/code&gt;. لا يُغيَّر الاسم إلا إذا أعادت Google تسمية النموذج.</value></data>
+  <data name="Speech_VoicesLabel" xml:space="preserve"><value>3. الأصوات:</value></data>
+  <data name="Speech_VoicePrimary" xml:space="preserve"><value>الراوية / مقدّمة البرنامج</value></data>
+  <data name="Speech_VoiceSecondary" xml:space="preserve"><value>الخبير (بودكاست)</value></data>
+  <data name="Speech_TestTitle" xml:space="preserve"><value>يتحقق من المفتاح والنموذج عبر استعلام النماذج المجاني – لا يتم إنشاء أي كلام</value></data>
+  <data name="Speech_Testing" xml:space="preserve"><value>جارٍ التحقق…</value></data>
+  <data name="Speech_Test" xml:space="preserve"><value>🔌 اختبار الاتصال</value></data>
+  <data name="Export_Searching" xml:space="preserve"><value>جارٍ البحث عن ffmpeg…</value></data>
+  <data name="Export_PathLabel" xml:space="preserve"><value>مسار ffmpeg (اختياري):</value></data>
+  <data name="Export_PathPlaceholderLinux" xml:space="preserve"><value>فارغ = بحث تلقائي (PATH، /usr/bin)</value></data>
+  <data name="Export_PathPlaceholderWindows" xml:space="preserve"><value>فارغ = بحث تلقائي (PATH، مجلد WinGet)</value></data>
+  <data name="Export_PathHint" xml:space="preserve"><value>مطلوب فقط إذا لم يتم العثور على ffmpeg تلقائيًا – مثل &lt;code&gt;{example}&lt;/code&gt; أو المجلد الذي يحتوي على ffmpeg.</value></data>
+  <data name="Export_InstallTitle" xml:space="preserve"><value>تثبيت ffmpeg</value></data>
+  <data name="Export_InstallWindows" xml:space="preserve"><value>Windows: افتح موجه الأوامر وأدخل &lt;code&gt;{command}&lt;/code&gt;، ثم أعد تشغيل StudyScope (أو استخدم «البحث عن ffmpeg/اختباره» هنا).</value></data>
+  <data name="Export_InstallLinux" xml:space="preserve"><value>Linux (Ubuntu/Debian): &lt;code&gt;{command}&lt;/code&gt;، وFedora: &lt;code&gt;sudo dnf install ffmpeg&lt;/code&gt;.</value></data>
+  <data name="Export_TestTitle" xml:space="preserve"><value>يبحث عن ffmpeg باستخدام المسار المُدخل (فارغ = تلقائي) ويتحقق من MP4/MP3 – دون حفظ</value></data>
+  <data name="Export_Testing" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="Export_Test" xml:space="preserve"><value>🔎 البحث عن ffmpeg/اختباره</value></data>
+  <data name="Dialog_MarkdownFiles" xml:space="preserve"><value>ملفات Markdown (*.md)</value></data>
+  <data name="Dialog_ExportAs" xml:space="preserve"><value>تصدير باسم…</value></data>
+  <data name="Dialog_AllFiles" xml:space="preserve"><value>كل الملفات (*.*)</value></data>
+  <data name="Dialog_SupportedDocuments" xml:space="preserve"><value>المستندات المدعومة (*.pdf، *.txt، *.csv)</value></data>
+  <data name="Dialog_PdfFiles" xml:space="preserve"><value>ملفات PDF (*.pdf)</value></data>
+  <data name="Dialog_TextFiles" xml:space="preserve"><value>ملفات نصية (*.txt)</value></data>
+  <data name="Dialog_CsvFiles" xml:space="preserve"><value>ملفات CSV (*.csv)</value></data>
+  <data name="Dialog_SelectDocument" xml:space="preserve"><value>تحديد مستند</value></data>
+  <data name="Common_PrintPdf" xml:space="preserve"><value>🖨️ طباعة / PDF</value></data>
+  <data name="Common_ExportMd" xml:space="preserve"><value>📄 تصدير (.md)</value></data>
+  <data name="Common_ExportMdTitle" xml:space="preserve"><value>تصدير بتنسيق Markdown</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>السابق</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>التالي</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Common_WhatYouCanDo" xml:space="preserve"><value>الإجراءات الممكنة:</value></data>
+  <data name="Common_Tip" xml:space="preserve"><value>تلميح:</value></data>
+  <data name="Common_TechnicalDetailsAi" xml:space="preserve"><value>التفاصيل التقنية (استجابة الذكاء الاصطناعي)</value></data>
+  <data name="Common_PrintDialogFailed" xml:space="preserve"><value>⚠️ تعذّر فتح مربع حوار الطباعة: {error}</value></data>
+  <data name="Common_Exported" xml:space="preserve"><value>✓ تم التصدير إلى: {file}</value></data>
+  <data name="Common_ExportFailed" xml:space="preserve"><value>⚠️ تعذّر التصدير: {error}</value></data>
+  <data name="Common_GenerationWait" xml:space="preserve"><value>قد يستغرق ذلك بعض الوقت حسب النموذج وحجم المستندات.</value></data>
+  <data name="Flashcards_Title" xml:space="preserve"><value>البطاقات التعليمية: {profile}</value></data>
+  <data name="Flashcards_Summary" xml:space="preserve"><value>{count, plural, zero {لا توجد بطاقات} one {بطاقة واحدة} two {بطاقتان} few {# بطاقات} many {# بطاقة} other {# بطاقة}} | البطاقة {progress}</value></data>
+  <data name="Flashcards_Count" xml:space="preserve"><value>العدد:</value></data>
+  <data name="Flashcards_Generating" xml:space="preserve"><value>جارٍ الإنشاء…</value></data>
+  <data name="Flashcards_Generate" xml:space="preserve"><value>✨ إنشاء بطاقات جديدة</value></data>
+  <data name="Flashcards_PrintTitle" xml:space="preserve"><value>طباعة أو حفظ بتنسيق PDF</value></data>
+  <data name="Flashcards_DeleteAll" xml:space="preserve"><value>🗑️ حذف الكل</value></data>
+  <data name="Flashcards_DeleteAllTitle" xml:space="preserve"><value>حذف كل البطاقات في ملف التعريف هذا</value></data>
+  <data name="Flashcards_Mode_Title" xml:space="preserve"><value>إنشاء بطاقات جديدة</value></data>
+  <data name="Flashcards_Mode_Question" xml:space="preserve"><value>{existing, plural, zero {لا توجد بطاقات حاليًا} one {توجد بطاقة واحدة حاليًا} two {توجد بطاقتان حاليًا} few {توجد # بطاقات حاليًا} many {توجد # بطاقة حاليًا} other {توجد # بطاقة حاليًا}}. كيف تتم إضافة البطاقات الجديدة البالغ عددها {count}؟</value></data>
+  <data name="Flashcards_Mode_Append" xml:space="preserve"><value>&lt;strong&gt;إضافة إلى مجموعة البطاقات&lt;/strong&gt; (موصى به)</value></data>
+  <data name="Flashcards_Mode_AppendHint" xml:space="preserve"><value>تبقى البطاقات الموجودة والتقدم في التعلم كما هي. يتم تخطي الأسئلة الموجودة بالفعل.</value></data>
+  <data name="Flashcards_Mode_Replace" xml:space="preserve"><value>استبدال مجموعة البطاقات</value></data>
+  <data name="Flashcards_Mode_ReplaceHint" xml:space="preserve"><value>يتم استبدال كل البطاقات الموجودة بالبطاقات الجديدة.</value></data>
+  <data name="Flashcards_Mode_ReplaceWarning" xml:space="preserve"><value>⚠️ تحذير: {count, plural, zero {لن يتم حذف أي بطاقة} one {سيتم حذف البطاقة الموجودة} two {سيتم حذف البطاقتين الموجودتين} few {سيتم حذف # بطاقات موجودة} many {سيتم حذف # بطاقة موجودة} other {سيتم حذف # بطاقة موجودة}} – بما في ذلك التقدم في التعلم (تم تعلّمها: {known}، للمراجعة: {difficult}). لا يمكن التراجع عن ذلك.</value></data>
+  <data name="Flashcards_Mode_AddCards" xml:space="preserve"><value>إضافة البطاقات</value></data>
+  <data name="Flashcards_GeneratingInfo" xml:space="preserve"><value>🧠 يحلل الذكاء الاصطناعي المقاطع ويصوغ البطاقات التعليمية…</value></data>
+  <data name="Flashcards_GeneratingWait" xml:space="preserve"><value>قد يستغرق ذلك بضع ثوانٍ حسب الأجهزة وحجم السياق.</value></data>
+  <data name="Flashcards_Filter_All" xml:space="preserve"><value>الكل ({count})</value></data>
+  <data name="Flashcards_Filter_Difficult" xml:space="preserve"><value>🔴 للمراجعة ({count})</value></data>
+  <data name="Flashcards_Filter_New" xml:space="preserve"><value>⚪ جديدة ({count})</value></data>
+  <data name="Flashcards_Filter_Known" xml:space="preserve"><value>🟢 تم تعلّمها ({count})</value></data>
+  <data name="Flashcards_Empty" xml:space="preserve"><value>لا توجد بطاقات تعليمية مطابقة.</value></data>
+  <data name="Flashcards_EmptyHint" xml:space="preserve"><value>يرجى تحديد مستند واحد على الأقل في الشريط الجانبي والنقر على «✨ إنشاء بطاقات جديدة» في الأعلى.</value></data>
+  <data name="Flashcards_Answer" xml:space="preserve"><value>الإجابة</value></data>
+  <data name="Flashcards_Question" xml:space="preserve"><value>السؤال</value></data>
+  <data name="Flashcards_Status" xml:space="preserve"><value>الحالة: {status}</value></data>
+  <data name="Flashcards_Status_Known" xml:space="preserve"><value>🟢 تم تعلّمها</value></data>
+  <data name="Flashcards_Status_Difficult" xml:space="preserve"><value>🔴 للمراجعة</value></data>
+  <data name="Flashcards_Status_New" xml:space="preserve"><value>⚪ جديدة</value></data>
+  <data name="Flashcards_FlipHint" xml:space="preserve"><value>انقر أو اضغط [المسافة] للقلب</value></data>
+  <data name="Flashcards_DidNotKnow" xml:space="preserve"><value>✕ لا أعرفها [1]</value></data>
+  <data name="Flashcards_Knew" xml:space="preserve"><value>✓ أعرفها [2]</value></data>
+  <data name="Flashcards_Reveal" xml:space="preserve"><value>إظهار [المسافة]</value></data>
+  <data name="Flashcards_KeyboardHelp" xml:space="preserve"><value>التنقل بلوحة المفاتيح نشط: &lt;b&gt;المسافة&lt;/b&gt;: قلب | &lt;b&gt;← / →&lt;/b&gt;: التنقل بين البطاقات | &lt;b&gt;1&lt;/b&gt;: لا أعرفها | &lt;b&gt;2&lt;/b&gt;: أعرفها</value></data>
+  <data name="Flashcards_PrintQuestion" xml:space="preserve"><value>السؤال:</value></data>
+  <data name="Flashcards_PrintAnswer" xml:space="preserve"><value>الإجابة:</value></data>
+  <data name="Flashcards_NoDocuments" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي لإنشاء بطاقات تعليمية.</value></data>
+  <data name="Flashcards_SkippedDuplicates" xml:space="preserve"><value>{count, plural, zero {لم يتم تخطي أي سؤال مكرر} one {تم تخطي سؤال مكرر واحد} two {تم تخطي سؤالين مكررين} few {تم تخطي # أسئلة مكررة} many {تم تخطي # سؤالًا مكررًا} other {تم تخطي # سؤال مكرر}}.</value></data>
+  <data name="Flashcards_Replaced" xml:space="preserve"><value>✓ {count, plural, zero {لم يتم استبدال مجموعة البطاقات} one {تم استبدال مجموعة البطاقات ببطاقة تعليمية جديدة واحدة} two {تم استبدال مجموعة البطاقات ببطاقتين تعليميتين جديدتين} few {تم استبدال مجموعة البطاقات بـ # بطاقات تعليمية جديدة} many {تم استبدال مجموعة البطاقات بـ # بطاقة تعليمية جديدة} other {تم استبدال مجموعة البطاقات بـ # بطاقة تعليمية جديدة}}.</value></data>
+  <data name="Flashcards_Added" xml:space="preserve"><value>✓ {count, plural, zero {لم تتم إضافة أي بطاقة تعليمية جديدة} one {تمت إضافة بطاقة تعليمية جديدة واحدة} two {تمت إضافة بطاقتين تعليميتين جديدتين} few {تمت إضافة # بطاقات تعليمية جديدة} many {تمت إضافة # بطاقة تعليمية جديدة} other {تمت إضافة # بطاقة تعليمية جديدة}}.</value></data>
+  <data name="Flashcards_OnlyDuplicates" xml:space="preserve"><value>⚠️ لم يُرجع الذكاء الاصطناعي إلا أسئلة موجودة بالفعل في مجموعة البطاقات – لم تتم إضافة أي شيء. يرجى إعادة المحاولة أو تحديد مستندات أخرى.</value></data>
+  <data name="Flashcards_NothingUsable" xml:space="preserve"><value>⚠️ لم يُرجع الذكاء الاصطناعي أي بطاقات تعليمية صالحة للاستخدام. يرجى النقر على «إنشاء بطاقات جديدة» مرة أخرى.</value></data>
+  <data name="Flashcards_KeptExisting" xml:space="preserve"><value>تبقى البطاقات الموجودة دون تغيير.</value></data>
+  <data name="Flashcards_Error" xml:space="preserve"><value>⚠️ تعذّر إنشاء البطاقات التعليمية: {error}</value></data>
+  <data name="Flashcards_ExportFileName" xml:space="preserve"><value>بطاقات_تعليمية_{profile}_{stamp}.md</value></data>
+  <data name="Flashcards_ExportTitle" xml:space="preserve"><value>تصدير البطاقات التعليمية باسم…</value></data>
+  <data name="Flashcards_Cleared" xml:space="preserve"><value>✓ تم حذف كل البطاقات التعليمية لملف التعريف هذا.</value></data>
+  <data name="Mindmap_Title" xml:space="preserve"><value>الخريطة الذهنية: {name}</value></data>
+  <data name="Mindmap_NoneForProfile" xml:space="preserve"><value>لا توجد خريطة ذهنية لملف التعريف هذا بعد</value></data>
+  <data name="Mindmap_CreateTitle" xml:space="preserve"><value>إنشاء خريطة ذهنية من المستندات المحددة في الشريط الجانبي</value></data>
+  <data name="Mindmap_ExpandAll" xml:space="preserve"><value>⊞ توسيع الكل</value></data>
+  <data name="Mindmap_ExpandAllTitle" xml:space="preserve"><value>توسيع كل الفروع</value></data>
+  <data name="Mindmap_CollapseAll" xml:space="preserve"><value>⊟ طي الكل</value></data>
+  <data name="Mindmap_CollapseAllTitle" xml:space="preserve"><value>إظهار الفروع الرئيسية فقط</value></data>
+  <data name="Mindmap_ZoomOut" xml:space="preserve"><value>تصغير</value></data>
+  <data name="Mindmap_ZoomReset" xml:space="preserve"><value>إعادة تعيين التكبير/التصغير</value></data>
+  <data name="Mindmap_ZoomIn" xml:space="preserve"><value>تكبير</value></data>
+  <data name="Mindmap_PrintTitle" xml:space="preserve"><value>طباعة الخريطة الذهنية كرسم أو حفظها بتنسيق PDF (تتم طباعة طريقة العرض الحالية – عند الحاجة يتم النقر على «توسيع الكل» أولًا)</value></data>
+  <data name="Mindmap_ExportTitle" xml:space="preserve"><value>تصدير كمخطط تفصيلي بتنسيق Markdown</value></data>
+  <data name="Mindmap_DeleteTitle" xml:space="preserve"><value>حذف الخريطة الذهنية لملف التعريف هذا</value></data>
+  <data name="Mindmap_GeneratingInfo" xml:space="preserve"><value>🧠 يحلل الذكاء الاصطناعي المستندات وينظم الموضوعات…</value></data>
+  <data name="Mindmap_Empty" xml:space="preserve"><value>لا توجد خريطة ذهنية بعد.</value></data>
+  <data name="Mindmap_EmptyHint" xml:space="preserve"><value>يرجى تحديد مستند واحد أو أكثر في الشريط الجانبي والنقر على «✨ {button}» في الأعلى. يرتب الذكاء الاصطناعي المحتوى بعد ذلك كشجرة موضوعات.</value></data>
+  <data name="Mindmap_PrintSource" xml:space="preserve"><value>{source} · ملف التعريف: {profile}</value></data>
+  <data name="Mindmap_Collapse" xml:space="preserve"><value>طي</value></data>
+  <data name="Mindmap_ExpandChildren" xml:space="preserve"><value>{count, plural, zero {توسيع الموضوعات الفرعية} one {توسيع موضوع فرعي واحد} two {توسيع موضوعين فرعيين} few {توسيع # موضوعات فرعية} many {توسيع # موضوعًا فرعيًا} other {توسيع # موضوع فرعي}}</value></data>
+  <data name="Mindmap_NoSummary" xml:space="preserve"><value>لا يوجد وصف موجز.</value></data>
+  <data name="Mindmap_Subtopics" xml:space="preserve"><value>الموضوعات الفرعية:</value></data>
+  <data name="Mindmap_AskInChat" xml:space="preserve"><value>💬 الشرح في الدردشة</value></data>
+  <data name="Mindmap_AskInChatTitle" xml:space="preserve"><value>طرح سؤال عن هذا الموضوع في الدردشة (استنادًا إلى موادك)</value></data>
+  <data name="Mindmap_DoubleClickTip" xml:space="preserve"><value>تلميح: انقر نقرًا مزدوجًا على موضوع لتوسيعه أو طيه.</value></data>
+  <data name="Mindmap_ExportFileName" xml:space="preserve"><value>خريطة_ذهنية_{profile}_{stamp}.md</value></data>
+  <data name="Mindmap_ExportDialogTitle" xml:space="preserve"><value>تصدير الخريطة الذهنية باسم…</value></data>
+  <data name="Presentation_Title" xml:space="preserve"><value>العرض التقديمي: {profile}</value></data>
+  <data name="Presentation_NoneForProfile" xml:space="preserve"><value>لا يوجد عرض تقديمي لملف التعريف هذا بعد</value></data>
+  <data name="Presentation_ReplaceWarning" xml:space="preserve"><value>سيتم استبدال العرض التقديمي الموجود.</value></data>
+  <data name="Presentation_Replace" xml:space="preserve"><value>استبدال</value></data>
+  <data name="Presentation_Slides" xml:space="preserve"><value>الشرائح:</value></data>
+  <data name="Presentation_SlidesTitle" xml:space="preserve"><value>عدد شرائح المحتوى عند «{button}»</value></data>
+  <data name="Presentation_GenerateTitle" xml:space="preserve"><value>ينشئ الذكاء الاصطناعي شرائح بنقاط وملاحظات المتحدث من المستندات المحددة في الشريط الجانبي</value></data>
+  <data name="Presentation_FromMindmap" xml:space="preserve"><value>🧠 من الخريطة الذهنية</value></data>
+  <data name="Presentation_FromMindmapTitle" xml:space="preserve"><value>اشتقاق الشرائح من الخريطة الذهنية لملف التعريف هذا (دون ذكاء اصطناعي، فورًا)</value></data>
+  <data name="Presentation_PresentTitle" xml:space="preserve"><value>بدء العرض من الشريحة الأولى (Esc للإنهاء)</value></data>
+  <data name="Presentation_PrintTitle" xml:space="preserve"><value>طباعة الشرائح أو حفظها بتنسيق PDF (شريحة واحدة في كل صفحة)</value></data>
+  <data name="Presentation_PptxTitle" xml:space="preserve"><value>حفظ كملف PowerPoint (.pptx) – مع ملاحظات المتحدث</value></data>
+  <data name="Presentation_DeleteTitle" xml:space="preserve"><value>حذف العرض التقديمي لملف التعريف هذا</value></data>
+  <data name="Presentation_GeneratingInfo" xml:space="preserve"><value>📽️ يهيكل الذكاء الاصطناعي المحتوى ويصوغ الشرائح…</value></data>
+  <data name="Presentation_Empty" xml:space="preserve"><value>لا يوجد عرض تقديمي بعد.</value></data>
+  <data name="Presentation_EmptyHint" xml:space="preserve"><value>&lt;b&gt;✨ {ai}:&lt;/b&gt; يصوغ الذكاء الاصطناعي من المستندات المحددة في الشريط الجانبي شرائح بنقاط وملاحظات المتحدث.&lt;br /&gt;&lt;b&gt;{mindmap}:&lt;/b&gt; تتحول الخريطة الذهنية لملف التعريف هذا فورًا إلى شرائح – يصبح كل فرع رئيسي شريحة.</value></data>
+  <data name="Presentation_SlideOf" xml:space="preserve"><value>الشريحة {progress}</value></data>
+  <data name="Presentation_PresentFromHere" xml:space="preserve"><value>▶ العرض من هنا</value></data>
+  <data name="Presentation_PresentFromHereTitle" xml:space="preserve"><value>بدء العرض من هذه الشريحة</value></data>
+  <data name="Presentation_SpeakerNotes" xml:space="preserve"><value>ملاحظات المتحدث</value></data>
+  <data name="Presentation_NoNotes" xml:space="preserve"><value>لا توجد ملاحظات لهذه الشريحة.</value></data>
+  <data name="Presentation_PresentHint" xml:space="preserve"><value>{progress} · ← / نقر: التالي · →: السابق · Esc: إنهاء</value></data>
+  <data name="Presentation_PptxFilter" xml:space="preserve"><value>عرض PowerPoint التقديمي (*.pptx)</value></data>
+  <data name="Presentation_SaveAs" xml:space="preserve"><value>حفظ العرض التقديمي باسم…</value></data>
+  <data name="Quiz_Title" xml:space="preserve"><value>الاختبار: {profile}</value></data>
+  <data name="Quiz_NoTopicsYet" xml:space="preserve"><value>لم يتم إنشاء أي موضوعات بعد</value></data>
+  <data name="Quiz_Summary" xml:space="preserve"><value>{topics, plural, zero {لا توجد موضوعات} one {موضوع واحد} two {موضوعان} few {# موضوعات} many {# موضوعًا} other {# موضوع}} · {questions, plural, zero {لا توجد أسئلة في بنك الأسئلة} one {سؤال واحد في بنك الأسئلة} two {سؤالان في بنك الأسئلة} few {# أسئلة في بنك الأسئلة} many {# سؤالًا في بنك الأسئلة} other {# سؤال في بنك الأسئلة}} · {runs, plural, zero {لا توجد جولات في السجل} one {جولة واحدة في السجل} two {جولتان في السجل} few {# جولات في السجل} many {# جولة في السجل} other {# جولة في السجل}}</value></data>
+  <data name="Quiz_NewTopicTitle" xml:space="preserve"><value>إنشاء موضوع خاص بمستندات</value></data>
+  <data name="Quiz_SuggestTitle" xml:space="preserve"><value>يقترح الذكاء الاصطناعي موضوعات من المستندات المحددة في الشريط الجانبي</value></data>
+  <data name="Quiz_BusyHint" xml:space="preserve"><value>يتم حفظ الأسئلة بعد إنشائها مرة واحدة، وتُعاد استخدامها في جولات الاختبار اللاحقة.</value></data>
+  <data name="Quiz_EditTopic" xml:space="preserve"><value>✏️ تحرير الموضوع</value></data>
+  <data name="Quiz_Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Quiz_NamePlaceholder" xml:space="preserve"><value>مثل: التمثيل الضوئي</value></data>
+  <data name="Quiz_Description" xml:space="preserve"><value>عمَّ يدور الموضوع؟</value></data>
+  <data name="Quiz_DescriptionHint" xml:space="preserve"><value>(اختياري – يساعد الذكاء الاصطناعي على العثور على المقاطع المناسبة)</value></data>
+  <data name="Quiz_DescriptionPlaceholder" xml:space="preserve"><value>مثل: التفاعلات الضوئية ودورة كالفن والبلاستيدات الخضراء</value></data>
+  <data name="Quiz_Documents" xml:space="preserve"><value>المستندات التي تُستمد منها الأسئلة</value></data>
+  <data name="Quiz_NoDocuments" xml:space="preserve"><value>لا يحتوي ملف التعريف هذا على مستندات بعد. يرجى إضافة مستندات في الشريط الجانبي أولًا.</value></data>
+  <data name="Quiz_NotFound" xml:space="preserve"><value>(غير موجود)</value></data>
+  <data name="Quiz_Suggestions" xml:space="preserve"><value>✨ اقتراحات الموضوعات من الذكاء الاصطناعي</value></data>
+  <data name="Quiz_SuggestionsHint" xml:space="preserve"><value>يرجى تحديد الموضوعات المطلوب إضافتها. تستند إلى المستندات المحددة حاليًا.</value></data>
+  <data name="Quiz_AcceptSelected" xml:space="preserve"><value>إضافة المحدد</value></data>
+  <data name="Quiz_Dismiss" xml:space="preserve"><value>تجاهل</value></data>
+  <data name="Quiz_Topics" xml:space="preserve"><value>📚 الموضوعات</value></data>
+  <data name="Quiz_SelectAll" xml:space="preserve"><value>تحديد الكل</value></data>
+  <data name="Quiz_SelectNone" xml:space="preserve"><value>لا شيء</value></data>
+  <data name="Quiz_Empty" xml:space="preserve"><value>&lt;b&gt;لا توجد موضوعات بعد.&lt;/b&gt;&lt;br /&gt;يمكن إنشاء موضوع يدويًا باستخدام &lt;b&gt;{newTopic}&lt;/b&gt; (الاسم + المستندات)&lt;br /&gt;أو ترك الذكاء الاصطناعي يجد موضوعات في المستندات المحددة في الشريط الجانبي باستخدام &lt;b&gt;{suggest}&lt;/b&gt;.</value></data>
+  <data name="Quiz_SelectForQuiz" xml:space="preserve"><value>تحديد للاختبار</value></data>
+  <data name="Quiz_AiBadge" xml:space="preserve"><value>ذكاء اصطناعي</value></data>
+  <data name="Quiz_TopicPool" xml:space="preserve"><value>❓ {count, plural, zero {لا توجد أسئلة في بنك الأسئلة} one {سؤال واحد في بنك الأسئلة} two {سؤالان في بنك الأسئلة} few {# أسئلة في بنك الأسئلة} many {# سؤالًا في بنك الأسئلة} other {# سؤال في بنك الأسئلة}}</value></data>
+  <data name="Quiz_TopicStats" xml:space="preserve"><value>{count, plural, zero {بلا إجابات} one {من إجابة واحدة} two {من إجابتين} few {من # إجابات} many {من # إجابة} other {من # إجابة}}</value></data>
+  <data name="Quiz_Percent" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Quiz_DeleteConfirm" xml:space="preserve"><value>حذف؟</value></data>
+  <data name="Quiz_DontDelete" xml:space="preserve"><value>عدم الحذف</value></data>
+  <data name="Quiz_EditTopicTitle" xml:space="preserve"><value>تحرير الموضوع (الاسم، الوصف، المستندات)</value></data>
+  <data name="Quiz_ResetQuestionsTitle" xml:space="preserve"><value>تجاهل بنك الأسئلة – ينشئ الذكاء الاصطناعي أسئلة جديدة في الاختبار التالي</value></data>
+  <data name="Quiz_DeleteTopicTitle" xml:space="preserve"><value>حذف الموضوع</value></data>
+  <data name="Quiz_SelectedTopics" xml:space="preserve"><value>الموضوعات المحددة: &lt;b&gt;{selected}&lt;/b&gt; من {total}</value></data>
+  <data name="Quiz_QuestionCount" xml:space="preserve"><value>عدد الأسئلة ({min}–{max})</value></data>
+  <data name="Quiz_Mode" xml:space="preserve"><value>الوضع</value></data>
+  <data name="Quiz_LearnMode" xml:space="preserve"><value>🎓 وضع التدريب</value></data>
+  <data name="Quiz_LearnModeHint" xml:space="preserve"><value>ملاحظات وشرح بعد كل سؤال</value></data>
+  <data name="Quiz_ExamMode" xml:space="preserve"><value>📝 وضع الامتحان</value></data>
+  <data name="Quiz_ExamModeHint" xml:space="preserve"><value>الإجابة عن كل الأسئلة، والتقييم في النهاية</value></data>
+  <data name="Quiz_QuestionTypes" xml:space="preserve"><value>أنواع الأسئلة</value></data>
+  <data name="Quiz_Type_Single" xml:space="preserve"><value>اختيار واحد – إجابة واحدة صحيحة</value></data>
+  <data name="Quiz_Type_TrueFalse" xml:space="preserve"><value>صواب / خطأ</value></data>
+  <data name="Quiz_Type_Multiple" xml:space="preserve"><value>اختيار متعدد – عدة إجابات صحيحة</value></data>
+  <data name="Quiz_StartWithCount" xml:space="preserve"><value>▶ {count, plural, zero {بدء الاختبار} one {بدء اختبار من سؤال واحد} two {بدء اختبار من سؤالين} few {بدء اختبار من # أسئلة} many {بدء اختبار من # سؤالًا} other {بدء اختبار من # سؤال}}</value></data>
+  <data name="Quiz_StartHint" xml:space="preserve"><value>ينشئ الذكاء الاصطناعي الأسئلة الناقصة تلقائيًا (في دفعات من 10). يتم حفظ الأسئلة المنشأة وإعادة استخدامها – تأتي الأسئلة الجديدة والأسئلة التي أُجيب عنها مؤخرًا بشكل خاطئ أولًا.</value></data>
+  <data name="Quiz_History" xml:space="preserve"><value>📈 السجل</value></data>
+  <data name="Quiz_ReallyDelete" xml:space="preserve"><value>تأكيد الحذف</value></data>
+  <data name="Quiz_No" xml:space="preserve"><value>لا</value></data>
+  <data name="Quiz_ClearHistory" xml:space="preserve"><value>حذف السجل</value></data>
+  <data name="Quiz_NoHistory" xml:space="preserve"><value>لم يتم لعب أي جولات اختبار بعد.</value></data>
+  <data name="Quiz_HistoryDateFormat" xml:space="preserve"><value>d/M HH:mm</value></data>
+  <data name="Quiz_ShowLess" xml:space="preserve"><value>عرض أقل</value></data>
+  <data name="Quiz_ShowAll" xml:space="preserve"><value>عرض الكل ({count})</value></data>
+  <data name="Quiz_QuestionOf" xml:space="preserve"><value>السؤال {number} من {total}</value></data>
+  <data name="Quiz_CorrectSoFar" xml:space="preserve"><value>صحيح: {correct} من {checked}</value></data>
+  <data name="Quiz_AbortConfirm" xml:space="preserve"><value>إلغاء الاختبار؟ لن يتم حفظ النتيجة.</value></data>
+  <data name="Quiz_AbortYes" xml:space="preserve"><value>نعم، إلغاء</value></data>
+  <data name="Quiz_KeepPlaying" xml:space="preserve"><value>متابعة الاختبار</value></data>
+  <data name="Quiz_Abort" xml:space="preserve"><value>إلغاء الاختبار</value></data>
+  <data name="Quiz_DotTitle" xml:space="preserve"><value>السؤال {number}</value></data>
+  <data name="Quiz_DotTitleAnswered" xml:space="preserve"><value>السؤال {number} (تمت الإجابة)</value></data>
+  <data name="Quiz_Hint_TrueFalse" xml:space="preserve"><value>هل العبارة صواب أم خطأ؟</value></data>
+  <data name="Quiz_Hint_Multiple" xml:space="preserve"><value>عدة إجابات صحيحة ({count}) – يرجى تحديد كل الإجابات الصحيحة.</value></data>
+  <data name="Quiz_Hint_Single" xml:space="preserve"><value>إجابة واحدة صحيحة.</value></data>
+  <data name="Quiz_Correct" xml:space="preserve"><value>✓ صحيح!</value></data>
+  <data name="Quiz_Wrong" xml:space="preserve"><value>✗ غير صحيح.</value></data>
+  <data name="Quiz_NotAnswered" xml:space="preserve"><value>✗ لم تتم الإجابة.</value></data>
+  <data name="Quiz_KeyboardLearn" xml:space="preserve"><value>لوحة المفاتيح: {keys} للاختيار، Enter للتحقق/المتابعة</value></data>
+  <data name="Quiz_KeyboardExam" xml:space="preserve"><value>لوحة المفاتيح: {keys} للاختيار، Enter للمتابعة</value></data>
+  <data name="Quiz_CheckAnswer" xml:space="preserve"><value>التحقق من الإجابة</value></data>
+  <data name="Quiz_ShowResult" xml:space="preserve"><value>عرض النتيجة</value></data>
+  <data name="Quiz_Unanswered" xml:space="preserve"><value>{count, plural, zero {لا توجد أسئلة دون إجابة} one {سؤال واحد دون إجابة – يُحتسب إجابة خاطئة} two {سؤالان دون إجابة – يُحتسبان إجابتين خاطئتين} few {# أسئلة دون إجابة – تُحتسب إجابات خاطئة} many {# سؤالًا دون إجابة – تُحتسب إجابات خاطئة} other {# سؤال دون إجابة – تُحتسب إجابات خاطئة}}.</value></data>
+  <data name="Quiz_SubmitAnyway" xml:space="preserve"><value>التسليم على أي حال</value></data>
+  <data name="Quiz_Submit" xml:space="preserve"><value>✔ تسليم</value></data>
+  <data name="Quiz_ScoreOf" xml:space="preserve"><value>{correct} من {total}</value></data>
+  <data name="Quiz_RetryWrong" xml:space="preserve"><value>🔁 إعادة الأسئلة الخاطئة ({count})</value></data>
+  <data name="Quiz_BackToLibrary" xml:space="preserve"><value>العودة إلى النظرة العامة / اختبار جديد</value></data>
+  <data name="Quiz_AllWithSolutions" xml:space="preserve"><value>كل الأسئلة مع الحل</value></data>
+  <data name="Quiz_OnlyWrong" xml:space="preserve"><value>عرض الخاطئة فقط</value></data>
+  <data name="Quiz_YourAnswer" xml:space="preserve"><value>→ إجابتك</value></data>
+  <data name="Common_Apply" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="Common_Rename" xml:space="preserve"><value>إعادة تسمية</value></data>
+  <data name="Common_DeleteConfirm" xml:space="preserve"><value>حذف؟</value></data>
+  <data name="Common_DontDelete" xml:space="preserve"><value>عدم الحذف</value></data>
+  <data name="Common_Template" xml:space="preserve"><value>قالب</value></data>
+  <data name="Common_YourInstructions" xml:space="preserve"><value>تعليماتك</value></data>
+  <data name="Common_ActivateDocument" xml:space="preserve"><value>يرجى تحديد مستند واحد على الأقل في الشريط الجانبي.</value></data>
+  <data name="DataTable_Title" xml:space="preserve"><value>جداول البيانات: {profile}</value></data>
+  <data name="DataTable_New" xml:space="preserve"><value>➕ جدول جديد</value></data>
+  <data name="DataTable_BusyAppending" xml:space="preserve"><value>📊 يبحث الذكاء الاصطناعي في المستندات عن مزيد من الصفوف…</value></data>
+  <data name="DataTable_BusyGenerating" xml:space="preserve"><value>📊 يقرأ الذكاء الاصطناعي المستندات ويجمع الجدول ({template})…</value></data>
+  <data name="DataTable_FormTitle" xml:space="preserve"><value>➕ جدول بيانات جديد</value></data>
+  <data name="DataTable_ColumnsExample" xml:space="preserve"><value>أعمدة على سبيل المثال: {columns}</value></data>
+  <data name="DataTable_CustomPlaceholder" xml:space="preserve"><value>مثل: كل أنواع الضرائب مع نسبة الضريبة والوعاء الضريبي ومثال</value></data>
+  <data name="DataTable_ColumnsPlaceholder" xml:space="preserve"><value>مثل: نوع الضريبة، نسبة الضريبة، مثال</value></data>
+  <data name="DataTable_ColumnsHint" xml:space="preserve"><value>عند ترك الحقل فارغًا يقترح الذكاء الاصطناعي أعمدة مناسبة. يُضاف العمود «{source}» دائمًا تلقائيًا.</value></data>
+  <data name="DataTable_TopicPlaceholder" xml:space="preserve"><value>مثل: التمثيل الضوئي</value></data>
+  <data name="DataTable_TopicHint" xml:space="preserve"><value>يقصر الجدول على المقاطع المطابقة، وإلا فتُستخدم كل المواد.</value></data>
+  <data name="Report_WebQueryPlaceholder" xml:space="preserve"><value>مثل: أحدث الأبحاث حول نباتات C4</value></data>
+  <data name="WebForm_Title" xml:space="preserve"><value>يبحث على الويب أيضًا عند الإنشاء. لا يُرسل إلا نص البحث الذي تدخله أدناه – ولا تُرسل مستنداتك أبدًا.</value></data>
+  <data name="DataTable_AppendWebSearch" xml:space="preserve"><value>🌐 البحث على الويب أيضًا عند إضافة صفوف</value></data>
+  <data name="WebForm_QueryLabel" xml:space="preserve"><value>البحث على الويب عن</value></data>
+  <data name="WebForm_QueryPlaceholder" xml:space="preserve"><value>مثل: مؤشرات التمثيل الضوئي في نباتات C4</value></data>
+  <data name="WebForm_QueryMeta" xml:space="preserve"><value>البحث على الويب: «{query}»</value></data>
+  <data name="WebForm_BadgeTitle" xml:space="preserve"><value>يحتوي على معلومات من الويب</value></data>
+  <data name="WebForm_Busy" xml:space="preserve"><value>🌐 جارٍ البحث على الويب…</value></data>
+  <data name="DataTable_Saved" xml:space="preserve"><value>📊 الجداول المحفوظة</value></data>
+  <data name="DataTable_ItemMeta" xml:space="preserve"><value>{template} · {rows, plural, zero {لا توجد صفوف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}} · {date}</value></data>
+  <data name="DataTable_DeleteTable" xml:space="preserve"><value>حذف الجدول</value></data>
+  <data name="DataTable_ShowList" xml:space="preserve"><value>إظهار قائمة الجداول</value></data>
+  <data name="DataTable_HideList" xml:space="preserve"><value>إخفاء قائمة الجداول – مساحة أكبر للجدول</value></data>
+  <data name="DataTable_TopicMeta" xml:space="preserve"><value>الموضوع: {topic}</value></data>
+  <data name="DataTable_SizeMeta" xml:space="preserve"><value>{rows} / {max, plural, zero {# صف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}} · {columns, plural, zero {لا توجد أعمدة} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}}</value></data>
+  <data name="DataTable_SourcesMeta" xml:space="preserve"><value>المصادر: {sources}</value></data>
+  <data name="DataTable_AddMoreRowsTitle" xml:space="preserve"><value>يبحث الذكاء الاصطناعي في المستندات عن مزيد من الصفوف، ويتم تخطي الصفوف المكررة</value></data>
+  <data name="DataTable_AddRow" xml:space="preserve"><value>➕ صف</value></data>
+  <data name="DataTable_AddRowTitle" xml:space="preserve"><value>إلحاق صف فارغ</value></data>
+  <data name="DataTable_AddColumn" xml:space="preserve"><value>➕ عمود</value></data>
+  <data name="DataTable_AddColumnTitle" xml:space="preserve"><value>إضافة عمود</value></data>
+  <data name="DataTable_NewColumnPlaceholder" xml:space="preserve"><value>اسم العمود الجديد</value></data>
+  <data name="DataTable_Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="DataTable_FilterPlaceholder" xml:space="preserve"><value>🔍 تصفية (يجب أن تظهر كل الكلمات)</value></data>
+  <data name="DataTable_FilterCount" xml:space="preserve"><value>{visible} من {total, plural, zero {# صف} one {صف واحد} two {صفين} few {# صفوف} many {# صفًا} other {# صف}}</value></data>
+  <data name="DataTable_ClearFilter" xml:space="preserve"><value>مسح عامل التصفية</value></data>
+  <data name="DataTable_ExportFilteredTitle" xml:space="preserve"><value>وإلا فيتم تصدير كل الصفوف (بترتيب الفرز الحالي)</value></data>
+  <data name="DataTable_ExportFilteredOnly" xml:space="preserve"><value>تصدير الصفوف المصفّاة فقط</value></data>
+  <data name="DataTable_ClearSort" xml:space="preserve"><value>إلغاء الفرز</value></data>
+  <data name="DataTable_ExcelTitle" xml:space="preserve"><value>حفظ كمصنف Excel</value></data>
+  <data name="DataTable_CsvTitle" xml:space="preserve"><value>حفظ كملف CSV (فاصلة منقوطة، لبرنامج Excel)</value></data>
+  <data name="DataTable_MarkdownTitle" xml:space="preserve"><value>حفظ كجدول Markdown</value></data>
+  <data name="DataTable_PdfTitle" xml:space="preserve"><value>طباعة أو حفظ بتنسيق PDF (طريقة العرض الحالية)</value></data>
+  <data name="DataTable_PrintMeta" xml:space="preserve"><value>{template} · {rows, plural, zero {لا توجد صفوف} one {صف واحد} two {صفان} few {# صفوف} many {# صفًا} other {# صف}} · StudyScope، {date}</value></data>
+  <data name="DataTable_DeleteColumnConfirm" xml:space="preserve"><value>حذف «{name}»؟</value></data>
+  <data name="DataTable_Sort" xml:space="preserve"><value>فرز</value></data>
+  <data name="DataTable_RenameColumn" xml:space="preserve"><value>إعادة تسمية العمود</value></data>
+  <data name="DataTable_DeleteColumn" xml:space="preserve"><value>حذف العمود</value></data>
+  <data name="DataTable_SortBySource" xml:space="preserve"><value>فرز حسب المصدر</value></data>
+  <data name="DataTable_DeleteRow" xml:space="preserve"><value>حذف الصف</value></data>
+  <data name="DataTable_NoFilterMatch" xml:space="preserve"><value>لا يوجد صف يطابق عامل التصفية.</value></data>
+  <data name="DataTable_NoRows" xml:space="preserve"><value>لا يحتوي الجدول على صفوف بعد.</value></data>
+  <data name="DataTable_EditHint" xml:space="preserve"><value>انقر نقرًا مزدوجًا على خلية لتحريرها – Enter للتطبيق، وEsc للإلغاء. يتم حفظ التغييرات فورًا.</value></data>
+  <data name="DataTable_SourceCellTitle" xml:space="preserve"><value>المستند المصدر – انقر نقرًا مزدوجًا للتغيير</value></data>
+  <data name="DataTable_EmptyTitle" xml:space="preserve"><value>لم يتم تحديد أي جدول بعد.</value></data>
+  <data name="DataTable_EmptyHint" xml:space="preserve"><value>يرجى تحديد المستندات في الشريط الجانبي واختيار قالب والنقر على «{button}». يستخرج الذكاء الاصطناعي المعلومات من موادك – كل صف مع مصدره. يمكن فرز الجدول وتصفيته وتحريره وحفظه بتنسيق Excel أو CSV أو Markdown أو PDF.</value></data>
+  <data name="DataTable_PrintTip" xml:space="preserve"><value>بديل: حفظ الجدول بتنسيق «{button}» وطباعته من هناك.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>التقارير: {profile}</value></data>
+  <data name="Report_New" xml:space="preserve"><value>➕ تقرير جديد</value></data>
+  <data name="Report_Busy" xml:space="preserve"><value>📑 يقرأ الذكاء الاصطناعي المستندات ويكتب التقرير ({template})…</value></data>
+  <data name="Report_FormTitle" xml:space="preserve"><value>➕ تقرير جديد</value></data>
+  <data name="Report_CustomPlaceholder" xml:space="preserve"><value>مثل: مقارنة أنواع الضرائب في نظرة عامة مع المزايا والعيوب</value></data>
+  <data name="Report_EmbedTitle" xml:space="preserve"><value>تضمين محتوى الاستوديو</value></data>
+  <data name="Report_EmbedMindmapFull" xml:space="preserve"><value>🧠 الخريطة الذهنية</value></data>
+  <data name="Report_EmbedFlashcardsFull" xml:space="preserve"><value>🎴 البطاقات التعليمية</value></data>
+  <data name="Report_EmbedQuizFull" xml:space="preserve"><value>❓ اختبار ذاتي (أسئلة الاختبار)</value></data>
+  <data name="Report_EmbedPresentationFull" xml:space="preserve"><value>📽️ العرض التقديمي</value></data>
+  <data name="Report_EmbedDataTablesFull" xml:space="preserve"><value>📊 جداول البيانات</value></data>
+  <data name="Report_EmbedAudioFull" xml:space="preserve"><value>🎧 النصوص الصوتية (نص)</value></data>
+  <data name="Report_EmbedVideoFull" xml:space="preserve"><value>🎬 نصوص الفيديو (نص)</value></data>
+  <data name="Report_MindmapPresent" xml:space="preserve"><value>متوفرة</value></data>
+  <data name="Report_MindmapMissing" xml:space="preserve"><value>غير متوفرة بعد</value></data>
+  <data name="Report_SlideCount" xml:space="preserve"><value>{count, plural, zero {لا توجد شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}</value></data>
+  <data name="Report_EmbedHint" xml:space="preserve"><value>يمكن إنشاء المحتوى الناقص في علامات التبويب الخريطة الذهنية والبطاقات التعليمية والاختبار والعرض التقديمي وجدول البيانات والصوت والفيديو.</value></data>
+  <data name="Report_Saved" xml:space="preserve"><value>📑 التقارير المحفوظة</value></data>
+  <data name="Report_ItemMeta" xml:space="preserve"><value>{template} · {date}</value></data>
+  <data name="Report_DeleteReport" xml:space="preserve"><value>حذف التقرير</value></data>
+  <data name="Report_Embedded" xml:space="preserve"><value>مضمّن:</value></data>
+  <data name="Report_EmbedMindmap" xml:space="preserve"><value>الخريطة الذهنية</value></data>
+  <data name="Report_EmbedFlashcards" xml:space="preserve"><value>البطاقات التعليمية</value></data>
+  <data name="Report_EmbedQuiz" xml:space="preserve"><value>اختبار ذاتي</value></data>
+  <data name="Report_EmbedPresentation" xml:space="preserve"><value>العرض التقديمي</value></data>
+  <data name="Report_EmbedDataTables" xml:space="preserve"><value>جداول البيانات</value></data>
+  <data name="Report_EmbedAudio" xml:space="preserve"><value>النصوص الصوتية</value></data>
+  <data name="Report_EmbedVideo" xml:space="preserve"><value>نصوص الفيديو</value></data>
+  <data name="Report_WordTitle" xml:space="preserve"><value>حفظ كمستند Word</value></data>
+  <data name="Report_PdfTitle" xml:space="preserve"><value>طباعة أو حفظ بتنسيق PDF (مع توسيع الكل وإظهار الحلول)</value></data>
+  <data name="Report_MarkdownTitle" xml:space="preserve"><value>حفظ كملف Markdown</value></data>
+  <data name="Report_TextTitle" xml:space="preserve"><value>حفظ كملف نص عادي</value></data>
+  <data name="Report_HtmlTitle" xml:space="preserve"><value>حفظ كصفحة ويب تفاعلية – تعمل في المستعرض حتى دون StudyScope</value></data>
+  <data name="Report_EmbedPlayersTitle" xml:space="preserve"><value>لـ «{button}» فقط: مشغّل لكل فيديو مع الشرائح والنقاط والصوت. الصوت متاح فقط مع ملف صوتي محدّث من Gemini، وإلا فيُعرض الفيديو دون صوت بإيقاع ثابت.</value></data>
+  <data name="Report_EmbedPlayers" xml:space="preserve"><value>🎬 تضمين مقاطع الفيديو في تقرير HTML (مشغّل مع الشرائح والصوت)</value></data>
+  <data name="Report_UseMp3" xml:space="preserve"><value>الصوت بتنسيق MP3 (أصغر حجمًا)</value></data>
+  <data name="Report_FrameTitle" xml:space="preserve"><value>التقرير</value></data>
+  <data name="Report_EmptyTitle" xml:space="preserve"><value>لم يتم تحديد أي تقرير بعد.</value></data>
+  <data name="Report_EmptyHint" xml:space="preserve"><value>يرجى تحديد المستندات في الشريط الجانبي واختيار قالب والنقر على «{button}». يُعرض التقرير بشكل تفاعلي – مع الخريطة الذهنية والبطاقات التعليمية والاختبار الذاتي والشرائح وجداول البيانات – ويمكن حفظه بتنسيق Word أو PDF أو Markdown أو نص أو HTML.</value></data>
+  <data name="Report_EmbedUnavailable" xml:space="preserve"><value>غير متوفر بعد – يمكن إنشاؤه في علامة التبويب المعنية</value></data>
+  <data name="Report_PrintTip" xml:space="preserve"><value>بديل: حفظ التقرير بتنسيق «{button}» وفتحه في المستعرض وطباعته أو حفظه بتنسيق PDF من هناك.</value></data>
+  <data name="Report_HtmlButton" xml:space="preserve"><value>🌐 HTML</value></data>
+  <data name="DataTable_ExcelButton" xml:space="preserve"><value>📗 Excel</value></data>
+  <data name="Common_TitleLabel" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Common_TitleOptionalHint" xml:space="preserve"><value>(اختياري – وإلا فيختار الذكاء الاصطناعي عنوانًا)</value></data>
+  <data name="Common_OptionalHint" xml:space="preserve"><value>(اختياري)</value></data>
+  <data name="Common_NoActiveDocument" xml:space="preserve"><value>لم يتم تحديد أي مستند</value></data>
+  <data name="Common_ActiveDocuments" xml:space="preserve"><value>{count, plural, zero {لا توجد مستندات محددة} one {مستند محدد واحد} two {مستندان محددان} few {# مستندات محددة} many {# مستندًا محددًا} other {# مستند محدد}}</value></data>
+  <data name="Common_BasedOn" xml:space="preserve"><value>{items} · استنادًا إلى: {documents}</value></data>
+  <data name="DataTable_NoTables" xml:space="preserve"><value>لا توجد جداول بعد</value></data>
+  <data name="DataTable_TableCount" xml:space="preserve"><value>{count, plural, zero {لا توجد جداول} one {جدول واحد} two {جدولان} few {# جداول} many {# جدولًا} other {# جدول}}</value></data>
+  <data name="DataTable_ColumnsLabel" xml:space="preserve"><value>الأعمدة</value></data>
+  <data name="DataTable_ColumnsLabelHint" xml:space="preserve"><value>(اختياري – مفصولة بفواصل)</value></data>
+  <data name="DataTable_TopicLabel" xml:space="preserve"><value>الموضوع / مصطلح البحث</value></data>
+  <data name="DataTable_SaveAsTitle" xml:space="preserve"><value>حفظ جدول البيانات باسم…</value></data>
+  <data name="Report_NoReports" xml:space="preserve"><value>لا توجد تقارير بعد</value></data>
+  <data name="Report_ReportCount" xml:space="preserve"><value>{count, plural, zero {لا توجد تقارير} one {تقرير واحد} two {تقريران} few {# تقارير} many {# تقريرًا} other {# تقرير}}</value></data>
+  <data name="Report_SaveAsTitle" xml:space="preserve"><value>حفظ التقرير باسم…</value></data>
+  <data name="Common_TechnicalDetails" xml:space="preserve"><value>التفاصيل التقنية</value></data>
+  <data name="Common_Play" xml:space="preserve"><value>تشغيل</value></data>
+  <data name="Common_Paused" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="Common_Tempo" xml:space="preserve"><value>السرعة</value></data>
+  <data name="Common_TempoTitle" xml:space="preserve"><value>سرعة الكلام</value></data>
+  <data name="Common_EditHintCtrlEnter" xml:space="preserve"><value>Ctrl+Enter للتطبيق، وEsc للإلغاء.</value></data>
+  <data name="Common_DoubleClickToEdit" xml:space="preserve"><value>انقر نقرًا مزدوجًا للتحرير</value></data>
+  <data name="Common_SourcesMeta" xml:space="preserve"><value>المصادر: {sources}</value></data>
+  <data name="Common_CreatedOn" xml:space="preserve"><value>تاريخ الإنشاء: {date}</value></data>
+  <data name="Common_GenerateNow" xml:space="preserve"><value>إنشاء الآن</value></data>
+  <data name="Common_EstimatePrefix" xml:space="preserve"><value>التقدير: {estimate}</value></data>
+  <data name="Speech_PanelTitle" xml:space="preserve"><value>🔊 تحويل النص إلى كلام</value></data>
+  <data name="Speech_RecheckTitle" xml:space="preserve"><value>إعادة التحقق من التوفر والأصوات (مثلًا بعد تثبيت صوت)</value></data>
+  <data name="Speech_NotAvailableTitle" xml:space="preserve"><value>غير متاح: {message} {hint}</value></data>
+  <data name="Speech_Current" xml:space="preserve"><value>الحالي:</value></data>
+  <data name="Speech_SetupGemini" xml:space="preserve"><value>⚙️ إعداد Gemini TTS (الإعدادات › تحويل النص إلى كلام)</value></data>
+  <data name="Speech_Voice" xml:space="preserve"><value>الصوت</value></data>
+  <data name="Speech_VoiceFor" xml:space="preserve"><value>صوت {role}</value></data>
+  <data name="Speech_VoiceAuto" xml:space="preserve"><value>تلقائي ({voice})</value></data>
+  <data name="Speech_VoiceDefault" xml:space="preserve"><value>افتراضي</value></data>
+  <data name="Speech_VoiceOnline" xml:space="preserve"><value>عبر الإنترنت</value></data>
+  <data name="Speech_FileExport" xml:space="preserve"><value>💾 التصدير إلى ملف: {hint}</value></data>
+  <data name="Speech_SettingsTitle" xml:space="preserve"><value>تغيير المفتاح والنموذج والأصوات</value></data>
+  <data name="Speech_Settings" xml:space="preserve"><value>⚙️ المفتاح، النموذج، الأصوات</value></data>
+  <data name="Speech_LocalAiNote" xml:space="preserve"><value>ℹ️ {hint} لا يستطيع Ollama وLM Studio إنشاء كلام بنفسيهما.</value></data>
+  <data name="Speech_SetupFfmpeg" xml:space="preserve"><value>⚙️ إعداد ffmpeg</value></data>
+  <data name="SystemVoice_NotReady" xml:space="preserve"><value>تحويل النص إلى كلام غير جاهز بعد. يرجى إعادة فتح علامة التبويب.</value></data>
+  <data name="SystemVoice_NotSupported" xml:space="preserve"><value>لا يوفر النظام خيار تحويل النص إلى كلام.</value></data>
+  <data name="SystemVoice_VoiceUnavailable" xml:space="preserve"><value>الصوت المحدد غير متاح. يرجى اختيار صوت آخر.</value></data>
+  <data name="SystemVoice_LanguageUnavailable" xml:space="preserve"><value>لا يوجد صوت مثبت لهذه اللغة. يرجى تثبيت صوت للغة الحلقة أو اختيار صوت آخر.</value></data>
+  <data name="SystemVoice_NoAudioDevice" xml:space="preserve"><value>تعذّر بدء تحويل النص إلى كلام. هل جهاز الصوت متصل وممكَّن؟</value></data>
+  <data name="SystemVoice_Network" xml:space="preserve"><value>يتعذّر الوصول إلى الصوت المحدد عبر الإنترنت. يرجى اختيار صوت دون اتصال أو التحقق من الاتصال بالإنترنت.</value></data>
+  <data name="SystemVoice_Blocked" xml:space="preserve"><value>حظر النظام تحويل النص إلى كلام. يرجى النقر على «{button}» مرة أخرى.</value></data>
+  <data name="SystemVoice_Failed" xml:space="preserve"><value>فشل تحويل النص إلى كلام ({code}).</value></data>
+  <data name="Audio_Title" xml:space="preserve"><value>الملخص الصوتي: {profile}</value></data>
+  <data name="Audio_NoItems" xml:space="preserve"><value>لا توجد حلقات بعد</value></data>
+  <data name="Audio_ItemCount" xml:space="preserve"><value>{count, plural, zero {لا توجد حلقات} one {حلقة واحدة} two {حلقتان} few {# حلقات} many {# حلقة} other {# حلقة}}</value></data>
+  <data name="Audio_New" xml:space="preserve"><value>➕ حلقة جديدة</value></data>
+  <data name="Audio_Mp3Saving" xml:space="preserve"><value>🎵 جارٍ حفظ MP3… {percent}%</value></data>
+  <data name="Audio_CancelNoHalfFile" xml:space="preserve"><value>لا يترك الإلغاء ملفًا غير مكتمل.</value></data>
+  <data name="Audio_Generating" xml:space="preserve"><value>🎙️ جارٍ إنشاء الملف الصوتي باستخدام {provider}… {progress}</value></data>
+  <data name="Audio_GeneratingHint" xml:space="preserve"><value>يتم إنشاء النصوص الطويلة على عدة أجزاء. عند الإلغاء لا يتم حفظ أي ملف.</value></data>
+  <data name="Audio_BusyScript" xml:space="preserve"><value>🎧 يقرأ الذكاء الاصطناعي المستندات ويكتب نص الحلقة ({format}، {length})…</value></data>
+  <data name="Audio_BusyHint" xml:space="preserve"><value>قد يستغرق ذلك بعض الوقت حسب النموذج والطول.</value></data>
+  <data name="Audio_FormTitle" xml:space="preserve"><value>➕ حلقة صوتية جديدة</value></data>
+  <data name="Audio_Format" xml:space="preserve"><value>التنسيق</value></data>
+  <data name="Audio_Length" xml:space="preserve"><value>الطول</value></data>
+  <data name="Audio_TopicLabel" xml:space="preserve"><value>محور التركيز / الموضوع</value></data>
+  <data name="Audio_TopicPlaceholder" xml:space="preserve"><value>مثل: التمثيل الضوئي</value></data>
+  <data name="Audio_TopicHint" xml:space="preserve"><value>يقصر الحلقة على المقاطع المطابقة، وإلا فتُستخدم كل المواد.</value></data>
+  <data name="Audio_FormHint" xml:space="preserve"><value>يكتب النص الذكاءُ الاصطناعي المحدد في الإعدادات، وتتم قراءته بخيار تحويل النص إلى كلام المحدد.</value></data>
+  <data name="Audio_Saved" xml:space="preserve"><value>🎧 الحلقات المحفوظة</value></data>
+  <data name="Audio_ItemMeta" xml:space="preserve"><value>{format} · {minutes} · {date}</value></data>
+  <data name="Audio_DeleteItem" xml:space="preserve"><value>حذف الحلقة (مع الملف الصوتي)</value></data>
+  <data name="Audio_HeadMeta" xml:space="preserve"><value>{format} · {segments} · {words, plural, zero {لا توجد كلمات} one {كلمة واحدة} two {كلمتان} few {# كلمات} many {# كلمة} other {# كلمة}} · {minutes}</value></data>
+  <data name="Audio_FocusMeta" xml:space="preserve"><value>محور التركيز: {topic}</value></data>
+  <data name="Audio_ExportTextTitle" xml:space="preserve"><value>حفظ النص كملف نصي</value></data>
+  <data name="Audio_ExportMarkdownTitle" xml:space="preserve"><value>حفظ النص بتنسيق Markdown</value></data>
+  <data name="Audio_PreviousSegment" xml:space="preserve"><value>الجزء السابق</value></data>
+  <data name="Audio_NextSegment" xml:space="preserve"><value>الجزء التالي</value></data>
+  <data name="Audio_ChangeSpeaker" xml:space="preserve"><value>تغيير المتحدث</value></data>
+  <data name="Audio_PausedBadge" xml:space="preserve"><value>⏸ متوقف مؤقتًا</value></data>
+  <data name="Audio_Speaking" xml:space="preserve"><value>🔊 جارٍ التحدث…</value></data>
+  <data name="Audio_PlayFromHere" xml:space="preserve"><value>القراءة من هنا</value></data>
+  <data name="Audio_EditText" xml:space="preserve"><value>تحرير النص</value></data>
+  <data name="Audio_InsertAfter" xml:space="preserve"><value>إدراج جزء بعده</value></data>
+  <data name="Audio_DeleteSegment" xml:space="preserve"><value>حذف الجزء</value></data>
+  <data name="Audio_AppendSegment" xml:space="preserve"><value>➕ إضافة جزء في النهاية</value></data>
+  <data name="Audio_Empty" xml:space="preserve"><value>يرجى تحديد حلقة في القائمة أو إنشاء حلقة جديدة.</value></data>
+  <data name="Audio_GeminiNote" xml:space="preserve"><value>☁️ تنشئ خدمة Gemini TTS ملفًا صوتيًا (WAV)، وفي البودكاست بصوتين (الراوية/مقدّمة البرنامج: &lt;b&gt;{primary}&lt;/b&gt;، الخبير: &lt;b&gt;{secondary}&lt;/b&gt;).</value></data>
+  <data name="Audio_FileLabel" xml:space="preserve"><value>🎵 الملف الصوتي:</value></data>
+  <data name="Audio_FileDuration" xml:space="preserve"><value>{duration} دقيقة</value></data>
+  <data name="Audio_ExportWavTitle" xml:space="preserve"><value>حفظ الملف الصوتي (WAV) باسم…</value></data>
+  <data name="Audio_ExportWav" xml:space="preserve"><value>💾 تصدير WAV</value></data>
+  <data name="Audio_ExportMp3Title" xml:space="preserve"><value>حفظ بتنسيق MP3 – {estimate}</value></data>
+  <data name="Audio_ExportMp3" xml:space="preserve"><value>🎵 تصدير MP3</value></data>
+  <data name="Audio_DeleteFileConfirm" xml:space="preserve"><value>حذف الملف الصوتي؟</value></data>
+  <data name="Audio_DeleteFileTitle" xml:space="preserve"><value>حذف الملف الصوتي فقط (يبقى النص)</value></data>
+  <data name="Audio_Mp3Reason" xml:space="preserve"><value>🎵 MP3: {reason}</value></data>
+  <data name="Audio_FileMissing" xml:space="preserve"><value>⚠️ لم يتم العثور على الملف الصوتي (تم نقله أو حذفه). يمكن إعادة إنشائه عند الحاجة.</value></data>
+  <data name="Audio_FileOutdated" xml:space="preserve"><value>✏️ تم تغيير النص بعد الإنشاء – لا يزال الملف الصوتي يحتوي على النسخة القديمة. يرجى إعادة إنشائه ليتطابق الصوت مع النص.</value></data>
+  <data name="Audio_LiveWithSystemVoice" xml:space="preserve"><value>▶ يقرأ بصوت النظام. لتشغيل الملف الصوتي يرجى اختيار «Gemini TTS» في الأعلى.</value></data>
+  <data name="Audio_ConfirmGenerate" xml:space="preserve"><value>🎙️ إنشاء ملف صوتي باستخدام {provider}؟</value></data>
+  <data name="Audio_ReplaceHint" xml:space="preserve"><value>لا يُستبدل الملف الصوتي الموجود إلا بعد اكتمال إنشاء الملف الجديد.</value></data>
+  <data name="Audio_SentToGoogle" xml:space="preserve"><value>🔒 يُرسل نص الحلقة لهذا الغرض إلى Google.</value></data>
+  <data name="Audio_GenerateFileTitle" xml:space="preserve"><value>إنشاء ملف صوتي (تُعرض التكلفة والحجم مسبقًا)</value></data>
+  <data name="Audio_RegenerateFile" xml:space="preserve"><value>🎙️ إعادة إنشاء الملف الصوتي</value></data>
+  <data name="Audio_FormatWav" xml:space="preserve"><value>ملف صوتي WAV (*.wav)</value></data>
+  <data name="Audio_FormatMp3" xml:space="preserve"><value>ملف صوتي MP3 (*.mp3)</value></data>
+  <data name="Audio_SaveWavTitle" xml:space="preserve"><value>حفظ الملف الصوتي باسم…</value></data>
+  <data name="Audio_SaveMp3Title" xml:space="preserve"><value>حفظ بتنسيق MP3 باسم…</value></data>
+  <data name="Audio_SaveScriptTitle" xml:space="preserve"><value>حفظ النص باسم…</value></data>
+  <data name="Video_Title" xml:space="preserve"><value>نظرة عامة بالفيديو: {profile}</value></data>
+  <data name="Video_Subtitle" xml:space="preserve"><value>فيديو توضيحي مع تعليق صوتي من عرض تقديمي – تعليق صوتي لكل شريحة، يُشغَّل كالفيديو.</value></data>
+  <data name="Video_New" xml:space="preserve"><value>➕ فيديو جديد</value></data>
+  <data name="Video_ExportCancelHint" xml:space="preserve"><value>عند الإلغاء يتم إيقاف ffmpeg، ولا يبقى ملف غير مكتمل، وتُحذف الصور المؤقتة.</value></data>
+  <data name="Video_AudioCancelHint" xml:space="preserve"><value>تبقى المشاهد المكتملة عند الإلغاء، ولا يبقى ملف غير مكتمل.</value></data>
+  <data name="Video_PleaseWait" xml:space="preserve"><value>يرجى الانتظار…</value></data>
+  <data name="Video_Videos" xml:space="preserve"><value>🎬 مقاطع الفيديو ({count})</value></data>
+  <data name="Video_ItemMeta" xml:space="preserve"><value>{slides} · {minutes} · {date}</value></data>
+  <data name="Video_SourcesTitle" xml:space="preserve"><value>تم إنشاء الفيديو من هذه المستندات</value></data>
+  <data name="Video_SourceUnknown" xml:space="preserve"><value>المصدر غير معروف</value></data>
+  <data name="Video_DeleteVideo" xml:space="preserve"><value>حذف الفيديو مع الملفات الصوتية</value></data>
+  <data name="Video_HeadMeta" xml:space="preserve"><value>{slides} · {words, plural, zero {لا توجد كلمات} one {كلمة واحدة} two {كلمتان} few {# كلمات} many {# كلمة} other {# كلمة}} · {minutes}</value></data>
+  <data name="Video_NarrationFromNotes" xml:space="preserve"><value>التعليق الصوتي من ملاحظات المتحدث</value></data>
+  <data name="Video_NarrationFromAi" xml:space="preserve"><value>التعليق الصوتي من الذكاء الاصطناعي</value></data>
+  <data name="Video_OwnSlides" xml:space="preserve"><value>شرائح خاصة</value></data>
+  <data name="Video_PresentationSlides" xml:space="preserve"><value>شرائح من العرض التقديمي</value></data>
+  <data name="Video_ExportTextTitle" xml:space="preserve"><value>حفظ التعليق الصوتي كملف نصي</value></data>
+  <data name="Video_ExportMarkdownTitle" xml:space="preserve"><value>حفظ التعليق الصوتي بتنسيق Markdown</value></data>
+  <data name="Video_HtmlTitle" xml:space="preserve"><value>حفظ كصفحة ويب تفاعلية – تعمل الشرائح والنقاط والصوت في المستعرض حتى دون StudyScope</value></data>
+  <data name="Video_Mp4Title" xml:space="preserve"><value>حفظ كفيديو MP4 (1920 × 1080، H.264) – يعمل على أي جهاز ويمكن رفعه</value></data>
+  <data name="Video_Mp4Reason" xml:space="preserve"><value>🎞️ MP4: {reason}</value></data>
+  <data name="Video_Mp4ConfirmTitle" xml:space="preserve"><value>🎞️ حفظ الفيديو بتنسيق MP4 (1920 × 1080)</value></data>
+  <data name="Video_NoAudioHint" xml:space="preserve"><value>🔇 {reason} للحصول على صوت يرجى إنشاء الصوت باستخدام Gemini TTS أولًا.</value></data>
+  <data name="Video_Mp4Explanation" xml:space="preserve"><value>تبدو الشرائح كما في علامة التبويب هذه، وتظهر النقاط واحدة تلو الأخرى، مع انتقال تدريجي بين الشرائح. بيانات الوقت والحجم تقديرية.</value></data>
+  <data name="Video_SaveMp4" xml:space="preserve"><value>💾 حفظ MP4…</value></data>
+  <data name="Video_Mp3TrackTitle" xml:space="preserve"><value>حفظ المسار الصوتي فقط بتنسيق MP3 (64 kbit/s، أحادي)</value></data>
+  <data name="Video_Mp3Track" xml:space="preserve"><value>🎵 المسار الصوتي فقط (MP3)…</value></data>
+  <data name="Video_HtmlConfirmTitle" xml:space="preserve"><value>🌐 حفظ الفيديو كملف HTML تفاعلي</value></data>
+  <data name="Video_HtmlSize" xml:space="preserve"><value>حجم الملف التقريبي: &lt;b&gt;{size}&lt;/b&gt;</value></data>
+  <data name="Video_HtmlUseMp3" xml:space="preserve"><value>تضمين الصوت بتنسيق MP3 (ملف أصغر، عبر ffmpeg)</value></data>
+  <data name="Video_HtmlWavHint" xml:space="preserve"><value>يُضمَّن الصوت بتنسيق WAV (حوالي 3.9 ميغابايت لكل دقيقة). مع ffmpeg يمكن استخدام MP3 (أصغر بكثير).</value></data>
+  <data name="Video_Save" xml:space="preserve"><value>💾 حفظ…</value></data>
+  <data name="Video_PresentationChanged" xml:space="preserve"><value>📝 &lt;b&gt;تم تغيير العرض التقديمي.&lt;/b&gt; لا يزال الفيديو يعرض الشرائح من وقت إنشائه. يطبّق «{button}» الشرائح الجديدة، ويبقى التعليق الصوتي الموجود، وتحصل الشرائح الجديدة على النص من ملاحظات المتحدث.</value></data>
+  <data name="Video_RefreshSlides" xml:space="preserve"><value>🔄 تحديث الشرائح</value></data>
+  <data name="Video_PresentationMissing" xml:space="preserve"><value>ℹ️ تم حذف العرض التقديمي لملف التعريف هذا – يواصل الفيديو استخدام نسخته الخاصة من الشرائح.</value></data>
+  <data name="Video_ShowSlide" xml:space="preserve"><value>عرض هذه الشريحة</value></data>
+  <data name="Video_SceneHeading" xml:space="preserve"><value>الشريحة {number}: {title}</value></data>
+  <data name="Video_Running" xml:space="preserve"><value>🔊 قيد التشغيل…</value></data>
+  <data name="Video_SceneAudioTitle" xml:space="preserve"><value>صوت هذا المشهد</value></data>
+  <data name="Video_SceneAudioOutdated" xml:space="preserve"><value>✏️ الصوت قديم</value></data>
+  <data name="Video_SceneNoAudio" xml:space="preserve"><value>○ لا يوجد صوت بعد</value></data>
+  <data name="Video_SceneAudioCurrent" xml:space="preserve"><value>🎵 الصوت محدّث</value></data>
+  <data name="Video_PlayFromHere" xml:space="preserve"><value>التشغيل من هنا</value></data>
+  <data name="Video_EditNarration" xml:space="preserve"><value>تحرير التعليق الصوتي</value></data>
+  <data name="Video_EditHint" xml:space="preserve"><value>Ctrl+Enter للتطبيق، وEsc للإلغاء. فارغ = شريحة دون صوت (3 ثوانٍ).</value></data>
+  <data name="Video_NoNarrationScene" xml:space="preserve"><value>(لا يوجد تعليق صوتي – تُعرض الشريحة لمدة 3 ثوانٍ دون صوت)</value></data>
+  <data name="Video_Empty" xml:space="preserve"><value>يرجى تحديد فيديو في القائمة أو إنشاء فيديو جديد.</value></data>
+  <data name="Video_HowTitle" xml:space="preserve"><value>كيف يتم إنشاء النظرة العامة بالفيديو</value></data>
+  <data name="Video_HowSteps" xml:space="preserve"><value>1. الأساس هو العرض التقديمي لملف التعريف هذا – أو ينشئ الذكاء الاصطناعي شرائح جديدة لهذا الفيديو فقط.&lt;br /&gt;2. يكتب الذكاء الاصطناعي تعليقًا صوتيًا قصيرًا لكل شريحة (أو تُستخدم ملاحظات المتحدث مباشرة).&lt;br /&gt;3. أثناء التشغيل تبقى كل شريحة معروضة طوال مدة تعليقها الصوتي، وتظهر النقاط واحدة تلو الأخرى.&lt;br /&gt;4. تتم القراءة بصوت النظام أو باستخدام Gemini TTS (ملف صوتي، مع تبديل الشرائح بتطابق دقيق).</value></data>
+  <data name="Video_PreviousSlide" xml:space="preserve"><value>الشريحة السابقة (←)</value></data>
+  <data name="Video_PauseKey" xml:space="preserve"><value>إيقاف مؤقت (المسافة)</value></data>
+  <data name="Video_PlayKey" xml:space="preserve"><value>تشغيل (المسافة)</value></data>
+  <data name="Video_NextSlide" xml:space="preserve"><value>الشريحة التالية (→)</value></data>
+  <data name="Video_SeekTitle" xml:space="preserve"><value>انقر أو اسحب للانتقال</value></data>
+  <data name="Video_Ended" xml:space="preserve"><value>النهاية</value></data>
+  <data name="Video_ExitFullScreenTitle" xml:space="preserve"><value>إنهاء ملء الشاشة (Esc)</value></data>
+  <data name="Video_FullScreenTitle" xml:space="preserve"><value>التشغيل في وضع ملء الشاشة (Esc للإنهاء)</value></data>
+  <data name="Video_FullScreen" xml:space="preserve"><value>⛶ ملء الشاشة</value></data>
+  <data name="Video_FormTitle" xml:space="preserve"><value>➕ فيديو جديد</value></data>
+  <data name="Video_Slides" xml:space="preserve"><value>الشرائح</value></data>
+  <data name="Video_ProfilePresentation" xml:space="preserve"><value>العرض التقديمي لملف التعريف هذا</value></data>
+  <data name="Video_PresentationInfo" xml:space="preserve"><value>«{title}» · {slides} – يحفظ الفيديو نسخة من الشرائح.</value></data>
+  <data name="Video_NoProfilePresentation" xml:space="preserve"><value>لا يوجد عرض تقديمي بعد (علامة التبويب «العرض التقديمي»).</value></data>
+  <data name="Video_NewSlidesAi" xml:space="preserve"><value>شرائح جديدة بالذكاء الاصطناعي</value></data>
+  <data name="Video_NewSlidesAiDesc" xml:space="preserve"><value>من المستندات المحددة في الشريط الجانبي – لهذا الفيديو فقط، ويبقى العرض التقديمي لملف التعريف دون تغيير.</value></data>
+  <data name="Video_MismatchTitle" xml:space="preserve"><value>⚠️ مستندات مختلفة عن المستندات المحددة</value></data>
+  <data name="Video_MismatchUsePresentation" xml:space="preserve"><value>سيستخدم الفيديو شرائح العرض التقديمي الموجود.</value></data>
+  <data name="Video_MismatchRegenerate" xml:space="preserve"><value>✨ الإنشاء من المستندات المحددة بدلًا من ذلك</value></data>
+  <data name="Video_MismatchNewSelected" xml:space="preserve"><value>لذلك تم تحديد «{newSlides}» من المستندات المحددة مسبقًا. لاستخدام العرض التقديمي الموجود على أي حال، يرجى اختيار «{presentation}» في الأعلى.</value></data>
+  <data name="Video_ContentSlides" xml:space="preserve"><value>شرائح المحتوى:</value></data>
+  <data name="Video_ActiveDocuments" xml:space="preserve"><value>({count, plural, zero {لا توجد مستندات محددة} one {مستند محدد واحد} two {مستندان محددان} few {# مستندات محددة} many {# مستندًا محددًا} other {# مستند محدد}})</value></data>
+  <data name="Video_UseNotes" xml:space="preserve"><value>استخدام ملاحظات المتحدث مباشرة</value></data>
+  <data name="Video_UseNotesDesc" xml:space="preserve"><value>يحتوي العرض التقديمي على ملاحظات مفصلة – تُستخدم كتعليق صوتي دون استدعاء الذكاء الاصطناعي.</value></data>
+  <data name="Video_FormHint" xml:space="preserve"><value>يكتب التعليق الصوتي الذكاءُ الاصطناعي المحدد في الإعدادات، وتتم قراءته بخيار تحويل النص إلى كلام المحدد.</value></data>
+  <data name="Video_SystemVoiceTiming" xml:space="preserve"><value>⏱️ يتبع تبديل الشرائح نهاية كل تعليق صوتي، وتكون المدة الإجمالية تقديرية في البداية.</value></data>
+  <data name="Video_GeminiNote" xml:space="preserve"><value>☁️ تنشئ خدمة Gemini TTS الصوت مسبقًا – طلب منفصل لكل شريحة، ليتطابق تبديل الشرائح مع الصوت بدقة (الصوت &lt;b&gt;{voice}&lt;/b&gt;). بعد التغييرات لا يُعاد إنشاء إلا المشاهد التي تغيرت.</value></data>
+  <data name="Video_AudioLabel" xml:space="preserve"><value>🎵 الصوت:</value></data>
+  <data name="Video_DeleteAudioConfirm" xml:space="preserve"><value>حذف الصوت؟</value></data>
+  <data name="Video_DeleteAudioTitle" xml:space="preserve"><value>حذف كل الملفات الصوتية لهذا الفيديو (يبقى التعليق الصوتي)</value></data>
+  <data name="Video_AudioFileMissing" xml:space="preserve"><value>⚠️ لم يتم العثور على الملف الصوتي (تم نقله أو حذفه). يمكن إعادة إنشاء الصوت عند الحاجة.</value></data>
+  <data name="Video_AudioChangedScenes" xml:space="preserve"><value>✏️ تم تغيير التعليق الصوتي أو الشرائح بعد الإنشاء. {count, plural, zero {لا توجد مشاهد يجب إعادة إنشائها} one {يجب إعادة إنشاء مشهد واحد} two {يجب إعادة إنشاء مشهدين} few {يجب إعادة إنشاء # مشاهد} many {يجب إعادة إنشاء # مشهدًا} other {يجب إعادة إنشاء # مشهد}} – وتبقى المشاهد الأخرى.</value></data>
+  <data name="Video_AudioChangedAssemble" xml:space="preserve"><value>✏️ تم تغيير التعليق الصوتي أو الشرائح بعد الإنشاء. يكفي دمج الصوت من جديد (مجانًا).</value></data>
+  <data name="Video_LiveWithSystemVoice" xml:space="preserve"><value>▶ يقرأ بصوت النظام. لتشغيل صوت Gemini يرجى اختيار «Gemini TTS» في الأعلى.</value></data>
+  <data name="Video_ConfirmGenerate" xml:space="preserve"><value>🎙️ إنشاء الصوت باستخدام {provider}؟</value></data>
+  <data name="Video_ConfirmGenerateAll" xml:space="preserve"><value>🎙️ إعادة إنشاء الصوت لكل المشاهد باستخدام {provider}؟</value></data>
+  <data name="Video_OnlyAssemble" xml:space="preserve"><value>كل المشاهد محدّثة – سيتم دمج الصوت من جديد فقط (مجانًا).</value></data>
+  <data name="Video_SentToGoogle" xml:space="preserve"><value>🔒 يُرسل التعليق الصوتي لهذا الغرض إلى Google. يُنشأ كل مشهد كاملًا أو لا يُنشأ على الإطلاق.</value></data>
+  <data name="Video_GenerateAudioTitle" xml:space="preserve"><value>إنشاء الصوت (تُعرض التكلفة والحجم مسبقًا)</value></data>
+  <data name="Video_RegenerateChanged" xml:space="preserve"><value>🎙️ إعادة إنشاء المشاهد المتغيرة ({count})</value></data>
+  <data name="Video_AssembleButton" xml:space="preserve"><value>🎙️ {label}</value></data>
+  <data name="Video_AudioCurrent" xml:space="preserve"><value>✓ الصوت محدّث.</value></data>
+  <data name="Video_RegenerateAllTitle" xml:space="preserve"><value>مثلًا بعد تغيير الصوت أو النموذج</value></data>
+  <data name="Video_RegenerateAll" xml:space="preserve"><value>إعادة إنشاء كل المشاهد</value></data>
+  <data name="Video_SaveScriptTitle" xml:space="preserve"><value>حفظ التعليق الصوتي باسم…</value></data>
+  <data name="Video_FormatMp4" xml:space="preserve"><value>فيديو MP4 (*.mp4)</value></data>
+  <data name="Video_SaveMp4Title" xml:space="preserve"><value>حفظ الفيديو بتنسيق MP4 باسم…</value></data>
+  <data name="Video_SaveMp3Title" xml:space="preserve"><value>حفظ المسار الصوتي بتنسيق MP3 باسم…</value></data>
+  <data name="Video_FormatHtml" xml:space="preserve"><value>صفحة ويب تفاعلية (*.html)</value></data>
+  <data name="Video_SaveHtmlTitle" xml:space="preserve"><value>حفظ الفيديو بتنسيق HTML باسم…</value></data>
+  <data name="Appearance_Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Appearance_LanguageHint" xml:space="preserve"><value>يتم التطبيق عند النقر على «{button}». تبقى الدردشة والمستندات وأي تشغيل جارٍ كما هي، وتبقى الرسائل المعروضة بالفعل باللغة السابقة. إذا لم تكن لغة النظام مدعومة، يظهر StudyScope باللغة الإنجليزية.</value></data>
+  <data name="Appearance_Zoom" xml:space="preserve"><value>التكبير/التصغير</value></data>
+  <data name="Appearance_ZoomIn" xml:space="preserve"><value>تكبير</value></data>
+  <data name="Appearance_ZoomOut" xml:space="preserve"><value>تصغير</value></data>
+  <data name="Appearance_ZoomReset" xml:space="preserve"><value>الحجم الافتراضي</value></data>
+  <data name="Appearance_ZoomHint" xml:space="preserve"><value>يكبّر الواجهة بأكملها أو يصغّرها ويسري فورًا. ممكن أيضًا باستخدام Ctrl + عجلة الماوس أو Ctrl + Plus / Ctrl + Minus، ويعيد Ctrl + 0 الحجم الافتراضي.</value></data>
+  <data name="Appearance_LanguageOverride" xml:space="preserve"><value>تم تعيين اللغة حاليًا إلى «{culture}» بواسطة متغير البيئة {variable}. يتم حفظ اختيارك ويسري بمجرد إزالة المتغير.</value></data>
+  <data name="Settings_OutputLanguage" xml:space="preserve"><value>لغة نتائج الذكاء الاصطناعي:</value></data>
+  <data name="Settings_Tab_WebSearch" xml:space="preserve"><value>🌐 البحث على الويب</value></data>
+  <data name="WebSearch_Intro" xml:space="preserve"><value>يضيف البحث على الويب نتائج من الإنترنت إلى الإجابات في الدردشة. يكون متوقفًا في كل ملف تعريف إلى أن يتم تشغيله عبر «البحث على الويب أيضًا» في الشريط الجانبي. عندها لا يُرسل إلى خدمة البحث إلا السؤال الذي تكتبه بنفسك – ولا تُرسل أبدًا مقتطفات من مستنداتك أو أسماء ملفاتها أو محتواها.</value></data>
+  <data name="WebSearch_ProviderLabel" xml:space="preserve"><value>خدمة البحث:</value></data>
+  <data name="WebSearch_NoneHint" xml:space="preserve"><value>دون خدمة بحث لا يمكن تشغيل البحث على الويب في أي ملف تعريف.</value></data>
+  <data name="WebSearch_TavilyKeyLabel" xml:space="preserve"><value>مفتاح API لخدمة Tavily:</value></data>
+  <data name="WebSearch_TavilyKeyPlaceholder" xml:space="preserve"><value>tvly-…</value></data>
+  <data name="WebSearch_TavilyHint" xml:space="preserve"><value>خدمة Tavily خدمة سحابية بحصة شهرية مجانية، وتكلف كل عملية بحث رصيدًا واحدًا. يتم الحصول على المفتاح بعد التسجيل لدى Tavily. وهو يسري على كل ملفات التعريف.</value></data>
+  <data name="WebSearch_TavilySignup" xml:space="preserve"><value>الحصول على مفتاح من Tavily</value></data>
+  <data name="WebSearch_TavilyPrivacy" xml:space="preserve"><value>تحفظ Tavily استعلامات البحث، ووفقًا لسياسة الخصوصية الخاصة بها قد تستخدمها لتحسين خدمتها وتمررها إلى فهارس بحث تابعة لجهات خارجية.</value></data>
+  <data name="WebSearch_SearxngUrlLabel" xml:space="preserve"><value>عنوان مثيل SearXNG:</value></data>
+  <data name="WebSearch_SearxngHint" xml:space="preserve"><value>SearXNG محرك بحث وصفي يمكن تشغيله ذاتيًا أو استخدامه لدى مشغّل موثوق. لا يحتاج إلى مفتاح، ويجب تمكين تنسيق JSON في المثيل (&lt;code&gt;search › formats: json&lt;/code&gt; في &lt;code&gt;settings.yml&lt;/code&gt;). يمرر المثيل السؤال إلى محركات البحث المعيّنة فيه.</value></data>
+  <data name="WebSearch_MaxResultsLabel" xml:space="preserve"><value>النتائج لكل سؤال:</value></data>
+  <data name="WebSearch_MaxResultsHint" xml:space="preserve"><value>تزيد النتائج الإضافية طول الطلب المرسل إلى الذكاء الاصطناعي – وخاصة مع النماذج المحلية تستغرق الإجابة وقتًا أطول.</value></data>
+  <data name="WebSearch_Test" xml:space="preserve"><value>🔌 اختبار الاتصال</value></data>
+  <data name="WebSearch_Testing" xml:space="preserve"><value>جارٍ التحقق…</value></data>
+  <data name="WebSearch_TestTitle" xml:space="preserve"><value>يبحث مرة واحدة عن «StudyScope» بالقيم المُدخلة (رصيد واحد لدى Tavily). لا يتم إرسال أي سؤال أو محتوى من المستندات.</value></data>
+  <data name="WebSearch_SaveAnyway" xml:space="preserve"><value>الحفظ على أي حال</value></data>
+  <data name="WebSearch_TavilyAccount" xml:space="preserve"><value>فتح حساب Tavily</value></data>
+  <data name="WebSearch_SaveTitle" xml:space="preserve"><value>يتحقق قبل الحفظ من أن الوصول يعمل (لدى Tavily دون بحث).</value></data>
+  <data name="Sidebar_WebSearchSettings" xml:space="preserve"><value>إعدادات البحث على الويب</value></data>
+  <data name="Chat_OpenWebSearchSettings" xml:space="preserve"><value>⚙ فتح الإعدادات</value></data>
+  <data name="Offline_Title" xml:space="preserve"><value>💻 صوت دون اتصال (Piper)</value></data>
+  <data name="Offline_Intro" xml:space="preserve"><value>ينشئ ملفات صوتية على هذا الكمبيوتر – مجانًا ودون أن يغادر أي نص الجهاز. يتم تنزيل البرنامج والأصوات مرة واحدة، فهي غير مضمّنة في برنامج الإعداد. يتم اختيار خيار تحويل النص إلى كلام في علامة التبويب «الصوت» أو «الفيديو».</value></data>
+  <data name="Offline_Program" xml:space="preserve"><value>البرنامج</value></data>
+  <data name="Offline_Voices" xml:space="preserve"><value>الأصوات</value></data>
+  <data name="Offline_Download" xml:space="preserve"><value>⬇️ تنزيل</value></data>
+  <data name="Offline_DownloadNow" xml:space="preserve"><value>تنزيل الآن</value></data>
+  <data name="Offline_Remove" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Offline_RemoveConfirm" xml:space="preserve"><value>تأكيد الإزالة</value></data>
+  <data name="Offline_Test" xml:space="preserve"><value>▶ تجربة</value></data>
+  <data name="Offline_TestTitle" xml:space="preserve"><value>ينطق جملة قصيرة على هذا الكمبيوتر ويُبلغ بنجاح العملية (دون إنترنت).</value></data>
+  <data name="Offline_InstallRuntime" xml:space="preserve"><value>تنزيل وقت تشغيل Visual C++ من Microsoft</value></data>
+  <data name="Offline_Recheck" xml:space="preserve"><value>إعادة التحقق</value></data>
+  <data name="Offline_License" xml:space="preserve"><value>الترخيص: {license} · {attribution}</value></data>
+  <data name="Offline_Folder" xml:space="preserve"><value>موقع الحفظ: {path}</value></data>
+  <data name="Offline_Notice" xml:space="preserve"><value>يعمل Piper (piper1-gpl، GPL-3.0) كبرنامج مستقل، وتتوفر التعليمات البرمجية المصدر ونصوص الترخيص في الإصدار «piper-engine-{version}» الخاص بـ StudyScope على GitHub.</value></data>
+  <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
+  <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (سحابي)</value></data>
+  <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ إعداد الصوت دون اتصال (الإعدادات › تحويل النص إلى كلام)</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 ينشئ الصوت دون اتصال الملف الصوتي على هذا الكمبيوتر (WAV). في البودكاست يتحدث الدوران بالصوت نفسه.</value></data>
+  <data name="Video_PiperNote" xml:space="preserve"><value>💻 ينشئ الصوت دون اتصال الصوت على هذا الكمبيوتر، مشهدًا تلو الآخر.</value></data>
+  <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 يبقى نص الحلقة على هذا الكمبيوتر.</value></data>
+  <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 يبقى التعليق الصوتي على هذا الكمبيوتر. يُنشأ كل مشهد كاملًا أو لا يُنشأ على الإطلاق.</value></data>
+  <data name="Speech_ManageOffline" xml:space="preserve"><value>⚙️ إدارة الصوت دون اتصال</value></data>
+  <data name="Speech_ManageOfflineTitle" xml:space="preserve"><value>فتح الإعدادات › تحويل النص إلى كلام (تنزيل البرنامج والأصوات أو إزالتها)</value></data>
+  <data name="Offline_Update" xml:space="preserve"><value>🔄 تحديث</value></data>
+  <data name="Speech_UpdateOffline" xml:space="preserve"><value>⚙️ تحديث الصوت دون اتصال (الإعدادات › تحويل النص إلى كلام)</value></data>
+  <data name="Offline_UpdateNow" xml:space="preserve"><value>تحديث الآن</value></data>
+  <data name="Common_FormatText" xml:space="preserve"><value>نص</value></data>
+  <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET، Blazor، مسار RAG</value></data>
+</root>

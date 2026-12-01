@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>تم رفض الطلب. يرجى التحقق من النموذج والإعدادات.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>تم رفض مفتاح API. يرجى التحقق من المفتاح في الإعدادات.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>لم يتم العثور على النموذج أو العنوان. يرجى التحقق من النموذج وعنوان URL للخادم في الإعدادات.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>لم تستجب خدمة الذكاء الاصطناعي في الوقت المناسب. يرجى إعادة المحاولة لاحقًا.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>طلبات كثيرة جدًا أو تم استنفاد الحصة. يرجى الانتظار قليلًا وإعادة المحاولة.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>خدمة الذكاء الاصطناعي معطلة أو محمّلة بشكل زائد حاليًا. يرجى إعادة المحاولة بعد بضع دقائق.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>لم تُجب خدمة الذكاء الاصطناعي عن الطلب.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>تم الإبلاغ عن خطأ من {provider} (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>يتعذّر الوصول إلى {provider}. يرجى التحقق من الاتصال بالإنترنت أو عنوان الخادم ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>يرجى إدخال اسم.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>يجب ألا يتجاوز طول الاسم {max, plural, zero {# حرف} one {حرفًا واحدًا} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}}.</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>يحتوي الاسم على أحرف تحكم غير صالحة.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>يجب ألا يحتوي الاسم على هذه الأحرف: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>يجب ألا ينتهي الاسم بنقطة.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>«{name}» اسم محجوز للنظام ولا يمكن استخدامه.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>تثبيت ffmpeg: تنفيذ «{command}» في الوحدة الطرفية (في Fedora: «sudo dnf install ffmpeg»)، ثم استخدام «البحث عن ffmpeg/اختباره» في الإعدادات › تصدير.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>تثبيت ffmpeg: تنفيذ «{command}» في موجه الأوامر، ثم إعادة تشغيل StudyScope أو استخدام «البحث عن ffmpeg/اختباره» في الإعدادات › تصدير. أو بدلًا من ذلك، إدخال مسار الملف ffmpeg.exe هناك.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>ffmpeg برنامج مجاني لتحويل الصوت والفيديو. لا يتضمنه StudyScope، لكنه يستخدمه إذا كان مثبتًا: لتصدير مقاطع الفيديو بتنسيق MP4 وتصدير الحلقات الصوتية بتنسيق MP3 (وأيضًا كمسار صوتي أصغر حجمًا في عمليات تصدير HTML).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>جارٍ التحقق من تحويل النص إلى كلام…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>حوالي {count, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>أقل من دقيقة واحدة</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>حوالي {size} ميغابايت</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>أقل من {size} ميغابايت</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>أقل من {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>المصدر</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>الشريحة {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>الشريحة {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>لا يتوفر في الحساب رصيد كافٍ أو خطة دفع نشطة. يرجى التحقق من إعدادات الفوترة لدى الموفّر (على سبيل المثال، إضافة رصيد أو طريقة دفع).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>تم الإبلاغ عن خطأ من {provider} (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>تم رفض طلب البحث.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>تم رفض مفتاح API. يرجى التحقق من المفتاح في الإعدادات › البحث على الويب.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>لم يتم العثور على العنوان. يرجى التحقق من عنوان خدمة البحث.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>لم تستجب خدمة البحث في الوقت المناسب. يرجى إعادة المحاولة لاحقًا.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>طلبات كثيرة جدًا خلال وقت قصير. يرجى الانتظار قليلًا وإعادة المحاولة.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>تم استنفاد حصة الخطة لهذا الشهر. تتم إعادة تعيينها في اليوم الأول من الشهر، ولا يمكن البحث حتى ذلك الحين (أو يمكن تغيير الخطة لدى الموفّر).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>تم بلوغ حد الإنفاق المحدد للدفع حسب الاستخدام. يرجى رفع الحد لدى الموفّر أو الانتظار حتى الشهر القادم.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>خدمة البحث معطلة أو محمّلة بشكل زائد حاليًا. يرجى إعادة المحاولة بعد بضع دقائق.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>لم تُجب خدمة البحث عن الطلب.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>يتعذّر الوصول إلى {provider}. يرجى التحقق من الاتصال بالإنترنت أو العنوان ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>لم يصل رد من {provider} قبل انتهاء المهلة (المهلة بالثواني: {seconds}). يرجى إعادة المحاولة لاحقًا.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>تم تلقي استجابة غير متوقعة من {provider}.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>لم يتم إعداد أي خدمة بحث. يرجى اختيار خدمة في الإعدادات › البحث على الويب.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>تتعذّر قراءة المفتاح المحفوظ لـ {provider} هنا، لأنه حُفظ على كمبيوتر آخر أو ضمن حساب مستخدم آخر. يرجى إدخاله من جديد في ☰ › الإعدادات.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>لم يتم حفظ المفتاح الجديد لأن حلقة المفاتيح بقيت مقفلة. في Linux لا يحفظ StudyScope المفاتيح إلا بحماية حلقة المفاتيح، ولا يحفظها أبدًا بحماية أضعف. يرجى إلغاء قفلها عند الحفظ التالي، ويبقى المفتاح المحفوظ سابقًا دون تغيير.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>المفتاح المحفوظ لـ {provider} محمي بحلقة المفاتيح، وحلقة المفاتيح مقفلة. يرجى إلغاء قفلها عند طلب ذلك ثم إعادة المحاولة.</value></data>
+</root>

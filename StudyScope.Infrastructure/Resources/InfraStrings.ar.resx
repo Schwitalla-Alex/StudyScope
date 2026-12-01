@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>خدمة الذكاء الاصطناعي المخصصة</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>لم يصل رد في الوقت المناسب من {provider} (انتهت المهلة). يرجى التحقق من الاتصال بالإنترنت وإعادة المحاولة.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>لم يصل رد في الوقت المناسب من {provider} (انتهت المهلة، المهلة بالثواني: {seconds}). يرجى إعادة المحاولة أو تحديد عدد أقل من المستندات.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>لم يتم تكوين موفّر ذكاء اصطناعي صالح.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>تم تلقي استجابة غير متوقعة من {provider}. يرجى التحقق من النموذج وعنوان URL للخادم في الإعدادات.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>لم يتم حفظ مفتاح API لـ Google Gemini. يرجى إدخاله في الإعدادات.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (سحابي، ملف صوتي)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>يرجى إدخال مفتاح Gemini API في ⚙️ الإعدادات › تحويل النص إلى كلام (متاح مجانًا في Google AI Studio). ويمكن أن يبقى الذكاء الاصطناعي للدردشة في ملف التعريف كما هو.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>المفتاح من إعدادات الذكاء الاصطناعي لملف التعريف (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>مفتاح منفصل لتحويل النص إلى كلام</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>بلا مفتاح</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>جاهز – المفتاح من إعدادات الذكاء الاصطناعي لملف التعريف (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>جاهز – مفتاح منفصل لتحويل النص إلى كلام.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>لا يوجد مفتاح API لـ Gemini TTS.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>لا يوجد مفتاح API لـ Gemini TTS. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>متعدد اللغات</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>لم يصل رد في الوقت المناسب من {provider} (انتهت المهلة، المهلة بالثواني: {seconds}). يرجى التحقق من الاتصال بالإنترنت وإعادة المحاولة.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ تم الاتصال بـ Gemini TTS بنجاح – النموذج «{model}» متاح ({source}). لم يترتب على الاختبار أي تكاليف.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>النص فارغ – لا يوجد شيء للقراءة.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>تم تلقي صوت بتنسيق غير متوقع من {provider}. يرجى إعادة المحاولة.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>تم تلقي صوت بتنسيق غير متوقع من {provider} ({mime}). يرجى إعادة المحاولة.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>لم يصل رد في الوقت المناسب من {provider} (انتهت المهلة بعد {minutes, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}). يرجى إعادة المحاولة، وتقصير النص في الأجزاء الطويلة جدًا.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>تم تلقي استجابة غير متوقعة من {provider}. يرجى إعادة المحاولة.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>لم يتم تلقي أي بيانات صوتية من {provider}. ربما حظر عامل تصفية المحتوى النص أو أن النموذج لا ينشئ كلامًا. يرجى إعادة المحاولة أو إعادة صياغة الجزء أو التحقق من اسم النموذج في ⚙️ الإعدادات › تحويل النص إلى كلام.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>تم رفض مفتاح Gemini API (غير صالح أو منتهي الصلاحية). يرجى التحقق من المفتاح في ⚙️ الإعدادات › تحويل النص إلى كلام أو في إعدادات الذكاء الاصطناعي – ويمكن الحصول على مفتاح جديد مجانًا في Google AI Studio.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>لا يملك مفتاح Gemini API صلاحية الوصول إلى تحويل النص إلى كلام (HTTP {status}). يرجى التحقق في Google AI Studio من أن المفتاح نشط وأن Gemini API مفعّلة للمشروع.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>لم يتم العثور على النموذج «{model}» لدى Gemini. يرجى التحقق من اسم النموذج في ⚙️ الإعدادات › تحويل النص إلى كلام (الافتراضي: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>تم استنفاد حصة Gemini TTS أو إرسال طلبات كثيرة جدًا (HTTP 429). في المستوى المجاني توجد حدود لكل دقيقة ولكل يوم: يرجى الانتظار قليلًا (أو حتى الغد) وإعادة المحاولة، أو تفعيل الفوترة في Google AI Studio.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>خدمة Gemini TTS غير متاحة لهذا المفتاح في منطقتك (HTTP 400). يرجى التحقق من التوفر في Google AI Studio.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>رفضت Gemini الطلب (HTTP 400). ربما لا ينشئ النموذج «{model}» كلامًا – يرجى التحقق من اسم النموذج في ⚙️ الإعدادات › تحويل النص إلى كلام (الافتراضي: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>خدمة Gemini TTS محمّلة بشكل زائد أو معطلة حاليًا (HTTP {status}). يرجى إعادة المحاولة بعد بضع دقائق.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>المسار المُدخل «{path}» لا يعمل – سيتم استخدام ffmpeg الذي تم العثور عليه تلقائيًا.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>تم العثور على ffmpeg {version}: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>ينقص ffmpeg هذا: {codecs}. يرجى تثبيت إصدار كامل – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>لم يتم العثور على ffmpeg في «{path}» أو أنه لا يبدأ – ولم يتم العثور عليه في أي مكان آخر على هذا الكمبيوتر.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>لم يتم العثور على ffmpeg على هذا الكمبيوتر (PATH، مجلد WinGet).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>لم يتم العثور على ffmpeg على هذا الكمبيوتر (PATH، /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>تعذّر بدء تشغيل ffmpeg: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>توقف ffmpeg بسبب خطأ (الرمز {code}). لم يتم حفظ أي ملف جزئي. يرجى التحقق من المساحة الحرة على القرص وأذونات الكتابة في المجلد الوجهة، والرسالة التقنية موجودة في التفاصيل.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>ينقص ffmpeg هذا مشفّر MP3 (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>لا يستطيع ffmpeg هذا كتابة ملفات MP4 بترميز H.264 وAAC.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>في Linux يحتاج التصدير بتنسيق MP4 إلى مكتبة fontconfig: «sudo apt install libfontconfig1»، ثم إعادة تشغيل StudyScope.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>يرجى إعادة تثبيت StudyScope (الملف libSkiaSharp مفقود أو تالف).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>يتعذّر تحميل مكتبة الرسومات الخاصة بصور الشرائح (SkiaSharp): {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>مكتبة SkiaSharp معطلة (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>جاهز – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>لا يحتوي الفيديو على شرائح.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>جارٍ رسم صور الشرائح ({done} من {total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>جارٍ ترميز الفيديو…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>جارٍ ترميز الفيديو ({percent}%)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>تم.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>بدون صوت: ملف Gemini الصوتي قديم (تم تغيير التعليق الصوتي أو الشرائح). تتقدم الشرائح بإيقاع ثابت حسب مدة الكلام المقدّرة ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>بدون صوت: لا يوجد ملف صوتي من Gemini (لا يمكن تسجيل صوت النظام). تتقدم الشرائح بإيقاع ثابت حسب مدة الكلام المقدّرة ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>الملف الصوتي الحالي للشريحة {number} مفقود. يرجى إنشاء الملف الصوتي من جديد.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>لا يحتوي الفيديو على تعليق صوتي – لا يوجد شيء للدمج.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>تنسيق صوت غير مدعوم: «{mime}».</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>ملف WAV مضغوط (التنسيق {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>لا تحتوي بيانات WAV على جزء صوتي.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>عمق بت غير مدعوم ({bits} بت).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>للأجزاء الصوتية تنسيقات مختلفة ({rate} Hz، عدد القنوات: {channels} مقابل {otherRate} Hz، عدد القنوات: {otherChannels}).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>مفتاح API لـ Tavily مفقود. يرجى إدخاله في الإعدادات › البحث على الويب.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>عنوان مثيل SearXNG غير صالح. يُسمح فقط بعناوين http وhttps، على سبيل المثال http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>يرفض مثيل SearXNG الطلبات بتنسيق JSON (HTTP 403). يجب تفعيل تنسيق JSON في المثيل (search › formats: json في settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>لم يُرجع مثيل SearXNG بيانات JSON. يرجى التحقق من العنوان ومن تفعيل تنسيق JSON في المثيل.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>جاهز – المفتاح موجود في حلقة المفاتيح المقفلة وسيتم إلغاء قفلها عند الإنشاء.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>صوت دون اتصال (Piper، محلي، ملف صوتي)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>جاهز – الصوت {voice}، دون اتصال ومجانًا</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>غير متاح على هذا النظام.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>الصوت دون اتصال متاح لنظامي Windows وLinux (إصدار 64 بت، x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>إصدار Linux هذا قديم جدًا بالنسبة للصوت دون اتصال (glibc {found}، والمطلوب {required} أو أحدث).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>يعمل على Ubuntu 22.04 أو Debian 12 أو Fedora 35 أو الإصدارات الأحدث. وحتى ذلك الحين يمكن استخدام صوت النظام أو Gemini TTS.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>لا يمكن تشغيل برنامج الصوت دون اتصال على نظام Linux هذا لأن إحدى مكتبات النظام قديمة جدًا ({requirement}). يتطلب الصوت دون اتصال Ubuntu 22.04 أو Debian 12 أو Fedora 35 أو أحدث.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>تنقص برنامج الصوت دون اتصال مكتبة ({library}). إذا كانت مكتبة نظام، فيرجى تثبيتها عبر مدير الحزم، وإلا فيرجى إزالة البرنامج في ⚙️ الإعدادات › تحويل النص إلى كلام وتنزيله من جديد.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>لا يُسمح بتشغيل برنامج الصوت دون اتصال. هل يقع المجلد الرئيسي على محرك أقراص مُركّب بالخيار «noexec»؟ وإلا فيرجى إزالة البرنامج في ⚙️ الإعدادات › تحويل النص إلى كلام وتنزيله من جديد.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>برنامج الصوت دون اتصال غير مناسب لهذا النظام. فهو يتطلب Linux (x64) مع glibc، مثل Ubuntu أو Debian أو Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>أنهى النظام برنامج الصوت دون اتصال (الإشارة {signal})، على سبيل المثال بسبب نقص الذاكرة. يرجى إغلاق البرامج الأخرى وإعادة المحاولة.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>لم يستجب برنامج الصوت دون اتصال أثناء التشغيل التجريبي ولم يتم إعداده. يرجى إعادة المحاولة.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>وقت تشغيل Microsoft Visual C++ مفقود.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>يرجى تثبيته من ⚙️ الإعدادات › تحويل النص إلى كلام عبر الزر الخاص بالمثبّت الرسمي من Microsoft، ثم التحقق مرة أخرى.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>لم يتم الإعداد بعد.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>يرجى تنزيل البرنامج والصوت مرة واحدة من ⚙️ الإعدادات › تحويل النص إلى كلام (مجانًا، ويعمل بعد ذلك دون اتصال بالإنترنت).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>لا يوجد صوت دون اتصال للغة {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>تتوفر الأصوات دون اتصال حاليًا للغات التالية: {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>لم يتم تنزيل صوت اللغة {language} بعد.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>تعذّر على الصوت دون اتصال إنشاء الملف الصوتي (رمز الخطأ {code}). يرجى التحقق في ⚙️ الإعدادات › تحويل النص إلى كلام من اكتمال البرنامج والصوت، وتنزيلهما من جديد عند الحاجة.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>تعذّر بدء تشغيل برنامج الصوت دون اتصال. يرجى تنزيله من جديد من ⚙️ الإعدادات › تحويل النص إلى كلام.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>يحتاج برنامج الصوت دون اتصال إلى وقت تشغيل Microsoft Visual C++. يرجى تثبيته من ⚙️ الإعدادات › تحويل النص إلى كلام وإعادة المحاولة.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>لم ينتهِ الصوت دون اتصال خلال {minutes, plural, zero {# دقيقة} one {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}} وتم إيقافه. يرجى إعادة المحاولة، مع تقسيم النصوص الطويلة جدًا إلى أجزاء أصغر.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>لم ينشئ الصوت دون اتصال أي بيانات صوتية للجزء {number}. يرجى إعادة المحاولة.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>الصوت دون اتصال يعمل: {voice}، عيّنة مدتها {seconds} ثانية من الكلام.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>فشل التنزيل (HTTP {status}). يرجى التحقق من الاتصال بالإنترنت وإعادة المحاولة لاحقًا.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>يتعذّر الوصول إلى خادم التنزيل. يرجى التحقق من الاتصال بالإنترنت وإعادة المحاولة.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>الملف الذي تم تنزيله «{file}» لا يطابق المجموع الاختباري المخزّن وتم حذفه. يرجى إعادة المحاولة، وإذا تكرر ذلك فيرجى الإبلاغ عنه.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>حزمة برنامج الصوت دون اتصال غير صالحة ولم يتم فك ضغطها.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>برنامج الصوت دون اتصال غير متاح بعد لهذا الإصدار من StudyScope.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>تعذّر حفظ ملفات الصوت دون اتصال: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>هذا الصوت غير موجود في كتالوج StudyScope.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>يتوفر تحديث للبرنامج (حوالي {size} ميغابايت).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>يحتاج هذا الإصدار من StudyScope إلى إصدار أحدث من البرنامج. يرجى تحديثه مرة واحدة في ⚙️ الإعدادات › تحويل النص إلى كلام › الصوت دون اتصال – وتبقى الأصوات المحفوظة كما هي.</value></data>
+</root>
