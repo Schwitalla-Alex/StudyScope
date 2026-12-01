@@ -7,6 +7,15 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Vorbereitung für Chinesisch und Japanisch:** Texte ohne Leerzeichen werden richtig in Abschnitte geteilt, durchsucht (Zeichenpaare) und als Sprache erkannt; Dauer- und Kostenschätzungen rechnen in Zeichen (ca. 270 pro Minute); Folien im MP4-Export brechen zwischen den Zeichen um, ohne Satzzeichen an den Zeilenanfang zu setzen; Word, PowerPoint, die App und MP4 nehmen je Sprache die passende Schrift (Windows Microsoft YaHei bzw. Yu Gothic); Datentabellen erkennen Datumsangaben wie 2026年12月1日 oder 19世纪.
+
+### Geändert
+- **Sprachen ohne Offline-Stimme:** Statt einer Liste aller Sprachen mit Offline-Stimme nennt die Sprachausgabe jetzt die Alternativen (Systemstimme oder Gemini TTS).
+
+### Gut zu wissen
+- **Linux und Chinesisch/Japanisch:** Dafür braucht das System eine CJK-Schrift, z. B. `fonts-noto-cjk`; `install.sh` weist darauf hin.
+
 ### Intern
 - **Schutz der echten Daten in Tests und Prüfwerkzeugen:** Außerhalb der App arbeitet StudyScope nur noch in einem Sandbox-Ordner; zeigt er auf die echten Benutzerdaten oder fehlt er, bricht der Zugriff ab. Für Nutzer der App ändert sich nichts.
 

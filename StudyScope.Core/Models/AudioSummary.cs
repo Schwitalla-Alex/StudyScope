@@ -214,8 +214,15 @@ public static class AudioScriptFormats
     public static int TargetWords(AudioScriptLength length) =>
         (int)(Math.Round(TargetMinutes(length) * WordsPerMinute / 50.0) * 50);
 
+    /// <summary>
+    /// Umfang in Wörtern für Dauer, Kosten und Zielumfang. Chinesisch/Japanisch ohne Leerzeichen zählen in
+    /// Sprecheinheiten (ein Zeichen = ½ Wort, <see cref="StudyScope.Core.Common.CjkText.SpeechUnits"/>); Texte ohne
+    /// CJK-Zeichen wie bisher nach Wörtern an Leerraum.
+    /// </summary>
     public static int CountWords(string? text) =>
-        string.IsNullOrWhiteSpace(text) ? 0 : text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+        string.IsNullOrWhiteSpace(text) ? 0
+            : StudyScope.Core.Common.CjkText.ContainsCjk(text) ? StudyScope.Core.Common.CjkText.SpeechUnits(text)
+            : text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
 
     public static double EstimateMinutes(int words) => words / WordsPerMinute;
 

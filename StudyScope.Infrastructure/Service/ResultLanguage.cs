@@ -51,8 +51,18 @@ public static class ResultLanguage
     public static string ApplyToSpokenPrompt(string prompt, CultureInfo culture)
     {
         var p = ApplyToPrompt(prompt, culture);
+        if (culture.TwoLetterISOLanguageName is "zh" or "ja")
+            p = WordsToCharacters(p);
         return culture.TwoLetterISOLanguageName == "ar" ? p + "- " + ArabicVocalizationRule + "\n" : p;
     }
+
+    /// <summary>
+    /// Chinesisch/Japanisch: Umfangsangaben „etwa N Wörter“ als Zeichen (ein Wort ≈ 2 Zeichen, wie
+    /// <see cref="StudyScope.Core.Common.CjkText.WordsPerCharacter"/>), weil die Sprachen Wörter nicht trennen.
+    /// </summary>
+    public static string WordsToCharacters(string prompt) =>
+        System.Text.RegularExpressions.Regex.Replace(prompt, @"etwa (\d+) Wörter", m =>
+            "etwa " + (int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture) * 2).ToString(CultureInfo.InvariantCulture) + " Zeichen");
 
     /// <summary>Prompt-Regel für arabische Sprechtexte (deutsch wie alle Prompts).</summary>
     public const string ArabicVocalizationRule =

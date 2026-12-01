@@ -161,6 +161,33 @@ if ! has_arabic_font; then
   echo
 fi
 
+# ------------------------------------------------------------------ Optionale Empfehlung: Schrift für Chinesisch/Japanisch
+# Chinesische und japanische Oberfläche bzw. Inhalte (auch im MP4-Export) brauchen eine CJK-Schrift.
+has_cjk_font() {
+  if command -v fc-list >/dev/null 2>&1; then
+    [ -n "$(fc-list :lang=zh-cn family 2>/dev/null | head -n 1)" ] && [ -n "$(fc-list :lang=ja family 2>/dev/null | head -n 1)" ]
+  else
+    find /usr/share/fonts /usr/local/share/fonts "$HOME/.local/share/fonts" "$HOME/.fonts" \
+      -iname '*cjk*' -print -quit 2>/dev/null | grep -q .
+  fi
+}
+
+if ! has_cjk_font; then
+  CJK_CMD=""
+  if command -v apt-get >/dev/null 2>&1; then CJK_CMD="sudo apt install fonts-noto-cjk"
+  elif command -v dnf >/dev/null 2>&1; then CJK_CMD="sudo dnf install google-noto-sans-cjk-fonts"
+  elif command -v pacman >/dev/null 2>&1; then CJK_CMD="sudo pacman -S noto-fonts-cjk"
+  elif command -v zypper >/dev/null 2>&1; then CJK_CMD="sudo zypper install noto-sans-cjk-fonts"
+  fi
+  echo
+  msg "Empfehlung (optional): Es wurde keine Schrift für Chinesisch/Japanisch gefunden. Nur nötig, wenn Sie" \
+      "Recommendation (optional): No font for Chinese/Japanese was found. Only needed if you use"; echo
+  msg "StudyScope auf Chinesisch oder Japanisch nutzen oder solche Unterlagen bearbeiten – sonst erscheinen Kästchen." \
+      "StudyScope in Chinese or Japanese or work with such documents – otherwise boxes appear."; echo
+  [ -n "$CJK_CMD" ] && echo "$(msg "Zum Nachinstallieren:" "To install it:")  $CJK_CMD"
+  echo
+fi
+
 # ------------------------------------------------------------------ Optionale Empfehlung: ffmpeg
 # Für den MP4-Export der Videos und den MP3-Export der Audio-Beiträge; StudyScope läuft auch ohne.
 if ! command -v ffmpeg >/dev/null 2>&1; then

@@ -100,7 +100,7 @@ public class VideoMp4Exporter : IVideoMp4Exporter
                 new ParallelOptions { MaxDegreeOfParallelism = workers, CancellationToken = cancellationToken },
                 range =>
                 {
-                    using var renderer = SlideRasterizerLoader.Create();
+                    using var renderer = SlideRasterizerLoader.Create(video.Language);
                     var layouts = new Dictionary<int, SlideFrameLayout>();
                     SlideFrameLayout LayoutOf(int i) => layouts.TryGetValue(i, out var l)
                         ? l

@@ -31,8 +31,26 @@ public sealed class SkiaSlideRenderer : ISlideTextMeasurer, IDisposable
 
     public string FontFamily { get; }
 
-    public SkiaSlideRenderer()
+    /// <summary>
+    /// Sprache der Folien (z. B. „zh“, „ja“): Ersatzschriften für Han-Zeichen werden passend gewählt – gleiche Zeichen
+    /// sehen in Chinesisch und Japanisch verschieden aus (Microsoft YaHei bzw. Yu Gothic, Linux Noto Sans CJK SC/JP).
+    /// </summary>
+    private readonly string[]? _bcp47;
+
+    public SkiaSlideRenderer() : this(null)
     {
+    }
+
+    public SkiaSlideRenderer(string? language)
+    {
+        _bcp47 = language?.Trim().ToLowerInvariant() switch
+        {
+            // Skia (DirectWrite/fontconfig) wertet die letzte Angabe aus – genau eine, mit Region
+            "zh" or "zh-hans" or "zh-cn" => new[] { "zh-CN" },
+            "ja" or "ja-jp" => new[] { "ja-JP" },
+            null or "" => null,
+            var other => new[] { other }
+        };
         (_regular, FontFamily) = Match(SKFontStyle.Normal);
         (_bold, _) = Match(SKFontStyle.Bold);
     }
@@ -92,6 +110,9 @@ public sealed class SkiaSlideRenderer : ISlideTextMeasurer, IDisposable
     }
 
     /// <summary>Glyphen einer Zeile in Anzeigereihenfolge (für Tests: verbundene Formen, Spiegelung).</summary>
+    /// <summary>Schriftfamilie, mit der ein Zeichen gezeichnet wird (Tests: Ersatzschrift je Sprache), null = keine.</summary>
+    internal string? FamilyFor(int codePoint) => TypefaceFor(codePoint, bold: false)?.FamilyName;
+
     internal uint[] Glyphs(string text, bool rightToLeft, bool bold = false)
     {
         var glyphs = new List<uint>();
@@ -140,7 +161,7 @@ public sealed class SkiaSlideRenderer : ISlideTextMeasurer, IDisposable
         var primary = bold ? _bold : _regular;
         if (codePoint == ' ' || HasGlyph(primary, codePoint)) return primary;
         if (_fallbacks.TryGetValue((codePoint, bold), out var cached)) return cached;
-        var match = _fonts.MatchCharacter(primary.FamilyName, bold ? SKFontStyle.Bold : SKFontStyle.Normal, null, codePoint);
+        var match = _fonts.MatchCharacter(primary.FamilyName, bold ? SKFontStyle.Bold : SKFontStyle.Normal, _bcp47, codePoint);
         if (match != null && !HasGlyph(match, codePoint))
         {
             match.Dispose();
@@ -350,5 +371,5 @@ public static class SlideRasterizerLoader
 
     /// <summary>Erzeugt den Zeichner (nur nach erfolgreichem <see cref="Probe"/>).</summary>
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    public static SkiaSlideRenderer Create() => new();
+    public static SkiaSlideRenderer Create(string? language = null) => new(language);
 }

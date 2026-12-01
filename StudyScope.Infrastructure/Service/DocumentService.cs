@@ -127,12 +127,77 @@ public class DocumentService : IDocumentService
         if (words.Length == 0)
             return result;
 
-        for (int i = 0; i < words.Length; i += maxWordsPerChunk)
+        if (!StudyScope.Core.Common.CjkText.ContainsCjk(text))
         {
-            var chunkWords = words.Skip(i).Take(maxWordsPerChunk);
-            result.Add(string.Join(" ", chunkWords));
+            for (int i = 0; i < words.Length; i += maxWordsPerChunk)
+            {
+                var chunkWords = words.Skip(i).Take(maxWordsPerChunk);
+                result.Add(string.Join(" ", chunkWords));
+            }
+            return result;
         }
 
+        return SplitCjkIntoChunks(words, maxWordsPerChunk);
+    }
+
+    /// <summary>
+    /// Chinesisch/Japanisch (keine Leerzeichen zwischen Wörtern): Umfang in Sprecheinheiten (ein Zeichen = ½ Wort,
+    /// 250 Wörter ≈ 500 Zeichen). Lange Folgen werden bevorzugt nach Satzenden (。！？) geteilt, sonst hart an der Grenze.
+    /// </summary>
+    private static List<string> SplitCjkIntoChunks(string[] words, int maxWordsPerChunk)
+    {
+        // Stücke: Wörter an Leerraum; CJK-Wörter zusätzlich nach Satzenden geteilt (ohne Leerzeichen wieder verbunden)
+        var pieces = new List<(string Text, double Units, bool SpaceBefore)>();
+        foreach (var word in words)
+        {
+            var first = true;
+            foreach (var sentence in SplitSentences(word))
+            {
+                pieces.Add((sentence, Math.Max(StudyScope.Core.Common.CjkText.SpeechUnits(sentence), 0.5), first));
+                first = false;
+            }
+        }
+
+        var result = new List<string>();
+        var current = new StringBuilder();
+        double units = 0;
+        foreach (var (piece, pieceUnits, spaceBefore) in pieces)
+        {
+            if (units > 0 && units + pieceUnits > maxWordsPerChunk)
+            {
+                result.Add(current.ToString());
+                current.Clear();
+                units = 0;
+            }
+            // Ein Satz allein über der Grenze: hart teilen (2 Zeichen je Wort)
+            var rest = piece;
+            while (units == 0 && StudyScope.Core.Common.CjkText.SpeechUnits(rest) > maxWordsPerChunk)
+            {
+                var cut = Math.Min(rest.Length, (int)(maxWordsPerChunk / StudyScope.Core.Common.CjkText.WordsPerCharacter));
+                if (cut < rest.Length && char.IsHighSurrogate(rest[cut - 1])) cut--;
+                result.Add(rest[..cut]);
+                rest = rest[cut..];
+            }
+            if (rest.Length == 0) continue;
+            if (current.Length > 0 && spaceBefore) current.Append(' ');
+            current.Append(rest);
+            units += units == 0 && rest.Length != piece.Length ? StudyScope.Core.Common.CjkText.SpeechUnits(rest) : pieceUnits;
+        }
+        if (current.Length > 0) result.Add(current.ToString());
         return result;
+    }
+
+    private static IEnumerable<string> SplitSentences(string word)
+    {
+        var start = 0;
+        for (var i = 0; i < word.Length; i++)
+        {
+            if (word[i] is '。' or '！' or '？' && i + 1 < word.Length)
+            {
+                yield return word[start..(i + 1)];
+                start = i + 1;
+            }
+        }
+        if (start < word.Length) yield return word[start..];
     }
 }

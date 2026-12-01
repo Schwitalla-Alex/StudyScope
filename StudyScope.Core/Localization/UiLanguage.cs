@@ -89,6 +89,8 @@ public static class UiLanguage
     {
         var culture = TryGetCulture(cultureName);
         if (culture == null) return cultureName;
+        // Neutrales „zh“ ist hier vereinfachtes Chinesisch (Entscheidung D) – so heißt es auch in der Auswahl
+        if (culture.Name == "zh") culture = CultureInfo.GetCultureInfo("zh-Hans");
         var name = culture.NativeName;
         return name.Length == 0 ? cultureName : culture.TextInfo.ToUpper(name[0]) + name[1..];
     }
@@ -101,9 +103,23 @@ public static class UiLanguage
     {
         if (culture == null || string.IsNullOrEmpty(culture.Name))
             return null;
+        // Nur vereinfachtes Chinesisch (Entscheidung D): traditionelle Systeme (zh-TW, zh-HK, zh-MO, zh-Hant) → Englisch;
+        // 中文（简体） lässt sich von Hand wählen
+        if (IsTraditionalChinese(culture))
+            return null;
         if (available.Contains(culture.Name, StringComparer.OrdinalIgnoreCase))
             return culture;
         return available.Contains(culture.TwoLetterISOLanguageName, StringComparer.OrdinalIgnoreCase) ? culture : null;
+    }
+
+    /// <summary>Kultur des traditionellen Chinesisch (zh-Hant und alle Regionen darunter).</summary>
+    public static bool IsTraditionalChinese(CultureInfo culture)
+    {
+        for (var c = culture; !string.IsNullOrEmpty(c.Name); c = c.Parent)
+            if (string.Equals(c.Name, "zh-Hant", StringComparison.OrdinalIgnoreCase)
+                || c.Name is "zh-TW" or "zh-HK" or "zh-MO" or "zh-CHT")
+                return true;
+        return false;
     }
 
     private static CultureInfo? TryGetCulture(string name)

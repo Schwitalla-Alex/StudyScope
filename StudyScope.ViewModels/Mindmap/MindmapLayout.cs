@@ -162,14 +162,30 @@ public static class MindmapLayout
         y[node] = (y[node.Children[0]] + y[node.Children[^1]]) / 2;
     }
 
+    /// <summary>Chinesische/japanische Zeichen sind bei 13 px etwa 13 px breit (≈ 1,75 × <see cref="CharWidth"/>).</summary>
+    private const double CjkCharFactor = 1.75;
+
     public static double EstimateWidth(string title) =>
-        Math.Clamp(title.Length * CharWidth + NodeChrome, MinNodeWidth, MaxNodeWidth);
+        Math.Clamp(StudyScope.Core.Common.CjkText.WidthUnits(title, CjkCharFactor) * CharWidth + NodeChrome, MinNodeWidth, MaxNodeWidth);
 
     /// <summary>Kürzt den Titel auf die Knotenbreite; der volle Titel steht im Tooltip.</summary>
     public static string Truncate(string title, double width)
     {
         // kleine Toleranz gegen Rundungsfehler (sonst würde z. B. „Mitochondrien“ unnötig gekürzt)
-        var maxChars = (int)Math.Floor((width - NodeChrome) / CharWidth + 0.001);
-        return title.Length <= maxChars || maxChars < 2 ? title : title[..(maxChars - 1)].TrimEnd() + "…";
+        var maxUnits = Math.Floor((width - NodeChrome) / CharWidth + 0.001);
+        if (maxUnits < 2 || StudyScope.Core.Common.CjkText.WidthUnits(title, CjkCharFactor) <= maxUnits) return title;
+        // so viele Textelemente, wie (mit „…“) passen – CJK-Zeichen zählen breiter
+        var elements = System.Globalization.StringInfo.GetTextElementEnumerator(title);
+        var sb = new System.Text.StringBuilder();
+        double used = 0;
+        while (elements.MoveNext())
+        {
+            var element = (string)elements.Current;
+            var w = StudyScope.Core.Common.CjkText.WidthUnits(element, CjkCharFactor);
+            if (used + w > maxUnits - 1) break;
+            sb.Append(element);
+            used += w;
+        }
+        return sb.ToString().TrimEnd() + "…";
     }
 }
