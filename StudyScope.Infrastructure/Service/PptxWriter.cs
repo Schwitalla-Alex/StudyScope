@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.IO.Compression;
+using StudyScope.Core.Common;
 using System.Security;
 using System.Text;
 using System.Xml;
@@ -115,6 +116,14 @@ public static class PptxWriter
     /// (Anfang = rechts), Akzentbalken und Fußzeile gespiegelt. Liest die Sprache aus dem <see cref="CultureScope"/>.
     /// </summary>
     private static bool Rtl => CultureInfo.CurrentCulture.TextInfo.IsRightToLeft;
+
+    /// <summary>Ostasiatische Schrift (<c>a:ea</c>) für Chinesisch bzw. Japanisch, sonst keine Angabe (Datei wie bisher).</summary>
+    private static string EastAsia => CultureInfo.CurrentCulture.TwoLetterISOLanguageName switch
+    {
+        "zh" => "<a:ea typeface=\"Microsoft YaHei\"/>",
+        "ja" => "<a:ea typeface=\"Yu Gothic\"/>",
+        _ => string.Empty
+    };
 
     /// <summary>Ausrichtung am Anfang bzw. Ende der Zeile in der Schreibrichtung („l“/„r“ physisch).</summary>
     private static string Start => Rtl ? "r" : "l";
@@ -322,13 +331,13 @@ public static class PptxWriter
 
     private static string Run(string text, int size, bool bold, string color) =>
         $"<a:r><a:rPr lang=\"{Lang}\" sz=\"{size}\" b=\"{(bold ? 1 : 0)}\" dirty=\"0\">" +
-        $"<a:solidFill><a:srgbClr val=\"{color}\"/></a:solidFill><a:latin typeface=\"{FontName}\"/><a:cs typeface=\"{FontName}\"/></a:rPr>" +
+        $"<a:solidFill><a:srgbClr val=\"{color}\"/></a:solidFill><a:latin typeface=\"{FontName}\"/>{EastAsia}<a:cs typeface=\"{FontName}\"/></a:rPr>" +
         $"<a:t>{Esc(text)}</a:t></a:r>";
 
     /// <summary>Verkleinert lange Titel, damit sie in höchstens zwei Zeilen passen (Größe in 1/100 pt).</summary>
     private static int FitTitleSize(string title, int size, int charsPerLineAtSize)
     {
-        var length = title?.Length ?? 0;
+        var length = CjkText.WidthUnits(title, CjkCharFactor);
         if (length <= charsPerLineAtSize) return size;
         if (length <= charsPerLineAtSize * 2) return (int)(size * 0.85);
         return (int)(size * 0.7);
@@ -344,6 +353,9 @@ public static class PptxWriter
     /// <summary>Folienbreite in pt (16:9, 13,333 Zoll) – zum Umrechnen der pt-Stufen in Anteile der Folienbreite.</summary>
     public const double SlideWidthPt = SlideWidth / 12700.0;
 
+    /// <summary>Chinesische/japanische Zeichen sind vollbreit (≈ 1 Geviert statt ≈ 0,52 Geviert je lateinischem Zeichen).</summary>
+    private const double CjkCharFactor = 1.9;
+
     public static int FitBulletSize(IReadOnlyCollection<string> bullets)
     {
         const double boxWidthPt = (SlideWidth - 2 * Margin - 342900) / 12700.0; // EMU → pt, abzüglich Einzug
@@ -352,7 +364,7 @@ public static class PptxWriter
         foreach (var size in BulletSizeStepsPt)
         {
             var charsPerLine = Math.Max(10, (int)(boxWidthPt / (size * 0.52)));
-            var lines = bullets.Sum(b => Math.Max(1, (int)Math.Ceiling(b.Length / (double)charsPerLine)));
+            var lines = bullets.Sum(b => Math.Max(1, (int)Math.Ceiling(CjkText.WidthUnits(b, CjkCharFactor) / charsPerLine)));
             var height = lines * size * 1.2 + bullets.Count * 9; // Zeilenhöhe + Abstand vor jedem Punkt
             if (height <= boxHeightPt)
                 return size * 100;

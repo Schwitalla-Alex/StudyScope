@@ -72,7 +72,7 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
                 InfraStrings.Piper_UpdateHint) with { NeedsUpdate = true },
             OfflineVoiceProblem.LanguageNotSupported => SpeechAvailability.Unavailable(
                 Loc.Format(InfraStrings.Piper_LanguageNotSupported, ("language", UiLanguage.NativeName(code))),
-                Loc.Format(InfraStrings.Piper_LanguageHint, ("languages", string.Join(", ", PiperCatalog.Languages.Select(UiLanguage.NativeName))))),
+                Loc.Format(InfraStrings.Piper_LanguageAlternative, ("language", UiLanguage.NativeName(code)))),
             _ => SpeechAvailability.Unavailable(
                 Loc.Format(InfraStrings.Piper_VoiceMissing, ("language", UiLanguage.NativeName(code))), InfraStrings.Piper_SetupHint)
         };

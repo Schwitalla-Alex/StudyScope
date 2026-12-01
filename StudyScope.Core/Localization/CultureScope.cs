@@ -92,7 +92,10 @@ public sealed class CultureScope : IDisposable
     }
 
     /// <summary>Sprachkennung für HTML (<c>lang</c>), leer bei der invarianten Kultur → „de“ (neutrale Sprache der Texte).</summary>
-    public static string HtmlLanguageTag(CultureInfo culture) => culture.Name.Length > 0 ? culture.Name : UiLanguage.NeutralLanguage;
+    public static string HtmlLanguageTag(CultureInfo culture) =>
+        culture.Name.Length == 0 ? UiLanguage.NeutralLanguage
+        : culture.Name == "zh" ? "zh-Hans" // vereinfachte Zeichenformen (Entscheidung D), nicht dem Browser überlassen
+        : culture.Name;
 
     /// <summary>„rtl“ für Sprachen mit Schreibrichtung rechts nach links, sonst „ltr“.</summary>
     public static string Direction(CultureInfo culture) => culture.TextInfo.IsRightToLeft ? "rtl" : "ltr";

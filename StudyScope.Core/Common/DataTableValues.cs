@@ -294,6 +294,9 @@ public static partial class DataTableValues
         if (t.Length == 0 || t.Length > 60)
             return false;
 
+        if (CjkText.ContainsCjk(t))
+            return TryParseCjkDateKey(t, out key);
+
         var beforeChrist = BeforeChrist().IsMatch(t);
         t = BeforeChrist().Replace(t, " ");
         t = AfterChrist().Replace(t, " ");
@@ -358,6 +361,64 @@ public static partial class DataTableValues
         fraction = ((mm - 1) * 31 + (dd - 1)) / 400.0;
         return true;
     }
+
+    /// <summary>
+    /// Chinesische/japanische Datumsformen (gleiche Schriftzeichen in beiden Sprachen, als feste Muster – die Präfixe
+    /// 公元前/紀元前 passen nicht ins Wortformat von <c>dates.txt</c>): „2026年12月1日“, „1789年7月“, „1789年“,
+    /// „1980年代“, „19世纪“/„19世紀“, „公元前500年“/„紀元前500年“, „公元1066年“, „西暦2026年“, „约1800年“/„1800年左右“.
+    /// </summary>
+    private static bool TryParseCjkDateKey(string t, out double key)
+    {
+        key = 0;
+        t = CjkApprox().Replace(t, string.Empty).Trim();
+        var beforeChrist = false;
+        var era = CjkEra().Match(t);
+        if (era.Success)
+        {
+            beforeChrist = era.Value.EndsWith('前');
+            t = t[era.Length..].Trim();
+        }
+
+        double? year = null;
+        double fraction = 0;
+        Match m;
+        if ((m = CjkFullDate().Match(t)).Success)
+        {
+            if (!TryDate(m.Groups["y"].Value, m.Groups["m"].Value, m.Groups["d"].Success ? m.Groups["d"].Value : "1", out year, out fraction)) return false;
+        }
+        else if ((m = CjkCentury().Match(t)).Success)
+        {
+            var century = int.Parse(m.Groups["c"].Value, CultureInfo.InvariantCulture);
+            if (century is < 1 or > 30) return false;
+            year = (century - 1) * 100;
+        }
+        else if ((m = CjkYear().Match(t)).Success)
+        {
+            year = int.Parse(m.Groups["y"].Value, CultureInfo.InvariantCulture);
+        }
+        else
+        {
+            return false;
+        }
+
+        key = beforeChrist ? -year!.Value + fraction : year!.Value + fraction;
+        return true;
+    }
+
+    [GeneratedRegex(@"^(?:大约|大約|约|約|およそ)|(?:左右|前后|前後|頃|ごろ)$")]
+    private static partial Regex CjkApprox();
+
+    [GeneratedRegex(@"^(?:公元前|纪元前|紀元前|公元|西元|紀元|纪元|西暦)")]
+    private static partial Regex CjkEra();
+
+    [GeneratedRegex(@"^(?<y>\d{1,4})\s*年\s*(?<m>\d{1,2})\s*月(?:\s*(?<d>\d{1,2})\s*日)?")]
+    private static partial Regex CjkFullDate();
+
+    [GeneratedRegex(@"^(?:第\s*)?(?<c>\d{1,2})\s*(?:世纪|世紀)")]
+    private static partial Regex CjkCentury();
+
+    [GeneratedRegex(@"^(?<y>\d{1,4})\s*年(?:代)?(?:\s*[-–—~〜至到]\s*\d{1,4}\s*年?)?$")]
+    private static partial Regex CjkYear();
 
     [GeneratedRegex(@"^[-+]?\d+(?:[.,]\d+)?$")]
     private static partial Regex StrictPlainNumber();

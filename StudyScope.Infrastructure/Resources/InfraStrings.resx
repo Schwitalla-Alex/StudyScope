@@ -86,7 +86,7 @@
   <data name="Piper_EngineMissing" xml:space="preserve"><value>Noch nicht eingerichtet.</value></data>
   <data name="Piper_SetupHint" xml:space="preserve"><value>Laden Sie Programm und Stimme einmalig unter ⚙️ Einstellungen › Sprachausgabe herunter (kostenlos, danach ohne Internet nutzbar).</value></data>
   <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Keine Offline-Stimme für {language}.</value></data>
-  <data name="Piper_LanguageHint" xml:space="preserve"><value>Offline-Stimmen gibt es zurzeit für {languages}.</value></data>
+  <data name="Piper_LanguageAlternative" xml:space="preserve"><value>Nutzen Sie die Systemstimme (falls eine Stimme für {language} installiert ist) oder Gemini TTS.</value><comment>{language} = Name der Sprache in ihr selbst (z. B. 日本語); Systemstimme bzw. Gemini TTS als Ersatz, wenn es keine Offline-Stimme gibt</comment></data>
   <data name="Piper_VoiceMissing" xml:space="preserve"><value>Die Stimme für {language} ist noch nicht heruntergeladen.</value></data>
   <data name="Piper_Failed" xml:space="preserve"><value>Die Offline-Stimme konnte die Audiodatei nicht erzeugen (Fehlercode {code}). Prüfen Sie unter ⚙️ Einstellungen › Sprachausgabe, ob Programm und Stimme vollständig sind, und laden Sie sie bei Bedarf neu herunter.</value><comment>{code} = Rückgabewert des Programms</comment></data>
   <data name="Piper_StartFailed" xml:space="preserve"><value>Das Programm der Offline-Stimme ließ sich nicht starten. Laden Sie es unter ⚙️ Einstellungen › Sprachausgabe neu herunter.</value></data>

@@ -10,7 +10,7 @@ namespace StudyScope.Infrastructure.Services;
 /// </summary>
 public static class ChunkSelector
 {
-    private static readonly char[] KeywordSeparators = { ' ', ',', '.', ';', ':', '(', ')', '-', '–', '/', '„', '“', '"', '?', '!', '،', '؛', '؟', '«', '»' };
+    private static readonly char[] KeywordSeparators = { ' ', ',', '.', ';', ':', '(', ')', '-', '–', '/', '„', '“', '"', '?', '!', '،', '؛', '؟', '«', '»', '，', '。', '、', '：', '；', '！', '？', '「', '」', '『', '』', '（', '）', '《', '》' };
 
     /// <summary>
     /// Wählt gleichmäßig verteilte Textstellen aus, damit das ganze Dokument abgedeckt wird
@@ -84,7 +84,8 @@ public static class ChunkSelector
     public static HashSet<string> Keywords(string? text) =>
         SearchText.Fold(text)
             .Split(KeywordSeparators, StringSplitOptions.RemoveEmptyEntries)
-            .Where(w => w.Length >= 4)
+            .SelectMany(CjkText.SearchTerms)
+            .Where(w => w.Length >= 4 || (CjkText.ContainsCjk(w) && !StopWords.Contains(w)))
             .ToHashSet();
 
     /// <summary>Anzahl der Stichwort-Vorkommen in einer Textstelle.</summary>

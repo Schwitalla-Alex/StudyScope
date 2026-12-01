@@ -208,7 +208,9 @@ public class ChatViewModel : INotifyPropertyChanged
     /// </summary>
     public static List<string> ExtractSearchWords(string query) =>
         Regex.Split(StudyScope.Core.Common.SearchText.Fold(query), @"[^\p{L}\p{N}]+")
-            .Where(w => w.Length > 2 && !StudyScope.Core.Common.StopWords.Contains(w))
+            // Chinesisch/Japanisch: Zeichenpaare statt Wörter (keine Leerzeichen); Mindestlänge nur für andere Schriften
+            .SelectMany(StudyScope.Core.Common.CjkText.SearchTerms)
+            .Where(w => (w.Length > 2 || StudyScope.Core.Common.CjkText.ContainsCjk(w)) && !StudyScope.Core.Common.StopWords.Contains(w))
             .Distinct()
             .ToList();
 
