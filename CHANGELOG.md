@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.8.0] – 2026-12-01
+
+StudyScope spricht jetzt acht Sprachen: Zu Deutsch und Englisch kommen Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch und Polnisch hinzu – in der Oberfläche, im Installationsprogramm, in den Exporten und mit eigener Offline-Stimme je Sprache.
+
+*English summary:* StudyScope is now available in **eight languages**: in addition to German and English, the interface, the installer and all exports are available in **French, Spanish, Italian, Portuguese (Portugal), Dutch and Polish**. StudyScope follows your system language, or you choose one under **☰ ➔ Settings ➔ 🎨 Appearance ➔ Language**. The new languages are **machine-translated** (AI with a glossary per language and a visual check of every view) and have not been reviewed by native speakers yet – please report mistakes via **☰ ➔ Help ➔ Report a translation error**, which opens a GitHub issue with your language filled in. The **offline voice** (Piper) gets one voice per new language: French “Siwis”, Spanish “Davefx”, Italian “Paola”, Portuguese “Tugão”, Dutch “Pim” and Polish “Gosia” (about 63 MB each; four of them CC BY 4.0 with attribution, see `THIRD-PARTY-NOTICES.md`). They need a **new program package with the language data**: if you already set up the offline voice, the settings show **“Program update available”** – click **“Update”** (about 11 MB on Windows, 15 MB on Linux, verified against its checksum). Your voices are kept, and the previous program is only replaced once the update has succeeded. The chat search, the “Same as documents” result language, voice selection, spoken abbreviations and date sorting in data tables now know the new languages as well.
+
 ### Neu
 - **Sechs neue Sprachen der Oberfläche:** Französisch, Spanisch, Italienisch, Portugiesisch (Portugal), Niederländisch und Polnisch – wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache, auch im Installationsprogramm und in den Exporten. Die Texte sind maschinell übersetzt (KI mit Glossar je Sprache); Korrekturen sind willkommen – am einfachsten über **☰ ➔ Hilfe ➔ Übersetzungsfehler melden** (öffnet ein GitHub-Issue mit vorausgefüllter Sprache).
 - **Offline-Stimme für die neuen Sprachen:** Französisch „Siwis“, Spanisch „Davefx“, Italienisch „Paola“, Portugiesisch „Tugão“, Niederländisch „Pim“ und Polnisch „Gosia“ (je ca. 63 MB, einmalig unter **☰ ➔ Einstellungen ➔ 🔊 Sprachausgabe ➔ Offline-Stimme**). Dafür braucht es ein neues Programmpaket der Offline-Stimme mit den Sprachdaten – wer sie schon eingerichtet hat, sieht **„Programm-Update verfügbar“** (ca. 11 MB unter Windows, 15 MB unter Linux, geprüft per SHA-256); die vorhandenen Stimmen bleiben erhalten, das bisherige Programm wird erst nach erfolgreichem Update ersetzt.
@@ -15,8 +21,22 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 ### Verbessert
 - **Datentabellen sortieren mehr Datumsangaben richtig:** Monatsnamen weiterer Sprachen (z. B. „14 juillet 1789“, „14 lipca 1789“) und englische Angaben wie „19th century“ oder „c. 1800“ werden als Datum erkannt; französisch formatierte Zahlen mit schmalem Leerzeichen („1 234,5“) als Zahl.
 
+### Gut zu wissen
+- **Maschinell übersetzt:** Die sechs neuen Sprachen sind mit KI übersetzt – mit verbindlichem Glossar je Sprache und Sichtprüfung aller Reiter, Menüs und Dialoge bei 100 % und 150 % Zoom –, aber noch nicht von Muttersprachlern durchgesehen. Fehler oder holprige Stellen melden Sie über **☰ ➔ Hilfe ➔ Übersetzungsfehler melden**: Das öffnet im Browser ein GitHub-Issue mit vorausgefüllter Sprache und Version (keine weiteren Daten). Deutsch und Englisch bleiben unverändert.
+- **Programm-Update der Offline-Stimme nötig (ca. 11 MB):** Die Stimmen der neuen Sprachen brauchen das neue Programmpaket `piper-engine-1.8.0+d82a3ca.3` mit den Sprachdaten (Windows ca. 11 MB, Linux ca. 15 MB, statt bisher 5,8 bzw. 9 MB). Ist die Offline-Stimme schon eingerichtet, zeigen die Einstellungen **„Programm-Update verfügbar“** mit **„Aktualisieren“** – mit derselben Bestätigung und Prüfsumme wie beim ersten Download. Die vorhandenen Stimmen bleiben erhalten, der bisherige Stand wird erst nach erfolgreichem Update entfernt. Bis dahin führen die Reiter „Audio“ und „Video“ mit „Offline-Stimme aktualisieren“ direkt in die Einstellungen.
+- **Lizenzen der neuen Stimmen:** Davefx und Pim sind CC0; Siwis, Paola, Tugão und Gosia stehen unter CC BY 4.0 (Namensnennung in `THIRD-PARTY-NOTICES.md` und in den Einstellungen bei jeder Stimme).
+- **Systemstimme in den neuen Sprachen:** Zum Vorlesen ohne Datei braucht Windows eine Stimme der jeweiligen Sprache; StudyScope nennt den Installationsweg, wenn sie fehlt.
+
+### Behoben
+- **Info-Dialog bei großem Zoom:** „Über StudyScope“ und die übrigen Dialoge werden nie höher als das Fenster; bei 150 % ragte der Info-Dialog über den Rand (Kopfzeile und „Schließen“ nicht erreichbar). Jetzt scrollt nur der Inhalt.
+- **Bisher feste Texte übersetzbar:** Der Exportknopf „Text“ (Audio, Video, Berichte) und die Angabe „RAG-Pipeline“ im Info-Dialog erscheinen in der Sprache der Oberfläche.
+
 ### Intern
 - **Vorbereitung weiterer Sprachen:** Fehlt in einer künftigen Sprache eine Übersetzung, zeigt StudyScope den englischen Text statt des deutschen (auch im Installationsprogramm und in Exporten); die Mehrzahl bleibt dabei richtig. Für Übersetzer listet ein Bericht die noch fehlenden Texte auf. Für Deutsch und Englisch ändert sich nichts. Außerdem: Sprachnamen für die KI-Anweisung stehen in Sprachdateien, die Fake-KI antwortet in anderen Sprachen als Deutsch englisch, und ein Test prüft die Mehrzahlformen jeder Sprache nach CLDR.
+
+### Hinweis zum Update
+- Profile, Dokumente, Inhalte und Einstellungen bleiben erhalten; an gespeicherten Daten ändert sich nichts. Unter Windows einfach das neue Setup über die bestehende Installation ausführen, unter Linux das neue Paket wie gewohnt installieren.
+- **Zurück auf 1.7.0:** möglich, ohne Datenverlust (geprüft). War eine der neuen Sprachen gewählt, erscheint 1.7.0 in der Systemsprache bzw. auf Englisch; die Einstellung bleibt gespeichert und gilt nach einem erneuten Update auf 1.8.0 wieder. Ergebnisse in einer neuen Sprache bleiben lesbar; ihre Exporte erscheinen in 1.7.0 mit deutschen festen Texten (Datum und Zahlen im Format der Sprache), weil 1.7.0 die Sprache nicht kennt. Eine neue Ergebnissprache kennt 1.7.0 nicht – die Auswahl unter „Sprache der KI-Ergebnisse“ erscheint dann leer und neue Ergebnisse entstehen in der Sprache der Oberfläche, bis Sie neu wählen. Die Offline-Stimme lädt in 1.7.0 ihr bisheriges Programmpaket einmal neu (ca. 5,8 MB bzw. 9 MB); Stimmen und Audiodateien bleiben erhalten, die Stimmen der neuen Sprachen bietet 1.7.0 nicht an. Nach einem erneuten Update auf 1.8.0 ist wieder das Programm-Update (ca. 11 MB) nötig, alle Stimmen sind sofort wieder da.
 
 ## [1.7.0] – 2026-11-30
 
