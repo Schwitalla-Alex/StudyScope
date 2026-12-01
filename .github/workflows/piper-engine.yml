@@ -34,9 +34,11 @@ env:
   PIPER_BASE_TAG: "v1.8.0"
   PIPER_COMMIT: "d82a3caca2e548f81494e2f872833b3d20f5bef5"
   # Bau 2 (Endung „.2“): Linux auf ubuntu-22.04 (glibc 2.35) statt 24.04 – passt zu Ubuntu 22.04 / Debian 12.
+  # Bau 3 (Endung „.3“, Punkt 11 Welle 1): espeak-Wörterbücher für alle Sprachen der Wellen 1–3 (Entscheidung J),
+  # damit Nutzer nur einmal „Programm-Update verfügbar“ sehen. Programm und Bibliotheken unverändert.
   # Bestehende Releases werden nie verändert, daher neue Bau-Nummer statt neuem Bau unter altem Namen.
-  PIPER_RELEASE: "1.8.0+d82a3ca.2"
-  PIPER_FILE_VERSION: "1.8.0-d82a3ca.2"
+  PIPER_RELEASE: "1.8.0+d82a3ca.3"
+  PIPER_FILE_VERSION: "1.8.0-d82a3ca.3"
   # Linux-Voraussetzungen von StudyScope (Ubuntu 22.04 / Debian 12): höchstens diese Versionen (check-glibc.sh)
   MAX_GLIBC: "2.35"
   MAX_GLIBCXX: "3.4.30"
@@ -46,8 +48,10 @@ env:
   # onnxruntime aus dem unveränderlichen NuGet-Paket mit fester Prüfsumme (dieselbe wie im Upstream-CMake)
   ORT_VERSION: "1.22.0"
   ORT_NUPKG_SHA256: "d571e63a2329baacb713f441e65ad75284de354db6e1ac435fe4bebbb417986a"
-  # Wörterbücher von espeak-ng im Paket; weitere Sprachen hier ergänzen (zusammen mit StudyScope.Core/Languages/<sprache>/)
-  ESPEAK_LANGUAGES: "de en"
+  # Wörterbücher von espeak-ng im Paket; weitere Sprachen hier ergänzen (zusammen mit StudyScope.Core/Languages/<sprache>/).
+  # Namen der espeak-Wörterbücher, nicht der App-Sprachen: Norwegisch (nb) heißt „no“, Portugiesisch (pt-PT) „pt“.
+  # Welle 1: fr es it pt nl pl · Welle 2: sv da no fi cs sk hu ro el bg hr sl uk ru · Welle 3: ar
+  ESPEAK_LANGUAGES: "de en fr es it pt nl pl sv da no fi cs sk hu ro el bg hr sl uk ru ar"
   # Stand der Stimmen für den Probelauf (Hugging Face rhasspy/piper-voices)
   VOICES_COMMIT: "7d1912925c997866f80a3948d2122926c87a6058"
 
