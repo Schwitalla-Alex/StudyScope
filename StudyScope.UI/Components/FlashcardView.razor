@@ -683,7 +683,7 @@
                 return;
             }
 
-            var mdContent = FlashVm.GetMarkdownExport(DocVm.CurrentProfile);
+            var mdContent = FlashVm.GetMarkdownExport(DocVm.CurrentProfileDisplayName);
             await File.WriteAllTextAsync(selectedPath, mdContent);
 
             isErrorMessage = false;

@@ -211,7 +211,7 @@
                                 }
                                 @if (summary.SourceDocuments.Count > 0)
                                 {
-                                    <span> · @Loc.Format(UiStrings.Common_SourcesMeta, ("sources", string.Join(", ", summary.SourceDocuments)))</span>
+                                    <span> · @Loc.Format(UiStrings.Common_SourcesMeta, ("sources", Loc.List(summary.SourceDocuments)))</span>
                                 }
                             </div>
                         </div>

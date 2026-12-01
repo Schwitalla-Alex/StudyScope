@@ -212,7 +212,7 @@
                                 <span> · @Loc.Format(UiStrings.DataTable_SizeMeta, ("rows", selected.Rows.Count), ("max", DataTableDocument.MaxRows), ("columns", selected.Columns.Count))</span>
                                 @if (selected.SourceDocuments.Count > 0)
                                 {
-                                    <span> · @Loc.Format(UiStrings.DataTable_SourcesMeta, ("sources", string.Join(", ", selected.SourceDocuments)))</span>
+                                    <span> · @Loc.Format(UiStrings.DataTable_SourcesMeta, ("sources", Loc.List(selected.SourceDocuments)))</span>
                                 }
                                 @if (!string.IsNullOrWhiteSpace(selected.WebQuery))
                                 {

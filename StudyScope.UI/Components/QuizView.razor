@@ -275,7 +275,7 @@
                                 <div style="font-size: 12px; color: var(--ss-text-2); margin-top: 2px;">@t.Description</div>
                             }
                             <div class="qz-meta">
-                                📄 @string.Join(", ", t.Documents.Select(d => d.FileName))
+                                📄 @Loc.List(t.Documents.Select(d => d.FileName))
                                 · @Loc.Format(UiStrings.Quiz_TopicPool, ("count", t.Questions.Count))
                                 @if (stats is { } s)
                                 {
@@ -371,8 +371,8 @@
                     <div class="qz-history-row">
                         <div style="min-width: 74px; white-space: nowrap; color: var(--ss-text-muted); flex-shrink: 0;">@result.CompletedAt.ToString(UiStrings.Quiz_HistoryDateFormat)</div>
                         <div style="flex: 1; min-width: 0;">
-                            <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="@string.Join(", ", result.TopicNames)">
-                                @(result.Mode == StudyScope.Core.Models.QuizMode.Learn ? "🎓" : "📝") @string.Join(", ", result.TopicNames)
+                            <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="@Loc.List(result.TopicNames)">
+                                @(result.Mode == StudyScope.Core.Models.QuizMode.Learn ? "🎓" : "📝") @Loc.List(result.TopicNames)
                             </div>
                             <div class="qz-bar" style="margin-top: 3px;"><div style="width: @Css(result.Percent)%; background: @ScoreColor(result.Percent);"></div></div>
                         </div>
@@ -545,7 +545,7 @@
                     <div style="flex: 1; min-width: 220px;">
                         <div style="font-size: 18px; font-weight: 700; color: var(--ss-text);">@QuizViewModel.Verdict(result.Percent)</div>
                         <div class="qz-meta" style="font-size: 12px;">
-                            @(result.Mode == StudyScope.Core.Models.QuizMode.Learn ? UiStrings.Quiz_LearnMode : UiStrings.Quiz_ExamMode) · @string.Join(", ", result.TopicNames)
+                            @(result.Mode == StudyScope.Core.Models.QuizMode.Learn ? UiStrings.Quiz_LearnMode : UiStrings.Quiz_ExamMode) · @Loc.List(result.TopicNames)
                         </div>
 
                         @if (result.TopicNames.Count > 1 && session != null)

@@ -112,7 +112,7 @@
                                     <div class="vd-item-title" title="@it.Title"><LanguageBadge Code="@it.Language" />@it.Title</div>
                                 }
                                 <div class="vd-meta">@Loc.Format(UiStrings.Video_ItemMeta, ("slides", Loc.Format(VmStrings.Video_SlideCount, ("count", it.Scenes.Count))), ("minutes", MediaTexts.Minutes(AudioScriptFormats.EstimateMinutes(it.WordCount))), ("date", it.CreatedAt.ToString("g")))@(it.HasAudioFile ? " · 🎵" : "")</div>
-                                <div class="vd-meta" title="@UiStrings.Video_SourcesTitle">📄 @(it.SourceDocuments.Count > 0 ? string.Join(", ", it.SourceDocuments) : UiStrings.Video_SourceUnknown)</div>
+                                <div class="vd-meta" title="@UiStrings.Video_SourcesTitle">📄 @(it.SourceDocuments.Count > 0 ? Loc.List(it.SourceDocuments) : UiStrings.Video_SourceUnknown)</div>
                             </div>
                             <div style="display: flex; gap: 2px; align-items: center;" @onclick:stopPropagation="true">
                                 @if (renameId == it.Id)
@@ -155,7 +155,7 @@
                                 <span> · @(video.OwnSlides ? UiStrings.Video_OwnSlides : UiStrings.Video_PresentationSlides)</span>
                                 @if (video.SourceDocuments.Count > 0)
                                 {
-                                    <span> · @Loc.Format(UiStrings.Common_SourcesMeta, ("sources", string.Join(", ", video.SourceDocuments)))</span>
+                                    <span> · @Loc.Format(UiStrings.Common_SourcesMeta, ("sources", Loc.List(video.SourceDocuments)))</span>
                                 }
                             </div>
                         </div>

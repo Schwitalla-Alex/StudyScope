@@ -226,7 +226,7 @@ public class SettingsViewModel : INotifyPropertyChanged
                 .Where(l => available.Contains(l, StringComparer.OrdinalIgnoreCase))
                 .OrderBy(l => available.ToList().FindIndex(a => string.Equals(a, l, StringComparison.OrdinalIgnoreCase)))
                 .Select(UiLanguage.NativeName);
-            return Loc.Format(VmStrings.OutputLanguage_DocumentsHint, ("languages", string.Join(", ", detectable)));
+            return Loc.Format(VmStrings.OutputLanguage_DocumentsHint, ("languages", Loc.List(detectable)));
         }
     }
 

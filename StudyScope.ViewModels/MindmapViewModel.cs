@@ -59,7 +59,7 @@ public class MindmapViewModel : INotifyPropertyChanged
     public string SourceInfoText => Mindmap == null
         ? string.Empty
         : Mindmap.SourceDocuments.Count > 0
-            ? Loc.Format(VmStrings.Mindmap_SourceInfoWithSources, ("date", Mindmap.CreatedAt.ToString("g")), ("sources", string.Join(", ", Mindmap.SourceDocuments)))
+            ? Loc.Format(VmStrings.Mindmap_SourceInfoWithSources, ("date", Mindmap.CreatedAt.ToString("g")), ("sources", Loc.List(Mindmap.SourceDocuments)))
             : Loc.Format(VmStrings.Mindmap_SourceInfo, ("date", Mindmap.CreatedAt.ToString("g")));
 
     private MindmapLayoutResult _layout = MindmapLayoutResult.Empty;

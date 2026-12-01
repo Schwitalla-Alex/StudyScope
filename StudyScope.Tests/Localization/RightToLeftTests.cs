@@ -63,6 +63,23 @@ public class RightToLeftTests
         Assert.That(TextDirection.BackArrow(true) + TextDirection.NextArrow(true), Is.EqualTo("→←"));
     }
 
+    // ---------- Aufzählungen ----------
+
+    [Test]
+    public void List_LeftToRightWithoutRtlCharacters_IsUnchanged() =>
+        Assert.That(Loc.List(new[] { "skript.txt", null, "", "zellen.pdf" }), Is.EqualTo("skript.txt, zellen.pdf"));
+
+    [Test]
+    public void List_WithArabicNames_IsolatesEveryItem()
+    {
+        Assert.That(Loc.List(new[] { "الخلية.txt", "notes.pdf" }),
+            Is.EqualTo("⁨الخلية.txt⁩, ⁨notes.pdf⁩"));
+    }
+
+    [Test, SetUICulture("ar")]
+    public void List_InRightToLeftInterface_IsolatesEveryItem() =>
+        Assert.That(Loc.List(new[] { "a.txt", "b.txt" }), Does.StartWith("⁨a.txt⁩").And.EndWith("⁨b.txt⁩"));
+
     // ---------- Mindmap ----------
 
     [Test]
