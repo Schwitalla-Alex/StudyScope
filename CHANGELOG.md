@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.11.1] – 2026-12-01
+
+Korrekturen zu 1.11.0: Das ☰-Menü reagiert wieder zuverlässig auf die Maus, die Herkunftsangaben der Offline-Stimmen erscheinen in der eigenen Sprache und Karteikarten werden unter Linux nicht mehr über den Seitenumbruch geteilt.
+
+*English summary:* A bug-fix release for 1.11.0. **Menu ☰:** moving the mouse onto “Settings” or “Help” opened the submenu, and clicking the same entry then closed it again – this happened especially often in Arabic, where the menu opens at the right edge right under the mouse pointer. The submenu now stays open. **Offline voices:** the source and licence notes of the voices under **☰ ➔ Settings ➔ 🔊 Text-to-speech** contained German additions (“Basismodell …”, “Sprecherin …”) in every language; they now appear in the interface language, while datasets, names, licences and addresses stay unchanged. **Printing flashcards on Linux:** a card could be split across a page break; two cards now always share one row that is never split (only a single card taller than a page still breaks).
+
 ### Behoben
 - **Herkunft der Offline-Stimmen in allen Sprachen:** Unter **☰ ➔ Einstellungen ➔ 🔊 Sprachausgabe** standen Zusätze wie „Basismodell …“, „Sprecherin …“ oder „Hörbuch …“ bei den Lizenzangaben der Stimmen in jeder Sprache auf Deutsch. Sie erscheinen jetzt in der Sprache der Oberfläche; Datensätze, Namen, Lizenzen und Adressen bleiben unverändert.
 - **Menü ☰ mit der Maus:** Fuhr man mit der Maus auf „Einstellungen“ oder „Hilfe“, öffnete sich das Untermenü – ein Klick auf denselben Eintrag schloss es dann wieder. Besonders häufig auf Arabisch, weil das Menü dort am rechten Rand direkt unter dem Mauszeiger aufgeht. Jetzt bleibt das Untermenü beim Klick offen.
