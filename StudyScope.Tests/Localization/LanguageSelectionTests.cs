@@ -35,7 +35,7 @@ public class LanguageSelectionTests
         new object[] { "en-US", "en-US", "en" },
         new object[] { "en-GB", "en-GB", "en" },
         new object[] { "tr-TR", "en", "en" },
-        new object[] { "ja-JP", "en", "en" },
+        new object[] { "ko-KR", "en", "en" },
         new object[] { "he-IL", "en", "en" },
     };
 
@@ -63,7 +63,7 @@ public class LanguageSelectionTests
     }
 
     [TestCase("tr-TR")]
-    [TestCase("ja-JP")]
+    [TestCase("ko-KR")]
     [TestCase("he-IL")]
     public void UnsupportedSystemLanguage_IsNeverLeftAsUiCulture(string installed)
     {
@@ -78,7 +78,7 @@ public class LanguageSelectionTests
     [TestCase("en", "de-AT", "en")]
     [TestCase("system", "en-GB", "en-GB")]
     [TestCase("tr", "de-CH", "de-CH")] // gespeicherte Sprache gibt es nicht (mehr) → Systemsprache
-    [TestCase("tr", "ja-JP", "en")]
+    [TestCase("tr", "ko-KR", "en")]
     public void App_Setting_WinsOverSystem(string setting, string installed, string expected)
     {
         Assert.That(UiLanguage.Resolve(setting, C(installed), AppLanguages).Name, Is.EqualTo(expected));

@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu_Trigger" xml:space="preserve"><value>菜单</value></data>
+  <data name="Menu_TriggerTitle" xml:space="preserve"><value>菜单（文件、设置、帮助）</value></data>
+  <data name="Tabs_Label" xml:space="preserve"><value>区域</value></data>
+  <data name="Tabs_More" xml:space="preserve"><value>» 更多</value></data>
+  <data name="Tabs_MoreLabel" xml:space="preserve"><value>更多区域</value></data>
+  <data name="Status_Documents" xml:space="preserve"><value>文档：&lt;b&gt;{total}&lt;/b&gt;（{active} 个已启用）</value></data>
+  <data name="Status_Chunks" xml:space="preserve"><value>已加载的文本片段：&lt;b&gt;{count}&lt;/b&gt;</value></data>
+  <data name="Status_AudioTitle" xml:space="preserve"><value>正在朗读音频节目（在所有选项卡中继续播放）</value></data>
+  <data name="Status_AudioPaused" xml:space="preserve"><value>已暂停</value></data>
+  <data name="Status_AudioPlaying" xml:space="preserve"><value>正在朗读</value></data>
+  <data name="Status_VideoTitle" xml:space="preserve"><value>正在播放视频（在所有选项卡中继续播放）</value></data>
+  <data name="Status_ZoomTitle" xml:space="preserve"><value>界面缩放：{percent}。单击可恢复默认大小。</value></data>
+  <data name="Status_VideoPaused" xml:space="preserve"><value>已暂停</value></data>
+  <data name="Status_VideoPlaying" xml:space="preserve"><value>正在播放</value></data>
+  <data name="Status_Ai" xml:space="preserve"><value>AI：</value></data>
+  <data name="Status_Profile" xml:space="preserve"><value>配置文件：</value></data>
+  <data name="Status_WebOn" xml:space="preserve"><value>🌐 网络已开</value></data>
+  <data name="Status_WebOnTitle" xml:space="preserve"><value>此配置文件已开启聊天中的网络搜索（{provider}）。</value></data>
+  <data name="Common_Resume" xml:space="preserve"><value>继续</value></data>
+  <data name="Common_Pause" xml:space="preserve"><value>暂停</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Common_Create" xml:space="preserve"><value>创建</value></data>
+  <data name="NewProfile_Title" xml:space="preserve"><value>创建新配置文件</value></data>
+  <data name="NewProfile_Prompt" xml:space="preserve"><value>输入新学科领域的名称：</value></data>
+  <data name="NewProfile_Placeholder" xml:space="preserve"><value>例如：民法、税法、物理…</value></data>
+  <data name="Support_Title" xml:space="preserve"><value>❤ 支持 StudyScope</value></data>
+  <data name="Support_Text1" xml:space="preserve"><value>StudyScope 是一个基于 Apache License 2.0 的免费开源项目。该软件始终免费——没有广告，没有订阅，也没有需要捐赠才能解锁的功能。</value></data>
+  <data name="Support_Text2" xml:space="preserve"><value>如果 StudyScope 对你的学习有所帮助，我非常感谢你的自愿支持。它有助于程序的持续开发以及在 Windows 和 Linux 上的维护。</value></data>
+  <data name="Support_Text3" xml:space="preserve"><value>捐赠通过 PayPal 进行。该按钮会在你的浏览器中打开捐赠页面；StudyScope 本身不会传输任何数据。</value></data>
+  <data name="Support_OpenFailed" xml:space="preserve"><value>无法打开浏览器。你可以复制以下地址：</value></data>
+  <data name="Support_Open" xml:space="preserve"><value>❤ 在浏览器中打开</value></data>
+  <data name="About_Title" xml:space="preserve"><value>关于 StudyScope</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>支持本地 LLM 的桌面学习软件。</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>开发者：</value></data>
+  <data name="About_DeveloperValue" xml:space="preserve"><value>Alexander Schwitalla（德国上弗兰肯福希海姆）</value></data>
+  <data name="About_Formats" xml:space="preserve"><value>支持的格式：</value></data>
+  <data name="About_Architecture" xml:space="preserve"><value>架构：</value></data>
+  <data name="About_Description" xml:space="preserve"><value>专为基于自己的资料进行有针对性的知识查询而开发——提供文档聊天、抽认卡、思维导图、演示文稿、测验、数据表、报告、音频摘要和已配音的讲解视频。</value></data>
+  <data name="About_License" xml:space="preserve"><value>许可证：</value></data>
+  <data name="About_LicensedUnder" xml:space="preserve"><value>依据以下许可证授权：</value></data>
+  <data name="About_Source" xml:space="preserve"><value>源代码：</value></data>
+  <data name="About_Contact" xml:space="preserve"><value>联系 / 反馈：</value></data>
+  <data name="Sidebar_ResizerLabel" xml:space="preserve"><value>侧边栏宽度</value></data>
+  <data name="Sidebar_ResizerTitle" xml:space="preserve"><value>拖动可更改宽度，双击：恢复默认宽度</value></data>
+  <data name="Sidebar_Show" xml:space="preserve"><value>显示侧边栏</value></data>
+  <data name="Sidebar_Hide" xml:space="preserve"><value>隐藏侧边栏</value></data>
+  <data name="Sidebar_ActiveDocsShow" xml:space="preserve"><value>已启用的文档 – 显示侧边栏</value></data>
+  <data name="Sidebar_ProfileLabel" xml:space="preserve"><value>配置文件 / 主题：</value></data>
+  <data name="Sidebar_NewProfile" xml:space="preserve"><value>创建新配置文件</value></data>
+  <data name="Sidebar_DeleteProfile" xml:space="preserve"><value>删除当前配置文件</value></data>
+  <data name="Sidebar_SearchPlaceholder" xml:space="preserve"><value>搜索文档…</value></data>
+  <data name="Sidebar_SelectAllTitle" xml:space="preserve"><value>选择所有文档用于查询</value></data>
+  <data name="Sidebar_WebSearch" xml:space="preserve"><value>🌐 同时搜索网络</value></data>
+  <data name="Sidebar_WebSearchTitle" xml:space="preserve"><value>回答聊天问题时同时进行网络搜索。只有你输入的问题会发送到互联网，你的文档绝不会。</value></data>
+  <data name="Sidebar_WebSearchSetupTitle" xml:space="preserve"><value>尚未设置搜索服务 – 单击可打开“设置 › 网络搜索”。</value></data>
+  <data name="WebNotice_Title" xml:space="preserve"><value>开启网络搜索？</value></data>
+  <data name="WebNotice_Question" xml:space="preserve"><value>&lt;b&gt;只有你自己输入的文本&lt;/b&gt;（你的聊天问题，或创建数据表、报告时的搜索文本）会发送给搜索服务 &lt;b&gt;{provider}&lt;/b&gt;。你的文档、文档摘录和文件名都保留在此设备上。</value></data>
+  <data name="WebNotice_Storage" xml:space="preserve"><value>搜索服务可能会存储和分析你的查询。</value></data>
+  <data name="WebNotice_Tavily" xml:space="preserve"><value>根据其隐私政策，Tavily 还会使用查询来改进其服务，并可能将查询转交给第三方搜索索引（例如 Google）。</value></data>
+  <data name="WebNotice_LocalAi" xml:space="preserve"><value>你的聊天 AI 在本地运行。使用网络搜索后，回答将不再完全离线生成。</value></data>
+  <data name="WebNotice_Mindmap" xml:space="preserve"><value>来自思维导图的问题绝不会进行网络搜索。</value></data>
+  <data name="WebNotice_Profile" xml:space="preserve"><value>此设置仅适用于配置文件 &lt;b&gt;{profile}&lt;/b&gt;，可随时关闭。</value></data>
+  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>此确认适用于配置文件 &lt;b&gt;{profile}&lt;/b&gt;。聊天中的“同时搜索网络”复选框保持不变。</value></data>
+  <data name="WebNotice_Accept" xml:space="preserve"><value>我已了解，开启</value></data>
+  <data name="Sidebar_SelectAll" xml:space="preserve"><value>✓ 全选</value></data>
+  <data name="Sidebar_DeselectAllTitle" xml:space="preserve"><value>取消选择所有文档</value></data>
+  <data name="Sidebar_DeselectAll" xml:space="preserve"><value>✕ 全部取消</value></data>
+  <data name="Sidebar_NoMatches" xml:space="preserve"><value>未找到与“{search}”匹配的结果</value></data>
+  <data name="Sidebar_NoDocuments" xml:space="preserve"><value>未加载任何文档</value></data>
+  <data name="Sidebar_OpenHint" xml:space="preserve"><value>双击打开：{path}</value></data>
+  <data name="Sidebar_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Sidebar_AddDocument" xml:space="preserve"><value>+ 添加文档</value></data>
+  <data name="Sidebar_NewProfilePlaceholder" xml:space="preserve"><value>例如：民法、税法、项目…</value></data>
+  <data name="Sidebar_CreateAndConfigure" xml:space="preserve"><value>创建并配置</value></data>
+  <data name="Chat_Header" xml:space="preserve"><value>{count, plural, other {对话记录（# 条消息）}}</value></data>
+  <data name="Chat_Clear" xml:space="preserve"><value>清除记录</value></data>
+  <data name="Chat_Export" xml:space="preserve"><value>导出聊天记录</value></data>
+  <data name="Chat_Empty" xml:space="preserve"><value>就已选文档提出问题…</value></data>
+  <data name="Chat_Role_User" xml:space="preserve"><value>你</value></data>
+  <data name="Chat_Role_Assistant" xml:space="preserve"><value>助手（AI）</value></data>
+  <data name="Chat_Role_System" xml:space="preserve"><value>系统</value></data>
+  <data name="Chat_CopyTitle" xml:space="preserve"><value>复制到剪贴板</value></data>
+  <data name="Chat_Copied" xml:space="preserve"><value>✓ 已复制</value></data>
+  <data name="Chat_Copy" xml:space="preserve"><value>📋 复制</value></data>
+  <data name="Chat_Helpful" xml:space="preserve"><value>有帮助</value></data>
+  <data name="Chat_NotHelpful" xml:space="preserve"><value>没有帮助</value></data>
+  <data name="Chat_RegenerateTitle" xml:space="preserve"><value>重新生成</value></data>
+  <data name="Chat_Regenerate" xml:space="preserve"><value>↻ 重新生成</value></data>
+  <data name="Chat_SourcesDocuments" xml:space="preserve"><value>📄 资料：</value></data>
+  <data name="Chat_SourcesWeb" xml:space="preserve"><value>🌐 网络：</value></data>
+  <data name="Chat_SourceOpenTitle" xml:space="preserve"><value>在浏览器中打开：{url}</value></data>
+  <data name="Chat_SourceOpenFailed" xml:space="preserve"><value>无法打开地址：{url}</value></data>
+  <data name="Chat_Thinking" xml:space="preserve"><value>StudyScope 正在思考…</value></data>
+  <data name="Chat_CancelTitle" xml:space="preserve"><value>取消当前请求</value></data>
+  <data name="Chat_Cancel" xml:space="preserve"><value>✕ 取消</value></data>
+  <data name="Chat_PlaceholderBusy" xml:space="preserve"><value>请稍候，正在生成回答…</value></data>
+  <data name="Chat_Placeholder" xml:space="preserve"><value>在此输入你要问 AI 聊天机器人的问题…</value></data>
+  <data name="Chat_Answering" xml:space="preserve"><value>正在回答…</value></data>
+  <data name="Chat_Send" xml:space="preserve"><value>发送</value></data>
+  <data name="Chat_CopyFailed" xml:space="preserve"><value>无法复制：{error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>注意：目前还没有可导出的对话记录。</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>关闭消息</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>⚙️ 设置</value></data>
+  <data name="Settings_Profile" xml:space="preserve"><value>配置文件：</value></data>
+  <data name="Settings_Tab_Ai" xml:space="preserve"><value>🤖 AI 模型</value></data>
+  <data name="Settings_Tab_Speech" xml:space="preserve"><value>🔊 文本转语音</value></data>
+  <data name="Settings_Tab_Export" xml:space="preserve"><value>🎞️ 导出</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>🎨 外观</value></data>
+  <data name="Settings_Provider" xml:space="preserve"><value>AI 模型 / 提供商：</value></data>
+  <data name="Settings_Provider_FakeAi" xml:space="preserve"><value>模拟 AI（测试模式）</value></data>
+  <data name="Settings_Provider_Ollama" xml:space="preserve"><value>Ollama（本地）</value></data>
+  <data name="Settings_Provider_LmStudio" xml:space="preserve"><value>LM Studio（本地）</value></data>
+  <data name="Settings_Provider_Mistral" xml:space="preserve"><value>Mistral AI（云端）</value></data>
+  <data name="Settings_Provider_Custom" xml:space="preserve"><value>自定义（兼容 OpenAI）</value></data>
+  <data name="Settings_ServerCustom" xml:space="preserve"><value>服务器地址（基础 URL，兼容 OpenAI）：</value></data>
+  <data name="Settings_Server" xml:space="preserve"><value>服务器地址 (URL)：</value></data>
+  <data name="Settings_ServerCustomPlaceholder" xml:space="preserve"><value>例如 https://api.groq.com/openai/v1</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>正在检查…</value></data>
+  <data name="Settings_FindModels" xml:space="preserve"><value>🔍 查找模型</value></data>
+  <data name="Settings_ApiKeyOptional" xml:space="preserve"><value>API 密钥（可选，例如本地服务器不需要）：</value></data>
+  <data name="Settings_ApiKey" xml:space="preserve"><value>API 密钥（{provider}）：</value></data>
+  <data name="Settings_ApiKeyPlaceholder" xml:space="preserve"><value>在此输入 API 密钥…</value></data>
+  <data name="Settings_FetchModels" xml:space="preserve"><value>🔄 在线获取模型</value></data>
+  <data name="Settings_Model" xml:space="preserve"><value>选择模型：</value></data>
+  <data name="Settings_ModelCustomPlaceholder" xml:space="preserve"><value>例如 llama-3.3-70b-versatile、deepseek-chat…</value></data>
+  <data name="Settings_LocalHint" xml:space="preserve"><value>ℹ️ 请确保 {provider} 正在运行，然后单击上方的&lt;strong&gt;“查找模型”&lt;/strong&gt;。</value></data>
+  <data name="Settings_CloudHint" xml:space="preserve"><value>⚠️ 请先输入 API 密钥，然后单击上方的&lt;strong&gt;“在线获取模型”&lt;/strong&gt;。</value></data>
+  <data name="Settings_ResetTitle" xml:space="preserve"><value>重置所有字段</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>🗑 清空表单</value></data>
+  <data name="Settings_Connecting" xml:space="preserve"><value>正在连接…</value></data>
+  <data name="Settings_SaveConnect" xml:space="preserve"><value>保存并连接</value></data>
+  <data name="Appearance_ColorScheme" xml:space="preserve"><value>颜色模式</value></data>
+  <data name="Appearance_Currently" xml:space="preserve"><value>当前：&lt;b&gt;{scheme}&lt;/b&gt;。</value></data>
+  <data name="Appearance_CurrentDark" xml:space="preserve"><value>深色</value></data>
+  <data name="Appearance_CurrentLight" xml:space="preserve"><value>浅色</value></data>
+  <data name="Appearance_Note" xml:space="preserve"><value>外观设置适用于所有配置文件。幻灯片、打印/PDF 以及所有导出（HTML、Word、PowerPoint、MP4）始终使用浅色。</value></data>
+  <data name="Speech_Intro" xml:space="preserve"><value>Gemini TTS 会根据朗读脚本生成音频文件 (WAV)，播客使用两种声音。脚本本身仍由“🤖 AI 模型”中的 AI 撰写——本地 AI 也可以。要使用哪种文本转语音，请在“🎧 音频”选项卡中选择。</value></data>
+  <data name="Speech_KeyLabel" xml:space="preserve"><value>1. 用于文本转语音的 Gemini API 密钥：</value></data>
+  <data name="Speech_KeyNotNeeded" xml:space="preserve"><value>无需 – 将使用聊天 AI 的密钥</value></data>
+  <data name="Speech_KeyPlaceholder" xml:space="preserve"><value>来自 Google AI Studio 的 API 密钥…</value></data>
+  <data name="Speech_ModelLabel" xml:space="preserve"><value>2. 模型：</value></data>
+  <data name="Speech_DefaultModelTitle" xml:space="preserve"><value>使用默认模型</value></data>
+  <data name="Speech_Default" xml:space="preserve"><value>默认</value></data>
+  <data name="Speech_DefaultHint" xml:space="preserve"><value>默认：&lt;code&gt;{model}&lt;/code&gt;。仅当 Google 重命名该模型时才需更改名称。</value></data>
+  <data name="Speech_VoicesLabel" xml:space="preserve"><value>3. 语音：</value></data>
+  <data name="Speech_VoicePrimary" xml:space="preserve"><value>讲述者 / 主持人</value></data>
+  <data name="Speech_VoiceSecondary" xml:space="preserve"><value>专家（播客）</value></data>
+  <data name="Speech_TestTitle" xml:space="preserve"><value>通过免费的模型查询检查密钥和模型——不会生成语音</value></data>
+  <data name="Speech_Testing" xml:space="preserve"><value>正在检查…</value></data>
+  <data name="Speech_Test" xml:space="preserve"><value>🔌 测试连接</value></data>
+  <data name="Export_Searching" xml:space="preserve"><value>正在查找 ffmpeg…</value></data>
+  <data name="Export_PathLabel" xml:space="preserve"><value>ffmpeg 的路径（可选）：</value></data>
+  <data name="Export_PathPlaceholderLinux" xml:space="preserve"><value>留空 = 自动查找（PATH、/usr/bin）</value></data>
+  <data name="Export_PathPlaceholderWindows" xml:space="preserve"><value>留空 = 自动查找（PATH、WinGet 文件夹）</value></data>
+  <data name="Export_PathHint" xml:space="preserve"><value>仅当无法自动找到 ffmpeg 时才需要，例如 &lt;code&gt;{example}&lt;/code&gt; 或 ffmpeg 所在的文件夹。</value></data>
+  <data name="Export_InstallTitle" xml:space="preserve"><value>安装 ffmpeg</value></data>
+  <data name="Export_InstallWindows" xml:space="preserve"><value>Windows：打开命令提示符并输入 &lt;code&gt;{command}&lt;/code&gt;，然后重启 StudyScope（或在此处使用“查找/测试 ffmpeg”）。</value></data>
+  <data name="Export_InstallLinux" xml:space="preserve"><value>Linux（Ubuntu/Debian）：&lt;code&gt;{command}&lt;/code&gt;，Fedora：&lt;code&gt;sudo dnf install ffmpeg&lt;/code&gt;。</value></data>
+  <data name="Export_TestTitle" xml:space="preserve"><value>使用输入的路径（留空 = 自动）查找 ffmpeg 并检查 MP4/MP3——不保存</value></data>
+  <data name="Export_Testing" xml:space="preserve"><value>正在查找…</value></data>
+  <data name="Export_Test" xml:space="preserve"><value>🔎 查找/测试 ffmpeg</value></data>
+  <data name="Dialog_MarkdownFiles" xml:space="preserve"><value>Markdown 文件 (*.md)</value></data>
+  <data name="Dialog_ExportAs" xml:space="preserve"><value>导出为…</value></data>
+  <data name="Dialog_AllFiles" xml:space="preserve"><value>所有文件 (*.*)</value></data>
+  <data name="Dialog_SupportedDocuments" xml:space="preserve"><value>支持的文档 (*.pdf, *.txt, *.csv)</value></data>
+  <data name="Dialog_PdfFiles" xml:space="preserve"><value>PDF 文件 (*.pdf)</value></data>
+  <data name="Dialog_TextFiles" xml:space="preserve"><value>文本文件 (*.txt)</value></data>
+  <data name="Dialog_CsvFiles" xml:space="preserve"><value>CSV 文件 (*.csv)</value></data>
+  <data name="Dialog_SelectDocument" xml:space="preserve"><value>选择文档</value></data>
+  <data name="Common_PrintPdf" xml:space="preserve"><value>🖨️ 打印 / PDF</value></data>
+  <data name="Common_ExportMd" xml:space="preserve"><value>📄 导出 (.md)</value></data>
+  <data name="Common_ExportMdTitle" xml:space="preserve"><value>导出为 Markdown</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>上一步</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>下一步</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Common_WhatYouCanDo" xml:space="preserve"><value>你可以这样做：</value></data>
+  <data name="Common_Tip" xml:space="preserve"><value>提示：</value></data>
+  <data name="Common_TechnicalDetailsAi" xml:space="preserve"><value>技术详细信息（AI 的回答）</value></data>
+  <data name="Common_PrintDialogFailed" xml:space="preserve"><value>⚠️ 无法打开打印对话框：{error}</value></data>
+  <data name="Common_Exported" xml:space="preserve"><value>✓ 已导出到：{file}</value></data>
+  <data name="Common_ExportFailed" xml:space="preserve"><value>⚠️ 无法导出：{error}</value></data>
+  <data name="Common_GenerationWait" xml:space="preserve"><value>根据模型和文档大小，这可能需要一些时间。</value></data>
+  <data name="Flashcards_Title" xml:space="preserve"><value>抽认卡：{profile}</value></data>
+  <data name="Flashcards_Summary" xml:space="preserve"><value>共 {count, plural, other {# 张卡片}} | 卡片 {progress}</value></data>
+  <data name="Flashcards_Count" xml:space="preserve"><value>数量：</value></data>
+  <data name="Flashcards_Generating" xml:space="preserve"><value>正在生成…</value></data>
+  <data name="Flashcards_Generate" xml:space="preserve"><value>✨ 生成新卡片</value></data>
+  <data name="Flashcards_PrintTitle" xml:space="preserve"><value>打印或另存为 PDF</value></data>
+  <data name="Flashcards_DeleteAll" xml:space="preserve"><value>🗑️ 全部删除</value></data>
+  <data name="Flashcards_DeleteAllTitle" xml:space="preserve"><value>删除此配置文件中的所有卡片</value></data>
+  <data name="Flashcards_Mode_Title" xml:space="preserve"><value>生成新卡片</value></data>
+  <data name="Flashcards_Mode_Question" xml:space="preserve"><value>{existing, plural, other {已有 # 张卡片}}。要如何添加这 {count} 张新卡片？</value></data>
+  <data name="Flashcards_Mode_Append" xml:space="preserve"><value>&lt;strong&gt;添加到卡组&lt;/strong&gt;（推荐）</value></data>
+  <data name="Flashcards_Mode_AppendHint" xml:space="preserve"><value>保留现有卡片及其学习进度。已有的问题将被跳过。</value></data>
+  <data name="Flashcards_Mode_Replace" xml:space="preserve"><value>替换卡组</value></data>
+  <data name="Flashcards_Mode_ReplaceHint" xml:space="preserve"><value>所有现有卡片都将被新卡片替换。</value></data>
+  <data name="Flashcards_Mode_ReplaceWarning" xml:space="preserve"><value>⚠️ 注意：{count, plural, =1 {现有的卡片将被删除} other {现有的 # 张卡片将被删除}}，包括学习进度（{known} 张已掌握，{difficult} 张需复习）。此操作无法撤消。</value></data>
+  <data name="Flashcards_Mode_AddCards" xml:space="preserve"><value>添加卡片</value></data>
+  <data name="Flashcards_GeneratingInfo" xml:space="preserve"><value>🧠 AI 正在分析文本片段并编写抽认卡…</value></data>
+  <data name="Flashcards_GeneratingWait" xml:space="preserve"><value>根据硬件和上下文大小，这可能需要几秒钟。</value></data>
+  <data name="Flashcards_Filter_All" xml:space="preserve"><value>全部（{count}）</value></data>
+  <data name="Flashcards_Filter_Difficult" xml:space="preserve"><value>🔴 需复习（{count}）</value></data>
+  <data name="Flashcards_Filter_New" xml:space="preserve"><value>⚪ 新（{count}）</value></data>
+  <data name="Flashcards_Filter_Known" xml:space="preserve"><value>🟢 已掌握（{count}）</value></data>
+  <data name="Flashcards_Empty" xml:space="preserve"><value>没有符合条件的抽认卡。</value></data>
+  <data name="Flashcards_EmptyHint" xml:space="preserve"><value>请在左侧至少选择一个文档，然后单击上方的“✨ 生成新卡片”。</value></data>
+  <data name="Flashcards_Answer" xml:space="preserve"><value>答案</value></data>
+  <data name="Flashcards_Question" xml:space="preserve"><value>问题</value></data>
+  <data name="Flashcards_Status" xml:space="preserve"><value>状态：{status}</value></data>
+  <data name="Flashcards_Status_Known" xml:space="preserve"><value>🟢 已掌握</value></data>
+  <data name="Flashcards_Status_Difficult" xml:space="preserve"><value>🔴 需复习</value></data>
+  <data name="Flashcards_Status_New" xml:space="preserve"><value>⚪ 新</value></data>
+  <data name="Flashcards_FlipHint" xml:space="preserve"><value>单击或按 [空格键] 翻转</value></data>
+  <data name="Flashcards_DidNotKnow" xml:space="preserve"><value>✕ 不记得 [1]</value></data>
+  <data name="Flashcards_Knew" xml:space="preserve"><value>✓ 记得 [2]</value></data>
+  <data name="Flashcards_Reveal" xml:space="preserve"><value>显示答案 [空格键]</value></data>
+  <data name="Flashcards_KeyboardHelp" xml:space="preserve"><value>键盘导航已启用：&lt;b&gt;空格键&lt;/b&gt;：翻转 | &lt;b&gt;← / →&lt;/b&gt;：下一张/上一张 | &lt;b&gt;1&lt;/b&gt;：不记得 | &lt;b&gt;2&lt;/b&gt;：记得</value></data>
+  <data name="Flashcards_PrintQuestion" xml:space="preserve"><value>问题：</value></data>
+  <data name="Flashcards_PrintAnswer" xml:space="preserve"><value>答案：</value></data>
+  <data name="Flashcards_NoDocuments" xml:space="preserve"><value>⚠️ 请在左侧列表中至少选择一个文档，以生成抽认卡。</value></data>
+  <data name="Flashcards_SkippedDuplicates" xml:space="preserve"><value>已跳过 {count, plural, other {# 个重复问题}}。</value></data>
+  <data name="Flashcards_Replaced" xml:space="preserve"><value>✓ 卡组已被 {count, plural, other {# 张新抽认卡}}替换。</value></data>
+  <data name="Flashcards_Added" xml:space="preserve"><value>✓ 已添加 {count, plural, other {# 张新抽认卡}}。</value></data>
+  <data name="Flashcards_OnlyDuplicates" xml:space="preserve"><value>⚠️ AI 只返回了卡组中已有的问题，未添加任何内容。请重试或选择其他文档。</value></data>
+  <data name="Flashcards_NothingUsable" xml:space="preserve"><value>⚠️ AI 未返回任何可用的抽认卡。请再次单击“生成新卡片”。</value></data>
+  <data name="Flashcards_KeptExisting" xml:space="preserve"><value>你现有的卡片保持不变。</value></data>
+  <data name="Flashcards_Error" xml:space="preserve"><value>⚠️ 无法生成抽认卡：{error}</value></data>
+  <data name="Flashcards_ExportFileName" xml:space="preserve"><value>抽认卡_{profile}_{stamp}.md</value></data>
+  <data name="Flashcards_ExportTitle" xml:space="preserve"><value>将抽认卡导出为…</value></data>
+  <data name="Flashcards_Cleared" xml:space="preserve"><value>✓ 已删除此配置文件的所有抽认卡。</value></data>
+  <data name="Mindmap_Title" xml:space="preserve"><value>思维导图：{name}</value></data>
+  <data name="Mindmap_NoneForProfile" xml:space="preserve"><value>此配置文件还没有思维导图</value></data>
+  <data name="Mindmap_CreateTitle" xml:space="preserve"><value>根据左侧所选文档生成思维导图</value></data>
+  <data name="Mindmap_ExpandAll" xml:space="preserve"><value>⊞ 全部展开</value></data>
+  <data name="Mindmap_ExpandAllTitle" xml:space="preserve"><value>展开所有分支</value></data>
+  <data name="Mindmap_CollapseAll" xml:space="preserve"><value>⊟ 全部折叠</value></data>
+  <data name="Mindmap_CollapseAllTitle" xml:space="preserve"><value>仅显示主分支</value></data>
+  <data name="Mindmap_ZoomOut" xml:space="preserve"><value>缩小</value></data>
+  <data name="Mindmap_ZoomReset" xml:space="preserve"><value>重置缩放</value></data>
+  <data name="Mindmap_ZoomIn" xml:space="preserve"><value>放大</value></data>
+  <data name="Mindmap_PrintTitle" xml:space="preserve"><value>将思维导图打印为图形或另存为 PDF（打印当前视图——如有需要，请先单击“全部展开”）</value></data>
+  <data name="Mindmap_ExportTitle" xml:space="preserve"><value>导出为 Markdown 大纲</value></data>
+  <data name="Mindmap_DeleteTitle" xml:space="preserve"><value>删除此配置文件的思维导图</value></data>
+  <data name="Mindmap_GeneratingInfo" xml:space="preserve"><value>🧠 AI 正在分析文档并整理主题…</value></data>
+  <data name="Mindmap_Empty" xml:space="preserve"><value>还没有思维导图。</value></data>
+  <data name="Mindmap_EmptyHint" xml:space="preserve"><value>请在左侧选择一个或多个文档，然后单击上方的“✨ {button}”。AI 会将内容整理成主题树。</value></data>
+  <data name="Mindmap_PrintSource" xml:space="preserve"><value>{source} · 配置文件：{profile}</value></data>
+  <data name="Mindmap_Collapse" xml:space="preserve"><value>折叠</value></data>
+  <data name="Mindmap_ExpandChildren" xml:space="preserve"><value>{count, plural, other {展开 # 个子主题}}</value></data>
+  <data name="Mindmap_NoSummary" xml:space="preserve"><value>没有简短说明。</value></data>
+  <data name="Mindmap_Subtopics" xml:space="preserve"><value>子主题：</value></data>
+  <data name="Mindmap_AskInChat" xml:space="preserve"><value>💬 在聊天中解释</value></data>
+  <data name="Mindmap_AskInChatTitle" xml:space="preserve"><value>在聊天中就此主题提问（以你的资料为依据）</value></data>
+  <data name="Mindmap_DoubleClickTip" xml:space="preserve"><value>提示：双击某个主题可将其展开或折叠。</value></data>
+  <data name="Mindmap_ExportFileName" xml:space="preserve"><value>思维导图_{profile}_{stamp}.md</value></data>
+  <data name="Mindmap_ExportDialogTitle" xml:space="preserve"><value>将思维导图导出为…</value></data>
+  <data name="Presentation_Title" xml:space="preserve"><value>演示文稿：{profile}</value></data>
+  <data name="Presentation_NoneForProfile" xml:space="preserve"><value>此配置文件还没有演示文稿</value></data>
+  <data name="Presentation_ReplaceWarning" xml:space="preserve"><value>现有的演示文稿将被替换。</value></data>
+  <data name="Presentation_Replace" xml:space="preserve"><value>替换</value></data>
+  <data name="Presentation_Slides" xml:space="preserve"><value>幻灯片：</value></data>
+  <data name="Presentation_SlidesTitle" xml:space="preserve"><value>使用“{button}”时的内容幻灯片数量</value></data>
+  <data name="Presentation_GenerateTitle" xml:space="preserve"><value>AI 会根据左侧所选文档创建包含要点和演讲者备注的幻灯片</value></data>
+  <data name="Presentation_FromMindmap" xml:space="preserve"><value>🧠 从思维导图</value></data>
+  <data name="Presentation_FromMindmapTitle" xml:space="preserve"><value>从此配置文件的思维导图派生幻灯片（无需 AI，立即完成）</value></data>
+  <data name="Presentation_PresentTitle" xml:space="preserve"><value>从第一张幻灯片开始演示（按 Esc 结束）</value></data>
+  <data name="Presentation_PrintTitle" xml:space="preserve"><value>打印幻灯片或另存为 PDF（每页一张幻灯片）</value></data>
+  <data name="Presentation_PptxTitle" xml:space="preserve"><value>另存为 PowerPoint 文件 (.pptx)——包含演讲者备注</value></data>
+  <data name="Presentation_DeleteTitle" xml:space="preserve"><value>删除此配置文件的演示文稿</value></data>
+  <data name="Presentation_GeneratingInfo" xml:space="preserve"><value>📽️ AI 正在梳理内容并撰写幻灯片…</value></data>
+  <data name="Presentation_Empty" xml:space="preserve"><value>还没有演示文稿。</value></data>
+  <data name="Presentation_EmptyHint" xml:space="preserve"><value>&lt;b&gt;✨ {ai}：&lt;/b&gt;AI 会根据左侧所选文档撰写包含要点和演讲者备注的幻灯片。&lt;br /&gt;&lt;b&gt;{mindmap}：&lt;/b&gt;此配置文件的思维导图会立即转换为幻灯片——每个主分支成为一张幻灯片。</value></data>
+  <data name="Presentation_SlideOf" xml:space="preserve"><value>幻灯片 {progress}</value></data>
+  <data name="Presentation_PresentFromHere" xml:space="preserve"><value>▶ 从此处开始演示</value></data>
+  <data name="Presentation_PresentFromHereTitle" xml:space="preserve"><value>从这张幻灯片开始演示</value></data>
+  <data name="Presentation_SpeakerNotes" xml:space="preserve"><value>演讲者备注</value></data>
+  <data name="Presentation_NoNotes" xml:space="preserve"><value>此幻灯片没有备注。</value></data>
+  <data name="Presentation_PresentHint" xml:space="preserve"><value>{progress} · → / 单击：下一张 · ←：上一张 · Esc：退出</value></data>
+  <data name="Presentation_PptxFilter" xml:space="preserve"><value>PowerPoint 演示文稿 (*.pptx)</value></data>
+  <data name="Presentation_SaveAs" xml:space="preserve"><value>将演示文稿另存为…</value></data>
+  <data name="Quiz_Title" xml:space="preserve"><value>测验：{profile}</value></data>
+  <data name="Quiz_NoTopicsYet" xml:space="preserve"><value>尚未创建任何主题</value></data>
+  <data name="Quiz_Summary" xml:space="preserve"><value>{topics, plural, other {# 个主题}} · 题库中有 {questions, plural, other {# 个问题}} · 历史记录中有 {runs, plural, other {# 轮}}</value></data>
+  <data name="Quiz_NewTopicTitle" xml:space="preserve"><value>使用文档创建自己的主题</value></data>
+  <data name="Quiz_SuggestTitle" xml:space="preserve"><value>AI 会根据左侧所选文档推荐主题</value></data>
+  <data name="Quiz_BusyHint" xml:space="preserve"><value>问题生成后会保存，并在以后的测验中重复使用。</value></data>
+  <data name="Quiz_EditTopic" xml:space="preserve"><value>✏️ 编辑主题</value></data>
+  <data name="Quiz_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Quiz_NamePlaceholder" xml:space="preserve"><value>例如：光合作用</value></data>
+  <data name="Quiz_Description" xml:space="preserve"><value>主要内容是什么？</value></data>
+  <data name="Quiz_DescriptionHint" xml:space="preserve"><value>（可选 – 帮助 AI 找到合适的文本片段）</value></data>
+  <data name="Quiz_DescriptionPlaceholder" xml:space="preserve"><value>例如：光反应、卡尔文循环和叶绿体</value></data>
+  <data name="Quiz_Documents" xml:space="preserve"><value>问题来源文档</value></data>
+  <data name="Quiz_NoDocuments" xml:space="preserve"><value>此配置文件还没有文档。请先在左侧添加文档。</value></data>
+  <data name="Quiz_NotFound" xml:space="preserve"><value>（未找到）</value></data>
+  <data name="Quiz_Suggestions" xml:space="preserve"><value>✨ AI 推荐的主题</value></data>
+  <data name="Quiz_SuggestionsHint" xml:space="preserve"><value>勾选要添加的主题。这些主题基于当前所选的文档。</value></data>
+  <data name="Quiz_AcceptSelected" xml:space="preserve"><value>添加所选项</value></data>
+  <data name="Quiz_Dismiss" xml:space="preserve"><value>舍弃</value></data>
+  <data name="Quiz_Topics" xml:space="preserve"><value>📚 主题</value></data>
+  <data name="Quiz_SelectAll" xml:space="preserve"><value>全选</value></data>
+  <data name="Quiz_SelectNone" xml:space="preserve"><value>全不选</value></data>
+  <data name="Quiz_Empty" xml:space="preserve"><value>&lt;b&gt;还没有主题。&lt;/b&gt;&lt;br /&gt;使用 &lt;b&gt;{newTopic}&lt;/b&gt; 自行创建主题（名称 + 文档）&lt;br /&gt;或使用 &lt;b&gt;{suggest}&lt;/b&gt; 让 AI 从左侧所选文档中查找主题。</value></data>
+  <data name="Quiz_SelectForQuiz" xml:space="preserve"><value>选用于测验</value></data>
+  <data name="Quiz_AiBadge" xml:space="preserve"><value>AI</value></data>
+  <data name="Quiz_TopicPool" xml:space="preserve"><value>❓ 题库中有 {count, plural, other {# 个问题}}</value></data>
+  <data name="Quiz_TopicStats" xml:space="preserve"><value>基于 {count, plural, other {# 次作答}}</value></data>
+  <data name="Quiz_Percent" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Quiz_DeleteConfirm" xml:space="preserve"><value>删除？</value></data>
+  <data name="Quiz_DontDelete" xml:space="preserve"><value>不删除</value></data>
+  <data name="Quiz_EditTopicTitle" xml:space="preserve"><value>编辑主题（名称、说明、文档）</value></data>
+  <data name="Quiz_ResetQuestionsTitle" xml:space="preserve"><value>舍弃题库 – 下次测验时 AI 将生成新问题</value></data>
+  <data name="Quiz_DeleteTopicTitle" xml:space="preserve"><value>删除主题</value></data>
+  <data name="Quiz_SelectedTopics" xml:space="preserve"><value>已选主题：&lt;b&gt;{selected}&lt;/b&gt;/{total}</value></data>
+  <data name="Quiz_QuestionCount" xml:space="preserve"><value>问题数量（{min}–{max}）</value></data>
+  <data name="Quiz_Mode" xml:space="preserve"><value>模式</value></data>
+  <data name="Quiz_LearnMode" xml:space="preserve"><value>🎓 练习模式</value></data>
+  <data name="Quiz_LearnModeHint" xml:space="preserve"><value>每道题后给出反馈和解释</value></data>
+  <data name="Quiz_ExamMode" xml:space="preserve"><value>📝 考试模式</value></data>
+  <data name="Quiz_ExamModeHint" xml:space="preserve"><value>回答所有问题，最后显示结果</value></data>
+  <data name="Quiz_QuestionTypes" xml:space="preserve"><value>题型</value></data>
+  <data name="Quiz_Type_Single" xml:space="preserve"><value>单选题 – 一个正确答案</value></data>
+  <data name="Quiz_Type_TrueFalse" xml:space="preserve"><value>判断题（正确 / 错误）</value></data>
+  <data name="Quiz_Type_Multiple" xml:space="preserve"><value>多选题 – 多个正确答案</value></data>
+  <data name="Quiz_StartWithCount" xml:space="preserve"><value>▶ 开始包含 {count, plural, other {# 个问题}}的测验</value></data>
+  <data name="Quiz_StartHint" xml:space="preserve"><value>AI 会自动生成缺少的问题（每批 10 个）。生成的问题会保存并重复使用——新问题和最近答错的问题优先出现。</value></data>
+  <data name="Quiz_History" xml:space="preserve"><value>📈 历史记录</value></data>
+  <data name="Quiz_ReallyDelete" xml:space="preserve"><value>确定删除</value></data>
+  <data name="Quiz_No" xml:space="preserve"><value>否</value></data>
+  <data name="Quiz_ClearHistory" xml:space="preserve"><value>清除历史记录</value></data>
+  <data name="Quiz_NoHistory" xml:space="preserve"><value>还没有进行过测验。</value></data>
+  <data name="Quiz_HistoryDateFormat" xml:space="preserve"><value>M/d HH:mm</value></data>
+  <data name="Quiz_ShowLess" xml:space="preserve"><value>显示较少</value></data>
+  <data name="Quiz_ShowAll" xml:space="preserve"><value>显示全部 {count} 项</value></data>
+  <data name="Quiz_QuestionOf" xml:space="preserve"><value>第 {number} 题，共 {total} 题</value></data>
+  <data name="Quiz_CorrectSoFar" xml:space="preserve"><value>{checked} 题中答对 {correct} 题</value></data>
+  <data name="Quiz_AbortConfirm" xml:space="preserve"><value>取消测验？结果将不会保存。</value></data>
+  <data name="Quiz_AbortYes" xml:space="preserve"><value>是，取消</value></data>
+  <data name="Quiz_KeepPlaying" xml:space="preserve"><value>继续答题</value></data>
+  <data name="Quiz_Abort" xml:space="preserve"><value>取消测验</value></data>
+  <data name="Quiz_DotTitle" xml:space="preserve"><value>第 {number} 题</value></data>
+  <data name="Quiz_DotTitleAnswered" xml:space="preserve"><value>第 {number} 题（已作答）</value></data>
+  <data name="Quiz_Hint_TrueFalse" xml:space="preserve"><value>此陈述是正确还是错误？</value></data>
+  <data name="Quiz_Hint_Multiple" xml:space="preserve"><value>有多个正确答案（{count} 个）– 请选出所有正确答案。</value></data>
+  <data name="Quiz_Hint_Single" xml:space="preserve"><value>只有一个正确答案。</value></data>
+  <data name="Quiz_Correct" xml:space="preserve"><value>✓ 回答正确！</value></data>
+  <data name="Quiz_Wrong" xml:space="preserve"><value>✗ 回答错误。</value></data>
+  <data name="Quiz_NotAnswered" xml:space="preserve"><value>✗ 未作答。</value></data>
+  <data name="Quiz_KeyboardLearn" xml:space="preserve"><value>键盘：按 {keys} 选择，按 Enter 检查/继续</value></data>
+  <data name="Quiz_KeyboardExam" xml:space="preserve"><value>键盘：按 {keys} 选择，按 Enter 继续</value></data>
+  <data name="Quiz_CheckAnswer" xml:space="preserve"><value>检查答案</value></data>
+  <data name="Quiz_ShowResult" xml:space="preserve"><value>显示结果</value></data>
+  <data name="Quiz_Unanswered" xml:space="preserve"><value>{count, plural, other {有 # 个问题未作答，}}将计为错误。</value></data>
+  <data name="Quiz_SubmitAnyway" xml:space="preserve"><value>仍然提交</value></data>
+  <data name="Quiz_Submit" xml:space="preserve"><value>✔ 提交</value></data>
+  <data name="Quiz_ScoreOf" xml:space="preserve"><value>{correct}/{total}</value></data>
+  <data name="Quiz_RetryWrong" xml:space="preserve"><value>🔁 重做错题（{count}）</value></data>
+  <data name="Quiz_BackToLibrary" xml:space="preserve"><value>返回概览 / 新测验</value></data>
+  <data name="Quiz_AllWithSolutions" xml:space="preserve"><value>所有问题及答案</value></data>
+  <data name="Quiz_OnlyWrong" xml:space="preserve"><value>仅显示错题</value></data>
+  <data name="Quiz_YourAnswer" xml:space="preserve"><value>← 你的答案</value></data>
+  <data name="Common_Apply" xml:space="preserve"><value>应用</value></data>
+  <data name="Common_Rename" xml:space="preserve"><value>重命名</value></data>
+  <data name="Common_DeleteConfirm" xml:space="preserve"><value>删除？</value></data>
+  <data name="Common_DontDelete" xml:space="preserve"><value>不删除</value></data>
+  <data name="Common_Template" xml:space="preserve"><value>模板</value></data>
+  <data name="Common_YourInstructions" xml:space="preserve"><value>你的说明</value></data>
+  <data name="Common_ActivateDocument" xml:space="preserve"><value>请在左侧至少选择一个文档。</value></data>
+  <data name="DataTable_Title" xml:space="preserve"><value>数据表：{profile}</value></data>
+  <data name="DataTable_New" xml:space="preserve"><value>➕ 新建表格</value></data>
+  <data name="DataTable_BusyAppending" xml:space="preserve"><value>📊 AI 正在文档中查找更多行…</value></data>
+  <data name="DataTable_BusyGenerating" xml:space="preserve"><value>📊 AI 正在阅读文档并编制表格（{template}）…</value></data>
+  <data name="DataTable_FormTitle" xml:space="preserve"><value>➕ 新建数据表</value></data>
+  <data name="DataTable_ColumnsExample" xml:space="preserve"><value>列示例：{columns}</value></data>
+  <data name="DataTable_CustomPlaceholder" xml:space="preserve"><value>例如：所有税种，包括税率、计税依据和示例</value></data>
+  <data name="DataTable_ColumnsPlaceholder" xml:space="preserve"><value>例如：税种、税率、示例</value></data>
+  <data name="DataTable_ColumnsHint" xml:space="preserve"><value>留空则由 AI 推荐合适的列。“{source}”列始终会自动添加。</value></data>
+  <data name="DataTable_TopicPlaceholder" xml:space="preserve"><value>例如：光合作用</value></data>
+  <data name="DataTable_TopicHint" xml:space="preserve"><value>将表格限定在相关的文本片段中；否则会使用全部资料。</value></data>
+  <data name="Report_WebQueryPlaceholder" xml:space="preserve"><value>例如：C4 植物的最新研究</value></data>
+  <data name="WebForm_Title" xml:space="preserve"><value>创建时同时在网络上搜索。只会发送你在下方输入的搜索文本，绝不会发送你的文档。</value></data>
+  <data name="DataTable_AppendWebSearch" xml:space="preserve"><value>🌐 添加行时同时搜索网络</value></data>
+  <data name="WebForm_QueryLabel" xml:space="preserve"><value>在网络上搜索</value></data>
+  <data name="WebForm_QueryPlaceholder" xml:space="preserve"><value>例如：光合作用 C4 植物 关键数据</value></data>
+  <data name="WebForm_QueryMeta" xml:space="preserve"><value>网络搜索：“{query}”</value></data>
+  <data name="WebForm_BadgeTitle" xml:space="preserve"><value>包含来自网络的信息</value></data>
+  <data name="WebForm_Busy" xml:space="preserve"><value>🌐 正在网络上搜索…</value></data>
+  <data name="DataTable_Saved" xml:space="preserve"><value>📊 已保存的表格</value></data>
+  <data name="DataTable_ItemMeta" xml:space="preserve"><value>{template} · {rows, plural, other {# 行}} · {date}</value></data>
+  <data name="DataTable_DeleteTable" xml:space="preserve"><value>删除表格</value></data>
+  <data name="DataTable_ShowList" xml:space="preserve"><value>显示表格列表</value></data>
+  <data name="DataTable_HideList" xml:space="preserve"><value>隐藏表格列表 – 为表格留出更多空间</value></data>
+  <data name="DataTable_TopicMeta" xml:space="preserve"><value>主题：{topic}</value></data>
+  <data name="DataTable_SizeMeta" xml:space="preserve"><value>{rows} / {max, plural, other {# 行}} · {columns, plural, other {# 列}}</value></data>
+  <data name="DataTable_SourcesMeta" xml:space="preserve"><value>来源：{sources}</value></data>
+  <data name="DataTable_AddMoreRowsTitle" xml:space="preserve"><value>AI 会在文档中查找更多行；重复项将被跳过</value></data>
+  <data name="DataTable_AddRow" xml:space="preserve"><value>➕ 行</value></data>
+  <data name="DataTable_AddRowTitle" xml:space="preserve"><value>追加一个空行</value></data>
+  <data name="DataTable_AddColumn" xml:space="preserve"><value>➕ 列</value></data>
+  <data name="DataTable_AddColumnTitle" xml:space="preserve"><value>添加列</value></data>
+  <data name="DataTable_NewColumnPlaceholder" xml:space="preserve"><value>新列的名称</value></data>
+  <data name="DataTable_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="DataTable_FilterPlaceholder" xml:space="preserve"><value>🔍 筛选（必须包含所有词语）</value></data>
+  <data name="DataTable_FilterCount" xml:space="preserve"><value>{total, plural, other {# 行}}中的 {visible} 行</value></data>
+  <data name="DataTable_ClearFilter" xml:space="preserve"><value>清除筛选</value></data>
+  <data name="DataTable_ExportFilteredTitle" xml:space="preserve"><value>否则将导出所有行（按当前排序）</value></data>
+  <data name="DataTable_ExportFilteredOnly" xml:space="preserve"><value>仅导出筛选后的行</value></data>
+  <data name="DataTable_ClearSort" xml:space="preserve"><value>取消排序</value></data>
+  <data name="DataTable_ExcelTitle" xml:space="preserve"><value>另存为 Excel 工作簿</value></data>
+  <data name="DataTable_CsvTitle" xml:space="preserve"><value>另存为 CSV 文件（适用于 Excel）</value></data>
+  <data name="DataTable_MarkdownTitle" xml:space="preserve"><value>另存为 Markdown 表格</value></data>
+  <data name="DataTable_PdfTitle" xml:space="preserve"><value>打印或另存为 PDF（当前视图）</value></data>
+  <data name="DataTable_PrintMeta" xml:space="preserve"><value>{template} · {rows, plural, other {# 行}} · StudyScope，{date}</value></data>
+  <data name="DataTable_DeleteColumnConfirm" xml:space="preserve"><value>删除“{name}”？</value></data>
+  <data name="DataTable_Sort" xml:space="preserve"><value>排序</value></data>
+  <data name="DataTable_RenameColumn" xml:space="preserve"><value>重命名列</value></data>
+  <data name="DataTable_DeleteColumn" xml:space="preserve"><value>删除列</value></data>
+  <data name="DataTable_SortBySource" xml:space="preserve"><value>按来源排序</value></data>
+  <data name="DataTable_DeleteRow" xml:space="preserve"><value>删除行</value></data>
+  <data name="DataTable_NoFilterMatch" xml:space="preserve"><value>没有符合筛选条件的行。</value></data>
+  <data name="DataTable_NoRows" xml:space="preserve"><value>表格中还没有行。</value></data>
+  <data name="DataTable_EditHint" xml:space="preserve"><value>双击单元格即可编辑 – 按 Enter 应用，按 Esc 取消。更改会立即保存。</value></data>
+  <data name="DataTable_SourceCellTitle" xml:space="preserve"><value>来源文档 – 双击可更改</value></data>
+  <data name="DataTable_EmptyTitle" xml:space="preserve"><value>尚未选择表格。</value></data>
+  <data name="DataTable_EmptyHint" xml:space="preserve"><value>请在左侧选择文档，选择一个模板，然后单击“{button}”。AI 会从你的资料中提取信息——每一行都附有来源。表格可以排序、筛选、编辑，并可另存为 Excel、CSV、Markdown 或 PDF。</value></data>
+  <data name="DataTable_PrintTip" xml:space="preserve"><value>另一种方法：将表格另存为“{button}”，然后在其中打印。</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>报告：{profile}</value></data>
+  <data name="Report_New" xml:space="preserve"><value>➕ 新建报告</value></data>
+  <data name="Report_Busy" xml:space="preserve"><value>📑 AI 正在阅读文档并撰写报告（{template}）…</value></data>
+  <data name="Report_FormTitle" xml:space="preserve"><value>➕ 新建报告</value></data>
+  <data name="Report_CustomPlaceholder" xml:space="preserve"><value>例如：以概览形式比较各税种及其优缺点</value></data>
+  <data name="Report_EmbedTitle" xml:space="preserve"><value>嵌入工作室内容</value></data>
+  <data name="Report_EmbedMindmapFull" xml:space="preserve"><value>🧠 思维导图</value></data>
+  <data name="Report_EmbedFlashcardsFull" xml:space="preserve"><value>🎴 抽认卡</value></data>
+  <data name="Report_EmbedQuizFull" xml:space="preserve"><value>❓ 自测（测验问题）</value></data>
+  <data name="Report_EmbedPresentationFull" xml:space="preserve"><value>📽️ 演示文稿</value></data>
+  <data name="Report_EmbedDataTablesFull" xml:space="preserve"><value>📊 数据表</value></data>
+  <data name="Report_EmbedAudioFull" xml:space="preserve"><value>🎧 音频脚本（文本）</value></data>
+  <data name="Report_EmbedVideoFull" xml:space="preserve"><value>🎬 视频脚本（文本）</value></data>
+  <data name="Report_MindmapPresent" xml:space="preserve"><value>已有</value></data>
+  <data name="Report_MindmapMissing" xml:space="preserve"><value>尚无</value></data>
+  <data name="Report_SlideCount" xml:space="preserve"><value>{count, plural, other {# 张幻灯片}}</value></data>
+  <data name="Report_EmbedHint" xml:space="preserve"><value>缺少的内容请在“思维导图”“抽认卡”“测验”“演示文稿”“数据表”“音频”和“视频”选项卡中创建。</value></data>
+  <data name="Report_Saved" xml:space="preserve"><value>📑 已保存的报告</value></data>
+  <data name="Report_ItemMeta" xml:space="preserve"><value>{template} · {date}</value></data>
+  <data name="Report_DeleteReport" xml:space="preserve"><value>删除报告</value></data>
+  <data name="Report_Embedded" xml:space="preserve"><value>已嵌入：</value></data>
+  <data name="Report_EmbedMindmap" xml:space="preserve"><value>思维导图</value></data>
+  <data name="Report_EmbedFlashcards" xml:space="preserve"><value>抽认卡</value></data>
+  <data name="Report_EmbedQuiz" xml:space="preserve"><value>自测</value></data>
+  <data name="Report_EmbedPresentation" xml:space="preserve"><value>演示文稿</value></data>
+  <data name="Report_EmbedDataTables" xml:space="preserve"><value>数据表</value></data>
+  <data name="Report_EmbedAudio" xml:space="preserve"><value>音频脚本</value></data>
+  <data name="Report_EmbedVideo" xml:space="preserve"><value>视频脚本</value></data>
+  <data name="Report_WordTitle" xml:space="preserve"><value>另存为 Word 文档</value></data>
+  <data name="Report_PdfTitle" xml:space="preserve"><value>打印或另存为 PDF（全部展开，含答案）</value></data>
+  <data name="Report_MarkdownTitle" xml:space="preserve"><value>另存为 Markdown 文件</value></data>
+  <data name="Report_TextTitle" xml:space="preserve"><value>另存为纯文本文件</value></data>
+  <data name="Report_HtmlTitle" xml:space="preserve"><value>另存为交互式网页——无需 StudyScope 也可在浏览器中使用</value></data>
+  <data name="Report_EmbedPlayersTitle" xml:space="preserve"><value>仅适用于“{button}”：每个视频一个播放器，包含幻灯片、要点和声音。仅当 Gemini 音频文件为最新时才有声音，否则以固定节奏无声播放。</value></data>
+  <data name="Report_EmbedPlayers" xml:space="preserve"><value>🎬 在 HTML 报告中嵌入视频（含幻灯片和声音的播放器）</value></data>
+  <data name="Report_UseMp3" xml:space="preserve"><value>声音使用 MP3（体积更小）</value></data>
+  <data name="Report_FrameTitle" xml:space="preserve"><value>报告</value></data>
+  <data name="Report_EmptyTitle" xml:space="preserve"><value>尚未选择报告。</value></data>
+  <data name="Report_EmptyHint" xml:space="preserve"><value>请在左侧选择文档，选择一个模板，然后单击“{button}”。报告将以交互方式显示——包含思维导图、抽认卡、自测、幻灯片和数据表——并可另存为 Word、PDF、Markdown、文本或 HTML。</value></data>
+  <data name="Report_EmbedUnavailable" xml:space="preserve"><value>尚不可用 – 请在相应的选项卡中创建</value></data>
+  <data name="Report_PrintTip" xml:space="preserve"><value>另一种方法：将报告另存为“{button}”，在浏览器中打开，然后在其中打印或另存为 PDF。</value></data>
+  <data name="Report_HtmlButton" xml:space="preserve"><value>🌐 HTML</value></data>
+  <data name="DataTable_ExcelButton" xml:space="preserve"><value>📗 Excel</value></data>
+  <data name="Common_TitleLabel" xml:space="preserve"><value>标题</value></data>
+  <data name="Common_TitleOptionalHint" xml:space="preserve"><value>（可选 – 否则由 AI 选择）</value></data>
+  <data name="Common_OptionalHint" xml:space="preserve"><value>（可选）</value></data>
+  <data name="Common_NoActiveDocument" xml:space="preserve"><value>未选择文档</value></data>
+  <data name="Common_ActiveDocuments" xml:space="preserve"><value>{count, plural, other {# 个已选文档}}</value></data>
+  <data name="Common_BasedOn" xml:space="preserve"><value>{items} · 依据：{documents}</value></data>
+  <data name="DataTable_NoTables" xml:space="preserve"><value>还没有表格</value></data>
+  <data name="DataTable_TableCount" xml:space="preserve"><value>{count, plural, other {# 张表格}}</value></data>
+  <data name="DataTable_ColumnsLabel" xml:space="preserve"><value>列</value></data>
+  <data name="DataTable_ColumnsLabelHint" xml:space="preserve"><value>（可选 – 用逗号分隔）</value></data>
+  <data name="DataTable_TopicLabel" xml:space="preserve"><value>主题 / 搜索词</value></data>
+  <data name="DataTable_SaveAsTitle" xml:space="preserve"><value>将数据表另存为…</value></data>
+  <data name="Report_NoReports" xml:space="preserve"><value>还没有报告</value></data>
+  <data name="Report_ReportCount" xml:space="preserve"><value>{count, plural, other {# 份报告}}</value></data>
+  <data name="Report_SaveAsTitle" xml:space="preserve"><value>将报告另存为…</value></data>
+  <data name="Common_TechnicalDetails" xml:space="preserve"><value>技术详细信息</value></data>
+  <data name="Common_Play" xml:space="preserve"><value>播放</value></data>
+  <data name="Common_Paused" xml:space="preserve"><value>已暂停</value></data>
+  <data name="Common_Tempo" xml:space="preserve"><value>速度</value></data>
+  <data name="Common_TempoTitle" xml:space="preserve"><value>语速</value></data>
+  <data name="Common_EditHintCtrlEnter" xml:space="preserve"><value>按 Ctrl+Enter 应用，按 Esc 取消。</value></data>
+  <data name="Common_DoubleClickToEdit" xml:space="preserve"><value>双击以编辑</value></data>
+  <data name="Common_SourcesMeta" xml:space="preserve"><value>来源：{sources}</value></data>
+  <data name="Common_CreatedOn" xml:space="preserve"><value>生成于 {date}</value></data>
+  <data name="Common_GenerateNow" xml:space="preserve"><value>立即生成</value></data>
+  <data name="Common_EstimatePrefix" xml:space="preserve"><value>估算：{estimate}</value></data>
+  <data name="Speech_PanelTitle" xml:space="preserve"><value>🔊 文本转语音</value></data>
+  <data name="Speech_RecheckTitle" xml:space="preserve"><value>重新检查可用性和语音（例如安装语音之后）</value></data>
+  <data name="Speech_NotAvailableTitle" xml:space="preserve"><value>不可用：{message} {hint}</value></data>
+  <data name="Speech_Current" xml:space="preserve"><value>当前：</value></data>
+  <data name="Speech_SetupGemini" xml:space="preserve"><value>⚙️ 设置 Gemini TTS（设置 › 文本转语音）</value></data>
+  <data name="Speech_Voice" xml:space="preserve"><value>语音</value></data>
+  <data name="Speech_VoiceFor" xml:space="preserve"><value>{role}的语音</value></data>
+  <data name="Speech_VoiceAuto" xml:space="preserve"><value>自动（{voice}）</value></data>
+  <data name="Speech_VoiceDefault" xml:space="preserve"><value>默认</value></data>
+  <data name="Speech_VoiceOnline" xml:space="preserve"><value>在线</value></data>
+  <data name="Speech_FileExport" xml:space="preserve"><value>💾 文件导出：{hint}</value></data>
+  <data name="Speech_SettingsTitle" xml:space="preserve"><value>更改密钥、模型和语音</value></data>
+  <data name="Speech_Settings" xml:space="preserve"><value>⚙️ 密钥、模型、语音</value></data>
+  <data name="Speech_LocalAiNote" xml:space="preserve"><value>ℹ️ {hint} Ollama 和 LM Studio 本身无法生成语音。</value></data>
+  <data name="Speech_SetupFfmpeg" xml:space="preserve"><value>⚙️ 设置 ffmpeg</value></data>
+  <data name="SystemVoice_NotReady" xml:space="preserve"><value>文本转语音尚未就绪。请重新打开该选项卡。</value></data>
+  <data name="SystemVoice_NotSupported" xml:space="preserve"><value>你的系统不提供文本转语音功能。</value></data>
+  <data name="SystemVoice_VoiceUnavailable" xml:space="preserve"><value>所选语音不可用。请选择其他语音。</value></data>
+  <data name="SystemVoice_LanguageUnavailable" xml:space="preserve"><value>未安装该语言的语音。请安装与节目语言对应的语音，或选择其他语音。</value></data>
+  <data name="SystemVoice_NoAudioDevice" xml:space="preserve"><value>无法启动文本转语音。是否已连接并启用音频设备？</value></data>
+  <data name="SystemVoice_Network" xml:space="preserve"><value>无法访问所选的在线语音。请选择离线语音或检查网络连接。</value></data>
+  <data name="SystemVoice_Blocked" xml:space="preserve"><value>文本转语音被系统阻止。请再次单击“{button}”。</value></data>
+  <data name="SystemVoice_Failed" xml:space="preserve"><value>文本转语音失败（{code}）。</value></data>
+  <data name="Audio_Title" xml:space="preserve"><value>音频摘要：{profile}</value></data>
+  <data name="Audio_NoItems" xml:space="preserve"><value>还没有节目</value></data>
+  <data name="Audio_ItemCount" xml:space="preserve"><value>{count, plural, other {# 个节目}}</value></data>
+  <data name="Audio_New" xml:space="preserve"><value>➕ 新建节目</value></data>
+  <data name="Audio_Mp3Saving" xml:space="preserve"><value>🎵 正在保存 MP3… {percent}%</value></data>
+  <data name="Audio_CancelNoHalfFile" xml:space="preserve"><value>取消后不会留下不完整的文件。</value></data>
+  <data name="Audio_Generating" xml:space="preserve"><value>🎙️ {provider} 正在生成音频文件… {progress}</value></data>
+  <data name="Audio_GeneratingHint" xml:space="preserve"><value>较长的脚本会分多个部分生成。取消后不会保存任何文件。</value></data>
+  <data name="Audio_BusyScript" xml:space="preserve"><value>🎧 AI 正在阅读文档并撰写朗读脚本（{format}，{length}）…</value></data>
+  <data name="Audio_BusyHint" xml:space="preserve"><value>根据模型和长度，这可能需要一些时间。</value></data>
+  <data name="Audio_FormTitle" xml:space="preserve"><value>➕ 新建音频节目</value></data>
+  <data name="Audio_Format" xml:space="preserve"><value>格式</value></data>
+  <data name="Audio_Length" xml:space="preserve"><value>长度</value></data>
+  <data name="Audio_TopicLabel" xml:space="preserve"><value>重点 / 主题</value></data>
+  <data name="Audio_TopicPlaceholder" xml:space="preserve"><value>例如：光合作用</value></data>
+  <data name="Audio_TopicHint" xml:space="preserve"><value>将节目限定在相关的文本片段中；否则会使用全部资料。</value></data>
+  <data name="Audio_FormHint" xml:space="preserve"><value>脚本由设置中的 AI 撰写；朗读时使用所选的文本转语音选项。</value></data>
+  <data name="Audio_Saved" xml:space="preserve"><value>🎧 已保存的节目</value></data>
+  <data name="Audio_ItemMeta" xml:space="preserve"><value>{format} · {minutes} · {date}</value></data>
+  <data name="Audio_DeleteItem" xml:space="preserve"><value>删除节目（包括音频文件）</value></data>
+  <data name="Audio_HeadMeta" xml:space="preserve"><value>{format} · {segments} · {words, plural, other {# 个字词}} · {minutes}</value></data>
+  <data name="Audio_FocusMeta" xml:space="preserve"><value>重点：{topic}</value></data>
+  <data name="Audio_ExportTextTitle" xml:space="preserve"><value>将脚本另存为文本文件</value></data>
+  <data name="Audio_ExportMarkdownTitle" xml:space="preserve"><value>将脚本另存为 Markdown</value></data>
+  <data name="Audio_PreviousSegment" xml:space="preserve"><value>上一段</value></data>
+  <data name="Audio_NextSegment" xml:space="preserve"><value>下一段</value></data>
+  <data name="Audio_ChangeSpeaker" xml:space="preserve"><value>更改讲述者</value></data>
+  <data name="Audio_PausedBadge" xml:space="preserve"><value>⏸ 已暂停</value></data>
+  <data name="Audio_Speaking" xml:space="preserve"><value>🔊 正在朗读…</value></data>
+  <data name="Audio_PlayFromHere" xml:space="preserve"><value>从此处开始朗读</value></data>
+  <data name="Audio_EditText" xml:space="preserve"><value>编辑文本</value></data>
+  <data name="Audio_InsertAfter" xml:space="preserve"><value>在后面插入段落</value></data>
+  <data name="Audio_DeleteSegment" xml:space="preserve"><value>删除段落</value></data>
+  <data name="Audio_AppendSegment" xml:space="preserve"><value>➕ 在末尾添加段落</value></data>
+  <data name="Audio_Empty" xml:space="preserve"><value>请在左侧选择一个节目，或新建一个节目。</value></data>
+  <data name="Audio_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS 会生成音频文件 (WAV)，播客使用两种声音（讲述者/主持人：&lt;b&gt;{primary}&lt;/b&gt;，专家：&lt;b&gt;{secondary}&lt;/b&gt;）。</value></data>
+  <data name="Audio_FileLabel" xml:space="preserve"><value>🎵 音频文件：</value></data>
+  <data name="Audio_FileDuration" xml:space="preserve"><value>{duration} 分钟</value></data>
+  <data name="Audio_ExportWavTitle" xml:space="preserve"><value>将音频文件 (WAV) 另存为…</value></data>
+  <data name="Audio_ExportWav" xml:space="preserve"><value>💾 导出 WAV</value></data>
+  <data name="Audio_ExportMp3Title" xml:space="preserve"><value>另存为 MP3 – {estimate}</value></data>
+  <data name="Audio_ExportMp3" xml:space="preserve"><value>🎵 导出 MP3</value></data>
+  <data name="Audio_DeleteFileConfirm" xml:space="preserve"><value>删除音频文件？</value></data>
+  <data name="Audio_DeleteFileTitle" xml:space="preserve"><value>仅删除音频文件（保留脚本）</value></data>
+  <data name="Audio_Mp3Reason" xml:space="preserve"><value>🎵 MP3：{reason}</value></data>
+  <data name="Audio_FileMissing" xml:space="preserve"><value>⚠️ 找不到音频文件（已移动或删除）。如有需要，请重新生成。</value></data>
+  <data name="Audio_FileOutdated" xml:space="preserve"><value>✏️ 生成后脚本已被更改——音频文件仍是旧版本。请重新生成，使声音与文本一致。</value></data>
+  <data name="Audio_LiveWithSystemVoice" xml:space="preserve"><value>▶ 使用系统语音朗读。要播放音频文件，请在上方选择“Gemini TTS”。</value></data>
+  <data name="Audio_ConfirmGenerate" xml:space="preserve"><value>🎙️ 使用 {provider} 生成音频文件？</value></data>
+  <data name="Audio_ReplaceHint" xml:space="preserve"><value>只有在新文件完整生成后，才会替换现有的音频文件。</value></data>
+  <data name="Audio_SentToGoogle" xml:space="preserve"><value>🔒 为此，脚本文本会发送给 Google。</value></data>
+  <data name="Audio_GenerateFileTitle" xml:space="preserve"><value>生成音频文件（会事先显示费用和大小）</value></data>
+  <data name="Audio_RegenerateFile" xml:space="preserve"><value>🎙️ 重新生成音频文件</value></data>
+  <data name="Audio_FormatWav" xml:space="preserve"><value>WAV 音频文件 (*.wav)</value></data>
+  <data name="Audio_FormatMp3" xml:space="preserve"><value>MP3 音频文件 (*.mp3)</value></data>
+  <data name="Audio_SaveWavTitle" xml:space="preserve"><value>将音频文件另存为…</value></data>
+  <data name="Audio_SaveMp3Title" xml:space="preserve"><value>另存为 MP3…</value></data>
+  <data name="Audio_SaveScriptTitle" xml:space="preserve"><value>将脚本另存为…</value></data>
+  <data name="Video_Title" xml:space="preserve"><value>视频概览：{profile}</value></data>
+  <data name="Video_Subtitle" xml:space="preserve"><value>由演示文稿生成的配音讲解视频——每张幻灯片一段旁白，像视频一样播放。</value></data>
+  <data name="Video_New" xml:space="preserve"><value>➕ 新建视频</value></data>
+  <data name="Video_ExportCancelHint" xml:space="preserve"><value>取消时会停止 ffmpeg；不会留下不完整的文件，临时图像也会被删除。</value></data>
+  <data name="Video_AudioCancelHint" xml:space="preserve"><value>取消时会保留已完成的场景；不会留下不完整的文件。</value></data>
+  <data name="Video_PleaseWait" xml:space="preserve"><value>请稍候…</value></data>
+  <data name="Video_Videos" xml:space="preserve"><value>🎬 视频（{count}）</value></data>
+  <data name="Video_ItemMeta" xml:space="preserve"><value>{slides} · {minutes} · {date}</value></data>
+  <data name="Video_SourcesTitle" xml:space="preserve"><value>该视频根据以下文档生成</value></data>
+  <data name="Video_SourceUnknown" xml:space="preserve"><value>来源未知</value></data>
+  <data name="Video_DeleteVideo" xml:space="preserve"><value>删除视频及其音频文件</value></data>
+  <data name="Video_HeadMeta" xml:space="preserve"><value>{slides} · {words, plural, other {# 个字词}} · {minutes}</value></data>
+  <data name="Video_NarrationFromNotes" xml:space="preserve"><value>旁白来自演讲者备注</value></data>
+  <data name="Video_NarrationFromAi" xml:space="preserve"><value>旁白由 AI 撰写</value></data>
+  <data name="Video_OwnSlides" xml:space="preserve"><value>独立幻灯片</value></data>
+  <data name="Video_PresentationSlides" xml:space="preserve"><value>来自演示文稿的幻灯片</value></data>
+  <data name="Video_ExportTextTitle" xml:space="preserve"><value>将旁白另存为文本文件</value></data>
+  <data name="Video_ExportMarkdownTitle" xml:space="preserve"><value>将旁白另存为 Markdown</value></data>
+  <data name="Video_HtmlTitle" xml:space="preserve"><value>另存为交互式网页——无需 StudyScope，幻灯片、要点和声音也可在浏览器中播放</value></data>
+  <data name="Video_Mp4Title" xml:space="preserve"><value>另存为 MP4 视频（1920 × 1080，H.264）——可在任何设备上播放，也可上传</value></data>
+  <data name="Video_Mp4Reason" xml:space="preserve"><value>🎞️ MP4：{reason}</value></data>
+  <data name="Video_Mp4ConfirmTitle" xml:space="preserve"><value>🎞️ 将视频另存为 MP4（1920 × 1080）</value></data>
+  <data name="Video_NoAudioHint" xml:space="preserve"><value>🔇 {reason} 如需声音，请先使用 Gemini TTS 生成音频。</value></data>
+  <data name="Video_Mp4Explanation" xml:space="preserve"><value>幻灯片的外观与此选项卡中相同；要点依次出现，幻灯片之间有淡入淡出过渡。时间和大小均为估算值。</value></data>
+  <data name="Video_SaveMp4" xml:space="preserve"><value>💾 保存 MP4…</value></data>
+  <data name="Video_Mp3TrackTitle" xml:space="preserve"><value>仅将音轨另存为 MP3（64 kbit/s 单声道）</value></data>
+  <data name="Video_Mp3Track" xml:space="preserve"><value>🎵 仅音轨 (MP3)…</value></data>
+  <data name="Video_HtmlConfirmTitle" xml:space="preserve"><value>🌐 将视频另存为交互式 HTML 文件</value></data>
+  <data name="Video_HtmlSize" xml:space="preserve"><value>大致文件大小：&lt;b&gt;{size}&lt;/b&gt;</value></data>
+  <data name="Video_HtmlUseMp3" xml:space="preserve"><value>以 MP3 嵌入声音（文件更小，通过 ffmpeg）</value></data>
+  <data name="Video_HtmlWavHint" xml:space="preserve"><value>声音以 WAV 格式嵌入（每分钟约 3.9 MB）。如果有 ffmpeg，可以使用 MP3（体积小得多）。</value></data>
+  <data name="Video_Save" xml:space="preserve"><value>💾 保存…</value></data>
+  <data name="Video_PresentationChanged" xml:space="preserve"><value>📝 &lt;b&gt;演示文稿已更改。&lt;/b&gt;视频仍显示生成时的幻灯片。“{button}”会应用新幻灯片；现有旁白保持不变，新幻灯片使用演讲者备注中的文本。</value></data>
+  <data name="Video_RefreshSlides" xml:space="preserve"><value>🔄 更新幻灯片</value></data>
+  <data name="Video_PresentationMissing" xml:space="preserve"><value>ℹ️ 此配置文件的演示文稿已被删除——视频将继续使用其自己的幻灯片副本。</value></data>
+  <data name="Video_ShowSlide" xml:space="preserve"><value>显示此幻灯片</value></data>
+  <data name="Video_SceneHeading" xml:space="preserve"><value>幻灯片 {number}：{title}</value></data>
+  <data name="Video_Running" xml:space="preserve"><value>🔊 正在播放…</value></data>
+  <data name="Video_SceneAudioTitle" xml:space="preserve"><value>此场景的音频</value></data>
+  <data name="Video_SceneAudioOutdated" xml:space="preserve"><value>✏️ 音频已过时</value></data>
+  <data name="Video_SceneNoAudio" xml:space="preserve"><value>○ 尚无音频</value></data>
+  <data name="Video_SceneAudioCurrent" xml:space="preserve"><value>🎵 音频为最新</value></data>
+  <data name="Video_PlayFromHere" xml:space="preserve"><value>从此处播放</value></data>
+  <data name="Video_EditNarration" xml:space="preserve"><value>编辑旁白</value></data>
+  <data name="Video_EditHint" xml:space="preserve"><value>按 Ctrl+Enter 应用，按 Esc 取消。留空 = 无声幻灯片（3 秒）。</value></data>
+  <data name="Video_NoNarrationScene" xml:space="preserve"><value>（无旁白 – 该幻灯片将无声显示 3 秒）</value></data>
+  <data name="Video_Empty" xml:space="preserve"><value>请在左侧选择一个视频，或新建一个视频。</value></data>
+  <data name="Video_HowTitle" xml:space="preserve"><value>视频概览的生成方式</value></data>
+  <data name="Video_HowSteps" xml:space="preserve"><value>1. 以此配置文件的演示文稿为基础——或由 AI 仅为此视频生成新幻灯片。&lt;br /&gt;2. AI 为每张幻灯片撰写一段简短的旁白（或直接使用演讲者备注）。&lt;br /&gt;3. 播放时，每张幻灯片的停留时间与其旁白时长相同；要点依次出现。&lt;br /&gt;4. 使用系统语音或 Gemini TTS 朗读（音频文件，幻灯片切换完全同步）。</value></data>
+  <data name="Video_PreviousSlide" xml:space="preserve"><value>上一张幻灯片（←）</value></data>
+  <data name="Video_PauseKey" xml:space="preserve"><value>暂停（空格键）</value></data>
+  <data name="Video_PlayKey" xml:space="preserve"><value>播放（空格键）</value></data>
+  <data name="Video_NextSlide" xml:space="preserve"><value>下一张幻灯片（→）</value></data>
+  <data name="Video_SeekTitle" xml:space="preserve"><value>单击或拖动以跳转</value></data>
+  <data name="Video_Ended" xml:space="preserve"><value>结束</value></data>
+  <data name="Video_ExitFullScreenTitle" xml:space="preserve"><value>退出全屏（Esc）</value></data>
+  <data name="Video_FullScreenTitle" xml:space="preserve"><value>全屏播放（按 Esc 退出）</value></data>
+  <data name="Video_FullScreen" xml:space="preserve"><value>⛶ 全屏</value></data>
+  <data name="Video_FormTitle" xml:space="preserve"><value>➕ 新建视频</value></data>
+  <data name="Video_Slides" xml:space="preserve"><value>幻灯片</value></data>
+  <data name="Video_ProfilePresentation" xml:space="preserve"><value>此配置文件的演示文稿</value></data>
+  <data name="Video_PresentationInfo" xml:space="preserve"><value>“{title}” · {slides} – 视频会保存幻灯片的副本。</value></data>
+  <data name="Video_NoProfilePresentation" xml:space="preserve"><value>还没有演示文稿（“演示文稿”选项卡）。</value></data>
+  <data name="Video_NewSlidesAi" xml:space="preserve"><value>由 AI 生成新幻灯片</value></data>
+  <data name="Video_NewSlidesAiDesc" xml:space="preserve"><value>根据左侧所选文档生成——仅用于此视频，配置文件的演示文稿保持不变。</value></data>
+  <data name="Video_MismatchTitle" xml:space="preserve"><value>⚠️ 与勾选的文档不同</value></data>
+  <data name="Video_MismatchUsePresentation" xml:space="preserve"><value>视频将使用现有演示文稿的幻灯片。</value></data>
+  <data name="Video_MismatchRegenerate" xml:space="preserve"><value>✨ 改为根据勾选的文档重新生成</value></data>
+  <data name="Video_MismatchNewSelected" xml:space="preserve"><value>因此已预先选择根据勾选文档的“{newSlides}”。如果仍要使用现有演示文稿，请在上方选择“{presentation}”。</value></data>
+  <data name="Video_ContentSlides" xml:space="preserve"><value>内容幻灯片：</value></data>
+  <data name="Video_ActiveDocuments" xml:space="preserve"><value>（{count, plural, other {# 个已选文档}}）</value></data>
+  <data name="Video_UseNotes" xml:space="preserve"><value>直接使用演讲者备注</value></data>
+  <data name="Video_UseNotesDesc" xml:space="preserve"><value>该演示文稿有详细的备注——无需调用 AI，即可将其用作旁白。</value></data>
+  <data name="Video_FormHint" xml:space="preserve"><value>旁白由设置中的 AI 撰写；朗读时使用所选的文本转语音选项。</value></data>
+  <data name="Video_SystemVoiceTiming" xml:space="preserve"><value>⏱️ 幻灯片在每段旁白结束时切换；总时长最初为估算值。</value></data>
+  <data name="Video_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS 会预先生成音频——每张幻灯片单独请求一次，使幻灯片切换与声音完全同步（语音 &lt;b&gt;{voice}&lt;/b&gt;）。更改后只会重新生成已更改的场景。</value></data>
+  <data name="Video_AudioLabel" xml:space="preserve"><value>🎵 音频：</value></data>
+  <data name="Video_DeleteAudioConfirm" xml:space="preserve"><value>删除音频？</value></data>
+  <data name="Video_DeleteAudioTitle" xml:space="preserve"><value>删除此视频的所有音频文件（保留旁白）</value></data>
+  <data name="Video_AudioFileMissing" xml:space="preserve"><value>⚠️ 找不到音频文件（已移动或删除）。如有需要，请重新生成音频。</value></data>
+  <data name="Video_AudioChangedScenes" xml:space="preserve"><value>✏️ 生成后旁白或幻灯片已被更改。需要重新生成 {count, plural, other {# 个场景}}——其余场景保持不变。</value></data>
+  <data name="Video_AudioChangedAssemble" xml:space="preserve"><value>✏️ 生成后旁白或幻灯片已被更改。只需重新合并音频（免费）。</value></data>
+  <data name="Video_LiveWithSystemVoice" xml:space="preserve"><value>▶ 使用系统语音朗读。要播放 Gemini 音频，请在上方选择“Gemini TTS”。</value></data>
+  <data name="Video_ConfirmGenerate" xml:space="preserve"><value>🎙️ 使用 {provider} 生成音频？</value></data>
+  <data name="Video_ConfirmGenerateAll" xml:space="preserve"><value>🎙️ 使用 {provider} 为所有场景重新生成音频？</value></data>
+  <data name="Video_OnlyAssemble" xml:space="preserve"><value>所有场景均为最新——只会重新合并音频（免费）。</value></data>
+  <data name="Video_SentToGoogle" xml:space="preserve"><value>🔒 为此，旁白会发送给 Google。每个场景要么完整生成，要么完全不生成。</value></data>
+  <data name="Video_GenerateAudioTitle" xml:space="preserve"><value>生成音频（会事先显示费用和大小）</value></data>
+  <data name="Video_RegenerateChanged" xml:space="preserve"><value>🎙️ 重新生成已更改的场景（{count}）</value></data>
+  <data name="Video_AssembleButton" xml:space="preserve"><value>🎙️ {label}</value></data>
+  <data name="Video_AudioCurrent" xml:space="preserve"><value>✓ 音频为最新。</value></data>
+  <data name="Video_RegenerateAllTitle" xml:space="preserve"><value>例如更换语音或模型之后</value></data>
+  <data name="Video_RegenerateAll" xml:space="preserve"><value>重新生成所有场景</value></data>
+  <data name="Video_SaveScriptTitle" xml:space="preserve"><value>将旁白另存为…</value></data>
+  <data name="Video_FormatMp4" xml:space="preserve"><value>MP4 视频 (*.mp4)</value></data>
+  <data name="Video_SaveMp4Title" xml:space="preserve"><value>将视频另存为 MP4…</value></data>
+  <data name="Video_SaveMp3Title" xml:space="preserve"><value>将音轨另存为 MP3…</value></data>
+  <data name="Video_FormatHtml" xml:space="preserve"><value>交互式网页 (*.html)</value></data>
+  <data name="Video_SaveHtmlTitle" xml:space="preserve"><value>将视频另存为 HTML…</value></data>
+  <data name="Appearance_Language" xml:space="preserve"><value>语言</value></data>
+  <data name="Appearance_LanguageHint" xml:space="preserve"><value>单击“{button}”后生效。聊天、文档和正在进行的播放都会保留；已显示的消息仍保持原来的语言。如果不支持系统语言，StudyScope 将以英语显示。</value></data>
+  <data name="Appearance_Zoom" xml:space="preserve"><value>缩放</value></data>
+  <data name="Appearance_ZoomIn" xml:space="preserve"><value>放大</value></data>
+  <data name="Appearance_ZoomOut" xml:space="preserve"><value>缩小</value></data>
+  <data name="Appearance_ZoomReset" xml:space="preserve"><value>默认大小</value></data>
+  <data name="Appearance_ZoomHint" xml:space="preserve"><value>放大或缩小整个界面，立即生效。也可以使用 Ctrl + 鼠标滚轮或 Ctrl + 加号 / Ctrl + 减号；Ctrl + 0 可恢复默认大小。</value></data>
+  <data name="Appearance_LanguageOverride" xml:space="preserve"><value>语言当前由环境变量 {variable} 设置为“{culture}”。你的选择会被保存，并在不再设置该变量后生效。</value></data>
+  <data name="Settings_OutputLanguage" xml:space="preserve"><value>AI 结果语言：</value></data>
+  <data name="Settings_Tab_WebSearch" xml:space="preserve"><value>🌐 网络搜索</value></data>
+  <data name="WebSearch_Intro" xml:space="preserve"><value>网络搜索会在聊天回答中补充来自互联网的结果。它在每个配置文件中默认关闭，只有在侧边栏中勾选“同时搜索网络”后才会开启。开启后，只有你自己输入的问题会发送给搜索服务——绝不会发送文档的摘录、文件名或内容。</value></data>
+  <data name="WebSearch_ProviderLabel" xml:space="preserve"><value>搜索服务：</value></data>
+  <data name="WebSearch_NoneHint" xml:space="preserve"><value>没有搜索服务时，任何配置文件都无法开启网络搜索。</value></data>
+  <data name="WebSearch_TavilyKeyLabel" xml:space="preserve"><value>Tavily API 密钥：</value></data>
+  <data name="WebSearch_TavilyKeyPlaceholder" xml:space="preserve"><value>tvly-…</value></data>
+  <data name="WebSearch_TavilyHint" xml:space="preserve"><value>Tavily 是一项云服务，每月提供免费配额；每次搜索消耗 1 个积分。在 Tavily 注册后即可获得密钥。该密钥适用于所有配置文件。</value></data>
+  <data name="WebSearch_TavilySignup" xml:space="preserve"><value>从 Tavily 获取密钥</value></data>
+  <data name="WebSearch_TavilyPrivacy" xml:space="preserve"><value>Tavily 会存储搜索查询，并根据其隐私政策，可能会使用这些查询来改进服务，并将其转交给第三方搜索索引。</value></data>
+  <data name="WebSearch_SearxngUrlLabel" xml:space="preserve"><value>SearXNG 实例的地址：</value></data>
+  <data name="WebSearch_SearxngHint" xml:space="preserve"><value>SearXNG 是一种元搜索引擎，可以由你自己运行，或使用你信任的运营者提供的实例。它不需要密钥；但必须在实例中启用 JSON 格式（&lt;code&gt;settings.yml&lt;/code&gt; 中的 &lt;code&gt;search › formats: json&lt;/code&gt;）。该实例会将问题转发给其中配置的搜索引擎。</value></data>
+  <data name="WebSearch_MaxResultsLabel" xml:space="preserve"><value>每个问题的结果数：</value></data>
+  <data name="WebSearch_MaxResultsHint" xml:space="preserve"><value>结果越多，发送给 AI 的请求就越长——尤其是本地模型，回答所需的时间会更长。</value></data>
+  <data name="WebSearch_Test" xml:space="preserve"><value>🔌 测试连接</value></data>
+  <data name="WebSearch_Testing" xml:space="preserve"><value>正在检查…</value></data>
+  <data name="WebSearch_TestTitle" xml:space="preserve"><value>使用输入的值搜索一次“StudyScope”（Tavily 消耗 1 个积分）。不会发送任何问题或文档内容。</value></data>
+  <data name="WebSearch_SaveAnyway" xml:space="preserve"><value>仍然保存</value></data>
+  <data name="WebSearch_TavilyAccount" xml:space="preserve"><value>打开 Tavily 帐户</value></data>
+  <data name="WebSearch_SaveTitle" xml:space="preserve"><value>保存前检查访问是否正常（Tavily 无需搜索）。</value></data>
+  <data name="Sidebar_WebSearchSettings" xml:space="preserve"><value>网络搜索设置</value></data>
+  <data name="Chat_OpenWebSearchSettings" xml:space="preserve"><value>⚙ 打开设置</value></data>
+  <data name="Offline_Title" xml:space="preserve"><value>💻 离线语音 (Piper)</value></data>
+  <data name="Offline_Intro" xml:space="preserve"><value>在此计算机上生成音频文件——免费，且不会有任何文本离开设备。程序和语音只需下载一次；它们不包含在安装程序中。要使用哪种文本转语音，请在“音频”或“视频”选项卡中选择。</value></data>
+  <data name="Offline_Program" xml:space="preserve"><value>程序</value></data>
+  <data name="Offline_Voices" xml:space="preserve"><value>语音</value></data>
+  <data name="Offline_Download" xml:space="preserve"><value>⬇️ 下载</value></data>
+  <data name="Offline_DownloadNow" xml:space="preserve"><value>立即下载</value></data>
+  <data name="Offline_Remove" xml:space="preserve"><value>删除</value></data>
+  <data name="Offline_RemoveConfirm" xml:space="preserve"><value>确定删除</value></data>
+  <data name="Offline_Test" xml:space="preserve"><value>▶ 试听</value></data>
+  <data name="Offline_TestTitle" xml:space="preserve"><value>在此计算机上朗读一个短句，并报告是否正常（无需联网）。</value></data>
+  <data name="Offline_InstallRuntime" xml:space="preserve"><value>从 Microsoft 下载 Visual C++ 运行时</value></data>
+  <data name="Offline_Recheck" xml:space="preserve"><value>重新检查</value></data>
+  <data name="Offline_License" xml:space="preserve"><value>许可证：{license} · {attribution}</value></data>
+  <data name="Offline_Folder" xml:space="preserve"><value>存储位置：{path}</value></data>
+  <data name="Offline_Notice" xml:space="preserve"><value>Piper（piper1-gpl，GPL-3.0）作为独立程序运行；源代码和许可证文本位于 GitHub 上 StudyScope 的“piper-engine-{version}”发布版本中。</value></data>
+  <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
+  <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS（云端）</value></data>
+  <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ 设置离线语音（设置 › 文本转语音）</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 离线语音会在此计算机上生成音频文件 (WAV)。在播客中，两个角色使用同一种语音。</value></data>
+  <data name="Video_PiperNote" xml:space="preserve"><value>💻 离线语音会在此计算机上逐个场景生成音频。</value></data>
+  <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 脚本文本保留在此计算机上。</value></data>
+  <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 旁白保留在此计算机上。每个场景要么完整生成，要么完全不生成。</value></data>
+  <data name="Speech_ManageOffline" xml:space="preserve"><value>⚙️ 管理离线语音</value></data>
+  <data name="Speech_ManageOfflineTitle" xml:space="preserve"><value>打开“设置 › 文本转语音”（下载或删除程序和语音）</value></data>
+  <data name="Offline_Update" xml:space="preserve"><value>🔄 更新</value></data>
+  <data name="Speech_UpdateOffline" xml:space="preserve"><value>⚙️ 更新离线语音（设置 › 文本转语音）</value></data>
+  <data name="Offline_UpdateNow" xml:space="preserve"><value>立即更新</value></data>
+  <data name="Common_FormatText" xml:space="preserve"><value>文本</value></data>
+  <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET、Blazor、RAG 管道</value></data>
+</root>

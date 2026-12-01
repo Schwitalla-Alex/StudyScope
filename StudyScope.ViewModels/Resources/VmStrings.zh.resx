@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Chat" xml:space="preserve"><value>聊天与提问</value></data>
+  <data name="Tab_Cards" xml:space="preserve"><value>抽认卡</value></data>
+  <data name="Tab_Mindmap" xml:space="preserve"><value>思维导图</value></data>
+  <data name="Tab_Presentation" xml:space="preserve"><value>演示文稿</value></data>
+  <data name="Tab_Quiz" xml:space="preserve"><value>测验</value></data>
+  <data name="Tab_Tables" xml:space="preserve"><value>数据表</value></data>
+  <data name="Tab_Audio" xml:space="preserve"><value>音频</value></data>
+  <data name="Tab_Video" xml:space="preserve"><value>视频</value></data>
+  <data name="Tab_Reports" xml:space="preserve"><value>报告</value></data>
+  <data name="Menu_SettingsAi" xml:space="preserve"><value>AI 模型</value></data>
+  <data name="Menu_SettingsSpeech" xml:space="preserve"><value>文本转语音</value></data>
+  <data name="Menu_SettingsExport" xml:space="preserve"><value>导出</value></data>
+  <data name="Menu_SettingsAppearance" xml:space="preserve"><value>外观</value></data>
+  <data name="Menu_About" xml:space="preserve"><value>关于 StudyScope</value></data>
+  <data name="Menu_Support" xml:space="preserve"><value>支持 StudyScope ❤</value></data>
+  <data name="Menu_OpenFile" xml:space="preserve"><value>打开文件…</value></data>
+  <data name="Menu_NewProfile" xml:space="preserve"><value>新建配置文件…</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>帮助</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>退出</value></data>
+  <data name="Layout_ShowSidebarAuto" xml:space="preserve"><value>显示侧边栏（Ctrl+B）– 窗口较窄时自动隐藏</value></data>
+  <data name="Layout_ShowSidebar" xml:space="preserve"><value>显示侧边栏（Ctrl+B）</value></data>
+  <data name="Layout_HideSidebar" xml:space="preserve"><value>隐藏侧边栏（Ctrl+B）</value></data>
+  <data name="Layout_Badge_Profile" xml:space="preserve"><value>配置文件：{profile}</value></data>
+  <data name="Layout_Badge_NoDocuments" xml:space="preserve"><value>未加载任何文档</value></data>
+  <data name="Layout_Badge_NoneActive" xml:space="preserve"><value>{total, plural, =1 {唯一的文档未启用} other {# 个文档均未启用}}</value></data>
+  <data name="Layout_Badge_Active" xml:space="preserve"><value>已启用（{active}/{total}）：</value></data>
+  <data name="Layout_Badge_More" xml:space="preserve"><value>… 以及另外 {count} 个</value></data>
+  <data name="Layout_Badge_ClickToShow" xml:space="preserve"><value>单击以显示</value></data>
+  <data name="Layout_Badge_WebOn" xml:space="preserve"><value>🌐 聊天中的网络搜索已开启</value></data>
+  <data name="Docs_LoadingModel" xml:space="preserve"><value>正在加载模型…</value></data>
+  <data name="Docs_NoAiConfigured" xml:space="preserve"><value>未配置 AI</value></data>
+  <data name="Docs_ProfileExists" xml:space="preserve"><value>已存在名为“{name}”的配置文件。请从上方列表中选择它，或使用其他名称。</value></data>
+  <data name="Appearance_System" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Appearance_System_Hint" xml:space="preserve"><value>跟随 Windows 或 Linux 的设置，设置更改时也会随之变化。</value></data>
+  <data name="Appearance_Light" xml:space="preserve"><value>浅色</value></data>
+  <data name="Appearance_Light_Hint" xml:space="preserve"><value>始终使用浅色。</value></data>
+  <data name="Appearance_Dark" xml:space="preserve"><value>深色</value></data>
+  <data name="Appearance_Dark_Hint" xml:space="preserve"><value>始终使用深色。</value></data>
+  <data name="Appearance_Saved" xml:space="preserve"><value>已保存外观设置。</value></data>
+  <data name="Export_CheckFailed" xml:space="preserve"><value>⚠️ 检查失败：{error}</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>✓ 已保存。{status}</value></data>
+  <data name="Export_SavedNotFound" xml:space="preserve"><value>已保存，但未找到 ffmpeg。</value></data>
+  <data name="Common_SaveFailed" xml:space="preserve"><value>⚠️ 无法保存：{error}</value></data>
+  <data name="Speech_VoiceFemale" xml:space="preserve"><value>{voice}（女声）</value></data>
+  <data name="Speech_VoiceMale" xml:space="preserve"><value>{voice}（男声）</value></data>
+  <data name="Speech_KeyFromChat" xml:space="preserve"><value>将使用此配置文件 AI 设置中的 Gemini 密钥，无需单独的密钥。</value></data>
+  <data name="Speech_NoKey" xml:space="preserve"><value>尚无密钥 – Gemini TTS 在“音频”选项卡中显示为灰色。可在 Google AI Studio 免费获取密钥。</value></data>
+  <data name="Speech_OwnKey" xml:space="preserve"><value>将使用此单独密钥（加密保存在配置文件中）。聊天 AI 保持不变。</value></data>
+  <data name="Speech_Saved" xml:space="preserve"><value>✓ 已为配置文件“{profile}”保存文本转语音设置。</value></data>
+  <data name="Speech_TestFailed" xml:space="preserve"><value>⚠️ 连接测试失败：{error}</value></data>
+  <data name="Provider_FakeAi" xml:space="preserve"><value>模拟 AI（测试模式）</value></data>
+  <data name="Provider_Ollama" xml:space="preserve"><value>Ollama（本地）</value></data>
+  <data name="Provider_LmStudio" xml:space="preserve"><value>LM Studio（本地）</value></data>
+  <data name="Provider_OpenAi" xml:space="preserve"><value>OpenAI (GPT-4)</value></data>
+  <data name="Provider_Gemini" xml:space="preserve"><value>Google Gemini</value></data>
+  <data name="Provider_Mistral" xml:space="preserve"><value>Mistral AI</value></data>
+  <data name="Provider_Custom" xml:space="preserve"><value>自定义</value></data>
+  <data name="Provider_Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>正在检查连接…</value></data>
+  <data name="Settings_ConnectFailed" xml:space="preserve"><value>错误：连接失败。请检查设置。</value></data>
+  <data name="Settings_ConnectedSaved" xml:space="preserve"><value>已连接并保存。</value></data>
+  <data name="Settings_ConnectFailedDetail" xml:space="preserve"><value>连接失败：{error}</value></data>
+  <data name="Settings_ModelsFound" xml:space="preserve"><value>{count, plural, other {✓ 已连接。找到 # 个模型。}}</value></data>
+  <data name="Settings_NoModels" xml:space="preserve"><value>⚠️ 未找到模型。请检查 API 密钥或服务器地址。</value></data>
+  <data name="Common_WarningDetail" xml:space="preserve"><value>⚠️ {message}</value></data>
+  <data name="Common_ErrorDetail" xml:space="preserve"><value>错误：{message}</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>未收到语言模型的响应。</value></data>
+  <data name="Chat_Cancelled" xml:space="preserve"><value>用户已取消请求。</value></data>
+  <data name="Chat_RequestFailed" xml:space="preserve"><value>请求失败：{error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>注意：目前还没有可导出的对话记录。</value></data>
+  <data name="Chat_LogFilePrefix" xml:space="preserve"><value>聊天记录</value></data>
+  <data name="Chat_LogSaved" xml:space="preserve"><value>聊天记录已保存到：
+{path}</value></data>
+  <data name="Chat_SaveFailed" xml:space="preserve"><value>无法保存：{error}</value></data>
+  <data name="Chat_Log_Title" xml:space="preserve"><value>STUDYSCOPE 聊天记录</value></data>
+  <data name="Chat_Log_Created" xml:space="preserve"><value>创建时间：{date}</value></data>
+  <data name="Chat_Log_Messages" xml:space="preserve"><value>消息数：{count}</value></data>
+  <data name="Chat_Log_User" xml:space="preserve"><value>用户</value></data>
+  <data name="Chat_Log_Assistant" xml:space="preserve"><value>助手（AI）</value></data>
+  <data name="Chat_Log_System" xml:space="preserve"><value>系统</value></data>
+  <data name="Chat_Log_Liked" xml:space="preserve"><value>👍 有帮助 / 好</value></data>
+  <data name="Chat_Log_Disliked" xml:space="preserve"><value>👎 没有帮助 / 需要改进</value></data>
+  <data name="Chat_Log_Unrated" xml:space="preserve"><value>— 未评价</value></data>
+  <data name="Chat_Log_Rating" xml:space="preserve"><value>[评价：{rating}]</value></data>
+  <data name="Chat_Log_Sources" xml:space="preserve"><value>来源：</value></data>
+  <data name="Chat_Web_SkippedMindmap" xml:space="preserve"><value>未进行网络搜索，因为该问题来自思维导图。如需在网络上搜索，请自行输入问题。</value></data>
+  <data name="Chat_Web_NoResults" xml:space="preserve"><value>无网络结果 – 回答仅基于你的资料。</value></data>
+  <data name="Chat_Web_Unavailable" xml:space="preserve"><value>网络搜索不可用：{error} 回答仅基于你的资料。</value></data>
+  <data name="Speech_PrivacyHint" xml:space="preserve"><value>隐私：使用 Gemini TTS 时，脚本文本会发送给 Google。在免费层级中，Google 可能会使用输入内容来改进其服务。</value></data>
+  <data name="Common_Regenerate" xml:space="preserve"><value>重新生成</value></data>
+  <data name="GenStatus_TipFewerDocuments" xml:space="preserve"><value>一次选择较少的文档，让回答更短。</value></data>
+  <data name="GenStatus_TipOtherModel" xml:space="preserve"><value>请在设置中选择更大的模型或其他模型。小型本地模型经常会截断较长的回答。</value></data>
+  <data name="GenStatus_TipCheckSettings" xml:space="preserve"><value>请在设置中检查连接、模型以及（如有需要）API 密钥（“保存并连接”）。</value></data>
+  <data name="GenStatus_TipRetry" xml:space="preserve"><value>再次单击“{button}”– AI 每次的回答都会略有不同。</value></data>
+  <data name="GenStatus_NoContent" xml:space="preserve"><value>⚠️ 无法从所选文档中读取任何文本。</value></data>
+  <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>请检查文件是否仍然存在且包含文本（未经文字识别的扫描版 PDF 只包含图像）。</value></data>
+  <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ AI 未返回回答。</value></data>
+  <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>对于本地模型：Ollama 或 LM Studio 是否正在运行，模型是否已加载？</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ AI 服务报告了错误，因此无法生成{subject, select, mindmap {思维导图} presentation {演示文稿} topicList {主题列表} quiz {测验} audioScript {音频脚本} dataTable {数据表} newRows {新行} report {报告} videoScript {视频脚本} other {任何结果}}。</value></data>
+  <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>服务返回的消息：“{message}”</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ AI 返回的是普通文本，而不是{subject, select, mindmap {思维导图} presentation {演示文稿} topicList {主题列表} quiz {测验} audioScript {音频脚本} dataTable {数据表} newRows {新行} report {报告} videoScript {视频脚本} other {预期的结果}}。</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ AI 未在文档中找到可用于{subject, select, mindmap {思维导图} presentation {演示文稿} topicList {主题列表} quiz {测验} audioScript {音频脚本} dataTable {数据表} newRows {新行} report {报告} videoScript {视频脚本} other {生成结果}}的主题。</value></data>
+  <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>请使用包含更多连续正文的文档。</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ AI 的回答不完整或有误，因此无法生成{subject, select, mindmap {思维导图} presentation {演示文稿} topicList {主题列表} quiz {测验} audioScript {音频脚本} dataTable {数据表} newRows {新行} report {报告} videoScript {视频脚本} other {任何结果}}。</value></data>
+  <data name="Mindmap_Create" xml:space="preserve"><value>生成思维导图</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ 已生成包含 {count, plural, other {# 个主题}}的思维导图。单击某个主题可查看详细信息。</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ 已生成包含 {count, plural, other {# 个主题}}的思维导图。但 AI 的回答不完整或有误，因此可能缺少一些主题。</value></data>
+  <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>如需完整的思维导图，请单击“{button}”– AI 每次的回答都会略有不同。</value></data>
+  <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>仅适用于资料非常多的情况：减少选中的文档，让回答更短。</value></data>
+  <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ 请在左侧至少选择一个文档，以生成思维导图。</value></data>
+  <data name="Mindmap_Cancelled" xml:space="preserve"><value>已取消生成思维导图。</value></data>
+  <data name="Mindmap_Error" xml:space="preserve"><value>⚠️ 无法生成思维导图：{error}</value></data>
+  <data name="Mindmap_Deleted" xml:space="preserve"><value>✓ 已删除此配置文件的思维导图。</value></data>
+  <data name="Mindmap_SourceInfo" xml:space="preserve"><value>创建于 {date}</value></data>
+  <data name="Mindmap_SourceInfoWithSources" xml:space="preserve"><value>创建于 {date}，来源：{sources}</value></data>
+  <data name="Mindmap_Zoom" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Mindmap_QuestionOverview" xml:space="preserve"><value>请根据我的资料，概述一下“{topic}”。</value></data>
+  <data name="Mindmap_QuestionInContext" xml:space="preserve"><value>请根据我的资料，结合“{parent}”解释“{topic}”。</value></data>
+  <data name="Presentation_GenerateAi" xml:space="preserve"><value>使用 AI 生成</value></data>
+  <data name="Presentation_Present" xml:space="preserve"><value>▶ 演示</value></data>
+  <data name="Presentation_DefaultFileName" xml:space="preserve"><value>演示文稿</value></data>
+  <data name="Presentation_SourceInfo" xml:space="preserve"><value>{count, plural, other {# 张幻灯片}}，{origin, select, mindmap {由思维导图} other {由 AI}}创建于 {date}</value></data>
+  <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, other {# 张幻灯片}}，{origin, select, mindmap {由思维导图} other {由 AI}}创建于 {date} – 来源：{sources}</value></data>
+  <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ 请在左侧至少选择一个文档，以生成演示文稿。</value></data>
+  <data name="Presentation_Cancelled" xml:space="preserve"><value>已取消生成演示文稿。</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ 已生成包含 {count, plural, other {# 张幻灯片}}的演示文稿。单击“{button}”开始演示模式。</value></data>
+  <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ 已生成包含 {count, plural, other {# 张幻灯片}}的演示文稿。但 AI 的回答不完整或有误，因此可能缺少一些幻灯片。</value></data>
+  <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>如需完整的演示文稿，请重新生成，或选择较少的幻灯片或文档。</value></data>
+  <data name="Presentation_Error" xml:space="preserve"><value>⚠️ 无法生成演示文稿：{error}</value></data>
+  <data name="Presentation_NoMindmap" xml:space="preserve"><value>⚠️ 此配置文件还没有思维导图。</value></data>
+  <data name="Presentation_NoMindmap_TipCreate" xml:space="preserve"><value>请先在“🧠 {tab}”选项卡中生成思维导图。</value></data>
+  <data name="Presentation_NoMindmap_TipAi" xml:space="preserve"><value>或者单击“✨ {button}”，直接根据文档生成演示文稿。</value></data>
+  <data name="Presentation_FromMindmapDone" xml:space="preserve"><value>✓ 已根据思维导图创建包含 {count, plural, other {# 张幻灯片}}的演示文稿。</value></data>
+  <data name="Presentation_Deleted" xml:space="preserve"><value>✓ 已删除此配置文件的演示文稿。</value></data>
+  <data name="Presentation_PptxExported" xml:space="preserve"><value>✓ 已导出为 PowerPoint：{file}</value></data>
+  <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ 无法导出为 PowerPoint：{error}</value></data>
+  <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>该文件是否仍在 PowerPoint 中打开？请将其关闭后重新导出。</value></data>
+  <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ 新建主题</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ 推荐主题</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>▶ 开始测验</value></data>
+  <data name="Quiz_FormNameMissing" xml:space="preserve"><value>请输入主题名称。</value></data>
+  <data name="Quiz_FormNameExists" xml:space="preserve"><value>已存在名为“{name}”的主题。</value></data>
+  <data name="Quiz_FormNoDocuments" xml:space="preserve"><value>请至少选择一个用于出题的文档。</value></data>
+  <data name="Quiz_TopicSaved" xml:space="preserve"><value>✓ 已保存主题“{name}”。</value></data>
+  <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ 已创建主题“{name}”。问题将在第一次测验时生成。</value></data>
+  <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ 已删除主题“{name}”。</value></data>
+  <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ 已舍弃“{name}”的问题。下次测验时将生成新问题。</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ 请在左侧至少选择一个文档，以便 AI 推荐主题。</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 AI 正在阅读文档并查找主题…</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>已取消主题查找。</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>AI 找到的主题都已存在。</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ 无法查找主题：{error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ 已添加 {count, plural, other {# 个主题}}，并已为下次测验选中。</value></data>
+  <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ 请至少为测验选择一个主题。</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>使用“{newTopic}”创建主题，或使用“{suggest}”让 AI 创建主题。</value></data>
+  <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ 请至少选择一种题型。</value></data>
+  <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ AI 正在生成关于“{topic}”的问题…（{done}/{total} 个新问题）</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ 所选主题和题型没有任何问题。</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>请选择更多题型或主题。</value></data>
+  <data name="Quiz_Partial" xml:space="preserve"><value>只生成了 {count}/{requested} 个问题，测验将使用这些问题开始。</value></data>
+  <data name="Quiz_Partial_Tip" xml:space="preserve"><value>如需更多问题：为主题添加更多文档，或选择更大的模型。</value></data>
+  <data name="Quiz_RunningNote" xml:space="preserve"><value>测验正在进行。注意：</value></data>
+  <data name="Quiz_RepairedNote" xml:space="preserve"><value>AI 的某个回答不完整或有误；只保留了完整的问题。</value></data>
+  <data name="Quiz_GenerateCancelled" xml:space="preserve"><value>已取消生成问题。已生成的问题会保留在题库中。</value></data>
+  <data name="Quiz_StartError" xml:space="preserve"><value>⚠️ 无法开始测验：{error}</value></data>
+  <data name="Quiz_MissingDocuments" xml:space="preserve"><value>未找到（已移动或删除？）：{files}。请通过 ✏️ 调整该主题的文档。</value></data>
+  <data name="Quiz_NoWrongQuestions" xml:space="preserve"><value>没有答错的问题可以重做。</value></data>
+  <data name="Quiz_HistoryCleared" xml:space="preserve"><value>✓ 已删除历史记录。</value></data>
+  <data name="Quiz_Verdict_Excellent" xml:space="preserve"><value>太棒了！🎉</value></data>
+  <data name="Quiz_Verdict_VeryGood" xml:space="preserve"><value>做得很好！👍</value></data>
+  <data name="Quiz_Verdict_Good" xml:space="preserve"><value>不错 – 再复习一下就能牢牢记住。💪</value></data>
+  <data name="Quiz_Verdict_KeepGoing" xml:space="preserve"><value>还有提升空间 – 请重做答错的问题。📚</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>术语与定义</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>比较</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>时间线</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>人物与贡献</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>公式与关键数据</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>自定义说明</value></data>
+  <data name="DtTemplate_Terms_Desc" xml:space="preserve"><value>专业术语，附简短定义和示例。</value></data>
+  <data name="DtTemplate_Comparison_Desc" xml:space="preserve"><value>按特征对比理论、方法或模型。</value></data>
+  <data name="DtTemplate_Timeline_Desc" xml:space="preserve"><value>按时间顺序列出事件及其日期和意义。</value></data>
+  <data name="DtTemplate_People_Desc" xml:space="preserve"><value>人物及其贡献、作品和所处时代。</value></data>
+  <data name="DtTemplate_Formulas_Desc" xml:space="preserve"><value>公式、关键数据和物理量，附含义和单位。</value></data>
+  <data name="DtTemplate_Custom_Desc" xml:space="preserve"><value>由你描述表格应包含的内容，也可以指定列。</value></data>
+  <data name="DtTemplate_Terms_Columns" xml:space="preserve"><value>术语、定义、示例</value></data>
+  <data name="DtTemplate_Comparison_Columns" xml:space="preserve"><value>对象、核心思想、特征、优点、缺点</value></data>
+  <data name="DtTemplate_Timeline_Columns" xml:space="preserve"><value>日期、事件、意义</value></data>
+  <data name="DtTemplate_People_Columns" xml:space="preserve"><value>人物、生卒年、贡献、作品 / 知名事迹</value></data>
+  <data name="DtTemplate_Formulas_Columns" xml:space="preserve"><value>名称、公式 / 数值、含义、单位</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>学习指南</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>摘要 / 简报</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>术语表</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>常见问题</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>自定义说明</value></data>
+  <data name="ReportTemplate_StudyGuide_Desc" xml:space="preserve"><value>用术语、核心要点和复习题总结重要概念——非常适合学习。</value></data>
+  <data name="ReportTemplate_Briefing_Desc" xml:space="preserve"><value>简明扼要地列出核心观点，便于快速了解，并附结论。</value></data>
+  <data name="ReportTemplate_Glossary_Desc" xml:space="preserve"><value>重要专业术语及通俗易懂的解释，按主题分组。</value></data>
+  <data name="ReportTemplate_Faq_Desc" xml:space="preserve"><value>关于学习内容的常见问题及详细解答。</value></data>
+  <data name="ReportTemplate_Custom_Desc" xml:space="preserve"><value>由你描述报告应包含的内容。</value></data>
+  <data name="DataTable_Generate" xml:space="preserve"><value>✨ 生成表格</value></data>
+  <data name="DataTable_AddMoreRows" xml:space="preserve"><value>✨ 添加更多行</value></data>
+  <data name="DataTable_RowLimitHint" xml:space="preserve"><value>表格已达到最大行数 {max}。请删除一些行，或创建新表格（例如限定某个主题）。</value></data>
+  <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ 请在左侧至少选择一个文档，表格将根据它生成。</value></data>
+  <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ 对于“{custom}”，请描述表格应包含的内容，或输入所需的列。</value></data>
+  <data name="DataTable_Cancelled" xml:space="preserve"><value>已取消生成表格。</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>请输入要在网络上搜索的内容，或取消勾选“同时搜索网络”。</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>搜索服务已更改。请重新勾选“同时搜索网络”并确认提示。</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>网络搜索不可用：{error} 仅使用了你的资料。</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>网络搜索未找到结果。仅使用了你的资料。</value></data>
+  <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, =0 {没有任何行基于网络。} other {有 # 行基于网络。}}</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>只有此搜索文本会发送给 {provider}，不会发送摘录、文件名或标题。</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>只有此搜索文本会发送给 Tavily，不会发送摘录、文件名或标题。每份报告消耗 1 个积分。</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, =0 {AI 未使用任何来自网络的信息。} other {引用了 # 条网络来源。}}</value></data>
+  <data name="DataTable_WebHintTavily" xml:space="preserve"><value>只有此搜索文本会发送给 Tavily，不会发送摘录、文件名或标题。每次生成或添加消耗 1 个积分。</value></data>
+  <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ 已生成包含 {count, plural, other {# 行}}的表格。但 AI 的回答不完整，因此可能缺少一些行。</value></data>
+  <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>使用“{button}”可补全表格。</value></data>
+  <data name="DataTable_TipTopicShorter" xml:space="preserve"><value>资料非常多时：请输入主题，让回答更短。</value></data>
+  <data name="DataTable_Created" xml:space="preserve"><value>✓ 已生成表格“{title}”，包含 {rows, plural, other {# 行}}、{columns, plural, other {# 列}}。</value></data>
+  <data name="DataTable_GenerateFailed" xml:space="preserve"><value>⚠️ 无法生成表格：{error}</value></data>
+  <data name="DataTable_SourcesMissing" xml:space="preserve"><value>⚠️ 表格的来源文档已不存在。请在左侧选择文档。</value></data>
+  <data name="DataTable_AppendCancelled" xml:space="preserve"><value>已取消添加行。</value></data>
+  <data name="DataTable_OnlyDuplicates" xml:space="preserve"><value>AI 只返回了表格中已有的行（{count} 行）。表格保持不变。</value></data>
+  <data name="DataTable_NoNewRows" xml:space="preserve"><value>AI 未找到新行。表格保持不变。</value></data>
+  <data name="DataTable_TipRetryOtherExcerpt" xml:space="preserve"><value>重试 – 每次运行都会读取文档的不同部分。</value></data>
+  <data name="DataTable_TipMoreDocuments" xml:space="preserve"><value>选择更多文档，或以其他主题创建新表格。</value></data>
+  <data name="DataTable_RowsAdded" xml:space="preserve"><value>✓ 已添加 {count, plural, other {# 个新行}}。</value></data>
+  <data name="DataTable_RowsAddedWithDuplicates" xml:space="preserve"><value>✓ 已添加 {count, plural, other {# 个新行}}（跳过 {duplicates, plural, other {# 个重复项}}）。</value></data>
+  <data name="DataTable_AppendFailed" xml:space="preserve"><value>⚠️ 无法向表格添加行：{error}</value></data>
+  <data name="DataTable_Deleted" xml:space="preserve"><value>✓ 已删除表格“{title}”。</value></data>
+  <data name="DataTable_ColumnNameEmpty" xml:space="preserve"><value>请输入列名。</value></data>
+  <data name="DataTable_ColumnNameTooLong" xml:space="preserve"><value>列名过长（最多 {max} 个字符）。</value></data>
+  <data name="DataTable_ColumnNameReserved" xml:space="preserve"><value>“{name}”是为来源列保留的名称。</value></data>
+  <data name="DataTable_ColumnNameExists" xml:space="preserve"><value>已存在名为“{name}”的列。</value></data>
+  <data name="DataTable_MaxColumns" xml:space="preserve"><value>⚠️ 一张表格最多可有 {max} 列。</value></data>
+  <data name="DataTable_LastColumn" xml:space="preserve"><value>⚠️ 无法删除最后一列。</value></data>
+  <data name="DataTable_FormatCsv" xml:space="preserve"><value>适用于 Excel 的 CSV (*.csv)</value></data>
+  <data name="DataTable_FormatExcel" xml:space="preserve"><value>Excel 工作簿 (*.xlsx)</value></data>
+  <data name="DataTable_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="DataTable_Exported" xml:space="preserve"><value>✓ 已导出为 {format}：{file} – {rows, plural, other {# 行}}</value></data>
+  <data name="DataTable_ExportedFiltered" xml:space="preserve"><value>✓ 已导出为 {format}：{file} – {total, plural, other {# 行}}中的 {rows} 行（已筛选）</value></data>
+  <data name="DataTable_ExportFailed" xml:space="preserve"><value>⚠️ 无法导出：{error}</value></data>
+  <data name="DataTable_TipFileOpenExcel" xml:space="preserve"><value>该文件是否仍在其他程序（例如 Excel）中打开？请将其关闭后重新导出。</value></data>
+  <data name="Report_Generate" xml:space="preserve"><value>✨ 生成报告</value></data>
+  <data name="Report_SelectDocument" xml:space="preserve"><value>⚠️ 请在左侧至少选择一个文档，报告将根据它生成。</value></data>
+  <data name="Report_CustomMissing" xml:space="preserve"><value>⚠️ 对于“{custom}”，请描述报告应包含的内容。</value></data>
+  <data name="Report_Cancelled" xml:space="preserve"><value>已取消生成报告。</value></data>
+  <data name="Report_CreatedRepaired" xml:space="preserve"><value>✓ 已生成报告。但 AI 的回答不完整或有误，因此可能缺少一些部分。</value></data>
+  <data name="Report_TipRegenerate" xml:space="preserve"><value>重新生成 – AI 每次的回答都会略有不同。</value></data>
+  <data name="Report_TipFewerDocuments" xml:space="preserve"><value>仅适用于资料非常多的情况：减少选中的文档，让回答更短。</value></data>
+  <data name="Report_Created" xml:space="preserve"><value>✓ 已生成报告“{title}”，包含 {sections, plural, other {# 个部分}}。</value></data>
+  <data name="Report_GenerateFailed" xml:space="preserve"><value>⚠️ 无法生成报告：{error}</value></data>
+  <data name="Report_Deleted" xml:space="preserve"><value>✓ 已删除报告“{title}”。</value></data>
+  <data name="Report_VideoCount" xml:space="preserve"><value>{count, plural, other {# 个视频}}</value></data>
+  <data name="Report_AudioNone" xml:space="preserve"><value>无声（固定节奏）</value></data>
+  <data name="Report_AudioAll" xml:space="preserve"><value>有声（{format}）</value></data>
+  <data name="Report_AudioMixed" xml:space="preserve"><value>{withAudio} 个有声（{format}），{silent} 个无声（固定节奏）</value></data>
+  <data name="Report_PlayersEstimate" xml:space="preserve"><value>HTML 文件 {size} · {videos} {audio}</value></data>
+  <data name="Report_FormatWord" xml:space="preserve"><value>Word 文档 (*.docx)</value></data>
+  <data name="Report_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Report_FormatText" xml:space="preserve"><value>文本文件 (*.txt)</value></data>
+  <data name="Report_FormatHtml" xml:space="preserve"><value>交互式网页 (*.html)</value></data>
+  <data name="Report_Exported" xml:space="preserve"><value>✓ 已导出为 {format}：{file}</value></data>
+  <data name="Report_ExportFailed" xml:space="preserve"><value>⚠️ 无法导出：{error}</value></data>
+  <data name="Report_TipFileOpen" xml:space="preserve"><value>该文件是否仍在其他程序中打开？请将其关闭后重新导出。</value></data>
+  <data name="Media_GeminiEstimate" xml:space="preserve"><value>{minutes} 音频 · 约 {size} MB (WAV) · 付费使用时估计 {usd} 美元。Google AI Studio 的免费层级不产生费用（有每日限制）。</value></data>
+  <data name="Media_SettingSaveFailed" xml:space="preserve"><value>⚠️ 无法保存文本转语音设置：{error}</value></data>
+  <data name="Media_Busy" xml:space="preserve"><value>请等待当前的生成完成。</value></data>
+  <data name="Media_BusyOperation" xml:space="preserve"><value>请等待当前操作完成。</value></data>
+  <data name="Media_SpeechUnavailable" xml:space="preserve"><value>所选的文本转语音选项不可用。</value></data>
+  <data name="Media_PlayerUnavailable" xml:space="preserve"><value>音频播放器在此环境中不可用。</value></data>
+  <data name="Media_PlayerLoading" xml:space="preserve"><value>音频播放器仍在加载…</value></data>
+  <data name="Media_FilePlaybackFailed" xml:space="preserve"><value>⚠️ 无法播放音频文件：{error}</value></data>
+  <data name="Media_FfmpegSearching" xml:space="preserve"><value>正在查找 ffmpeg…</value></data>
+  <data name="Media_Mp3Unavailable" xml:space="preserve"><value>MP3 导出在此环境中不可用。</value></data>
+  <data name="Media_FfmpegCheckFailed" xml:space="preserve"><value>无法检查 ffmpeg：{error}</value></data>
+  <data name="Media_NoHalfFile" xml:space="preserve"><value>未保存不完整的文件。</value></data>
+  <data name="Media_FileOpenTip" xml:space="preserve"><value>该文件是否仍在其他程序中打开？请将其关闭后重新导出。</value></data>
+  <data name="Media_ExportFailed" xml:space="preserve"><value>⚠️ 无法导出：{error}</value></data>
+  <data name="Media_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Media_FormatText" xml:space="preserve"><value>文本文件 (*.txt)</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>摘要</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>播客对话</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>简短简报</value></data>
+  <data name="AudioFormat_Summary_Desc" xml:space="preserve"><value>由一位讲述者清晰、连贯地总结资料内容。</value></data>
+  <data name="AudioFormat_Podcast_Desc" xml:space="preserve"><value>两种声音：主持人提问，专家讲解——轻松的对话形式。</value></data>
+  <data name="AudioFormat_Briefing_Desc" xml:space="preserve"><value>精简要点：核心观点和要点总结，非常适合复习。</value></data>
+  <data name="AudioLength_Short" xml:space="preserve"><value>短（约 3 分钟）</value></data>
+  <data name="AudioLength_Medium" xml:space="preserve"><value>中（约 8 分钟）</value></data>
+  <data name="AudioLength_Long" xml:space="preserve"><value>长（约 15 分钟）</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>讲述者</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>主持人</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>专家</value></data>
+  <data name="SpeechProvider_System" xml:space="preserve"><value>系统语音（免费，离线）</value></data>
+  <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS（云端，音频文件）</value></data>
+  <data name="Speech_LocalAiHint" xml:space="preserve"><value>脚本由你的本地 AI 撰写。如需朗读，请使用系统语音（离线）或 Gemini TTS（音频文件，支持双人播客）。</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>系统语音无法导出文件，只能直接朗读。如需音频文件 (WAV)，请选择 Gemini TTS。</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>系统语音无法导出文件，只能直接朗读。如需音频文件 (WAV)，请选择离线语音或 Gemini TTS。</value></data>
+  <data name="Speech_NotIncluded" xml:space="preserve"><value>此版本不包含该文本转语音选项。</value></data>
+  <data name="Speech_CheckFailed" xml:space="preserve"><value>检查失败：{error}</value></data>
+  <data name="Speech_Checking" xml:space="preserve"><value>仍在检查文本转语音…</value></data>
+  <data name="Audio_GenerateScript" xml:space="preserve"><value>✨ 生成脚本</value></data>
+  <data name="Audio_GenerateFile" xml:space="preserve"><value>🎙️ 生成音频文件</value></data>
+  <data name="Audio_NoScript" xml:space="preserve"><value>请先生成或选择一个脚本。</value></data>
+  <data name="Audio_NoLivePlayback" xml:space="preserve"><value>{provider} 不能直接朗读 – 请先生成音频文件（“{button}”），或选择系统语音。</value></data>
+  <data name="Audio_SegmentCount" xml:space="preserve"><value>{count, plural, other {# 个段落}}</value></data>
+  <data name="Audio_SegmentPosition" xml:space="preserve"><value>第 {number} 段，共 {total} 段</value></data>
+  <data name="Audio_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {segments} · 音频文件</value></data>
+  <data name="Audio_ProgressLive" xml:space="preserve"><value>{segments} · {minutes}</value></data>
+  <data name="Audio_ProgressLiveRemaining" xml:space="preserve"><value>{segments} · 剩余 {minutes}</value></data>
+  <data name="Audio_FilePreparing" xml:space="preserve"><value>正在准备音频文件…</value></data>
+  <data name="Audio_FilePart" xml:space="preserve"><value>正在生成第 {number} 部分，共 {total} 部分…</value></data>
+  <data name="Audio_FileSaving" xml:space="preserve"><value>正在保存音频文件…</value></data>
+  <data name="Audio_FileCreated" xml:space="preserve"><value>✓ 已生成音频文件（{duration} 分钟，{size} MB）。按 ▶ 播放，或导出为 WAV。</value></data>
+  <data name="Audio_FileCancelled" xml:space="preserve"><value>已取消生成音频文件。未保存任何文件；现有的音频文件保持不变。</value></data>
+  <data name="Audio_FileUnchangedTip" xml:space="preserve"><value>未保存不完整的文件；现有的音频文件保持不变。</value></data>
+  <data name="Audio_FileFailed" xml:space="preserve"><value>⚠️ 无法生成音频文件：{error}</value></data>
+  <data name="Audio_FileDeleteFailed" xml:space="preserve"><value>⚠️ 无法删除音频文件（仍在使用中）。请稍后重试。</value></data>
+  <data name="Audio_FileDeleted" xml:space="preserve"><value>✓ 已删除音频文件。脚本已保留。</value></data>
+  <data name="Audio_FileExported" xml:space="preserve"><value>✓ 已导出音频文件：{file}</value></data>
+  <data name="Audio_FileExportFailed" xml:space="preserve"><value>⚠️ 无法导出音频文件：{error}</value></data>
+  <data name="Audio_SelectDocument" xml:space="preserve"><value>⚠️ 请在左侧至少选择一个文档，音频节目将根据它生成。</value></data>
+  <data name="Audio_ScriptCancelled" xml:space="preserve"><value>已取消生成脚本。</value></data>
+  <data name="Audio_ScriptInfo" xml:space="preserve"><value>{segments}，{minutes}</value></data>
+  <data name="Audio_ScriptCreatedRepaired" xml:space="preserve"><value>✓ 已生成脚本（{info}）。但 AI 的回答不完整，结尾可能缺失。</value></data>
+  <data name="Audio_TipEditScript" xml:space="preserve"><value>可以直接编辑和补充脚本。</value></data>
+  <data name="Audio_TipShorter" xml:space="preserve"><value>如需完整的回答，请选择较短的长度或输入重点。</value></data>
+  <data name="Audio_ScriptCreatedPlain" xml:space="preserve"><value>✓ 已生成脚本（{info}）。AI 返回的是普通文本，已将其拆分为段落。</value></data>
+  <data name="Audio_TipCheckSpeakers" xml:space="preserve"><value>请检查讲述者和段落，并根据需要进行调整。</value></data>
+  <data name="Audio_ScriptCreated" xml:space="preserve"><value>✓ 已生成脚本“{title}”（{info}）。</value></data>
+  <data name="Audio_ScriptFailed" xml:space="preserve"><value>⚠️ 无法生成脚本：{error}</value></data>
+  <data name="Audio_Deleted" xml:space="preserve"><value>✓ 已删除节目“{title}”。</value></data>
+  <data name="Audio_NewSegmentText" xml:space="preserve"><value>新段落。</value></data>
+  <data name="Audio_SaveFailed" xml:space="preserve"><value>⚠️ 无法保存：{error}</value></data>
+  <data name="Audio_ScriptExported" xml:space="preserve"><value>✓ 已将脚本导出为 {format}：{file}</value></data>
+  <data name="Audio_Mp3NeedsFile" xml:space="preserve"><value>请先生成音频文件（Gemini TTS）。</value></data>
+  <data name="Audio_Mp3Estimate" xml:space="preserve"><value>约 {size} MB（MP3，{kbps} kbit/s 单声道）</value></data>
+  <data name="Audio_Mp3Exported" xml:space="preserve"><value>✓ 已导出 MP3：{file}</value></data>
+  <data name="Audio_Mp3Cancelled" xml:space="preserve"><value>已取消 MP3 导出。未保存不完整的文件。</value></data>
+  <data name="Audio_Mp3Failed" xml:space="preserve"><value>⚠️ 无法导出 MP3：{error}</value></data>
+  <data name="Video_Generate" xml:space="preserve"><value>🎬 生成视频</value></data>
+  <data name="Video_GenerateAudio" xml:space="preserve"><value>🎙️ 生成音频</value></data>
+  <data name="Video_AssembleAudio" xml:space="preserve"><value>合并音频</value></data>
+  <data name="Video_SourcesUnknown" xml:space="preserve"><value>未保存该演示文稿是根据哪些文档生成的（旧版演示文稿）。请在生成前检查幻灯片。</value></data>
+  <data name="Video_SourcesMatch" xml:space="preserve"><value>生成自：{sources}</value></data>
+  <data name="Video_SourcesMismatch" xml:space="preserve"><value>演示文稿来自：{sources}。当前勾选：{selected}。</value></data>
+  <data name="Video_NoDocumentChecked" xml:space="preserve"><value>无文档</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ 此配置文件还没有演示文稿。请在“演示文稿”选项卡中创建一个，或在此处生成新幻灯片。</value></data>
+  <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ 请在左侧至少选择一个文档，以生成新幻灯片。</value></data>
+  <data name="Video_BusySlides" xml:space="preserve"><value>AI 正在梳理内容并撰写幻灯片…</value></data>
+  <data name="Video_BusyNarration" xml:space="preserve"><value>AI 正在为幻灯片撰写旁白…</value></data>
+  <data name="Video_SceneCount" xml:space="preserve"><value>{count, plural, other {# 个场景}}</value></data>
+  <data name="Video_CreatedInfo" xml:space="preserve"><value>{scenes}，{minutes}</value></data>
+  <data name="Video_FilledFromNotes" xml:space="preserve"><value>AI 未为 {count, plural, other {# 张幻灯片}}返回文本；这些幻灯片使用演讲者备注或要点中的文本。</value></data>
+  <data name="Video_ResponseIncomplete" xml:space="preserve"><value>但 AI 的回答不完整。</value></data>
+  <data name="Video_CreatedWithNote" xml:space="preserve"><value>✓ 已生成视频“{title}”（{info}）。{note}</value></data>
+  <data name="Video_TipEditNarration" xml:space="preserve"><value>双击某个场景即可编辑其旁白。</value></data>
+  <data name="Video_Created" xml:space="preserve"><value>✓ 已生成视频“{title}”（{info}）。按 ▶ 播放。</value></data>
+  <data name="Video_Cancelled" xml:space="preserve"><value>已取消生成视频。</value></data>
+  <data name="Video_Failed" xml:space="preserve"><value>⚠️ 无法生成视频：{error}</value></data>
+  <data name="Video_SlidesRefreshed" xml:space="preserve"><value>✓ 已更新幻灯片（{count, plural, other {# 张幻灯片}}）。新幻灯片使用演讲者备注中的文本；现有旁白保持不变。</value></data>
+  <data name="Video_Deleted" xml:space="preserve"><value>✓ 已删除视频“{title}”。</value></data>
+  <data name="Video_FormatMarkdown" xml:space="preserve"><value>Markdown 文件 (*.md)</value></data>
+  <data name="Video_ScriptExported" xml:space="preserve"><value>✓ 已导出旁白：{file}</value></data>
+  <data name="Video_NoVideo" xml:space="preserve"><value>请先生成或选择一个视频。</value></data>
+  <data name="Video_AudioOutdated" xml:space="preserve"><value>旁白或幻灯片已更改 – 请重新生成音频（只处理已更改的场景），或选择系统语音。</value></data>
+  <data name="Video_NoLivePlayback" xml:space="preserve"><value>{provider} 不能直接朗读 – 请先生成音频（“{button}”），或选择系统语音。</value></data>
+  <data name="Video_NoNarration" xml:space="preserve"><value>没有任何场景包含旁白。</value></data>
+  <data name="Video_EstimateScenes" xml:space="preserve"><value>{scenes} · {estimate}</value></data>
+  <data name="Video_ScenesOfTotal" xml:space="preserve"><value>{total, plural, other {# 个场景}}中的 {count} 个</value></data>
+  <data name="Video_AudioAssembling" xml:space="preserve"><value>正在合并音频…</value></data>
+  <data name="Video_AudioPreparing" xml:space="preserve"><value>正在准备音频…</value></data>
+  <data name="Video_AudioSceneProgress" xml:space="preserve"><value>正在生成第 {number} 个场景，共 {total} 个（幻灯片 {slide}）…</value></data>
+  <data name="Video_AudioNothingNew" xml:space="preserve"><value>没有需要重新生成的场景。</value></data>
+  <data name="Video_AudioScenesNew" xml:space="preserve"><value>已重新生成 {count, plural, other {# 个场景}}。</value></data>
+  <data name="Video_AudioDone" xml:space="preserve"><value>✓ 音频已就绪（{duration} 分钟）。{fresh} 按 ▶ 播放。</value></data>
+  <data name="Video_AudioCancelled" xml:space="preserve"><value>已取消生成。{total, plural, other {# 个场景}}中已有 {done} 个完成并已保存 – 下次只会处理其余场景。未保存不完整的文件。</value></data>
+  <data name="Video_AudioPartialTip" xml:space="preserve"><value>{total, plural, other {# 个场景}}中已有 {done} 个完成并已保存；未保存不完整的文件。</value></data>
+  <data name="Video_AudioFailed" xml:space="preserve"><value>⚠️ 无法生成音频：{error}</value></data>
+  <data name="Video_AudioUnchangedTip" xml:space="preserve"><value>未保存不完整的文件；现有的音频文件保持不变。</value></data>
+  <data name="Video_AudioDeleteFailed" xml:space="preserve"><value>⚠️ 无法删除音频文件（仍在使用中）。请稍后重试。</value></data>
+  <data name="Video_AudioDeleted" xml:space="preserve"><value>✓ 已删除音频。旁白已保留。</value></data>
+  <data name="Video_SlideCount" xml:space="preserve"><value>{count, plural, other {# 张幻灯片}}</value></data>
+  <data name="Video_SlidePosition" xml:space="preserve"><value>第 {number} 张幻灯片，共 {total} 张</value></data>
+  <data name="Video_Progress" xml:space="preserve"><value>{position} / {duration} · {scene}</value></data>
+  <data name="Video_ProgressApprox" xml:space="preserve"><value>{position} / 约 {duration} · {scene}</value></data>
+  <data name="Video_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {scene} · 音频文件</value></data>
+  <data name="Video_HtmlEstimateAssemble" xml:space="preserve"><value>{size} · 有声（{format}）· 会先免费合并音频</value></data>
+  <data name="Video_HtmlEstimateAudio" xml:space="preserve"><value>{size} · 有声（{format}）</value></data>
+  <data name="Video_HtmlEstimateSilent" xml:space="preserve"><value>{size} · 无声</value></data>
+  <data name="Video_HtmlBusy" xml:space="preserve"><value>正在创建 HTML 文件…</value></data>
+  <data name="Video_HtmlMp3Busy" xml:space="preserve"><value>正在将声音转换为 MP3…</value></data>
+  <data name="Video_HtmlWriting" xml:space="preserve"><value>正在写入 HTML 文件…</value></data>
+  <data name="Video_HtmlSavedAudio" xml:space="preserve"><value>✓ 已保存 HTML 文件（{size} MB，声音格式为 {format}）：{file}</value></data>
+  <data name="Video_HtmlSavedSilent" xml:space="preserve"><value>✓ 已保存 HTML 文件（{size} MB，无声 – 幻灯片以固定节奏播放）：{file}</value></data>
+  <data name="Video_HtmlFailed" xml:space="preserve"><value>⚠️ 无法导出 HTML：{error}</value></data>
+  <data name="Video_Mp4Unavailable" xml:space="preserve"><value>MP4 导出在此环境中不可用。</value></data>
+  <data name="Video_Mp4CheckFailed" xml:space="preserve"><value>无法检查 MP4 的前提条件：{error}</value></data>
+  <data name="Video_Mp4Estimate" xml:space="preserve"><value>{slides} · {duration} 分钟 · 文件 {size} · 导出需要 {time} · {audio}</value></data>
+  <data name="Video_Mp4WithAudio" xml:space="preserve"><value>有声 (AAC)</value></data>
+  <data name="Video_Mp4Silent" xml:space="preserve"><value>无声，固定节奏</value></data>
+  <data name="Video_Mp4SavedAudio" xml:space="preserve"><value>✓ 已保存 MP4（{size} MB，有声）：{file}</value></data>
+  <data name="Video_Mp4SavedSilent" xml:space="preserve"><value>✓ 已保存 MP4（{size} MB，无声 – 幻灯片以固定节奏播放）：{file}</value></data>
+  <data name="Video_Mp4Busy" xml:space="preserve"><value>正在创建 MP4 文件…</value></data>
+  <data name="Video_SelectVideo" xml:space="preserve"><value>请先选择一个视频。</value></data>
+  <data name="Video_AssembleFirst" xml:space="preserve"><value>请先使用“{button}”。</value></data>
+  <data name="Video_GenerateAudioFirst" xml:space="preserve"><value>请先使用 Gemini TTS 生成音频。</value></data>
+  <data name="Video_Mp3TrackProgress" xml:space="preserve"><value>正在转换音轨（{percent}%）…</value></data>
+  <data name="Video_Mp3TrackSaved" xml:space="preserve"><value>✓ 已将音轨保存为 MP3：{file}</value></data>
+  <data name="Video_Mp3TrackBusy" xml:space="preserve"><value>正在将音轨保存为 MP3…</value></data>
+  <data name="Video_ExportCancelled" xml:space="preserve"><value>已取消导出。未保存不完整的文件；临时文件已删除。</value></data>
+  <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ 报告中的视频已不存在（已删除或位于其他配置文件中）。</value></data>
+  <data name="Speech_Recheck" xml:space="preserve"><value>↻ 重新检查</value></data>
+  <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>在 Windows 上安装{language, select, de {德语语音} en {英语语音} fr {法语语音} es {西班牙语语音} it {意大利语语音} pt {葡萄牙语语音} nl {荷兰语语音} pl {波兰语语音} sv {瑞典语语音} da {丹麦语语音} nb {挪威语语音} fi {芬兰语语音} cs {捷克语语音} sk {斯洛伐克语语音} hu {匈牙利语语音} ro {罗马尼亚语语音} el {希腊语语音} bg {保加利亚语语音} hr {克罗地亚语语音} sl {斯洛文尼亚语语音} uk {乌克兰语语音} ru {俄语语音} ar {阿拉伯语语音} zh {中文语音} ja {日语语音} other {该语言的语音}}：设置 › 时间和语言 › 语言和区域 › {language, select, de {德语} en {英语} fr {法语} es {西班牙语} it {意大利语} pt {葡萄牙语} nl {荷兰语} pl {波兰语} sv {瑞典语} da {丹麦语} nb {挪威语（博克马尔语）} fi {芬兰语} cs {捷克语} sk {斯洛伐克语} hu {匈牙利语} ro {罗马尼亚语} el {希腊语} bg {保加利亚语} hr {克罗地亚语} sl {斯洛文尼亚语} uk {乌克兰语} ru {俄语} ar {阿拉伯语} zh {中文（简体，中国）} ja {日语} other {该语言}}（如果没有该语言，请先“添加语言”）› 语言选项 › 下载“文本到语音转换”（在 Windows 11 中也可以：时间和语言 › 语音 › 管理语音 › 添加语音）。然后重启 StudyScope。</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>在 Linux 上，内置的浏览器组件 (WebKitGTK) 通常不支持文本转语音。请改用 Gemini TTS – 它还会同时生成音频文件。</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>在 Linux 上，内置的浏览器组件 (WebKitGTK) 通常不支持文本转语音。请改用离线语音或 Gemini TTS – 它们还会同时生成音频文件。</value></data>
+  <data name="Voice_NotSupported" xml:space="preserve"><value>你的系统不提供文本转语音功能。</value></data>
+  <data name="Voice_UseGemini" xml:space="preserve"><value>使用 Gemini TTS 将节目生成为音频文件。</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>使用离线语音或 Gemini TTS 将节目生成为音频文件。</value></data>
+  <data name="Voice_NoneInstalled" xml:space="preserve"><value>未安装任何语音。</value></data>
+  <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>就绪 – 但未找到{language, select, de {德语} en {英语} fr {法语} es {西班牙语} it {意大利语} pt {葡萄牙语} nl {荷兰语} pl {波兰语} sv {瑞典语} da {丹麦语} nb {挪威语} fi {芬兰语} cs {捷克语} sk {斯洛伐克语} hu {匈牙利语} ro {罗马尼亚语} el {希腊语} bg {保加利亚语} hr {克罗地亚语} sl {斯洛文尼亚语} uk {乌克兰语} ru {俄语} ar {阿拉伯语} zh {中文} ja {日语} other {匹配该语言的}}语音；将使用其他语言的语音朗读文本。</value></data>
+  <data name="Voice_OnlyOnline" xml:space="preserve"><value>就绪 – {count, plural, other {# 个{language, select, de {德语} en {英语} fr {法语} es {西班牙语} it {意大利语} pt {葡萄牙语} nl {荷兰语} pl {波兰语} sv {瑞典语} da {丹麦语} nb {挪威语} fi {芬兰语} cs {捷克语} sk {斯洛伐克语} hu {匈牙利语} ro {罗马尼亚语} el {希腊语} bg {保加利亚语} hr {克罗地亚语} sl {斯洛文尼亚语} uk {乌克兰语} ru {俄语} ar {阿拉伯语} zh {中文} ja {日语} other {匹配的}}在线语音}}。在线语音会将文本发送给供应商 (Microsoft)；未安装{language, select, de {德语} en {英语} fr {法语} es {西班牙语} it {意大利语} pt {葡萄牙语} nl {荷兰语} pl {波兰语} sv {瑞典语} da {丹麦语} nb {挪威语} fi {芬兰语} cs {捷克语} sk {斯洛伐克语} hu {匈牙利语} ro {罗马尼亚语} el {希腊语} bg {保加利亚语} hr {克罗地亚语} sl {斯洛文尼亚语} uk {乌克兰语} ru {俄语} ar {阿拉伯语} zh {中文} ja {日语} other {匹配的}}离线语音。</value></data>
+  <data name="Voice_Ready" xml:space="preserve"><value>就绪 – 有 {count, plural, other {# 个{language, select, de {德语} en {英语} fr {法语} es {西班牙语} it {意大利语} pt {葡萄牙语} nl {荷兰语} pl {波兰语} sv {瑞典语} da {丹麦语} nb {挪威语} fi {芬兰语} cs {捷克语} sk {斯洛伐克语} hu {匈牙利语} ro {罗马尼亚语} el {希腊语} bg {保加利亚语} hr {克罗地亚语} sl {斯洛文尼亚语} uk {乌克兰语} ru {俄语} ar {阿拉伯语} zh {中文} ja {日语} other {匹配的}}语音}}可用。</value></data>
+  <data name="Voice_WindowsMoreVoices" xml:space="preserve"><value>在 Windows 上获取更多{language, select, de {德语语音（例如“Stefan”）} en {英语语音（例如“David”）} fr {法语语音} es {西班牙语语音} it {意大利语语音} pt {葡萄牙语语音} nl {荷兰语语音} pl {波兰语语音} sv {瑞典语语音} da {丹麦语语音} nb {挪威语语音} fi {芬兰语语音} cs {捷克语语音} sk {斯洛伐克语语音} hu {匈牙利语语音} ro {罗马尼亚语语音} el {希腊语语音} bg {保加利亚语语音} hr {克罗地亚语语音} sl {斯洛文尼亚语语音} uk {乌克兰语语音} ru {俄语语音} ar {阿拉伯语语音} zh {中文语音（例如“Kangkang”）} ja {日语语音（例如“Ichiro”）} other {该语言的语音}}：设置 › 时间和语言 › 语言和区域 › {language, select, de {德语} en {英语} fr {法语} es {西班牙语} it {意大利语} pt {葡萄牙语} nl {荷兰语} pl {波兰语} sv {瑞典语} da {丹麦语} nb {挪威语（博克马尔语）} fi {芬兰语} cs {捷克语} sk {斯洛伐克语} hu {匈牙利语} ro {罗马尼亚语} el {希腊语} bg {保加利亚语} hr {克罗地亚语} sl {斯洛文尼亚语} uk {乌克兰语} ru {俄语} ar {阿拉伯语} zh {中文（简体，中国）} ja {日语} other {该语言}} › 语言选项 › 下载“文本到语音转换”。然后在此处使用“{recheck}”，或重启 StudyScope。</value></data>
+  <data name="Voice_OnlyOneVoice" xml:space="preserve"><value>只安装了一个{language, select, de {德语} en {英语} fr {法语} es {西班牙语} it {意大利语} pt {葡萄牙语} nl {荷兰语} pl {波兰语} sv {瑞典语} da {丹麦语} nb {挪威语} fi {芬兰语} cs {捷克语} sk {斯洛伐克语} hu {匈牙利语} ro {罗马尼亚语} el {希腊语} bg {保加利亚语} hr {克罗地亚语} sl {斯洛文尼亚语} uk {乌克兰语} ru {俄语} ar {阿拉伯语} zh {中文} ja {日语} other {匹配的}}语音，两位讲述者的声音会相同。</value></data>
+  <data name="Voice_NoMatchingGender" xml:space="preserve"><value>未安装适用于“{role}”的{language, select, de {德语} en {英语} fr {法语} es {西班牙语} it {意大利语} pt {葡萄牙语} nl {荷兰语} pl {波兰语} sv {瑞典语} da {丹麦语} nb {挪威语} fi {芬兰语} cs {捷克语} sk {斯洛伐克语} hu {匈牙利语} ro {罗马尼亚语} el {希腊语} bg {保加利亚语} hr {克罗地亚语} sl {斯洛文尼亚语} uk {乌克兰语} ru {俄语} ar {阿拉伯语} zh {中文} ja {日语} other {匹配的}}{gender, select, male {男声} other {女声}}语音 – 将使用“{voice}”。</value></data>
+  <data name="Appearance_LanguageSystem" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>默认</value></data>
+  <data name="OutputLanguage_FollowUi" xml:space="preserve"><value>与界面相同</value></data>
+  <data name="OutputLanguage_FollowDocuments" xml:space="preserve"><value>与文档相同</value></data>
+  <data name="OutputLanguage_Hint" xml:space="preserve"><value>适用于此配置文件的新结果；在聊天中从下一个问题开始生效。现有结果保留其语言，即使你对其进行补充也是如此。</value></data>
+  <data name="OutputLanguage_DocumentsHint" xml:space="preserve"><value>目前只能识别以下语言：{languages}。如果资料的语言无法明确识别，则使用界面语言。</value></data>
+  <data name="OutputLanguage_BadgeTooltip" xml:space="preserve"><value>内容语言：{language}</value></data>
+  <data name="Fallback_Titled" xml:space="preserve"><value>{kind}：{source}</value></data>
+  <data name="Fallback_Documents" xml:space="preserve"><value>资料：{profile}</value></data>
+  <data name="Settings_NumberedLabel" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="OutputLanguage_Saved" xml:space="preserve"><value>✓ 已保存</value></data>
+  <data name="OutputLanguage_SaveFailed" xml:space="preserve"><value>无法保存语言：{error}</value></data>
+  <data name="Menu_SettingsWebSearch" xml:space="preserve"><value>网络搜索</value></data>
+  <data name="WebSearch_ProviderNone" xml:space="preserve"><value>无搜索服务</value></data>
+  <data name="WebSearch_TestOk" xml:space="preserve"><value>✓ 与 {provider} 的连接正常（“StudyScope”的搜索结果：{count, plural, other {# 条}}）。</value></data>
+  <data name="WebSearch_TestFailed" xml:space="preserve"><value>测试失败：{error}</value></data>
+  <data name="WebSearch_Saved" xml:space="preserve"><value>✓ 已保存网络搜索设置。</value></data>
+  <data name="WebSearch_KeyMissing" xml:space="preserve"><value>请输入 Tavily API 密钥。</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>请输入有效的 SearXNG 实例地址（http 或 https，例如 http://localhost:8888）。</value></data>
+  <data name="WebSearch_Verifying" xml:space="preserve"><value>正在检查对 {provider} 的访问权限…</value></data>
+  <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ 已验证对 {provider} 的访问权限，设置已保存。</value></data>
+  <data name="WebSearch_Usage" xml:space="preserve"><value>根据 Tavily 的数据，本月已使用：{used}/{limitCount, plural, other {{limit} 个积分}}。Tavily 可能稍后才会计入新的搜索。</value></data>
+  <data name="WebSearch_UsageNoLimit" xml:space="preserve"><value>根据 Tavily 的数据，本月已使用：{usedCount, plural, other {{used} 个积分}}。Tavily 可能稍后才会计入新的搜索。</value></data>
+  <data name="WebSearch_CheckUsedCredit" xml:space="preserve"><value>无法在不搜索的情况下进行检查 – 检查需要进行一次搜索（1 个积分）。</value></data>
+  <data name="WebSearch_VerifyRejected" xml:space="preserve"><value>未保存：{error}</value></data>
+  <data name="WebSearch_VerifyUnreachable" xml:space="preserve"><value>无法检查访问权限：{error} 你仍可以保存设置。</value></data>
+  <data name="WebSearch_SavedLimit" xml:space="preserve"><value>已保存 – 访问权限有效，但：{error}</value></data>
+  <data name="WebSearch_SavedUnverified" xml:space="preserve"><value>已保存，但未检查。下次网络搜索时将显示访问是否正常。</value></data>
+  <data name="WebSearch_KeyFormatWarning" xml:space="preserve"><value>Tavily 密钥通常以“tvly-”开头。请检查是否粘贴了完整的密钥。</value></data>
+  <data name="KeyProtection_WindowsAccount" xml:space="preserve"><value>🔒 密钥已加密保存，并绑定到你的 Windows 帐户。</value></data>
+  <data name="KeyProtection_Fallback" xml:space="preserve"><value>在此系统上，密钥仅经过混淆处理，并未受到操作系统保护。任何复制你的用户数据的人都能读取它们。</value></data>
+  <data name="KeyProtection_Unreadable" xml:space="preserve"><value>无法在此读取已保存的密钥，因为它是在另一台计算机上或另一个用户帐户下保存的。请重新输入。</value></data>
+  <data name="KeyProtection_Discard" xml:space="preserve"><value>删除已保存的密钥</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 密钥已加密保存；对应的解密密钥由你 Linux 帐户的密钥环保管。</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 受你 Linux 帐户的密钥环保护（当前已锁定）。</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>未找到密钥环服务（例如 GNOME 密钥环或 KWallet）：密钥仅经过混淆处理。任何复制你的用户数据的人都能读取它们。</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>未设置默认密钥环（例如未登录桌面时）：密钥仅经过混淆处理。任何复制你的用户数据的人都能读取它们。</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>已保存的密钥位于已锁定的密钥环中。它会被保留，并在你保存或测试连接时解锁。</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ 密钥环仍处于锁定状态 – 已保存的密钥不可用。请在 StudyScope 提示时解锁密钥环。</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 正在等待解锁密钥环… 请在密钥环窗口中确认。</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>离线语音（免费，本地，音频文件）</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} 音频 · 约 {size} MB (WAV) · 免费，无需联网</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>程序 (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>程序和语音“{voice}”</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>语音“{voice}”</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>已下载</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>未下载</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>女声</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>男声</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>约 {size} MB</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>下载{item}？约 {size} MB，来源：{source}。不会向网络发送任何文本，只会获取文件。每个文件都会通过校验和进行验证。</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub（StudyScope 发布版本）</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub 和 Hugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}：{size} MB 中的 {percent}%</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>已下载并验证{item}。</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>已取消下载 – 不完整的文件已删除。</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>已删除{item}。</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>无法完全删除{item}（文件正在使用中？）。请结束正在进行的生成，然后重试。</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>离线语音（在本地免费生成音频文件）适用于 Windows 和 Linux（均为 64 位，x64）。在此系统上，你可以使用系统语音或 Gemini TTS。</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>此 Linux 系统版本过旧，无法使用离线语音（glibc {found}，需要 {required} 或更高版本）。它可在 Ubuntu 22.04、Debian 12、Fedora 35 或更高版本上运行 – 在此之前，你可以使用系统语音或 Gemini TTS。</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>离线语音需要 Microsoft Visual C++ 运行时 (x64)，但当前缺失。StudyScope 不附带该运行时 – 请使用 Microsoft 官方安装程序进行安装，然后重新检查。</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>此版本的 StudyScope 尚未提供离线语音程序。</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>无法打开地址：{url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>程序只有与语音一起才有用；如果不再使用离线语音，可以将其删除。</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>已下载并验证程序和语音“{voice}”。</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>有可用的程序更新（约 {size} MB）</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>程序更新 (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>下载{item}？约 {size} MB，来源：{source}。不会向网络发送任何文本，只会获取文件。每个文件都会通过校验和进行验证。之前的版本 (Piper {old}) 只有在更新成功完成后才会删除；你的语音将被保留。</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>程序已更新 (Piper {version}) 并通过验证。你的语音将被保留。</value></data>
+  <data name="Menu_ReportTranslation" xml:space="preserve"><value>报告翻译错误</value></data>
+</root>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Window_SetupTitle" xml:space="preserve"><value>StudyScope 安装程序</value></data>
+  <data name="Window_UninstallTitle" xml:space="preserve"><value>卸载 StudyScope</value></data>
+  <data name="Header_Version" xml:space="preserve"><value>版本 {version}</value></data>
+  <data name="Header_Sandbox" xml:space="preserve"><value>沙盒</value></data>
+  <data name="Step_Welcome" xml:space="preserve"><value>欢迎</value></data>
+  <data name="Step_Folder" xml:space="preserve"><value>文件夹</value></data>
+  <data name="Step_Options" xml:space="preserve"><value>选项</value></data>
+  <data name="Step_Installation" xml:space="preserve"><value>安装</value></data>
+  <data name="Step_Finished" xml:space="preserve"><value>完成</value></data>
+  <data name="Step_Label" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="Button_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Button_Back" xml:space="preserve"><value>上一步</value></data>
+  <data name="Button_Next" xml:space="preserve"><value>下一步</value></data>
+  <data name="Button_Install" xml:space="preserve"><value>安装</value></data>
+  <data name="Button_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="Button_Retry" xml:space="preserve"><value>重试</value></data>
+  <data name="Button_Finish" xml:space="preserve"><value>完成</value></data>
+  <data name="Button_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Button_Uninstall" xml:space="preserve"><value>卸载</value></data>
+  <data name="Button_Browse" xml:space="preserve"><value>浏览…</value></data>
+  <data name="Button_ConfirmDelete" xml:space="preserve"><value>永久删除</value></data>
+  <data name="Hint_ClickToContinue" xml:space="preserve"><value>单击“{button}”继续。</value></data>
+  <data name="Hint_ClickToStart" xml:space="preserve"><value>单击“{button}”开始。</value></data>
+  <data name="Welcome_Title" xml:space="preserve"><value>欢迎</value></data>
+  <data name="Welcome_Lead" xml:space="preserve"><value>此向导将在你的计算机上安装 &lt;strong&gt;StudyScope {version}&lt;/strong&gt;——一款借助 AI 与文档聊天并使用抽认卡学习的学习软件。StudyScope 还能根据你的资料创建思维导图、演示文稿、测验、数据表、报告、可收听的音频摘要以及已配音的讲解视频。</value></data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve"><value>未包含安装包。</value></data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve"><value>此安装程序在构建时未包含 StudyScope 程序文件（开发者版本）。请使用构建脚本生成的安装程序。</value></data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve"><value>StudyScope {version} 已安装。</value></data>
+  <data name="Welcome_UpdateText" xml:space="preserve"><value>安装程序会将 &lt;code&gt;{folder}&lt;/code&gt; 中的安装更新到版本 {version}。</value></data>
+  <data name="Welcome_PerUser" xml:space="preserve"><value>仅为你的用户帐户安装——无需管理员权限</value></data>
+  <data name="Welcome_KeepsData" xml:space="preserve"><value>更新时会保留你的配置文件和设置</value></data>
+  <data name="Welcome_Uninstall" xml:space="preserve"><value>可随时通过安装程序卸载</value></data>
+  <data name="Welcome_Ffmpeg" xml:space="preserve"><value>可选：借助免费程序 ffmpeg，StudyScope 可将视频导出为 MP4、将音频导出为 MP3（不随 StudyScope 一起安装）</value></data>
+  <data name="Folder_Title" xml:space="preserve"><value>安装文件夹</value></data>
+  <data name="Folder_LeadUpdate" xml:space="preserve"><value>更新将写入现有安装所在的文件夹。</value></data>
+  <data name="Folder_LeadNew" xml:space="preserve"><value>选择 StudyScope 的安装位置。</value></data>
+  <data name="Folder_Label" xml:space="preserve"><value>目标文件夹</value></data>
+  <data name="Folder_UseDefault" xml:space="preserve"><value>使用默认文件夹（{folder}）</value></data>
+  <data name="Folder_DataSeparateTitle" xml:space="preserve"><value>你的数据单独保存。</value></data>
+  <data name="Folder_DataSeparateText" xml:space="preserve"><value>配置文件、文档列表和 AI 设置存放在 &lt;code&gt;{folder}&lt;/code&gt; 中，安装和更新不会更改它们。</value></data>
+  <data name="Folder_PickerTitle" xml:space="preserve"><value>选择安装文件夹</value></data>
+  <data name="Options_Title" xml:space="preserve"><value>选项</value></data>
+  <data name="Options_Lead" xml:space="preserve"><value>选择要创建的快捷方式。</value></data>
+  <data name="Options_DesktopShortcut" xml:space="preserve"><value>桌面快捷方式</value></data>
+  <data name="Options_Summary" xml:space="preserve"><value>摘要</value></data>
+  <data name="Options_Action" xml:space="preserve"><value>操作</value></data>
+  <data name="Options_ActionUpdate" xml:space="preserve"><value>从 {from} 更新到 {to}</value></data>
+  <data name="Options_ActionNew" xml:space="preserve"><value>全新安装版本 {version}</value></data>
+  <data name="Options_UserData" xml:space="preserve"><value>用户数据</value></data>
+  <data name="Options_UserDataKept" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt;（保留）</value></data>
+  <data name="Progress_TitleInstall" xml:space="preserve"><value>正在安装 StudyScope</value></data>
+  <data name="Progress_TitleUpdate" xml:space="preserve"><value>正在更新 StudyScope</value></data>
+  <data name="Progress_PleaseWait" xml:space="preserve"><value>请稍候，正在复制所有文件。</value></data>
+  <data name="Progress_ErrorTitle" xml:space="preserve"><value>无法完成安装。</value></data>
+  <data name="Progress_Percent" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Finish_TitleInstall" xml:space="preserve"><value>安装已完成</value></data>
+  <data name="Finish_TitleUpdate" xml:space="preserve"><value>更新已完成</value></data>
+  <data name="Finish_LeadInstall" xml:space="preserve"><value>已成功安装 StudyScope {version}。</value></data>
+  <data name="Finish_LeadUpdate" xml:space="preserve"><value>已成功更新 StudyScope {version}。</value></data>
+  <data name="Finish_InstalledIn" xml:space="preserve"><value>安装位置</value></data>
+  <data name="Finish_Uninstall" xml:space="preserve"><value>卸载</value></data>
+  <data name="Finish_UninstallHintWindows" xml:space="preserve"><value>通过“设置 → 应用 → 已安装的应用 → StudyScope”</value></data>
+  <data name="Finish_UninstallHintLinux" xml:space="preserve"><value>通过菜单项（右键单击 → “{action}”）或“bash install.sh --uninstall”</value></data>
+  <data name="Finish_Launch" xml:space="preserve"><value>立即启动 StudyScope</value></data>
+  <data name="Uninstall_HeaderVersion" xml:space="preserve"><value>已安装版本 {version}</value></data>
+  <data name="Uninstall_NotFoundTitle" xml:space="preserve"><value>未找到安装</value></data>
+  <data name="Uninstall_NotFoundText" xml:space="preserve"><value>在此计算机上未找到适用于你的用户帐户的 StudyScope 安装。</value></data>
+  <data name="Uninstall_ConfirmTitle" xml:space="preserve"><value>删除 StudyScope？</value></data>
+  <data name="Uninstall_ConfirmLead" xml:space="preserve"><value>将删除 StudyScope 的程序文件和快捷方式。</value></data>
+  <data name="Uninstall_Version" xml:space="preserve"><value>版本</value></data>
+  <data name="Uninstall_DeleteUserData" xml:space="preserve"><value>同时删除我的配置文件和设置</value></data>
+  <data name="Uninstall_KeepHint" xml:space="preserve"><value>如果不勾选，你的数据将被保留，重新安装后仍可使用。</value></data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve"><value>正在删除 StudyScope</value></data>
+  <data name="Uninstall_DoneTitle" xml:space="preserve"><value>已删除 StudyScope</value></data>
+  <data name="Uninstall_DoneWithData" xml:space="preserve"><value>已删除程序文件、快捷方式以及你的配置文件和设置。</value></data>
+  <data name="Uninstall_DoneKeptData" xml:space="preserve"><value>已删除程序文件和快捷方式。你的配置文件和设置已保留。</value></data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve"><value>永久删除配置文件和设置？</value></data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve"><value>&lt;code&gt;{folder}&lt;/code&gt; 中的所有配置文件、文档列表、AI 设置和已保存的 API 密钥都将被永久删除，且无法恢复。</value></data>
+  <data name="Uninstall_OwnDocumentsKept" xml:space="preserve"><value>你自己的文档（PDF、TXT、CSV）不受影响。</value></data>
+  <data name="Platform_NotSupported" xml:space="preserve"><value>StudyScope 安装程序支持 Windows 和 Linux。</value></data>
+  <data name="Native_OpenDownloadPage" xml:space="preserve"><value>{message}
+
+立即在浏览器中打开下载页面？
+{url}</value></data>
+  <data name="Uninstall_KeyringKept" xml:space="preserve"><value>无法删除密钥环中的条目“StudyScope – Schutz gespeicherter API-Schlüssel”，因为密钥环已锁定或不可用。删除设置后，该条目已无用处；你可以在系统的密钥环管理工具中将其删除。</value></data>
+</root>
