@@ -426,7 +426,7 @@
         .dt-print-header { display: none; }
         .dt-scroll { flex: 1 1 auto; min-height: 340px; max-height: calc(100vh - 160px); overflow: auto; background: var(--ss-surface); border: 1px solid var(--ss-border-light); border-radius: 8px; }
         .dt-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 12.5px; }
-        .dt-table th { position: sticky; top: 0; z-index: 1; background: var(--ss-selected-bg); color: var(--ss-text); text-align: start; padding: 6px 8px; border-bottom: 2px solid var(--ss-selected-border); border-inline-end: 1px solid var(--ss-border-light); vertical-align: top; min-width: 90px; }
+        .dt-table th { position: sticky; top: 0; z-index: 1; background: var(--ss-selected-bg); color: var(--ss-text); text-align: start; padding: 6px 8px; border-bottom: 2px solid var(--ss-selected-border); border-inline-end: 1px solid var(--ss-border-light); vertical-align: top; min-width: 90px; word-break: keep-all; /* Chinesisch/Japanisch: Spaltennamen nicht zeichenweise umbrechen */ }
         .dt-table td { padding: 5px 8px; border-bottom: 1px solid var(--ss-border-faint); border-inline-end: 1px solid var(--ss-border-faint); vertical-align: top; white-space: pre-wrap; word-break: break-word; cursor: text; min-width: 60px; }
         .dt-table tbody tr:nth-child(even) td { background: var(--ss-panel-light); }
         .dt-table tbody tr:hover td { background: var(--ss-selected-bg); }

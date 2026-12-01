@@ -11,6 +11,8 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 - **Chinesisch (vereinfacht) und Japanisch** als Sprachen 24 und 25: Oberfläche, Installationsprogramm und Exporte, wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache (Systeme mit traditionellem Chinesisch starten auf Englisch; 中文（简体） lässt sich dort von Hand wählen). Maschinell übersetzt wie die übrigen Sprachen; Korrekturen über **☰ ➔ Hilfe ➔ Übersetzungsfehler melden**.
 - **Vorbereitung für Chinesisch und Japanisch:** Texte ohne Leerzeichen werden richtig in Abschnitte geteilt, durchsucht (Zeichenpaare) und als Sprache erkannt; Dauer- und Kostenschätzungen rechnen in Zeichen (ca. 270 pro Minute); Folien im MP4-Export brechen zwischen den Zeichen um, ohne Satzzeichen an den Zeilenanfang zu setzen; Word, PowerPoint, die App und MP4 nehmen je Sprache die passende Schrift (Windows Microsoft YaHei bzw. Yu Gothic); Datentabellen erkennen Datumsangaben wie 2026年12月1日 oder 19世纪.
 
+- **Sprachdaten Chinesisch und Japanisch:** Füllwörter für die Suche, bekannte Systemstimmen (z. B. Huihui, Xiaoxiao, Haruka, Nanami), Maßeinheiten für die Sprachausgabe; eigene Spalten der Datentabelle lassen sich auch mit „、“ oder „，“ trennen.
+
 ### Geändert
 - **Sprachen ohne Offline-Stimme:** Statt einer Liste aller Sprachen mit Offline-Stimme nennt die Sprachausgabe jetzt die Alternativen (Systemstimme oder Gemini TTS).
 

@@ -172,7 +172,8 @@ public static class MindmapLayout
     public static string Truncate(string title, double width)
     {
         // kleine Toleranz gegen Rundungsfehler (sonst würde z. B. „Mitochondrien“ unnötig gekürzt)
-        var maxUnits = Math.Floor((width - NodeChrome) / CharWidth + 0.001);
+        // ohne Abrunden: CJK-Zeichen zählen 1,75 – ein Titel, für den der Knoten bemessen ist, bleibt ganz
+        var maxUnits = (width - NodeChrome) / CharWidth + 0.001;
         if (maxUnits < 2 || StudyScope.Core.Common.CjkText.WidthUnits(title, CjkCharFactor) <= maxUnits) return title;
         // so viele Textelemente, wie (mit „…“) passen – CJK-Zeichen zählen breiter
         var elements = System.Globalization.StringInfo.GetTextElementEnumerator(title);

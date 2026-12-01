@@ -67,5 +67,5 @@ public static class ExportNames
     public static string CreatedOn(DateTime value) => Loc.Format(ExportStrings.Export_CreatedAt, ("date", Date(value)));
 
     /// <summary>„Quellen: a.pdf, b.pdf“.</summary>
-    public static string Sources(IEnumerable<string> sources) => Loc.Format(ExportStrings.Export_Sources, ("sources", string.Join(", ", sources)));
+    public static string Sources(IEnumerable<string> sources) => Loc.Format(ExportStrings.Export_Sources, ("sources", Loc.List(sources)));
 }

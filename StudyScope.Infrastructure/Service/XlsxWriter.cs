@@ -94,7 +94,7 @@ public static class XlsxWriter
         var allRows = rows.Select(r => DataTableExporter.Values(table, r)).ToList();
         for (var c = 0; c < header.Count; c++)
         {
-            var longest = allRows.Select(v => LongestLine(v[c])).Append(header[c].Length + 2).Max();
+            var longest = allRows.Select(v => LongestLine(v[c])).Append((int)Math.Ceiling(StudyScope.Core.Common.CjkText.WidthUnits(header[c], 2)) + 2).Max();
             var width = Math.Clamp(longest + 2, 8, 60);
             sb.Append($"<col min=\"{c + 1}\" max=\"{c + 1}\" width=\"{width.ToString(CultureInfo.InvariantCulture)}\" customWidth=\"1\"/>");
         }
@@ -138,8 +138,8 @@ public static class XlsxWriter
     private static string Styles() =>
         $"<styleSheet xmlns=\"{NsMain}\">" +
         "<fonts count=\"2\">" +
-        "<font><sz val=\"11\"/><name val=\"Calibri\"/><family val=\"2\"/></font>" +
-        "<font><b/><sz val=\"11\"/><color rgb=\"FFFFFFFF\"/><name val=\"Calibri\"/><family val=\"2\"/></font>" +
+        $"<font><sz val=\"11\"/><name val=\"{FontName}\"/><family val=\"2\"/></font>" +
+        $"<font><b/><sz val=\"11\"/><color rgb=\"FFFFFFFF\"/><name val=\"{FontName}\"/><family val=\"2\"/></font>" +
         "</fonts>" +
         "<fills count=\"3\">" +
         "<fill><patternFill patternType=\"none\"/></fill>" +
@@ -187,8 +187,17 @@ public static class XlsxWriter
 
     private static string QuoteSheet(string name) => "'" + name.Replace("'", "''") + "'";
 
+    /// <summary>Längste Zeile in Zeichenbreiten (chinesische/japanische Zeichen sind in Excel etwa doppelt so breit).</summary>
     private static int LongestLine(string text) =>
-        string.IsNullOrEmpty(text) ? 0 : text.Split('\n').Max(l => l.Length);
+        string.IsNullOrEmpty(text) ? 0 : text.Split('\n').Max(l => (int)Math.Ceiling(StudyScope.Core.Common.CjkText.WidthUnits(l, 2)));
+
+    /// <summary>Schrift der Tabelle: Calibri; Chinesisch Microsoft YaHei, Japanisch Yu Gothic (sonst falsche Zeichenformen).</summary>
+    private static string FontName => CultureInfo.CurrentCulture.TwoLetterISOLanguageName switch
+    {
+        "zh" => "Microsoft YaHei",
+        "ja" => "Yu Gothic",
+        _ => "Calibri"
+    };
 
     private static string Relationships(params (string Id, string Type, string Target)[] rels)
     {
