@@ -236,7 +236,7 @@ body.ss-resizing, body.ss-resizing * { cursor: col-resize !important; user-selec
 
 /* Einfache Dialoge (Neues Profil, StudyScope unterstützen) */
 .ss-dialog-overlay { position: fixed; inset: 0; background: var(--ss-overlay); display: flex; align-items: center; justify-content: center; z-index: 2000; }
-.ss-dialog { background: var(--ss-surface); border-radius: 8px; max-width: 92vw; padding: 18px; box-shadow: var(--ss-dialog-shadow); color: var(--ss-text); }
+.ss-dialog { background: var(--ss-surface); border-radius: 8px; max-width: 92vw; max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box; padding: 18px; box-shadow: var(--ss-dialog-shadow); color: var(--ss-text); }
 
 @media (prefers-reduced-motion: reduce) {
     .ss-sidebar, .ss-sidebar-inner, .ss-sidebar-rail, .ss-sidebar.collapsed .ss-sidebar-inner, .ss-sidebar.collapsed .ss-sidebar-rail { transition: none; }

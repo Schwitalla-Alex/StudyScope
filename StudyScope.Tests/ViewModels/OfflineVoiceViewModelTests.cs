@@ -288,7 +288,7 @@ public class OfflineVoiceViewModelTests
         var availability = vm.AvailabilityOf(SpeechProviderType.Piper);
         Assert.That(availability.Status, Is.EqualTo(SpeechAvailabilityStatus.Unavailable));
         Assert.That(availability.NeedsUpdate, Is.True);
-        Assert.That(availability.Message, Does.StartWith("Programm-Update verfügbar (ca. 5,8 MB)"));
+        Assert.That(availability.Message, Does.StartWith("Programm-Update verfügbar (ca. 11 MB)"));
         Assert.That(availability.Hint, Does.Contain("Einstellungen › Sprachausgabe › Offline-Stimme").And.Contain("Stimmen bleiben erhalten"));
         Assert.That(vm.CanGenerateAudio, Is.False);
         Assert.That(vm.GenerateAudioDisabledReason, Does.Contain("Programm-Update verfügbar").And.Contain("Aktualisieren Sie"));

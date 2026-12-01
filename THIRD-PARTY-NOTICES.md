@@ -16,11 +16,12 @@ with a SHA-256 checksum, and run as a **separate process**.
 
 ### Programm / Program
 
-Release [`piper-engine-1.8.0+d82a3ca.2`](https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-1.8.0%2Bd82a3ca.2)
+Release [`piper-engine-1.8.0+d82a3ca.3`](https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-1.8.0%2Bd82a3ca.3)
 von StudyScope (`…-win-x64.zip`, `…-linux-x64.tar.gz`), gebaut ohne Änderungen am Quellcode mit
 [`.github/workflows/piper-engine.yml`](.github/workflows/piper-engine.yml) – Linux auf Ubuntu 22.04 (läuft ab glibc 2.34).
 Lizenztexte stehen im Paket unter `COPYING` und `licenses/`, der vollständige Quellcode als
-`piper-engine-1.8.0-d82a3ca.2-source.tar.gz` im selben Release.
+`piper-engine-1.8.0-d82a3ca.3-source.tar.gz` im selben Release. Die espeak-ng-Sprachdaten umfassen die Wörterbücher für
+de, en, fr, es, it, pt, nl, pl, sv, da, no, fi, cs, sk, hu, ro, el, bg, hr, sl, uk, ru und ar.
 
 | Bestandteil / Component | Lizenz / License | Quelle / Source |
 |---|---|---|

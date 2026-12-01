@@ -308,7 +308,7 @@ public class PiperTextToSpeechServiceTests
 
         var availability = await service.GetAvailabilityAsync(Context("de"));
         Assert.That(availability.NeedsUpdate, Is.True);
-        Assert.That(availability.Message, Is.EqualTo("Programm-Update verfügbar (ca. 5,8 MB)."));
+        Assert.That(availability.Message, Is.EqualTo("Programm-Update verfügbar (ca. 11 MB)."));
         var ex = Assert.ThrowsAsync<LlmServiceException>(() => service.SynthesizeToFileAsync(Podcast("de", ("Moderatorin", "A.")), Context(), _output));
         Assert.That(ex!.Message, Does.Contain("Programm-Update verfügbar"));
         Assert.That(runner.Executable, Is.Null);

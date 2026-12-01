@@ -44,14 +44,14 @@ public sealed record PiperLanguageVoice(PiperVoiceInfo Voice, bool IsFemale);
 public static class PiperCatalog
 {
     /// <summary>Stand des Programms (Release <c>piper-engine-&lt;EngineVersion&gt;</c>).</summary>
-    public const string EngineVersion = "1.8.0+d82a3ca.2";
+    public const string EngineVersion = "1.8.0+d82a3ca.3";
 
     /// <summary>Dateiname-Teil des Releases (ohne „+“).</summary>
-    public const string EngineFileVersion = "1.8.0-d82a3ca.2";
+    public const string EngineFileVersion = "1.8.0-d82a3ca.3";
 
-    public const string EngineReleaseUrl = "https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-1.8.0%2Bd82a3ca.2";
+    public const string EngineReleaseUrl = "https://github.com/Schwitalla-Alex/StudyScope/releases/tag/piper-engine-1.8.0%2Bd82a3ca.3";
 
-    private const string EngineDownloadBase = "https://github.com/Schwitalla-Alex/StudyScope/releases/download/piper-engine-1.8.0%2Bd82a3ca.2/";
+    private const string EngineDownloadBase = "https://github.com/Schwitalla-Alex/StudyScope/releases/download/piper-engine-1.8.0%2Bd82a3ca.3/";
 
     /// <summary>
     /// Kleinste glibc-Version für das Linux-Programm: gebaut auf Ubuntu 22.04, <c>piper_exe</c> verlangt GLIBC_2.34
@@ -73,14 +73,15 @@ public static class PiperCatalog
 
     public static IReadOnlyList<PiperEngineInfo> Engines { get; } = new[]
     {
-        // Größe und SHA-256 aus SHA256SUMS.txt des veröffentlichten Releases (30.11.2026, = GitHub-Digest)
+        // Größe und SHA-256 aus SHA256SUMS.txt des veröffentlichten Releases (01.12.2026, = GitHub-Digest);
+        // Bau 3 enthält die espeak-Wörterbücher der Wellen 1–3 von Punkt 11
         new PiperEngineInfo(EngineVersion, "win-x64",
             new PiperFile(EngineDownloadBase + "piper-engine-" + EngineFileVersion + "-win-x64.zip",
-                5778258, "1896be61c77deb821f8554142a9d757aa9bc7e686beedb4996790a6bc00aac76", "piper-engine-" + EngineFileVersion + "-win-x64.zip"),
+                11348685, "3d027f6e98f6fce92760e027994b9a4c70f3e0b05b3e5535a95a3ad9ddcddf23", "piper-engine-" + EngineFileVersion + "-win-x64.zip"),
             "piper_exe.exe"),
         new PiperEngineInfo(EngineVersion, "linux-x64",
             new PiperFile(EngineDownloadBase + "piper-engine-" + EngineFileVersion + "-linux-x64.tar.gz",
-                9132433, "83c46f96b9fba30c6460d8b4d380d15b290d56f6a152db09512fb925022c28f7", "piper-engine-" + EngineFileVersion + "-linux-x64.tar.gz"),
+                14981086, "290b7b930fa9cc3661c9e8a4bda8f482392dfb781aac0db927d2eecf232c4e9e", "piper-engine-" + EngineFileVersion + "-linux-x64.tar.gz"),
             "piper_exe", LinuxMinimumGlibc)
     };
 
