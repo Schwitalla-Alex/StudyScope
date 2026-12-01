@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using StudyScope.Core.Common;
 using StudyScope.Core.Interfaces;
 using StudyScope.Core.Models;
@@ -90,7 +90,8 @@ public class VideoMp4Exporter : IVideoMp4Exporter
         Directory.CreateDirectory(tempDir);
         try
         {
-            // 1. Folienbilder (parallel, je Arbeiter ein eigener Zeichner samt Layouts)
+            // 1. Folienbilder (parallel, je Arbeiter ein eigener Zeichner samt Layouts); Folien in rechts-nach-links-Sprachen gespiegelt
+            var rightToLeft = IsRightToLeft(video.Language);
             var done = 0;
             progress?.Report(new Mp4ExportProgress(0, Loc.Format(InfraStrings.Mp4_Rendering, ("done", 0), ("total", plan.Count))));
             var workers = Math.Clamp(Environment.ProcessorCount / 2, 1, 4);
@@ -103,7 +104,7 @@ public class VideoMp4Exporter : IVideoMp4Exporter
                     var layouts = new Dictionary<int, SlideFrameLayout>();
                     SlideFrameLayout LayoutOf(int i) => layouts.TryGetValue(i, out var l)
                         ? l
-                        : layouts[i] = SlideFrameLayout.Compute(video.Slides[i], i + 1, video.Slides.Count, video.PresentationTitle, renderer, FrameWidth, FrameHeight);
+                        : layouts[i] = SlideFrameLayout.Compute(video.Slides[i], i + 1, video.Slides.Count, video.PresentationTitle, renderer, FrameWidth, FrameHeight, rightToLeft);
                     for (var i = range.Start; i < range.End; i++)
                     {
                         cancellationToken.ThrowIfCancellationRequested();
@@ -165,5 +166,25 @@ public class VideoMp4Exporter : IVideoMp4Exporter
                 Thread.Sleep(200);
             }
         }
+    }
+
+    /// <summary>
+    /// Richtung der Folien nach der Sprache des Videos (z. B. „ar“); ohne Angabe (ältere Videos) wie die Oberfläche –
+    /// so wie die Folien in der App (<c>SlideView</c>).
+    /// </summary>
+    internal static bool IsRightToLeft(string? language)
+    {
+        if (!string.IsNullOrWhiteSpace(language))
+        {
+            try
+            {
+                var culture = System.Globalization.CultureInfo.GetCultureInfo(language.Trim());
+                if (culture.Name.Length > 0) return culture.TextInfo.IsRightToLeft;
+            }
+            catch (System.Globalization.CultureNotFoundException)
+            {
+            }
+        }
+        return System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
     }
 }

@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **MP4-Export mit Text-Shaping:** Folienbilder werden jetzt mit HarfBuzz gesetzt – arabische Buchstaben erscheinen verbunden und in der richtigen Reihenfolge, gemischter Text (Arabisch mit lateinischen Begriffen, Zahlen, Klammern) steht wie in der App. Folien in rechts-nach-links-Sprachen sind im Video gespiegelt (Text rechts, Aufzählungspunkt und Akzentbalken rechts, Foliennummer links). Die Installationspakete wachsen dadurch um etwa 2–3 MB.
+
+### Gut zu wissen
+- **Linux und Arabisch:** Für arabische Texte braucht das System eine passende Schrift, z. B. `fonts-noto-core`; `install.sh` weist darauf hin, wenn keine gefunden wird.
+
 ## [1.9.0] – 2026-12-01
 
 StudyScope spricht jetzt 22 Sprachen: Zu den acht bisherigen kommen Schwedisch, Dänisch, Norwegisch, Finnisch, Tschechisch, Slowakisch, Ungarisch, Rumänisch, Griechisch, Bulgarisch, Kroatisch, Slowenisch, Ukrainisch und Russisch hinzu – in der Oberfläche, im Installationsprogramm, in den Exporten und für zwölf davon mit eigener Offline-Stimme.

@@ -10,6 +10,9 @@
     <PackageReference Include="PdfPig" Version="0.1.16" />
     <PackageReference Include="SkiaSharp" Version="4.157.0" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.157.0" />
+    <!-- Text-Shaping im MP4-Export (arabische Buchstabenformen, Ligaturen, Emoji-Folgen), MIT; gleiche Version wie SkiaSharp -->
+    <PackageReference Include="SkiaSharp.HarfBuzz" Version="4.157.0" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="14.4.0.200" />
     <!-- Windows DPAPI für API-Schlüssel (MIT, Microsoft); unter Linux nicht aufgerufen -->
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.3" />
     <!-- Linux-Schlüsselbund (Secret Service) über D-Bus, rein verwaltet (MIT); unter Windows nicht aufgerufen -->
@@ -18,6 +21,8 @@
 
   <ItemGroup>
     <!-- Folien-CSS der App für den HTML-Video-Player (VideoPlayerHtml) – eine Quelle, gleiches Aussehen -->
+    <!-- Unicode-Bidi-Algorithmus aus RichTextKit (Apache-2.0, ThirdParty/RichTextKit): Zeichenklassen-Tabelle -->
+    <EmbeddedResource Include="ThirdParty\RichTextKit\Resources\BidiClasses.trie" LogicalName="Topten.RichTextKit.Resources.BidiClasses.trie" />
     <EmbeddedResource Include="..\StudyScope.UI\wwwroot\css\studyscope-slides.css" Link="Resources\studyscope-slides.css" LogicalName="StudyScope.Infrastructure.studyscope-slides.css" />
   </ItemGroup>
 
