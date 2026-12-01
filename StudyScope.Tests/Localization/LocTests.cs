@@ -28,6 +28,29 @@ public class LocTests
         Assert.That(Loc.Format(pattern, ("n", 22)), Is.EqualTo("22 pliki"));
     }
 
+    /// <summary>
+    /// Neutrales „pt“ ist in StudyScope europäisches Portugiesisch (Entscheidung C): 0 steht in der Mehrzahl
+    /// („0 ficheiros“), anders als nach den CLDR-Regeln für „pt“ (Brasilien: 0 und 1 → one).
+    /// </summary>
+    [TestCase("pt")]
+    [TestCase("pt-PT")]
+    public void Plural_Portuguese_UsesEuropeanRules(string culture)
+    {
+        const string pattern = "{n, plural, one {# ficheiro} many {# de ficheiros} other {# ficheiros}}";
+        var previous = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+            Assert.That(Loc.Format(pattern, ("n", 0)), Is.EqualTo("0 ficheiros"));
+            Assert.That(Loc.Format(pattern, ("n", 1)), Is.EqualTo("1 ficheiro"));
+            Assert.That(Loc.Format(pattern, ("n", 2)), Is.EqualTo("2 ficheiros"));
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previous;
+        }
+    }
+
     [Test]
     [SetUICulture("ar")]
     public void Plural_Arabic_UsesZeroAndTwo()

@@ -216,7 +216,7 @@
                             </div>
                         </div>
                         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                            <button type="button" class="au-btn" style="background: var(--ss-strong);" disabled="@(!AuVm.CanExportScript)" title="@UiStrings.Audio_ExportTextTitle" @onclick="() => ExportScriptAsync(AudioScriptExportFormat.Text)">📄 Text</button>
+                            <button type="button" class="au-btn" style="background: var(--ss-strong);" disabled="@(!AuVm.CanExportScript)" title="@UiStrings.Audio_ExportTextTitle" @onclick="() => ExportScriptAsync(AudioScriptExportFormat.Text)">📄 @UiStrings.Common_FormatText</button>
                             <button type="button" class="au-btn" style="background: var(--ss-info);" disabled="@(!AuVm.CanExportScript)" title="@UiStrings.Audio_ExportMarkdownTitle" @onclick="() => ExportScriptAsync(AudioScriptExportFormat.Markdown)">📝 Markdown</button>
                         </div>
                     </div>

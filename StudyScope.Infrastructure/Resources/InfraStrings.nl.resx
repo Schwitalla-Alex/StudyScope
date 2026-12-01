@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_ProviderCustom" xml:space="preserve"><value>De aangepaste AI-dienst</value></data>
+  <data name="Llm_Timeout" xml:space="preserve"><value>{provider} heeft niet op tijd gereageerd (time-out). Controleer de internetverbinding en probeer het opnieuw.</value></data>
+  <data name="Llm_TimeoutSeconds" xml:space="preserve"><value>{provider} heeft niet op tijd gereageerd (time-out na {seconds} s). Probeer het opnieuw of selecteer minder documenten.</value></data>
+  <data name="Llm_NoProvider" xml:space="preserve"><value>Geen geldige AI-provider geconfigureerd.</value></data>
+  <data name="Llm_UnexpectedResponse" xml:space="preserve"><value>{provider} heeft een onverwacht antwoord teruggegeven. Controleer het model en het serveradres in de instellingen.</value></data>
+  <data name="Llm_GeminiNoKey" xml:space="preserve"><value>Er is geen API-sleutel opgeslagen voor Google Gemini. Voer er een in bij de instellingen.</value></data>
+  <data name="Tts_DisplayName" xml:space="preserve"><value>Google Gemini TTS (cloud, audiobestand)</value></data>
+  <data name="Tts_MissingKeyHint" xml:space="preserve"><value>Voer onder ⚙️ Instellingen › Tekst-naar-spraak een Gemini-API-sleutel in (gratis verkrijgbaar in Google AI Studio). De chat-AI van het profiel kan blijven zoals hij is.</value></data>
+  <data name="Tts_KeyFromChat" xml:space="preserve"><value>sleutel uit de AI-instellingen van het profiel (Google Gemini)</value></data>
+  <data name="Tts_KeyOwn" xml:space="preserve"><value>aparte sleutel voor tekst-naar-spraak</value></data>
+  <data name="Tts_KeyNone" xml:space="preserve"><value>geen sleutel</value></data>
+  <data name="Tts_ReadyChatKey" xml:space="preserve"><value>Klaar – sleutel uit de AI-instellingen van het profiel (Google Gemini).</value></data>
+  <data name="Tts_ReadyOwnKey" xml:space="preserve"><value>Klaar – aparte sleutel voor tekst-naar-spraak.</value></data>
+  <data name="Tts_NoKey" xml:space="preserve"><value>Geen API-sleutel voor Gemini TTS.</value></data>
+  <data name="Tts_NoKeyWithHint" xml:space="preserve"><value>Geen API-sleutel voor Gemini TTS. {hint}</value></data>
+  <data name="Tts_Multilingual" xml:space="preserve"><value>meertalig</value></data>
+  <data name="Tts_TestTimeout" xml:space="preserve"><value>{provider} heeft niet op tijd gereageerd (time-out na {seconds} s). Controleer de internetverbinding en probeer het opnieuw.</value></data>
+  <data name="Tts_TestSuccess" xml:space="preserve"><value>✓ Verbinding met Gemini TTS geslaagd – model “{model}” is beschikbaar ({source}). Aan de test zijn geen kosten verbonden.</value></data>
+  <data name="Tts_EmptyScript" xml:space="preserve"><value>Het script is leeg – er is niets om voor te lezen.</value></data>
+  <data name="Tts_UnexpectedFormat" xml:space="preserve"><value>{provider} heeft audio in een onverwachte indeling teruggegeven. Probeer het opnieuw.</value></data>
+  <data name="Tts_UnexpectedFormatMime" xml:space="preserve"><value>{provider} heeft audio in een onverwachte indeling teruggegeven ({mime}). Probeer het opnieuw.</value></data>
+  <data name="Tts_RequestTimeout" xml:space="preserve"><value>{provider} heeft niet op tijd gereageerd (time-out na {minutes, plural, one {# minuut} other {# minuten}}). Probeer het opnieuw; kort bij zeer lange segmenten de tekst in.</value></data>
+  <data name="Tts_UnexpectedResponse" xml:space="preserve"><value>{provider} heeft een onverwacht antwoord teruggegeven. Probeer het opnieuw.</value></data>
+  <data name="Tts_NoAudio" xml:space="preserve"><value>{provider} heeft geen audiogegevens teruggegeven. Mogelijk is de tekst door het inhoudsfilter geblokkeerd of genereert het model geen spraak. Probeer het opnieuw, herformuleer het segment of controleer de modelnaam onder ⚙️ Instellingen › Tekst-naar-spraak.</value></data>
+  <data name="Tts_KeyRejected" xml:space="preserve"><value>De Gemini-API-sleutel is geweigerd (ongeldig of verlopen). Controleer de sleutel onder ⚙️ Instellingen › Tekst-naar-spraak of in de AI-instellingen – een nieuwe sleutel krijg je gratis in Google AI Studio.</value></data>
+  <data name="Tts_KeyNoAccess" xml:space="preserve"><value>De Gemini-API-sleutel heeft geen toegang tot tekst-naar-spraak (HTTP {status}). Controleer in Google AI Studio of de sleutel actief is en de Gemini API voor het project is ingeschakeld.</value></data>
+  <data name="Tts_ModelNotFound" xml:space="preserve"><value>Het model “{model}” is niet gevonden bij Gemini. Controleer de modelnaam onder ⚙️ Instellingen › Tekst-naar-spraak (standaard: {default}).</value></data>
+  <data name="Tts_Quota" xml:space="preserve"><value>Het quotum voor Gemini TTS is op of er zijn te veel verzoeken gedaan (HTTP 429). In de gratis laag gelden limieten per minuut en per dag: wacht even (of tot morgen) en probeer het opnieuw, of schakel facturering in Google AI Studio in.</value></data>
+  <data name="Tts_Region" xml:space="preserve"><value>Gemini TTS is voor deze sleutel niet beschikbaar in jouw regio (HTTP 400). Controleer de beschikbaarheid in Google AI Studio.</value></data>
+  <data name="Tts_BadRequest" xml:space="preserve"><value>Gemini heeft het verzoek geweigerd (HTTP 400). Mogelijk genereert het model “{model}” geen spraak – controleer de modelnaam onder ⚙️ Instellingen › Tekst-naar-spraak (standaard: {default}).</value></data>
+  <data name="Tts_ServerError" xml:space="preserve"><value>Gemini TTS is momenteel overbelast of gestoord (HTTP {status}). Probeer het over een paar minuten opnieuw.</value></data>
+  <data name="Ffmpeg_CustomPathIgnored" xml:space="preserve"><value>Het ingevoerde pad “{path}” werkt niet – de automatisch gevonden ffmpeg wordt gebruikt.</value></data>
+  <data name="Ffmpeg_Found" xml:space="preserve"><value>ffmpeg {version} gevonden: {path} ({abilities}).</value></data>
+  <data name="Ffmpeg_Missing" xml:space="preserve"><value>Deze ffmpeg mist {codecs}. Installeer een volledige versie – {hint}</value></data>
+  <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>ffmpeg is niet gevonden op “{path}” of start niet – en ook nergens anders op deze computer.</value></data>
+  <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>ffmpeg is niet gevonden op deze computer (PATH, WinGet-map).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>ffmpeg is niet gevonden op deze computer (PATH, /usr/bin).</value></data>
+  <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>Kan ffmpeg niet starten: {error}</value></data>
+  <data name="Ffmpeg_Failed" xml:space="preserve"><value>ffmpeg is met een fout gestopt (code {code}). Er is geen half bestand opgeslagen. Controleer de vrije schijfruimte en de schrijfrechten in de doelmap; de technische melding staat in de details.</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>Deze ffmpeg mist de MP3-encoder (libmp3lame). {hint}</value></data>
+  <data name="Mp4_NoH264" xml:space="preserve"><value>Deze ffmpeg kan geen MP4 met H.264 en AAC schrijven.</value></data>
+  <data name="Mp4_FontconfigHint" xml:space="preserve"><value>Onder Linux heeft de MP4-export de bibliotheek fontconfig nodig: “sudo apt install libfontconfig1”, start daarna StudyScope opnieuw.</value></data>
+  <data name="Mp4_ReinstallHint" xml:space="preserve"><value>Installeer StudyScope opnieuw (het bestand libSkiaSharp ontbreekt of is beschadigd).</value></data>
+  <data name="Mp4_SkiaFailed" xml:space="preserve"><value>De grafische bibliotheek voor de dia-afbeeldingen (SkiaSharp) kan niet worden geladen: {error}</value></data>
+  <data name="Mp4_SkiaDisabled" xml:space="preserve"><value>SkiaSharp is uitgeschakeld (STUDYSCOPE_DISABLE_SKIA=1).</value></data>
+  <data name="Mp4_Ready" xml:space="preserve"><value>Klaar – ffmpeg {version}.</value></data>
+  <data name="Mp4_NoSlides" xml:space="preserve"><value>De video heeft geen dia’s.</value></data>
+  <data name="Mp4_Rendering" xml:space="preserve"><value>Dia-afbeeldingen tekenen ({done} van {total})…</value></data>
+  <data name="Mp4_Encoding" xml:space="preserve"><value>Video coderen…</value></data>
+  <data name="Mp4_EncodingPercent" xml:space="preserve"><value>Video coderen ({percent}%)…</value></data>
+  <data name="Mp4_Done" xml:space="preserve"><value>Gereed.</value></data>
+  <data name="Video_NoAudioOutdated" xml:space="preserve"><value>Zonder geluid: het Gemini-audiobestand is verouderd (gesproken tekst of dia’s zijn gewijzigd). De dia’s lopen in een vast tempo op basis van de geschatte spreekduur ({minutes}).</value></data>
+  <data name="Video_NoAudioMissing" xml:space="preserve"><value>Zonder geluid: er is geen Gemini-audiobestand (de systeemstem kan niet worden opgenomen). De dia’s lopen in een vast tempo op basis van de geschatte spreekduur ({minutes}).</value></data>
+  <data name="Video_SceneAudioMissing" xml:space="preserve"><value>Het actuele audiobestand voor dia {number} ontbreekt. Genereer het audiobestand opnieuw.</value></data>
+  <data name="Video_NoNarrationToAssemble" xml:space="preserve"><value>De video bevat geen gesproken tekst – er is niets om samen te voegen.</value></data>
+  <data name="Wav_UnsupportedFormat" xml:space="preserve"><value>Niet-ondersteunde audio-indeling “{mime}”.</value></data>
+  <data name="Wav_Compressed" xml:space="preserve"><value>Het WAV-bestand is gecomprimeerd (indeling {format}).</value></data>
+  <data name="Wav_NoData" xml:space="preserve"><value>De WAV-gegevens bevatten geen audiogedeelte.</value></data>
+  <data name="Wav_UnsupportedBits" xml:space="preserve"><value>Niet-ondersteunde bitdiepte ({bits} bit).</value></data>
+  <data name="Wav_FormatMismatch" xml:space="preserve"><value>De audiodelen hebben verschillende indelingen ({rate} Hz/{channels} kanaal vs. {otherRate} Hz/{otherChannels} kanaal).</value></data>
+  <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>De API-sleutel voor Tavily ontbreekt. Voer hem in onder Instellingen › Zoeken op het web.</value></data>
+  <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>Het adres van de SearXNG-instantie is ongeldig. Alleen http- en https-adressen zijn toegestaan, bijvoorbeeld http://localhost:8888.</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>De SearXNG-instantie weigert verzoeken in JSON-indeling (HTTP 403). De JSON-indeling moet in de instantie zijn ingeschakeld (search › formats: json in settings.yml).</value></data>
+  <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>De SearXNG-instantie heeft geen JSON teruggegeven. Controleer het adres en of de JSON-indeling in de instantie is ingeschakeld.</value></data>
+  <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>Klaar – de sleutel staat in de vergrendelde sleutelbos en wordt bij het genereren ontgrendeld.</value></data>
+  <data name="Piper_DisplayName" xml:space="preserve"><value>Offline stem (Piper, lokaal, audiobestand)</value></data>
+  <data name="Piper_Ready" xml:space="preserve"><value>Klaar – stem {voice}, offline en gratis</value></data>
+  <data name="Piper_PlatformNotSupported" xml:space="preserve"><value>Niet beschikbaar op dit systeem.</value></data>
+  <data name="Piper_PlatformHint" xml:space="preserve"><value>De offline stem is beschikbaar voor Windows en Linux (64-bits, x64).</value></data>
+  <data name="Piper_SystemTooOld" xml:space="preserve"><value>Dit Linux-systeem is te oud voor de offline stem (glibc {found}, vereist {required} of hoger).</value></data>
+  <data name="Piper_SystemTooOldHint" xml:space="preserve"><value>De stem werkt op Ubuntu 22.04, Debian 12, Fedora 35 of hoger. Tot die tijd kun je de systeemstem of Gemini TTS gebruiken.</value></data>
+  <data name="Piper_LinuxTooOld" xml:space="preserve"><value>Het programma van de offline stem kan op dit Linux-systeem niet worden uitgevoerd, omdat een systeembibliotheek te oud is ({requirement}). De offline stem vereist Ubuntu 22.04, Debian 12, Fedora 35 of hoger.</value></data>
+  <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>Het programma van de offline stem mist een bibliotheek ({library}). Is het een systeembibliotheek, installeer die dan met je pakketbeheerder; verwijder anders het programma onder ⚙️ Instellingen › Tekst-naar-spraak en download het opnieuw.</value></data>
+  <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>Het programma van de offline stem mag niet worden uitgevoerd. Staat je thuismap op een station dat met “noexec” is gekoppeld? Verwijder anders het programma onder ⚙️ Instellingen › Tekst-naar-spraak en download het opnieuw.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>Het programma van de offline stem past niet bij dit systeem. Het vereist Linux (x64) met glibc, bijvoorbeeld Ubuntu, Debian of Fedora.</value></data>
+  <data name="Piper_LinuxSignal" xml:space="preserve"><value>Het programma van de offline stem is door het systeem beëindigd (signaal {signal}), bijvoorbeeld omdat het geheugen bijna vol was. Sluit andere programma’s en probeer het opnieuw.</value></data>
+  <data name="Piper_ProbeTimeout" xml:space="preserve"><value>Het programma van de offline stem reageerde niet tijdens de testrun en is niet ingesteld. Probeer het opnieuw.</value></data>
+  <data name="Piper_RuntimeMissing" xml:space="preserve"><value>De Microsoft Visual C++-runtime ontbreekt.</value></data>
+  <data name="Piper_RuntimeHint" xml:space="preserve"><value>Installeer deze via ⚙️ Instellingen › Tekst-naar-spraak met de knop voor het officiële installatieprogramma van Microsoft en controleer daarna opnieuw.</value></data>
+  <data name="Piper_EngineMissing" xml:space="preserve"><value>Nog niet ingesteld.</value></data>
+  <data name="Piper_SetupHint" xml:space="preserve"><value>Download het programma en de stem eenmalig via ⚙️ Instellingen › Tekst-naar-spraak (gratis; werkt daarna zonder internet).</value></data>
+  <data name="Piper_LanguageNotSupported" xml:space="preserve"><value>Geen offline stem voor {language}.</value></data>
+  <data name="Piper_LanguageHint" xml:space="preserve"><value>Offline stemmen zijn momenteel beschikbaar voor {languages}.</value></data>
+  <data name="Piper_VoiceMissing" xml:space="preserve"><value>De stem voor {language} is nog niet gedownload.</value></data>
+  <data name="Piper_Failed" xml:space="preserve"><value>De offline stem kan het audiobestand niet maken (foutcode {code}). Controleer in ⚙️ Instellingen › Tekst-naar-spraak of het programma en de stem volledig zijn en download ze zo nodig opnieuw.</value></data>
+  <data name="Piper_StartFailed" xml:space="preserve"><value>Het programma van de offline stem kan niet worden gestart. Download het opnieuw via ⚙️ Instellingen › Tekst-naar-spraak.</value></data>
+  <data name="Piper_RuntimeFailed" xml:space="preserve"><value>Het programma van de offline stem heeft de Microsoft Visual C++-runtime nodig. Installeer deze via ⚙️ Instellingen › Tekst-naar-spraak en probeer het opnieuw.</value></data>
+  <data name="Piper_Timeout" xml:space="preserve"><value>De offline stem was niet binnen {minutes, plural, one {# minuut} other {# minuten}} klaar en is gestopt. Probeer het opnieuw; verdeel zeer lange scripts in kleinere delen.</value></data>
+  <data name="Piper_NoAudio" xml:space="preserve"><value>De offline stem heeft geen audio teruggegeven voor segment {number}. Probeer het opnieuw.</value></data>
+  <data name="Piper_TestSuccess" xml:space="preserve"><value>De offline stem werkt: {voice}, test met {seconds} s spraak.</value></data>
+  <data name="Offline_DownloadFailed" xml:space="preserve"><value>Het downloaden is mislukt (HTTP {status}). Controleer je internetverbinding en probeer het later opnieuw.</value></data>
+  <data name="Offline_DownloadNetwork" xml:space="preserve"><value>De downloadserver is niet bereikbaar. Controleer je internetverbinding en probeer het opnieuw.</value></data>
+  <data name="Offline_ChecksumMismatch" xml:space="preserve"><value>Het gedownloade bestand “{file}” komt niet overeen met de opgeslagen controlesom en is verwijderd. Probeer het opnieuw; meld het als het nog eens gebeurt.</value></data>
+  <data name="Offline_ArchiveInvalid" xml:space="preserve"><value>Het programmapakket van de offline stem is ongeldig en is niet uitgepakt.</value></data>
+  <data name="Offline_EngineNotPublished" xml:space="preserve"><value>Het programma van de offline stem is nog niet beschikbaar voor deze versie van StudyScope.</value></data>
+  <data name="Offline_WriteFailed" xml:space="preserve"><value>De bestanden van de offline stem kunnen niet worden opgeslagen: {error}</value></data>
+  <data name="Offline_UnknownVoice" xml:space="preserve"><value>Deze stem staat niet in de catalogus van StudyScope.</value></data>
+  <data name="Piper_EngineOutdated" xml:space="preserve"><value>Programma-update beschikbaar (ca. {size} MB).</value></data>
+  <data name="Piper_UpdateHint" xml:space="preserve"><value>Deze versie van StudyScope heeft een nieuwere versie van het programma nodig. Werk het eenmalig bij onder ⚙️ Instellingen › Tekst-naar-spraak › Offline stem – je stemmen blijven behouden.</value></data>
+</root>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>Het verzoek is geweigerd. Controleer het model en de instellingen.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>De API-sleutel is geweigerd. Controleer de sleutel in de instellingen.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>Het model of adres is niet gevonden. Controleer het model en het serveradres in de instellingen.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>De AI-dienst heeft niet op tijd gereageerd. Probeer het later opnieuw.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>Te veel verzoeken of het quotum is op. Wacht even en probeer het opnieuw.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>De AI-dienst is momenteel gestoord of overbelast. Probeer het over een paar minuten opnieuw.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>De AI-dienst heeft het verzoek niet beantwoord.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider} meldt een fout (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>{provider} is niet bereikbaar. Controleer de internetverbinding of het serveradres ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>Voer een naam in.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>De naam mag maximaal {max} tekens lang zijn.</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>De naam bevat ongeldige besturingstekens.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>De naam mag deze tekens niet bevatten: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>De naam mag niet op een punt eindigen.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>“{name}” is een gereserveerde systeemnaam en kan niet worden gebruikt.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>ffmpeg installeren: voer in de terminal “{command}” uit (Fedora: “sudo dnf install ffmpeg”) en gebruik daarna “ffmpeg zoeken/testen” in Instellingen › Export.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>ffmpeg installeren: voer in de opdrachtprompt “{command}” uit en start daarna StudyScope opnieuw of gebruik “ffmpeg zoeken/testen” in Instellingen › Export. Je kunt daar ook het pad naar ffmpeg.exe invoeren.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>ffmpeg is een gratis programma voor het converteren van audio en video. StudyScope levert het niet mee, maar gebruikt het als het is geïnstalleerd: voor de MP4-export van video’s en de MP3-export van audioafleveringen (ook als kleiner audiospoor in HTML-exports).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>Tekst-naar-spraak controleren…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>ca. {count} min</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>minder dan 1 min</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>ca. {size} MB</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>minder dan {size} MB</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>minder dan {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>Bron</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>Dia {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>Dia {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>Het account heeft geen tegoed of geen actief betaalplan. Controleer de facturering bij de provider (bijvoorbeeld tegoed opwaarderen of een betaalmethode toevoegen).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider} meldt een fout (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>De zoekopdracht is geweigerd.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>De API-sleutel is geweigerd. Controleer de sleutel onder Instellingen › Zoeken op het web.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>Het adres is niet gevonden. Controleer het adres van de zoekdienst.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>De zoekdienst heeft niet op tijd gereageerd. Probeer het later opnieuw.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>Te veel verzoeken in korte tijd. Wacht even en probeer het opnieuw.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>Het quotum van het abonnement is voor deze maand op. Het wordt op de eerste dag van de maand gereset; tot dan zijn geen zoekopdrachten mogelijk (of wijzig het abonnement bij de provider).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>De bestedingslimiet die je voor pay-as-you-go hebt ingesteld, is bereikt. Verhoog de limiet bij de provider of wacht tot volgende maand.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>De zoekdienst is momenteel gestoord of overbelast. Probeer het over een paar minuten opnieuw.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>De zoekdienst heeft het verzoek niet beantwoord.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>{provider} is niet bereikbaar. Controleer de internetverbinding of het adres ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider} heeft niet binnen {seconds} seconden gereageerd. Probeer het later opnieuw.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider} heeft een onverwacht antwoord teruggegeven.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Er is geen zoekdienst ingesteld. Kies een dienst onder Instellingen › Zoeken op het web.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>De opgeslagen sleutel voor {provider} kan hier niet worden gelezen, omdat hij op een andere computer of onder een ander gebruikersaccount is opgeslagen. Voer hem opnieuw in onder ☰ › Instellingen.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>De nieuwe sleutel is niet opgeslagen, omdat de sleutelbos vergrendeld bleef. Onder Linux slaat StudyScope sleutels alleen beveiligd via de sleutelbos op, nooit minder veilig. Ontgrendel hem de volgende keer dat je opslaat; de eerder opgeslagen sleutel blijft ongewijzigd.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>De opgeslagen sleutel voor {provider} is beveiligd in de sleutelbos, en de sleutelbos is vergrendeld. Ontgrendel hem wanneer daarom wordt gevraagd en probeer het opnieuw.</value></data>
+</root>

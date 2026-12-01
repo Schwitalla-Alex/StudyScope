@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Llm_Http400" xml:space="preserve"><value>O pedido foi rejeitado. Verifique o modelo e as definições.</value></data>
+  <data name="Llm_Http401" xml:space="preserve"><value>A chave de API foi rejeitada. Verifique a chave nas definições.</value></data>
+  <data name="Llm_Http404" xml:space="preserve"><value>O modelo ou o endereço não foi encontrado. Verifique o modelo e o endereço do servidor nas definições.</value></data>
+  <data name="Llm_Http408" xml:space="preserve"><value>O serviço de IA não respondeu a tempo. Tente novamente mais tarde.</value></data>
+  <data name="Llm_Http429" xml:space="preserve"><value>Demasiados pedidos ou a quota esgotou-se. Aguarde um momento e tente novamente.</value></data>
+  <data name="Llm_Http5xx" xml:space="preserve"><value>O serviço de IA está de momento em baixo ou sobrecarregado. Tente novamente dentro de alguns minutos.</value></data>
+  <data name="Llm_HttpOther" xml:space="preserve"><value>O serviço de IA não respondeu ao pedido.</value></data>
+  <data name="Llm_HttpError" xml:space="preserve"><value>{provider} comunica um erro (HTTP {status}). {hint}</value></data>
+  <data name="Llm_NotReachable" xml:space="preserve"><value>Não é possível contactar {provider}. Verifique a ligação à Internet ou o endereço do servidor ({error}).</value></data>
+  <data name="Profile_NameEmpty" xml:space="preserve"><value>Introduza um nome.</value></data>
+  <data name="Profile_NameTooLong" xml:space="preserve"><value>O nome pode ter, no máximo, {max} carateres.</value></data>
+  <data name="Profile_NameControlChars" xml:space="preserve"><value>O nome contém carateres de controlo inválidos.</value></data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve"><value>O nome não pode conter estes carateres: {chars}</value></data>
+  <data name="Profile_NameEndsWithDot" xml:space="preserve"><value>O nome não pode terminar com um ponto.</value></data>
+  <data name="Profile_NameReserved" xml:space="preserve"><value>«{name}» é um nome reservado do sistema e não pode ser utilizado.</value></data>
+  <data name="Ffmpeg_InstallLinux" xml:space="preserve"><value>Instale o ffmpeg: no terminal, execute «{command}» (Fedora: «sudo dnf install ffmpeg») e, em seguida, utilize «Procurar/testar ffmpeg» em Definições › Exportação.</value></data>
+  <data name="Ffmpeg_InstallWindows" xml:space="preserve"><value>Instale o ffmpeg: na linha de comandos, execute «{command}» e, em seguida, reinicie o StudyScope ou utilize «Procurar/testar ffmpeg» em Definições › Exportação. Em alternativa, introduza aí o caminho para o ffmpeg.exe.</value></data>
+  <data name="Ffmpeg_Purpose" xml:space="preserve"><value>O ffmpeg é um programa gratuito para converter áudio e vídeo. O StudyScope não o inclui, mas utiliza-o se estiver instalado: para a exportação de vídeos em MP4 e a exportação de episódios áudio em MP3 (também como faixa de áudio mais pequena nas exportações HTML).</value></data>
+  <data name="Speech_CheckingDefault" xml:space="preserve"><value>A verificar a síntese de voz…</value></data>
+  <data name="Media_MinutesApprox" xml:space="preserve"><value>aprox. {count} min</value></data>
+  <data name="Media_MinutesUnderOne" xml:space="preserve"><value>menos de 1 min</value></data>
+  <data name="Media_SizeApprox" xml:space="preserve"><value>aprox. {size} MB</value></data>
+  <data name="Media_SizeUnder" xml:space="preserve"><value>menos de {size} MB</value></data>
+  <data name="Media_Under" xml:space="preserve"><value>menos de {value}</value></data>
+  <data name="DataTable_SourceColumn" xml:space="preserve"><value>Fonte</value></data>
+  <data name="Report_SceneHeading" xml:space="preserve"><value>Diapositivo {number}: {title}</value></data>
+  <data name="Report_SceneHeadingNoTitle" xml:space="preserve"><value>Diapositivo {number}</value></data>
+  <data name="Llm_Http402" xml:space="preserve"><value>A conta não tem saldo ou não tem um plano de faturação ativo. Verifique as definições de faturação junto do fornecedor (por exemplo, adicione saldo ou um método de pagamento).</value></data>
+  <data name="WebSearch_HttpError" xml:space="preserve"><value>{provider} comunica um erro (HTTP {status}). {hint}</value></data>
+  <data name="WebSearch_Http400" xml:space="preserve"><value>A consulta de pesquisa foi rejeitada.</value></data>
+  <data name="WebSearch_Http401" xml:space="preserve"><value>A chave de API foi rejeitada. Verifique a chave em Definições › Pesquisa na Web.</value></data>
+  <data name="WebSearch_Http404" xml:space="preserve"><value>O endereço não foi encontrado. Verifique o endereço do serviço de pesquisa.</value></data>
+  <data name="WebSearch_Http408" xml:space="preserve"><value>O serviço de pesquisa não respondeu a tempo. Tente novamente mais tarde.</value></data>
+  <data name="WebSearch_Http429" xml:space="preserve"><value>Demasiados pedidos num curto espaço de tempo. Aguarde um momento e tente novamente.</value></data>
+  <data name="WebSearch_Http432" xml:space="preserve"><value>A quota do plano para este mês esgotou-se. É reposta no primeiro dia do mês; até lá, não é possível pesquisar (ou altere o plano junto do fornecedor).</value></data>
+  <data name="WebSearch_Http433" xml:space="preserve"><value>Foi atingido o limite de gastos pay-as-you-go que definiu. Aumente o limite junto do fornecedor ou aguarde pelo próximo mês.</value></data>
+  <data name="WebSearch_Http5xx" xml:space="preserve"><value>O serviço de pesquisa está de momento em baixo ou sobrecarregado. Tente novamente dentro de alguns minutos.</value></data>
+  <data name="WebSearch_HttpOther" xml:space="preserve"><value>O serviço de pesquisa não respondeu ao pedido.</value></data>
+  <data name="WebSearch_NotReachable" xml:space="preserve"><value>Não é possível contactar {provider}. Verifique a ligação à Internet ou o endereço ({error}).</value></data>
+  <data name="WebSearch_Timeout" xml:space="preserve"><value>{provider} não respondeu dentro de {seconds} segundos. Tente novamente mais tarde.</value></data>
+  <data name="WebSearch_UnexpectedResponse" xml:space="preserve"><value>{provider} devolveu uma resposta inesperada.</value></data>
+  <data name="WebSearch_NotConfigured" xml:space="preserve"><value>Não está configurado nenhum serviço de pesquisa. Escolha um serviço em Definições › Pesquisa na Web.</value></data>
+  <data name="Secret_KeyUnreadable" xml:space="preserve"><value>Não é possível ler aqui a chave guardada para {provider}, porque foi guardada noutro computador ou noutra conta de utilizador. Introduza-a novamente em ☰ › Definições.</value></data>
+  <data name="Secret_KeyringLockedNotSaved" xml:space="preserve"><value>A nova chave não foi guardada porque o porta-chaves permaneceu bloqueado. No Linux, o StudyScope só guarda chaves protegidas pelo porta-chaves, nunca de forma menos segura. Desbloqueie-o da próxima vez que guardar; a chave guardada anteriormente permanece inalterada.</value></data>
+  <data name="Secret_KeyLocked" xml:space="preserve"><value>A chave guardada para {provider} está protegida pelo porta-chaves, e o porta-chaves está bloqueado. Desbloqueie-o quando lhe for pedido e tente novamente.</value></data>
+</root>

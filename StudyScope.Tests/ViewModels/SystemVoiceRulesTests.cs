@@ -130,7 +130,7 @@ public class SystemVoiceRulesTests
     [Test]
     public void Evaluate_UnknownLanguage_UsesNeutralWording()
     {
-        var result = SystemVoiceRules.Evaluate(true, new[] { GermanLocal }, isLinux: false, "fr");
+        var result = SystemVoiceRules.Evaluate(true, new[] { GermanLocal }, isLinux: false, "tr");
         Assert.That(result.Message, Does.Contain("keine zur Sprache passende Stimme"));
     }
 

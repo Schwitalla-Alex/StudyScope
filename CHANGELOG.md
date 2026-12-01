@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Sechs neue Sprachen der Oberfläche:** Französisch, Spanisch, Italienisch, Portugiesisch (Portugal), Niederländisch und Polnisch – wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache, auch im Installationsprogramm und in den Exporten. Die Texte sind maschinell übersetzt (KI mit Glossar je Sprache); Korrekturen sind willkommen.
+
 ### Verbessert
 - **Datentabellen sortieren mehr Datumsangaben richtig:** Monatsnamen weiterer Sprachen (z. B. „14 juillet 1789“, „14 lipca 1789“) und englische Angaben wie „19th century“ oder „c. 1800“ werden als Datum erkannt; französisch formatierte Zahlen mit schmalem Leerzeichen („1 234,5“) als Zahl.
 

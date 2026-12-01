@@ -23,7 +23,8 @@ public class SetupLocalizationTests
     [TestCase("de-AT", "de-AT")] // Sprache vorhanden → regionale Kultur bleibt (Datum, Zahlen)
     [TestCase("en-US", "en-US")]
     [TestCase("en-GB", "en-GB")]
-    [TestCase("fr-FR", "en")]    // nicht übersetzt → Englisch
+    [TestCase("fr-FR", "fr-FR")] // seit Welle 1 übersetzt
+    [TestCase("tr-TR", "en")]    // nicht übersetzt → Englisch
     [TestCase("ja-JP", "en")]
     public void Resolve_FollowsTheSystemLanguage(string installed, string expected)
     {
@@ -38,7 +39,7 @@ public class SetupLocalizationTests
 
     [TestCase("en", "de-DE", "en")]
     [TestCase("de", "en-US", "de")]
-    [TestCase("fr", "de-DE", "de-DE")] // Vorgabe ohne Übersetzung → Systemsprache
+    [TestCase("tr", "de-DE", "de-DE")] // Vorgabe ohne Übersetzung → Systemsprache
     [TestCase("system", "en-US", "en-US")]
     [TestCase("kein-gueltiger-name", "de-DE", "de-DE")]
     public void Resolve_OverrideVariable_WinsWhenTranslated(string setting, string installed, string expected)
@@ -59,7 +60,7 @@ public class SetupLocalizationTests
     public void HasTexts_OnlyForTranslatedCultures_WithoutFallback()
     {
         Assert.That(SetupLanguage.HasTexts(C("en")), Is.True, "Satellitenassembly en fehlt");
-        Assert.That(SetupLanguage.HasTexts(C("fr")), Is.False);
+        Assert.That(SetupLanguage.HasTexts(C("tr")), Is.False);
         Assert.That(SetupLanguage.HasTexts(C("de-DE")), Is.False, "de-DE darf nicht über den Rückfall als vorhanden gelten");
     }
 

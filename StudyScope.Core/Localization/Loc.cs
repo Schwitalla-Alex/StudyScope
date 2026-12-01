@@ -32,9 +32,16 @@ public static class Loc
         if (string.IsNullOrEmpty(pattern))
             return string.Empty;
 
-        var culture = CultureInfo.CurrentUICulture;
+        var culture = PluralCulture(CultureInfo.CurrentUICulture);
         var formatter = Formatters.GetOrAdd(culture.Name, _ => new MessageFormatter(culture: culture));
         lock (formatter)
             return formatter.FormatMessage(pattern, values);
     }
+
+    /// <summary>
+    /// Kultur für die Pluralregeln. Neutrales „pt“ ist in StudyScope europäisches Portugiesisch (Entscheidung C);
+    /// CLDR führt unter „pt“ aber die brasilianischen Regeln (0 → one, „0 ficheiro“), daher gelten die von pt-PT.
+    /// </summary>
+    internal static CultureInfo PluralCulture(CultureInfo culture) =>
+        culture.Name.Equals("pt", StringComparison.OrdinalIgnoreCase) ? CultureInfo.GetCultureInfo("pt-PT") : culture;
 }

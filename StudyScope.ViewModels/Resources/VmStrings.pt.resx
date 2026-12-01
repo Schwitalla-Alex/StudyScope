@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Tab_Chat" xml:space="preserve"><value>Chat e perguntas</value></data>
+  <data name="Tab_Cards" xml:space="preserve"><value>Cartões de estudo</value></data>
+  <data name="Tab_Mindmap" xml:space="preserve"><value>Mapa mental</value></data>
+  <data name="Tab_Presentation" xml:space="preserve"><value>Apresentação</value></data>
+  <data name="Tab_Quiz" xml:space="preserve"><value>Questionário</value></data>
+  <data name="Tab_Tables" xml:space="preserve"><value>Tabela de dados</value></data>
+  <data name="Tab_Audio" xml:space="preserve"><value>Áudio</value></data>
+  <data name="Tab_Video" xml:space="preserve"><value>Vídeo</value></data>
+  <data name="Tab_Reports" xml:space="preserve"><value>Relatórios</value></data>
+  <data name="Menu_SettingsAi" xml:space="preserve"><value>Modelo de IA</value></data>
+  <data name="Menu_SettingsSpeech" xml:space="preserve"><value>Síntese de voz</value></data>
+  <data name="Menu_SettingsExport" xml:space="preserve"><value>Exportação</value></data>
+  <data name="Menu_SettingsAppearance" xml:space="preserve"><value>Aspeto</value></data>
+  <data name="Menu_About" xml:space="preserve"><value>Acerca do StudyScope</value></data>
+  <data name="Menu_Support" xml:space="preserve"><value>Apoiar o StudyScope ❤</value></data>
+  <data name="Menu_OpenFile" xml:space="preserve"><value>Abrir ficheiro…</value></data>
+  <data name="Menu_NewProfile" xml:space="preserve"><value>Novo perfil…</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>Definições</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Ajuda</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Sair</value></data>
+  <data name="Layout_ShowSidebarAuto" xml:space="preserve"><value>Mostrar barra lateral (Ctrl+B) – ocultada automaticamente numa janela estreita</value></data>
+  <data name="Layout_ShowSidebar" xml:space="preserve"><value>Mostrar barra lateral (Ctrl+B)</value></data>
+  <data name="Layout_HideSidebar" xml:space="preserve"><value>Ocultar barra lateral (Ctrl+B)</value></data>
+  <data name="Layout_Badge_Profile" xml:space="preserve"><value>Perfil: {profile}</value></data>
+  <data name="Layout_Badge_NoDocuments" xml:space="preserve"><value>Nenhum documento carregado</value></data>
+  <data name="Layout_Badge_NoneActive" xml:space="preserve"><value>{total, plural, one {O único documento não está ativo} many {Nenhum dos # documentos está ativo} other {Nenhum dos # documentos está ativo}}</value></data>
+  <data name="Layout_Badge_Active" xml:space="preserve"><value>Ativos ({active} de {total}):</value></data>
+  <data name="Layout_Badge_More" xml:space="preserve"><value>… e mais {count}</value></data>
+  <data name="Layout_Badge_ClickToShow" xml:space="preserve"><value>Clique para mostrar</value></data>
+  <data name="Layout_Badge_WebOn" xml:space="preserve"><value>🌐 Pesquisa na Web no chat ativa</value></data>
+  <data name="Docs_LoadingModel" xml:space="preserve"><value>A carregar o modelo…</value></data>
+  <data name="Docs_NoAiConfigured" xml:space="preserve"><value>Nenhuma IA configurada</value></data>
+  <data name="Docs_ProfileExists" xml:space="preserve"><value>Já existe um perfil «{name}». Selecione-o na lista acima ou escolha outro nome.</value></data>
+  <data name="Appearance_System" xml:space="preserve"><value>Igual ao sistema</value></data>
+  <data name="Appearance_System_Hint" xml:space="preserve"><value>Segue a definição do Windows ou do Linux, mesmo quando esta muda.</value></data>
+  <data name="Appearance_Light" xml:space="preserve"><value>Claro</value></data>
+  <data name="Appearance_Light_Hint" xml:space="preserve"><value>Sempre claro.</value></data>
+  <data name="Appearance_Dark" xml:space="preserve"><value>Escuro</value></data>
+  <data name="Appearance_Dark_Hint" xml:space="preserve"><value>Sempre escuro.</value></data>
+  <data name="Appearance_Saved" xml:space="preserve"><value>Aspeto guardado.</value></data>
+  <data name="Export_CheckFailed" xml:space="preserve"><value>⚠️ A verificação falhou: {error}</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>✓ Guardado. {status}</value></data>
+  <data name="Export_SavedNotFound" xml:space="preserve"><value>Guardado – mas o ffmpeg não foi encontrado.</value></data>
+  <data name="Common_SaveFailed" xml:space="preserve"><value>⚠️ Não foi possível guardar: {error}</value></data>
+  <data name="Speech_VoiceFemale" xml:space="preserve"><value>{voice} (feminina)</value></data>
+  <data name="Speech_VoiceMale" xml:space="preserve"><value>{voice} (masculina)</value></data>
+  <data name="Speech_KeyFromChat" xml:space="preserve"><value>É utilizada a chave do Gemini das definições de IA deste perfil. Não é necessária uma chave separada.</value></data>
+  <data name="Speech_NoKey" xml:space="preserve"><value>Ainda sem chave – o Gemini TTS aparece desativado no separador Áudio. Pode obter uma chave gratuita no Google AI Studio.</value></data>
+  <data name="Speech_OwnKey" xml:space="preserve"><value>É utilizada esta chave separada (guardada encriptada no perfil). A IA do chat mantém-se inalterada.</value></data>
+  <data name="Speech_Saved" xml:space="preserve"><value>✓ Síntese de voz guardada para o perfil «{profile}».</value></data>
+  <data name="Speech_TestFailed" xml:space="preserve"><value>⚠️ O teste de ligação falhou: {error}</value></data>
+  <data name="Provider_FakeAi" xml:space="preserve"><value>IA simulada (modo de teste)</value></data>
+  <data name="Provider_Ollama" xml:space="preserve"><value>Ollama (local)</value></data>
+  <data name="Provider_LmStudio" xml:space="preserve"><value>LM Studio (local)</value></data>
+  <data name="Provider_OpenAi" xml:space="preserve"><value>OpenAI (GPT-4)</value></data>
+  <data name="Provider_Gemini" xml:space="preserve"><value>Google Gemini</value></data>
+  <data name="Provider_Mistral" xml:space="preserve"><value>Mistral AI</value></data>
+  <data name="Provider_Custom" xml:space="preserve"><value>Personalizado</value></data>
+  <data name="Provider_Unknown" xml:space="preserve"><value>Desconhecido</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>A verificar a ligação…</value></data>
+  <data name="Settings_ConnectFailed" xml:space="preserve"><value>Erro: a ligação falhou. Verifique as definições.</value></data>
+  <data name="Settings_ConnectedSaved" xml:space="preserve"><value>Ligado e guardado.</value></data>
+  <data name="Settings_ConnectFailedDetail" xml:space="preserve"><value>A ligação falhou: {error}</value></data>
+  <data name="Settings_ModelsFound" xml:space="preserve"><value>{count, plural, one {✓ Ligado. # modelo encontrado.} many {✓ Ligado. # modelos encontrados.} other {✓ Ligado. # modelos encontrados.}}</value></data>
+  <data name="Settings_NoModels" xml:space="preserve"><value>⚠️ Nenhum modelo encontrado. Verifique a chave de API ou o endereço do servidor.</value></data>
+  <data name="Common_WarningDetail" xml:space="preserve"><value>⚠️ {message}</value></data>
+  <data name="Common_ErrorDetail" xml:space="preserve"><value>Erro: {message}</value></data>
+  <data name="Chat_NoResponse" xml:space="preserve"><value>Não foi recebida nenhuma resposta do modelo de linguagem.</value></data>
+  <data name="Chat_Cancelled" xml:space="preserve"><value>O pedido foi cancelado pelo utilizador.</value></data>
+  <data name="Chat_RequestFailed" xml:space="preserve"><value>O pedido falhou: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Nota: ainda não existe histórico da conversa para exportar.</value></data>
+  <data name="Chat_LogFilePrefix" xml:space="preserve"><value>RegistoChat</value></data>
+  <data name="Chat_LogSaved" xml:space="preserve"><value>Registo guardado em:
+{path}</value></data>
+  <data name="Chat_SaveFailed" xml:space="preserve"><value>Não foi possível guardar: {error}</value></data>
+  <data name="Chat_Log_Title" xml:space="preserve"><value>REGISTO DO CHAT DO STUDYSCOPE</value></data>
+  <data name="Chat_Log_Created" xml:space="preserve"><value>Criado em: {date}</value></data>
+  <data name="Chat_Log_Messages" xml:space="preserve"><value>Mensagens: {count}</value></data>
+  <data name="Chat_Log_User" xml:space="preserve"><value>UTILIZADOR</value></data>
+  <data name="Chat_Log_Assistant" xml:space="preserve"><value>ASSISTENTE (IA)</value></data>
+  <data name="Chat_Log_System" xml:space="preserve"><value>SISTEMA</value></data>
+  <data name="Chat_Log_Liked" xml:space="preserve"><value>👍 Útil / bom</value></data>
+  <data name="Chat_Log_Disliked" xml:space="preserve"><value>👎 Pouco útil / a melhorar</value></data>
+  <data name="Chat_Log_Unrated" xml:space="preserve"><value>— Sem avaliação</value></data>
+  <data name="Chat_Log_Rating" xml:space="preserve"><value>[Avaliação: {rating}]</value></data>
+  <data name="Chat_Log_Sources" xml:space="preserve"><value>Fontes:</value></data>
+  <data name="Chat_Web_SkippedMindmap" xml:space="preserve"><value>Sem pesquisa na Web, porque a pergunta vem do mapa mental. Para pesquisar na Web, escreva a pergunta.</value></data>
+  <data name="Chat_Web_NoResults" xml:space="preserve"><value>Sem resultados da Web – a resposta baseia-se apenas nos seus materiais.</value></data>
+  <data name="Chat_Web_Unavailable" xml:space="preserve"><value>Pesquisa na Web indisponível: {error} A resposta baseia-se apenas nos seus materiais.</value></data>
+  <data name="Speech_PrivacyHint" xml:space="preserve"><value>Privacidade: com o Gemini TTS, o texto do guião é enviado para a Google. No escalão gratuito, a Google pode utilizar os dados introduzidos para melhorar os seus serviços.</value></data>
+  <data name="Common_Regenerate" xml:space="preserve"><value>Gerar novamente</value></data>
+  <data name="GenStatus_TipFewerDocuments" xml:space="preserve"><value>Selecione menos documentos de cada vez para que a resposta seja mais curta.</value></data>
+  <data name="GenStatus_TipOtherModel" xml:space="preserve"><value>Escolha um modelo maior ou diferente nas Definições. Os modelos locais pequenos cortam muitas vezes as respostas longas.</value></data>
+  <data name="GenStatus_TipCheckSettings" xml:space="preserve"><value>Verifique a ligação, o modelo e, se necessário, a chave de API nas Definições («Guardar e ligar»).</value></data>
+  <data name="GenStatus_TipRetry" xml:space="preserve"><value>Clique novamente em «{button}» – a IA responde de forma um pouco diferente de cada vez.</value></data>
+  <data name="GenStatus_NoContent" xml:space="preserve"><value>⚠️ Não foi possível ler texto dos documentos selecionados.</value></data>
+  <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>Verifique se os ficheiros ainda existem e contêm texto (os PDF digitalizados sem reconhecimento de texto contêm apenas imagens).</value></data>
+  <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ A IA não devolveu nenhuma resposta.</value></data>
+  <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>Para modelos locais: o Ollama ou o LM Studio está em execução e o modelo está carregado?</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ O serviço de IA comunicou um erro, pelo que não foi possível gerar {subject, select, mindmap {o mapa mental} presentation {a apresentação} topicList {a lista de temas} quiz {o questionário} audioScript {o guião áudio} dataTable {a tabela de dados} newRows {novas linhas} report {o relatório} videoScript {o guião de vídeo} other {nada}}.</value></data>
+  <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>Mensagem do serviço: «{message}»</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ A IA respondeu com texto simples em vez de {subject, select, mindmap {um mapa mental} presentation {uma apresentação} topicList {uma lista de temas} quiz {um questionário} audioScript {um guião áudio} dataTable {uma tabela de dados} newRows {novas linhas} report {um relatório} videoScript {um guião de vídeo} other {o resultado esperado}}.</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ A IA não encontrou nos documentos temas para {subject, select, mindmap {um mapa mental} presentation {uma apresentação} topicList {uma lista de temas} quiz {um questionário} audioScript {um guião áudio} dataTable {uma tabela de dados} newRows {novas linhas} report {um relatório} videoScript {um guião de vídeo} other {um resultado}}.</value></data>
+  <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>Utilize documentos com mais texto corrido.</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ A resposta da IA estava incompleta ou era inválida, pelo que não foi possível gerar {subject, select, mindmap {o mapa mental} presentation {a apresentação} topicList {a lista de temas} quiz {o questionário} audioScript {o guião áudio} dataTable {a tabela de dados} newRows {novas linhas} report {o relatório} videoScript {o guião de vídeo} other {nada}}.</value></data>
+  <data name="Mindmap_Create" xml:space="preserve"><value>Gerar mapa mental</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ Mapa mental com {count, plural, one {# tema} many {# temas} other {# temas}} gerado. Clique num tema para ver detalhes.</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ Mapa mental com {count, plural, one {# tema} many {# temas} other {# temas}} gerado. No entanto, a resposta da IA estava incompleta ou era inválida, pelo que podem faltar alguns temas.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>Para obter um mapa mental completo, clique em «{button}» – a IA responde de forma um pouco diferente de cada vez.</value></data>
+  <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>Apenas para materiais muito extensos: selecione menos documentos para que a resposta seja mais curta.</value></data>
+  <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ Selecione pelo menos um documento à esquerda para gerar um mapa mental.</value></data>
+  <data name="Mindmap_Cancelled" xml:space="preserve"><value>A geração do mapa mental foi cancelada.</value></data>
+  <data name="Mindmap_Error" xml:space="preserve"><value>⚠️ Não foi possível gerar o mapa mental: {error}</value></data>
+  <data name="Mindmap_Deleted" xml:space="preserve"><value>✓ O mapa mental deste perfil foi eliminado.</value></data>
+  <data name="Mindmap_SourceInfo" xml:space="preserve"><value>Criado em {date}</value></data>
+  <data name="Mindmap_SourceInfoWithSources" xml:space="preserve"><value>Criado em {date} a partir de: {sources}</value></data>
+  <data name="Mindmap_Zoom" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Mindmap_QuestionOverview" xml:space="preserve"><value>Dá-me uma visão geral de «{topic}» com base nos meus materiais.</value></data>
+  <data name="Mindmap_QuestionInContext" xml:space="preserve"><value>Explica «{topic}» no contexto de «{parent}» com base nos meus materiais.</value></data>
+  <data name="Presentation_GenerateAi" xml:space="preserve"><value>Gerar com IA</value></data>
+  <data name="Presentation_Present" xml:space="preserve"><value>▶ Apresentar</value></data>
+  <data name="Presentation_DefaultFileName" xml:space="preserve"><value>Apresentação</value></data>
+  <data name="Presentation_SourceInfo" xml:space="preserve"><value>{count, plural, one {# diapositivo} many {# diapositivos} other {# diapositivos}}, criada em {date} {origin, select, mindmap {a partir do mapa mental} other {pela IA}}</value></data>
+  <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, one {# diapositivo} many {# diapositivos} other {# diapositivos}}, criada em {date} {origin, select, mindmap {a partir do mapa mental} other {pela IA}} – fontes: {sources}</value></data>
+  <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ Selecione pelo menos um documento à esquerda para gerar uma apresentação.</value></data>
+  <data name="Presentation_Cancelled" xml:space="preserve"><value>A geração da apresentação foi cancelada.</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ Apresentação com {count, plural, one {# diapositivo} many {# diapositivos} other {# diapositivos}} gerada. Clique em «{button}» para iniciar o modo de apresentação.</value></data>
+  <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ Apresentação com {count, plural, one {# diapositivo} many {# diapositivos} other {# diapositivos}} gerada. No entanto, a resposta da IA estava incompleta ou era inválida, pelo que podem faltar alguns diapositivos.</value></data>
+  <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>Para obter uma apresentação completa, gere-a novamente ou escolha menos diapositivos ou documentos.</value></data>
+  <data name="Presentation_Error" xml:space="preserve"><value>⚠️ Não foi possível gerar a apresentação: {error}</value></data>
+  <data name="Presentation_NoMindmap" xml:space="preserve"><value>⚠️ Ainda não existe um mapa mental para este perfil.</value></data>
+  <data name="Presentation_NoMindmap_TipCreate" xml:space="preserve"><value>Gere primeiro um mapa mental no separador «🧠 {tab}».</value></data>
+  <data name="Presentation_NoMindmap_TipAi" xml:space="preserve"><value>Ou clique em «✨ {button}» para gerar a apresentação diretamente a partir dos documentos.</value></data>
+  <data name="Presentation_FromMindmapDone" xml:space="preserve"><value>✓ Apresentação com {count, plural, one {# diapositivo} many {# diapositivos} other {# diapositivos}} criada a partir do mapa mental.</value></data>
+  <data name="Presentation_Deleted" xml:space="preserve"><value>✓ A apresentação deste perfil foi eliminada.</value></data>
+  <data name="Presentation_PptxExported" xml:space="preserve"><value>✓ Exportado como PowerPoint: {file}</value></data>
+  <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ Não foi possível exportar para PowerPoint: {error}</value></data>
+  <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>O ficheiro ainda está aberto no PowerPoint? Feche-o e exporte novamente.</value></data>
+  <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ Novo tema</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ Sugerir temas</value></data>
+  <data name="Quiz_Start" xml:space="preserve"><value>▶ Iniciar questionário</value></data>
+  <data name="Quiz_FormNameMissing" xml:space="preserve"><value>Introduza um nome para o tema.</value></data>
+  <data name="Quiz_FormNameExists" xml:space="preserve"><value>Já existe um tema com o nome «{name}».</value></data>
+  <data name="Quiz_FormNoDocuments" xml:space="preserve"><value>Selecione pelo menos um documento de onde as perguntas devem vir.</value></data>
+  <data name="Quiz_TopicSaved" xml:space="preserve"><value>✓ Tema «{name}» guardado.</value></data>
+  <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ Tema «{name}» criado. As perguntas serão geradas para o primeiro questionário.</value></data>
+  <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ Tema «{name}» eliminado.</value></data>
+  <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ As perguntas de «{name}» foram descartadas. Serão geradas novas para o próximo questionário.</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ Selecione pelo menos um documento à esquerda para que a IA possa sugerir temas.</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 A IA está a ler os documentos e a procurar temas…</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>A procura de temas foi cancelada.</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>A IA só encontrou temas que já existem.</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ Não foi possível procurar temas: {error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ {count, plural, one {# tema adicionado e selecionado} many {# temas adicionados e selecionados} other {# temas adicionados e selecionados}} para o próximo questionário.</value></data>
+  <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ Selecione pelo menos um tema para o questionário.</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>Crie um tema com «{newTopic}» ou deixe a IA criar alguns com «{suggest}».</value></data>
+  <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ Selecione pelo menos um tipo de pergunta.</value></data>
+  <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ A IA está a gerar perguntas sobre «{topic}»… ({done} de {total} perguntas novas)</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ Não existem perguntas para os temas e tipos de pergunta selecionados.</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>Selecione mais tipos de pergunta ou temas.</value></data>
+  <data name="Quiz_Partial" xml:space="preserve"><value>Só foi possível gerar {count} de {requested} perguntas – o questionário começa com estas.</value></data>
+  <data name="Quiz_Partial_Tip" xml:space="preserve"><value>Para mais perguntas: adicione mais documentos ao tema ou escolha um modelo maior.</value></data>
+  <data name="Quiz_RunningNote" xml:space="preserve"><value>O questionário está a decorrer. Nota:</value></data>
+  <data name="Quiz_RepairedNote" xml:space="preserve"><value>Uma resposta da IA estava incompleta ou era inválida; só foram mantidas as perguntas completas.</value></data>
+  <data name="Quiz_GenerateCancelled" xml:space="preserve"><value>A geração de perguntas foi cancelada. As perguntas já geradas permanecem no banco de perguntas.</value></data>
+  <data name="Quiz_StartError" xml:space="preserve"><value>⚠️ Não foi possível iniciar o questionário: {error}</value></data>
+  <data name="Quiz_MissingDocuments" xml:space="preserve"><value>Não encontrados (movidos ou eliminados?): {files}. Ajuste os documentos do tema com ✏️.</value></data>
+  <data name="Quiz_NoWrongQuestions" xml:space="preserve"><value>Não existem perguntas respondidas incorretamente para repetir.</value></data>
+  <data name="Quiz_HistoryCleared" xml:space="preserve"><value>✓ O histórico foi eliminado.</value></data>
+  <data name="Quiz_Verdict_Excellent" xml:space="preserve"><value>Excelente! 🎉</value></data>
+  <data name="Quiz_Verdict_VeryGood" xml:space="preserve"><value>Muito bem! 👍</value></data>
+  <data name="Quiz_Verdict_Good" xml:space="preserve"><value>Bom – com mais uma revisão, a matéria vai ficar. 💪</value></data>
+  <data name="Quiz_Verdict_KeepGoing" xml:space="preserve"><value>Ainda há margem para melhorar – repita as perguntas erradas. 📚</value></data>
+  <data name="DtTemplate_Terms" xml:space="preserve"><value>Termos e definições</value></data>
+  <data name="DtTemplate_Comparison" xml:space="preserve"><value>Comparação</value></data>
+  <data name="DtTemplate_Timeline" xml:space="preserve"><value>Cronologia</value></data>
+  <data name="DtTemplate_People" xml:space="preserve"><value>Pessoas e contributos</value></data>
+  <data name="DtTemplate_Formulas" xml:space="preserve"><value>Fórmulas e valores-chave</value></data>
+  <data name="DtTemplate_Custom" xml:space="preserve"><value>Instruções personalizadas</value></data>
+  <data name="DtTemplate_Terms_Desc" xml:space="preserve"><value>Termos técnicos com uma breve definição e um exemplo.</value></data>
+  <data name="DtTemplate_Comparison_Desc" xml:space="preserve"><value>Teorias, métodos ou modelos comparados pelas suas características.</value></data>
+  <data name="DtTemplate_Timeline_Desc" xml:space="preserve"><value>Acontecimentos com data e significado por ordem cronológica.</value></data>
+  <data name="DtTemplate_People_Desc" xml:space="preserve"><value>Pessoas com os seus contributos, obras e época.</value></data>
+  <data name="DtTemplate_Formulas_Desc" xml:space="preserve"><value>Fórmulas, valores-chave e grandezas com significado e unidade.</value></data>
+  <data name="DtTemplate_Custom_Desc" xml:space="preserve"><value>Descreva o que a tabela deve conter – opcionalmente com colunas.</value></data>
+  <data name="DtTemplate_Terms_Columns" xml:space="preserve"><value>Termo, Definição, Exemplo</value></data>
+  <data name="DtTemplate_Comparison_Columns" xml:space="preserve"><value>Objeto, Ideia central, Características, Vantagens, Desvantagens</value></data>
+  <data name="DtTemplate_Timeline_Columns" xml:space="preserve"><value>Data, Acontecimento, Significado</value></data>
+  <data name="DtTemplate_People_Columns" xml:space="preserve"><value>Pessoa, Datas de vida, Contributo, Obra / Conhecido por</value></data>
+  <data name="DtTemplate_Formulas_Columns" xml:space="preserve"><value>Nome, Fórmula / Valor, Significado, Unidade</value></data>
+  <data name="ReportTemplate_StudyGuide" xml:space="preserve"><value>Guia de estudo</value></data>
+  <data name="ReportTemplate_Briefing" xml:space="preserve"><value>Resumo / síntese</value></data>
+  <data name="ReportTemplate_Glossary" xml:space="preserve"><value>Glossário</value></data>
+  <data name="ReportTemplate_Faq" xml:space="preserve"><value>Perguntas frequentes</value></data>
+  <data name="ReportTemplate_Custom" xml:space="preserve"><value>Instruções personalizadas</value></data>
+  <data name="ReportTemplate_StudyGuide_Desc" xml:space="preserve"><value>Resume os conceitos principais com termos, ideias-chave e perguntas de revisão – ideal para estudar.</value></data>
+  <data name="ReportTemplate_Briefing_Desc" xml:space="preserve"><value>Os pontos essenciais em resumo para uma visão geral rápida, com conclusão.</value></data>
+  <data name="ReportTemplate_Glossary_Desc" xml:space="preserve"><value>Os termos técnicos importantes com uma explicação clara, agrupados por tema.</value></data>
+  <data name="ReportTemplate_Faq_Desc" xml:space="preserve"><value>Perguntas frequentes sobre a matéria com respostas detalhadas.</value></data>
+  <data name="ReportTemplate_Custom_Desc" xml:space="preserve"><value>Descreva o que o relatório deve conter.</value></data>
+  <data name="DataTable_Generate" xml:space="preserve"><value>✨ Gerar tabela</value></data>
+  <data name="DataTable_AddMoreRows" xml:space="preserve"><value>✨ Adicionar mais linhas</value></data>
+  <data name="DataTable_RowLimitHint" xml:space="preserve"><value>A tabela atingiu o máximo de {max} linhas. Elimine linhas ou crie uma nova tabela (p. ex., restrita a um tema).</value></data>
+  <data name="DataTable_SelectDocument" xml:space="preserve"><value>⚠️ Selecione pelo menos um documento à esquerda – a tabela é gerada a partir dele.</value></data>
+  <data name="DataTable_CustomMissing" xml:space="preserve"><value>⚠️ Para «{custom}», descreva o que a tabela deve conter ou introduza as colunas pretendidas.</value></data>
+  <data name="DataTable_Cancelled" xml:space="preserve"><value>A geração da tabela foi cancelada.</value></data>
+  <data name="WebForm_QueryMissing" xml:space="preserve"><value>Introduza o que pretende pesquisar na Web – ou desmarque a caixa «Pesquisar também na Web».</value></data>
+  <data name="WebForm_NoticeAgain" xml:space="preserve"><value>O serviço de pesquisa mudou. Marque novamente «Pesquisar também na Web» e confirme o aviso.</value></data>
+  <data name="WebForm_Unavailable" xml:space="preserve"><value>Pesquisa na Web indisponível: {error} Foram utilizados apenas os seus documentos.</value></data>
+  <data name="WebForm_NoResults" xml:space="preserve"><value>A pesquisa na Web não encontrou resultados. Foram utilizados apenas os seus documentos.</value></data>
+  <data name="DataTable_WebRows" xml:space="preserve"><value>{count, plural, =0 {Nenhuma linha se baseia na Web.} one {# linha baseia-se na Web.} many {# linhas baseiam-se na Web.} other {# linhas baseiam-se na Web.}}</value></data>
+  <data name="WebForm_Hint" xml:space="preserve"><value>Só este texto de pesquisa é enviado para {provider} – sem excertos, nomes de ficheiros nem títulos.</value></data>
+  <data name="Report_WebHintTavily" xml:space="preserve"><value>Só este texto de pesquisa é enviado para a Tavily – sem excertos, nomes de ficheiros nem títulos. Custa 1 credit por relatório.</value></data>
+  <data name="Report_WebSources" xml:space="preserve"><value>{count, plural, =0 {A IA não utilizou nenhuma informação da Web.} one {# fonte da Web citada.} many {# fontes da Web citadas.} other {# fontes da Web citadas.}}</value></data>
+  <data name="DataTable_WebHintTavily" xml:space="preserve"><value>Só este texto de pesquisa é enviado para a Tavily – sem excertos, nomes de ficheiros nem títulos. Custa 1 credit por criação ou adição.</value></data>
+  <data name="DataTable_CreatedRepaired" xml:space="preserve"><value>✓ Tabela com {count, plural, one {# linha} many {# linhas} other {# linhas}} gerada. No entanto, a resposta da IA estava incompleta, pelo que podem faltar algumas linhas.</value></data>
+  <data name="DataTable_TipCompleteWithMore" xml:space="preserve"><value>Utilize «{button}» para completar a tabela.</value></data>
+  <data name="DataTable_TipTopicShorter" xml:space="preserve"><value>Para materiais muito extensos: introduza um tema para que a resposta seja mais curta.</value></data>
+  <data name="DataTable_Created" xml:space="preserve"><value>✓ Tabela «{title}» com {rows, plural, one {# linha} many {# linhas} other {# linhas}} e {columns, plural, one {# coluna} many {# colunas} other {# colunas}} gerada.</value></data>
+  <data name="DataTable_GenerateFailed" xml:space="preserve"><value>⚠️ Não foi possível gerar a tabela: {error}</value></data>
+  <data name="DataTable_SourcesMissing" xml:space="preserve"><value>⚠️ Os documentos de origem da tabela já não existem. Ative documentos à esquerda.</value></data>
+  <data name="DataTable_AppendCancelled" xml:space="preserve"><value>A adição de linhas foi cancelada.</value></data>
+  <data name="DataTable_OnlyDuplicates" xml:space="preserve"><value>A IA só devolveu linhas que já estão na tabela ({count}). A tabela permanece inalterada.</value></data>
+  <data name="DataTable_NoNewRows" xml:space="preserve"><value>A IA não encontrou linhas novas. A tabela permanece inalterada.</value></data>
+  <data name="DataTable_TipRetryOtherExcerpt" xml:space="preserve"><value>Tente novamente – cada execução lê um excerto diferente dos documentos.</value></data>
+  <data name="DataTable_TipMoreDocuments" xml:space="preserve"><value>Ative mais documentos ou crie uma nova tabela com outro tema.</value></data>
+  <data name="DataTable_RowsAdded" xml:space="preserve"><value>✓ {count, plural, one {# linha nova adicionada} many {# linhas novas adicionadas} other {# linhas novas adicionadas}}.</value></data>
+  <data name="DataTable_RowsAddedWithDuplicates" xml:space="preserve"><value>✓ {count, plural, one {# linha nova adicionada} many {# linhas novas adicionadas} other {# linhas novas adicionadas}} ({duplicates, plural, one {# duplicado ignorado} many {# duplicados ignorados} other {# duplicados ignorados}}).</value></data>
+  <data name="DataTable_AppendFailed" xml:space="preserve"><value>⚠️ Não foi possível adicionar linhas à tabela: {error}</value></data>
+  <data name="DataTable_Deleted" xml:space="preserve"><value>✓ Tabela «{title}» eliminada.</value></data>
+  <data name="DataTable_ColumnNameEmpty" xml:space="preserve"><value>Introduza um nome de coluna.</value></data>
+  <data name="DataTable_ColumnNameTooLong" xml:space="preserve"><value>O nome da coluna é demasiado longo (máximo de {max} carateres).</value></data>
+  <data name="DataTable_ColumnNameReserved" xml:space="preserve"><value>«{name}» está reservado para a coluna de fonte.</value></data>
+  <data name="DataTable_ColumnNameExists" xml:space="preserve"><value>Já existe uma coluna «{name}».</value></data>
+  <data name="DataTable_MaxColumns" xml:space="preserve"><value>⚠️ Uma tabela pode ter, no máximo, {max} colunas.</value></data>
+  <data name="DataTable_LastColumn" xml:space="preserve"><value>⚠️ A última coluna não pode ser eliminada.</value></data>
+  <data name="DataTable_FormatCsv" xml:space="preserve"><value>CSV para Excel (*.csv)</value></data>
+  <data name="DataTable_FormatExcel" xml:space="preserve"><value>Livro do Excel (*.xlsx)</value></data>
+  <data name="DataTable_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="DataTable_Exported" xml:space="preserve"><value>✓ Exportado como {format}: {file} – {rows, plural, one {# linha} many {# linhas} other {# linhas}}</value></data>
+  <data name="DataTable_ExportedFiltered" xml:space="preserve"><value>✓ Exportado como {format}: {file} – {rows} de {total, plural, one {# linha} many {# linhas} other {# linhas}} (filtradas)</value></data>
+  <data name="DataTable_ExportFailed" xml:space="preserve"><value>⚠️ Não foi possível exportar: {error}</value></data>
+  <data name="DataTable_TipFileOpenExcel" xml:space="preserve"><value>O ficheiro ainda está aberto noutro programa (p. ex., Excel)? Feche-o e exporte novamente.</value></data>
+  <data name="Report_Generate" xml:space="preserve"><value>✨ Gerar relatório</value></data>
+  <data name="Report_SelectDocument" xml:space="preserve"><value>⚠️ Selecione pelo menos um documento à esquerda – o relatório é gerado a partir dele.</value></data>
+  <data name="Report_CustomMissing" xml:space="preserve"><value>⚠️ Para «{custom}», descreva o que o relatório deve conter.</value></data>
+  <data name="Report_Cancelled" xml:space="preserve"><value>A geração do relatório foi cancelada.</value></data>
+  <data name="Report_CreatedRepaired" xml:space="preserve"><value>✓ Relatório gerado. No entanto, a resposta da IA estava incompleta ou tinha erros, pelo que podem faltar algumas secções.</value></data>
+  <data name="Report_TipRegenerate" xml:space="preserve"><value>Gere novamente – a IA responde de forma um pouco diferente de cada vez.</value></data>
+  <data name="Report_TipFewerDocuments" xml:space="preserve"><value>Apenas para materiais muito extensos: ative menos documentos para que a resposta seja mais curta.</value></data>
+  <data name="Report_Created" xml:space="preserve"><value>✓ Relatório «{title}» com {sections, plural, one {# secção} many {# secções} other {# secções}} gerado.</value></data>
+  <data name="Report_GenerateFailed" xml:space="preserve"><value>⚠️ Não foi possível gerar o relatório: {error}</value></data>
+  <data name="Report_Deleted" xml:space="preserve"><value>✓ Relatório «{title}» eliminado.</value></data>
+  <data name="Report_VideoCount" xml:space="preserve"><value>{count, plural, one {# vídeo} many {# vídeos} other {# vídeos}}</value></data>
+  <data name="Report_AudioNone" xml:space="preserve"><value>sem som (ritmo fixo)</value></data>
+  <data name="Report_AudioAll" xml:space="preserve"><value>com som ({format})</value></data>
+  <data name="Report_AudioMixed" xml:space="preserve"><value>{withAudio} com som ({format}), {silent} sem som (ritmo fixo)</value></data>
+  <data name="Report_PlayersEstimate" xml:space="preserve"><value>Ficheiro HTML {size} · {videos} {audio}</value></data>
+  <data name="Report_FormatWord" xml:space="preserve"><value>Documento do Word (*.docx)</value></data>
+  <data name="Report_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Report_FormatText" xml:space="preserve"><value>Ficheiro de texto (*.txt)</value></data>
+  <data name="Report_FormatHtml" xml:space="preserve"><value>Página Web interativa (*.html)</value></data>
+  <data name="Report_Exported" xml:space="preserve"><value>✓ Exportado como {format}: {file}</value></data>
+  <data name="Report_ExportFailed" xml:space="preserve"><value>⚠️ Não foi possível exportar: {error}</value></data>
+  <data name="Report_TipFileOpen" xml:space="preserve"><value>O ficheiro ainda está aberto noutro programa? Feche-o e exporte novamente.</value></data>
+  <data name="Media_GeminiEstimate" xml:space="preserve"><value>{minutes} de áudio · aprox. {size} MB (WAV) · estimativa de {usd} dólares americanos com utilização paga. O escalão gratuito do Google AI Studio não tem custos (limites diários).</value></data>
+  <data name="Media_SettingSaveFailed" xml:space="preserve"><value>⚠️ Não foi possível guardar a definição de síntese de voz: {error}</value></data>
+  <data name="Media_Busy" xml:space="preserve"><value>Aguarde até a geração atual terminar.</value></data>
+  <data name="Media_BusyOperation" xml:space="preserve"><value>Aguarde até a operação atual terminar.</value></data>
+  <data name="Media_SpeechUnavailable" xml:space="preserve"><value>A opção de síntese de voz selecionada não está disponível.</value></data>
+  <data name="Media_PlayerUnavailable" xml:space="preserve"><value>O leitor de áudio não está disponível neste ambiente.</value></data>
+  <data name="Media_PlayerLoading" xml:space="preserve"><value>O leitor de áudio ainda está a carregar…</value></data>
+  <data name="Media_FilePlaybackFailed" xml:space="preserve"><value>⚠️ Não foi possível reproduzir o ficheiro de áudio: {error}</value></data>
+  <data name="Media_FfmpegSearching" xml:space="preserve"><value>A procurar o ffmpeg…</value></data>
+  <data name="Media_Mp3Unavailable" xml:space="preserve"><value>A exportação MP3 não está disponível neste ambiente.</value></data>
+  <data name="Media_FfmpegCheckFailed" xml:space="preserve"><value>Não foi possível verificar o ffmpeg: {error}</value></data>
+  <data name="Media_NoHalfFile" xml:space="preserve"><value>Não foi guardado nenhum ficheiro parcial.</value></data>
+  <data name="Media_FileOpenTip" xml:space="preserve"><value>O ficheiro ainda está aberto noutro programa? Feche-o e exporte novamente.</value></data>
+  <data name="Media_ExportFailed" xml:space="preserve"><value>⚠️ Não foi possível exportar: {error}</value></data>
+  <data name="Media_FormatMarkdown" xml:space="preserve"><value>Markdown (*.md)</value></data>
+  <data name="Media_FormatText" xml:space="preserve"><value>Ficheiro de texto (*.txt)</value></data>
+  <data name="AudioFormat_Summary" xml:space="preserve"><value>Resumo</value></data>
+  <data name="AudioFormat_Podcast" xml:space="preserve"><value>Conversa em podcast</value></data>
+  <data name="AudioFormat_Briefing" xml:space="preserve"><value>Síntese breve</value></data>
+  <data name="AudioFormat_Summary_Desc" xml:space="preserve"><value>Uma narradora resume a matéria de forma clara e coerente.</value></data>
+  <data name="AudioFormat_Podcast_Desc" xml:space="preserve"><value>Duas vozes: uma apresentadora faz perguntas, um especialista explica – um diálogo descontraído.</value></data>
+  <data name="AudioFormat_Briefing_Desc" xml:space="preserve"><value>O essencial em resumo: pontos principais e conclusões, ideal para revisão.</value></data>
+  <data name="AudioLength_Short" xml:space="preserve"><value>curto (aprox. 3 min)</value></data>
+  <data name="AudioLength_Medium" xml:space="preserve"><value>médio (aprox. 8 min)</value></data>
+  <data name="AudioLength_Long" xml:space="preserve"><value>longo (aprox. 15 min)</value></data>
+  <data name="Speaker_Narrator" xml:space="preserve"><value>Narradora</value></data>
+  <data name="Speaker_Host" xml:space="preserve"><value>Apresentadora</value></data>
+  <data name="Speaker_Expert" xml:space="preserve"><value>Especialista</value></data>
+  <data name="SpeechProvider_System" xml:space="preserve"><value>Voz do sistema (gratuita, offline)</value></data>
+  <data name="SpeechProvider_Gemini" xml:space="preserve"><value>Google Gemini TTS (nuvem, ficheiro de áudio)</value></data>
+  <data name="Speech_LocalAiHint" xml:space="preserve"><value>A sua IA local escreve o guião. Para o ler em voz alta, utilize a voz do sistema (offline) ou o Gemini TTS (ficheiro de áudio, podcast com duas vozes).</value></data>
+  <data name="Speech_NoFileExportHint" xml:space="preserve"><value>A voz do sistema não consegue exportar ficheiros – apenas lê diretamente em voz alta. Para obter um ficheiro de áudio (WAV), escolha o Gemini TTS.</value></data>
+  <data name="Speech_NoFileExportHintOffline" xml:space="preserve"><value>A voz do sistema não consegue exportar ficheiros – apenas lê diretamente em voz alta. Para obter um ficheiro de áudio (WAV), escolha a voz offline ou o Gemini TTS.</value></data>
+  <data name="Speech_NotIncluded" xml:space="preserve"><value>Esta opção de síntese de voz não está incluída nesta versão.</value></data>
+  <data name="Speech_CheckFailed" xml:space="preserve"><value>A verificação falhou: {error}</value></data>
+  <data name="Speech_Checking" xml:space="preserve"><value>A síntese de voz ainda está a ser verificada…</value></data>
+  <data name="Audio_GenerateScript" xml:space="preserve"><value>✨ Gerar guião</value></data>
+  <data name="Audio_GenerateFile" xml:space="preserve"><value>🎙️ Gerar ficheiro de áudio</value></data>
+  <data name="Audio_NoScript" xml:space="preserve"><value>Gere ou selecione primeiro um guião.</value></data>
+  <data name="Audio_NoLivePlayback" xml:space="preserve"><value>{provider} não lê diretamente em voz alta – gere primeiro o ficheiro de áudio («{button}») ou escolha a voz do sistema.</value></data>
+  <data name="Audio_SegmentCount" xml:space="preserve"><value>{count, plural, one {# segmento} many {# segmentos} other {# segmentos}}</value></data>
+  <data name="Audio_SegmentPosition" xml:space="preserve"><value>Segmento {number} de {total}</value></data>
+  <data name="Audio_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {segments} · ficheiro de áudio</value></data>
+  <data name="Audio_ProgressLive" xml:space="preserve"><value>{segments} · {minutes}</value></data>
+  <data name="Audio_ProgressLiveRemaining" xml:space="preserve"><value>{segments} · faltam {minutes}</value></data>
+  <data name="Audio_FilePreparing" xml:space="preserve"><value>A preparar o ficheiro de áudio…</value></data>
+  <data name="Audio_FilePart" xml:space="preserve"><value>A gerar a parte {number} de {total}…</value></data>
+  <data name="Audio_FileSaving" xml:space="preserve"><value>A guardar o ficheiro de áudio…</value></data>
+  <data name="Audio_FileCreated" xml:space="preserve"><value>✓ Ficheiro de áudio gerado ({duration} min, {size} MB). Reproduza-o com ▶ ou exporte-o como WAV.</value></data>
+  <data name="Audio_FileCancelled" xml:space="preserve"><value>A geração do ficheiro de áudio foi cancelada. Não foi guardado nenhum ficheiro; um ficheiro de áudio existente permanece inalterado.</value></data>
+  <data name="Audio_FileUnchangedTip" xml:space="preserve"><value>Não foi guardado nenhum ficheiro parcial; um ficheiro de áudio existente permanece inalterado.</value></data>
+  <data name="Audio_FileFailed" xml:space="preserve"><value>⚠️ Não foi possível gerar o ficheiro de áudio: {error}</value></data>
+  <data name="Audio_FileDeleteFailed" xml:space="preserve"><value>⚠️ Não foi possível eliminar o ficheiro de áudio (ainda está em utilização). Tente novamente mais tarde.</value></data>
+  <data name="Audio_FileDeleted" xml:space="preserve"><value>✓ Ficheiro de áudio eliminado. O guião é mantido.</value></data>
+  <data name="Audio_FileExported" xml:space="preserve"><value>✓ Ficheiro de áudio exportado: {file}</value></data>
+  <data name="Audio_FileExportFailed" xml:space="preserve"><value>⚠️ Não foi possível exportar o ficheiro de áudio: {error}</value></data>
+  <data name="Audio_SelectDocument" xml:space="preserve"><value>⚠️ Selecione pelo menos um documento à esquerda – o episódio áudio é gerado a partir dele.</value></data>
+  <data name="Audio_ScriptCancelled" xml:space="preserve"><value>A geração do guião foi cancelada.</value></data>
+  <data name="Audio_ScriptInfo" xml:space="preserve"><value>{segments}, {minutes}</value></data>
+  <data name="Audio_ScriptCreatedRepaired" xml:space="preserve"><value>✓ Guião gerado ({info}). No entanto, a resposta da IA estava incompleta – pode faltar o final.</value></data>
+  <data name="Audio_TipEditScript" xml:space="preserve"><value>Pode editar e completar o guião diretamente.</value></data>
+  <data name="Audio_TipShorter" xml:space="preserve"><value>Para obter respostas completas, escolha uma duração mais curta ou introduza um foco.</value></data>
+  <data name="Audio_ScriptCreatedPlain" xml:space="preserve"><value>✓ Guião gerado ({info}). A IA devolveu texto simples; foi dividido em segmentos.</value></data>
+  <data name="Audio_TipCheckSpeakers" xml:space="preserve"><value>Verifique os oradores e os segmentos e ajuste-os, se necessário.</value></data>
+  <data name="Audio_ScriptCreated" xml:space="preserve"><value>✓ Guião «{title}» gerado ({info}).</value></data>
+  <data name="Audio_ScriptFailed" xml:space="preserve"><value>⚠️ Não foi possível gerar o guião: {error}</value></data>
+  <data name="Audio_Deleted" xml:space="preserve"><value>✓ Episódio «{title}» eliminado.</value></data>
+  <data name="Audio_NewSegmentText" xml:space="preserve"><value>Novo segmento.</value></data>
+  <data name="Audio_SaveFailed" xml:space="preserve"><value>⚠️ Não foi possível guardar: {error}</value></data>
+  <data name="Audio_ScriptExported" xml:space="preserve"><value>✓ Guião exportado como {format}: {file}</value></data>
+  <data name="Audio_Mp3NeedsFile" xml:space="preserve"><value>Gere primeiro um ficheiro de áudio (Gemini TTS).</value></data>
+  <data name="Audio_Mp3Estimate" xml:space="preserve"><value>aprox. {size} MB (MP3, {kbps} kbit/s mono)</value></data>
+  <data name="Audio_Mp3Exported" xml:space="preserve"><value>✓ MP3 exportado: {file}</value></data>
+  <data name="Audio_Mp3Cancelled" xml:space="preserve"><value>A exportação MP3 foi cancelada. Não foi guardado nenhum ficheiro parcial.</value></data>
+  <data name="Audio_Mp3Failed" xml:space="preserve"><value>⚠️ Não foi possível exportar o MP3: {error}</value></data>
+  <data name="Video_Generate" xml:space="preserve"><value>🎬 Gerar vídeo</value></data>
+  <data name="Video_GenerateAudio" xml:space="preserve"><value>🎙️ Gerar áudio</value></data>
+  <data name="Video_AssembleAudio" xml:space="preserve"><value>Juntar áudio</value></data>
+  <data name="Video_SourcesUnknown" xml:space="preserve"><value>Não está guardado a partir de que documentos a apresentação foi gerada (apresentação mais antiga). Verifique os diapositivos antes de gerar.</value></data>
+  <data name="Video_SourcesMatch" xml:space="preserve"><value>Gerado a partir de: {sources}</value></data>
+  <data name="Video_SourcesMismatch" xml:space="preserve"><value>A apresentação provém de: {sources}. Selecionados: {selected}.</value></data>
+  <data name="Video_NoDocumentChecked" xml:space="preserve"><value>nenhum documento</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ Este perfil ainda não tem nenhuma apresentação. Crie uma no separador Apresentação ou gere aqui novos diapositivos.</value></data>
+  <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ Selecione pelo menos um documento à esquerda para gerar novos diapositivos.</value></data>
+  <data name="Video_BusySlides" xml:space="preserve"><value>A IA está a estruturar o conteúdo e a escrever os diapositivos…</value></data>
+  <data name="Video_BusyNarration" xml:space="preserve"><value>A IA está a escrever a narração dos diapositivos…</value></data>
+  <data name="Video_SceneCount" xml:space="preserve"><value>{count, plural, one {# cena} many {# cenas} other {# cenas}}</value></data>
+  <data name="Video_CreatedInfo" xml:space="preserve"><value>{scenes}, {minutes}</value></data>
+  <data name="Video_FilledFromNotes" xml:space="preserve"><value>Para {count, plural, one {# diapositivo} many {# diapositivos} other {# diapositivos}}, a IA não devolveu texto; aí é utilizado o texto das notas do orador ou dos pontos.</value></data>
+  <data name="Video_ResponseIncomplete" xml:space="preserve"><value>No entanto, a resposta da IA estava incompleta.</value></data>
+  <data name="Video_CreatedWithNote" xml:space="preserve"><value>✓ Vídeo «{title}» gerado ({info}). {note}</value></data>
+  <data name="Video_TipEditNarration" xml:space="preserve"><value>Pode editar a narração de cada cena com um duplo clique.</value></data>
+  <data name="Video_Created" xml:space="preserve"><value>✓ Vídeo «{title}» gerado ({info}). Reproduza-o com ▶.</value></data>
+  <data name="Video_Cancelled" xml:space="preserve"><value>A geração do vídeo foi cancelada.</value></data>
+  <data name="Video_Failed" xml:space="preserve"><value>⚠️ Não foi possível gerar o vídeo: {error}</value></data>
+  <data name="Video_SlidesRefreshed" xml:space="preserve"><value>✓ Diapositivos atualizados ({count, plural, one {# diapositivo} many {# diapositivos} other {# diapositivos}}). Os novos diapositivos utilizam o texto das notas do orador; a narração existente é mantida.</value></data>
+  <data name="Video_Deleted" xml:space="preserve"><value>✓ Vídeo «{title}» eliminado.</value></data>
+  <data name="Video_FormatMarkdown" xml:space="preserve"><value>Ficheiro Markdown (*.md)</value></data>
+  <data name="Video_ScriptExported" xml:space="preserve"><value>✓ Narração exportada: {file}</value></data>
+  <data name="Video_NoVideo" xml:space="preserve"><value>Gere ou selecione primeiro um vídeo.</value></data>
+  <data name="Video_AudioOutdated" xml:space="preserve"><value>A narração ou os diapositivos foram alterados – gere novamente o áudio (só são processadas as cenas alteradas) ou escolha a voz do sistema.</value></data>
+  <data name="Video_NoLivePlayback" xml:space="preserve"><value>{provider} não lê diretamente em voz alta – gere primeiro o áudio («{button}») ou escolha a voz do sistema.</value></data>
+  <data name="Video_NoNarration" xml:space="preserve"><value>Nenhuma cena tem narração.</value></data>
+  <data name="Video_EstimateScenes" xml:space="preserve"><value>{scenes} · {estimate}</value></data>
+  <data name="Video_ScenesOfTotal" xml:space="preserve"><value>{count} de {total, plural, one {# cena} many {# cenas} other {# cenas}}</value></data>
+  <data name="Video_AudioAssembling" xml:space="preserve"><value>A juntar o áudio…</value></data>
+  <data name="Video_AudioPreparing" xml:space="preserve"><value>A preparar o áudio…</value></data>
+  <data name="Video_AudioSceneProgress" xml:space="preserve"><value>A gerar a cena {number} de {total} (diapositivo {slide})…</value></data>
+  <data name="Video_AudioNothingNew" xml:space="preserve"><value>Não foi necessário gerar novamente nenhuma cena.</value></data>
+  <data name="Video_AudioScenesNew" xml:space="preserve"><value>{count, plural, one {# cena gerada novamente} many {# cenas geradas novamente} other {# cenas geradas novamente}}.</value></data>
+  <data name="Video_AudioDone" xml:space="preserve"><value>✓ Áudio pronto ({duration} min). {fresh} Reproduza-o com ▶.</value></data>
+  <data name="Video_AudioCancelled" xml:space="preserve"><value>A geração foi cancelada. Concluído: {done} de {total, plural, one {# cena} many {# cenas} other {# cenas}} – o que já está concluído permanece guardado e, da próxima vez, só será processado o resto. Não foi guardado nenhum ficheiro parcial.</value></data>
+  <data name="Video_AudioPartialTip" xml:space="preserve"><value>Concluído: {done} de {total, plural, one {# cena} many {# cenas} other {# cenas}} – o que já está concluído permanece guardado; não foi guardado nenhum ficheiro parcial.</value></data>
+  <data name="Video_AudioFailed" xml:space="preserve"><value>⚠️ Não foi possível gerar o áudio: {error}</value></data>
+  <data name="Video_AudioUnchangedTip" xml:space="preserve"><value>Não foi guardado nenhum ficheiro parcial; os ficheiros de áudio existentes permanecem inalterados.</value></data>
+  <data name="Video_AudioDeleteFailed" xml:space="preserve"><value>⚠️ Não foi possível eliminar os ficheiros de áudio (ainda estão em utilização). Tente novamente mais tarde.</value></data>
+  <data name="Video_AudioDeleted" xml:space="preserve"><value>✓ Áudio eliminado. A narração é mantida.</value></data>
+  <data name="Video_SlideCount" xml:space="preserve"><value>{count, plural, one {# diapositivo} many {# diapositivos} other {# diapositivos}}</value></data>
+  <data name="Video_SlidePosition" xml:space="preserve"><value>Diapositivo {number} de {total}</value></data>
+  <data name="Video_Progress" xml:space="preserve"><value>{position} / {duration} · {scene}</value></data>
+  <data name="Video_ProgressApprox" xml:space="preserve"><value>{position} / aprox. {duration} · {scene}</value></data>
+  <data name="Video_ProgressFile" xml:space="preserve"><value>{position} / {duration} · {scene} · ficheiro de áudio</value></data>
+  <data name="Video_HtmlEstimateAssemble" xml:space="preserve"><value>{size} · com som ({format}) · o áudio é juntado antes, sem custos</value></data>
+  <data name="Video_HtmlEstimateAudio" xml:space="preserve"><value>{size} · com som ({format})</value></data>
+  <data name="Video_HtmlEstimateSilent" xml:space="preserve"><value>{size} · sem som</value></data>
+  <data name="Video_HtmlBusy" xml:space="preserve"><value>A criar o ficheiro HTML…</value></data>
+  <data name="Video_HtmlMp3Busy" xml:space="preserve"><value>A converter o som para MP3…</value></data>
+  <data name="Video_HtmlWriting" xml:space="preserve"><value>A escrever o ficheiro HTML…</value></data>
+  <data name="Video_HtmlSavedAudio" xml:space="preserve"><value>✓ Ficheiro HTML guardado ({size} MB, com som em {format}): {file}</value></data>
+  <data name="Video_HtmlSavedSilent" xml:space="preserve"><value>✓ Ficheiro HTML guardado ({size} MB, sem som – os diapositivos avançam a um ritmo fixo): {file}</value></data>
+  <data name="Video_HtmlFailed" xml:space="preserve"><value>⚠️ Não foi possível exportar o HTML: {error}</value></data>
+  <data name="Video_Mp4Unavailable" xml:space="preserve"><value>A exportação MP4 não está disponível neste ambiente.</value></data>
+  <data name="Video_Mp4CheckFailed" xml:space="preserve"><value>Não foi possível verificar os requisitos para MP4: {error}</value></data>
+  <data name="Video_Mp4Estimate" xml:space="preserve"><value>{slides} · {duration} min · ficheiro {size} · a exportação demora {time} · {audio}</value></data>
+  <data name="Video_Mp4WithAudio" xml:space="preserve"><value>com som (AAC)</value></data>
+  <data name="Video_Mp4Silent" xml:space="preserve"><value>sem som, ritmo fixo</value></data>
+  <data name="Video_Mp4SavedAudio" xml:space="preserve"><value>✓ MP4 guardado ({size} MB, com som): {file}</value></data>
+  <data name="Video_Mp4SavedSilent" xml:space="preserve"><value>✓ MP4 guardado ({size} MB, sem som – os diapositivos avançam a um ritmo fixo): {file}</value></data>
+  <data name="Video_Mp4Busy" xml:space="preserve"><value>A criar o ficheiro MP4…</value></data>
+  <data name="Video_SelectVideo" xml:space="preserve"><value>Selecione primeiro um vídeo.</value></data>
+  <data name="Video_AssembleFirst" xml:space="preserve"><value>Utilize primeiro «{button}».</value></data>
+  <data name="Video_GenerateAudioFirst" xml:space="preserve"><value>Gere primeiro o áudio com o Gemini TTS.</value></data>
+  <data name="Video_Mp3TrackProgress" xml:space="preserve"><value>A converter a faixa de áudio ({percent}%)…</value></data>
+  <data name="Video_Mp3TrackSaved" xml:space="preserve"><value>✓ Faixa de áudio guardada como MP3: {file}</value></data>
+  <data name="Video_Mp3TrackBusy" xml:space="preserve"><value>A guardar a faixa de áudio como MP3…</value></data>
+  <data name="Video_ExportCancelled" xml:space="preserve"><value>A exportação foi cancelada. Não foi guardado nenhum ficheiro parcial; os ficheiros temporários foram eliminados.</value></data>
+  <data name="Video_ReportVideoMissing" xml:space="preserve"><value>⚠️ O vídeo do relatório já não existe (eliminado ou noutro perfil).</value></data>
+  <data name="Speech_Recheck" xml:space="preserve"><value>↻ Verificar novamente</value></data>
+  <data name="Voice_WindowsInstallHint" xml:space="preserve"><value>Instale {language, select, de {uma voz alemã} en {uma voz inglesa} fr {uma voz francesa} es {uma voz espanhola} it {uma voz italiana} pt {uma voz portuguesa} nl {uma voz neerlandesa} pl {uma voz polaca} other {uma voz para o idioma}} no Windows: Definições › Hora e idioma › Idioma e região › {language, select, de {Alemão} en {Inglês} fr {Francês} es {Espanhol} it {Italiano} pt {Português} nl {Neerlandês} pl {Polaco} other {o idioma}} (se não existir, primeiro «Adicionar um idioma») › Opções de idioma › transferir «Conversão de texto em voz» (no Windows 11, em alternativa: Hora e idioma › Voz › Gerir vozes › Adicionar vozes). Em seguida, reinicie o StudyScope.</value></data>
+  <data name="Voice_LinuxNoSpeech" xml:space="preserve"><value>No Linux, o componente de browser integrado (WebKitGTK) muitas vezes não suporta a síntese de voz. Utilize antes o Gemini TTS – também cria um ficheiro de áudio.</value></data>
+  <data name="Voice_LinuxNoSpeechOffline" xml:space="preserve"><value>No Linux, o componente de browser integrado (WebKitGTK) muitas vezes não suporta a síntese de voz. Utilize antes a voz offline ou o Gemini TTS – também criam um ficheiro de áudio.</value></data>
+  <data name="Voice_NotSupported" xml:space="preserve"><value>O seu sistema não disponibiliza síntese de voz.</value></data>
+  <data name="Voice_UseGemini" xml:space="preserve"><value>Utilize o Gemini TTS para gerar o episódio como ficheiro de áudio.</value></data>
+  <data name="Voice_UseOfflineOrGemini" xml:space="preserve"><value>Utilize a voz offline ou o Gemini TTS para criar o resumo como ficheiro de áudio.</value></data>
+  <data name="Voice_NoneInstalled" xml:space="preserve"><value>Não está instalada nenhuma voz.</value></data>
+  <data name="Voice_NoMatchingLanguage" xml:space="preserve"><value>Pronto – mas não foi encontrada nenhuma voz {language, select, de {alemã} en {inglesa} fr {francesa} es {espanhola} it {italiana} pt {portuguesa} nl {neerlandesa} pl {polaca} other {adequada}}; o texto é lido com uma voz de outro idioma.</value></data>
+  <data name="Voice_OnlyOnline" xml:space="preserve"><value>Pronto – {count, plural, one {# voz {language, select, de {alemã} en {inglesa} fr {francesa} es {espanhola} it {italiana} pt {portuguesa} nl {neerlandesa} pl {polaca} other {adequada}} online} many {# vozes {language, select, de {alemãs} en {inglesas} fr {francesas} es {espanholas} it {italianas} pt {portuguesas} nl {neerlandesas} pl {polacas} other {adequadas}} online} other {# vozes {language, select, de {alemãs} en {inglesas} fr {francesas} es {espanholas} it {italianas} pt {portuguesas} nl {neerlandesas} pl {polacas} other {adequadas}} online}}. As vozes online enviam o texto para o fornecedor (Microsoft); não está instalada nenhuma voz {language, select, de {alemã} en {inglesa} fr {francesa} es {espanhola} it {italiana} pt {portuguesa} nl {neerlandesa} pl {polaca} other {adequada}} offline.</value></data>
+  <data name="Voice_Ready" xml:space="preserve"><value>Pronto – {count, plural, one {# voz {language, select, de {alemã} en {inglesa} fr {francesa} es {espanhola} it {italiana} pt {portuguesa} nl {neerlandesa} pl {polaca} other {adequada}} disponível} many {# vozes {language, select, de {alemãs} en {inglesas} fr {francesas} es {espanholas} it {italianas} pt {portuguesas} nl {neerlandesas} pl {polacas} other {adequadas}} disponíveis} other {# vozes {language, select, de {alemãs} en {inglesas} fr {francesas} es {espanholas} it {italianas} pt {portuguesas} nl {neerlandesas} pl {polacas} other {adequadas}} disponíveis}}.</value></data>
+  <data name="Voice_WindowsMoreVoices" xml:space="preserve"><value>Mais {language, select, de {vozes alemãs (p. ex., «Stefan»)} en {vozes inglesas (p. ex., «David»)} fr {vozes francesas} es {vozes espanholas} it {vozes italianas} pt {vozes portuguesas} nl {vozes neerlandesas} pl {vozes polacas} other {vozes para o idioma}} no Windows: Definições › Hora e idioma › Idioma e região › {language, select, de {Alemão} en {Inglês} fr {Francês} es {Espanhol} it {Italiano} pt {Português} nl {Neerlandês} pl {Polaco} other {o idioma}} › Opções de idioma › transferir «Conversão de texto em voz». Em seguida, utilize «{recheck}» aqui ou reinicie o StudyScope.</value></data>
+  <data name="Voice_OnlyOneVoice" xml:space="preserve"><value>Só está instalada uma voz {language, select, de {alemã} en {inglesa} fr {francesa} es {espanhola} it {italiana} pt {portuguesa} nl {neerlandesa} pl {polaca} other {adequada}} para dois oradores – ambos soam iguais.</value></data>
+  <data name="Voice_NoMatchingGender" xml:space="preserve"><value>Nenhuma voz {gender, select, male {masculina} other {feminina}} {language, select, de {alemã} en {inglesa} fr {francesa} es {espanhola} it {italiana} pt {portuguesa} nl {neerlandesa} pl {polaca} other {adequada}} instalada para «{role}» – é utilizada a voz «{voice}».</value></data>
+  <data name="Appearance_LanguageSystem" xml:space="preserve"><value>Igual ao sistema</value></data>
+  <data name="Profile_DefaultName" xml:space="preserve"><value>Predefinido</value></data>
+  <data name="OutputLanguage_FollowUi" xml:space="preserve"><value>Igual à interface</value></data>
+  <data name="OutputLanguage_FollowDocuments" xml:space="preserve"><value>Igual aos materiais</value></data>
+  <data name="OutputLanguage_Hint" xml:space="preserve"><value>Aplica-se a novos resultados neste perfil; no chat, a partir da próxima pergunta. Os resultados existentes mantêm o seu idioma, mesmo quando os completa.</value></data>
+  <data name="OutputLanguage_DocumentsHint" xml:space="preserve"><value>De momento, só é possível detetar estes idiomas: {languages}. Se o idioma dos seus documentos não for claro, é utilizado o idioma da interface.</value></data>
+  <data name="OutputLanguage_BadgeTooltip" xml:space="preserve"><value>Idioma do conteúdo: {language}</value></data>
+  <data name="Fallback_Titled" xml:space="preserve"><value>{kind}: {source}</value></data>
+  <data name="Fallback_Documents" xml:space="preserve"><value>Documentos: {profile}</value></data>
+  <data name="Settings_NumberedLabel" xml:space="preserve"><value>{number}. {label}</value></data>
+  <data name="OutputLanguage_Saved" xml:space="preserve"><value>✓ Guardado</value></data>
+  <data name="OutputLanguage_SaveFailed" xml:space="preserve"><value>Não foi possível guardar o idioma: {error}</value></data>
+  <data name="Menu_SettingsWebSearch" xml:space="preserve"><value>Pesquisa na Web</value></data>
+  <data name="WebSearch_ProviderNone" xml:space="preserve"><value>Nenhum serviço de pesquisa</value></data>
+  <data name="WebSearch_TestOk" xml:space="preserve"><value>✓ A ligação a {provider} funciona ({count, plural, one {# resultado} many {# resultados} other {# resultados}} para «StudyScope»).</value></data>
+  <data name="WebSearch_TestFailed" xml:space="preserve"><value>O teste falhou: {error}</value></data>
+  <data name="WebSearch_Saved" xml:space="preserve"><value>✓ Definições da pesquisa na Web guardadas.</value></data>
+  <data name="WebSearch_KeyMissing" xml:space="preserve"><value>Introduza a chave de API da Tavily.</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>Introduza um endereço válido da instância SearXNG (http ou https, por exemplo http://localhost:8888).</value></data>
+  <data name="WebSearch_Verifying" xml:space="preserve"><value>A verificar o acesso a {provider}…</value></data>
+  <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ Acesso a {provider} verificado, definições guardadas.</value></data>
+  <data name="WebSearch_Usage" xml:space="preserve"><value>Utilizados este mês segundo a Tavily: {used} de {limitCount, plural, one {{limit} credit} many {{limit} credits} other {{limit} credits}}. A Tavily pode contabilizar as pesquisas novas só mais tarde.</value></data>
+  <data name="WebSearch_UsageNoLimit" xml:space="preserve"><value>Utilizados este mês segundo a Tavily: {usedCount, plural, one {{used} credit} many {{used} credits} other {{used} credits}}. A Tavily pode contabilizar as pesquisas novas só mais tarde.</value></data>
+  <data name="WebSearch_CheckUsedCredit" xml:space="preserve"><value>A verificação sem pesquisa não estava disponível – a verificação precisou de uma pesquisa (1 credit).</value></data>
+  <data name="WebSearch_VerifyRejected" xml:space="preserve"><value>Não guardado: {error}</value></data>
+  <data name="WebSearch_VerifyUnreachable" xml:space="preserve"><value>Não foi possível verificar o acesso: {error} Pode guardar as definições mesmo assim.</value></data>
+  <data name="WebSearch_SavedLimit" xml:space="preserve"><value>Guardado – o acesso é válido, mas: {error}</value></data>
+  <data name="WebSearch_SavedUnverified" xml:space="preserve"><value>Guardado, mas não verificado. A próxima pesquisa na Web mostrará se o acesso funciona.</value></data>
+  <data name="WebSearch_KeyFormatWarning" xml:space="preserve"><value>As chaves da Tavily começam normalmente por «tvly-». Verifique se a chave foi colada por completo.</value></data>
+  <data name="KeyProtection_WindowsAccount" xml:space="preserve"><value>🔒 A chave é guardada encriptada e associada à sua conta do Windows.</value></data>
+  <data name="KeyProtection_Fallback" xml:space="preserve"><value>Neste sistema, as chaves são apenas ofuscadas, não protegidas pelo sistema operativo. Qualquer pessoa que copie os seus dados de utilizador pode lê-las.</value></data>
+  <data name="KeyProtection_Unreadable" xml:space="preserve"><value>Não é possível ler aqui a chave guardada, porque foi guardada noutro computador ou noutra conta de utilizador. Introduza-a novamente.</value></data>
+  <data name="KeyProtection_Discard" xml:space="preserve"><value>Remover chave guardada</value></data>
+  <data name="KeyProtection_Keyring" xml:space="preserve"><value>🔒 A chave é guardada encriptada; a chave de encriptação fica no porta-chaves da sua conta Linux.</value></data>
+  <data name="KeyProtection_KeyringLocked" xml:space="preserve"><value>🔒 Protegida pelo porta-chaves da sua conta Linux (atualmente bloqueado).</value></data>
+  <data name="KeyProtection_FallbackNoService" xml:space="preserve"><value>Não foi encontrado nenhum serviço de porta-chaves (por exemplo, GNOME Keyring ou KWallet): as chaves são apenas ofuscadas. Qualquer pessoa que copie os seus dados de utilizador pode lê-las.</value></data>
+  <data name="KeyProtection_FallbackNoDefault" xml:space="preserve"><value>Não está configurado nenhum porta-chaves predefinido (por exemplo, sem início de sessão no ambiente de trabalho): as chaves são apenas ofuscadas. Qualquer pessoa que copie os seus dados de utilizador pode lê-las.</value></data>
+  <data name="KeyProtection_Locked" xml:space="preserve"><value>A chave guardada está no porta-chaves bloqueado. É mantida e será desbloqueada quando guardar ou testar a ligação.</value></data>
+  <data name="KeyProtection_UnlockFailed" xml:space="preserve"><value>⚠️ O porta-chaves permaneceu bloqueado – a chave guardada não está disponível. Desbloqueie-o quando o StudyScope o pedir.</value></data>
+  <data name="Keyring_Waiting" xml:space="preserve"><value>🔒 A aguardar o desbloqueio do porta-chaves… Confirme na janela do porta-chaves.</value></data>
+  <data name="SpeechProvider_Piper" xml:space="preserve"><value>Voz offline (gratuita, local, ficheiro de áudio)</value></data>
+  <data name="Media_OfflineEstimate" xml:space="preserve"><value>{minutes} de áudio · aprox. {size} MB (WAV) · gratuito, sem Internet</value></data>
+  <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Programa (Piper)</value></data>
+  <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Programa e voz «{voice}»</value></data>
+  <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Voz «{voice}»</value></data>
+  <data name="OfflineVoice_Installed" xml:space="preserve"><value>Transferido</value></data>
+  <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Não transferido</value></data>
+  <data name="OfflineVoice_Female" xml:space="preserve"><value>feminina</value></data>
+  <data name="OfflineVoice_Male" xml:space="preserve"><value>masculina</value></data>
+  <data name="OfflineVoice_Size" xml:space="preserve"><value>aprox. {size} MB</value></data>
+  <data name="OfflineVoice_ConfirmDownload" xml:space="preserve"><value>Transferir {item}? Aprox. {size} MB de {source}. Nenhum texto sai do seu computador – só são obtidos os ficheiros. Cada ficheiro é verificado com a respetiva soma de verificação.</value></data>
+  <data name="OfflineVoice_SourceGitHub" xml:space="preserve"><value>GitHub (versão do StudyScope)</value></data>
+  <data name="OfflineVoice_SourceHuggingFace" xml:space="preserve"><value>Hugging Face (rhasspy/piper-voices)</value></data>
+  <data name="OfflineVoice_SourceBoth" xml:space="preserve"><value>GitHub e Hugging Face</value></data>
+  <data name="OfflineVoice_Progress" xml:space="preserve"><value>{item}: {percent}% de {size} MB</value></data>
+  <data name="OfflineVoice_Done" xml:space="preserve"><value>Transferência e verificação concluídas: {item}.</value></data>
+  <data name="OfflineVoice_Cancelled" xml:space="preserve"><value>Transferência cancelada – os ficheiros incompletos foram removidos.</value></data>
+  <data name="OfflineVoice_Removed" xml:space="preserve"><value>Removido: {item}.</value></data>
+  <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>Não foi possível remover completamente: {item} (ficheiro em utilização?). Aguarde que terminem as gerações em curso e tente novamente.</value></data>
+  <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>A voz offline (ficheiros de áudio gerados localmente e sem custos) está disponível para Windows e Linux (64 bits, x64). Neste sistema, pode utilizar a voz do sistema ou o Gemini TTS.</value></data>
+  <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>Este sistema Linux é demasiado antigo para a voz offline (glibc {found}, requer {required} ou posterior). Funciona no Ubuntu 22.04, Debian 12, Fedora 35 ou posterior – até lá, pode utilizar a voz do sistema ou o Gemini TTS.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>A voz offline precisa do runtime do Microsoft Visual C++ (x64), que está em falta. O StudyScope não o inclui – instale-o com o instalador oficial da Microsoft e, em seguida, verifique novamente.</value></data>
+  <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>O programa da voz offline ainda não está disponível para esta versão do StudyScope.</value></data>
+  <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>Não foi possível abrir o endereço: {url}</value></data>
+  <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>O programa só é necessário juntamente com as vozes; remova-o se já não utilizar a voz offline.</value></data>
+  <data name="OfflineVoice_DoneBoth" xml:space="preserve"><value>O programa e a voz «{voice}» foram transferidos e verificados.</value></data>
+  <data name="OfflineVoice_UpdateAvailable" xml:space="preserve"><value>Atualização do programa disponível (aprox. {size} MB)</value></data>
+  <data name="OfflineVoice_UpdateItem" xml:space="preserve"><value>Atualização do programa (Piper {version})</value></data>
+  <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>Transferir {item}? Aprox. {size} MB de {source}. Nenhum texto sai do seu computador – só são obtidos os ficheiros. Cada ficheiro é verificado com a respetiva soma de verificação. A versão anterior (Piper {old}) só é removida depois de a atualização ser concluída com êxito; as suas vozes são mantidas.</value></data>
+  <data name="OfflineVoice_Updated" xml:space="preserve"><value>O programa foi atualizado (Piper {version}) e verificado. As suas vozes são mantidas.</value></data>
+</root>

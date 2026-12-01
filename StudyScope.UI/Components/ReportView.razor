@@ -212,7 +212,7 @@
                             <button type="button" class="rp-btn" style="background: #2b579a;" title="@UiStrings.Report_WordTitle" @onclick="() => ExportAsync(ReportExportFormat.Word)">📝 Word</button> @* ss:feste-farbe – Word-Markenfarbe *@
                             <button type="button" class="rp-btn" style="background: var(--ss-secondary);" title="@UiStrings.Report_PdfTitle" @onclick="PrintAsync">🖨️ PDF</button>
                             <button type="button" class="rp-btn" style="background: var(--ss-info);" title="@UiStrings.Report_MarkdownTitle" @onclick="() => ExportAsync(ReportExportFormat.Markdown)">📄 Markdown</button>
-                            <button type="button" class="rp-btn" style="background: var(--ss-strong);" title="@UiStrings.Report_TextTitle" @onclick="() => ExportAsync(ReportExportFormat.Text)">🗒️ Text</button>
+                            <button type="button" class="rp-btn" style="background: var(--ss-strong);" title="@UiStrings.Report_TextTitle" @onclick="() => ExportAsync(ReportExportFormat.Text)">🗒️ @UiStrings.Common_FormatText</button>
                             <button type="button" class="rp-btn" style="background: var(--ss-purple);" disabled="@RepVm.IsBusy" title="@UiStrings.Report_HtmlTitle" @onclick="() => ExportAsync(ReportExportFormat.Html)">@UiStrings.Report_HtmlButton</button>
                         </div>
                     </div>

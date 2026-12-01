@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Menu_Trigger" xml:space="preserve"><value>Menu</value></data>
+  <data name="Menu_TriggerTitle" xml:space="preserve"><value>Menu (plik, ustawienia, pomoc)</value></data>
+  <data name="Tabs_Label" xml:space="preserve"><value>Sekcje</value></data>
+  <data name="Tabs_More" xml:space="preserve"><value>» Więcej</value></data>
+  <data name="Tabs_MoreLabel" xml:space="preserve"><value>Więcej sekcji</value></data>
+  <data name="Status_Documents" xml:space="preserve"><value>Dokumenty: &lt;b&gt;{total}&lt;/b&gt; (aktywne: {active})</value></data>
+  <data name="Status_Chunks" xml:space="preserve"><value>Wczytane fragmenty: &lt;b&gt;{count}&lt;/b&gt;</value></data>
+  <data name="Status_AudioTitle" xml:space="preserve"><value>Odtwarzany jest odcinek audio (działa we wszystkich kartach)</value></data>
+  <data name="Status_AudioPaused" xml:space="preserve"><value>wstrzymano</value></data>
+  <data name="Status_AudioPlaying" xml:space="preserve"><value>odtwarzanie</value></data>
+  <data name="Status_VideoTitle" xml:space="preserve"><value>Odtwarzane jest wideo (działa we wszystkich kartach)</value></data>
+  <data name="Status_ZoomTitle" xml:space="preserve"><value>Powiększenie interfejsu: {percent}. Kliknij, aby przywrócić rozmiar domyślny.</value></data>
+  <data name="Status_VideoPaused" xml:space="preserve"><value>wstrzymano</value></data>
+  <data name="Status_VideoPlaying" xml:space="preserve"><value>odtwarzanie</value></data>
+  <data name="Status_Ai" xml:space="preserve"><value>AI:</value></data>
+  <data name="Status_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Status_WebOn" xml:space="preserve"><value>🌐 Sieć wł.</value></data>
+  <data name="Status_WebOnTitle" xml:space="preserve"><value>Wyszukiwanie w sieci na czacie jest włączone dla tego profilu ({provider}).</value></data>
+  <data name="Common_Resume" xml:space="preserve"><value>Wznów</value></data>
+  <data name="Common_Pause" xml:space="preserve"><value>Wstrzymaj</value></data>
+  <data name="Common_Stop" xml:space="preserve"><value>Zatrzymaj</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Anuluj</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Zamknij</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="Common_Create" xml:space="preserve"><value>Utwórz</value></data>
+  <data name="NewProfile_Title" xml:space="preserve"><value>Utwórz nowy profil</value></data>
+  <data name="NewProfile_Prompt" xml:space="preserve"><value>Wpisz nazwę nowej dziedziny:</value></data>
+  <data name="NewProfile_Placeholder" xml:space="preserve"><value>np. prawo cywilne, prawo podatkowe, fizyka…</value></data>
+  <data name="Support_Title" xml:space="preserve"><value>❤ Wesprzyj StudyScope</value></data>
+  <data name="Support_Text1" xml:space="preserve"><value>StudyScope to bezpłatny projekt open source na licencji Apache License 2.0. Program pozostaje bezpłatny – bez reklam, bez subskrypcji i bez funkcji odblokowywanych dopiero po wpłacie darowizny.</value></data>
+  <data name="Support_Text2" xml:space="preserve"><value>Jeśli StudyScope pomaga ci w nauce, będę wdzięczny za dobrowolne wsparcie. Pomaga ono rozwijać program i utrzymywać go dla systemów Windows i Linux.</value></data>
+  <data name="Support_Text3" xml:space="preserve"><value>Darowizny obsługuje PayPal. Przycisk otwiera stronę darowizny w przeglądarce; sama aplikacja StudyScope nie przesyła przy tym żadnych danych.</value></data>
+  <data name="Support_OpenFailed" xml:space="preserve"><value>Nie można otworzyć przeglądarki. Możesz skopiować adres:</value></data>
+  <data name="Support_Open" xml:space="preserve"><value>❤ Otwórz w przeglądarce</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Informacje o StudyScope</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>Program do nauki z obsługą lokalnych modeli LLM.</value></data>
+  <data name="About_Developer" xml:space="preserve"><value>Autor:</value></data>
+  <data name="About_DeveloperValue" xml:space="preserve"><value>Alexander Schwitalla (Forchheim, Górna Frankonia, Niemcy)</value></data>
+  <data name="About_Formats" xml:space="preserve"><value>Obsługiwane formaty:</value></data>
+  <data name="About_Architecture" xml:space="preserve"><value>Architektura:</value></data>
+  <data name="About_Description" xml:space="preserve"><value>Stworzony do celowego wyszukiwania wiedzy we własnych materiałach – z czatem o dokumentach, fiszkami, mapą myśli, prezentacją, quizem, tabelami danych, raportami, podsumowaniami audio i filmami objaśniającymi z lektorem.</value></data>
+  <data name="About_License" xml:space="preserve"><value>Licencja:</value></data>
+  <data name="About_LicensedUnder" xml:space="preserve"><value>Na licencji</value></data>
+  <data name="About_Source" xml:space="preserve"><value>Kod źródłowy:</value></data>
+  <data name="About_Contact" xml:space="preserve"><value>Kontakt / opinie:</value></data>
+  <data name="Sidebar_ResizerLabel" xml:space="preserve"><value>Szerokość paska bocznego</value></data>
+  <data name="Sidebar_ResizerTitle" xml:space="preserve"><value>Przeciągnij, aby zmienić szerokość; dwukrotne kliknięcie: szerokość domyślna</value></data>
+  <data name="Sidebar_Show" xml:space="preserve"><value>Pokaż pasek boczny</value></data>
+  <data name="Sidebar_Hide" xml:space="preserve"><value>Ukryj pasek boczny</value></data>
+  <data name="Sidebar_ActiveDocsShow" xml:space="preserve"><value>Aktywne dokumenty – pokaż pasek boczny</value></data>
+  <data name="Sidebar_ProfileLabel" xml:space="preserve"><value>Profil / temat:</value></data>
+  <data name="Sidebar_NewProfile" xml:space="preserve"><value>Utwórz nowy profil</value></data>
+  <data name="Sidebar_DeleteProfile" xml:space="preserve"><value>Usuń bieżący profil</value></data>
+  <data name="Sidebar_SearchPlaceholder" xml:space="preserve"><value>Szukaj w dokumentach…</value></data>
+  <data name="Sidebar_SelectAllTitle" xml:space="preserve"><value>Zaznacz wszystkie dokumenty do zapytań</value></data>
+  <data name="Sidebar_WebSearch" xml:space="preserve"><value>🌐 Szukaj też w internecie</value></data>
+  <data name="Sidebar_WebSearchTitle" xml:space="preserve"><value>Odpowiada na pytania z czatu, korzystając dodatkowo z wyszukiwania w sieci. Do internetu trafia tylko wpisane przez ciebie pytanie, nigdy twoje dokumenty.</value></data>
+  <data name="Sidebar_WebSearchSetupTitle" xml:space="preserve"><value>Nie skonfigurowano usługi wyszukiwania – kliknij, aby otworzyć Ustawienia › Wyszukiwanie w sieci.</value></data>
+  <data name="WebNotice_Title" xml:space="preserve"><value>Włączyć wyszukiwanie w sieci?</value></data>
+  <data name="WebNotice_Question" xml:space="preserve"><value>Do usługi wyszukiwania &lt;b&gt;{provider}&lt;/b&gt; trafia &lt;b&gt;tylko tekst wpisany przez ciebie&lt;/b&gt; – twoje pytanie na czacie lub tekst wyszukiwania przy tworzeniu tabeli danych albo raportu. Twoje dokumenty, ich fragmenty i nazwy plików pozostają na tym urządzeniu.</value></data>
+  <data name="WebNotice_Storage" xml:space="preserve"><value>Usługa wyszukiwania może zapisywać i analizować twoje zapytania.</value></data>
+  <data name="WebNotice_Tavily" xml:space="preserve"><value>Zgodnie ze swoją polityką prywatności Tavily wykorzystuje zapytania także do ulepszania usługi i może przekazywać je do indeksów wyszukiwania innych firm (np. Google).</value></data>
+  <data name="WebNotice_LocalAi" xml:space="preserve"><value>Twoja AI czatu działa lokalnie. Z wyszukiwaniem w sieci odpowiedzi nie powstają już całkowicie offline.</value></data>
+  <data name="WebNotice_Mindmap" xml:space="preserve"><value>Pytania pochodzące z mapy myśli nigdy nie korzystają z wyszukiwania w sieci.</value></data>
+  <data name="WebNotice_Profile" xml:space="preserve"><value>To ustawienie dotyczy tylko profilu &lt;b&gt;{profile}&lt;/b&gt; i można je w każdej chwili wyłączyć.</value></data>
+  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>Potwierdzenie dotyczy profilu &lt;b&gt;{profile}&lt;/b&gt;. Pole wyboru „Szukaj też w internecie” na czacie pozostaje bez zmian.</value></data>
+  <data name="WebNotice_Accept" xml:space="preserve"><value>Rozumiem, włącz</value></data>
+  <data name="Sidebar_SelectAll" xml:space="preserve"><value>✓ Wszystkie</value></data>
+  <data name="Sidebar_DeselectAllTitle" xml:space="preserve"><value>Odznacz wszystkie dokumenty</value></data>
+  <data name="Sidebar_DeselectAll" xml:space="preserve"><value>✕ Żadne</value></data>
+  <data name="Sidebar_NoMatches" xml:space="preserve"><value>Brak wyników dla „{search}”</value></data>
+  <data name="Sidebar_NoDocuments" xml:space="preserve"><value>Nie wczytano dokumentów</value></data>
+  <data name="Sidebar_OpenHint" xml:space="preserve"><value>Kliknij dwukrotnie, aby otworzyć: {path}</value></data>
+  <data name="Sidebar_Remove" xml:space="preserve"><value>Usuń</value></data>
+  <data name="Sidebar_AddDocument" xml:space="preserve"><value>+ Dodaj dokument</value></data>
+  <data name="Sidebar_NewProfilePlaceholder" xml:space="preserve"><value>np. prawo cywilne, prawo podatkowe, projekt…</value></data>
+  <data name="Sidebar_CreateAndConfigure" xml:space="preserve"><value>Utwórz i skonfiguruj</value></data>
+  <data name="Chat_Header" xml:space="preserve"><value>{count, plural, one {Historia rozmowy (# wiadomość)} few {Historia rozmowy (# wiadomości)} many {Historia rozmowy (# wiadomości)} other {Historia rozmowy (# wiadomości)}}</value></data>
+  <data name="Chat_Clear" xml:space="preserve"><value>Wyczyść historię</value></data>
+  <data name="Chat_Export" xml:space="preserve"><value>Eksportuj zapis</value></data>
+  <data name="Chat_Empty" xml:space="preserve"><value>Zadaj pytanie dotyczące zaznaczonych dokumentów…</value></data>
+  <data name="Chat_Role_User" xml:space="preserve"><value>Ty</value></data>
+  <data name="Chat_Role_Assistant" xml:space="preserve"><value>Asystent (AI)</value></data>
+  <data name="Chat_Role_System" xml:space="preserve"><value>System</value></data>
+  <data name="Chat_CopyTitle" xml:space="preserve"><value>Kopiuj do schowka</value></data>
+  <data name="Chat_Copied" xml:space="preserve"><value>✓ Skopiowano</value></data>
+  <data name="Chat_Copy" xml:space="preserve"><value>📋 Kopiuj</value></data>
+  <data name="Chat_Helpful" xml:space="preserve"><value>Pomocne</value></data>
+  <data name="Chat_NotHelpful" xml:space="preserve"><value>Niepomocne</value></data>
+  <data name="Chat_RegenerateTitle" xml:space="preserve"><value>Generuj ponownie</value></data>
+  <data name="Chat_Regenerate" xml:space="preserve"><value>↻ Generuj ponownie</value></data>
+  <data name="Chat_SourcesDocuments" xml:space="preserve"><value>📄 Materiały:</value></data>
+  <data name="Chat_SourcesWeb" xml:space="preserve"><value>🌐 Sieć:</value></data>
+  <data name="Chat_SourceOpenTitle" xml:space="preserve"><value>Otwórz w przeglądarce: {url}</value></data>
+  <data name="Chat_SourceOpenFailed" xml:space="preserve"><value>Nie można otworzyć adresu: {url}</value></data>
+  <data name="Chat_Thinking" xml:space="preserve"><value>StudyScope myśli…</value></data>
+  <data name="Chat_CancelTitle" xml:space="preserve"><value>Anuluj bieżące zapytanie</value></data>
+  <data name="Chat_Cancel" xml:space="preserve"><value>✕ Anuluj</value></data>
+  <data name="Chat_PlaceholderBusy" xml:space="preserve"><value>Czekaj, trwa generowanie odpowiedzi…</value></data>
+  <data name="Chat_Placeholder" xml:space="preserve"><value>Wpisz tutaj pytanie do czatbota AI…</value></data>
+  <data name="Chat_Answering" xml:space="preserve"><value>Generowanie odpowiedzi…</value></data>
+  <data name="Chat_Send" xml:space="preserve"><value>Wyślij</value></data>
+  <data name="Chat_CopyFailed" xml:space="preserve"><value>Nie można skopiować: {error}</value></data>
+  <data name="Chat_NothingToExport" xml:space="preserve"><value>Uwaga: nie ma jeszcze historii rozmowy do wyeksportowania.</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>Zamknij komunikat</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>⚙️ Ustawienia</value></data>
+  <data name="Settings_Profile" xml:space="preserve"><value>Profil:</value></data>
+  <data name="Settings_Tab_Ai" xml:space="preserve"><value>🤖 Model AI</value></data>
+  <data name="Settings_Tab_Speech" xml:space="preserve"><value>🔊 Synteza mowy</value></data>
+  <data name="Settings_Tab_Export" xml:space="preserve"><value>🎞️ Eksport</value></data>
+  <data name="Settings_Tab_Appearance" xml:space="preserve"><value>🎨 Wygląd</value></data>
+  <data name="Settings_Provider" xml:space="preserve"><value>Model AI / dostawca:</value></data>
+  <data name="Settings_Provider_FakeAi" xml:space="preserve"><value>Symulowana AI (tryb testowy)</value></data>
+  <data name="Settings_Provider_Ollama" xml:space="preserve"><value>Ollama (lokalnie)</value></data>
+  <data name="Settings_Provider_LmStudio" xml:space="preserve"><value>LM Studio (lokalnie)</value></data>
+  <data name="Settings_Provider_Mistral" xml:space="preserve"><value>Mistral AI (chmura)</value></data>
+  <data name="Settings_Provider_Custom" xml:space="preserve"><value>Niestandardowy (zgodny z OpenAI)</value></data>
+  <data name="Settings_ServerCustom" xml:space="preserve"><value>Adres serwera (bazowy URL, zgodny z OpenAI):</value></data>
+  <data name="Settings_Server" xml:space="preserve"><value>Adres serwera:</value></data>
+  <data name="Settings_ServerCustomPlaceholder" xml:space="preserve"><value>np. https://api.groq.com/openai/v1</value></data>
+  <data name="Settings_Checking" xml:space="preserve"><value>Sprawdzanie…</value></data>
+  <data name="Settings_FindModels" xml:space="preserve"><value>🔍 Znajdź modele</value></data>
+  <data name="Settings_ApiKeyOptional" xml:space="preserve"><value>Klucz API (opcjonalnie, np. niepotrzebny dla serwerów lokalnych):</value></data>
+  <data name="Settings_ApiKey" xml:space="preserve"><value>Klucz API ({provider}):</value></data>
+  <data name="Settings_ApiKeyPlaceholder" xml:space="preserve"><value>Wpisz tutaj klucz API…</value></data>
+  <data name="Settings_FetchModels" xml:space="preserve"><value>🔄 Pobierz modele online</value></data>
+  <data name="Settings_Model" xml:space="preserve"><value>Wybierz model:</value></data>
+  <data name="Settings_ModelCustomPlaceholder" xml:space="preserve"><value>np. llama-3.3-70b-versatile, deepseek-chat…</value></data>
+  <data name="Settings_LocalHint" xml:space="preserve"><value>ℹ️ Upewnij się, że usługa {provider} jest uruchomiona, a następnie kliknij powyżej &lt;strong&gt;„Znajdź modele”&lt;/strong&gt;.</value></data>
+  <data name="Settings_CloudHint" xml:space="preserve"><value>⚠️ Najpierw wpisz klucz API, a następnie kliknij powyżej &lt;strong&gt;„Pobierz modele online”&lt;/strong&gt;.</value></data>
+  <data name="Settings_ResetTitle" xml:space="preserve"><value>Wyczyść wszystkie pola</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>🗑 Wyczyść formularz</value></data>
+  <data name="Settings_Connecting" xml:space="preserve"><value>Łączenie…</value></data>
+  <data name="Settings_SaveConnect" xml:space="preserve"><value>Zapisz i połącz</value></data>
+  <data name="Appearance_ColorScheme" xml:space="preserve"><value>Motyw kolorów</value></data>
+  <data name="Appearance_Currently" xml:space="preserve"><value>Obecnie: &lt;b&gt;{scheme}&lt;/b&gt;.</value></data>
+  <data name="Appearance_CurrentDark" xml:space="preserve"><value>ciemny</value></data>
+  <data name="Appearance_CurrentLight" xml:space="preserve"><value>jasny</value></data>
+  <data name="Appearance_Note" xml:space="preserve"><value>Wygląd dotyczy wszystkich profili. Slajdy, druk/PDF i wszystkie eksporty (HTML, Word, PowerPoint, MP4) zawsze pozostają jasne.</value></data>
+  <data name="Speech_Intro" xml:space="preserve"><value>Gemini TTS tworzy ze scenariusza plik audio (WAV), w przypadku podcastu z dwoma głosami. Sam scenariusz nadal pisze AI z sekcji „🤖 Model AI” – może to być też lokalna AI. Wybór syntezy mowy znajdziesz na karcie „🎧 Audio”.</value></data>
+  <data name="Speech_KeyLabel" xml:space="preserve"><value>1. Klucz API Gemini do syntezy mowy:</value></data>
+  <data name="Speech_KeyNotNeeded" xml:space="preserve"><value>niepotrzebny – używany jest klucz AI czatu</value></data>
+  <data name="Speech_KeyPlaceholder" xml:space="preserve"><value>Klucz API z Google AI Studio…</value></data>
+  <data name="Speech_ModelLabel" xml:space="preserve"><value>2. Model:</value></data>
+  <data name="Speech_DefaultModelTitle" xml:space="preserve"><value>Użyj modelu domyślnego</value></data>
+  <data name="Speech_Default" xml:space="preserve"><value>Domyślny</value></data>
+  <data name="Speech_DefaultHint" xml:space="preserve"><value>Domyślnie: &lt;code&gt;{model}&lt;/code&gt;. Zmieniaj nazwę tylko wtedy, gdy Google zmieni nazwę modelu.</value></data>
+  <data name="Speech_VoicesLabel" xml:space="preserve"><value>3. Głosy:</value></data>
+  <data name="Speech_VoicePrimary" xml:space="preserve"><value>Lektorka / prowadząca</value></data>
+  <data name="Speech_VoiceSecondary" xml:space="preserve"><value>Ekspert (podcast)</value></data>
+  <data name="Speech_TestTitle" xml:space="preserve"><value>Sprawdza klucz i model za pomocą bezpłatnego zapytania o model – mowa nie jest generowana</value></data>
+  <data name="Speech_Testing" xml:space="preserve"><value>Sprawdzanie…</value></data>
+  <data name="Speech_Test" xml:space="preserve"><value>🔌 Testuj połączenie</value></data>
+  <data name="Export_Searching" xml:space="preserve"><value>Wyszukiwanie ffmpeg…</value></data>
+  <data name="Export_PathLabel" xml:space="preserve"><value>Ścieżka do ffmpeg (opcjonalnie):</value></data>
+  <data name="Export_PathPlaceholderLinux" xml:space="preserve"><value>puste = wyszukaj automatycznie (PATH, /usr/bin)</value></data>
+  <data name="Export_PathPlaceholderWindows" xml:space="preserve"><value>puste = wyszukaj automatycznie (PATH, folder WinGet)</value></data>
+  <data name="Export_PathHint" xml:space="preserve"><value>Potrzebne tylko, jeśli ffmpeg nie zostanie znaleziony automatycznie – np. &lt;code&gt;{example}&lt;/code&gt; lub folder zawierający ffmpeg.</value></data>
+  <data name="Export_InstallTitle" xml:space="preserve"><value>Instalacja ffmpeg</value></data>
+  <data name="Export_InstallWindows" xml:space="preserve"><value>Windows: otwórz wiersz polecenia i wpisz &lt;code&gt;{command}&lt;/code&gt;, a następnie uruchom ponownie StudyScope (lub użyj tutaj „Znajdź/testuj ffmpeg”).</value></data>
+  <data name="Export_InstallLinux" xml:space="preserve"><value>Linux (Ubuntu/Debian): &lt;code&gt;{command}&lt;/code&gt;, Fedora: &lt;code&gt;sudo dnf install ffmpeg&lt;/code&gt;.</value></data>
+  <data name="Export_TestTitle" xml:space="preserve"><value>Szuka ffmpeg według wpisanej ścieżki (puste = automatycznie) i sprawdza MP4/MP3 – bez zapisywania</value></data>
+  <data name="Export_Testing" xml:space="preserve"><value>Wyszukiwanie…</value></data>
+  <data name="Export_Test" xml:space="preserve"><value>🔎 Znajdź/testuj ffmpeg</value></data>
+  <data name="Dialog_MarkdownFiles" xml:space="preserve"><value>Pliki Markdown (*.md)</value></data>
+  <data name="Dialog_ExportAs" xml:space="preserve"><value>Eksportuj jako…</value></data>
+  <data name="Dialog_AllFiles" xml:space="preserve"><value>Wszystkie pliki (*.*)</value></data>
+  <data name="Dialog_SupportedDocuments" xml:space="preserve"><value>Obsługiwane dokumenty (*.pdf, *.txt, *.csv)</value></data>
+  <data name="Dialog_PdfFiles" xml:space="preserve"><value>Pliki PDF (*.pdf)</value></data>
+  <data name="Dialog_TextFiles" xml:space="preserve"><value>Pliki tekstowe (*.txt)</value></data>
+  <data name="Dialog_CsvFiles" xml:space="preserve"><value>Pliki CSV (*.csv)</value></data>
+  <data name="Dialog_SelectDocument" xml:space="preserve"><value>Wybierz dokument</value></data>
+  <data name="Common_PrintPdf" xml:space="preserve"><value>🖨️ Drukuj / PDF</value></data>
+  <data name="Common_ExportMd" xml:space="preserve"><value>📄 Eksport (.md)</value></data>
+  <data name="Common_ExportMdTitle" xml:space="preserve"><value>Eksportuj jako Markdown</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Wstecz</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>Dalej</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Usuń</value></data>
+  <data name="Common_WhatYouCanDo" xml:space="preserve"><value>Co możesz zrobić:</value></data>
+  <data name="Common_Tip" xml:space="preserve"><value>Porada:</value></data>
+  <data name="Common_TechnicalDetailsAi" xml:space="preserve"><value>Szczegóły techniczne (odpowiedź AI)</value></data>
+  <data name="Common_PrintDialogFailed" xml:space="preserve"><value>⚠️ Nie można otworzyć okna drukowania: {error}</value></data>
+  <data name="Common_Exported" xml:space="preserve"><value>✓ Wyeksportowano do: {file}</value></data>
+  <data name="Common_ExportFailed" xml:space="preserve"><value>⚠️ Nie można wyeksportować: {error}</value></data>
+  <data name="Common_GenerationWait" xml:space="preserve"><value>W zależności od modelu i rozmiaru dokumentów może to chwilę potrwać.</value></data>
+  <data name="Flashcards_Title" xml:space="preserve"><value>Fiszki: {profile}</value></data>
+  <data name="Flashcards_Summary" xml:space="preserve"><value>{count, plural, one {# fiszka} few {# fiszki} many {# fiszek} other {# fiszki}} | Fiszka {progress}</value></data>
+  <data name="Flashcards_Count" xml:space="preserve"><value>Liczba:</value></data>
+  <data name="Flashcards_Generating" xml:space="preserve"><value>Generowanie…</value></data>
+  <data name="Flashcards_Generate" xml:space="preserve"><value>✨ Generuj nowe fiszki</value></data>
+  <data name="Flashcards_PrintTitle" xml:space="preserve"><value>Drukuj lub zapisz jako PDF</value></data>
+  <data name="Flashcards_DeleteAll" xml:space="preserve"><value>🗑️ Usuń wszystkie</value></data>
+  <data name="Flashcards_DeleteAllTitle" xml:space="preserve"><value>Usuń wszystkie fiszki tego profilu</value></data>
+  <data name="Flashcards_Mode_Title" xml:space="preserve"><value>Generuj nowe fiszki</value></data>
+  <data name="Flashcards_Mode_Question" xml:space="preserve"><value>{existing, plural, one {Istnieje już # fiszka} few {Istnieją już # fiszki} many {Istnieje już # fiszek} other {Istnieje już # fiszki}}. Jak dodać nowe fiszki (liczba: {count})?</value></data>
+  <data name="Flashcards_Mode_Append" xml:space="preserve"><value>&lt;strong&gt;Dodaj do zestawu&lt;/strong&gt; (zalecane)</value></data>
+  <data name="Flashcards_Mode_AppendHint" xml:space="preserve"><value>Istniejące fiszki i postęp nauki zostaną zachowane. Pytania, które już istnieją, zostaną pominięte.</value></data>
+  <data name="Flashcards_Mode_Replace" xml:space="preserve"><value>Zastąp zestaw</value></data>
+  <data name="Flashcards_Mode_ReplaceHint" xml:space="preserve"><value>Wszystkie istniejące fiszki zostaną zastąpione nowymi.</value></data>
+  <data name="Flashcards_Mode_ReplaceWarning" xml:space="preserve"><value>⚠️ Uwaga: {count, plural, one {istniejąca fiszka zostanie usunięta} few {# istniejące fiszki zostaną usunięte} many {# istniejących fiszek zostanie usuniętych} other {# istniejącej fiszki zostanie usunięte}} – wraz z postępem nauki (opanowane: {known}, do powtórki: {difficult}). Tej operacji nie można cofnąć.</value></data>
+  <data name="Flashcards_Mode_AddCards" xml:space="preserve"><value>Dodaj fiszki</value></data>
+  <data name="Flashcards_GeneratingInfo" xml:space="preserve"><value>🧠 AI analizuje fragmenty i tworzy fiszki…</value></data>
+  <data name="Flashcards_GeneratingWait" xml:space="preserve"><value>W zależności od sprzętu i rozmiaru kontekstu może to potrwać kilka sekund.</value></data>
+  <data name="Flashcards_Filter_All" xml:space="preserve"><value>Wszystkie ({count})</value></data>
+  <data name="Flashcards_Filter_Difficult" xml:space="preserve"><value>🔴 Do powtórki ({count})</value></data>
+  <data name="Flashcards_Filter_New" xml:space="preserve"><value>⚪ Nowe ({count})</value></data>
+  <data name="Flashcards_Filter_Known" xml:space="preserve"><value>🟢 Opanowane ({count})</value></data>
+  <data name="Flashcards_Empty" xml:space="preserve"><value>Brak pasujących fiszek.</value></data>
+  <data name="Flashcards_EmptyHint" xml:space="preserve"><value>Zaznacz po lewej co najmniej jeden dokument i kliknij powyżej „✨ Generuj nowe fiszki”.</value></data>
+  <data name="Flashcards_Answer" xml:space="preserve"><value>ODPOWIEDŹ</value></data>
+  <data name="Flashcards_Question" xml:space="preserve"><value>PYTANIE</value></data>
+  <data name="Flashcards_Status" xml:space="preserve"><value>Stan: {status}</value></data>
+  <data name="Flashcards_Status_Known" xml:space="preserve"><value>🟢 Opanowana</value></data>
+  <data name="Flashcards_Status_Difficult" xml:space="preserve"><value>🔴 Do powtórki</value></data>
+  <data name="Flashcards_Status_New" xml:space="preserve"><value>⚪ Nowa</value></data>
+  <data name="Flashcards_FlipHint" xml:space="preserve"><value>Kliknij lub naciśnij [Spacja], aby odwrócić</value></data>
+  <data name="Flashcards_DidNotKnow" xml:space="preserve"><value>✕ Nie wiem [1]</value></data>
+  <data name="Flashcards_Knew" xml:space="preserve"><value>✓ Wiem [2]</value></data>
+  <data name="Flashcards_Reveal" xml:space="preserve"><value>Odkryj [Spacja]</value></data>
+  <data name="Flashcards_KeyboardHelp" xml:space="preserve"><value>Nawigacja klawiaturą aktywna: &lt;b&gt;Spacja&lt;/b&gt;: odwróć | &lt;b&gt;← / →&lt;/b&gt;: dalej/wstecz | &lt;b&gt;1&lt;/b&gt;: nie wiem | &lt;b&gt;2&lt;/b&gt;: wiem</value></data>
+  <data name="Flashcards_PrintQuestion" xml:space="preserve"><value>Pytanie:</value></data>
+  <data name="Flashcards_PrintAnswer" xml:space="preserve"><value>Odpowiedź:</value></data>
+  <data name="Flashcards_NoDocuments" xml:space="preserve"><value>⚠️ Zaznacz na liście po lewej co najmniej jeden dokument, aby wygenerować fiszki.</value></data>
+  <data name="Flashcards_SkippedDuplicates" xml:space="preserve"><value>{count, plural, one {Pominięto # powtórzone pytanie} few {Pominięto # powtórzone pytania} many {Pominięto # powtórzonych pytań} other {Pominięto # powtórzonego pytania}}.</value></data>
+  <data name="Flashcards_Replaced" xml:space="preserve"><value>✓ Zestaw zastąpiono {count, plural, one {# nową fiszką} few {# nowymi fiszkami} many {# nowymi fiszkami} other {# nowej fiszki}}.</value></data>
+  <data name="Flashcards_Added" xml:space="preserve"><value>✓ {count, plural, one {Dodano # nową fiszkę} few {Dodano # nowe fiszki} many {Dodano # nowych fiszek} other {Dodano # nowej fiszki}}.</value></data>
+  <data name="Flashcards_OnlyDuplicates" xml:space="preserve"><value>⚠️ AI zwróciła tylko pytania, które już są w zestawie – nic nie dodano. Spróbuj ponownie lub zaznacz inne dokumenty.</value></data>
+  <data name="Flashcards_NothingUsable" xml:space="preserve"><value>⚠️ AI nie zwróciła żadnych przydatnych fiszek. Kliknij ponownie „Generuj nowe fiszki”.</value></data>
+  <data name="Flashcards_KeptExisting" xml:space="preserve"><value>Twoje istniejące fiszki pozostają bez zmian.</value></data>
+  <data name="Flashcards_Error" xml:space="preserve"><value>⚠️ Nie można wygenerować fiszek: {error}</value></data>
+  <data name="Flashcards_ExportFileName" xml:space="preserve"><value>Fiszki_{profile}_{stamp}.md</value></data>
+  <data name="Flashcards_ExportTitle" xml:space="preserve"><value>Eksportuj fiszki jako…</value></data>
+  <data name="Flashcards_Cleared" xml:space="preserve"><value>✓ Usunięto wszystkie fiszki tego profilu.</value></data>
+  <data name="Mindmap_Title" xml:space="preserve"><value>Mapa myśli: {name}</value></data>
+  <data name="Mindmap_NoneForProfile" xml:space="preserve"><value>Brak mapy myśli dla tego profilu</value></data>
+  <data name="Mindmap_CreateTitle" xml:space="preserve"><value>Generuj mapę myśli z dokumentów zaznaczonych po lewej</value></data>
+  <data name="Mindmap_ExpandAll" xml:space="preserve"><value>⊞ Rozwiń wszystko</value></data>
+  <data name="Mindmap_ExpandAllTitle" xml:space="preserve"><value>Rozwiń wszystkie gałęzie</value></data>
+  <data name="Mindmap_CollapseAll" xml:space="preserve"><value>⊟ Zwiń wszystko</value></data>
+  <data name="Mindmap_CollapseAllTitle" xml:space="preserve"><value>Pokaż tylko gałęzie główne</value></data>
+  <data name="Mindmap_ZoomOut" xml:space="preserve"><value>Pomniejsz</value></data>
+  <data name="Mindmap_ZoomReset" xml:space="preserve"><value>Resetuj powiększenie</value></data>
+  <data name="Mindmap_ZoomIn" xml:space="preserve"><value>Powiększ</value></data>
+  <data name="Mindmap_PrintTitle" xml:space="preserve"><value>Drukuj mapę myśli jako grafikę lub zapisz jako PDF (drukowany jest bieżący widok – w razie potrzeby najpierw kliknij „Rozwiń wszystko”)</value></data>
+  <data name="Mindmap_ExportTitle" xml:space="preserve"><value>Eksportuj jako konspekt Markdown</value></data>
+  <data name="Mindmap_DeleteTitle" xml:space="preserve"><value>Usuń mapę myśli tego profilu</value></data>
+  <data name="Mindmap_GeneratingInfo" xml:space="preserve"><value>🧠 AI analizuje dokumenty i porządkuje tematy…</value></data>
+  <data name="Mindmap_Empty" xml:space="preserve"><value>Brak mapy myśli.</value></data>
+  <data name="Mindmap_EmptyHint" xml:space="preserve"><value>Zaznacz po lewej jeden lub więcej dokumentów i kliknij powyżej „✨ {button}”. AI uporządkuje wtedy treści w drzewo tematów.</value></data>
+  <data name="Mindmap_PrintSource" xml:space="preserve"><value>{source} · Profil: {profile}</value></data>
+  <data name="Mindmap_Collapse" xml:space="preserve"><value>Zwiń</value></data>
+  <data name="Mindmap_ExpandChildren" xml:space="preserve"><value>{count, plural, one {Rozwiń # podtemat} few {Rozwiń # podtematy} many {Rozwiń # podtematów} other {Rozwiń # podtematu}}</value></data>
+  <data name="Mindmap_NoSummary" xml:space="preserve"><value>Brak krótkiego opisu.</value></data>
+  <data name="Mindmap_Subtopics" xml:space="preserve"><value>Podtematy:</value></data>
+  <data name="Mindmap_AskInChat" xml:space="preserve"><value>💬 Wyjaśnij na czacie</value></data>
+  <data name="Mindmap_AskInChatTitle" xml:space="preserve"><value>Zadaj pytanie o ten temat na czacie (na podstawie twoich materiałów)</value></data>
+  <data name="Mindmap_DoubleClickTip" xml:space="preserve"><value>Porada: kliknij dwukrotnie temat, aby go rozwinąć lub zwinąć.</value></data>
+  <data name="Mindmap_ExportFileName" xml:space="preserve"><value>MapaMysli_{profile}_{stamp}.md</value></data>
+  <data name="Mindmap_ExportDialogTitle" xml:space="preserve"><value>Eksportuj mapę myśli jako…</value></data>
+  <data name="Presentation_Title" xml:space="preserve"><value>Prezentacja: {profile}</value></data>
+  <data name="Presentation_NoneForProfile" xml:space="preserve"><value>Brak prezentacji dla tego profilu</value></data>
+  <data name="Presentation_ReplaceWarning" xml:space="preserve"><value>Istniejąca prezentacja zostanie zastąpiona.</value></data>
+  <data name="Presentation_Replace" xml:space="preserve"><value>Zastąp</value></data>
+  <data name="Presentation_Slides" xml:space="preserve"><value>Slajdy:</value></data>
+  <data name="Presentation_SlidesTitle" xml:space="preserve"><value>Liczba slajdów z treścią dla „{button}”</value></data>
+  <data name="Presentation_GenerateTitle" xml:space="preserve"><value>AI tworzy slajdy z punktami i notatkami prelegenta z dokumentów zaznaczonych po lewej</value></data>
+  <data name="Presentation_FromMindmap" xml:space="preserve"><value>🧠 Z mapy myśli</value></data>
+  <data name="Presentation_FromMindmapTitle" xml:space="preserve"><value>Utwórz slajdy z mapy myśli tego profilu (bez AI, natychmiast)</value></data>
+  <data name="Presentation_PresentTitle" xml:space="preserve"><value>Rozpocznij prezentację od pierwszego slajdu (Esc kończy)</value></data>
+  <data name="Presentation_PrintTitle" xml:space="preserve"><value>Drukuj slajdy lub zapisz jako PDF (jeden slajd na stronę)</value></data>
+  <data name="Presentation_PptxTitle" xml:space="preserve"><value>Zapisz jako plik PowerPoint (.pptx) – z notatkami prelegenta</value></data>
+  <data name="Presentation_DeleteTitle" xml:space="preserve"><value>Usuń prezentację tego profilu</value></data>
+  <data name="Presentation_GeneratingInfo" xml:space="preserve"><value>📽️ AI porządkuje treści i tworzy slajdy…</value></data>
+  <data name="Presentation_Empty" xml:space="preserve"><value>Brak prezentacji.</value></data>
+  <data name="Presentation_EmptyHint" xml:space="preserve"><value>&lt;b&gt;✨ {ai}:&lt;/b&gt; AI tworzy z dokumentów zaznaczonych po lewej slajdy z punktami i notatkami prelegenta.&lt;br /&gt;&lt;b&gt;{mindmap}:&lt;/b&gt; Mapa myśli tego profilu zostaje od razu zamieniona na slajdy – każda gałąź główna staje się slajdem.</value></data>
+  <data name="Presentation_SlideOf" xml:space="preserve"><value>Slajd {progress}</value></data>
+  <data name="Presentation_PresentFromHere" xml:space="preserve"><value>▶ Prezentuj od tego miejsca</value></data>
+  <data name="Presentation_PresentFromHereTitle" xml:space="preserve"><value>Rozpocznij prezentację od tego slajdu</value></data>
+  <data name="Presentation_SpeakerNotes" xml:space="preserve"><value>Notatki prelegenta</value></data>
+  <data name="Presentation_NoNotes" xml:space="preserve"><value>Brak notatek do tego slajdu.</value></data>
+  <data name="Presentation_PresentHint" xml:space="preserve"><value>{progress} · → / kliknięcie: dalej · ←: wstecz · Esc: zakończ</value></data>
+  <data name="Presentation_PptxFilter" xml:space="preserve"><value>Prezentacja PowerPoint (*.pptx)</value></data>
+  <data name="Presentation_SaveAs" xml:space="preserve"><value>Zapisz prezentację jako…</value></data>
+  <data name="Quiz_Title" xml:space="preserve"><value>Quiz: {profile}</value></data>
+  <data name="Quiz_NoTopicsYet" xml:space="preserve"><value>Nie utworzono jeszcze tematów</value></data>
+  <data name="Quiz_Summary" xml:space="preserve"><value>{topics, plural, one {# temat} few {# tematy} many {# tematów} other {# tematu}} · {questions, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}} w puli · {runs, plural, one {# runda} few {# rundy} many {# rund} other {# rundy}} w historii</value></data>
+  <data name="Quiz_NewTopicTitle" xml:space="preserve"><value>Utwórz własny temat z dokumentami</value></data>
+  <data name="Quiz_SuggestTitle" xml:space="preserve"><value>AI proponuje tematy na podstawie dokumentów zaznaczonych po lewej</value></data>
+  <data name="Quiz_BusyHint" xml:space="preserve"><value>Wygenerowane pytania są zapisywane i ponownie wykorzystywane w kolejnych rundach quizu.</value></data>
+  <data name="Quiz_EditTopic" xml:space="preserve"><value>✏️ Edytuj temat</value></data>
+  <data name="Quiz_Name" xml:space="preserve"><value>Nazwa</value></data>
+  <data name="Quiz_NamePlaceholder" xml:space="preserve"><value>np. fotosynteza</value></data>
+  <data name="Quiz_Description" xml:space="preserve"><value>Czego dotyczy?</value></data>
+  <data name="Quiz_DescriptionHint" xml:space="preserve"><value>(opcjonalnie – pomaga AI znaleźć pasujące fragmenty)</value></data>
+  <data name="Quiz_DescriptionPlaceholder" xml:space="preserve"><value>np. faza jasna, cykl Calvina i chloroplasty</value></data>
+  <data name="Quiz_Documents" xml:space="preserve"><value>Dokumenty, z których pochodzą pytania</value></data>
+  <data name="Quiz_NoDocuments" xml:space="preserve"><value>Ten profil nie zawiera jeszcze dokumentów. Najpierw dodaj dokumenty po lewej.</value></data>
+  <data name="Quiz_NotFound" xml:space="preserve"><value>(nie znaleziono)</value></data>
+  <data name="Quiz_Suggestions" xml:space="preserve"><value>✨ Propozycje tematów od AI</value></data>
+  <data name="Quiz_SuggestionsHint" xml:space="preserve"><value>Zaznacz tematy, które chcesz dodać. Są oparte na obecnie zaznaczonych dokumentach.</value></data>
+  <data name="Quiz_AcceptSelected" xml:space="preserve"><value>Dodaj zaznaczone</value></data>
+  <data name="Quiz_Dismiss" xml:space="preserve"><value>Odrzuć</value></data>
+  <data name="Quiz_Topics" xml:space="preserve"><value>📚 Tematy</value></data>
+  <data name="Quiz_SelectAll" xml:space="preserve"><value>zaznacz wszystkie</value></data>
+  <data name="Quiz_SelectNone" xml:space="preserve"><value>odznacz</value></data>
+  <data name="Quiz_Empty" xml:space="preserve"><value>&lt;b&gt;Brak tematów.&lt;/b&gt;&lt;br /&gt;Utwórz temat samodzielnie za pomocą &lt;b&gt;{newTopic}&lt;/b&gt; (nazwa + dokumenty)&lt;br /&gt;lub pozwól AI znaleźć tematy w dokumentach zaznaczonych po lewej za pomocą &lt;b&gt;{suggest}&lt;/b&gt;.</value></data>
+  <data name="Quiz_SelectForQuiz" xml:space="preserve"><value>Wybierz do quizu</value></data>
+  <data name="Quiz_AiBadge" xml:space="preserve"><value>AI</value></data>
+  <data name="Quiz_TopicPool" xml:space="preserve"><value>❓ {count, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}} w puli</value></data>
+  <data name="Quiz_TopicStats" xml:space="preserve"><value>z {count, plural, one {# odpowiedzi} few {# odpowiedzi} many {# odpowiedzi} other {# odpowiedzi}}</value></data>
+  <data name="Quiz_Percent" xml:space="preserve"><value>{percent}%</value></data>
+  <data name="Quiz_DeleteConfirm" xml:space="preserve"><value>Usunąć?</value></data>
+  <data name="Quiz_DontDelete" xml:space="preserve"><value>Nie usuwaj</value></data>
+  <data name="Quiz_EditTopicTitle" xml:space="preserve"><value>Edytuj temat (nazwa, opis, dokumenty)</value></data>
+  <data name="Quiz_ResetQuestionsTitle" xml:space="preserve"><value>Odrzuć pulę pytań – przy następnym quizie AI wygeneruje nowe pytania</value></data>
+  <data name="Quiz_DeleteTopicTitle" xml:space="preserve"><value>Usuń temat</value></data>
+  <data name="Quiz_SelectedTopics" xml:space="preserve"><value>Wybrane tematy: &lt;b&gt;{selected}&lt;/b&gt; z {total}</value></data>
+  <data name="Quiz_QuestionCount" xml:space="preserve"><value>Liczba pytań ({min}–{max})</value></data>
+  <data name="Quiz_Mode" xml:space="preserve"><value>Tryb</value></data>
+  <data name="Quiz_LearnMode" xml:space="preserve"><value>🎓 Tryb nauki</value></data>
+  <data name="Quiz_LearnModeHint" xml:space="preserve"><value>Informacja zwrotna i wyjaśnienie po każdym pytaniu</value></data>
+  <data name="Quiz_ExamMode" xml:space="preserve"><value>📝 Tryb egzaminu</value></data>
+  <data name="Quiz_ExamModeHint" xml:space="preserve"><value>Odpowiedz na wszystkie pytania, wynik na końcu</value></data>
+  <data name="Quiz_QuestionTypes" xml:space="preserve"><value>Typy pytań</value></data>
+  <data name="Quiz_Type_Single" xml:space="preserve"><value>Jednokrotny wybór – jedna poprawna odpowiedź</value></data>
+  <data name="Quiz_Type_TrueFalse" xml:space="preserve"><value>Prawda / Fałsz</value></data>
+  <data name="Quiz_Type_Multiple" xml:space="preserve"><value>Kilka poprawnych odpowiedzi</value></data>
+  <data name="Quiz_StartWithCount" xml:space="preserve"><value>▶ Rozpocznij quiz ({count, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}})</value></data>
+  <data name="Quiz_StartHint" xml:space="preserve"><value>Brakujące pytania AI generuje automatycznie (w paczkach po 10). Wygenerowane pytania są zapisywane i ponownie wykorzystywane – najpierw pojawiają się nowe i ostatnio błędnie rozwiązane pytania.</value></data>
+  <data name="Quiz_History" xml:space="preserve"><value>📈 Historia</value></data>
+  <data name="Quiz_ReallyDelete" xml:space="preserve"><value>Usuń na pewno</value></data>
+  <data name="Quiz_No" xml:space="preserve"><value>Nie</value></data>
+  <data name="Quiz_ClearHistory" xml:space="preserve"><value>Wyczyść historię</value></data>
+  <data name="Quiz_NoHistory" xml:space="preserve"><value>Nie rozegrano jeszcze żadnej rundy quizu.</value></data>
+  <data name="Quiz_HistoryDateFormat" xml:space="preserve"><value>dd.MM HH:mm</value></data>
+  <data name="Quiz_ShowLess" xml:space="preserve"><value>pokaż mniej</value></data>
+  <data name="Quiz_ShowAll" xml:space="preserve"><value>pokaż wszystkie ({count})</value></data>
+  <data name="Quiz_QuestionOf" xml:space="preserve"><value>Pytanie {number} z {total}</value></data>
+  <data name="Quiz_CorrectSoFar" xml:space="preserve"><value>Poprawne: {correct} z {checked}</value></data>
+  <data name="Quiz_AbortConfirm" xml:space="preserve"><value>Anulować quiz? Wynik nie zostanie zapisany.</value></data>
+  <data name="Quiz_AbortYes" xml:space="preserve"><value>Tak, anuluj</value></data>
+  <data name="Quiz_KeepPlaying" xml:space="preserve"><value>Graj dalej</value></data>
+  <data name="Quiz_Abort" xml:space="preserve"><value>Anuluj quiz</value></data>
+  <data name="Quiz_DotTitle" xml:space="preserve"><value>Pytanie {number}</value></data>
+  <data name="Quiz_DotTitleAnswered" xml:space="preserve"><value>Pytanie {number} (z odpowiedzią)</value></data>
+  <data name="Quiz_Hint_TrueFalse" xml:space="preserve"><value>Czy to stwierdzenie jest prawdziwe, czy fałszywe?</value></data>
+  <data name="Quiz_Hint_Multiple" xml:space="preserve"><value>Kilka odpowiedzi jest poprawnych ({count}) – zaznacz wszystkie poprawne.</value></data>
+  <data name="Quiz_Hint_Single" xml:space="preserve"><value>Jedna odpowiedź jest poprawna.</value></data>
+  <data name="Quiz_Correct" xml:space="preserve"><value>✓ Dobrze!</value></data>
+  <data name="Quiz_Wrong" xml:space="preserve"><value>✗ Niestety źle.</value></data>
+  <data name="Quiz_NotAnswered" xml:space="preserve"><value>✗ Brak odpowiedzi.</value></data>
+  <data name="Quiz_KeyboardLearn" xml:space="preserve"><value>Klawiatura: {keys} – wybór, Enter – sprawdź/dalej</value></data>
+  <data name="Quiz_KeyboardExam" xml:space="preserve"><value>Klawiatura: {keys} – wybór, Enter – dalej</value></data>
+  <data name="Quiz_CheckAnswer" xml:space="preserve"><value>Sprawdź odpowiedź</value></data>
+  <data name="Quiz_ShowResult" xml:space="preserve"><value>Pokaż wynik</value></data>
+  <data name="Quiz_Unanswered" xml:space="preserve"><value>{count, plural, one {# pytanie bez odpowiedzi liczy się} few {# pytania bez odpowiedzi liczą się} many {# pytań bez odpowiedzi liczy się} other {# pytania bez odpowiedzi liczy się}} jako błędne.</value></data>
+  <data name="Quiz_SubmitAnyway" xml:space="preserve"><value>Oddaj mimo to</value></data>
+  <data name="Quiz_Submit" xml:space="preserve"><value>✔ Oddaj</value></data>
+  <data name="Quiz_ScoreOf" xml:space="preserve"><value>{correct} z {total}</value></data>
+  <data name="Quiz_RetryWrong" xml:space="preserve"><value>🔁 Powtórz błędne ({count})</value></data>
+  <data name="Quiz_BackToLibrary" xml:space="preserve"><value>Wróć do przeglądu / nowy quiz</value></data>
+  <data name="Quiz_AllWithSolutions" xml:space="preserve"><value>Wszystkie pytania z rozwiązaniami</value></data>
+  <data name="Quiz_OnlyWrong" xml:space="preserve"><value>pokaż tylko błędne</value></data>
+  <data name="Quiz_YourAnswer" xml:space="preserve"><value>← Twoja odpowiedź</value></data>
+  <data name="Common_Apply" xml:space="preserve"><value>Zastosuj</value></data>
+  <data name="Common_Rename" xml:space="preserve"><value>Zmień nazwę</value></data>
+  <data name="Common_DeleteConfirm" xml:space="preserve"><value>Usunąć?</value></data>
+  <data name="Common_DontDelete" xml:space="preserve"><value>Nie usuwaj</value></data>
+  <data name="Common_Template" xml:space="preserve"><value>Szablon</value></data>
+  <data name="Common_YourInstructions" xml:space="preserve"><value>Twoje instrukcje</value></data>
+  <data name="Common_ActivateDocument" xml:space="preserve"><value>Zaznacz po lewej co najmniej jeden dokument.</value></data>
+  <data name="DataTable_Title" xml:space="preserve"><value>Tabele danych: {profile}</value></data>
+  <data name="DataTable_New" xml:space="preserve"><value>➕ Nowa tabela</value></data>
+  <data name="DataTable_BusyAppending" xml:space="preserve"><value>📊 AI szuka w dokumentach kolejnych wierszy…</value></data>
+  <data name="DataTable_BusyGenerating" xml:space="preserve"><value>📊 AI czyta dokumenty i tworzy tabelę ({template})…</value></data>
+  <data name="DataTable_FormTitle" xml:space="preserve"><value>➕ Nowa tabela danych</value></data>
+  <data name="DataTable_ColumnsExample" xml:space="preserve"><value>Kolumny, np.: {columns}</value></data>
+  <data name="DataTable_CustomPlaceholder" xml:space="preserve"><value>np. wszystkie rodzaje podatków ze stawką, podstawą opodatkowania i przykładem</value></data>
+  <data name="DataTable_ColumnsPlaceholder" xml:space="preserve"><value>np. rodzaj podatku, stawka, przykład</value></data>
+  <data name="DataTable_ColumnsHint" xml:space="preserve"><value>Pozostaw puste, a AI zaproponuje odpowiednie kolumny. Kolumna „{source}” jest zawsze dodawana automatycznie.</value></data>
+  <data name="DataTable_TopicPlaceholder" xml:space="preserve"><value>np. fotosynteza</value></data>
+  <data name="DataTable_TopicHint" xml:space="preserve"><value>Ogranicza tabelę do pasujących fragmentów; w przeciwnym razie uwzględniany jest cały materiał.</value></data>
+  <data name="Report_WebQueryPlaceholder" xml:space="preserve"><value>np. aktualne badania nad roślinami C4</value></data>
+  <data name="WebForm_Title" xml:space="preserve"><value>Podczas tworzenia szuka dodatkowo w internecie. Wysyłany jest tylko tekst wyszukiwania wpisany poniżej – nigdy twoje dokumenty.</value></data>
+  <data name="DataTable_AppendWebSearch" xml:space="preserve"><value>🌐 Przy dodawaniu wierszy szukaj też w internecie</value></data>
+  <data name="WebForm_QueryLabel" xml:space="preserve"><value>Szukaj w internecie:</value></data>
+  <data name="WebForm_QueryPlaceholder" xml:space="preserve"><value>np. fotosynteza, wskaźniki, rośliny C4</value></data>
+  <data name="WebForm_QueryMeta" xml:space="preserve"><value>Wyszukiwanie w sieci: „{query}”</value></data>
+  <data name="WebForm_BadgeTitle" xml:space="preserve"><value>Zawiera informacje z internetu</value></data>
+  <data name="WebForm_Busy" xml:space="preserve"><value>🌐 Wyszukiwanie w internecie…</value></data>
+  <data name="DataTable_Saved" xml:space="preserve"><value>📊 Zapisane tabele</value></data>
+  <data name="DataTable_ItemMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}} · {date}</value></data>
+  <data name="DataTable_DeleteTable" xml:space="preserve"><value>Usuń tabelę</value></data>
+  <data name="DataTable_ShowList" xml:space="preserve"><value>Pokaż listę tabel</value></data>
+  <data name="DataTable_HideList" xml:space="preserve"><value>Ukryj listę tabel – więcej miejsca na tabelę</value></data>
+  <data name="DataTable_TopicMeta" xml:space="preserve"><value>Temat: {topic}</value></data>
+  <data name="DataTable_SizeMeta" xml:space="preserve"><value>{rows} / {max, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}} · {columns, plural, one {# kolumna} few {# kolumny} many {# kolumn} other {# kolumny}}</value></data>
+  <data name="DataTable_SourcesMeta" xml:space="preserve"><value>Źródła: {sources}</value></data>
+  <data name="DataTable_AddMoreRowsTitle" xml:space="preserve"><value>AI szuka w dokumentach kolejnych wierszy; duplikaty są pomijane</value></data>
+  <data name="DataTable_AddRow" xml:space="preserve"><value>➕ Wiersz</value></data>
+  <data name="DataTable_AddRowTitle" xml:space="preserve"><value>Dołącz pusty wiersz</value></data>
+  <data name="DataTable_AddColumn" xml:space="preserve"><value>➕ Kolumna</value></data>
+  <data name="DataTable_AddColumnTitle" xml:space="preserve"><value>Dodaj kolumnę</value></data>
+  <data name="DataTable_NewColumnPlaceholder" xml:space="preserve"><value>Nazwa nowej kolumny</value></data>
+  <data name="DataTable_Add" xml:space="preserve"><value>Dodaj</value></data>
+  <data name="DataTable_FilterPlaceholder" xml:space="preserve"><value>🔍 Filtr (muszą wystąpić wszystkie słowa)</value></data>
+  <data name="DataTable_FilterCount" xml:space="preserve"><value>{visible} z {total, plural, one {# wiersza} few {# wierszy} many {# wierszy} other {# wiersza}}</value></data>
+  <data name="DataTable_ClearFilter" xml:space="preserve"><value>Wyczyść filtr</value></data>
+  <data name="DataTable_ExportFilteredTitle" xml:space="preserve"><value>W przeciwnym razie eksportowane są wszystkie wiersze (w bieżącej kolejności sortowania)</value></data>
+  <data name="DataTable_ExportFilteredOnly" xml:space="preserve"><value>Eksportuj tylko przefiltrowane wiersze</value></data>
+  <data name="DataTable_ClearSort" xml:space="preserve"><value>Wyłącz sortowanie</value></data>
+  <data name="DataTable_ExcelTitle" xml:space="preserve"><value>Zapisz jako skoroszyt programu Excel</value></data>
+  <data name="DataTable_CsvTitle" xml:space="preserve"><value>Zapisz jako plik CSV (średnik, dla programu Excel)</value></data>
+  <data name="DataTable_MarkdownTitle" xml:space="preserve"><value>Zapisz jako tabelę Markdown</value></data>
+  <data name="DataTable_PdfTitle" xml:space="preserve"><value>Drukuj lub zapisz jako PDF (bieżący widok)</value></data>
+  <data name="DataTable_PrintMeta" xml:space="preserve"><value>{template} · {rows, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}} · StudyScope, {date}</value></data>
+  <data name="DataTable_DeleteColumnConfirm" xml:space="preserve"><value>Usunąć „{name}”?</value></data>
+  <data name="DataTable_Sort" xml:space="preserve"><value>Sortuj</value></data>
+  <data name="DataTable_RenameColumn" xml:space="preserve"><value>Zmień nazwę kolumny</value></data>
+  <data name="DataTable_DeleteColumn" xml:space="preserve"><value>Usuń kolumnę</value></data>
+  <data name="DataTable_SortBySource" xml:space="preserve"><value>Sortuj według źródła</value></data>
+  <data name="DataTable_DeleteRow" xml:space="preserve"><value>Usuń wiersz</value></data>
+  <data name="DataTable_NoFilterMatch" xml:space="preserve"><value>Żaden wiersz nie pasuje do filtru.</value></data>
+  <data name="DataTable_NoRows" xml:space="preserve"><value>Tabela nie ma jeszcze wierszy.</value></data>
+  <data name="DataTable_EditHint" xml:space="preserve"><value>Kliknij dwukrotnie komórkę, aby ją edytować – Enter zatwierdza, Esc anuluje. Zmiany są zapisywane natychmiast.</value></data>
+  <data name="DataTable_SourceCellTitle" xml:space="preserve"><value>Dokument źródłowy – kliknij dwukrotnie, aby zmienić</value></data>
+  <data name="DataTable_EmptyTitle" xml:space="preserve"><value>Nie wybrano jeszcze tabeli.</value></data>
+  <data name="DataTable_EmptyHint" xml:space="preserve"><value>Zaznacz dokumenty po lewej, wybierz szablon i kliknij „{button}”. AI wyszuka informacje w twoich materiałach – każdy wiersz ze źródłem. Tabelę można sortować, filtrować, edytować i zapisać jako Excel, CSV, Markdown lub PDF.</value></data>
+  <data name="DataTable_PrintTip" xml:space="preserve"><value>Alternatywa: zapisz tabelę jako „{button}” i wydrukuj ją tam.</value></data>
+  <data name="Report_Title" xml:space="preserve"><value>Raporty: {profile}</value></data>
+  <data name="Report_New" xml:space="preserve"><value>➕ Nowy raport</value></data>
+  <data name="Report_Busy" xml:space="preserve"><value>📑 AI czyta dokumenty i pisze raport ({template})…</value></data>
+  <data name="Report_FormTitle" xml:space="preserve"><value>➕ Nowy raport</value></data>
+  <data name="Report_CustomPlaceholder" xml:space="preserve"><value>np. porównaj rodzaje podatków w zestawieniu z zaletami i wadami</value></data>
+  <data name="Report_EmbedTitle" xml:space="preserve"><value>Osadź zawartość studia</value></data>
+  <data name="Report_EmbedMindmapFull" xml:space="preserve"><value>🧠 Mapa myśli</value></data>
+  <data name="Report_EmbedFlashcardsFull" xml:space="preserve"><value>🎴 Fiszki</value></data>
+  <data name="Report_EmbedQuizFull" xml:space="preserve"><value>❓ Sprawdź się (pytania quizowe)</value></data>
+  <data name="Report_EmbedPresentationFull" xml:space="preserve"><value>📽️ Prezentacja</value></data>
+  <data name="Report_EmbedDataTablesFull" xml:space="preserve"><value>📊 Tabele danych</value></data>
+  <data name="Report_EmbedAudioFull" xml:space="preserve"><value>🎧 Scenariusze audio (tekst)</value></data>
+  <data name="Report_EmbedVideoFull" xml:space="preserve"><value>🎬 Scenariusze wideo (tekst)</value></data>
+  <data name="Report_MindmapPresent" xml:space="preserve"><value>dostępna</value></data>
+  <data name="Report_MindmapMissing" xml:space="preserve"><value>jeszcze brak</value></data>
+  <data name="Report_SlideCount" xml:space="preserve"><value>{count, plural, one {# slajd} few {# slajdy} many {# slajdów} other {# slajdu}}</value></data>
+  <data name="Report_EmbedHint" xml:space="preserve"><value>Brakujące treści utworzysz na kartach Mapa myśli, Fiszki, Quiz, Prezentacja, Tabela danych, Audio i Wideo.</value></data>
+  <data name="Report_Saved" xml:space="preserve"><value>📑 Zapisane raporty</value></data>
+  <data name="Report_ItemMeta" xml:space="preserve"><value>{template} · {date}</value></data>
+  <data name="Report_DeleteReport" xml:space="preserve"><value>Usuń raport</value></data>
+  <data name="Report_Embedded" xml:space="preserve"><value>Osadzone:</value></data>
+  <data name="Report_EmbedMindmap" xml:space="preserve"><value>Mapa myśli</value></data>
+  <data name="Report_EmbedFlashcards" xml:space="preserve"><value>Fiszki</value></data>
+  <data name="Report_EmbedQuiz" xml:space="preserve"><value>Sprawdź się</value></data>
+  <data name="Report_EmbedPresentation" xml:space="preserve"><value>Prezentacja</value></data>
+  <data name="Report_EmbedDataTables" xml:space="preserve"><value>Tabele danych</value></data>
+  <data name="Report_EmbedAudio" xml:space="preserve"><value>Scenariusze audio</value></data>
+  <data name="Report_EmbedVideo" xml:space="preserve"><value>Scenariusze wideo</value></data>
+  <data name="Report_WordTitle" xml:space="preserve"><value>Zapisz jako dokument Word</value></data>
+  <data name="Report_PdfTitle" xml:space="preserve"><value>Drukuj lub zapisz jako PDF (wszystko rozwinięte, z rozwiązaniami)</value></data>
+  <data name="Report_MarkdownTitle" xml:space="preserve"><value>Zapisz jako plik Markdown</value></data>
+  <data name="Report_TextTitle" xml:space="preserve"><value>Zapisz jako zwykły plik tekstowy</value></data>
+  <data name="Report_HtmlTitle" xml:space="preserve"><value>Zapisz jako interaktywną stronę internetową – działa w przeglądarce także bez StudyScope</value></data>
+  <data name="Report_EmbedPlayersTitle" xml:space="preserve"><value>Tylko dla „{button}”: jeden odtwarzacz na każde wideo ze slajdami, punktami i dźwiękiem. Dźwięk tylko przy aktualnym pliku audio Gemini, w przeciwnym razie bez dźwięku w stałym tempie.</value></data>
+  <data name="Report_EmbedPlayers" xml:space="preserve"><value>🎬 Osadź filmy w raporcie HTML (odtwarzacz ze slajdami i dźwiękiem)</value></data>
+  <data name="Report_UseMp3" xml:space="preserve"><value>Dźwięk jako MP3 (mniejszy)</value></data>
+  <data name="Report_FrameTitle" xml:space="preserve"><value>Raport</value></data>
+  <data name="Report_EmptyTitle" xml:space="preserve"><value>Nie wybrano jeszcze raportu.</value></data>
+  <data name="Report_EmptyHint" xml:space="preserve"><value>Zaznacz dokumenty po lewej, wybierz szablon i kliknij „{button}”. Raport jest wyświetlany interaktywnie – z mapą myśli, fiszkami, sekcją „Sprawdź się”, slajdami i tabelami danych – i można go zapisać jako Word, PDF, Markdown, tekst lub HTML.</value></data>
+  <data name="Report_EmbedUnavailable" xml:space="preserve"><value>Jeszcze niedostępne – utwórz na odpowiedniej karcie</value></data>
+  <data name="Report_PrintTip" xml:space="preserve"><value>Alternatywa: zapisz raport jako „{button}”, otwórz go w przeglądarce i tam wydrukuj lub zapisz jako PDF.</value></data>
+  <data name="Report_HtmlButton" xml:space="preserve"><value>🌐 HTML</value></data>
+  <data name="DataTable_ExcelButton" xml:space="preserve"><value>📗 Excel</value></data>
+  <data name="Common_TitleLabel" xml:space="preserve"><value>Tytuł</value></data>
+  <data name="Common_TitleOptionalHint" xml:space="preserve"><value>(opcjonalnie – w przeciwnym razie wybierze go AI)</value></data>
+  <data name="Common_OptionalHint" xml:space="preserve"><value>(opcjonalnie)</value></data>
+  <data name="Common_NoActiveDocument" xml:space="preserve"><value>nie zaznaczono dokumentu</value></data>
+  <data name="Common_ActiveDocuments" xml:space="preserve"><value>{count, plural, one {# zaznaczony dokument} few {# zaznaczone dokumenty} many {# zaznaczonych dokumentów} other {# zaznaczonego dokumentu}}</value></data>
+  <data name="Common_BasedOn" xml:space="preserve"><value>{items} · Na podstawie: {documents}</value></data>
+  <data name="DataTable_NoTables" xml:space="preserve"><value>Brak tabel</value></data>
+  <data name="DataTable_TableCount" xml:space="preserve"><value>{count, plural, one {# tabela} few {# tabele} many {# tabel} other {# tabeli}}</value></data>
+  <data name="DataTable_ColumnsLabel" xml:space="preserve"><value>Kolumny</value></data>
+  <data name="DataTable_ColumnsLabelHint" xml:space="preserve"><value>(opcjonalnie – oddzielone przecinkami)</value></data>
+  <data name="DataTable_TopicLabel" xml:space="preserve"><value>Temat / wyszukiwane hasło</value></data>
+  <data name="DataTable_SaveAsTitle" xml:space="preserve"><value>Zapisz tabelę danych jako…</value></data>
+  <data name="Report_NoReports" xml:space="preserve"><value>Brak raportów</value></data>
+  <data name="Report_ReportCount" xml:space="preserve"><value>{count, plural, one {# raport} few {# raporty} many {# raportów} other {# raportu}}</value></data>
+  <data name="Report_SaveAsTitle" xml:space="preserve"><value>Zapisz raport jako…</value></data>
+  <data name="Common_TechnicalDetails" xml:space="preserve"><value>Szczegóły techniczne</value></data>
+  <data name="Common_Play" xml:space="preserve"><value>Odtwórz</value></data>
+  <data name="Common_Paused" xml:space="preserve"><value>wstrzymano</value></data>
+  <data name="Common_Tempo" xml:space="preserve"><value>Tempo</value></data>
+  <data name="Common_TempoTitle" xml:space="preserve"><value>Tempo mowy</value></data>
+  <data name="Common_EditHintCtrlEnter" xml:space="preserve"><value>Ctrl+Enter zatwierdza, Esc anuluje.</value></data>
+  <data name="Common_DoubleClickToEdit" xml:space="preserve"><value>Kliknij dwukrotnie, aby edytować</value></data>
+  <data name="Common_SourcesMeta" xml:space="preserve"><value>Źródła: {sources}</value></data>
+  <data name="Common_CreatedOn" xml:space="preserve"><value>wygenerowano {date}</value></data>
+  <data name="Common_GenerateNow" xml:space="preserve"><value>Generuj teraz</value></data>
+  <data name="Common_EstimatePrefix" xml:space="preserve"><value>Szacunkowo: {estimate}</value></data>
+  <data name="Speech_PanelTitle" xml:space="preserve"><value>🔊 Synteza mowy</value></data>
+  <data name="Speech_RecheckTitle" xml:space="preserve"><value>Sprawdź ponownie dostępność i głosy (np. po zainstalowaniu głosu)</value></data>
+  <data name="Speech_NotAvailableTitle" xml:space="preserve"><value>Niedostępne: {message} {hint}</value></data>
+  <data name="Speech_Current" xml:space="preserve"><value>Bieżąca:</value></data>
+  <data name="Speech_SetupGemini" xml:space="preserve"><value>⚙️ Skonfiguruj Gemini TTS (Ustawienia › Synteza mowy)</value></data>
+  <data name="Speech_Voice" xml:space="preserve"><value>Głos</value></data>
+  <data name="Speech_VoiceFor" xml:space="preserve"><value>Głos – {role}</value></data>
+  <data name="Speech_VoiceAuto" xml:space="preserve"><value>Automatycznie ({voice})</value></data>
+  <data name="Speech_VoiceDefault" xml:space="preserve"><value>Domyślny</value></data>
+  <data name="Speech_VoiceOnline" xml:space="preserve"><value>online</value></data>
+  <data name="Speech_FileExport" xml:space="preserve"><value>💾 Eksport do pliku: {hint}</value></data>
+  <data name="Speech_SettingsTitle" xml:space="preserve"><value>Zmień klucz, model i głosy</value></data>
+  <data name="Speech_Settings" xml:space="preserve"><value>⚙️ Klucz, model, głosy</value></data>
+  <data name="Speech_LocalAiNote" xml:space="preserve"><value>ℹ️ {hint} Ollama i LM Studio same nie potrafią generować mowy.</value></data>
+  <data name="Speech_SetupFfmpeg" xml:space="preserve"><value>⚙️ Skonfiguruj ffmpeg</value></data>
+  <data name="SystemVoice_NotReady" xml:space="preserve"><value>Synteza mowy nie jest jeszcze gotowa. Otwórz kartę ponownie.</value></data>
+  <data name="SystemVoice_NotSupported" xml:space="preserve"><value>Twój system nie udostępnia syntezy mowy.</value></data>
+  <data name="SystemVoice_VoiceUnavailable" xml:space="preserve"><value>Wybrany głos jest niedostępny. Wybierz inny głos.</value></data>
+  <data name="SystemVoice_LanguageUnavailable" xml:space="preserve"><value>Dla tego języka nie zainstalowano żadnego głosu. Zainstaluj głos dla języka odcinka lub wybierz inny głos.</value></data>
+  <data name="SystemVoice_NoAudioDevice" xml:space="preserve"><value>Nie można uruchomić syntezy mowy. Czy urządzenie audio jest podłączone i włączone?</value></data>
+  <data name="SystemVoice_Network" xml:space="preserve"><value>Wybrany głos online jest nieosiągalny. Wybierz głos offline lub sprawdź połączenie z internetem.</value></data>
+  <data name="SystemVoice_Blocked" xml:space="preserve"><value>System zablokował syntezę mowy. Kliknij ponownie „{button}”.</value></data>
+  <data name="SystemVoice_Failed" xml:space="preserve"><value>Synteza mowy nie powiodła się ({code}).</value></data>
+  <data name="Audio_Title" xml:space="preserve"><value>Podsumowanie audio: {profile}</value></data>
+  <data name="Audio_NoItems" xml:space="preserve"><value>Brak odcinków</value></data>
+  <data name="Audio_ItemCount" xml:space="preserve"><value>{count, plural, one {# odcinek} few {# odcinki} many {# odcinków} other {# odcinka}}</value></data>
+  <data name="Audio_New" xml:space="preserve"><value>➕ Nowy odcinek</value></data>
+  <data name="Audio_Mp3Saving" xml:space="preserve"><value>🎵 Zapisywanie MP3… {percent}%</value></data>
+  <data name="Audio_CancelNoHalfFile" xml:space="preserve"><value>Anulowanie nie pozostawia niepełnego pliku.</value></data>
+  <data name="Audio_Generating" xml:space="preserve"><value>🎙️ {provider} generuje plik audio… {progress}</value></data>
+  <data name="Audio_GeneratingHint" xml:space="preserve"><value>Długie scenariusze są generowane w kilku częściach. Po anulowaniu żaden plik nie zostanie zapisany.</value></data>
+  <data name="Audio_BusyScript" xml:space="preserve"><value>🎧 AI czyta dokumenty i pisze scenariusz ({format}, {length})…</value></data>
+  <data name="Audio_BusyHint" xml:space="preserve"><value>W zależności od modelu i długości może to chwilę potrwać.</value></data>
+  <data name="Audio_FormTitle" xml:space="preserve"><value>➕ Nowy odcinek audio</value></data>
+  <data name="Audio_Format" xml:space="preserve"><value>Format</value></data>
+  <data name="Audio_Length" xml:space="preserve"><value>Długość</value></data>
+  <data name="Audio_TopicLabel" xml:space="preserve"><value>Główny temat</value></data>
+  <data name="Audio_TopicPlaceholder" xml:space="preserve"><value>np. fotosynteza</value></data>
+  <data name="Audio_TopicHint" xml:space="preserve"><value>Ogranicza odcinek do pasujących fragmentów; w przeciwnym razie uwzględniany jest cały materiał.</value></data>
+  <data name="Audio_FormHint" xml:space="preserve"><value>Scenariusz pisze AI z twoich ustawień; jest odczytywany za pomocą wybranej syntezy mowy.</value></data>
+  <data name="Audio_Saved" xml:space="preserve"><value>🎧 Zapisane odcinki</value></data>
+  <data name="Audio_ItemMeta" xml:space="preserve"><value>{format} · {minutes} · {date}</value></data>
+  <data name="Audio_DeleteItem" xml:space="preserve"><value>Usuń odcinek (wraz z plikiem audio)</value></data>
+  <data name="Audio_HeadMeta" xml:space="preserve"><value>{format} · {segments} · {words, plural, one {# słowo} few {# słowa} many {# słów} other {# słowa}} · {minutes}</value></data>
+  <data name="Audio_FocusMeta" xml:space="preserve"><value>Główny temat: {topic}</value></data>
+  <data name="Audio_ExportTextTitle" xml:space="preserve"><value>Zapisz scenariusz jako plik tekstowy</value></data>
+  <data name="Audio_ExportMarkdownTitle" xml:space="preserve"><value>Zapisz scenariusz jako Markdown</value></data>
+  <data name="Audio_PreviousSegment" xml:space="preserve"><value>Poprzedni segment</value></data>
+  <data name="Audio_NextSegment" xml:space="preserve"><value>Następny segment</value></data>
+  <data name="Audio_ChangeSpeaker" xml:space="preserve"><value>Zmień mówcę</value></data>
+  <data name="Audio_PausedBadge" xml:space="preserve"><value>⏸ wstrzymano</value></data>
+  <data name="Audio_Speaking" xml:space="preserve"><value>🔊 odczytywanie…</value></data>
+  <data name="Audio_PlayFromHere" xml:space="preserve"><value>Czytaj od tego miejsca</value></data>
+  <data name="Audio_EditText" xml:space="preserve"><value>Edytuj tekst</value></data>
+  <data name="Audio_InsertAfter" xml:space="preserve"><value>Wstaw segment poniżej</value></data>
+  <data name="Audio_DeleteSegment" xml:space="preserve"><value>Usuń segment</value></data>
+  <data name="Audio_AppendSegment" xml:space="preserve"><value>➕ Dodaj segment na końcu</value></data>
+  <data name="Audio_Empty" xml:space="preserve"><value>Wybierz odcinek po lewej lub utwórz nowy.</value></data>
+  <data name="Audio_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS generuje plik audio (WAV), w przypadku podcastu z dwoma głosami (lektorka/prowadząca: &lt;b&gt;{primary}&lt;/b&gt;, ekspert: &lt;b&gt;{secondary}&lt;/b&gt;).</value></data>
+  <data name="Audio_FileLabel" xml:space="preserve"><value>🎵 Plik audio:</value></data>
+  <data name="Audio_FileDuration" xml:space="preserve"><value>{duration} min</value></data>
+  <data name="Audio_ExportWavTitle" xml:space="preserve"><value>Zapisz plik audio (WAV) jako…</value></data>
+  <data name="Audio_ExportWav" xml:space="preserve"><value>💾 Eksportuj WAV</value></data>
+  <data name="Audio_ExportMp3Title" xml:space="preserve"><value>Zapisz jako MP3 – {estimate}</value></data>
+  <data name="Audio_ExportMp3" xml:space="preserve"><value>🎵 Eksportuj MP3</value></data>
+  <data name="Audio_DeleteFileConfirm" xml:space="preserve"><value>Usunąć plik audio?</value></data>
+  <data name="Audio_DeleteFileTitle" xml:space="preserve"><value>Usuń tylko plik audio (scenariusz zostanie zachowany)</value></data>
+  <data name="Audio_Mp3Reason" xml:space="preserve"><value>🎵 MP3: {reason}</value></data>
+  <data name="Audio_FileMissing" xml:space="preserve"><value>⚠️ Nie znaleziono pliku audio (przeniesiony lub usunięty). W razie potrzeby wygeneruj go ponownie.</value></data>
+  <data name="Audio_FileOutdated" xml:space="preserve"><value>✏️ Scenariusz zmieniono po wygenerowaniu – plik audio zawiera jeszcze starą wersję. Wygeneruj go ponownie, aby dźwięk i tekst były zgodne.</value></data>
+  <data name="Audio_LiveWithSystemVoice" xml:space="preserve"><value>▶ czyta głosem systemowym. Aby odtworzyć plik audio, wybierz powyżej „Gemini TTS”.</value></data>
+  <data name="Audio_ConfirmGenerate" xml:space="preserve"><value>🎙️ Wygenerować plik audio za pomocą {provider}?</value></data>
+  <data name="Audio_ReplaceHint" xml:space="preserve"><value>Istniejący plik audio zostanie zastąpiony dopiero po pełnym wygenerowaniu nowego.</value></data>
+  <data name="Audio_SentToGoogle" xml:space="preserve"><value>🔒 W tym celu tekst scenariusza jest wysyłany do Google.</value></data>
+  <data name="Audio_GenerateFileTitle" xml:space="preserve"><value>Generuj plik audio (wcześniej zostaną pokazane koszty i rozmiar)</value></data>
+  <data name="Audio_RegenerateFile" xml:space="preserve"><value>🎙️ Wygeneruj plik audio ponownie</value></data>
+  <data name="Audio_FormatWav" xml:space="preserve"><value>Plik audio WAV (*.wav)</value></data>
+  <data name="Audio_FormatMp3" xml:space="preserve"><value>Plik audio MP3 (*.mp3)</value></data>
+  <data name="Audio_SaveWavTitle" xml:space="preserve"><value>Zapisz plik audio jako…</value></data>
+  <data name="Audio_SaveMp3Title" xml:space="preserve"><value>Zapisz jako MP3…</value></data>
+  <data name="Audio_SaveScriptTitle" xml:space="preserve"><value>Zapisz scenariusz jako…</value></data>
+  <data name="Video_Title" xml:space="preserve"><value>Przegląd wideo: {profile}</value></data>
+  <data name="Video_Subtitle" xml:space="preserve"><value>Film objaśniający z lektorem na podstawie prezentacji – jeden tekst lektora na slajd, odtwarzany jak wideo.</value></data>
+  <data name="Video_New" xml:space="preserve"><value>➕ Nowe wideo</value></data>
+  <data name="Video_ExportCancelHint" xml:space="preserve"><value>Anulowanie zatrzymuje ffmpeg; nie pozostaje niepełny plik, a obrazy tymczasowe są usuwane.</value></data>
+  <data name="Video_AudioCancelHint" xml:space="preserve"><value>Po anulowaniu gotowe sceny zostają zachowane; nie pozostaje niepełny plik.</value></data>
+  <data name="Video_PleaseWait" xml:space="preserve"><value>Czekaj…</value></data>
+  <data name="Video_Videos" xml:space="preserve"><value>🎬 Filmy ({count})</value></data>
+  <data name="Video_ItemMeta" xml:space="preserve"><value>{slides} · {minutes} · {date}</value></data>
+  <data name="Video_SourcesTitle" xml:space="preserve"><value>Wideo wygenerowano z tych dokumentów</value></data>
+  <data name="Video_SourceUnknown" xml:space="preserve"><value>Źródło nieznane</value></data>
+  <data name="Video_DeleteVideo" xml:space="preserve"><value>Usuń wideo wraz z plikami audio</value></data>
+  <data name="Video_HeadMeta" xml:space="preserve"><value>{slides} · {words, plural, one {# słowo} few {# słowa} many {# słów} other {# słowa}} · {minutes}</value></data>
+  <data name="Video_NarrationFromNotes" xml:space="preserve"><value>Tekst lektora z notatek prelegenta</value></data>
+  <data name="Video_NarrationFromAi" xml:space="preserve"><value>Tekst lektora od AI</value></data>
+  <data name="Video_OwnSlides" xml:space="preserve"><value>własne slajdy</value></data>
+  <data name="Video_PresentationSlides" xml:space="preserve"><value>slajdy z prezentacji</value></data>
+  <data name="Video_ExportTextTitle" xml:space="preserve"><value>Zapisz tekst lektora jako plik tekstowy</value></data>
+  <data name="Video_ExportMarkdownTitle" xml:space="preserve"><value>Zapisz tekst lektora jako Markdown</value></data>
+  <data name="Video_HtmlTitle" xml:space="preserve"><value>Zapisz jako interaktywną stronę internetową – slajdy, punkty i dźwięk działają w przeglądarce także bez StudyScope</value></data>
+  <data name="Video_Mp4Title" xml:space="preserve"><value>Zapisz jako wideo MP4 (1920 × 1080, H.264) – działa na każdym urządzeniu i można je przesłać do sieci</value></data>
+  <data name="Video_Mp4Reason" xml:space="preserve"><value>🎞️ MP4: {reason}</value></data>
+  <data name="Video_Mp4ConfirmTitle" xml:space="preserve"><value>🎞️ Zapisz wideo jako MP4 (1920 × 1080)</value></data>
+  <data name="Video_NoAudioHint" xml:space="preserve"><value>🔇 {reason} Aby uzyskać dźwięk, najpierw wygeneruj audio za pomocą Gemini TTS.</value></data>
+  <data name="Video_Mp4Explanation" xml:space="preserve"><value>Slajdy wyglądają tak jak na tej karcie; punkty pojawiają się kolejno, a między slajdami są przejścia. Podane czasy i rozmiary są szacunkowe.</value></data>
+  <data name="Video_SaveMp4" xml:space="preserve"><value>💾 Zapisz MP4…</value></data>
+  <data name="Video_Mp3TrackTitle" xml:space="preserve"><value>Zapisz tylko ścieżkę dźwiękową jako MP3 (64 kbit/s mono)</value></data>
+  <data name="Video_Mp3Track" xml:space="preserve"><value>🎵 Tylko ścieżka dźwiękowa (MP3)…</value></data>
+  <data name="Video_HtmlConfirmTitle" xml:space="preserve"><value>🌐 Zapisz wideo jako interaktywny plik HTML</value></data>
+  <data name="Video_HtmlSize" xml:space="preserve"><value>Przybliżony rozmiar pliku: &lt;b&gt;{size}&lt;/b&gt;</value></data>
+  <data name="Video_HtmlUseMp3" xml:space="preserve"><value>Osadź dźwięk jako MP3 (mniejszy plik, przez ffmpeg)</value></data>
+  <data name="Video_HtmlWavHint" xml:space="preserve"><value>Dźwięk jest osadzany jako WAV (≈ 3,9 MB na minutę). Z ffmpeg możliwy byłby format MP3 (znacznie mniejszy).</value></data>
+  <data name="Video_Save" xml:space="preserve"><value>💾 Zapisz…</value></data>
+  <data name="Video_PresentationChanged" xml:space="preserve"><value>📝 &lt;b&gt;Prezentacja została zmieniona.&lt;/b&gt; Wideo nadal pokazuje slajdy z chwili wygenerowania. „{button}” przejmuje nowe slajdy; istniejący tekst lektora zostaje zachowany, nowe slajdy otrzymują tekst z notatek prelegenta.</value></data>
+  <data name="Video_RefreshSlides" xml:space="preserve"><value>🔄 Aktualizuj slajdy</value></data>
+  <data name="Video_PresentationMissing" xml:space="preserve"><value>ℹ️ Prezentację tego profilu usunięto – wideo nadal korzysta z własnej kopii slajdów.</value></data>
+  <data name="Video_ShowSlide" xml:space="preserve"><value>Pokaż ten slajd</value></data>
+  <data name="Video_SceneHeading" xml:space="preserve"><value>Slajd {number}: {title}</value></data>
+  <data name="Video_Running" xml:space="preserve"><value>🔊 odtwarzanie…</value></data>
+  <data name="Video_SceneAudioTitle" xml:space="preserve"><value>Audio tej sceny</value></data>
+  <data name="Video_SceneAudioOutdated" xml:space="preserve"><value>✏️ Audio nieaktualne</value></data>
+  <data name="Video_SceneNoAudio" xml:space="preserve"><value>○ jeszcze brak audio</value></data>
+  <data name="Video_SceneAudioCurrent" xml:space="preserve"><value>🎵 Audio aktualne</value></data>
+  <data name="Video_PlayFromHere" xml:space="preserve"><value>Odtwarzaj od tego miejsca</value></data>
+  <data name="Video_EditNarration" xml:space="preserve"><value>Edytuj tekst lektora</value></data>
+  <data name="Video_EditHint" xml:space="preserve"><value>Ctrl+Enter zatwierdza, Esc anuluje. Puste = slajd bez dźwięku (3 sekundy).</value></data>
+  <data name="Video_NoNarrationScene" xml:space="preserve"><value>(brak tekstu lektora – slajd jest wyświetlany przez 3 sekundy bez dźwięku)</value></data>
+  <data name="Video_Empty" xml:space="preserve"><value>Wybierz wideo po lewej lub utwórz nowe.</value></data>
+  <data name="Video_HowTitle" xml:space="preserve"><value>Jak powstaje przegląd wideo</value></data>
+  <data name="Video_HowSteps" xml:space="preserve"><value>1. Podstawą jest prezentacja tego profilu – albo AI generuje nowe slajdy tylko dla tego wideo.&lt;br /&gt;2. AI pisze krótki tekst lektora do każdego slajdu (albo notatki prelegenta są używane bezpośrednio).&lt;br /&gt;3. Podczas odtwarzania każdy slajd jest wyświetlany tak długo, jak trwa jego tekst lektora; punkty pojawiają się kolejno.&lt;br /&gt;4. Tekst jest odczytywany głosem systemowym lub przez Gemini TTS (plik audio, dokładnie dopasowane zmiany slajdów).</value></data>
+  <data name="Video_PreviousSlide" xml:space="preserve"><value>Poprzedni slajd (←)</value></data>
+  <data name="Video_PauseKey" xml:space="preserve"><value>Wstrzymaj (Spacja)</value></data>
+  <data name="Video_PlayKey" xml:space="preserve"><value>Odtwórz (Spacja)</value></data>
+  <data name="Video_NextSlide" xml:space="preserve"><value>Następny slajd (→)</value></data>
+  <data name="Video_SeekTitle" xml:space="preserve"><value>Kliknij lub przeciągnij, aby przejść</value></data>
+  <data name="Video_Ended" xml:space="preserve"><value>Koniec</value></data>
+  <data name="Video_ExitFullScreenTitle" xml:space="preserve"><value>Zamknij pełny ekran (Esc)</value></data>
+  <data name="Video_FullScreenTitle" xml:space="preserve"><value>Odtwarzaj na pełnym ekranie (Esc kończy)</value></data>
+  <data name="Video_FullScreen" xml:space="preserve"><value>⛶ Pełny ekran</value></data>
+  <data name="Video_FormTitle" xml:space="preserve"><value>➕ Nowe wideo</value></data>
+  <data name="Video_Slides" xml:space="preserve"><value>Slajdy</value></data>
+  <data name="Video_ProfilePresentation" xml:space="preserve"><value>Prezentacja tego profilu</value></data>
+  <data name="Video_PresentationInfo" xml:space="preserve"><value>„{title}” · {slides} – wideo zapisuje kopię slajdów.</value></data>
+  <data name="Video_NoProfilePresentation" xml:space="preserve"><value>Brak prezentacji (karta „Prezentacja”).</value></data>
+  <data name="Video_NewSlidesAi" xml:space="preserve"><value>Nowe slajdy od AI</value></data>
+  <data name="Video_NewSlidesAiDesc" xml:space="preserve"><value>Z dokumentów zaznaczonych po lewej – tylko dla tego wideo; prezentacja profilu pozostaje bez zmian.</value></data>
+  <data name="Video_MismatchTitle" xml:space="preserve"><value>⚠️ Inne dokumenty niż zaznaczone</value></data>
+  <data name="Video_MismatchUsePresentation" xml:space="preserve"><value>Wideo użyłoby slajdów istniejącej prezentacji.</value></data>
+  <data name="Video_MismatchRegenerate" xml:space="preserve"><value>✨ Zamiast tego wygeneruj z zaznaczonych dokumentów</value></data>
+  <data name="Video_MismatchNewSelected" xml:space="preserve"><value>Dlatego wstępnie wybrano opcję „{newSlides}” z zaznaczonych dokumentów. Aby mimo to użyć istniejącej prezentacji, wybierz powyżej „{presentation}”.</value></data>
+  <data name="Video_ContentSlides" xml:space="preserve"><value>Slajdy z treścią:</value></data>
+  <data name="Video_ActiveDocuments" xml:space="preserve"><value>({count, plural, one {# zaznaczony dokument} few {# zaznaczone dokumenty} many {# zaznaczonych dokumentów} other {# zaznaczonego dokumentu}})</value></data>
+  <data name="Video_UseNotes" xml:space="preserve"><value>Użyj bezpośrednio notatek prelegenta</value></data>
+  <data name="Video_UseNotesDesc" xml:space="preserve"><value>Prezentacja ma szczegółowe notatki – zostaną użyte jako tekst lektora bez wywoływania AI.</value></data>
+  <data name="Video_FormHint" xml:space="preserve"><value>Tekst lektora pisze AI z twoich ustawień; jest odczytywany za pomocą wybranej syntezy mowy.</value></data>
+  <data name="Video_SystemVoiceTiming" xml:space="preserve"><value>⏱️ Zmiany slajdów następują po zakończeniu każdego tekstu lektora; łączny czas trwania jest początkowo szacowany.</value></data>
+  <data name="Video_GeminiNote" xml:space="preserve"><value>☁️ Gemini TTS generuje audio z wyprzedzeniem – osobne zapytanie dla każdego slajdu, aby zmiany slajdów dokładnie pasowały do dźwięku (głos &lt;b&gt;{voice}&lt;/b&gt;). Po zmianach generowane są ponownie tylko zmienione sceny.</value></data>
+  <data name="Video_AudioLabel" xml:space="preserve"><value>🎵 Audio:</value></data>
+  <data name="Video_DeleteAudioConfirm" xml:space="preserve"><value>Usunąć audio?</value></data>
+  <data name="Video_DeleteAudioTitle" xml:space="preserve"><value>Usuń wszystkie pliki audio tego wideo (tekst lektora zostanie zachowany)</value></data>
+  <data name="Video_AudioFileMissing" xml:space="preserve"><value>⚠️ Nie znaleziono pliku audio (przeniesiony lub usunięty). W razie potrzeby wygeneruj audio ponownie.</value></data>
+  <data name="Video_AudioChangedScenes" xml:space="preserve"><value>✏️ Tekst lektora lub slajdy zmieniono po wygenerowaniu. {count, plural, one {# scenę trzeba} few {# sceny trzeba} many {# scen trzeba} other {# sceny trzeba}} wygenerować ponownie – pozostałe zostają zachowane.</value></data>
+  <data name="Video_AudioChangedAssemble" xml:space="preserve"><value>✏️ Tekst lektora lub slajdy zmieniono po wygenerowaniu. Audio trzeba tylko ponownie połączyć (bezpłatnie).</value></data>
+  <data name="Video_LiveWithSystemVoice" xml:space="preserve"><value>▶ czyta głosem systemowym. Aby odtworzyć audio Gemini, wybierz powyżej „Gemini TTS”.</value></data>
+  <data name="Video_ConfirmGenerate" xml:space="preserve"><value>🎙️ Wygenerować audio za pomocą {provider}?</value></data>
+  <data name="Video_ConfirmGenerateAll" xml:space="preserve"><value>🎙️ Wygenerować ponownie audio dla wszystkich scen za pomocą {provider}?</value></data>
+  <data name="Video_OnlyAssemble" xml:space="preserve"><value>Wszystkie sceny są aktualne – audio zostanie tylko ponownie połączone (bezpłatnie).</value></data>
+  <data name="Video_SentToGoogle" xml:space="preserve"><value>🔒 W tym celu tekst lektora jest wysyłany do Google. Każda scena powstaje w całości albo wcale.</value></data>
+  <data name="Video_GenerateAudioTitle" xml:space="preserve"><value>Generuj audio (wcześniej zostaną pokazane koszty i rozmiar)</value></data>
+  <data name="Video_RegenerateChanged" xml:space="preserve"><value>🎙️ Wygeneruj ponownie zmienione sceny ({count})</value></data>
+  <data name="Video_AssembleButton" xml:space="preserve"><value>🎙️ {label}</value></data>
+  <data name="Video_AudioCurrent" xml:space="preserve"><value>✓ Audio jest aktualne.</value></data>
+  <data name="Video_RegenerateAllTitle" xml:space="preserve"><value>Np. po zmianie głosu lub modelu</value></data>
+  <data name="Video_RegenerateAll" xml:space="preserve"><value>Wygeneruj ponownie wszystkie sceny</value></data>
+  <data name="Video_SaveScriptTitle" xml:space="preserve"><value>Zapisz tekst lektora jako…</value></data>
+  <data name="Video_FormatMp4" xml:space="preserve"><value>Wideo MP4 (*.mp4)</value></data>
+  <data name="Video_SaveMp4Title" xml:space="preserve"><value>Zapisz wideo jako MP4…</value></data>
+  <data name="Video_SaveMp3Title" xml:space="preserve"><value>Zapisz ścieżkę dźwiękową jako MP3…</value></data>
+  <data name="Video_FormatHtml" xml:space="preserve"><value>Interaktywna strona internetowa (*.html)</value></data>
+  <data name="Video_SaveHtmlTitle" xml:space="preserve"><value>Zapisz wideo jako HTML…</value></data>
+  <data name="Appearance_Language" xml:space="preserve"><value>Język</value></data>
+  <data name="Appearance_LanguageHint" xml:space="preserve"><value>Zmiana następuje po kliknięciu „{button}”. Czat, dokumenty i trwające odtwarzanie zostają zachowane; już wyświetlone komunikaty pozostają w poprzednim języku. Jeśli język systemu nie jest obsługiwany, StudyScope wyświetla się po angielsku.</value></data>
+  <data name="Appearance_Zoom" xml:space="preserve"><value>Powiększenie</value></data>
+  <data name="Appearance_ZoomIn" xml:space="preserve"><value>Powiększ</value></data>
+  <data name="Appearance_ZoomOut" xml:space="preserve"><value>Pomniejsz</value></data>
+  <data name="Appearance_ZoomReset" xml:space="preserve"><value>Rozmiar domyślny</value></data>
+  <data name="Appearance_ZoomHint" xml:space="preserve"><value>Powiększa lub pomniejsza cały interfejs i działa natychmiast. Także za pomocą Ctrl + kółko myszy lub Ctrl + Plus / Ctrl + Minus; Ctrl + 0 przywraca rozmiar domyślny.</value></data>
+  <data name="Appearance_LanguageOverride" xml:space="preserve"><value>Język jest obecnie ustawiony na „{culture}” przez zmienną środowiskową {variable}. Twój wybór zostanie zapisany i zacznie obowiązywać, gdy zmienna nie będzie już ustawiona.</value></data>
+  <data name="Settings_OutputLanguage" xml:space="preserve"><value>Język wyników AI:</value></data>
+  <data name="Settings_Tab_WebSearch" xml:space="preserve"><value>🌐 Wyszukiwanie w sieci</value></data>
+  <data name="WebSearch_Intro" xml:space="preserve"><value>Wyszukiwanie w sieci uzupełnia odpowiedzi na czacie o wyniki z internetu. W każdym profilu jest początkowo wyłączone i włącza się je dopiero polem „Szukaj też w internecie” na pasku bocznym. Wtedy do usługi wyszukiwania trafia tylko pytanie wpisane przez ciebie – nigdy fragmenty, nazwy plików ani treść twoich dokumentów.</value></data>
+  <data name="WebSearch_ProviderLabel" xml:space="preserve"><value>Usługa wyszukiwania:</value></data>
+  <data name="WebSearch_NoneHint" xml:space="preserve"><value>Bez usługi wyszukiwania nie można włączyć wyszukiwania w sieci w żadnym profilu.</value></data>
+  <data name="WebSearch_TavilyKeyLabel" xml:space="preserve"><value>Klucz API Tavily:</value></data>
+  <data name="WebSearch_TavilyKeyPlaceholder" xml:space="preserve"><value>tvly-…</value></data>
+  <data name="WebSearch_TavilyHint" xml:space="preserve"><value>Tavily to usługa w chmurze z bezpłatnym limitem miesięcznym; każde wyszukiwanie kosztuje 1 credit. Klucz otrzymasz po rejestracji w Tavily. Obowiązuje dla wszystkich profili.</value></data>
+  <data name="WebSearch_TavilySignup" xml:space="preserve"><value>Uzyskaj klucz od Tavily</value></data>
+  <data name="WebSearch_TavilyPrivacy" xml:space="preserve"><value>Tavily zapisuje zapytania i zgodnie ze swoją polityką prywatności może wykorzystywać je do ulepszania usługi oraz przekazywać do indeksów wyszukiwania innych firm.</value></data>
+  <data name="WebSearch_SearxngUrlLabel" xml:space="preserve"><value>Adres instancji SearXNG:</value></data>
+  <data name="WebSearch_SearxngHint" xml:space="preserve"><value>SearXNG to metawyszukiwarka, którą uruchamiasz samodzielnie lub której operatorowi ufasz. Nie wymaga klucza; w instancji musi być włączony format JSON (&lt;code&gt;search › formats: json&lt;/code&gt; w &lt;code&gt;settings.yml&lt;/code&gt;). Instancja przekazuje pytanie do skonfigurowanych w niej wyszukiwarek.</value></data>
+  <data name="WebSearch_MaxResultsLabel" xml:space="preserve"><value>Wyniki na pytanie:</value></data>
+  <data name="WebSearch_MaxResultsHint" xml:space="preserve"><value>Więcej wyników wydłuża zapytanie do AI – zwłaszcza przy modelach lokalnych odpowiedź trwa wtedy dłużej.</value></data>
+  <data name="WebSearch_Test" xml:space="preserve"><value>🔌 Testuj połączenie</value></data>
+  <data name="WebSearch_Testing" xml:space="preserve"><value>Sprawdzanie…</value></data>
+  <data name="WebSearch_TestTitle" xml:space="preserve"><value>Wyszukuje jednorazowo „StudyScope” z wpisanymi wartościami (w Tavily 1 credit). Nie jest wysyłane żadne pytanie ani treść dokumentów.</value></data>
+  <data name="WebSearch_SaveAnyway" xml:space="preserve"><value>Zapisz mimo to</value></data>
+  <data name="WebSearch_TavilyAccount" xml:space="preserve"><value>Otwórz konto Tavily</value></data>
+  <data name="WebSearch_SaveTitle" xml:space="preserve"><value>Przed zapisaniem sprawdza, czy dostęp działa (w Tavily bez wyszukiwania).</value></data>
+  <data name="Sidebar_WebSearchSettings" xml:space="preserve"><value>Ustawienia wyszukiwania w sieci</value></data>
+  <data name="Chat_OpenWebSearchSettings" xml:space="preserve"><value>⚙ Otwórz ustawienia</value></data>
+  <data name="Offline_Title" xml:space="preserve"><value>💻 Głos offline (Piper)</value></data>
+  <data name="Offline_Intro" xml:space="preserve"><value>Tworzy pliki audio na tym komputerze – bezpłatnie i bez wysyłania tekstu poza urządzenie. Program i głosy są pobierane jednorazowo; nie są częścią instalatora. Wybór syntezy mowy znajdziesz na karcie „Audio” lub „Wideo”.</value></data>
+  <data name="Offline_Program" xml:space="preserve"><value>Program</value></data>
+  <data name="Offline_Voices" xml:space="preserve"><value>Głosy</value></data>
+  <data name="Offline_Download" xml:space="preserve"><value>⬇️ Pobierz</value></data>
+  <data name="Offline_DownloadNow" xml:space="preserve"><value>Pobierz teraz</value></data>
+  <data name="Offline_Remove" xml:space="preserve"><value>Usuń</value></data>
+  <data name="Offline_RemoveConfirm" xml:space="preserve"><value>Usuń teraz</value></data>
+  <data name="Offline_Test" xml:space="preserve"><value>▶ Test</value></data>
+  <data name="Offline_TestTitle" xml:space="preserve"><value>Wypowiada krótkie zdanie na tym komputerze i informuje, czy to działa (bez internetu).</value></data>
+  <data name="Offline_InstallRuntime" xml:space="preserve"><value>Pobierz środowisko uruchomieniowe Visual C++ od Microsoft</value></data>
+  <data name="Offline_Recheck" xml:space="preserve"><value>Sprawdź ponownie</value></data>
+  <data name="Offline_License" xml:space="preserve"><value>Licencja: {license} · {attribution}</value></data>
+  <data name="Offline_Folder" xml:space="preserve"><value>Lokalizacja: {path}</value></data>
+  <data name="Offline_Notice" xml:space="preserve"><value>Piper (piper1-gpl, GPL-3.0) działa jako osobny program; kod źródłowy i teksty licencji znajdują się w wydaniu „piper-engine-{version}” aplikacji StudyScope w serwisie GitHub.</value></data>
+  <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
+  <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (chmura)</value></data>
+  <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Skonfiguruj głos offline (Ustawienia › Synteza mowy)</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Głos offline tworzy plik audio na tym komputerze (WAV). W podcaście obie role mówią tym samym głosem.</value></data>
+  <data name="Video_PiperNote" xml:space="preserve"><value>💻 Głos offline tworzy audio na tym komputerze, scena po scenie.</value></data>
+  <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Tekst scenariusza pozostaje na tym komputerze.</value></data>
+  <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Tekst lektora pozostaje na tym komputerze. Każda scena powstaje w całości albo wcale.</value></data>
+  <data name="Speech_ManageOffline" xml:space="preserve"><value>⚙️ Zarządzaj głosem offline</value></data>
+  <data name="Speech_ManageOfflineTitle" xml:space="preserve"><value>Otwórz Ustawienia › Synteza mowy (pobierz lub usuń program i głosy)</value></data>
+  <data name="Offline_Update" xml:space="preserve"><value>🔄 Aktualizuj</value></data>
+  <data name="Speech_UpdateOffline" xml:space="preserve"><value>⚙️ Zaktualizuj głos offline (Ustawienia › Synteza mowy)</value></data>
+  <data name="Offline_UpdateNow" xml:space="preserve"><value>Aktualizuj teraz</value></data>
+  <data name="Common_FormatText" xml:space="preserve"><value>Tekst</value></data>
+  <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, potok RAG</value></data>
+</root>
