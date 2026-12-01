@@ -172,6 +172,9 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
     {
         if (Engine == null)
             return OfflineVoiceProblem.PlatformNotSupported;
+        // Gibt es für die Sprache gar keine Stimme (ja, zh, da, hr), hilft kein Download – zuerst das sagen
+        if (VoicesFor(language).Count == 0 && PiperCatalog.VoicesFor(language).Count == 0)
+            return OfflineVoiceProblem.LanguageNotSupported;
         if (IsSystemTooOld)
             return OfflineVoiceProblem.SystemTooOld;
         if (!IsRuntimeAvailable)

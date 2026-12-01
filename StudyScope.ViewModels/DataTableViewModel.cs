@@ -659,7 +659,7 @@ public class DataTableViewModel : INotifyPropertyChanged
     public static List<string> ParseColumns(string? text)
     {
         var result = new List<string>();
-        foreach (var part in (text ?? string.Empty).Split(new[] { ',', ';', '|', '\n' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        foreach (var part in (text ?? string.Empty).Split(new[] { ',', ';', '|', '\n', '、', '，', '；' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
             if (part.Length > 0 && !result.Contains(part, StringComparer.OrdinalIgnoreCase) &&
                 !DataTableDocument.IsReservedColumnName(part))

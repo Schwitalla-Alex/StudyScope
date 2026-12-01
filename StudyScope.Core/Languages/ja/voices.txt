@@ -1,0 +1,20 @@
+# Preferred system voices for Japanese (one line each: name = female|male). Format: see de/voices.txt.
+# Each name is exactly one whole word and only matches that word in the voice name. Case does not matter.
+# Order = priority for the automatic choice (after language and offline voices).
+# Names of all languages are used together to guess the gender.
+# Windows (offline)
+Haruka = female
+Ichiro = male
+Ayumi = female
+Sayaka = female
+# Microsoft online voices (natural)
+Nanami = female
+Keita = male
+Aoi = female
+Daichi = male
+Mayu = female
+Naoki = male
+Shiori = female
+# Other known voices (macOS)
+Kyoko = female
+Otoya = male
