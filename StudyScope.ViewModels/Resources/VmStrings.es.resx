@@ -475,6 +475,12 @@
   <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Programa (Piper)</value></data>
   <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Programa y voz «{voice}»</value></data>
   <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Voz «{voice}»</value></data>
+  <data name="OfflineVoice_Note_BaseModelSpeaker" xml:space="preserve"><value>Modelo base {model}: {dataset} (locutora {speaker}), {license}, {url}</value></data>
+  <data name="OfflineVoice_Note_BaseModel" xml:space="preserve"><value>Modelo base {model} ({license})</value></data>
+  <data name="OfflineVoice_Note_ModelSpeaker" xml:space="preserve"><value>Locutora «{speaker}» del modelo {model}</value></data>
+  <data name="OfflineVoice_Note_TrainedBy" xml:space="preserve"><value>entrenado por {organisation}</value></data>
+  <data name="OfflineVoice_Note_Audiobook" xml:space="preserve"><value>audiolibro con un solo locutor</value></data>
+  <data name="OfflineVoice_Note_Join" xml:space="preserve"><value>{first}; {next}</value></data>
   <data name="OfflineVoice_Installed" xml:space="preserve"><value>Descargado</value></data>
   <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>No descargado</value></data>
   <data name="OfflineVoice_Female" xml:space="preserve"><value>femenina</value></data>

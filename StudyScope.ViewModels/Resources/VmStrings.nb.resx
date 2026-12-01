@@ -475,6 +475,12 @@
   <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Program (Piper)</value></data>
   <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Program og stemmen «{voice}»</value></data>
   <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Stemmen «{voice}»</value></data>
+  <data name="OfflineVoice_Note_BaseModelSpeaker" xml:space="preserve"><value>Grunnmodell {model}: {dataset} (oppleser {speaker}), {license}, {url}</value></data>
+  <data name="OfflineVoice_Note_BaseModel" xml:space="preserve"><value>Grunnmodell {model} ({license})</value></data>
+  <data name="OfflineVoice_Note_ModelSpeaker" xml:space="preserve"><value>Oppleseren «{speaker}» i modellen {model}</value></data>
+  <data name="OfflineVoice_Note_TrainedBy" xml:space="preserve"><value>trent av {organisation}</value></data>
+  <data name="OfflineVoice_Note_Audiobook" xml:space="preserve"><value>lydbok med én oppleser</value></data>
+  <data name="OfflineVoice_Note_Join" xml:space="preserve"><value>{first}; {next}</value></data>
   <data name="OfflineVoice_Installed" xml:space="preserve"><value>Lastet ned</value></data>
   <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Ikke lastet ned</value></data>
   <data name="OfflineVoice_Female" xml:space="preserve"><value>kvinne</value></data>

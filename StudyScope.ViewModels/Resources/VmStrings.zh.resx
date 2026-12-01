@@ -475,6 +475,12 @@
   <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>程序 (Piper)</value></data>
   <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>程序和语音“{voice}”</value></data>
   <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>语音“{voice}”</value></data>
+  <data name="OfflineVoice_Note_BaseModelSpeaker" xml:space="preserve"><value>基础模型 {model}：{dataset}（朗读者 {speaker}），{license}，{url}</value></data>
+  <data name="OfflineVoice_Note_BaseModel" xml:space="preserve"><value>基础模型 {model}（{license}）</value></data>
+  <data name="OfflineVoice_Note_ModelSpeaker" xml:space="preserve"><value>模型 {model} 的朗读者“{speaker}”</value></data>
+  <data name="OfflineVoice_Note_TrainedBy" xml:space="preserve"><value>由 {organisation} 训练</value></data>
+  <data name="OfflineVoice_Note_Audiobook" xml:space="preserve"><value>单人朗读的有声书</value></data>
+  <data name="OfflineVoice_Note_Join" xml:space="preserve"><value>{first}；{next}</value></data>
   <data name="OfflineVoice_Installed" xml:space="preserve"><value>已下载</value></data>
   <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>未下载</value></data>
   <data name="OfflineVoice_Female" xml:space="preserve"><value>女声</value></data>

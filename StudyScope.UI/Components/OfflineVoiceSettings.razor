@@ -49,9 +49,9 @@
                     <span class="ov-meta">@voice.LanguageName · @voice.GenderText · @voice.SizeText ·
                         <span class="@(voice.IsInstalled ? "ov-ok" : "ov-muted")">@(voice.IsInstalled ? VmStrings.OfflineVoice_Installed : VmStrings.OfflineVoice_NotInstalled)</span>
                     </span>
-                    @* Herkunftsangabe (Katalogtext mit Adressen) als links-nach-rechts-Insel: sonst springt in arabischer Oberfläche der Schrägstrich am Adressende nach vorn *@
+                    @* Herkunftsangabe: Eigennamen und Adressen je als links-nach-rechts-Insel (OfflineVoiceAttribution), die übersetzten Zusätze in der Richtung der Oberfläche – sonst springt in arabischer Oberfläche z. B. der Schrägstrich am Adressende nach vorn *@
                     <span class="ov-meta ov-small">
-                        @Loc.Format(UiStrings.Offline_License, ("license", voice.License), ("attribution", "\u2066" + voice.Attribution + "\u2069"))
+                        @Loc.Format(UiStrings.Offline_License, ("license", voice.License), ("attribution", voice.Attribution))
                         <button type="button" class="ss-link-btn" @onclick="() => OfflineVm.OpenSource(voice.SourceUrl)">↗</button>
                     </span>
                 </div>

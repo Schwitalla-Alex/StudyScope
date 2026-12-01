@@ -475,6 +475,12 @@
   <data name="OfflineVoice_ProgramItem" xml:space="preserve"><value>Програма (Piper)</value></data>
   <data name="OfflineVoice_ProgramAndVoice" xml:space="preserve"><value>Програма и глас „{voice}“</value></data>
   <data name="OfflineVoice_VoiceItem" xml:space="preserve"><value>Глас „{voice}“</value></data>
+  <data name="OfflineVoice_Note_BaseModelSpeaker" xml:space="preserve"><value>Базов модел {model}: {dataset} (говорителка {speaker}), {license}, {url}</value></data>
+  <data name="OfflineVoice_Note_BaseModel" xml:space="preserve"><value>Базов модел {model} ({license})</value></data>
+  <data name="OfflineVoice_Note_ModelSpeaker" xml:space="preserve"><value>Говорителка „{speaker}“ на модела {model}</value></data>
+  <data name="OfflineVoice_Note_TrainedBy" xml:space="preserve"><value>обучен от {organisation}</value></data>
+  <data name="OfflineVoice_Note_Audiobook" xml:space="preserve"><value>аудиокнига с един говорител</value></data>
+  <data name="OfflineVoice_Note_Join" xml:space="preserve"><value>{first}; {next}</value></data>
   <data name="OfflineVoice_Installed" xml:space="preserve"><value>Изтеглено</value></data>
   <data name="OfflineVoice_NotInstalled" xml:space="preserve"><value>Не е изтеглено</value></data>
   <data name="OfflineVoice_Female" xml:space="preserve"><value>женски</value></data>
