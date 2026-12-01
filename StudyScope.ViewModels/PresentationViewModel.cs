@@ -71,7 +71,7 @@ public class PresentationViewModel : INotifyPropertyChanged
             var date = Presentation.CreatedAt.ToString("g");
             return Presentation.SourceDocuments.Count > 0
                 ? Loc.Format(VmStrings.Presentation_SourceInfoWithSources, ("count", Slides.Count), ("date", date), ("origin", origin),
-                    ("sources", string.Join(", ", Presentation.SourceDocuments)))
+                    ("sources", Loc.List(Presentation.SourceDocuments)))
                 : Loc.Format(VmStrings.Presentation_SourceInfo, ("count", Slides.Count), ("date", date), ("origin", origin));
         }
     }

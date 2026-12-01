@@ -113,7 +113,7 @@
         else if (MapVm.HasMindmap)
         {
             var layout = MapVm.Layout;
-            <div class="mm-canvas" @onclick="() => MapVm.SelectNode(null)">
+            <div class="mm-canvas" lang="@MapVm.Mindmap?.Language" dir="@TextDirection.Of(MapVm.Mindmap?.Language)" @onclick="() => MapVm.SelectNode(null)">
                 <!-- Kopfzeile nur für Druck/PDF -->
                 <div class="mm-print-header">
                     <div style="font-size: 16pt; font-weight: 600;">@Loc.Format(UiStrings.Mindmap_Title, ("name", MapVm.Mindmap!.Root.Title))</div>
@@ -126,7 +126,7 @@
                     @foreach (var edge in layout.Edges)
                     {
                         var midX = (edge.FromX + edge.ToX) / 2;
-                        <path d="M @F(edge.FromX + ToggleRadius * 2) @F(edge.FromY) C @F(midX) @F(edge.FromY), @F(midX) @F(edge.ToY), @F(edge.ToX) @F(edge.ToY)"
+                        <path d="M @F(edge.FromX + layout.Outward * ToggleRadius * 2) @F(edge.FromY) C @F(midX) @F(edge.FromY), @F(midX) @F(edge.ToY), @F(edge.ToX) @F(edge.ToY)"
                               fill="none" style="stroke: @BranchColor(edge.BranchIndex);" stroke-width="2" stroke-opacity="0.55" />
                     }
 
@@ -144,7 +144,7 @@
                             <rect x="@F(item.X)" y="@F(item.Y)" width="@F(item.Width)" height="@F(item.Height)" rx="10" ry="10"
                                   style="fill: @(isRoot ? "var(--ss-mm-root)" : Tint(item.BranchIndex)); stroke: @(isSelected ? "var(--ss-text)" : (isRoot ? "var(--ss-mm-root)" : color));"
                                   stroke-width="@(isSelected ? "2.5" : "1.5")" />
-                            <text x="@F(item.X + 14)" y="@F(item.CenterY)" dominant-baseline="central"
+                            <text x="@F(layout.TextStart(item, 14))" y="@F(item.CenterY)" dominant-baseline="central" direction="@(layout.RightToLeft ? "rtl" : "ltr")"
                                   font-size="13" font-weight="@(item.Depth <= 1 ? "600" : "400")"
                                   style="fill: @(isRoot ? "var(--ss-on-accent)" : "var(--ss-text)");">@item.DisplayTitle</text>
                         </g>
@@ -153,10 +153,11 @@
                         {
                             <g class="mm-toggle" @onclick="() => MapVm.ToggleNode(node.Id)" @onclick:stopPropagation="true">
                                 <title>@(item.IsExpanded ? UiStrings.Mindmap_Collapse : Loc.Format(UiStrings.Mindmap_ExpandChildren, ("count", node.Children.Count)))</title>
-                                <circle cx="@F(item.Right + ToggleRadius)" cy="@F(item.CenterY)" r="@F(ToggleRadius)"
+                                <circle cx="@F(layout.OuterEdge(item) + layout.Outward * ToggleRadius)" cy="@F(item.CenterY)" r="@F(ToggleRadius)"
                                         style="fill: var(--ss-surface); stroke: @(isRoot ? "var(--ss-mm-root)" : color);" stroke-width="1.5" />
-                                <text x="@F(item.Right + ToggleRadius)" y="@F(item.CenterY)" text-anchor="middle" dominant-baseline="central"
+                                <text x="@F(layout.OuterEdge(item) + layout.Outward * ToggleRadius)" y="@F(item.CenterY)" text-anchor="middle" dominant-baseline="central"
                                       font-size="@(item.IsExpanded ? "13" : "10")" font-weight="700" style="fill: @(isRoot ? "var(--ss-mm-root)" : color);">
+                                    @* „‹“ ist ein gespiegeltes Zeichen: bei dir="rtl" erscheint es als „›“ und zeigt so weiter zum Elternknoten *@
                                     @(item.IsExpanded ? "‹" : node.Children.Count.ToString())
                                 </text>
                             </g>
@@ -167,7 +168,7 @@
 
             @if (MapVm.SelectedNode is { } selected)
             {
-                <aside class="mm-details">
+                <aside class="mm-details" lang="@MapVm.Mindmap?.Language" dir="@TextDirection.Of(MapVm.Mindmap?.Language)">
                     <div style="font-size: 11px; color: var(--ss-text-muted); margin-bottom: 6px; line-height: 1.4;">
                         @string.Join(" › ", MapVm.SelectedPath.Select(n => n.Title))
                     </div>

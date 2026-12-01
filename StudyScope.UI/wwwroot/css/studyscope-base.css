@@ -228,6 +228,9 @@ body.ss-resizing, body.ss-resizing * { cursor: col-resize !important; user-selec
 /* inline-block, weil transform auf reine Inline-Elemente (z. B. <span> in einem Knopf) nicht wirkt */
 .ss-flip-rtl { display: inline-block; }
 :root[dir="rtl"] .ss-flip-rtl { transform: scaleX(-1); }
+/* Eingaben mit gemischtem Text (Arabisch + lateinische Begriffe): Richtung je Absatz nach dem ersten starken Zeichen –
+   eine englische Frage steht auch in arabischer Oberfläche links, ein arabischer Titel in deutscher rechts */
+input[type="text"], input[type="search"], input:not([type]), textarea { unicode-bidi: plaintext; }
 
 /* Link, der im System-Browser öffnet (IExternalLinkOpener) – als Knopf, damit die WebView nie selbst navigiert */
 .ss-link-btn { background: none; border: none; padding: 0; color: var(--ss-primary); font: inherit; font-weight: 500; cursor: pointer; text-decoration: none; }

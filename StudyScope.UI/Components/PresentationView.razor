@@ -1,4 +1,4 @@
-@using Microsoft.JSInterop
+﻿@using Microsoft.JSInterop
 @using StudyScope.UI.Services
 @inject PresentationViewModel PresVm
 @inject DocumentListViewModel DocVm
@@ -234,7 +234,7 @@
 
     /// <summary>Einheitliche Darstellung einer Folie für Übersicht, Hauptansicht, Vortrag und Druck (gemeinsame Komponente).</summary>
     private RenderFragment SlideMarkup(PresentationSlide slide, int number, int total) =>
-        @<SlideView Slide="slide" Number="number" Total="total" PresentationTitle="@PresVm.Presentation?.Title" />;
+        @<SlideView Slide="slide" Number="number" Total="total" PresentationTitle="@PresVm.Presentation?.Title" Language="@PresVm.Presentation?.Language" />;
 
     protected override async Task OnInitializedAsync()
     {
@@ -344,7 +344,7 @@
             return;
         }
 
-        PresVm.HandleKey(e.Key);
+        PresVm.HandleKey(TextDirection.LogicalArrowKey(e.Key, TextDirection.UiIsRightToLeft));
     }
 
     /// <summary>Pfeiltasten blättern auch außerhalb des Vortragsmodus (nicht im Zahlenfeld).</summary>
@@ -354,7 +354,7 @@
             return;
 
         if (e.Key is "ArrowRight" or "ArrowLeft" or "PageDown" or "PageUp" or "Home" or "End")
-            PresVm.HandleKey(e.Key);
+            PresVm.HandleKey(TextDirection.LogicalArrowKey(e.Key, TextDirection.UiIsRightToLeft));
     }
 
     private async Task FocusRootAsync()

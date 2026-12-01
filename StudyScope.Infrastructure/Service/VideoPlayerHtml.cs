@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
@@ -64,7 +64,8 @@ public static class VideoPlayerHtml
         sb.Append($"<button type=\"button\" class=\"ssv-big-play\" data-act=\"play\" title=\"{play}\" aria-label=\"{play}\">▶</button>");
         sb.Append("</div>");
 
-        sb.Append("<div class=\"ssv-bar\">");
+        // Mediensteuerung und Zeitleiste immer links nach rechts (auch in arabischen Berichten), wie in der App
+        sb.Append("<div class=\"ssv-bar\" dir=\"ltr\">");
         sb.Append($"<button type=\"button\" data-act=\"prev\" title=\"{H(ExportStrings.Player_PreviousSlideTitle)}\" aria-label=\"{H(ExportStrings.Player_PreviousSlide)}\">⏮</button>");
         sb.Append($"<button type=\"button\" data-act=\"play\" class=\"ssv-play\" title=\"{H(ExportStrings.Player_PlayPauseTitle)}\" aria-label=\"{play}\">▶</button>");
         sb.Append($"<button type=\"button\" data-act=\"next\" title=\"{H(ExportStrings.Player_NextSlideTitle)}\" aria-label=\"{H(ExportStrings.Player_NextSlide)}\">⏭</button>");

@@ -197,10 +197,10 @@ public partial class VideoViewModel : INotifyPropertyChanged
 
         var same = sources.Count == selected.Count && sources.All(s => selected.Contains(s, StringComparer.OrdinalIgnoreCase));
         return same
-            ? new PresentationSourceInfo(PresentationSourceMatch.Match, sources, selected, Loc.Format(VmStrings.Video_SourcesMatch, ("sources", string.Join(", ", sources))))
+            ? new PresentationSourceInfo(PresentationSourceMatch.Match, sources, selected, Loc.Format(VmStrings.Video_SourcesMatch, ("sources", Loc.List(sources))))
             : new PresentationSourceInfo(PresentationSourceMatch.Mismatch, sources, selected,
-                Loc.Format(VmStrings.Video_SourcesMismatch, ("sources", string.Join(", ", sources)),
-                    ("selected", selected.Count == 0 ? VmStrings.Video_NoDocumentChecked : string.Join(", ", selected))));
+                Loc.Format(VmStrings.Video_SourcesMismatch, ("sources", Loc.List(sources)),
+                    ("selected", selected.Count == 0 ? VmStrings.Video_NoDocumentChecked : Loc.List(selected))));
     }
 
     /// <summary>Vergleich für die aktuelle Präsentation des Profils.</summary>
