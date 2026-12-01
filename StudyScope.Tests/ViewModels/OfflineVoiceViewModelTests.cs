@@ -434,16 +434,29 @@ public class OfflineVoiceViewModelTests
 
         Assert.That(vm.Voices.Select(v => (v.Key, v.LanguageName, v.GenderText, v.License)), Is.EqualTo(new[]
         {
+            ("bg_BG-dimitar-medium", "Български", "männlich", "CC0"),
+            ("cs_CZ-jirka-medium", "Čeština", "männlich", "CC-BY-4.0"),
             ("de_DE-thorsten-medium", "Deutsch", "männlich", "CC0"),
+            ("el_GR-rapunzelina-medium", "Ελληνικά", "weiblich", "CC0"),
             ("en_US-joe-medium", "English", "männlich", "CC0"),
             ("es_ES-davefx-medium", "Español", "männlich", "CC0"),
+            ("fi_FI-harri-medium", "Suomi", "männlich", "CC0"),
             ("fr_FR-siwis-medium", "Français", "weiblich", "CC-BY-4.0"),
+            ("hu_HU-anna-medium", "Magyar", "weiblich", "CC-BY-4.0"),
             ("it_IT-paola-medium", "Italiano", "weiblich", "CC-BY-4.0"),
+            ("no_NO-talesyntese-medium", "Norsk bokmål", "männlich", "CC0"),
             ("nl_NL-pim-medium", "Nederlands", "männlich", "CC0"),
             ("pl_PL-gosia-medium", "Polski", "weiblich", "CC-BY-4.0"),
-            ("pt_PT-tugao-medium", "Português", "männlich", "CC-BY-4.0")
+            ("pt_PT-tugao-medium", "Português", "männlich", "CC-BY-4.0"),
+            ("ro_RO-mihai-medium", "Română", "männlich", "CC0"),
+            ("ru_RU-dmitri-medium", "Русский", "männlich", "CC-BY-4.0"),
+            ("sk_SK-lili-medium", "Slovenčina", "weiblich", "CC-BY-4.0"),
+            ("sl_SI-artur-medium", "Slovenščina", "männlich", "CC-BY-4.0"),
+            ("sv_SE-nst-medium", "Svenska", "männlich", "CC0"),
+            ("uk_UA-ukrainian_tts-medium", "Українська", "weiblich", "CC0")
         }));
-        Assert.That(vm.Voices.All(v => v.SizeText.StartsWith("ca. 63")), Is.True);
+        Assert.That(vm.Voices.Where(v => v.Key != "uk_UA-ukrainian_tts-medium").All(v => v.SizeText.StartsWith("ca. 63")), Is.True);
+        Assert.That(vm.Voices.Single(v => v.Key == "uk_UA-ukrainian_tts-medium").SizeText, Does.StartWith("ca. 77"), "Modell mit drei Sprechern");
     }
 
     // ---------------- Hilfsklassen ----------------

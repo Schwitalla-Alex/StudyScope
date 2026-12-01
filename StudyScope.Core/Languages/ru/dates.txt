@@ -1,0 +1,7 @@
+# Date words for recognising dates in data tables (sorting, Excel export), lower case. Format: see de/dates.txt.
+# Not included on purpose: "в." (век) – after a number it would also match the unit "В" (volt).
+before = до н. э. | до нашей эры | до р. х.
+after = н. э. | нашей эры | от р. х.
+prefix = около | ок. | примерно | приблизительно | с | со | до | после | в | во | начало | середина | конец | весна | лето | осень | зима
+century = век | века | веке
+range = по | до

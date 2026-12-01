@@ -10,6 +10,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 ### Neu
 - **14 weitere Sprachen der Oberfläche:** Schwedisch, Dänisch, Norwegisch (Bokmål), Finnisch, Tschechisch, Slowakisch, Ungarisch, Rumänisch, Griechisch, Bulgarisch, Kroatisch, Slowenisch, Ukrainisch und Russisch – wählbar unter **☰ ➔ Einstellungen ➔ 🎨 Darstellung ➔ Sprache** oder automatisch nach der Systemsprache, auch im Installationsprogramm und in den Exporten. Wie in Welle 1 maschinell übersetzt (KI mit Glossar je Sprache, Sichtprüfung aller Ansichten bei 100 % und 150 %); Korrekturen über **☰ ➔ Hilfe ➔ Übersetzungsfehler melden**.
 
+- **Offline-Stimme für 12 der neuen Sprachen:** Schwedisch „NST“, Norwegisch „Talesyntese“, Finnisch „Harri“, Tschechisch „Jirka“, Slowakisch „Lili“, Ungarisch „Anna“, Rumänisch „Mihai“, Griechisch „Rapunzelina“, Bulgarisch „Dimitar“, Slowenisch „Artur“, Ukrainisch „Tetiana“ und Russisch „Dmitri“ (je ca. 63 MB, Ukrainisch 77 MB). Das Programmpaket der Offline-Stimme bleibt unverändert – kein Programm-Update nötig. Für Dänisch und Kroatisch gibt es keine Stimme mit passender Lizenz.
+- **Sprachdaten für die neuen Sprachen:** Füllwörter für die Suche im Chat und für „Wie die Dokumente“, bekannte Systemstimmen, Abkürzungen für die Sprachausgabe und Zeitangaben für das Sortieren in Datentabellen.
+
+### Gut zu wissen
+- **Lizenzen der neuen Stimmen:** NST, Talesyntese, Harri, Mihai, Rapunzelina, Dimitar und Tetiana sind CC0; Jirka, Lili, Anna, Artur und Dmitri stehen unter CC BY 4.0 (Namensnennung in `THIRD-PARTY-NOTICES.md` und in den Einstellungen bei jeder Stimme).
+
 ### Behoben
 - **Englischer Stimmen-Hinweis:** „a Italian voice“ heißt jetzt „an Italian voice“.
 

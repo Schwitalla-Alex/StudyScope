@@ -69,10 +69,10 @@ public class PiperIntegrationTests
         if (!manager.IsRuntimeAvailable)
             Assert.Ignore("Visual-C++-Laufzeit fehlt auf diesem Rechner.");
         await manager.InstallEngineAsync();
-        foreach (var voice in PiperCatalog.Voices)
+        // Nur Stimmen, deren Dateien bereitliegen (ein Ordner mit allen Stimmen ist über 1 GB groß); Tests für Sprachen
+        // ohne Stimme werden übersprungen.
+        foreach (var voice in PiperCatalog.Voices.Where(v => File.Exists(Path.Combine(voicesDir!, v.Key + ".onnx"))))
             await manager.InstallVoiceAsync(voice.Key);
-        Assert.That(manager.ProblemFor("de"), Is.EqualTo(OfflineVoiceProblem.None));
-        Assert.That(manager.ProblemFor("en"), Is.EqualTo(OfflineVoiceProblem.None));
         return manager;
     }
 
@@ -80,6 +80,8 @@ public class PiperIntegrationTests
     public async Task RealPiper_GermanPodcastAndEnglish_WithExactStarts()
     {
         var manager = await InstallAsync();
+        RequireVoice(manager, "de");
+        RequireVoice(manager, "en");
         var service = new PiperTextToSpeechService(manager);
 
         var german = new AudioSummary
@@ -115,9 +117,9 @@ public class PiperIntegrationTests
     }
 
     /// <summary>
-    /// Sprachen der Welle 1 (Punkt 11): Jede Stimme spricht über den echten Dienst einen Satz mit 11–18 Wörtern.
+    /// Sprachen der Wellen 1 und 2 (Punkt 11): Jede Stimme spricht über den echten Dienst einen Satz mit 11–18 Wörtern.
     /// Fehlt das espeak-Wörterbuch im Programmpaket, liefert piper_exe still fast nichts (Paket .2: 0,1–0,4 s statt
-    /// 4,7–6,4 s mit Paket .3, gemessen 01.12.2026) – daher die Untergrenze 270 Wörter/Min., Obergrenze 90 Wörter/Min. Die WAV-Dateien bleiben unter
+    /// 4,7–6,4 s mit Paket .3, gemessen 01.12.2026) – daher die Untergrenze 270 Wörter/Min., Obergrenze 75 Wörter/Min. (Sprachen mit langen Wörtern: cs 13 Wörter in 9,0 s ≈ 87 Wörter/Min. bei normalen 3,9 Silben/s) Die WAV-Dateien bleiben unter
     /// STUDYSCOPE_PIPER_SAMPLES_DIR zum Anhören, falls gesetzt.
     /// </summary>
     [TestCase("fr", "La photosynthèse transforme l’énergie lumineuse en énergie chimique dans les chloroplastes des plantes vertes.")]
@@ -126,10 +128,23 @@ public class PiperIntegrationTests
     [TestCase("pt", "A fotossíntese transforma a energia luminosa em energia química nos cloroplastos das plantas verdes.")]
     [TestCase("nl", "Fotosynthese zet lichtenergie om in chemische energie in de bladgroenkorrels van groene planten.")]
     [TestCase("pl", "Fotosynteza przekształca energię świetlną w energię chemiczną w chloroplastach zielonych roślin.")]
-    public async Task RealPiper_WaveOneLanguages_SpeakPlausibly(string language, string sentence)
+    // Welle 2 (Messung 01.12.2026, Paket .3, kürzere Sätze: 4,2–7,2 s für 7–13 Wörter); uk mit Text-Phonemen und Sprecher-ID
+    [TestCase("sv", "Fotosyntesen omvandlar ljusenergi till kemisk energi i kloroplasterna hos gröna växter och alger.")]
+    [TestCase("nb", "Fotosyntesen omdanner lysenergi til kjemisk energi i kloroplastene hos grønne planter og alger.")]
+    [TestCase("fi", "Yhteyttäminen muuttaa valon energian kemialliseksi energiaksi vihreiden kasvien lehdissä ja levissä, kun aurinko paistaa.")]
+    [TestCase("cs", "Fotosyntéza přeměňuje světelnou energii na chemickou energii v chloroplastech zelených rostlin a řas.")]
+    [TestCase("sk", "Fotosyntéza premieňa svetelnú energiu na chemickú energiu v chloroplastoch zelených rastlín a rias.")]
+    [TestCase("hu", "A fotoszintézis a fényenergiát kémiai energiává alakítja a zöld növények és algák kloroplasztiszaiban.")]
+    [TestCase("ro", "Fotosinteza transformă energia luminoasă în energie chimică în cloroplastele plantelor verzi și ale algelor.")]
+    [TestCase("el", "Η φωτοσύνθεση μετατρέπει τη φωτεινή ενέργεια σε χημική ενέργεια στους χλωροπλάστες των πράσινων φυτών.")]
+    [TestCase("bg", "Фотосинтезата превръща светлинната енергия в химична енергия в хлоропластите на зелените растения и водораслите.")]
+    [TestCase("sl", "Fotosinteza pretvarja svetlobno energijo v kemično energijo v kloroplastih zelenih rastlin in alg.")]
+    [TestCase("uk", "Фотосинтез перетворює світлову енергію на хімічну енергію в хлоропластах зелених рослин і водоростей.")]
+    [TestCase("ru", "Фотосинтез преобразует световую энергию в химическую энергию в хлоропластах зелёных растений и водорослей.")]
+    public async Task RealPiper_FurtherLanguages_SpeakPlausibly(string language, string sentence)
     {
         var manager = await InstallAsync();
-        Assert.That(manager.ProblemFor(language), Is.EqualTo(OfflineVoiceProblem.None));
+        RequireVoice(manager, language);
         var service = new PiperTextToSpeechService(manager);
         var summary = new AudioSummary
         {
@@ -144,13 +159,20 @@ public class PiperIntegrationTests
         var audio = WavAudio.Decode(await File.ReadAllBytesAsync(target));
         var words = sentence.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
         Assert.That(audio.SampleRate, Is.EqualTo(22050));
-        Assert.That(result.DurationSeconds, Is.InRange(words * 60.0 / 270, words * 60.0 / 90), $"{language}: {result.DurationSeconds} s");
+        Assert.That(result.DurationSeconds, Is.InRange(words * 60.0 / 270, words * 60.0 / 75), $"{language}: {result.DurationSeconds} s");
         TestContext.Out.WriteLine($"{language}: {result.DurationSeconds} s für {words} Wörter ({PiperCatalog.VoicesFor(language)[0].Voice.Key})");
         if (Environment.GetEnvironmentVariable("STUDYSCOPE_PIPER_SAMPLES_DIR") is { Length: > 0 } samples)
         {
             Directory.CreateDirectory(samples);
             File.Copy(target, Path.Combine(samples, language + ".wav"), overwrite: true);
         }
+    }
+
+    private static void RequireVoice(PiperVoiceManager manager, string language)
+    {
+        if (manager.ProblemFor(language) == OfflineVoiceProblem.VoiceMissing)
+            Assert.Ignore($"Stimme für {language} liegt nicht in STUDYSCOPE_PIPER_VOICES_DIR.");
+        Assert.That(manager.ProblemFor(language), Is.EqualTo(OfflineVoiceProblem.None));
     }
 
     private sealed class Progress(Action<SpeechSynthesisProgress> report) : IProgress<SpeechSynthesisProgress>

@@ -211,6 +211,30 @@ public class PiperTextToSpeechServiceTests
     }
 
     [Test]
+    public async Task Synthesize_MultiSpeakerModel_PassesSpeakerId()
+    {
+        var (service, runner, _) = Create();
+
+        await service.SynthesizeToFileAsync(Podcast("uk", ("Moderatorin", "Привіт.")), Context("uk"), _output);
+
+        Assert.That(runner.Arguments, Does.Contain("voices/uk_UA-ukrainian_tts-medium/uk_UA-ukrainian_tts-medium.onnx"));
+        var index = runner.Arguments.ToList().IndexOf("--speaker");
+        Assert.That(index, Is.GreaterThan(0), "Modell mit drei Sprechern: Sprecherin „tetiana“ ausdrücklich wählen");
+        Assert.That(runner.Arguments[index + 1], Is.EqualTo("2"));
+        Assert.That(runner.Arguments, Does.Contain("0.667").And.Contain("0.8"), "Einstellungen aus der Stimmkonfiguration");
+    }
+
+    [Test]
+    public async Task Synthesize_SingleSpeakerModel_NoSpeakerArgument()
+    {
+        var (service, runner, _) = Create();
+
+        await service.SynthesizeToFileAsync(Podcast("ru", ("Moderatorin", "Привет.")), Context("ru"), _output);
+
+        Assert.That(runner.Arguments, Does.Not.Contain("--speaker"));
+    }
+
+    [Test]
     public async Task Synthesize_ReportsProgressPerSegment()
     {
         var (service, _, _) = Create();
