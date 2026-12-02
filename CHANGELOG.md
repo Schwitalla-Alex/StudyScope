@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.11.2] – 2026-12-02
+
+Korrekturen zu 1.11.1: Der Speichern-Dialog schlägt wieder einen Dateinamen vor, und unter Linux weist das Installationsskript auf eine fehlende Emoji-Schrift hin.
+
+*English summary:* A bug-fix release for 1.11.1. **Save dialog:** the file name field of the save dialog was empty for every export (Word, PowerPoint, Excel, PDF, HTML, MP4, MP3 …) on Windows and Linux – the suggested name never arrived. It is now filled in, with folder and file type preselected. **Setup:** “Browse …” opened in the user folder if the suggested installation folder did not exist yet; it now starts in the nearest existing parent folder. **Linux:** `install.sh` now checks for an emoji font and shows the command to install one (e.g. `sudo apt install fonts-noto-color-emoji`) – without it, the symbols in tabs, buttons and lists appear as boxes, mainly on minimal and WSL systems.
+
 ### Behoben
 - **Dateiname beim Speichern:** Der Speichern-Dialog aller Exporte (Word, PowerPoint, Excel, PDF, HTML, MP4, MP3 …) war unter Windows und Linux leer – der vorgeschlagene Name (z. B. „Mindmap_Standard_20261202_0540.md“) kam nicht an. Jetzt steht er im Feld „Dateiname“, Ordner und Dateityp sind vorgewählt.
 - **Installationsprogramm, „Durchsuchen …“:** Der Ordnerdialog öffnete im Benutzerordner, wenn der vorgeschlagene Installationsordner noch nicht existierte. Er startet jetzt im nächsten vorhandenen übergeordneten Ordner.
