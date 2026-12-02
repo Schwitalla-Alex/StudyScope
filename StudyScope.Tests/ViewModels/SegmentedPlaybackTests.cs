@@ -28,9 +28,21 @@ public class SegmentedPlaybackTests
         Directory.CreateDirectory(_tempDir);
     }
 
+    private readonly List<AudioViewModel> _vms = new();
+
+    /// <summary>
+    /// Beendet zuerst jede Wiedergabe der Tests (sonst schreibt die Attrappe im Hintergrund noch Stücke, während der
+    /// Ordner gelöscht wird – „Directory not empty“ unter Linux).
+    /// </summary>
     [TearDown]
-    public void TearDown()
+    public async Task TearDown()
     {
+        foreach (var vm in _vms)
+        {
+            try { await vm.StopAsync(); }
+            catch { /* Aufräumen */ }
+        }
+        _vms.Clear();
         if (Directory.Exists(_tempDir))
             Directory.Delete(_tempDir, recursive: true);
     }
@@ -352,6 +364,7 @@ public class SegmentedPlaybackTests
         var coordinator = new PlaybackCoordinator();
         var vm = new AudioViewModel(new AudioScriptService(new FakeLlmService(), _tempDir), new FakeDocuments(), storage,
             new ITextToSpeechService[] { service }, player, coordinator);
+        _vms.Add(vm);
         await vm.LoadForProfileAsync(Profile);
         vm.Format = AudioScriptFormat.Podcast;
         await vm.GenerateAsync(new[] { new DocumentItem { FileName = "skript.txt", FilePath = "skript.txt", IsSelected = true } });
