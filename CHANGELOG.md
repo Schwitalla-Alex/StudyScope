@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.14.0] – 2026-12-02
+
+Der Spendendialog bietet jetzt mehrere Spendenwege zur Auswahl – PayPal (auch mit Karte) und Überweisung.
+
+*English summary:* **Donation dialog with payment choice:** “☰ › Help › Support StudyScope” now shows the ways to donate as tiles with a selection and “Continue”: PayPal (also by card, without a PayPal account) opens the donation page in your browser as before, “Bank transfer” shows account holder, IBAN and reference (“Spende StudyScope”) with a copy button for each. StudyScope does not process any payment data. The tiles work with the arrow keys (mirrored in Arabic), and all texts are available in all 25 languages.
+
 ### Neu
 - **Spendendialog mit Zahlungsauswahl:** „☰ › Hilfe › StudyScope unterstützen“ zeigt die Spendenwege als Kacheln mit Auswahl und „Weiter“: PayPal (auch mit Karte, ohne PayPal-Konto) öffnet wie bisher die Spendenseite im Browser, „Überweisung“ zeigt Kontoinhaber, IBAN und Verwendungszweck („Spende StudyScope“) mit je einem Kopieren-Knopf. StudyScope verarbeitet keine Zahlungsdaten. Bedienbar mit Pfeiltasten (bei Arabisch gespiegelt), Texte in allen 25 Sprachen.
 
