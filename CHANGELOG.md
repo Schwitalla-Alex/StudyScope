@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.13.0] – 2026-12-02
+
+Im Podcast sprechen Moderatorin und Experte jetzt mit zwei verschiedenen Offline-Stimmen – in zwölf Sprachen, je Rolle wählbar.
+
+*English summary:* **Podcast with two offline voices:** In the podcast format, host and expert now speak with two different offline voices. A second voice – where possible of the other gender – is available for German, English, French, Spanish, Dutch (Flemish voice), Polish, Swedish, Norwegian, Czech, Hungarian, Ukrainian and Russian; it is downloaded like the first one under Settings › Text-to-speech. Both voices sound equally loud. In the “Audio” tab you can choose the voice for each role (default “Automatic”, saved per language); if the second voice is missing, a hint names it and leads straight to the download. Summary, briefing and video keep the main voice. This applies to the audio file and to reading aloud directly. In the settings, second voices are marked “Second voice for the podcast”, voices sharing one package (Ukrainian: Tetiana and Mykyta) say so, and “Test” now speaks with exactly the voice of its row.
+
 ### Neu
 - **Podcast mit zwei Offline-Stimmen:** Im Podcast sprechen Moderatorin und Experte jetzt mit zwei verschiedenen Offline-Stimmen – für Deutsch, Englisch, Französisch, Spanisch, Niederländisch (flämische Stimme), Polnisch, Schwedisch, Norwegisch, Tschechisch, Ungarisch, Ukrainisch und Russisch gibt es eine zweite Stimme, möglichst mit anderem Geschlecht. Sie wird wie die erste in Einstellungen › Sprachausgabe heruntergeladen. Ist sie da, moderiert die weibliche und antwortet die männliche Stimme (Russisch: Dmitri und Denis); beide klingen gleich laut. Zusammenfassung, Briefing und Video bleiben bei der bisherigen Stimme; ohne zweite Stimme sprechen beide Rollen wie bisher mit einer. Gilt für die Audiodatei und für das direkte Vorlesen.
 - **Stimme je Rolle wählen:** Im Reiter „Audio“ lässt sich beim Podcast für Moderatorin und Experte je eine der heruntergeladenen Offline-Stimmen wählen („Automatisch“ ist voreingestellt, die Wahl gilt je Sprache). Fehlt die zweite Stimme noch, nennt ein Hinweis Name, Geschlecht und Größe und führt direkt zum Herunterladen; Sprachen mit nur einer Offline-Stimme sagen das ausdrücklich.
