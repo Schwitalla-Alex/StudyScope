@@ -762,4 +762,17 @@
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, RAG pipeline</value></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ reads aloud with the offline voice: generated part by part on this computer, without an audio file. You only need the audio file for exporting and reports.</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ The script was changed after the audio file was generated. ▶ reads the new version aloud with the offline voice; regenerate the audio file for exporting and reports.</value></data>
+  <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 Save as document</value></data>
+  <data name="Chat_SaveAsDocumentTitle" xml:space="preserve"><value>Saves this answer as a text file in this profile. It appears in the document list with 💬 and only counts once you tick it.</value></data>
+  <data name="Chat_SavedAsDocument" xml:space="preserve"><value>✓ Saved as document</value></data>
+  <data name="Chat_SavedAsDocumentTitle" xml:space="preserve"><value>In the document list as “{name}”</value></data>
+  <data name="AnswerDoc_Title" xml:space="preserve"><value>Save answer as document</value></data>
+  <data name="AnswerDoc_Text" xml:space="preserve"><value>The answer is saved as a text file in this profile – with a note that it was written by the AI, plus the question, date, model and sources. It appears in the document list with 💬 and is not ticked at first.</value></data>
+  <data name="AnswerDoc_NameLabel" xml:space="preserve"><value>File name:</value></data>
+  <data name="AnswerDoc_Hint" xml:space="preserve"><value>Tick the document so that the chat and other areas use it like your own material. “Select all” leaves AI answers out.</value></data>
+  <data name="AnswerDoc_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="AnswerDoc_RemoveTitle" xml:space="preserve"><value>Remove AI answer?</value></data>
+  <data name="AnswerDoc_RemoveText" xml:space="preserve"><value>&lt;b&gt;{name}&lt;/b&gt; will be removed from the document list.</value></data>
+  <data name="AnswerDoc_RemoveDeleteFile" xml:space="preserve"><value>Also delete the saved file</value></data>
+  <data name="Sidebar_ChatAnswerTitle" xml:space="preserve"><value>AI answer from the chat – not original material</value></data>
 </root>

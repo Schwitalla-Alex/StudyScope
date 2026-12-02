@@ -762,4 +762,17 @@
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, RAG-Pipeline</value><comment>Wert hinter „Architektur:“ im Info-Dialog</comment></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ liest mit der Offline-Stimme vor: Stück für Stück auf diesem Computer erzeugt, ohne Audiodatei. Die Audiodatei brauchen Sie nur für Export und Bericht.</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Das Skript wurde nach dem Erzeugen geändert. ▶ liest die neue Fassung mit der Offline-Stimme vor; für Export und Bericht erzeugen Sie die Audiodatei neu.</value></data>
+  <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 Als Dokument übernehmen</value></data>
+  <data name="Chat_SaveAsDocumentTitle" xml:space="preserve"><value>Speichert diese Antwort als Textdatei in diesem Profil. Sie erscheint in der Dokumentliste mit 💬 und zählt erst, wenn Sie sie anhaken.</value></data>
+  <data name="Chat_SavedAsDocument" xml:space="preserve"><value>✓ Als Dokument übernommen</value></data>
+  <data name="Chat_SavedAsDocumentTitle" xml:space="preserve"><value>In der Dokumentliste als „{name}“</value><comment>Tooltip; {name} = Dateiname</comment></data>
+  <data name="AnswerDoc_Title" xml:space="preserve"><value>Antwort als Dokument übernehmen</value></data>
+  <data name="AnswerDoc_Text" xml:space="preserve"><value>Die Antwort wird als Textdatei in diesem Profil gespeichert – mit dem Vermerk, dass sie von der KI stammt, sowie Frage, Datum, Modell und Quellen. Sie erscheint in der Dokumentliste mit 💬 und ist zunächst nicht angehakt.</value></data>
+  <data name="AnswerDoc_NameLabel" xml:space="preserve"><value>Dateiname:</value></data>
+  <data name="AnswerDoc_Hint" xml:space="preserve"><value>Haken Sie das Dokument an, damit Chat und andere Bereiche es wie eine Unterlage berücksichtigen. „Alle an“ lässt KI-Antworten aus.</value></data>
+  <data name="AnswerDoc_Save" xml:space="preserve"><value>Übernehmen</value></data>
+  <data name="AnswerDoc_RemoveTitle" xml:space="preserve"><value>KI-Antwort entfernen?</value></data>
+  <data name="AnswerDoc_RemoveText" xml:space="preserve"><value>&lt;b&gt;{name}&lt;/b&gt; wird aus der Dokumentliste entfernt.</value><comment>Enthält HTML; {name} = Dateiname</comment></data>
+  <data name="AnswerDoc_RemoveDeleteFile" xml:space="preserve"><value>Auch die gespeicherte Datei löschen</value></data>
+  <data name="Sidebar_ChatAnswerTitle" xml:space="preserve"><value>KI-Antwort aus dem Chat – keine Originalunterlage</value></data>
 </root>

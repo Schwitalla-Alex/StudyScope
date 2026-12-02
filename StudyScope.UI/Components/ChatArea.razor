@@ -2,6 +2,7 @@
 @using StudyScope.Core.Models
 @using StudyScope.UI.Services
 @inject ChatViewModel ChatVm
+@inject DocumentListViewModel DocVm
 @inject StudyScope.Core.Interfaces.IExternalLinkOpener LinkOpener
 @inject IJSRuntime Js
 @implements IDisposable
@@ -134,6 +135,24 @@
                                     @UiStrings.Chat_Regenerate
                                 </button>
                             }
+
+                            @* Antwort als Textdatei im Profil übernehmen (anfangs nicht angehakt); schon übernommen → Hinweis statt Knopf *@
+                            @if (ChatVm.CanSaveAsDocument(msg))
+                            {
+                                var saved = ChatVm.SavedDocumentFor(msg);
+                                if (saved != null)
+                                {
+                                    <span class="ss-chat-saved" title="@Loc.Format(UiStrings.Chat_SavedAsDocumentTitle, ("name", saved.FileName))">@UiStrings.Chat_SavedAsDocument</span>
+                                }
+                                else
+                                {
+                                    <button type="button" class="ss-chat-savedoc"
+                                            title="@UiStrings.Chat_SaveAsDocumentTitle"
+                                            @onclick="() => OpenSaveDialog(msg)">
+                                        @UiStrings.Chat_SaveAsDocument
+                                    </button>
+                                }
+                            }
                         </div>
                     }
                 </div>
@@ -194,10 +213,17 @@
     </div>
 </div>
 
+@if (_savingMessage != null)
+{
+    <ChatAnswerDocumentDialog InitialName="@_suggestedName" OnSave="SaveAnswerAsync" OnCancel="CancelSaveDialog" />
+}
+
 <style>
     .ss-chat-sources { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--ss-border-faint); display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ss-text-2); }
     .ss-chat-sources-group { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
     .ss-chat-sources-head { font-weight: 600; }
+    .ss-chat-savedoc { border: none; background: transparent; cursor: pointer; padding: 0; color: var(--ss-link); font-size: 12px; }
+    .ss-chat-saved { color: var(--ss-success-fg); font-size: 12px; }
     /* Eine Quelle je Zeile (Unterlagen und Web), lange Titel brechen um */
     .ss-chat-source { display: block; padding-inline-start: 18px; font-size: 12px; text-align: start; overflow-wrap: anywhere; }
 </style>
@@ -207,6 +233,30 @@
     [Parameter] public EventCallback OnOpenWebSearchSettings { get; set; }
 
     private Guid? _copiedMessageId;
+
+    // Antwort, für die gerade der Namensdialog offen ist, und der vorgeschlagene Name
+    private ChatMessage? _savingMessage;
+    private string _suggestedName = string.Empty;
+
+    private void OpenSaveDialog(ChatMessage message)
+    {
+        _suggestedName = ChatVm.SuggestDocumentName(message);
+        _savingMessage = message;
+    }
+
+    private async Task SaveAnswerAsync(string fileName)
+    {
+        var message = _savingMessage;
+        _savingMessage = null;
+        if (message != null)
+            await ChatVm.SaveAnswerAsDocumentAsync(message, fileName);
+    }
+
+    private void CancelSaveDialog() => _savingMessage = null;
+
+    // Die Liste ändert sich auch in der Seitenleiste (Entfernen) – Hinweis „übernommen“ dann neu zeichnen
+    private void OnDocumentsChanged(object? sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e) =>
+        InvokeAsync(StateHasChanged);
 
     private static string RoleLabel(MessageRole role) => role switch
     {
@@ -219,6 +269,7 @@
     protected override void OnInitialized()
     {
         ChatVm.PropertyChanged += OnChatVmPropertyChanged;
+        DocVm.Documents.CollectionChanged += OnDocumentsChanged;
     }
 
     private void OnChatVmPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -271,5 +322,6 @@
     public void Dispose()
     {
         ChatVm.PropertyChanged -= OnChatVmPropertyChanged;
+        DocVm.Documents.CollectionChanged -= OnDocumentsChanged;
     }
 }

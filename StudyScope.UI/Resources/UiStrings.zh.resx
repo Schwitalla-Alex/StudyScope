@@ -762,4 +762,17 @@
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET、Blazor、RAG 管道</value></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ 使用离线语音朗读：在此计算机上逐段生成，无需音频文件。只有导出和报告才需要音频文件。</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ 生成音频文件后脚本已被更改。▶ 会使用离线语音朗读新版本；如需导出和报告，请重新生成音频文件。</value></data>
+  <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 保存为文档</value></data>
+  <data name="Chat_SaveAsDocumentTitle" xml:space="preserve"><value>将此回答作为文本文件保存到此配置文件中。它会带 💬 显示在文档列表中，勾选后才会被使用。</value></data>
+  <data name="Chat_SavedAsDocument" xml:space="preserve"><value>✓ 已保存为文档</value></data>
+  <data name="Chat_SavedAsDocumentTitle" xml:space="preserve"><value>在文档列表中显示为“{name}”</value></data>
+  <data name="AnswerDoc_Title" xml:space="preserve"><value>将回答保存为文档</value></data>
+  <data name="AnswerDoc_Text" xml:space="preserve"><value>回答将作为文本文件保存到此配置文件中，并注明由 AI 撰写，同时附上问题、日期、模型和来源。它会带 💬 显示在文档列表中，默认不勾选。</value></data>
+  <data name="AnswerDoc_NameLabel" xml:space="preserve"><value>文件名：</value></data>
+  <data name="AnswerDoc_Hint" xml:space="preserve"><value>勾选该文档后，聊天和其他功能会像对待你自己的资料一样使用它。“全选”不包括 AI 回答。</value></data>
+  <data name="AnswerDoc_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="AnswerDoc_RemoveTitle" xml:space="preserve"><value>移除 AI 回答？</value></data>
+  <data name="AnswerDoc_RemoveText" xml:space="preserve"><value>&lt;b&gt;{name}&lt;/b&gt; 将从文档列表中移除。</value></data>
+  <data name="AnswerDoc_RemoveDeleteFile" xml:space="preserve"><value>同时删除已保存的文件</value></data>
+  <data name="Sidebar_ChatAnswerTitle" xml:space="preserve"><value>来自聊天的 AI 回答 – 非原始资料</value></data>
 </root>

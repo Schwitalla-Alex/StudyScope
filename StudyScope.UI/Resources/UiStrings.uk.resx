@@ -762,4 +762,17 @@
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, конвеєр RAG</value></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ читає офлайн-голосом: озвучення створюється фрагмент за фрагментом на цьому комп’ютері, без аудіофайлу. Аудіофайл потрібен лише для експорту та звіту.</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Сценарій змінено після створення аудіофайлу. ▶ читає нову версію офлайн-голосом; для експорту та звіту створіть аудіофайл повторно.</value></data>
+  <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 Зберегти як документ</value></data>
+  <data name="Chat_SaveAsDocumentTitle" xml:space="preserve"><value>Зберігає цю відповідь як текстовий файл у цьому профілі. Вона з’являється в списку документів із 💬 і враховується, лише коли ви її позначите.</value></data>
+  <data name="Chat_SavedAsDocument" xml:space="preserve"><value>✓ Збережено як документ</value></data>
+  <data name="Chat_SavedAsDocumentTitle" xml:space="preserve"><value>У списку документів як «{name}»</value></data>
+  <data name="AnswerDoc_Title" xml:space="preserve"><value>Зберегти відповідь як документ</value></data>
+  <data name="AnswerDoc_Text" xml:space="preserve"><value>Відповідь зберігається як текстовий файл у цьому профілі – з приміткою, що її написав ШІ, а також із запитанням, датою, моделлю та джерелами. Вона з’являється в списку документів із 💬 і спочатку не позначена.</value></data>
+  <data name="AnswerDoc_NameLabel" xml:space="preserve"><value>Назва файлу:</value></data>
+  <data name="AnswerDoc_Hint" xml:space="preserve"><value>Позначте документ, щоб чат та інші розділи враховували його як ваші матеріали. «Усі» пропускає відповіді ШІ.</value></data>
+  <data name="AnswerDoc_Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="AnswerDoc_RemoveTitle" xml:space="preserve"><value>Вилучити відповідь ШІ?</value></data>
+  <data name="AnswerDoc_RemoveText" xml:space="preserve"><value>&lt;b&gt;{name}&lt;/b&gt; буде вилучено зі списку документів.</value></data>
+  <data name="AnswerDoc_RemoveDeleteFile" xml:space="preserve"><value>Також видалити збережений файл</value></data>
+  <data name="Sidebar_ChatAnswerTitle" xml:space="preserve"><value>Відповідь ШІ з чату – не оригінальний матеріал</value></data>
 </root>

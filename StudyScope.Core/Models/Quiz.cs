@@ -50,6 +50,14 @@ public class QuizDocumentRef
 {
     public string FileName { get; set; } = string.Empty;
     public string FilePath { get; set; } = string.Empty;
+
+    /// <summary>Herkunft (übernommene KI-Antwort bekommt beim Einlesen die Vorsilbe); Standard Datei, nicht geschrieben.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public DocumentOrigin Origin { get; set; } = DocumentOrigin.File;
+
+    /// <summary>Verweis auf ein Dokument der Liste.</summary>
+    public static QuizDocumentRef From(DocumentItem document) =>
+        new() { FileName = document.FileName, FilePath = document.FilePath, Origin = document.Origin };
 }
 
 /// <summary>

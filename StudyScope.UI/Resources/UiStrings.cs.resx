@@ -762,4 +762,17 @@
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, pipeline RAG</value></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ předčítá offline hlasem: vytváří se část po části na tomto počítači, bez zvukového souboru. Zvukový soubor potřebujete jen pro export a zprávy.</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Scénář byl po vygenerování zvukového souboru změněn. ▶ předčítá novou verzi offline hlasem; pro export a zprávy vygenerujte zvukový soubor znovu.</value></data>
+  <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 Uložit jako dokument</value></data>
+  <data name="Chat_SaveAsDocumentTitle" xml:space="preserve"><value>Uloží tuto odpověď jako textový soubor v tomto profilu. Zobrazí se v seznamu dokumentů s 💬 a použije se, až když ji zaškrtnete.</value></data>
+  <data name="Chat_SavedAsDocument" xml:space="preserve"><value>✓ Uloženo jako dokument</value></data>
+  <data name="Chat_SavedAsDocumentTitle" xml:space="preserve"><value>V seznamu dokumentů jako „{name}“</value></data>
+  <data name="AnswerDoc_Title" xml:space="preserve"><value>Uložit odpověď jako dokument</value></data>
+  <data name="AnswerDoc_Text" xml:space="preserve"><value>Odpověď se uloží jako textový soubor v tomto profilu – s poznámkou, že pochází od AI, a s otázkou, datem, modelem a zdroji. Zobrazí se v seznamu dokumentů s 💬 a zpočátku není zaškrtnutá.</value></data>
+  <data name="AnswerDoc_NameLabel" xml:space="preserve"><value>Název souboru:</value></data>
+  <data name="AnswerDoc_Hint" xml:space="preserve"><value>Zaškrtněte dokument, aby ho chat a další oblasti používaly jako vaše podklady. „Vše“ odpovědi AI vynechá.</value></data>
+  <data name="AnswerDoc_Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="AnswerDoc_RemoveTitle" xml:space="preserve"><value>Odebrat odpověď AI?</value></data>
+  <data name="AnswerDoc_RemoveText" xml:space="preserve"><value>Dokument &lt;b&gt;{name}&lt;/b&gt; bude odebrán ze seznamu dokumentů.</value></data>
+  <data name="AnswerDoc_RemoveDeleteFile" xml:space="preserve"><value>Odstranit i uložený soubor</value></data>
+  <data name="Sidebar_ChatAnswerTitle" xml:space="preserve"><value>Odpověď AI z chatu – nejde o původní podklady</value></data>
 </root>

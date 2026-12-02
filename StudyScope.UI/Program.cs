@@ -99,8 +99,13 @@ class Program
         // Audio und Video teilen sich Player und Systemstimme: es läuft immer nur eine Wiedergabe
         appBuilder.Services.AddSingleton<PlaybackCoordinator>();
         // Websuche je Profil (Häkchen in der Seitenleiste): Zustand und Hinweis über das DocumentListViewModel
+        // „📄 Als Dokument übernehmen“: Chat-Antworten als Textdatei unter <Benutzerdaten>/ChatAnswers/<Profil>/
+        appBuilder.Services.AddSingleton<IChatAnswerDocumentService>(_ => new ChatAnswerDocumentService(AppPaths.UserDataDirectory));
         appBuilder.Services.AddSingleton<DocumentListViewModel>(sp => new DocumentListViewModel(
-            sp.GetRequiredService<IStorageService>(), sp.GetRequiredService<IDocumentService>(), sp.GetRequiredService<IWebSearchService>()));
+            sp.GetRequiredService<IStorageService>(), sp.GetRequiredService<IDocumentService>(), sp.GetRequiredService<IWebSearchService>())
+        {
+            AnswerDocuments = sp.GetRequiredService<IChatAnswerDocumentService>()
+        });
         appBuilder.Services.AddSingleton<LayoutViewModel>();
         appBuilder.Services.AddSingleton<StudyScope.ViewModels.Menu.AppMenuViewModel>();
         appBuilder.Services.AddSingleton<IUiLanguageService>(languageService);

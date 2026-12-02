@@ -541,7 +541,7 @@ public partial class VideoViewModel : INotifyPropertyChanged
                 BusyText = VmStrings.Video_BusySlides;
                 var chunks = new List<string>();
                 foreach (var doc in selectedDocs)
-                    chunks.AddRange(await _documentService.ExtractChunksAsync(doc.FilePath));
+                    chunks.AddRange(await _documentService.ExtractChunksAsync(doc));
                 var outputLanguage = await OutputLanguageSettingAsync(_profileName);
                 var fallback = FallbackTitles.Documents(FallbackTitles.Language(outputLanguage, chunks), selectedDocs, _profileName);
 

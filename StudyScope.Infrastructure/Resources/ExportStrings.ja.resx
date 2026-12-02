@@ -131,4 +131,12 @@
   <data name="Player_NoAudio" xml:space="preserve"><value>音声なし</value></data>
   <data name="Player_FullScreen" xml:space="preserve"><value>全画面表示</value></data>
   <data name="Player_FullScreenTitle" xml:space="preserve"><value>全画面表示 (F、Escで終了)</value></data>
+  <data name="ChatAnswer_Header" xml:space="preserve"><value>StudyScopeのチャットでAIが生成した回答 – 元の資料ではありません</value></data>
+  <data name="ChatAnswer_Question" xml:space="preserve"><value>質問: {question}</value></data>
+  <data name="ChatAnswer_Created" xml:space="preserve"><value>作成日時: {date}</value></data>
+  <data name="ChatAnswer_Model" xml:space="preserve"><value>AIモデル: {model}</value></data>
+  <data name="ChatAnswer_Basis" xml:space="preserve"><value>根拠: {files}からの抜粋</value></data>
+  <data name="ChatAnswer_WithWeb" xml:space="preserve"><value>Web検索あり: 回答にはインターネットの情報も含まれます。</value></data>
+  <data name="ChatAnswer_Sources" xml:space="preserve"><value>出典:</value></data>
+  <data name="ChatAnswer_FallbackName" xml:space="preserve"><value>AIの回答</value></data>
 </root>

@@ -32,6 +32,12 @@ public class DocumentListViewModel : INotifyPropertyChanged
 
     public ObservableCollection<DocumentItem> Documents { get; }
 
+    /// <summary>
+    /// Ablage übernommener Chat-Antworten („📄 Als Dokument übernehmen“); fehlt in Tests ohne diese Funktion.
+    /// In <c>Program.cs</c> gesetzt.
+    /// </summary>
+    public IChatAnswerDocumentService? AnswerDocuments { get; set; }
+
     public string CurrentProfile
     {
         get => _currentProfile;
@@ -243,8 +249,9 @@ public class DocumentListViewModel : INotifyPropertyChanged
             return; // Standard-Profil darf nicht gelöscht werden
         }
 
-        // 1. Aus dem Speicher löschen
+        // 1. Aus dem Speicher löschen (samt Ordner der übernommenen Chat-Antworten)
         await _storageService.DeleteProfileAsync(profileName);
+        AnswerDocuments?.DeleteProfileFolder(profileName);
 
         // 2. Aus der Liste entfernen
         AvailableProfiles.Remove(profileName);
@@ -284,7 +291,9 @@ public class DocumentListViewModel : INotifyPropertyChanged
             FileName = Path.GetFileName(filePath),
             IsSelected = true,
             IsMissing = false,
-            ExtractedChunkCount = chunkCount
+            ExtractedChunkCount = chunkCount,
+            // Eine übernommene Antwort, die über „Hinzufügen“ erneut gewählt wird, bleibt als KI-Text gekennzeichnet
+            Origin = AnswerDocuments?.IsOwnFile(filePath) == true ? DocumentOrigin.ChatAnswer : DocumentOrigin.File
         };
 
         Documents.Add(docItem);
@@ -293,21 +302,70 @@ public class DocumentListViewModel : INotifyPropertyChanged
         await SaveCurrentDocumentsAsync();
     }
 
+    /// <summary>
+    /// Nimmt eine gespeicherte Chat-Antwort in die Liste auf: als KI-Text gekennzeichnet und **nicht** angehakt – der
+    /// Benutzer entscheidet selbst, ob sie wie eine Unterlage berücksichtigt wird.
+    /// </summary>
+    public async Task<DocumentItem?> AddChatAnswerDocumentAsync(string filePath, string contentHash)
+    {
+        if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
+            return null;
+        if (Documents.FirstOrDefault(d => d.FilePath.Equals(filePath, StringComparison.OrdinalIgnoreCase)) is { } existing)
+            return existing;
+
+        var docItem = new DocumentItem
+        {
+            FilePath = filePath,
+            FileName = Path.GetFileName(filePath),
+            IsSelected = false,
+            IsMissing = false,
+            ExtractedChunkCount = await _pdfService.GetChunkCountAsync(filePath),
+            Origin = DocumentOrigin.ChatAnswer,
+            ContentHash = contentHash
+        };
+
+        Documents.Add(docItem);
+        UpdateCounters();
+        OnPropertyChanged(nameof(Documents));
+        await SaveCurrentDocumentsAsync();
+        return docItem;
+    }
+
+    /// <summary>Die Antwort mit dieser Prüfsumme liegt schon als Dokument im Profil (und die Datei gibt es noch).</summary>
+    public DocumentItem? FindChatAnswerDocument(string contentHash) =>
+        Documents.FirstOrDefault(d => d.IsChatAnswer && string.Equals(d.ContentHash, contentHash, StringComparison.Ordinal)
+            && File.Exists(d.FilePath));
+
     public async Task SaveCurrentDocumentsAsync()
     {
         await _storageService.SaveDocumentsAsync(CurrentProfile, Documents);
     }
 
-    public async Task RemoveDocumentAsync(DocumentItem document)
+    public Task RemoveDocumentAsync(DocumentItem document) => RemoveDocumentAsync(document, deleteFile: false);
+
+    /// <summary>
+    /// Entfernt ein Dokument aus der Liste. <paramref name="deleteFile"/> löscht zusätzlich die Datei – nur bei
+    /// übernommenen Chat-Antworten aus dem eigenen Ordner, nie eine Unterlage des Benutzers.
+    /// </summary>
+    public async Task RemoveDocumentAsync(DocumentItem document, bool deleteFile)
     {
         if (Documents.Remove(document))
         {
+            if (deleteFile && document.IsChatAnswer)
+                AnswerDocuments?.DeleteFile(document.FilePath);
             UpdateCounters();
             await SaveCurrentDocumentsAsync();
         }
     }
 
-    /// <summary>Aktiviert alle Dokumente und speichert den Zustand im Profil.</summary>
+    /// <summary>Beim Entfernen fragen, ob auch die Datei gelöscht wird (übernommene Chat-Antwort im eigenen Ordner).</summary>
+    public bool OffersFileDeletion(DocumentItem document) =>
+        document.IsChatAnswer && AnswerDocuments?.IsOwnFile(document.FilePath) == true;
+
+    /// <summary>
+    /// Aktiviert alle Dokumente und speichert den Zustand im Profil. Übernommene Chat-Antworten (💬) bleiben, wie sie
+    /// sind – sie werden bewusst einzeln angehakt.
+    /// </summary>
     public Task SelectAllAsync() => SetAllSelectedAsync(true);
 
     /// <summary>Deaktiviert alle Dokumente und speichert den Zustand im Profil.</summary>
@@ -317,6 +375,8 @@ public class DocumentListViewModel : INotifyPropertyChanged
     {
         foreach (var doc in Documents)
         {
+            if (selected && doc.IsChatAnswer)
+                continue;
             doc.IsSelected = selected;
         }
         UpdateCounters();

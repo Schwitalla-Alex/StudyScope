@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using StudyScope.Core.Common;
 using StudyScope.Core.Interfaces;
 using StudyScope.Core.Models;
 using StudyScope.ViewModels.Mindmap;
@@ -192,7 +193,7 @@ public class PresentationViewModel : INotifyPropertyChanged
         {
             var chunks = new List<string>();
             foreach (var doc in selectedDocs)
-                chunks.AddRange(await _documentService.ExtractChunksAsync(doc.FilePath));
+                chunks.AddRange(await _documentService.ExtractChunksAsync(doc));
 
             var outputLanguage = await OutputLanguageSettingAsync(profileName);
             var fallbackTitle = FallbackTitles.Documents(FallbackTitles.Language(outputLanguage, chunks), selectedDocs, profileName);
