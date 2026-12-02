@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.12.0] – 2026-12-02
+
+Die Offline-Stimme liest jetzt direkt vor – im Reiter „Audio“ und im Reiter „Video“, ohne vorher eine Audiodatei zu erzeugen.
+
+*English summary:* **Reading aloud with the offline voice, without an audio file:** ▶ in the “Audio” and “Video” tabs now reads directly with the offline voice (Piper). It generates part by part on this computer, so the first sound comes after about a second, and the remaining parts are generated while you listen. In videos, the slides change with the narration, and slides without narration stay for three seconds. A current audio file still plays as before; after edits, ▶ reads the new version. You only need the audio file for exports and reports. If the offline voice program stops unexpectedly, StudyScope restarts it once and continues with the current part. The provider is now called “Offline voice (free, local)”.
+
 ### Neu
 - **Audio: Vorlesen mit der Offline-Stimme ohne Audiodatei:** ▶ liest einen Beitrag jetzt direkt mit der Offline-Stimme vor – Stück für Stück auf diesem Computer erzeugt, der erste Ton nach etwa einer Sekunde, die übrigen Stücke entstehen während des Zuhörens. Die Audiodatei brauchen Sie nur noch für Export und Bericht. Ist eine Audiodatei vorhanden und aktuell, wird wie bisher sie abgespielt; wurde das Skript danach bearbeitet, liest ▶ die neue Fassung vor. Hervorhebung, ⏮/⏭, Pause und Tempo funktionieren wie gewohnt. Stürzt das Programm der Offline-Stimme ab, startet StudyScope es einmal neu und macht beim aktuellen Stück weiter – sonst erscheint eine klare Meldung.
 - **Video: Vorlesen mit der Offline-Stimme ohne Audio:** Auch im Reiter „Video“ liest ▶ die Sprechtexte jetzt direkt mit der Offline-Stimme vor; die Folien wechseln mit dem Gesprochenen, Folien ohne Sprechtext bleiben wie im fertigen Audio drei Sekunden stehen. Ist das Audio aktuell, wird es wie bisher abgespielt; nach Änderungen an Sprechtexten oder Folien liest ▶ die neue Fassung vor. Das Audio brauchen Sie nur noch für den Export (MP4, HTML) und den Bericht.
