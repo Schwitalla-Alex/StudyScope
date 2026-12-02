@@ -9,6 +9,11 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ### Neu
 - **Podcast mit zwei Offline-Stimmen:** Im Podcast sprechen Moderatorin und Experte jetzt mit zwei verschiedenen Offline-Stimmen – für Deutsch, Englisch, Französisch, Spanisch, Niederländisch (flämische Stimme), Polnisch, Schwedisch, Norwegisch, Tschechisch, Ungarisch, Ukrainisch und Russisch gibt es eine zweite Stimme, möglichst mit anderem Geschlecht. Sie wird wie die erste in Einstellungen › Sprachausgabe heruntergeladen. Ist sie da, moderiert die weibliche und antwortet die männliche Stimme (Russisch: Dmitri und Denis); beide klingen gleich laut. Zusammenfassung, Briefing und Video bleiben bei der bisherigen Stimme; ohne zweite Stimme sprechen beide Rollen wie bisher mit einer. Gilt für die Audiodatei und für das direkte Vorlesen.
+- **Stimme je Rolle wählen:** Im Reiter „Audio“ lässt sich beim Podcast für Moderatorin und Experte je eine der heruntergeladenen Offline-Stimmen wählen („Automatisch“ ist voreingestellt, die Wahl gilt je Sprache). Fehlt die zweite Stimme noch, nennt ein Hinweis Name, Geschlecht und Größe und führt direkt zum Herunterladen; Sprachen mit nur einer Offline-Stimme sagen das ausdrücklich.
+- **Einstellungen › Sprachausgabe:** Zweite Stimmen sind als „Zweite Stimme für den Podcast“ gekennzeichnet, die flämische Stimme trägt den Zusatz „Flämisch“, und Stimmen aus einem gemeinsamen Paket (Ukrainisch: Tetiana und Mykyta) weisen darauf hin, dass Herunterladen und Entfernen für beide gelten. „Probe“ spricht jetzt mit genau der Stimme der Zeile.
+
+### Geändert
+- Der Hinweis zur Offline-Stimme im Reiter „Audio“ sagt nicht mehr, dass beim Podcast beide Rollen mit derselben Stimme sprechen.
 
 ## [1.12.0] – 2026-12-02
 

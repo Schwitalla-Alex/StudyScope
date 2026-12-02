@@ -133,7 +133,8 @@ class Program
             sp.GetRequiredService<IAudioFilePlayer>(),
             sp.GetRequiredService<PlaybackCoordinator>(),
             sp.GetService<IAudioTranscoder>(),
-            sp.GetRequiredService<IOutputLanguageProvider>()) { KeyAccess = sp.GetRequiredService<IKeyAccess>() });
+            sp.GetRequiredService<IOutputLanguageProvider>())
+        { KeyAccess = sp.GetRequiredService<IKeyAccess>(), OfflineVoiceManager = sp.GetRequiredService<IOfflineVoiceManager>() });
         appBuilder.Services.AddSingleton<VideoViewModel>(sp => new VideoViewModel(
             sp.GetRequiredService<IVideoScriptService>(),
             sp.GetRequiredService<IPresentationService>(),

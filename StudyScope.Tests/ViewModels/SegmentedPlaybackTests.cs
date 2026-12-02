@@ -348,7 +348,7 @@ public class SegmentedPlaybackTests
 
     // ---------------- AudioViewModel ----------------
 
-    private sealed class FakeDocuments : IDocumentService
+    internal sealed class FakeDocuments : IDocumentService
     {
         public Task<int> GetChunkCountAsync(string filePath) => Task.FromResult(2);
         public Task<List<string>> ExtractChunksAsync(string filePath, int maxWordsPerChunk = 250) =>

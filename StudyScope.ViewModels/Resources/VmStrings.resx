@@ -510,4 +510,13 @@
   <data name="Media_PiecePlaybackFailed" xml:space="preserve"><value>⚠️ Ein Stück ließ sich nicht abspielen. Klicken Sie erneut auf ▶.</value></data>
   <data name="Media_PlaybackBlocked" xml:space="preserve"><value>Die Wiedergabe wurde angehalten, weil das Abspielen ohne Klick nicht erlaubt ist. Klicken Sie auf ▶, um fortzusetzen.</value></data>
   <data name="Media_PreparingPiece" xml:space="preserve"><value>⏳ Nächstes Stück wird vorbereitet …</value></data>
+  <data name="OfflineVoice_Accent_Flemish" xml:space="preserve"><value>Flämisch</value></data>
+  <data name="OfflineVoice_SharedModel" xml:space="preserve"><value>Gehört zum selben Paket wie {voices} – Herunterladen und Entfernen gelten für beide.</value><comment>{voices} = Name(n) der anderen Stimme(n) desselben Modells</comment></data>
+  <data name="OfflineVoice_RemoveShared" xml:space="preserve"><value>{voices} gehört zum selben Paket und wird mit entfernt.</value></data>
+  <data name="OfflineVoice_PodcastSecond" xml:space="preserve"><value>Zweite Stimme für den Podcast</value></data>
+  <data name="Speech_OfflineVoiceLabel" xml:space="preserve"><value>{voice} ({gender})</value><comment>{gender} = „weiblich“/„männlich“ (OfflineVoice_Female/Male)</comment></data>
+  <data name="Speech_OfflineVoiceLabelAccent" xml:space="preserve"><value>{voice} ({gender}, {accent})</value></data>
+  <data name="Speech_OfflineSecondVoiceHint" xml:space="preserve"><value>Für den Podcast gibt es eine zweite Offline-Stimme: {voice} ({gender}, ca. {size} MB). Ist sie geladen, sprechen Moderatorin und Experte mit verschiedenen Stimmen.</value><comment>{gender} = „weiblich“/„männlich“; {size} = Zahl in MB</comment></data>
+  <data name="Speech_OfflineSecondVoiceButton" xml:space="preserve"><value>Zweite Stimme laden</value></data>
+  <data name="Speech_OfflineOneVoice" xml:space="preserve"><value>Für diese Sprache gibt es nur eine Offline-Stimme – Moderatorin und Experte sprechen beide mit ihr.</value></data>
 </root>

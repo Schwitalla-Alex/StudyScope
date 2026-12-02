@@ -36,6 +36,9 @@ public partial class AudioViewModel : INotifyPropertyChanged
 
     /// <summary>Zugang zum Linux-Schlüsselbund für Gemini TTS (entsperrt nur vor Erzeugen bzw. „Verbindung testen“).</summary>
     public IKeyAccess KeyAccess { get => _speech.KeyAccess; set => _speech.KeyAccess = value; }
+
+    /// <summary>Verwaltung der Offline-Stimmen für die Wahl je Rolle im Podcast (fehlt in Tests → keine Auswahl).</summary>
+    public IOfflineVoiceManager? OfflineVoiceManager { get => _speech.OfflineVoices; set => _speech.OfflineVoices = value; }
     private readonly IAudioFilePlayer? _filePlayer;
     private readonly PlaybackCoordinator? _coordinator;
     private CancellationTokenSource? _audioCts;
@@ -373,6 +376,69 @@ public partial class AudioViewModel : INotifyPropertyChanged
     /// installiert ist – samt Installationsweg unter Windows. Bei manueller Auswahl kein Hinweis.
     /// </summary>
     public string? VoiceAssignmentHint => _speech.VoiceAssignmentHint(SpeakerRoles);
+
+    // ---------------- Offline-Stimme je Rolle (Punkt 13) ----------------
+
+    /// <summary>Der gewählte Beitrag (bzw. das Formular) ist ein Podcast mit zwei Rollen.</summary>
+    public bool IsTwoSpeakerFormat => SpeakerRoles.Count > 1;
+
+    /// <summary>Installierte Offline-Stimmen der Vorlesesprache (mit Geschlecht) – Einträge der Auswahl je Rolle.</summary>
+    public IReadOnlyList<PiperLanguageVoice> OfflineVoices => _speech.InstalledOfflineVoices;
+
+    /// <summary>Gewählte Offline-Stimme einer Rolle (leer = automatisch) – Wert der Auswahlliste.</summary>
+    public string ChosenOfflineVoice(int speakerIndex) => _speech.ChosenOfflineVoice(speakerIndex);
+
+    /// <summary>Stimme, die eine Rolle tatsächlich spricht (bei „Automatisch“ die automatische); null ohne installierte Stimme.</summary>
+    public PiperVoiceInfo? OfflineVoiceFor(int speakerIndex) => _speech.OfflineVoiceFor(speakerIndex, IsTwoSpeakerFormat);
+
+    /// <summary>Offline-Stimme einer Rolle wählen (leer = automatisch); gilt je Sprache, sofort gespeichert.</summary>
+    public async Task SetOfflineVoiceAsync(int speakerIndex, string voiceKey)
+    {
+        try
+        {
+            await _speech.SetOfflineVoiceAsync(speakerIndex, voiceKey);
+        }
+        catch (Exception ex)
+        {
+            ShowSaveError(ex);
+        }
+        OnSpeechChanged();
+        await RestartCurrentSegmentIfPlayingAsync();
+    }
+
+    /// <summary>
+    /// Hinweis im Podcast: Für die Sprache gibt es eine zweite Offline-Stimme, die noch nicht geladen ist (Name,
+    /// Geschlecht, Größe); null, wenn nichts fehlt, kein Podcast gewählt ist oder die Offline-Stimme nicht nutzbar ist.
+    /// </summary>
+    public string? OfflineSecondVoiceHint =>
+        IsTwoSpeakerFormat && SelectedProvider == SpeechProviderType.Piper && CurrentAvailability.IsAvailable
+        && _speech.MissingSecondOfflineVoice is { } missing
+            ? Loc.Format(VmStrings.Speech_OfflineSecondVoiceHint, ("voice", missing.Voice.Name),
+                ("gender", missing.IsFemale ? VmStrings.OfflineVoice_Female : VmStrings.OfflineVoice_Male),
+                ("size", MediaFormat.MegabyteNumber(missing.Voice.DownloadSize / 1_000_000.0)))
+            : null;
+
+    /// <summary>Hinweis im Podcast, wenn es für die Sprache nur eine Offline-Stimme gibt (beide Rollen sprechen mit ihr).</summary>
+    public string? OfflineOneVoiceHint =>
+        IsTwoSpeakerFormat && SelectedProvider == SpeechProviderType.Piper && CurrentAvailability.IsAvailable && _speech.HasOnlyOneOfflineVoice
+            ? VmStrings.Speech_OfflineOneVoice
+            : null;
+
+    /// <summary>Anzeigename einer Offline-Stimme in der Auswahl: Name, Geschlecht und ggf. regionale Aussprache.</summary>
+    public static string OfflineVoiceLabel(PiperVoiceInfo voice, bool isFemale)
+    {
+        var gender = isFemale ? VmStrings.OfflineVoice_Female : VmStrings.OfflineVoice_Male;
+        return OfflineVoiceAccent(voice) is { } accent
+            ? Loc.Format(VmStrings.Speech_OfflineVoiceLabelAccent, ("voice", voice.Name), ("gender", gender), ("accent", accent))
+            : Loc.Format(VmStrings.Speech_OfflineVoiceLabel, ("voice", voice.Name), ("gender", gender));
+    }
+
+    /// <summary>Regionale Aussprache einer Stimme in der Sprache der Oberfläche (null = keine).</summary>
+    public static string? OfflineVoiceAccent(PiperVoiceInfo voice) => voice.Accent switch
+    {
+        PiperCatalog.AccentFlemish => VmStrings.OfflineVoice_Accent_Flemish,
+        _ => null
+    };
 
     /// <summary>Sprecher-Platz (0/1) eines Segments (siehe <see cref="AudioScriptFormats.SpeakerSlot"/>).</summary>
     public static int SpeakerSlot(AudioSummary summary, string speaker) => AudioScriptFormats.SpeakerSlot(summary, speaker);
@@ -1368,6 +1434,9 @@ public partial class AudioViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(Rate));
         OnPropertyChanged(nameof(VoiceAssignmentHint));
         OnPropertyChanged(nameof(SystemVoices));
+        OnPropertyChanged(nameof(OfflineVoices));
+        OnPropertyChanged(nameof(OfflineSecondVoiceHint));
+        OnPropertyChanged(nameof(OfflineOneVoiceHint));
         OnPlayerChanged();
     }
 

@@ -160,6 +160,19 @@ public class PiperTwoVoicesTests
     }
 
     [Test]
+    public async Task Probe_OfChosenVoice_UsesExactlyThatVoice()
+    {
+        var (service, runner) = CreateFile(Thorsten, Kerstin);
+
+        var message = await service.TestConnectionAsync(Context("de") with { OfflineVoiceKey = Kerstin });
+        Assert.That(message, Does.Contain("Kerstin"));
+        Assert.That(runner.Runs.Single().Arguments, Does.Contain($"voices/{Kerstin}/{Kerstin}.onnx"));
+
+        var main = await service.TestConnectionAsync(Context("de"));
+        Assert.That(main, Does.Contain("Thorsten"), "ohne Angabe die Hauptstimme");
+    }
+
+    [Test]
     public async Task File_Summary_UsesMainVoiceOnly()
     {
         var (service, runner) = CreateFile(Thorsten, Kerstin);

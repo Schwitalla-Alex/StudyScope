@@ -510,4 +510,13 @@
   <data name="Media_PiecePlaybackFailed" xml:space="preserve"><value>⚠️ 无法播放其中一个部分。请再次单击 ▶。</value></data>
   <data name="Media_PlaybackBlocked" xml:space="preserve"><value>播放已暂停，因为不允许在未单击的情况下播放。单击 ▶ 继续。</value></data>
   <data name="Media_PreparingPiece" xml:space="preserve"><value>⏳ 正在准备下一部分…</value></data>
+  <data name="OfflineVoice_Accent_Flemish" xml:space="preserve"><value>佛兰德口音</value></data>
+  <data name="OfflineVoice_SharedModel" xml:space="preserve"><value>与 {voices} 属于同一个安装包——下载和删除对两者同时生效。</value></data>
+  <data name="OfflineVoice_RemoveShared" xml:space="preserve"><value>{voices} 属于同一个安装包，也会一并删除。</value></data>
+  <data name="OfflineVoice_PodcastSecond" xml:space="preserve"><value>播客的第二个声音</value></data>
+  <data name="Speech_OfflineVoiceLabel" xml:space="preserve"><value>{voice}（{gender}）</value></data>
+  <data name="Speech_OfflineVoiceLabelAccent" xml:space="preserve"><value>{voice}（{gender}，{accent}）</value></data>
+  <data name="Speech_OfflineSecondVoiceHint" xml:space="preserve"><value>播客还有第二个离线语音：{voice}（{gender}，约 {size} MB）。下载后，主持人和专家将使用不同的声音。</value></data>
+  <data name="Speech_OfflineSecondVoiceButton" xml:space="preserve"><value>下载第二个声音</value></data>
+  <data name="Speech_OfflineOneVoice" xml:space="preserve"><value>此语言只有一个离线语音——主持人和专家都使用它。</value></data>
 </root>

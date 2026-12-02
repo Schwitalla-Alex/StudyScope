@@ -45,9 +45,11 @@ public sealed record SpeechVoice(string Id, string Name, string Language, bool I
 /// Was zur Verfügbarkeitsprüfung und Erzeugung gebraucht wird: Einstellungen der Sprachausgabe, Chat-KI des Profils
 /// und die Sprache des vorzulesenden Inhalts (Code „de“, „en“; null = Deutsch wie vor 3c-3, siehe <see cref="SpeechLanguage"/>).
 /// <paramref name="TwoSpeakers"/>: Inhalt mit zwei Rollen (Podcast) – die Offline-Stimme spricht sie dann mit zwei Stimmen
-/// (<see cref="OfflineVoiceRoles"/>); sonst gilt die Hauptstimme der Sprache.
+/// (<see cref="OfflineVoiceRoles"/>); sonst gilt die Hauptstimme der Sprache. <paramref name="OfflineVoiceKey"/>: nur für die
+/// Probe einer bestimmten installierten Offline-Stimme (Einstellungen); null = Rollen wie oben.
 /// </summary>
-public sealed record SpeechContext(SpeechSettings Settings, AiConfig? ChatConfig, string? Language = null, bool TwoSpeakers = false);
+public sealed record SpeechContext(SpeechSettings Settings, AiConfig? ChatConfig, string? Language = null, bool TwoSpeakers = false,
+    string? OfflineVoiceKey = null);
 
 /// <summary>
 /// Sprachausgabe für Audio-Beiträge. Mehrere Anbieter (Systemstimme, Gemini TTS, …); der Reiter wählt je Profil einen aus.

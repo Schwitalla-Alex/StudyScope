@@ -247,6 +247,52 @@ public sealed class SpeechProviderState
             SystemVoiceRules.SpeakerGender(role), OperatingSystem.IsLinux(), Language);
     }
 
+    // ---------------- Offline-Stimme: Stimmen je Rolle (Punkt 13) ----------------
+
+    /// <summary>Verwaltung der Offline-Stimmen (fehlt in Tests und ohne Offline-Stimme → keine Auswahl je Rolle).</summary>
+    public IOfflineVoiceManager? OfflineVoices { get; set; }
+
+    /// <summary>Installierte Offline-Stimmen der <see cref="Language"/> (Reihenfolge von <c>piper-voices.txt</c>, mit Geschlecht).</summary>
+    public IReadOnlyList<PiperLanguageVoice> InstalledOfflineVoices =>
+        OfflineVoices?.InstalledVoicesFor(Language) ?? Array.Empty<PiperLanguageVoice>();
+
+    /// <summary>Gewählte Offline-Stimme einer Rolle (0 = Moderatorin, 1 = Experte); leer = automatisch oder nicht mehr installiert.</summary>
+    public string ChosenOfflineVoice(int speakerIndex)
+    {
+        var key = Settings.GetOfflineVoice(Language, speakerIndex);
+        return !string.IsNullOrWhiteSpace(key) && InstalledOfflineVoices.Any(v => v.Voice.Key == key) ? key : string.Empty;
+    }
+
+    /// <summary>Stimme, die eine Rolle tatsächlich spricht (bei automatischer Wahl die automatische), null ohne installierte Stimme.</summary>
+    public PiperVoiceInfo? OfflineVoiceFor(int speakerIndex, bool twoSpeakers) =>
+        OfflineVoiceRoles.Resolve(InstalledOfflineVoices, Settings, Language, twoSpeakers)?.ForSlot(speakerIndex);
+
+    /// <summary>Offline-Stimme einer Rolle für die aktuelle <see cref="Language"/> merken (leer = automatisch) und speichern.</summary>
+    public async Task SetOfflineVoiceAsync(int speakerIndex, string voiceKey)
+    {
+        Settings.SetOfflineVoice(Language, speakerIndex, voiceKey);
+        await SaveAsync();
+        Changed?.Invoke();
+    }
+
+    /// <summary>
+    /// Stimme des Katalogs für die <see cref="Language"/>, die noch nicht installiert ist, während genau eine installiert
+    /// ist – für den Hinweis „zweite Stimme für den Podcast laden“; null, wenn nichts fehlt oder gar keine Stimme da ist.
+    /// </summary>
+    public PiperLanguageVoice? MissingSecondOfflineVoice
+    {
+        get
+        {
+            var installed = InstalledOfflineVoices;
+            if (installed.Count != 1)
+                return null;
+            return PiperCatalog.VoicesFor(Language).FirstOrDefault(v => v.Voice.Key != installed[0].Voice.Key);
+        }
+    }
+
+    /// <summary>Für die <see cref="Language"/> gibt es im Katalog nur eine Offline-Stimme (beide Rollen sprechen mit ihr).</summary>
+    public bool HasOnlyOneOfflineVoice => PiperCatalog.VoicesFor(Language).Count == 1;
+
     /// <summary>Begründung aus der Verfügbarkeit (null = nutzbar).</summary>
     public static string? AvailabilityReason(SpeechAvailability availability) => availability.Status switch
     {

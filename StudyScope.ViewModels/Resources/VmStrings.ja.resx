@@ -509,4 +509,13 @@
   <data name="Media_PiecePlaybackFailed" xml:space="preserve"><value>⚠️ 部分の 1 つを再生できませんでした。もう一度 ▶ をクリックしてください。</value></data>
   <data name="Media_PlaybackBlocked" xml:space="preserve"><value>クリックせずに再生することは許可されていないため、再生を一時停止しました。続行するには ▶ をクリックしてください。</value></data>
   <data name="Media_PreparingPiece" xml:space="preserve"><value>⏳ 次の部分を準備中…</value></data>
+  <data name="OfflineVoice_Accent_Flemish" xml:space="preserve"><value>フラマン語なまり</value></data>
+  <data name="OfflineVoice_SharedModel" xml:space="preserve"><value>{voices} と同じパッケージに含まれています。ダウンロードと削除は両方に適用されます。</value></data>
+  <data name="OfflineVoice_RemoveShared" xml:space="preserve"><value>{voices} は同じパッケージに含まれているため、一緒に削除されます。</value></data>
+  <data name="OfflineVoice_PodcastSecond" xml:space="preserve"><value>ポッドキャスト用の2つ目の音声</value></data>
+  <data name="Speech_OfflineVoiceLabel" xml:space="preserve"><value>{voice}（{gender}）</value></data>
+  <data name="Speech_OfflineVoiceLabelAccent" xml:space="preserve"><value>{voice}（{gender}、{accent}）</value></data>
+  <data name="Speech_OfflineSecondVoiceHint" xml:space="preserve"><value>ポッドキャスト用に2つ目のオフライン音声があります：{voice}（{gender}、約{size} MB）。ダウンロードすると、司会者と専門家が異なる声で話します。</value></data>
+  <data name="Speech_OfflineSecondVoiceButton" xml:space="preserve"><value>2つ目の音声をダウンロード</value></data>
+  <data name="Speech_OfflineOneVoice" xml:space="preserve"><value>この言語のオフライン音声は1つだけです。司会者と専門家はどちらもこの音声で話します。</value></data>
 </root>

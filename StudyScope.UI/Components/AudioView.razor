@@ -534,6 +534,35 @@
             else if (AuVm.SelectedProvider == SpeechProviderType.Piper)
             {
                 <div class="au-note info">@UiStrings.Audio_PiperNote</div>
+                @if (podcast && AuVm.CurrentAvailability.IsAvailable && AuVm.OfflineVoices.Count > 1)
+                {
+                    <div class="au-voice-row">
+                        @for (var slot = 0; slot < 2; slot++)
+                        {
+                            var role = slot;
+                            <label>@Loc.Format(UiStrings.Speech_VoiceFor, ("role", MediaTexts.SpeakerName(AuVm.SpeakerRoleName(role))))
+                                <select class="au-select" value="@AuVm.ChosenOfflineVoice(role)" @onchange="e => OfflineVoiceChangedAsync(role, e)">
+                                    <option value="">@Loc.Format(UiStrings.Speech_VoiceAuto, ("voice", AuVm.OfflineVoiceFor(role)?.Name ?? "–"))</option>
+                                    @foreach (var entry in AuVm.OfflineVoices)
+                                    {
+                                        <option value="@entry.Voice.Key">@AudioViewModel.OfflineVoiceLabel(entry.Voice, entry.IsFemale)</option>
+                                    }
+                                </select>
+                            </label>
+                        }
+                    </div>
+                }
+                @if (AuVm.OfflineSecondVoiceHint is { } secondHint)
+                {
+                    <div class="au-note info">
+                        💡 @secondHint
+                        <button type="button" class="au-link" @onclick="() => OnOpenSpeechSettings.InvokeAsync()">@VmStrings.Speech_OfflineSecondVoiceButton</button>
+                    </div>
+                }
+                else if (AuVm.OfflineOneVoiceHint is { } oneHint)
+                {
+                    <div class="au-note info">💡 @oneHint</div>
+                }
                 <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
                     <button type="button" class="au-btn" style="background: var(--ss-info);" disabled="@(!AuVm.CurrentAvailability.IsAvailable || AuVm.IsTestingConnection)"
                             title="@UiStrings.Offline_TestTitle" @onclick="AuVm.TestSpeechConnectionAsync">
@@ -802,6 +831,9 @@
 
     private async Task VoiceChangedAsync(int speakerIndex, ChangeEventArgs e) =>
         await AuVm.SetSystemVoiceAsync(speakerIndex, e.Value?.ToString() ?? string.Empty);
+
+    private async Task OfflineVoiceChangedAsync(int speakerIndex, ChangeEventArgs e) =>
+        await AuVm.SetOfflineVoiceAsync(speakerIndex, e.Value?.ToString() ?? string.Empty);
 
     private async Task RateChangedAsync(ChangeEventArgs e)
     {

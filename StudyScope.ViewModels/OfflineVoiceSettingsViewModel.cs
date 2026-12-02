@@ -9,8 +9,12 @@ using StudyScope.ViewModels.Resources;
 namespace StudyScope.ViewModels;
 
 /// <summary>Eine Stimme der Offline-Stimme in der Liste der Einstellungen.</summary>
+/// <param name="Accent">Regionale Aussprache („Flämisch“), null = keine.</param>
+/// <param name="SharedNote">Hinweis „gehört zum selben Paket wie …“ bei Stimmen eines gemeinsamen Modells, sonst null.</param>
+/// <param name="IsPodcastVoice">Zweite Stimme der Sprache – gedacht für die zweite Rolle im Podcast.</param>
 public sealed record OfflineVoiceItem(string Key, string Name, string LanguageName, string GenderText, string SizeText, string License,
-    string Attribution, string SourceUrl, bool IsInstalled, string Language);
+    string Attribution, string SourceUrl, bool IsInstalled, string Language, string? Accent = null, string? SharedNote = null,
+    bool IsPodcastVoice = false);
 
 /// <summary>
 /// Bereich „Offline-Stimme (Piper)“ in Einstellungen › Sprachausgabe: Zustand von Programm, Visual-C++-Laufzeit und
@@ -90,12 +94,30 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
 
     public IReadOnlyList<OfflineVoiceItem> Voices =>
         PiperCatalog.Languages
-            .SelectMany(language => PiperCatalog.VoicesFor(language).Select(v => (Language: language, Entry: v)))
+            .SelectMany(language => PiperCatalog.VoicesFor(language).Select((v, i) => (Language: language, Entry: v, Index: i)))
             .Select(x => new OfflineVoiceItem(x.Entry.Voice.Key, x.Entry.Voice.Name, UiLanguage.NativeName(x.Language),
                 x.Entry.IsFemale ? VmStrings.OfflineVoice_Female : VmStrings.OfflineVoice_Male,
                 SizeText(x.Entry.Voice.DownloadSize), x.Entry.Voice.License, OfflineVoiceAttribution.For(x.Entry.Voice), x.Entry.Voice.SourceUrl,
-                _manager.IsVoiceInstalled(x.Entry.Voice.Key), x.Language))
+                _manager.IsVoiceInstalled(x.Entry.Voice.Key), x.Language, AudioViewModel.OfflineVoiceAccent(x.Entry.Voice),
+                SharedNote(x.Entry.Voice), x.Index > 0))
             .ToList();
+
+    /// <summary>„Gehört zum selben Paket wie …“ für Stimmen eines Modells mit mehreren Sprechern (sonst null).</summary>
+    public static string? SharedNote(PiperVoiceInfo voice) =>
+        PiperCatalog.SharingModel(voice) is { Count: > 0 } others
+            ? Loc.Format(VmStrings.OfflineVoice_SharedModel, ("voices", Names(others)))
+            : null;
+
+    /// <summary>Namen mehrerer Stimmen, verbunden mit dem Muster der Sprache (<c>OfflineVoice_Note_Join</c>).</summary>
+    private static string Names(IEnumerable<PiperVoiceInfo> voices) =>
+        voices.Select(v => v.Name).Aggregate((first, next) => Loc.Format(VmStrings.OfflineVoice_Note_Join, ("first", first), ("next", next)));
+
+    /// <summary>Rückfrage beim Entfernen: Bei einem gemeinsamen Modell werden die anderen Stimmen mit entfernt (sonst null).</summary>
+    public string? RemoveNote =>
+        PendingRemove is { } key && key != EngineKey && PiperCatalog.Voice(key) is { } voice
+        && PiperCatalog.SharingModel(voice) is { Count: > 0 } others
+            ? Loc.Format(VmStrings.OfflineVoice_RemoveShared, ("voices", Names(others)))
+            : null;
 
     // ---------------- Zustand der Vorgänge ----------------
 
@@ -104,7 +126,7 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
     public string? PendingDownload { get => _pendingDownload; private set { _pendingDownload = value; OnPropertyChanged(); OnPropertyChanged(nameof(ConfirmText)); } }
 
     private string? _pendingRemove;
-    public string? PendingRemove { get => _pendingRemove; private set { _pendingRemove = value; OnPropertyChanged(); } }
+    public string? PendingRemove { get => _pendingRemove; private set { _pendingRemove = value; OnPropertyChanged(); OnPropertyChanged(nameof(RemoveNote)); } }
 
     private string? _downloading;
     /// <summary>Kennung, die gerade heruntergeladen wird; null = kein Download.</summary>
@@ -140,6 +162,9 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
 
     public bool CanTest(string language) =>
         !IsBusy && _piper != null && _manager.ProblemFor(language) == OfflineVoiceProblem.None;
+
+    /// <summary>Probe genau dieser Stimme möglich (Programm und Stimme installiert, nichts läuft).</summary>
+    public bool CanTestVoice(OfflineVoiceItem voice) => voice.IsInstalled && CanTest(voice.Language);
 
     // ---------------- Herunterladen ----------------
 
@@ -289,7 +314,10 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
     // ---------------- Probe, Laufzeit, erneut prüfen ----------------
 
     /// <summary>Spricht einen kurzen Satz in <paramref name="language"/> (ohne Netz) und meldet das Ergebnis.</summary>
-    public async Task TestAsync(string language)
+    public Task TestAsync(string language) => TestAsync(language, null);
+
+    /// <summary>Spricht den Probesatz mit genau der Stimme <paramref name="voiceKey"/> (null = Hauptstimme der Sprache).</summary>
+    public async Task TestAsync(string language, string? voiceKey)
     {
         if (!CanTest(language) || _piper == null) return;
         IsTesting = true;
@@ -297,7 +325,7 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
         StatusDetail = null;
         try
         {
-            var message = await _piper.TestConnectionAsync(new SpeechContext(new SpeechSettings(), null, language));
+            var message = await _piper.TestConnectionAsync(new SpeechContext(new SpeechSettings(), null, language, OfflineVoiceKey: voiceKey));
             IsError = false;
             StatusMessage = message;
         }
