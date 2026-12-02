@@ -18,6 +18,7 @@ internal static class GtkSaveFileDialog
 
     private const int ActionSave = 1;          // GTK_FILE_CHOOSER_ACTION_SAVE
     private const int ResponseAccept = -3;     // GTK_RESPONSE_ACCEPT
+    private const int GTrue = 1;               // gboolean ist ein int – nie als bool marshallen
 
     /// <summary>Zeigt den Dialog; null = abgebrochen. Fehlt GTK, kommt eine Ausnahme (DllNotFound o. Ä.).</summary>
     public static string? Show(SaveFileRequest request)
@@ -40,7 +41,7 @@ internal static class GtkSaveFileDialog
     /// </summary>
     internal static bool TryInitForTests()
     {
-        try { return gtk_init_check(IntPtr.Zero, IntPtr.Zero); }
+        try { return gtk_init_check(IntPtr.Zero, IntPtr.Zero) != 0; }
         catch (DllNotFoundException) { return false; }
         catch (EntryPointNotFoundException) { return false; }
     }
@@ -51,6 +52,9 @@ internal static class GtkSaveFileDialog
         var chooser = CreateConfigured(request);
         try
         {
+            // Den Ordner übernimmt GTK asynchron – kurz die Ereignisschleife laufen lassen
+            for (var i = 0; i < 1000 && gtk_events_pending() != 0; i++)
+                gtk_main_iteration_do(0);
             return (TakeString(gtk_file_chooser_get_current_name(chooser)),
                     TakeString(gtk_file_chooser_get_current_folder(chooser)));
         }
@@ -66,8 +70,8 @@ internal static class GtkSaveFileDialog
         if (chooser == IntPtr.Zero)
             throw new InvalidOperationException("gtk_file_chooser_native_new lieferte keinen Dialog.");
 
-        gtk_native_dialog_set_modal(chooser, true);
-        gtk_file_chooser_set_do_overwrite_confirmation(chooser, true);
+        gtk_native_dialog_set_modal(chooser, GTrue);
+        gtk_file_chooser_set_do_overwrite_confirmation(chooser, GTrue);
 
         foreach (var (name, patterns) in request.GtkFilters())
         {
@@ -93,8 +97,13 @@ internal static class GtkSaveFileDialog
     }
 
     [DllImport(Gtk)]
-    [return: MarshalAs(UnmanagedType.I4)]
-    private static extern bool gtk_init_check(IntPtr argc, IntPtr argv);
+    private static extern int gtk_init_check(IntPtr argc, IntPtr argv);
+
+    [DllImport(Gtk)]
+    private static extern int gtk_events_pending();
+
+    [DllImport(Gtk)]
+    private static extern int gtk_main_iteration_do(int blocking);
 
     [DllImport(Gtk)]
     private static extern IntPtr gtk_file_chooser_native_new(
@@ -103,17 +112,16 @@ internal static class GtkSaveFileDialog
         [MarshalAs(UnmanagedType.LPUTF8Str)] string? cancelLabel);
 
     [DllImport(Gtk)]
-    private static extern void gtk_native_dialog_set_modal(IntPtr dialog, [MarshalAs(UnmanagedType.I4)] bool modal);
+    private static extern void gtk_native_dialog_set_modal(IntPtr dialog, int modal);
 
     [DllImport(Gtk)]
     private static extern int gtk_native_dialog_run(IntPtr dialog);
 
     [DllImport(Gtk)]
-    private static extern void gtk_file_chooser_set_do_overwrite_confirmation(IntPtr chooser, [MarshalAs(UnmanagedType.I4)] bool confirm);
+    private static extern void gtk_file_chooser_set_do_overwrite_confirmation(IntPtr chooser, int confirm);
 
     [DllImport(Gtk)]
-    [return: MarshalAs(UnmanagedType.I4)]
-    private static extern bool gtk_file_chooser_set_current_folder(IntPtr chooser, [MarshalAs(UnmanagedType.LPUTF8Str)] string folder);
+    private static extern int gtk_file_chooser_set_current_folder(IntPtr chooser, [MarshalAs(UnmanagedType.LPUTF8Str)] string folder);
 
     [DllImport(Gtk)]
     private static extern void gtk_file_chooser_set_current_name(IntPtr chooser, [MarshalAs(UnmanagedType.LPUTF8Str)] string name);

@@ -115,6 +115,25 @@ public class SaveFileDialogTests
     }
 
     [Test]
+    public void GtkImports_UseIntForGboolean()
+    {
+        // bool mit MarshalAs(I4) ist ungültig (MarshalDirectiveException erst beim Aufruf unter Linux) –
+        // gboolean daher immer als int; diese Prüfung läuft auch unter Windows
+        var imports = typeof(SaveFileRequest).Assembly
+            .GetType("StudyScope.Infrastructure.Services.GtkSaveFileDialog", throwOnError: true)!
+            .GetMethods(System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)
+            .Where(m => m.Attributes.HasFlag(System.Reflection.MethodAttributes.PinvokeImpl))
+            .ToList();
+
+        Assert.That(imports, Is.Not.Empty);
+        var mitBool = imports
+            .Where(m => m.ReturnType == typeof(bool) || m.GetParameters().Any(p => p.ParameterType == typeof(bool)))
+            .Select(m => m.Name)
+            .ToList();
+        Assert.That(mitBool, Is.Empty);
+    }
+
+    [Test]
     public void DesktopDialogs_PassesSuggestedNameToTheDialog()
     {
         var code = File.ReadAllText(Path.Combine(RepoRoot(), "StudyScope.UI", "Service", "DesktopDialogs.cs"));
