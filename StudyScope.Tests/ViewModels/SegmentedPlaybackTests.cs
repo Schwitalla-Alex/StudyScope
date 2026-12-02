@@ -89,7 +89,10 @@ public class SegmentedPlaybackTests
     {
         private readonly object _sync = new();
         private TaskCompletionSource _release = new(TaskCreationOptions.RunContinuationsAsynchronously);
-        public List<string> Texts { get; } = new();
+        private readonly List<string> _texts = new();
+        /// <summary>Kopie der bisher erzeugten Texte; die Erzeugung läuft im Hintergrund weiter,
+        /// daher nie die Liste selbst herausgeben (sonst „Collection was modified“ beim Prüfen).</summary>
+        public IReadOnlyList<string> Texts { get { lock (_sync) return _texts.ToArray(); } }
         public int Calls;
         public int Cancelled;
         public int Released;
@@ -109,7 +112,7 @@ public class SegmentedPlaybackTests
         public async Task<SpeechPiece> SynthesizeAsync(string text, double trailingSilenceSeconds, CancellationToken cancellationToken = default)
         {
             var call = Interlocked.Increment(ref Calls);
-            lock (_sync) Texts.Add(text);
+            lock (_sync) _texts.Add(text);
             if (owner.Hold)
             {
                 Task wait;
@@ -126,7 +129,7 @@ public class SegmentedPlaybackTests
 
         public async Task<SpeechPiece> SilenceAsync(double seconds, CancellationToken cancellationToken = default)
         {
-            lock (_sync) Texts.Add(SilenceMarker(seconds));
+            lock (_sync) _texts.Add(SilenceMarker(seconds));
             var path = Path.Combine(dir, $"silence_{Guid.NewGuid():N}.wav");
             await File.WriteAllBytesAsync(path, new byte[10], CancellationToken.None);
             return new SpeechPiece(path, seconds);
