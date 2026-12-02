@@ -1,5 +1,6 @@
 using StudyScope.Setup.Core.Interfaces;
 using StudyScope.Setup.Core.Models;
+using StudyScope.Setup.Core.Services;
 
 namespace StudyScope.Setup.Core.ViewModels;
 
@@ -182,7 +183,7 @@ public sealed class SetupWizardViewModel : ViewModelBase
     {
         if (IsUpdate)
             return;
-        var picked = await _folderPicker.PickFolderAsync(Directory.Exists(InstallDirectory) ? InstallDirectory : null);
+        var picked = await _folderPicker.PickFolderAsync(FolderPickerStart.NearestExisting(InstallDirectory));
         if (string.IsNullOrWhiteSpace(picked))
             return;
 

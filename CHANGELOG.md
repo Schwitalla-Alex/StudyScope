@@ -7,6 +7,13 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Behoben
+- **Dateiname beim Speichern:** Der Speichern-Dialog aller Exporte (Word, PowerPoint, Excel, PDF, HTML, MP4, MP3 …) war unter Windows und Linux leer – der vorgeschlagene Name (z. B. „Mindmap_Standard_20261202_0540.md“) kam nicht an. Jetzt steht er im Feld „Dateiname“, Ordner und Dateityp sind vorgewählt.
+- **Installationsprogramm, „Durchsuchen …“:** Der Ordnerdialog öffnete im Benutzerordner, wenn der vorgeschlagene Installationsordner noch nicht existierte. Er startet jetzt im nächsten vorhandenen übergeordneten Ordner.
+
+### Geändert
+- **Linux: Emoji-Schrift empfohlen:** `install.sh` prüft jetzt, ob eine Schrift mit Emojis vorhanden ist, und nennt sonst den Befehl zum Nachinstallieren (z. B. `sudo apt install fonts-noto-color-emoji`). Ohne sie erscheinen die Symbole in Reitern, Knöpfen und Listen als Kästchen – betrifft vor allem Minimal- und WSL-Systeme.
+
 ## [1.11.1] – 2026-12-01
 
 Korrekturen zu 1.11.0: Das ☰-Menü reagiert wieder zuverlässig auf die Maus, die Herkunftsangaben der Offline-Stimmen erscheinen in der eigenen Sprache und Karteikarten werden unter Linux nicht mehr über den Seitenumbruch geteilt.

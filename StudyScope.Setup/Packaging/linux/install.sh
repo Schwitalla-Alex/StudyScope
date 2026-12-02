@@ -107,11 +107,12 @@ if [ "${#MISSING[@]}" -gt 0 ]; then
   exit 1
 fi
 
-# ------------------------------------------------------------------ Optionale Empfehlung: Farb-Emoji-Schrift
-# StudyScope nutzt Emoji als Symbole (z. B. in den Reitern). Ohne Emoji-Schrift erscheinen dort Kästchen.
+# ------------------------------------------------------------------ Empfehlung: Emoji-Schrift
+# Die Oberfläche nutzt Emojis als Symbole (Reiter, Knöpfe, Dokumentliste) – auch im MP4-Export.
+# Ohne Emoji-Schrift erscheinen sie als Kästchen; Ubuntu Desktop bringt sie mit, Minimal-/WSL-Systeme nicht.
 has_emoji_font() {
   if command -v fc-list >/dev/null 2>&1; then
-    fc-list 2>/dev/null | grep -qi 'emoji'
+    [ -n "$(fc-list ':charset=1f4ac' family 2>/dev/null | head -n 1)" ]
   else
     find /usr/share/fonts /usr/local/share/fonts "$HOME/.local/share/fonts" "$HOME/.fonts" \
       -iname '*emoji*' -print -quit 2>/dev/null | grep -q .
@@ -126,10 +127,10 @@ if ! has_emoji_font; then
   elif command -v zypper >/dev/null 2>&1; then EMOJI_CMD="sudo zypper install noto-coloremoji-fonts"
   fi
   echo
-  msg "Empfehlung (optional): Es wurde keine Farb-Emoji-Schrift gefunden. StudyScope funktioniert auch ohne," \
-      "Recommendation (optional): No color emoji font was found. StudyScope works without one,"; echo
-  msg "zeigt dann aber einige Symbole (z. B. in den Reitern) als Kästchen an." \
-      "but then shows some symbols (for example in the tabs) as boxes."; echo
+  msg "Empfehlung: Es wurde keine Emoji-Schrift gefunden. StudyScope zeigt Symbole in Reitern, Knöpfen und" \
+      "Recommendation: No emoji font was found. StudyScope shows symbols in tabs, buttons and"; echo
+  msg "Listen als Emojis – ohne Emoji-Schrift erscheinen dort Kästchen (auch auf den MP4-Folien)." \
+      "lists as emojis – without an emoji font, boxes appear there (also on MP4 slides)."; echo
   [ -n "$EMOJI_CMD" ] && echo "$(msg "Zum Nachinstallieren:" "To install it:")  $EMOJI_CMD"
   echo
 fi
