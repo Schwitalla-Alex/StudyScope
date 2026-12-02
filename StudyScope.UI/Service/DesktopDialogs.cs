@@ -31,29 +31,41 @@ public static class DesktopDialogs
 
             try
             {
-                var defaultDirectory = GetDefaultDirectory();
-
-                var filters = FileDialogFilters.ForPhotino(new (string, string[])[]
-                {
-                    (filterDescription ?? UiStrings.Dialog_MarkdownFiles, new[] { $"*.{filterExtension}" }),
-                    (UiStrings.Dialog_AllFiles, new[] { "*.*" })
-                }, OperatingSystem.IsLinux());
-
-                var selectedFile = MainWindow.ShowSaveFile(
+                var request = SaveFileRequest.Create(
                     title ?? UiStrings.Dialog_ExportAs,
-                    defaultDirectory,
-                    filters);
+                    defaultName,
+                    filterExtension,
+                    GetDefaultDirectory(),
+                    new (string, string[])[]
+                    {
+                        (filterDescription ?? UiStrings.Dialog_MarkdownFiles, new[] { $"*.{SaveFileRequest.NormalizeExtension(filterExtension)}" }),
+                        (UiStrings.Dialog_AllFiles, new[] { "*.*" })
+                    });
+
+                // Eigener Dialog mit Namensvorschlag (Photino kann keinen Dateinamen setzen), auf dem UI-Thread
+                string? selectedFile = null;
+                var shown = false;
+                var window = MainWindow;
+                window.Invoke(() =>
+                {
+                    var owner = OperatingSystem.IsWindows() ? window.WindowHandle : IntPtr.Zero;
+                    shown = NativeSaveFileDialog.TryShow(request, owner, out selectedFile, out _);
+                });
+
+                // Rückfall: Photino-Dialog ohne Namensvorschlag
+                if (!shown)
+                {
+                    selectedFile = window.ShowSaveFile(
+                        request.Title,
+                        request.Folder,
+                        FileDialogFilters.ForPhotino(request.Filters, OperatingSystem.IsLinux()));
+                }
 
                 if (string.IsNullOrWhiteSpace(selectedFile))
                     return null;
 
                 // Falls der Anwender keine Dateiendung angegeben hat, anhängen
-                if (!Path.HasExtension(selectedFile))
-                {
-                    selectedFile += $".{filterExtension}";
-                }
-
-                return selectedFile;
+                return SaveFileRequest.EnsureExtension(selectedFile, request.Extension);
             }
             catch (Exception)
             {
