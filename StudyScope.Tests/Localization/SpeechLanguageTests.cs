@@ -207,10 +207,12 @@ public class SpeechLanguageTests
             var settings = new SpeechSettings();
             settings.SetSystemVoice("en", 0, "zira");
             settings.SetSystemVoice("de", 0, "katja");
+            settings.SetOfflineVoice("ru", 0, "ru_RU-denis-medium");
             await storage.SaveSpeechSettingsAsync("Testprofil", settings);
 
             var loaded = await new JsonStorageService(dir).LoadSpeechSettingsAsync("Testprofil");
 
+            Assert.That(loaded.GetOfflineVoice("ru", 0), Is.EqualTo("ru_RU-denis-medium"), "Offline-Stimme je Rolle (Punkt 13)");
             Assert.That(loaded.GetSystemVoice("en", 0), Is.EqualTo("zira"));
             Assert.That(loaded.GetSystemVoice("de", 0), Is.EqualTo("katja"));
             Assert.That(loaded.SystemVoicePrimary, Is.EqualTo("katja"));

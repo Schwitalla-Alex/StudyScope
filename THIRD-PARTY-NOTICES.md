@@ -73,6 +73,30 @@ Von Hugging Face [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voi
 | `ru_RU-dmitri-medium` | Русский | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
 | `ar_JO-clartts-medium` | العربية | CC BY 4.0 | ClArTTS – Classical Arabic Text-to-Speech Corpus (Hörbuch, ein Sprecher / audiobook, one speaker), CC BY 4.0, https://www.clartts.com/ |
 
+Zweite Stimmen für den Podcast / Second voices for the podcast:
+
+| Stimme / Voice | Sprache / Language | Lizenz / License | Herkunft der Daten / Dataset |
+|---|---|---|---|
+| `de_DE-kerstin-medium` | Deutsch | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `en_US-kristin-medium` | English | gemeinfrei / public domain | LibriVox (public domain), https://librivox.org; trainiert von / trained by Bryce Beattie, https://brycebeattie.com/files/tts/ (Hörbuch / audiobook) |
+| `fr_FR-mls-medium`, Sprecher / speaker „6856“ | Français | CC BY 4.0 | Multilingual LibriSpeech (MLS), CC BY 4.0, http://openslr.org/94/ |
+| `es_ES-sharvard-medium`, Sprecherin / speaker „F“ | Español | CC BY 3.0 | Sharvard Corpus (University of Edinburgh), CC BY 3.0, https://datashare.ed.ac.uk/handle/10283/574; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `nl_BE-nathalie-medium` | Nederlands (flämisch / Flemish) | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
+| `pl_PL-darkman-medium` | Polski | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets |
+| `sv_SE-alma-medium` | Svenska | CC BY 4.0 | NST Swedish (Språkbanken, Nasjonalbiblioteket), https://huggingface.co/yeagersthlm/piper-voice-sv-alma; trainiert von / trained by yeagersthlm |
+| `no_NO-nvcc-medium`, Sprecherin / speaker „KON“ | Norsk bokmål | CC0 | NVCC (Språkbanken, Nasjonalbiblioteket), CC0, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-75/ |
+| `cs_CZ-kasandra-medium` | Čeština | CC BY 4.0 | Ondřej Šimek, CC BY 4.0, https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz |
+| `hu_HU-imre-medium` | Magyar | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets |
+| `uk_UA-ukrainian_tts-medium`, Sprecher / speaker „mykyta“ | Українська | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets (dieselben Dateien wie Tetiana / same files as Tetiana) |
+| `ru_RU-denis-medium` | Русский | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets |
+
+darkman, imre und denis sind vom Basismodell „rdh“ (CC0) feinjustiert, kerstin, nathalie und sharvard vom Basismodell
+„hifi_tts_92“ (CC BY 4.0, Namensnennung wie oben), kristin, mls, nvcc, alma und kasandra von Grund auf trainiert. Stimmen
+aus Modellen mit mehreren Sprechern (mls, sharvard, nvcc, ukrainian_tts) teilen die Dateien des Modells.
+darkman, imre and denis are fine-tuned from the CC0 "rdh" base model, kerstin, nathalie and sharvard from the
+"hifi_tts_92" base model (CC BY 4.0, attribution as above), kristin, mls, nvcc, alma and kasandra are trained from
+scratch. Voices from multi-speaker models (mls, sharvard, nvcc, ukrainian_tts) share the model's files.
+
 thorsten, joe, davefx, pim, talesyntese, harri, mihai, dimitar und clartts sind vom Basismodell „rdh“ (CC0) feinjustiert, nst, rapunzelina, artur und ukrainian_tts von Grund auf trainiert; siwis, paola, tugão, gosia, jirka, lili, anna und dmitri vom
 Basismodell „hifi_tts_92“, das auf dem Datensatz Hi-Fi TTS (CC BY 4.0, Sprecherin Cori Samuel) beruht – diese Stimmen
 stehen deshalb hier mit CC BY 4.0 und Namensnennung, auch wenn der Datensatz der Stimme selbst CC0 ist. Aufgenommen

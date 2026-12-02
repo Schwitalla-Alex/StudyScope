@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Podcast mit zwei Offline-Stimmen:** Im Podcast sprechen Moderatorin und Experte jetzt mit zwei verschiedenen Offline-Stimmen – für Deutsch, Englisch, Französisch, Spanisch, Niederländisch (flämische Stimme), Polnisch, Schwedisch, Norwegisch, Tschechisch, Ungarisch, Ukrainisch und Russisch gibt es eine zweite Stimme, möglichst mit anderem Geschlecht. Sie wird wie die erste in Einstellungen › Sprachausgabe heruntergeladen. Ist sie da, moderiert die weibliche und antwortet die männliche Stimme (Russisch: Dmitri und Denis); beide klingen gleich laut. Zusammenfassung, Briefing und Video bleiben bei der bisherigen Stimme; ohne zweite Stimme sprechen beide Rollen wie bisher mit einer. Gilt für die Audiodatei und für das direkte Vorlesen.
+
 ## [1.12.0] – 2026-12-02
 
 Die Offline-Stimme liest jetzt direkt vor – im Reiter „Audio“ und im Reiter „Video“, ohne vorher eine Audiodatei zu erzeugen.

@@ -93,7 +93,10 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
 
     private string VoiceDirectory(string key) => Path.Combine(RootDirectory, "voices", key);
 
-    public string VoiceModelPath(PiperVoiceInfo voice) => Path.Combine(VoiceDirectory(voice.Key), voice.Model.FileName);
+    /// <summary>Ordner der Dateien einer Stimme – Stimmen eines Modells mit mehreren Sprechern teilen ihn (<see cref="PiperVoiceInfo.ModelFolder"/>).</summary>
+    private string VoiceDirectory(PiperVoiceInfo voice) => VoiceDirectory(voice.ModelFolder);
+
+    public string VoiceModelPath(PiperVoiceInfo voice) => Path.Combine(VoiceDirectory(voice), voice.Model.FileName);
 
     /// <summary>Pfad relativ zu <see cref="RootDirectory"/> mit „/“ (für den Prozessaufruf ohne Umlaute im Pfad).</summary>
     public string RelativeToRoot(string path) => Path.GetRelativePath(RootDirectory, path).Replace('\\', '/');
@@ -150,7 +153,7 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
     }
 
     public bool IsVoiceInstalled(string voiceKey) =>
-        FindVoice(voiceKey) is { } voice && voice.Files.All(f => FileHasSize(Path.Combine(VoiceDirectory(voice.Key), f.FileName), f.Size));
+        FindVoice(voiceKey) is { } voice && voice.Files.All(f => FileHasSize(Path.Combine(VoiceDirectory(voice), f.FileName), f.Size));
 
     private PiperVoiceInfo? FindVoice(string? key) => _voices.FirstOrDefault(v => string.Equals(v.Key, key, StringComparison.Ordinal));
 
@@ -167,6 +170,14 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
 
     public PiperVoiceInfo? InstalledVoiceFor(string? language) =>
         VoicesFor(language).FirstOrDefault(v => IsVoiceInstalled(v.Key));
+
+    public IReadOnlyList<PiperLanguageVoice> InstalledVoicesFor(string? language)
+    {
+        var listed = PiperCatalog.VoicesFor(language);
+        return VoicesFor(language).Where(v => IsVoiceInstalled(v.Key))
+            .Select(v => new PiperLanguageVoice(v, listed.FirstOrDefault(l => l.Voice.Key == v.Key)?.IsFemale ?? false))
+            .ToList();
+    }
 
     public OfflineVoiceProblem ProblemFor(string? language)
     {
@@ -263,7 +274,7 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
         await _installLock.WaitAsync(cancellationToken);
         try
         {
-            var directory = VoiceDirectory(voice.Key);
+            var directory = VoiceDirectory(voice);
             try
             {
                 Directory.CreateDirectory(directory);
@@ -547,10 +558,11 @@ public sealed class PiperVoiceManager : IOfflineVoiceManager
 
     // ---------------- Entfernen ----------------
 
+    /// <summary>Entfernt die Dateien der Stimme – bei einem geteilten Modell damit auch die anderen Sprecher dieses Modells.</summary>
     public void RemoveVoice(string voiceKey)
     {
-        if (FindVoice(voiceKey) == null) return;
-        DeleteDirectory(VoiceDirectory(voiceKey));
+        if (FindVoice(voiceKey) is not { } voice) return;
+        DeleteDirectory(VoiceDirectory(voice));
         TryDeleteDirectoryIfEmpty(Path.Combine(RootDirectory, "voices"));
         Changed?.Invoke();
     }

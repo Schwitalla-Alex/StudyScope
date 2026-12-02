@@ -35,7 +35,10 @@ public class PiperTextToSpeechServiceTests
             Directory.Delete(_root, recursive: true);
     }
 
-    /// <summary>Verwaltung mit festem Zustand (ohne Dateien), Stimme thorsten aus dem Katalog.</summary>
+    /// <summary>
+    /// Verwaltung mit festem Zustand (ohne Dateien): installiert ist je Sprache die erste Stimme des Katalogs (thorsten),
+    /// mit <see cref="InstalledKeys"/> eine eigene Auswahl.
+    /// </summary>
     internal sealed class FakeVoices(string root) : IOfflineVoiceManager
     {
         public OfflineVoiceProblem Problem { get; set; } = OfflineVoiceProblem.None;
@@ -46,14 +49,16 @@ public class PiperTextToSpeechServiceTests
         public Version? SystemGlibcVersion { get; set; }
         public bool IsEngineInstalled => Problem is OfflineVoiceProblem.None or OfflineVoiceProblem.VoiceMissing or OfflineVoiceProblem.LanguageNotSupported;
         public string? OutdatedEngineVersion => Problem == OfflineVoiceProblem.EngineOutdated ? "1.8.0+d82a3ca" : null;
-        public bool IsVoiceInstalled(string voiceKey) => Problem == OfflineVoiceProblem.None;
+        public HashSet<string>? InstalledKeys { get; set; }
+        public bool IsVoiceInstalled(string voiceKey) => Problem == OfflineVoiceProblem.None && (InstalledKeys?.Contains(voiceKey)
+            ?? (PiperCatalog.Voice(voiceKey) is { } voice && PiperCatalog.VoicesFor(voice.Language).FirstOrDefault()?.Voice.Key == voiceKey));
         public PiperVoiceInfo? InstalledVoiceFor(string? language) =>
-            Problem == OfflineVoiceProblem.None ? PiperCatalog.VoicesFor(language).FirstOrDefault()?.Voice : null;
+            Problem == OfflineVoiceProblem.None ? PiperCatalog.VoicesFor(language).FirstOrDefault(v => IsVoiceInstalled(v.Voice.Key))?.Voice : null;
         public OfflineVoiceProblem ProblemFor(string? language) =>
             Problem == OfflineVoiceProblem.None && PiperCatalog.VoicesFor(language).Count == 0 ? OfflineVoiceProblem.LanguageNotSupported : Problem;
         public string EngineExecutablePath => Path.Combine(RootDirectory, "engine", "1.8.0+d82a3ca", "piper", "piper_exe.exe");
         public string EspeakDataPath => Path.Combine(RootDirectory, "engine", "1.8.0+d82a3ca", "piper", "espeak-ng-data");
-        public string VoiceModelPath(PiperVoiceInfo voice) => Path.Combine(RootDirectory, "voices", voice.Key, voice.Model.FileName);
+        public string VoiceModelPath(PiperVoiceInfo voice) => Path.Combine(RootDirectory, "voices", voice.ModelFolder, voice.Model.FileName);
         public Task InstallEngineAsync(IProgress<OfflineDownloadProgress>? progress = null, CancellationToken cancellationToken = default) => Task.CompletedTask;
         public Task InstallVoiceAsync(string voiceKey, IProgress<OfflineDownloadProgress>? progress = null, CancellationToken cancellationToken = default) => Task.CompletedTask;
         public void RemoveVoice(string voiceKey) { }
@@ -73,6 +78,8 @@ public class PiperTextToSpeechServiceTests
         public Exception? Throw { get; set; }
         public int SamplesPerCharacter { get; set; } = 100;
         public Action? DuringRun { get; set; }
+        /// <summary>Alle Läufe (Argumente, Eingabe) in Reihenfolge – je Modell ein Lauf.</summary>
+        public List<(IReadOnlyList<string> Arguments, string Input)> Runs { get; } = new();
 
         public Task<ProcessRunResult> RunAsync(string executable, IReadOnlyList<string> arguments, string workingDirectory, string standardInput,
             Action<string>? onOutputLine, TimeSpan timeout, CancellationToken cancellationToken)
@@ -81,6 +88,7 @@ public class PiperTextToSpeechServiceTests
             Arguments = arguments;
             WorkingDirectory = workingDirectory;
             Input = standardInput;
+            Runs.Add((arguments, standardInput));
             if (Throw != null) throw Throw;
             DuringRun?.Invoke();
             cancellationToken.ThrowIfCancellationRequested();

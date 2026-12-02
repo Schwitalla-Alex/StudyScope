@@ -110,9 +110,24 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService, ISegment
 
     // ---------------- Audiodatei erzeugen ----------------
 
-    /// <summary>Eine Zeile für <c>--json-input</c>: Text und relative Ausgabedatei (Sonderzeichen als JSON maskiert).</summary>
-    public static string JsonLine(string text, string outputFile) =>
-        JsonSerializer.Serialize(new Dictionary<string, string> { ["text"] = text, ["output_file"] = outputFile });
+    /// <summary>
+    /// Eine Zeile für <c>--json-input</c>: Text, relative Ausgabedatei und ggf. Sprecher eines Modells mit mehreren
+    /// Sprechern (<c>speaker_id</c>, gilt nur für diese Zeile); Sonderzeichen als JSON maskiert.
+    /// </summary>
+    public static string JsonLine(string text, string outputFile, int? speakerId = null)
+    {
+        var buffer = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(buffer))
+        {
+            writer.WriteStartObject();
+            writer.WriteString("text", text);
+            writer.WriteString("output_file", outputFile);
+            if (speakerId is { } speaker)
+                writer.WriteNumber("speaker_id", speaker);
+            writer.WriteEndObject();
+        }
+        return Encoding.UTF8.GetString(buffer.ToArray());
+    }
 
     /// <summary>Text eines Abschnitts für das Programm: Zeilenumbrüche und Steuerzeichen werden zu Leerzeichen (eine Zeile je Abschnitt).</summary>
     public static string CleanForInput(string? text)
@@ -133,10 +148,11 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService, ISegment
             throw new LlmServiceException($"{availability.Message} {availability.Hint}".Trim(), ProviderName);
         }
 
-        var voice = _voices.InstalledVoiceFor(language)!;
+        var cast = CastFor(language, context with { TwoSpeakers = AudioScriptFormats.HasTwoSpeakers(summary) });
         var segments = summary.Segments
             .Select((s, i) => (Index: i, Text: CleanForInput(s.Text), Slot: AudioScriptFormats.SpeakerSlot(summary, s.Speaker)))
             .Where(s => s.Text.Length > 0)
+            .Select(s => (s.Index, s.Text, s.Slot, Voice: cast.ForSlot(s.Slot)))
             .ToList();
         if (segments.Count == 0)
             throw new LlmServiceException(InfraStrings.Tts_EmptyScript, ProviderName);
@@ -157,34 +173,38 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService, ISegment
 
         try
         {
-            var input = new StringBuilder();
-            for (var i = 0; i < segments.Count; i++)
-                input.Append(JsonLine(segments[i].Text, $"{workName}/seg_{i:D4}.wav")).Append('\n');
-
-            var arguments = EngineArguments(_voices, voice);
-
+            // Ein Programmlauf je Modell (nacheinander, damit nur ein Modell im Speicher ist); Sprecher eines Modells
+            // mit mehreren Sprechern über speaker_id je Zeile
             var finished = 0;
             progress?.Report(new SpeechSynthesisProgress(0, segments.Count + 1));
-            ProcessRunResult run;
-            try
+            foreach (var group in segments.Select((s, i) => (Segment: s, Number: i)).GroupBy(x => EngineKey(x.Segment.Voice)))
             {
-                run = await _runner.RunAsync(_voices.EngineExecutablePath, arguments, root, input.ToString(),
-                    _ => progress?.Report(new SpeechSynthesisProgress(Math.Min(Interlocked.Increment(ref finished), segments.Count), segments.Count + 1)),
-                    TimeoutFor(segments.Sum(s => s.Text.Length)), cancellationToken);
-            }
-            catch (Win32Exception ex)
-            {
-                var error = PiperProgramErrors.ForStartFailure(ex, _voices.EngineExecutablePath);
-                throw new LlmServiceException(error.Message, ProviderName, null, error.Detail, ex);
-            }
-            catch (TimeoutException)
-            {
-                var minutes = (int)Math.Ceiling(TimeoutFor(segments.Sum(s => s.Text.Length)).TotalMinutes);
-                throw new LlmServiceException(Loc.Format(InfraStrings.Piper_Timeout, ("minutes", minutes)), ProviderName);
-            }
+                var input = new StringBuilder();
+                foreach (var (segment, number) in group)
+                    input.Append(JsonLine(segment.Text, $"{workName}/seg_{number:D4}.wav", segment.Voice.SpeakerId)).Append('\n');
+                var characters = group.Sum(x => x.Segment.Text.Length);
 
-            if (run.ExitCode != 0)
-                throw ErrorForExitCode(run);
+                ProcessRunResult run;
+                try
+                {
+                    run = await _runner.RunAsync(_voices.EngineExecutablePath, EngineArguments(_voices, group.First().Segment.Voice), root, input.ToString(),
+                        _ => progress?.Report(new SpeechSynthesisProgress(Math.Min(Interlocked.Increment(ref finished), segments.Count), segments.Count + 1)),
+                        TimeoutFor(characters), cancellationToken);
+                }
+                catch (Win32Exception ex)
+                {
+                    var error = PiperProgramErrors.ForStartFailure(ex, _voices.EngineExecutablePath);
+                    throw new LlmServiceException(error.Message, ProviderName, null, error.Detail, ex);
+                }
+                catch (TimeoutException)
+                {
+                    var minutes = (int)Math.Ceiling(TimeoutFor(characters).TotalMinutes);
+                    throw new LlmServiceException(Loc.Format(InfraStrings.Piper_Timeout, ("minutes", minutes)), ProviderName);
+                }
+
+                if (run.ExitCode != 0)
+                    throw ErrorForExitCode(run);
+            }
 
             var starts = Enumerable.Repeat(double.NaN, summary.Segments.Count).ToArray();
             double duration;
@@ -197,7 +217,7 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService, ISegment
                     PcmAudio audio;
                     try
                     {
-                        audio = WavAudio.Decode(await File.ReadAllBytesAsync(segmentFile, cancellationToken));
+                        audio = WavAudio.Decode(await File.ReadAllBytesAsync(segmentFile, cancellationToken), gain: segments[i].Voice.Gain);
                     }
                     catch (Exception ex) when (ex is IOException or InvalidDataException)
                     {
@@ -229,7 +249,7 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService, ISegment
                 last = starts[i];
             }
 
-            return new AudioFileResult(Math.Round(duration, 2), starts, $"Piper ({voice.Key})");
+            return new AudioFileResult(Math.Round(duration, 2), starts, CreatedWith(segments.Select(s => s.Voice)));
         }
         catch
         {
@@ -258,15 +278,39 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService, ISegment
             "--noise_w", voice.NoiseW.ToString(CultureInfo.InvariantCulture),
             "--json-input"
         };
+        // piper_exe nimmt ohne Angabe immer 1,0 – auch wenn die Stimmkonfiguration ein anderes Tempo empfiehlt
+        if (voice.LengthScale != 1.0)
+            arguments.AddRange(new[] { "--length_scale", voice.LengthScale.ToString(CultureInfo.InvariantCulture) });
         if (voice.SpeakerId is { } speaker)
             arguments.AddRange(new[] { "--speaker", speaker.ToString(CultureInfo.InvariantCulture) });
         return arguments;
     }
 
+    /// <summary>
+    /// Stimmen, die dasselbe Programm mit denselben Einstellungen nutzen können (gleiches Modell, gleiche Rausch- und
+    /// Tempowerte) – sie unterscheiden sich nur im Sprecher je Zeile.
+    /// </summary>
+    internal static string EngineKey(PiperVoiceInfo voice) => string.Join('|', voice.ModelFolder,
+        voice.NoiseScale.ToString("R", CultureInfo.InvariantCulture), voice.NoiseW.ToString("R", CultureInfo.InvariantCulture),
+        voice.LengthScale.ToString("R", CultureInfo.InvariantCulture));
+
+    /// <summary>„Piper (Schlüssel)“ bzw. bei zwei Stimmen „Piper (Schlüssel 1, Schlüssel 2)“ in der Reihenfolge des ersten Auftretens.</summary>
+    internal static string CreatedWith(IEnumerable<PiperVoiceInfo> voices) =>
+        $"Piper ({string.Join(", ", voices.Select(v => v.Key).Distinct(StringComparer.Ordinal))})";
+
+    /// <summary>Stimmen der Sprecherplätze für die Sprache (Hauptstimme bzw. beim Podcast zwei Rollen, <see cref="OfflineVoiceRoles"/>).</summary>
+    private OfflineVoiceCast CastFor(string language, SpeechContext context)
+    {
+        if (OfflineVoiceRoles.Resolve(_voices.InstalledVoicesFor(language), context.Settings, language, context.TwoSpeakers) is { } cast)
+            return cast;
+        var voice = _voices.InstalledVoiceFor(language)!;
+        return new OfflineVoiceCast(voice, voice);
+    }
+
     // ---------------- Vorlesen ohne Datei ----------------
 
     /// <summary>
-    /// Sitzung für das Vorlesen ohne Datei: ein <c>piper_exe</c> für die ganze Wiedergabe (Modell einmal geladen),
+    /// Sitzung für das Vorlesen ohne Datei: ein <c>piper_exe</c> je Modell für die ganze Wiedergabe (Modell einmal geladen),
     /// jedes Stück als eigene Zeile über stdin, eigener Arbeitsordner mit Sperrdatei (siehe <see cref="PiperPieceSession"/>).
     /// </summary>
     public Task<ISpeechPieceSession> OpenSessionAsync(SpeechContext context, CancellationToken cancellationToken = default)
@@ -279,9 +323,9 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService, ISegment
             throw new LlmServiceException($"{availability.Message} {availability.Hint}".Trim(), ProviderName);
         }
 
-        var voice = _voices.InstalledVoiceFor(language)!;
+        var cast = CastFor(language, context);
         CleanupStaleWork(_voices.RootDirectory, StaleWorkAge);
-        return Task.FromResult<ISpeechPieceSession>(new PiperPieceSession(_voices, _streaming, voice, language));
+        return Task.FromResult<ISpeechPieceSession>(new PiperPieceSession(_voices, _streaming, cast, language));
     }
 
     /// <summary>
