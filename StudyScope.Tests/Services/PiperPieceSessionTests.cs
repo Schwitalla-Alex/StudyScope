@@ -166,6 +166,25 @@ public class PiperPieceSessionTests
     }
 
     [Test]
+    public async Task Silence_WritesPcmWithoutProgram_AndIsCached()
+    {
+        var (service, runner, _) = Create();
+        await using var session = await OpenAsync(service);
+
+        var piece = await session.SilenceAsync(3.6);
+        var again = await session.SilenceAsync(3.6);
+
+        Assert.That(session.EngineStarts, Is.Zero, "Stille braucht das Programm nicht");
+        Assert.That(runner.Lines, Is.Empty);
+        Assert.That(again.FilePath, Is.EqualTo(piece.FilePath));
+        Assert.That(piece.DurationSeconds, Is.EqualTo(3.6).Within(0.01));
+        var audio = WavAudio.Decode(File.ReadAllBytes(piece.FilePath));
+        Assert.That(audio.BitsPerSample, Is.EqualTo(16));
+        Assert.That(audio.DurationSeconds, Is.EqualTo(3.6).Within(0.01));
+        Assert.That(audio.Samples.All(b => b == 0), Is.True);
+    }
+
+    [Test]
     public async Task OneProcess_ForAllPieces_AndCacheHitWithoutNewLine()
     {
         var (service, runner, _) = Create();

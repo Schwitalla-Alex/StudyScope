@@ -9,6 +9,10 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ### Neu
 - **Audio: Vorlesen mit der Offline-Stimme ohne Audiodatei:** ▶ liest einen Beitrag jetzt direkt mit der Offline-Stimme vor – Stück für Stück auf diesem Computer erzeugt, der erste Ton nach etwa einer Sekunde, die übrigen Stücke entstehen während des Zuhörens. Die Audiodatei brauchen Sie nur noch für Export und Bericht. Ist eine Audiodatei vorhanden und aktuell, wird wie bisher sie abgespielt; wurde das Skript danach bearbeitet, liest ▶ die neue Fassung vor. Hervorhebung, ⏮/⏭, Pause und Tempo funktionieren wie gewohnt. Stürzt das Programm der Offline-Stimme ab, startet StudyScope es einmal neu und macht beim aktuellen Stück weiter – sonst erscheint eine klare Meldung.
+- **Video: Vorlesen mit der Offline-Stimme ohne Audio:** Auch im Reiter „Video“ liest ▶ die Sprechtexte jetzt direkt mit der Offline-Stimme vor; die Folien wechseln mit dem Gesprochenen, Folien ohne Sprechtext bleiben wie im fertigen Audio drei Sekunden stehen. Ist das Audio aktuell, wird es wie bisher abgespielt; nach Änderungen an Sprechtexten oder Folien liest ▶ die neue Fassung vor. Das Audio brauchen Sie nur noch für den Export (MP4, HTML) und den Bericht.
+
+### Geändert
+- Die Offline-Stimme heißt in der Auswahl jetzt „Offline-Stimme (kostenlos, lokal)“ – der Zusatz „Audiodatei“ entfällt, weil sie auch direkt vorliest.
 
 ## [1.11.2] – 2026-12-02
 

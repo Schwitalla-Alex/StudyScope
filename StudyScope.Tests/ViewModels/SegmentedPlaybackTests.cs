@@ -124,6 +124,16 @@ public class SegmentedPlaybackTests
             return new SpeechPiece(path, 1);
         }
 
+        public async Task<SpeechPiece> SilenceAsync(double seconds, CancellationToken cancellationToken = default)
+        {
+            lock (_sync) Texts.Add(SilenceMarker(seconds));
+            var path = Path.Combine(dir, $"silence_{Guid.NewGuid():N}.wav");
+            await File.WriteAllBytesAsync(path, new byte[10], CancellationToken.None);
+            return new SpeechPiece(path, seconds);
+        }
+
+        public static string SilenceMarker(double seconds) => $"<stille {seconds.ToString(System.Globalization.CultureInfo.InvariantCulture)}>";
+
         public Task ReleaseEngineAsync() { Interlocked.Increment(ref Released); return Task.CompletedTask; }
         public ValueTask DisposeAsync() { Disposed = true; return ValueTask.CompletedTask; }
     }

@@ -138,7 +138,7 @@ public class OfflineVoiceViewModelTests
 
     [Test]
     public void ProviderName_OfflineVoice() =>
-        Assert.That(MediaTexts.ProviderName(SpeechProviderType.Piper), Is.EqualTo("Offline-Stimme (kostenlos, lokal, Audiodatei)"));
+        Assert.That(MediaTexts.ProviderName(SpeechProviderType.Piper), Is.EqualTo("Offline-Stimme (kostenlos, lokal)"));
 
     // ---------------- Einstellungsbereich ----------------
 

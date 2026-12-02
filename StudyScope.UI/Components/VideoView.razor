@@ -486,6 +486,10 @@
                 <input type="range" class="vd-range" min="0" max="1000" step="1" value="@((int)Math.Round(VdVm.Progress * 1000))"
                        title="@UiStrings.Video_SeekTitle" disabled="@(!VdVm.HasVideo)" @onchange="SeekAsync" />
                 <div class="vd-meta" dir="auto" style="margin-top: 1px;">@VdVm.ProgressText @(VdVm.IsPaused ? $"· {UiStrings.Common_Paused}" : "") @(VdVm.IsEnded ? $"· {UiStrings.Video_Ended}" : "")</div>
+                @if (VdVm.IsPreparingPiece && !VdVm.IsPaused)
+                {
+                    <div class="vd-meta" role="status" style="margin-top: 1px;">@VmStrings.Media_PreparingPiece</div>
+                }
             </div>
             <label class="vd-meta" dir="auto" style="display: inline-flex; align-items: center; gap: 6px;" title="@UiStrings.Common_TempoTitle">
                 @UiStrings.Common_Tempo
@@ -738,15 +742,27 @@
                 @if (VdVm.SelectedAudioFilePath == null)
                 {
                     <div class="vd-hint">@UiStrings.Video_AudioFileMissing</div>
+                    @if (VdVm.UsesSegmentedPlayback)
+                    {
+                        <div class="vd-meta" style="margin-top: 4px;">@UiStrings.Video_LiveWithOfflineVoice</div>
+                    }
                 }
                 else if (video.IsAudioOutdated)
                 {
                     <div class="vd-hint">@(needing > 0 ? Loc.Format(UiStrings.Video_AudioChangedScenes, ("count", needing)) : UiStrings.Video_AudioChangedAssemble)</div>
+                    @if (VdVm.UsesSegmentedPlayback)
+                    {
+                        <div class="vd-meta" style="margin-top: 4px;">@UiStrings.Video_OutdatedReadsLive</div>
+                    }
                 }
                 else if (!VdVm.UsesFilePlayback && service is { SupportsLivePlayback: true })
                 {
                     <div class="vd-meta" style="margin-top: 4px;">@UiStrings.Video_LiveWithSystemVoice</div>
                 }
+            }
+            else if (VdVm.UsesSegmentedPlayback)
+            {
+                <div class="vd-meta" style="margin-bottom: 6px;">@UiStrings.Video_LiveWithOfflineVoice</div>
             }
 
             @if (canCreate)
