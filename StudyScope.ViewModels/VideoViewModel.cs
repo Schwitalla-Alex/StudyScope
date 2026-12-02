@@ -107,7 +107,16 @@ public partial class VideoViewModel : INotifyPropertyChanged
         _delay = delay ?? ((span, token) => Task.Delay(span, token));
         if (_filePlayer != null)
             _filePlayer.PositionChanged += OnFilePositionChanged;
-        _coordinator?.Register(PlaybackCoordinator.VideoParticipant, () => _isPlaying, StopAsync);
+        if (filePlayer is IAudioQueuePlayer queuePlayer)
+        {
+            _segmented = new SegmentedPlayback(queuePlayer);
+            _segmented.PieceStarted += OnPieceStarted;
+            _segmented.Completed += OnSegmentedCompleted;
+            _segmented.Failed += message => _ = OnSegmentedFailedAsync(message);
+            _segmented.Blocked += OnSegmentedBlocked;
+            _segmented.PreparingChanged += OnSegmentedPreparingChanged;
+        }
+        _coordinator?.Register(PlaybackCoordinator.VideoParticipant, () => _isPlaying, StopAsync, ReleaseOfflineVoiceAsync);
     }
 
     // ---------------- Videos ----------------
@@ -126,6 +135,8 @@ public partial class VideoViewModel : INotifyPropertyChanged
             _position = 0;
             _measured.Clear();
             _isEnded = false;
+            if (_segmented != null)
+                _ = _segmented.ResetAsync();
             OnPropertyChanged();
             OnVideoChanged();
             _ = ApplySpeechContentAsync(value);
@@ -379,7 +390,20 @@ public partial class VideoViewModel : INotifyPropertyChanged
         Cancel();
         CancelAudioGeneration();
         await StopAsync();
+        if (_segmented != null)
+            await _segmented.ResetAsync();
         IsPresenting = false;
+    }
+
+    /// <summary>
+    /// Beendet die Wiedergabe und gibt die Offline-Stimme ganz frei (Programm beendet, erzeugte Stücke gelöscht) – vor
+    /// „Stimme entfernen“, „Programm aktualisieren“ und beim Schließen des Fensters.
+    /// </summary>
+    public async Task ReleaseOfflineVoiceAsync()
+    {
+        await StopAsync();
+        if (_segmented != null)
+            await _segmented.ResetAsync();
     }
 
     // ---------------- Sprachausgabe ----------------
@@ -737,6 +761,13 @@ public partial class VideoViewModel : INotifyPropertyChanged
             if (IsBusy) return VmStrings.Media_Busy;
             var service = CurrentSpeechService;
             if (service == null) return VmStrings.Media_SpeechUnavailable;
+            if (UsesSegmentedPlayback)
+            {
+                // Offline-Stimme ohne (aktuelles) Audio: Stück für Stück erzeugen
+                if (SpeechProviderState.AvailabilityReason(CurrentAvailability) is { } unavailable)
+                    return unavailable;
+                return _segmented!.IsReady ? null : VmStrings.Media_PlayerLoading;
+            }
             if (!service.SupportsLivePlayback)
             {
                 if (SelectedVideo!.HasAudioFile && SelectedVideo.IsAudioOutdated)
@@ -778,6 +809,27 @@ public partial class VideoViewModel : INotifyPropertyChanged
     /// <summary>Abspielen über die Audiodatei: Anbieter ohne Live-Wiedergabe und aktuelle Datei vorhanden.</summary>
     public bool UsesFilePlayback =>
         CurrentSpeechService is { SupportsLivePlayback: false } && SelectedVideo is { IsAudioOutdated: false } && SelectedAudioFilePath != null;
+
+    // ---------------- Vorlesen ohne Datei (Offline-Stimme) ----------------
+
+    private readonly SegmentedPlayback? _segmented;
+    private bool _segmentMode;
+    private IReadOnlyList<SpeechPieceRequest> _pieces = Array.Empty<SpeechPieceRequest>();
+
+    /// <summary>Szene, deren erstes Stück in dieser Wiedergabe begonnen hat (ab dann läuft die Uhr der Szene).</summary>
+    private int _segmentSceneStarted = -1;
+
+    /// <summary>Die gewählte Sprachausgabe kann Stück für Stück vorlesen und der Player hat eine Warteschlange.</summary>
+    private bool CanReadSegmented => _segmented != null && CurrentSpeechService is ISegmentSpeechService;
+
+    /// <summary>
+    /// ▶ liest mit der Offline-Stimme ohne Datei vor: kein Audio oder es ist nach einer Änderung veraltet
+    /// (ein aktuelles Audio wird wie bisher abgespielt).
+    /// </summary>
+    public bool UsesSegmentedPlayback => CanReadSegmented && !UsesFilePlayback;
+
+    /// <summary>Gerade ist nichts zu hören, weil das nächste Stück noch erzeugt wird („Nächstes Stück wird vorbereitet …“).</summary>
+    public bool IsPreparingPiece => _segmentMode && _segmented!.IsPreparing;
 
     /// <summary>Szenen, die beim nächsten Erzeugen berechnet werden (nur geänderte bzw. noch fehlende).</summary>
     public IReadOnlyList<VideoScene> ScenesNeedingAudio => SelectedVideo?.ScenesNeedingAudio ?? new List<VideoScene>();
@@ -1114,6 +1166,10 @@ public partial class VideoViewModel : INotifyPropertyChanged
             var sceneStart = Timeline.StartOf(_currentSceneIndex);
             await PlayFileAsync(Math.Max(sceneStart, _position));
         }
+        else if (UsesSegmentedPlayback)
+        {
+            await StartSegmentedAtAsync(_currentSceneIndex);
+        }
         else
         {
             await RunLiveAsync((ILiveSpeechService)CurrentSpeechService!);
@@ -1125,6 +1181,15 @@ public partial class VideoViewModel : INotifyPropertyChanged
         if (_fileMode)
         {
             await _filePlayer!.ResumeAsync();
+        }
+        else if (_segmentMode)
+        {
+            await _segmented!.ResumeAsync();
+            if (_pauseStartTimestamp is { } paused && !_segmented.IsPreparing)
+            {
+                _pausedInScene += _time.GetElapsedTime(paused).TotalSeconds;
+                _pauseStartTimestamp = null;
+            }
         }
         else if (CurrentSpeechService is ILiveSpeechService live)
         {
@@ -1146,9 +1211,11 @@ public partial class VideoViewModel : INotifyPropertyChanged
         }
         else
         {
-            if (CurrentSpeechService is ILiveSpeechService live)
+            if (_segmentMode)
+                await _segmented!.PauseAsync();
+            else if (CurrentSpeechService is ILiveSpeechService live)
                 await live.PauseAsync();
-            _pauseStartTimestamp = _time.GetTimestamp();
+            _pauseStartTimestamp ??= _time.GetTimestamp();
         }
         _isPaused = true;
         OnPlayerChanged();
@@ -1161,12 +1228,20 @@ public partial class VideoViewModel : INotifyPropertyChanged
     {
         var wasPlaying = _isPlaying;
         var wasFile = _fileMode;
+        var wasSegmented = _segmentMode;
         _playGeneration++;
         _isPlaying = false;
         _isPaused = false;
         _fileMode = false;
+        _segmentMode = false;
         _pauseStartTimestamp = null;
-        if (wasPlaying && wasFile && _filePlayer != null)
+        if (wasSegmented)
+        {
+            // wartet, bis das Programm beendet ist – danach darf z. B. „Audio erzeugen“ starten
+            try { await _segmented!.StopAsync(); }
+            catch { /* Stopp ist immer erlaubt */ }
+        }
+        else if (wasPlaying && wasFile && _filePlayer != null)
         {
             try { await _filePlayer.StopAsync(); }
             catch { /* Stopp ist immer erlaubt */ }
@@ -1216,6 +1291,20 @@ public partial class VideoViewModel : INotifyPropertyChanged
             return;
         }
 
+        if (_segmentMode || UsesSegmentedPlayback)
+        {
+            // Offline-Stimme: am Anfang der Szene neu einsetzen, das Programm läuft weiter
+            if (_isPlaying && _segmentMode)
+                await StartSegmentedAtAsync(scene);
+            else
+            {
+                _currentSceneIndex = scene;
+                _position = Timeline.StartOf(scene);
+                OnPlayerChanged();
+            }
+            return;
+        }
+
         var resume = _isPlaying;
         await StopAsync();
         _currentSceneIndex = scene;
@@ -1227,6 +1316,12 @@ public partial class VideoViewModel : INotifyPropertyChanged
 
     private async Task RestartSceneIfPlayingAsync()
     {
+        if (_segmentMode)
+        {
+            // Tempo wirkt sofort auf die Warteschlange (wie beim Abspielen der Audiodatei)
+            await _segmented!.SetRateAsync(Rate);
+            return;
+        }
         if (_isPlaying && !_isPaused && !_fileMode)
             await GoToSceneAsync(_currentSceneIndex);
     }
@@ -1370,6 +1465,128 @@ public partial class VideoViewModel : INotifyPropertyChanged
         }
     }
 
+    // ---------------- Wiedergabe: Offline-Stimme ohne Datei ----------------
+
+    /// <summary>Startet beim ersten Stück der Szene <paramref name="sceneIndex"/>; eine laufende Wiedergabe springt dorthin.</summary>
+    private async Task StartSegmentedAtAsync(int sceneIndex)
+    {
+        var video = SelectedVideo;
+        if (video == null || CurrentSpeechService is not ISegmentSpeechService service) return;
+
+        _pieces = SegmentedPlayback.Split(video);
+        var startPiece = -1;
+        for (var k = 0; k < _pieces.Count; k++)
+        {
+            if (_pieces[k].SegmentIndex < sceneIndex) continue;
+            startPiece = k;
+            break;
+        }
+        if (startPiece < 0) return;
+
+        _playGeneration++;
+        _fileMode = false;
+        _segmentMode = true;
+        _isPlaying = true;
+        _isPaused = false;
+        _isEnded = false;
+        _playingTitle = video.Title;
+        _currentSceneIndex = _pieces[startPiece].SegmentIndex;
+        _segmentSceneStarted = -1;
+        BeginSceneClock();
+        _pauseStartTimestamp = _time.GetTimestamp(); // Uhr steht, bis das erste Stück klingt
+        _position = Timeline.StartOf(_currentSceneIndex);
+        ClearStatus();
+        OnPlayerChanged();
+
+        try
+        {
+            await _segmented!.StartAsync(service, _speech.Context, _pieces, startPiece, Rate);
+        }
+        catch (Exception ex)
+        {
+            _segmentMode = false;
+            _isPlaying = false;
+            _isPaused = false;
+            ShowStatus(Loc.Format(VmStrings.Media_FilePlaybackFailed, ("error", ex.Message)), isError: true);
+            OnPlayerChanged();
+        }
+    }
+
+    /// <summary>Uhr der aktuellen Szene neu starten (Stichpunkte beginnen verborgen).</summary>
+    private void BeginSceneClock()
+    {
+        _sceneStartTimestamp = _time.GetTimestamp();
+        _pausedInScene = 0;
+        _pauseStartTimestamp = _isPaused ? _time.GetTimestamp() : null;
+        ResetReveal();
+    }
+
+    private void OnPieceStarted(int piece)
+    {
+        if (!_segmentMode || piece < 0 || piece >= _pieces.Count) return;
+        var scene = _pieces[piece].SegmentIndex;
+        if (scene == _segmentSceneStarted) return;
+
+        // Folienwechsel: gemessene Dauer der vorigen Szene (ohne Pause, auf Tempo 1 umgerechnet) ersetzt die Schätzung
+        if (_segmentSceneStarted >= 0 && SelectedVideo?.Scenes[_segmentSceneStarted].HasNarration == true)
+            _measured[_segmentSceneStarted] = Math.Max(0, ElapsedInScene() - SegmentedPlayback.PauseBetweenScenesSeconds / Math.Max(SpeechSettings.MinRate, Rate))
+                * Math.Max(SpeechSettings.MinRate, Rate);
+        _segmentSceneStarted = scene;
+        _currentSceneIndex = scene;
+        BeginSceneClock();
+        _position = Timeline.StartOf(scene);
+        OnPlayerChanged();
+    }
+
+    private void OnSegmentedCompleted()
+    {
+        if (!_segmentMode) return;
+        var last = _currentSceneIndex;
+        if (last >= 0 && last == _segmentSceneStarted && SelectedVideo?.Scenes[last].HasNarration == true)
+            _measured[last] = ElapsedInScene() * Math.Max(SpeechSettings.MinRate, Rate);
+        _segmentMode = false;
+        _isPlaying = false;
+        _isPaused = false;
+        _isEnded = true;
+        _currentSceneIndex = Math.Max(0, SceneCount - 1);
+        _position = Timeline.Total;
+        OnPlayerChanged();
+        // Programm beenden (Speicher frei), erzeugte Stücke bleiben für ein erneutes ▶
+        _ = _segmented!.StopAsync();
+    }
+
+    private async Task OnSegmentedFailedAsync(string message)
+    {
+        if (!_segmentMode) return;
+        await StopAsync();
+        ShowStatus($"⚠️ {message}", isError: true);
+    }
+
+    private void OnSegmentedBlocked()
+    {
+        if (!_segmentMode) return;
+        _isPaused = true;
+        _pauseStartTimestamp ??= _time.GetTimestamp();
+        ShowStatus(VmStrings.Media_PlaybackBlocked, isError: false, isWarning: true);
+        OnPlayerChanged();
+    }
+
+    private void OnSegmentedPreparingChanged()
+    {
+        // Während des Wartens auf ein Stück steht die Uhr der Szene (sonst liefen Fortschritt und Stichpunkte davon)
+        if (_segmentMode && !_isPaused)
+        {
+            if (_segmented!.IsPreparing)
+                _pauseStartTimestamp ??= _time.GetTimestamp();
+            else if (_pauseStartTimestamp is { } waited)
+            {
+                _pausedInScene += _time.GetElapsedTime(waited).TotalSeconds;
+                _pauseStartTimestamp = null;
+            }
+        }
+        OnPropertyChanged(nameof(IsPreparingPiece));
+    }
+
     // ---------------- Wiedergabe: Audiodatei ----------------
 
     private async Task PlayFileAsync(double start)
@@ -1472,6 +1689,8 @@ public partial class VideoViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(CanGenerateAudio));
         OnPropertyChanged(nameof(GenerateAudioDisabledReason));
         OnPropertyChanged(nameof(UsesFilePlayback));
+        OnPropertyChanged(nameof(UsesSegmentedPlayback));
+        OnPropertyChanged(nameof(IsPreparingPiece));
         OnPropertyChanged(nameof(CanGoPrevious));
         OnPropertyChanged(nameof(CanGoNext));
         OnPositionChanged();

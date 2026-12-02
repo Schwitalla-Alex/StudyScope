@@ -149,6 +149,12 @@ public interface ISpeechPieceSession : IAsyncDisposable
     /// </summary>
     Task<SpeechPiece> SynthesizeAsync(string text, double trailingSilenceSeconds, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Ein Stück nur aus Stille (Folie ohne Sprechtext im Video), im Format der Stimme – ohne Aufruf des Programms.
+    /// Gleiche Dauer → dieselbe Datei.
+    /// </summary>
+    Task<SpeechPiece> SilenceAsync(double seconds, CancellationToken cancellationToken = default);
+
     /// <summary>Beendet das Programm im Hintergrund (Speicher frei); erzeugte Stücke bleiben, die nächste Erzeugung startet es neu.</summary>
     Task ReleaseEngineAsync();
 }

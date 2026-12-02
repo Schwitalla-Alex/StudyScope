@@ -6,8 +6,14 @@ using StudyScope.ViewModels.Resources;
 
 namespace StudyScope.ViewModels.Audio;
 
-/// <summary>Ein Stück der abschnittsweisen Wiedergabe: zugehöriger Abschnitt (Segment bzw. Szene), Text, Stille am Ende.</summary>
-public sealed record SpeechPieceRequest(int SegmentIndex, string Text, double TrailingSilenceSeconds);
+/// <summary>
+/// Ein Stück der abschnittsweisen Wiedergabe: zugehöriger Abschnitt (Segment bzw. Szene), Text, Stille am Ende.
+/// Leerer Text = Stück nur aus Stille (Folie ohne Sprechtext im Video).
+/// </summary>
+public sealed record SpeechPieceRequest(int SegmentIndex, string Text, double TrailingSilenceSeconds)
+{
+    public bool IsSilence => string.IsNullOrWhiteSpace(Text);
+}
 
 /// <summary>
 /// Vorlesen ohne Datei (Offline-Stimme, gemeinsam für Audio und Video): erzeugt Stück für Stück über eine
@@ -30,6 +36,12 @@ public sealed class SegmentedPlayback : IAsyncDisposable
 
     /// <summary>Pause bei Sprecherwechsel – wie in der Audiodatei.</summary>
     public const double PauseOnSpeakerChangeSeconds = 0.5;
+
+    /// <summary>Pause zwischen zwei Szenen des Videos – wie beim Zusammensetzen der Audiodatei.</summary>
+    public const double PauseBetweenScenesSeconds = 0.6;
+
+    /// <summary>Folie ohne Sprechtext: so lange Stille – wie beim Zusammensetzen der Audiodatei.</summary>
+    public const double SilentSceneSeconds = VideoTimeline.MinSceneSeconds;
 
     private static int s_lastSession;
 
@@ -104,6 +116,31 @@ public sealed class SegmentedPlayback : IAsyncDisposable
     public static IReadOnlyList<SpeechPieceRequest> Split(AudioSummary summary) =>
         Split(summary.Segments.Select(s => (s.Text, AudioScriptFormats.SpeakerSlot(summary, s.Speaker))).ToList());
 
+    /// <summary>
+    /// Stückliste eines Videos: je Szene die Stücke ihres Sprechtexts (≤ 280 Zeichen), das letzte mit der Pause zwischen
+    /// Szenen (0,6 s); eine Folie ohne Sprechtext wird ein Stück aus Stille (3 s plus Pause). Die letzte Szene endet ohne
+    /// Pause. Jede Szene hat mindestens ein Stück – so meldet die Warteschlange jeden Folienwechsel.
+    /// </summary>
+    public static IReadOnlyList<SpeechPieceRequest> Split(VideoDocument video)
+    {
+        var result = new List<SpeechPieceRequest>();
+        for (var i = 0; i < video.Scenes.Count; i++)
+        {
+            var pause = i < video.Scenes.Count - 1 ? PauseBetweenScenesSeconds : 0;
+            var parts = video.Scenes[i].HasNarration
+                ? SystemVoiceRules.SplitForSpeech(video.Scenes[i].Narration).Where(p => !string.IsNullOrWhiteSpace(p)).ToList()
+                : new List<string>();
+            if (parts.Count == 0)
+            {
+                result.Add(new SpeechPieceRequest(i, string.Empty, SilentSceneSeconds + pause));
+                continue;
+            }
+            for (var k = 0; k < parts.Count; k++)
+                result.Add(new SpeechPieceRequest(i, parts[k], k == parts.Count - 1 ? pause : 0));
+        }
+        return result;
+    }
+
     /// <summary>Beginnt die Wiedergabe bei Stück <paramref name="startPiece"/>; eine laufende endet vorher.</summary>
     public async Task StartAsync(ISegmentSpeechService service, SpeechContext context, IReadOnlyList<SpeechPieceRequest> pieces,
         int startPiece, double rate)
@@ -144,7 +181,9 @@ public sealed class SegmentedPlayback : IAsyncDisposable
                 while (k > Volatile.Read(ref _playingPiece) + Lookahead)
                     await advanced.WaitAsync(token);
 
-                var piece = await session.SynthesizeAsync(pieces[k].Text, pieces[k].TrailingSilenceSeconds, token);
+                var piece = pieces[k].IsSilence
+                    ? await session.SilenceAsync(pieces[k].TrailingSilenceSeconds, token)
+                    : await session.SynthesizeAsync(pieces[k].Text, pieces[k].TrailingSilenceSeconds, token);
                 token.ThrowIfCancellationRequested();
                 await _player.EnqueueAsync(id, k, piece.FilePath);
             }

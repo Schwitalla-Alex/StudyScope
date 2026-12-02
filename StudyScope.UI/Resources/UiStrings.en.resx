@@ -731,7 +731,9 @@
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (cloud)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Set up the offline voice (Settings › Text-to-speech)</value></data>
   <data name="Audio_PiperNote" xml:space="preserve"><value>💻 The offline voice reads aloud directly and creates the audio file (WAV) – both on this computer. In a podcast, both roles use the same voice.</value></data>
-  <data name="Video_PiperNote" xml:space="preserve"><value>💻 The offline voice creates the audio on this computer, scene by scene.</value></data>
+  <data name="Video_PiperNote" xml:space="preserve"><value>💻 The offline voice reads aloud directly and creates the audio scene by scene – both on this computer.</value></data>
+  <data name="Video_LiveWithOfflineVoice" xml:space="preserve"><value>▶ reads aloud with the offline voice: generated part by part on this computer, without an audio file. You only need the audio for exporting and reports.</value></data>
+  <data name="Video_OutdatedReadsLive" xml:space="preserve"><value>▶ reads the new version aloud with the offline voice; regenerate the audio for exporting and reports.</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 The script text stays on this computer.</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 The narration stays on this computer. Each scene is created completely or not at all.</value></data>
   <data name="Speech_ManageOffline" xml:space="preserve"><value>⚙️ Manage offline voice</value></data>

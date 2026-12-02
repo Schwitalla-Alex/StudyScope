@@ -99,6 +99,42 @@ public sealed class PiperPieceSession : ISpeechPieceSession
         }
     }
 
+    public async Task<SpeechPiece> SilenceAsync(double seconds, CancellationToken cancellationToken = default)
+    {
+        var duration = Math.Clamp(seconds, 0.1, MaxSilenceSeconds);
+        var key = $"{duration:R}<stille>";
+
+        await _gate.WaitAsync(cancellationToken);
+        try
+        {
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (_cache.TryGetValue(key, out var cached) && File.Exists(cached.FilePath))
+                return cached;
+
+            var piecePath = Path.Combine(_workDirectory, $"piece_{++_counter:D5}.wav");
+            var temp = piecePath + ".part";
+            double length;
+            using (var writer = new WavFileWriter(temp))
+            {
+                writer.Append(new PcmAudio(Array.Empty<byte>(), _voice.SampleRate, 1, 16));
+                writer.AppendSilence(duration);
+                length = writer.DurationSeconds;
+                writer.Complete();
+            }
+            File.Move(temp, piecePath, overwrite: true);
+            var piece = new SpeechPiece(piecePath, Math.Round(length, 3));
+            _cache[key] = piece;
+            return piece;
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
+    /// <summary>Längste Stille eines Stücks (Folie ohne Sprechtext: 3 s plus Pause zwischen Szenen).</summary>
+    public const double MaxSilenceSeconds = 10;
+
     /// <summary>
     /// Schickt eine Zeile und wartet auf die Meldung der Datei. Rückgabe null = gemeldet; sonst das Ergebnis des
     /// beendeten Programms (Rückgabewert, Fehlerausgabe) für Neustart bzw. Meldung.

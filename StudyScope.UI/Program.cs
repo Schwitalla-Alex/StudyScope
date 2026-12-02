@@ -210,7 +210,7 @@ class Program
         app.MainWindow.RegisterWindowClosingHandler((_, _) =>
         {
             _ = audioViewModel.ReleaseOfflineVoiceAsync();
-            _ = videoViewModel.StopAsync();
+            _ = videoViewModel.ReleaseOfflineVoiceAsync();
             return false; // Schließen nicht verhindern
         });
                 
