@@ -45,10 +45,18 @@
         {
             <div class="ov-row">
                 <div class="ov-main">
-                    <b>@voice.Name</b>
+                    <b>@voice.Name@if (voice.Accent is { } accent) { <span class="ov-accent">(@accent)</span> }</b>
                     <span class="ov-meta">@voice.LanguageName · @voice.GenderText · @voice.SizeText ·
                         <span class="@(voice.IsInstalled ? "ov-ok" : "ov-muted")">@(voice.IsInstalled ? VmStrings.OfflineVoice_Installed : VmStrings.OfflineVoice_NotInstalled)</span>
                     </span>
+                    @if (voice.IsPodcastVoice)
+                    {
+                        <span class="ov-meta ov-small">🎙️ @VmStrings.OfflineVoice_PodcastSecond</span>
+                    }
+                    @if (voice.SharedNote is { } shared)
+                    {
+                        <span class="ov-meta ov-small">🔗 @shared</span>
+                    }
                     @* Herkunftsangabe: Eigennamen und Adressen je als links-nach-rechts-Insel (OfflineVoiceAttribution), die übersetzten Zusätze in der Richtung der Oberfläche – sonst springt in arabischer Oberfläche z. B. der Schrägstrich am Adressende nach vorn *@
                     <span class="ov-meta ov-small">
                         @Loc.Format(UiStrings.Offline_License, ("license", voice.License), ("attribution", voice.Attribution))
@@ -57,8 +65,8 @@
                 </div>
                 @if (voice.IsInstalled)
                 {
-                    <button type="button" class="ov-btn" style="background: var(--ss-info);" disabled="@(!OfflineVm.CanTest(voice.Language))"
-                            title="@UiStrings.Offline_TestTitle" @onclick="() => OfflineVm.TestAsync(voice.Language)">@UiStrings.Offline_Test</button>
+                    <button type="button" class="ov-btn" style="background: var(--ss-info);" disabled="@(!OfflineVm.CanTestVoice(voice))"
+                            title="@UiStrings.Offline_TestTitle" @onclick="() => OfflineVm.TestAsync(voice.Language, voice.Key)">@UiStrings.Offline_Test</button>
                 }
                 @RowButtons(voice.Key, voice.IsInstalled)
             </div>
@@ -104,6 +112,7 @@
     .ov-main { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 200px; font-size: 13px; }
     .ov-meta { font-size: 12px; color: var(--ss-text-muted); }
     .ov-small { font-size: 11.5px; }
+    .ov-accent { font-weight: normal; color: var(--ss-text-2); margin-inline-start: 4px; }
     .ov-ok { color: var(--ss-success-fg); font-weight: 600; }
     .ov-muted { color: var(--ss-text-muted); }
     .ov-update { color: var(--ss-warning-text); font-weight: 600; }
@@ -153,6 +162,10 @@
                 @if (key == OfflineVoiceSettingsViewModel.EngineKey)
                 {
                     @VmStrings.OfflineVoice_RemoveVoicesFirst
+                }
+                else if (OfflineVm.RemoveNote is { } removeNote)
+                {
+                    @removeNote
                 }
                 <div class="ov-actions">
                     <button type="button" class="ov-btn" style="background: var(--ss-danger);" @onclick="OfflineVm.ConfirmRemoveAsync">@UiStrings.Offline_RemoveConfirm</button>

@@ -510,4 +510,13 @@
   <data name="Media_PiecePlaybackFailed" xml:space="preserve"><value>⚠️ A part could not be played. Click ▶ again.</value></data>
   <data name="Media_PlaybackBlocked" xml:space="preserve"><value>Playback was paused because playing without a click is not allowed. Click ▶ to continue.</value></data>
   <data name="Media_PreparingPiece" xml:space="preserve"><value>⏳ Preparing the next part …</value></data>
+  <data name="OfflineVoice_Accent_Flemish" xml:space="preserve"><value>Flemish</value></data>
+  <data name="OfflineVoice_SharedModel" xml:space="preserve"><value>Part of the same package as {voices} – downloading and removing apply to both.</value></data>
+  <data name="OfflineVoice_RemoveShared" xml:space="preserve"><value>{voices} is part of the same package and will be removed as well.</value></data>
+  <data name="OfflineVoice_PodcastSecond" xml:space="preserve"><value>Second voice for the podcast</value></data>
+  <data name="Speech_OfflineVoiceLabel" xml:space="preserve"><value>{voice} ({gender})</value></data>
+  <data name="Speech_OfflineVoiceLabelAccent" xml:space="preserve"><value>{voice} ({gender}, {accent})</value></data>
+  <data name="Speech_OfflineSecondVoiceHint" xml:space="preserve"><value>There is a second offline voice for the podcast: {voice} ({gender}, approx. {size} MB). Once it is downloaded, host and expert speak with different voices.</value></data>
+  <data name="Speech_OfflineSecondVoiceButton" xml:space="preserve"><value>Download second voice</value></data>
+  <data name="Speech_OfflineOneVoice" xml:space="preserve"><value>There is only one offline voice for this language – host and expert both speak with it.</value></data>
 </root>

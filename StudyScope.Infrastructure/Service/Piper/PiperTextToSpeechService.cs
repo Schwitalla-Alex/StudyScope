@@ -98,7 +98,7 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService, ISegment
         try
         {
             var result = await SynthesizeToFileAsync(summary, context, path, null, cancellationToken);
-            var voice = _voices.InstalledVoiceFor(code)!;
+            var voice = CastFor(code, context).First;
             return Loc.Format(InfraStrings.Piper_TestSuccess, ("voice", voice.Name),
                 ("seconds", result.DurationSeconds.ToString("0.0", CultureInfo.CurrentCulture)));
         }
@@ -301,6 +301,9 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService, ISegment
     /// <summary>Stimmen der Sprecherplätze für die Sprache (Hauptstimme bzw. beim Podcast zwei Rollen, <see cref="OfflineVoiceRoles"/>).</summary>
     private OfflineVoiceCast CastFor(string language, SpeechContext context)
     {
+        if (context.OfflineVoiceKey is { } key
+            && _voices.InstalledVoicesFor(language).FirstOrDefault(v => string.Equals(v.Voice.Key, key, StringComparison.Ordinal)) is { } probe)
+            return new OfflineVoiceCast(probe.Voice, probe.Voice);
         if (OfflineVoiceRoles.Resolve(_voices.InstalledVoicesFor(language), context.Settings, language, context.TwoSpeakers) is { } cast)
             return cast;
         var voice = _voices.InstalledVoiceFor(language)!;

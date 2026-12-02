@@ -510,4 +510,13 @@
   <data name="Media_PiecePlaybackFailed" xml:space="preserve"><value>⚠️ Impossible de lire une partie. Cliquez à nouveau sur ▶.</value></data>
   <data name="Media_PlaybackBlocked" xml:space="preserve"><value>La lecture a été mise en pause, car la lecture sans clic n’est pas autorisée. Cliquez sur ▶ pour reprendre.</value></data>
   <data name="Media_PreparingPiece" xml:space="preserve"><value>⏳ Préparation de la partie suivante…</value></data>
+  <data name="OfflineVoice_Accent_Flemish" xml:space="preserve"><value>flamand</value></data>
+  <data name="OfflineVoice_SharedModel" xml:space="preserve"><value>Fait partie du même paquet que {voices} – le téléchargement et la suppression s’appliquent aux deux.</value></data>
+  <data name="OfflineVoice_RemoveShared" xml:space="preserve"><value>{voices} fait partie du même paquet et sera également supprimé.</value></data>
+  <data name="OfflineVoice_PodcastSecond" xml:space="preserve"><value>Deuxième voix pour le podcast</value></data>
+  <data name="Speech_OfflineVoiceLabel" xml:space="preserve"><value>{voice} ({gender})</value></data>
+  <data name="Speech_OfflineVoiceLabelAccent" xml:space="preserve"><value>{voice} ({gender}, {accent})</value></data>
+  <data name="Speech_OfflineSecondVoiceHint" xml:space="preserve"><value>Il existe une deuxième voix hors connexion pour le podcast : {voice} ({gender}, env. {size} Mo). Une fois téléchargée, l’animatrice et l’expert parlent avec des voix différentes.</value></data>
+  <data name="Speech_OfflineSecondVoiceButton" xml:space="preserve"><value>Télécharger la deuxième voix</value></data>
+  <data name="Speech_OfflineOneVoice" xml:space="preserve"><value>Il n’existe qu’une seule voix hors connexion pour cette langue – l’animatrice et l’expert parlent tous deux avec elle.</value></data>
 </root>
