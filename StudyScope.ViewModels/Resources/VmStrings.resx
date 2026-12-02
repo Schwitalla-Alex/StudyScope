@@ -519,4 +519,7 @@
   <data name="Speech_OfflineSecondVoiceHint" xml:space="preserve"><value>Für den Podcast gibt es eine zweite Offline-Stimme: {voice} ({gender}, ca. {size} MB). Ist sie geladen, sprechen Moderatorin und Experte mit verschiedenen Stimmen.</value><comment>{gender} = „weiblich“/„männlich“; {size} = Zahl in MB</comment></data>
   <data name="Speech_OfflineSecondVoiceButton" xml:space="preserve"><value>Zweite Stimme laden</value></data>
   <data name="Speech_OfflineOneVoice" xml:space="preserve"><value>Für diese Sprache gibt es nur eine Offline-Stimme – Moderatorin und Experte sprechen beide mit ihr.</value></data>
+  <data name="Chat_AnswerSaved" xml:space="preserve"><value>Als Dokument übernommen: {name}. Haken Sie es in der Dokumentliste an, um es zu nutzen.</value><comment>{name} = Dateiname</comment></data>
+  <data name="Chat_AnswerAlreadySaved" xml:space="preserve"><value>Diese Antwort ist schon als Dokument „{name}“ übernommen.</value><comment>{name} = Dateiname</comment></data>
+  <data name="Chat_AnswerSaveFailed" xml:space="preserve"><value>Die Antwort konnte nicht gespeichert werden: {error}</value><comment>{error} = technische Meldung</comment></data>
 </root>

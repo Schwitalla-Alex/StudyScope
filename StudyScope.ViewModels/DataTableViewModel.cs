@@ -649,7 +649,7 @@ public class DataTableViewModel : INotifyPropertyChanged
         var chunks = new List<SourceChunk>();
         foreach (var doc in documents)
         {
-            foreach (var text in await _documentService.ExtractChunksAsync(doc.FilePath))
+            foreach (var text in await _documentService.ExtractChunksAsync(doc))
                 chunks.Add(new SourceChunk(doc.FileName, text));
         }
         return chunks;

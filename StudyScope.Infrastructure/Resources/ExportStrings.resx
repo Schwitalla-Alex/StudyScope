@@ -131,4 +131,12 @@
   <data name="Player_NoAudio" xml:space="preserve"><value>Ohne Ton</value><comment>Tooltip des Symbols 🔇</comment></data>
   <data name="Player_FullScreen" xml:space="preserve"><value>Vollbild</value></data>
   <data name="Player_FullScreenTitle" xml:space="preserve"><value>Vollbild (F, Esc beendet)</value><comment>Tooltip</comment></data>
+  <data name="ChatAnswer_Header" xml:space="preserve"><value>KI-generierte Antwort aus dem StudyScope-Chat – keine Originalunterlage</value></data>
+  <data name="ChatAnswer_Question" xml:space="preserve"><value>Frage: {question}</value><comment>Kopfzeile der Datei; {question} = Frage des Benutzers</comment></data>
+  <data name="ChatAnswer_Created" xml:space="preserve"><value>Erstellt am: {date}</value><comment>{date} = Datum und Uhrzeit</comment></data>
+  <data name="ChatAnswer_Model" xml:space="preserve"><value>KI-Modell: {model}</value><comment>{model} = Name des KI-Modells</comment></data>
+  <data name="ChatAnswer_Basis" xml:space="preserve"><value>Grundlage: Auszüge aus {files}</value><comment>{files} = Aufzählung der Dateinamen</comment></data>
+  <data name="ChatAnswer_WithWeb" xml:space="preserve"><value>Mit Websuche: Die Antwort enthält auch Angaben aus dem Internet.</value></data>
+  <data name="ChatAnswer_Sources" xml:space="preserve"><value>Quellen:</value></data>
+  <data name="ChatAnswer_FallbackName" xml:space="preserve"><value>KI-Antwort</value><comment>Teil des Dateinamens, wenn die Frage leer ist</comment></data>
 </root>

@@ -762,4 +762,17 @@
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, pipeline RAG</value></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ lit à voix haute avec la voix hors connexion : générée partie par partie sur cet ordinateur, sans fichier audio. Le fichier audio n’est nécessaire que pour l’exportation et les rapports.</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Le script a été modifié après la génération du fichier audio. ▶ lit la nouvelle version avec la voix hors connexion ; pour l’exportation et les rapports, générez à nouveau le fichier audio.</value></data>
+  <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 Enregistrer comme document</value></data>
+  <data name="Chat_SaveAsDocumentTitle" xml:space="preserve"><value>Enregistre cette réponse comme fichier texte dans ce profil. Elle apparaît dans la liste des documents avec 💬 et n’est prise en compte qu’une fois cochée.</value></data>
+  <data name="Chat_SavedAsDocument" xml:space="preserve"><value>✓ Enregistrée comme document</value></data>
+  <data name="Chat_SavedAsDocumentTitle" xml:space="preserve"><value>Dans la liste des documents sous « {name} »</value></data>
+  <data name="AnswerDoc_Title" xml:space="preserve"><value>Enregistrer la réponse comme document</value></data>
+  <data name="AnswerDoc_Text" xml:space="preserve"><value>La réponse est enregistrée comme fichier texte dans ce profil – avec la mention qu’elle a été rédigée par l’IA, ainsi que la question, la date, le modèle et les sources. Elle apparaît dans la liste des documents avec 💬 et n’est pas cochée au départ.</value></data>
+  <data name="AnswerDoc_NameLabel" xml:space="preserve"><value>Nom du fichier :</value></data>
+  <data name="AnswerDoc_Hint" xml:space="preserve"><value>Cochez le document pour que le chat et les autres zones l’utilisent comme vos supports. « Tout » ignore les réponses de l’IA.</value></data>
+  <data name="AnswerDoc_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="AnswerDoc_RemoveTitle" xml:space="preserve"><value>Retirer la réponse de l’IA ?</value></data>
+  <data name="AnswerDoc_RemoveText" xml:space="preserve"><value>&lt;b&gt;{name}&lt;/b&gt; sera retiré de la liste des documents.</value></data>
+  <data name="AnswerDoc_RemoveDeleteFile" xml:space="preserve"><value>Supprimer aussi le fichier enregistré</value></data>
+  <data name="Sidebar_ChatAnswerTitle" xml:space="preserve"><value>Réponse de l’IA issue du chat – pas un support original</value></data>
 </root>

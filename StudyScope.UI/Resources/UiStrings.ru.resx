@@ -762,4 +762,17 @@
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, конвейер RAG</value></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ читает офлайн-голосом: озвучивание создается фрагмент за фрагментом на этом компьютере, без аудиофайла. Аудиофайл нужен только для экспорта и отчета.</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Сценарий изменен после создания аудиофайла. ▶ читает новую версию офлайн-голосом; для экспорта и отчета создайте аудиофайл заново.</value></data>
+  <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 Сохранить как документ</value></data>
+  <data name="Chat_SaveAsDocumentTitle" xml:space="preserve"><value>Сохраняет этот ответ как текстовый файл в этом профиле. Он появится в списке документов с 💬 и будет учитываться, только когда вы его отметите.</value></data>
+  <data name="Chat_SavedAsDocument" xml:space="preserve"><value>✓ Сохранено как документ</value></data>
+  <data name="Chat_SavedAsDocumentTitle" xml:space="preserve"><value>В списке документов как «{name}»</value></data>
+  <data name="AnswerDoc_Title" xml:space="preserve"><value>Сохранить ответ как документ</value></data>
+  <data name="AnswerDoc_Text" xml:space="preserve"><value>Ответ сохраняется как текстовый файл в этом профиле — с пометкой, что его написал ИИ, а также с вопросом, датой, моделью и источниками. Он появится в списке документов с 💬 и сначала не будет отмечен.</value></data>
+  <data name="AnswerDoc_NameLabel" xml:space="preserve"><value>Имя файла:</value></data>
+  <data name="AnswerDoc_Hint" xml:space="preserve"><value>Отметьте документ, чтобы чат и другие разделы учитывали его как ваши материалы. «Выбрать все» пропускает ответы ИИ.</value></data>
+  <data name="AnswerDoc_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="AnswerDoc_RemoveTitle" xml:space="preserve"><value>Удалить ответ ИИ?</value></data>
+  <data name="AnswerDoc_RemoveText" xml:space="preserve"><value>&lt;b&gt;{name}&lt;/b&gt; будет удален из списка документов.</value></data>
+  <data name="AnswerDoc_RemoveDeleteFile" xml:space="preserve"><value>Также удалить сохраненный файл</value></data>
+  <data name="Sidebar_ChatAnswerTitle" xml:space="preserve"><value>Ответ ИИ из чата — не исходный материал</value></data>
 </root>

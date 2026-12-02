@@ -476,7 +476,7 @@ public class ReportViewModel : INotifyPropertyChanged
         {
             var chunks = new List<string>();
             foreach (var doc in selectedDocs)
-                chunks.AddRange(await _documentService.ExtractChunksAsync(doc.FilePath));
+                chunks.AddRange(await _documentService.ExtractChunksAsync(doc));
 
             var outputLanguage = await OutputLanguageSettingAsync(_profileName);
             var template = Template;

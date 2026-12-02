@@ -1,0 +1,52 @@
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
+@* Entfernen einer übernommenen Chat-Antwort (💬) aus der Liste: Rückfrage, ob auch die Datei gelöscht wird (Standard ja).
+   Unterlagen des Benutzers werden ohne Rückfrage nur aus der Liste entfernt, ihre Dateien nie gelöscht. *@
+<div class="ss-dialog-overlay" data-ss-dialog @onclick="CancelAsync">
+    <div class="ss-dialog" style="width: 400px;" role="dialog" aria-modal="true" aria-labelledby="ss-removeanswer-title"
+         @onclick:stopPropagation="true">
+        <h4 id="ss-removeanswer-title" style="margin: 0 0 10px 0; font-size: 14px; color: var(--ss-text);">@UiStrings.AnswerDoc_RemoveTitle</h4>
+        <p style="font-size: 12px; color: var(--ss-text-2); margin: 0 0 12px 0; line-height: 1.5; overflow-wrap: anywhere;">
+            @LocHtml.Format(UiStrings.AnswerDoc_RemoveText, ("name", FileName))
+        </p>
+        <label style="display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: var(--ss-text-2); margin-bottom: 14px; cursor: pointer;">
+            <input id="ss-removeanswer-delete" type="checkbox" @bind="deleteFile" />
+            <span>@UiStrings.AnswerDoc_RemoveDeleteFile</span>
+        </label>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+            <button type="button" data-ss-dialog-close style="padding: 5px 12px; background: var(--ss-secondary); color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer; font-size: 12px;"
+                    @onclick="CancelAsync">
+                @UiStrings.Common_Cancel
+            </button>
+            <button id="ss-removeanswer-confirm" type="button"
+                    style="padding: 5px 14px; background: var(--ss-danger); color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;"
+                    @onclick="ConfirmAsync">
+                @UiStrings.Sidebar_Remove
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string FileName { get; set; } = string.Empty;
+
+    /// <summary>Entfernen bestätigt; true = Datei mitlöschen.</summary>
+    [Parameter] public EventCallback<bool> OnConfirm { get; set; }
+
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private bool deleteFile = true;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try { await JS.InvokeVoidAsync("studyScopeLayout.focusElementLater", "ss-removeanswer-confirm"); }
+        catch (JSException) { }
+    }
+
+    private Task ConfirmAsync() => OnConfirm.InvokeAsync(deleteFile);
+
+    private Task CancelAsync() => OnCancel.InvokeAsync();
+}

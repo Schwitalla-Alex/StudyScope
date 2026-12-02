@@ -1,6 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using StudyScope.Core.Common;
 using StudyScope.Core.Interfaces;
 using StudyScope.Core.Models;
 
@@ -324,7 +325,7 @@ public class FlashcardViewModel : INotifyPropertyChanged
             var allChunks = new List<string>();
             foreach (var doc in selectedDocs)
             {
-                var chunks = await _pdfService.ExtractChunksAsync(doc.FilePath);
+                var chunks = await _pdfService.ExtractChunksAsync(doc);
                 allChunks.AddRange(chunks);
             }
 

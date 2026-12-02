@@ -66,5 +66,19 @@ namespace StudyScope.Core.Models
 
         /// <summary>Knopf am Systemhinweis (z. B. Einstellungen der Websuche öffnen); sonst <see cref="ChatMessageAction.None"/>.</summary>
         public ChatMessageAction Action { get; set; } = ChatMessageAction.None;
+
+        // Nur bei Antworten (für „📄 Als Dokument übernehmen“, nur im Speicher):
+
+        /// <summary>Frage, auf die diese Antwort antwortet (so wie eingegeben).</summary>
+        public string? Question { get; set; }
+
+        /// <summary>Anzeigename des KI-Modells zum Zeitpunkt der Antwort.</summary>
+        public string? ModelName { get; set; }
+
+        /// <summary>Ergebnissprache der Antwort (Kulturname, z. B. „de“, „en“); null = unbekannt.</summary>
+        public string? Language { get; set; }
+
+        /// <summary>Unterlagen, aus denen die Auszüge für diese Antwort stammen (Dateinamen, ohne Wiederholung).</summary>
+        public IReadOnlyList<string> UsedDocuments { get; set; } = Array.Empty<string>();
     }
 }

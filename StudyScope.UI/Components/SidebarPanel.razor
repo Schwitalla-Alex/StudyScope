@@ -139,13 +139,21 @@
                     <span class="@(doc.IsMissing ? "strikethrough" : "")"
                           style="flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 6px;"
                           @ondblclick="() => HandleDocumentDoubleClick(doc)">
-                        <span>@(doc.IsMissing ? "⚠️" : GetFileIcon(doc.FilePath))</span>
+                        @if (doc.IsChatAnswer && !doc.IsMissing)
+                        {
+                            @* Übernommene KI-Antwort: eigenes Symbol, damit sie nicht für eine Unterlage gehalten wird *@
+                            <span title="@UiStrings.Sidebar_ChatAnswerTitle" aria-label="@UiStrings.Sidebar_ChatAnswerTitle">💬</span>
+                        }
+                        else
+                        {
+                            <span>@(doc.IsMissing ? "⚠️" : GetFileIcon(doc.FilePath))</span>
+                        }
                         <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="@doc.FileName">@doc.FileName</span>
                     </span>
 
                     <button type="button"
                             style="background: none; border: none; cursor: pointer; color: var(--ss-danger-fg); font-size: 13px; padding: 0 4px;"
-                            @onclick="() => DocVm.RemoveDocumentAsync(doc)"
+                            @onclick="() => RemoveAsync(doc)"
                             title="@UiStrings.Sidebar_Remove">
                         ✕
                     </button>
@@ -167,6 +175,11 @@
 {
     <WebSearchNoticeDialog ProviderName="@DocVm.WebSearchProviderName" ProfileName="@DocVm.CurrentProfileDisplayName"
                            IsLocalAi="DocVm.IsLocalChatAi" OnAccept="AcceptWebSearchNoticeAsync" OnCancel="CancelWebSearchNotice" />
+}
+
+@if (removingAnswer != null)
+{
+    <RemoveAnswerDocumentDialog FileName="@removingAnswer.FileName" OnConfirm="ConfirmRemoveAnswerAsync" OnCancel="() => removingAnswer = null" />
 }
 
 <!-- Modal-Dialog: Neues Profil anlegen -->
@@ -216,6 +229,25 @@
     [Parameter] public EventCallback OnOpenWebSearchSettings { get; set; }
 
     private bool showWebSearchNotice;
+
+    // Übernommene Chat-Antwort: vor dem Entfernen fragen, ob auch die Datei gelöscht wird
+    private DocumentItem? removingAnswer;
+
+    private async Task RemoveAsync(DocumentItem doc)
+    {
+        if (DocVm.OffersFileDeletion(doc))
+            removingAnswer = doc;
+        else
+            await DocVm.RemoveDocumentAsync(doc);
+    }
+
+    private async Task ConfirmRemoveAnswerAsync(bool deleteFile)
+    {
+        var doc = removingAnswer;
+        removingAnswer = null;
+        if (doc != null)
+            await DocVm.RemoveDocumentAsync(doc, deleteFile);
+    }
     private bool webSearchNotConfigured;
 
     // Der Browser schaltet das Häkchen nicht selbst um (preventDefault): Es zeigt immer den gespeicherten Zustand –

@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using StudyScope.Core.Common;
 using StudyScope.Core.Interfaces;
 using StudyScope.Core.Models;
 using StudyScope.ViewModels.Mindmap;
@@ -309,7 +310,7 @@ public class QuizViewModel : INotifyPropertyChanged
         }
 
         var docs = documents.Where(d => _formDocumentPaths.Contains(d.FilePath))
-            .Select(d => new QuizDocumentRef { FileName = d.FileName, FilePath = d.FilePath })
+            .Select(QuizDocumentRef.From)
             .ToList();
 
         // Beim Bearbeiten: Dokumente, die nicht mehr in der Liste stehen, aber gewählt bleiben, behalten
@@ -398,7 +399,7 @@ public class QuizViewModel : INotifyPropertyChanged
 
         try
         {
-            var chunks = await LoadChunksAsync(selectedDocs.Select(d => new QuizDocumentRef { FileName = d.FileName, FilePath = d.FilePath }));
+            var chunks = await LoadChunksAsync(selectedDocs.Select(QuizDocumentRef.From));
             var result = await _quizService.SuggestTopicsAsync(chunks, await OutputLanguageSettingAsync(_profileName), token);
             if (token.IsCancellationRequested)
             {
@@ -413,7 +414,7 @@ public class QuizViewModel : INotifyPropertyChanged
                 return;
             }
 
-            _suggestionDocuments = selectedDocs.Select(d => new QuizDocumentRef { FileName = d.FileName, FilePath = d.FilePath }).ToList();
+            _suggestionDocuments = selectedDocs.Select(QuizDocumentRef.From).ToList();
             var known = Topics.Select(t => t.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
             Suggestions = result.Topics
                 .Where(t => !known.Contains(t.Name))
@@ -462,7 +463,7 @@ public class QuizViewModel : INotifyPropertyChanged
                 Name = item.Suggestion.Name,
                 Description = item.Suggestion.Description,
                 Origin = QuizTopicOrigin.Ai,
-                Documents = _suggestionDocuments.Select(d => new QuizDocumentRef { FileName = d.FileName, FilePath = d.FilePath }).ToList()
+                Documents = _suggestionDocuments.Select(d => new QuizDocumentRef { FileName = d.FileName, FilePath = d.FilePath, Origin = d.Origin }).ToList()
             };
             Library.Topics.Add(topic);
             _selectedTopicIds.Add(topic.Id);
@@ -613,7 +614,7 @@ public class QuizViewModel : INotifyPropertyChanged
                 continue;
             }
 
-            chunks.AddRange(await _documentService.ExtractChunksAsync(doc.FilePath));
+            chunks.AddRange(await _documentService.ExtractChunksAsync(doc.FilePath, doc.Origin));
         }
         return chunks;
     }

@@ -762,4 +762,17 @@
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, potok RAG</value></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ czyta głosem offline: generowany fragment po fragmencie na tym komputerze, bez pliku audio. Plik audio jest potrzebny tylko do eksportu i raportów.</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Scenariusz zmieniono po wygenerowaniu pliku audio. ▶ czyta nową wersję głosem offline; do eksportu i raportów wygeneruj plik audio ponownie.</value></data>
+  <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 Zapisz jako dokument</value></data>
+  <data name="Chat_SaveAsDocumentTitle" xml:space="preserve"><value>Zapisuje tę odpowiedź jako plik tekstowy w tym profilu. Pojawi się na liście dokumentów z 💬 i będzie uwzględniana dopiero po zaznaczeniu.</value></data>
+  <data name="Chat_SavedAsDocument" xml:space="preserve"><value>✓ Zapisano jako dokument</value></data>
+  <data name="Chat_SavedAsDocumentTitle" xml:space="preserve"><value>Na liście dokumentów jako „{name}”</value></data>
+  <data name="AnswerDoc_Title" xml:space="preserve"><value>Zapisz odpowiedź jako dokument</value></data>
+  <data name="AnswerDoc_Text" xml:space="preserve"><value>Odpowiedź zostanie zapisana jako plik tekstowy w tym profilu – z adnotacją, że pochodzi od AI, a także z pytaniem, datą, modelem i źródłami. Pojawi się na liście dokumentów z 💬 i początkowo nie będzie zaznaczona.</value></data>
+  <data name="AnswerDoc_NameLabel" xml:space="preserve"><value>Nazwa pliku:</value></data>
+  <data name="AnswerDoc_Hint" xml:space="preserve"><value>Zaznacz dokument, aby czat i inne obszary traktowały go jak twoje materiały. „Wszystkie” pomija odpowiedzi AI.</value></data>
+  <data name="AnswerDoc_Save" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="AnswerDoc_RemoveTitle" xml:space="preserve"><value>Usunąć odpowiedź AI?</value></data>
+  <data name="AnswerDoc_RemoveText" xml:space="preserve"><value>Plik &lt;b&gt;{name}&lt;/b&gt; zostanie usunięty z listy dokumentów.</value></data>
+  <data name="AnswerDoc_RemoveDeleteFile" xml:space="preserve"><value>Usuń także zapisany plik</value></data>
+  <data name="Sidebar_ChatAnswerTitle" xml:space="preserve"><value>Odpowiedź AI z czatu – nie jest to oryginalny materiał</value></data>
 </root>

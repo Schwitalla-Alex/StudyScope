@@ -372,7 +372,7 @@ public class ChatViewModel : INotifyPropertyChanged
                 // Prüfen, ob vor/während des Dokument-Einlesens abgebrochen wurde
                 token.ThrowIfCancellationRequested();
 
-                var docChunks = await _pdfService.ExtractChunksAsync(doc.FilePath);
+                var docChunks = await _pdfService.ExtractChunksAsync(doc);
                 if (docChunks != null)
                 {
                     contextChunks.AddRange(docChunks.Select(text => new SourceChunk(doc.FileName, text)));
@@ -441,17 +441,23 @@ public class ChatViewModel : INotifyPropertyChanged
             // Der Dienst meldet einen Abbruch teils als Text statt als Ausnahme – wie einen Abbruch behandeln
             _cancellationTokenSource.Token.ThrowIfCancellationRequested();
 
-            if (string.IsNullOrWhiteSpace(response))
+            var hasAnswer = !string.IsNullOrWhiteSpace(response);
+            if (!hasAnswer)
             {
                 response = VmStrings.Chat_NoResponse;
             }
 
-            // 4. KI-Antwort genau einmal anfügen (mit Quellen, wenn im Internet gesucht wurde)
+            // 4. KI-Antwort genau einmal anfügen (mit Quellen, wenn im Internet gesucht wurde). Frage, Modell, Sprache
+            // und genutzte Unterlagen nur für „📄 Als Dokument übernehmen“ (ohne echte Antwort nicht übernehmbar)
             AddMessage(requestProfile, new ChatMessage
             {
                 Role = MessageRole.Assistant,
                 Content = response,
-                Sources = sources
+                Sources = sources,
+                Question = hasAnswer ? promptText : null,
+                ModelName = _documentListViewModel?.CurrentAiModelDisplayName,
+                Language = language.Name,
+                UsedDocuments = relevant.Select(c => c.SourceDocument).Distinct(StringComparer.OrdinalIgnoreCase).ToList()
             });
         }
         catch (OperationCanceledException)
@@ -506,6 +512,56 @@ public class ChatViewModel : INotifyPropertyChanged
             result.Add(WebContextPrompt.DocumentChunk(label, chunk.SourceDocument, chunk.Text));
         }
         return result;
+    }
+
+    /// <summary>Ablage für „📄 Als Dokument übernehmen“ (über das <see cref="DocumentListViewModel"/>; fehlt in Tests).</summary>
+    private IChatAnswerDocumentService? AnswerDocuments => _documentListViewModel?.AnswerDocuments;
+
+    /// <summary>Die Antwort lässt sich als Dokument übernehmen (echte KI-Antwort mit bekannter Frage).</summary>
+    public bool CanSaveAsDocument(ChatMessage message) =>
+        AnswerDocuments != null && message.Role == MessageRole.Assistant && message.Question != null
+        && !string.IsNullOrWhiteSpace(message.Content);
+
+    /// <summary>Dokument, als das diese Antwort schon übernommen wurde (gleicher Text, Datei vorhanden); sonst null.</summary>
+    public DocumentItem? SavedDocumentFor(ChatMessage message) =>
+        CanSaveAsDocument(message) ? _documentListViewModel!.FindChatAnswerDocument(ChatAnswerContent.HashOf(message.Content)) : null;
+
+    /// <summary>Namensvorschlag „JJJJ-MM-TT &lt;Frage gekürzt&gt;.txt“ für den Dialog vor dem Speichern.</summary>
+    public string SuggestDocumentName(ChatMessage message) =>
+        AnswerDocuments?.SuggestFileName(message.Question, message.Timestamp.ToLocalTime()) ?? string.Empty;
+
+    /// <summary>
+    /// Speichert die Antwort als Textdatei im Profil (Kopfvermerk „KI-generiert“ in der Sprache der Antwort, Antwort,
+    /// Quellen) und nimmt sie **nicht angehakt** in die Dokumentliste auf. Schon übernommen → nichts Neues, Hinweis.
+    /// </summary>
+    public async Task<DocumentItem?> SaveAnswerAsDocumentAsync(ChatMessage message, string? fileName)
+    {
+        if (!CanSaveAsDocument(message))
+            return null;
+
+        var hash = ChatAnswerContent.HashOf(message.Content);
+        if (_documentListViewModel!.FindChatAnswerDocument(hash) is { } existing)
+        {
+            ExportStatusMessage = Loc.Format(VmStrings.Chat_AnswerAlreadySaved, ("name", existing.FileName));
+            return existing;
+        }
+
+        try
+        {
+            var content = new ChatAnswerContent(message.Question!, message.Content, message.Timestamp.ToLocalTime(), message.ModelName,
+                message.UsedDocuments, message.Sources);
+            var path = await AnswerDocuments!.SaveAsync(_documentListViewModel.CurrentProfile, fileName ?? string.Empty, content,
+                ExportCulture.For(message.Language));
+            var document = await _documentListViewModel.AddChatAnswerDocumentAsync(path, hash);
+            ExportStatusMessage = Loc.Format(VmStrings.Chat_AnswerSaved, ("name", Path.GetFileName(path)));
+            OnPropertyChanged(nameof(Messages));
+            return document;
+        }
+        catch (Exception ex)
+        {
+            ExportStatusMessage = Loc.Format(VmStrings.Chat_AnswerSaveFailed, ("error", ex.Message));
+            return null;
+        }
     }
 
     public async Task<bool> ExportConversationToFileAsync()

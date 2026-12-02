@@ -762,4 +762,17 @@
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, RAG-pipeline</value></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ læser op med offlinestemmen: oprettes del for del på denne computer, uden lydfil. Lydfilen skal du kun bruge til eksport og rapporter.</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Manuskriptet er ændret, efter lydfilen blev oprettet. ▶ læser den nye version op med offlinestemmen; opret lydfilen igen til eksport og rapporter.</value></data>
+  <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 Gem som dokument</value></data>
+  <data name="Chat_SaveAsDocumentTitle" xml:space="preserve"><value>Gemmer dette svar som en tekstfil i denne profil. Det vises i dokumentlisten med 💬 og tæller først med, når du sætter flueben ved det.</value></data>
+  <data name="Chat_SavedAsDocument" xml:space="preserve"><value>✓ Gemt som dokument</value></data>
+  <data name="Chat_SavedAsDocumentTitle" xml:space="preserve"><value>I dokumentlisten som »{name}«</value></data>
+  <data name="AnswerDoc_Title" xml:space="preserve"><value>Gem svar som dokument</value></data>
+  <data name="AnswerDoc_Text" xml:space="preserve"><value>Svaret gemmes som en tekstfil i denne profil – med en note om, at det stammer fra AI, samt spørgsmål, dato, model og kilder. Det vises i dokumentlisten med 💬 og har i første omgang ikke flueben.</value></data>
+  <data name="AnswerDoc_NameLabel" xml:space="preserve"><value>Filnavn:</value></data>
+  <data name="AnswerDoc_Hint" xml:space="preserve"><value>Sæt flueben ved dokumentet, så chatten og andre områder bruger det som dit eget materiale. »Alle« udelader AI-svar.</value></data>
+  <data name="AnswerDoc_Save" xml:space="preserve"><value>Gem</value></data>
+  <data name="AnswerDoc_RemoveTitle" xml:space="preserve"><value>Fjern AI-svar?</value></data>
+  <data name="AnswerDoc_RemoveText" xml:space="preserve"><value>&lt;b&gt;{name}&lt;/b&gt; fjernes fra dokumentlisten.</value></data>
+  <data name="AnswerDoc_RemoveDeleteFile" xml:space="preserve"><value>Slet også den gemte fil</value></data>
+  <data name="Sidebar_ChatAnswerTitle" xml:space="preserve"><value>AI-svar fra chatten – ikke originalt materiale</value></data>
 </root>

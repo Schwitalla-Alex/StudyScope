@@ -762,4 +762,17 @@
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET、Blazor、RAGパイプライン</value></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ ではオフライン音声で読み上げます。このコンピューター上で部分ごとに生成するため、オーディオ ファイルは不要です。オーディオ ファイルが必要なのは、エクスポートとレポートの場合だけです。</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ オーディオ ファイルの生成後に台本が変更されました。▶ では新しい内容をオフライン音声で読み上げます。エクスポートとレポートには、オーディオ ファイルを再生成してください。</value></data>
+  <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 ドキュメントとして保存</value></data>
+  <data name="Chat_SaveAsDocumentTitle" xml:space="preserve"><value>この回答をテキスト ファイルとしてこのプロファイルに保存します。ドキュメント一覧に💬付きで表示され、チェックを入れたときだけ使用されます。</value></data>
+  <data name="Chat_SavedAsDocument" xml:space="preserve"><value>✓ ドキュメントとして保存済み</value></data>
+  <data name="Chat_SavedAsDocumentTitle" xml:space="preserve"><value>ドキュメント一覧に「{name}」として表示</value></data>
+  <data name="AnswerDoc_Title" xml:space="preserve"><value>回答をドキュメントとして保存</value></data>
+  <data name="AnswerDoc_Text" xml:space="preserve"><value>回答はテキスト ファイルとしてこのプロファイルに保存されます。AIが作成したことを示す注記と、質問、日付、モデル、出典も記録されます。ドキュメント一覧に💬付きで表示され、最初はチェックが入っていません。</value></data>
+  <data name="AnswerDoc_NameLabel" xml:space="preserve"><value>ファイル名:</value></data>
+  <data name="AnswerDoc_Hint" xml:space="preserve"><value>ドキュメントにチェックを入れると、チャットなどの機能で自分の資料と同じように使用されます。[すべて選択] ではAIの回答は対象外です。</value></data>
+  <data name="AnswerDoc_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="AnswerDoc_RemoveTitle" xml:space="preserve"><value>AIの回答を削除しますか?</value></data>
+  <data name="AnswerDoc_RemoveText" xml:space="preserve"><value>&lt;b&gt;{name}&lt;/b&gt;をドキュメント一覧から削除します。</value></data>
+  <data name="AnswerDoc_RemoveDeleteFile" xml:space="preserve"><value>保存したファイルも削除する</value></data>
+  <data name="Sidebar_ChatAnswerTitle" xml:space="preserve"><value>チャットからのAIの回答 – 元の資料ではありません</value></data>
 </root>

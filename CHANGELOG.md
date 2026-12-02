@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Chat-Antwort als Dokument übernehmen:** Unter jeder KI-Antwort im Chat speichert „📄 Als Dokument übernehmen“ die Antwort als Textdatei im Profil – mit dem Vermerk „KI-generiert – keine Originalunterlage“, Frage, Datum, Modell und Quellen (Web-Quellen nur mit Titel und Adresse). Den Dateinamen schlägt StudyScope aus Datum und Frage vor. Das Dokument erscheint in der Dokumentliste mit 💬 und ist zunächst nicht angehakt; „Alle an“ lässt KI-Antworten aus. Angehakt nutzen Chat und alle anderen Bereiche es wie eine Unterlage, die KI erfährt dabei, dass es sich um eine frühere KI-Antwort handelt. Eine schon übernommene Antwort wird erkannt. Beim Entfernen fragt StudyScope, ob die gespeicherte Datei mitgelöscht wird; beim Löschen des Profils werden die Dateien mitgelöscht. Texte in allen 25 Sprachen.
+
 ## [1.14.0] – 2026-12-02
 
 Der Spendendialog bietet jetzt mehrere Spendenwege zur Auswahl – PayPal (auch mit Karte) und Überweisung.

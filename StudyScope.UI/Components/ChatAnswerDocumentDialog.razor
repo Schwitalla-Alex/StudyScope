@@ -1,0 +1,65 @@
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
+@* „📄 Als Dokument übernehmen“: Name der Datei vor dem Speichern (vorbelegt mit Datum + gekürzter Frage). Speichern
+   und Aufnahme in die Liste macht ChatViewModel.SaveAnswerAsDocumentAsync. *@
+<div class="ss-dialog-overlay" data-ss-dialog @onclick="CancelAsync">
+    <div class="ss-dialog" style="width: 440px;" role="dialog" aria-modal="true" aria-labelledby="ss-answerdoc-title"
+         @onclick:stopPropagation="true" @onkeydown="KeyAsync">
+        <h4 id="ss-answerdoc-title" style="margin: 0 0 10px 0; font-size: 14px; color: var(--ss-text);">@UiStrings.AnswerDoc_Title</h4>
+        <p style="font-size: 12px; color: var(--ss-text-2); margin: 0 0 10px 0; line-height: 1.5;">@UiStrings.AnswerDoc_Text</p>
+
+        <label for="ss-answerdoc-name" style="display: block; font-size: 12px; font-weight: bold; color: var(--ss-text-2); margin-bottom: 4px;">@UiStrings.AnswerDoc_NameLabel</label>
+        <input id="ss-answerdoc-name" type="text" spellcheck="false" dir="auto"
+               style="width: 100%; padding: 7px 10px; border: 1px solid var(--ss-border); border-radius: 4px; font-size: 13px; box-sizing: border-box; margin-bottom: 8px;"
+               @bind="name" @bind:event="oninput" />
+        <p style="font-size: 11.5px; color: var(--ss-text-muted); margin: 0 0 14px 0; line-height: 1.4;">@UiStrings.AnswerDoc_Hint</p>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+            <button type="button" data-ss-dialog-close style="padding: 5px 12px; background: var(--ss-secondary); color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer; font-size: 12px;"
+                    @onclick="CancelAsync">
+                @UiStrings.Common_Cancel
+            </button>
+            <button type="button" disabled="@string.IsNullOrWhiteSpace(name)"
+                    style="padding: 5px 14px; background: var(--ss-success); color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: bold;"
+                    @onclick="ConfirmAsync">
+                @UiStrings.AnswerDoc_Save
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>Vorgeschlagener Dateiname.</summary>
+    [Parameter] public string InitialName { get; set; } = string.Empty;
+
+    /// <summary>Übernehmen mit dem (ggf. geänderten) Namen.</summary>
+    [Parameter] public EventCallback<string> OnSave { get; set; }
+
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private string name = string.Empty;
+
+    protected override void OnInitialized() => name = InitialName;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try { await JS.InvokeVoidAsync("studyScopeLayout.focusElementLater", "ss-answerdoc-name"); }
+        catch (JSException) { }
+    }
+
+    private async Task KeyAsync(KeyboardEventArgs e)
+    {
+        // Esc schließt über studyscope-layout.js (data-ss-dialog), wie bei allen Dialogen
+        if (e.Key == "Enter") await ConfirmAsync();
+    }
+
+    private async Task ConfirmAsync()
+    {
+        if (string.IsNullOrWhiteSpace(name)) return;
+        await OnSave.InvokeAsync(name.Trim());
+    }
+
+    private Task CancelAsync() => OnCancel.InvokeAsync();
+}
