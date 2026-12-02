@@ -28,11 +28,21 @@ public sealed record PiperEngineInfo(string Version, string Rid, PiperFile Archi
 /// <param name="NoiseW">Empfohlene Einstellung aus der Stimmkonfiguration (<c>inference.noise_w</c>).</param>
 /// <param name="SpeakerId">Sprecher in einem Modell mit mehreren Sprechern (<c>speaker_id_map</c>), sonst null.</param>
 /// <param name="Notes">Zusätze zur Herkunft (Basismodell, Sprecher, Training), in dieser Reihenfolge nach <paramref name="Attribution"/>.</param>
+/// <param name="ModelKey">Modell (Ordner und Dateinamen), wenn sich mehrere Stimmen ein Modell mit mehreren Sprechern teilen
+/// (z. B. Tetiana und Mykyta in <c>uk_UA-ukrainian_tts-medium</c>); null = <paramref name="Key"/>.</param>
+/// <param name="LengthScale">Sprechtempo aus der Stimmkonfiguration (<c>inference.length_scale</c>, größer = langsamer);
+/// <c>piper_exe</c> nimmt ohne Angabe immer 1,0.</param>
+/// <param name="Gain">Fester Lautstärkefaktor (gemessen), damit zwei Stimmen im Podcast gleich laut klingen; 1 = unverändert.</param>
+/// <param name="Accent">Regionale Aussprache, die neben dem Namen angezeigt wird (<see cref="PiperCatalog.AccentFlemish"/>); null = keine.</param>
 public sealed record PiperVoiceInfo(string Key, string Language, string Name, PiperFile Model, PiperFile Config, PiperFile ModelCard,
     int SampleRate, string License, string Attribution, string SourceUrl, double NoiseScale, double NoiseW, int? SpeakerId = null,
-    IReadOnlyList<PiperVoiceNote>? Notes = null)
+    IReadOnlyList<PiperVoiceNote>? Notes = null, string? ModelKey = null, double LengthScale = 1.0, double Gain = 1.0,
+    string? Accent = null)
 {
     public IReadOnlyList<PiperVoiceNote> AllNotes => Notes ?? Array.Empty<PiperVoiceNote>();
+
+    /// <summary>Ordner des Modells (bei geteilten Modellen derselbe für alle Sprecher).</summary>
+    public string ModelFolder => ModelKey ?? Key;
 
     public long DownloadSize => Model.Size + Config.Size + ModelCard.Size;
     public IEnumerable<PiperFile> Files => new[] { Model, Config, ModelCard };
@@ -105,7 +115,7 @@ public static class PiperCatalog
     public const string LanguageFileName = "piper-voices.txt";
 
     /// <summary>Erlaubte Lizenzen (keine Einschränkung bzw. nur Namensnennung).</summary>
-    public static readonly IReadOnlyList<string> AllowedLicenses = new[] { "CC0", "Public Domain", "CC-BY-4.0", "MIT" };
+    public static readonly IReadOnlyList<string> AllowedLicenses = new[] { "CC0", "Public Domain", "CC-BY-3.0", "CC-BY-4.0", "MIT" };
 
     public static IReadOnlyList<PiperEngineInfo> Engines { get; } = new[]
     {
@@ -128,6 +138,9 @@ public static class PiperCatalog
     public static readonly PiperBaseModel Rdh = new("rdh", "CC0");
 
     public static IReadOnlyList<PiperBaseModel> BaseModels { get; } = new[] { HifiTts92, Rdh };
+
+    /// <summary>Kennung für flämische Aussprache (Niederländisch aus Belgien), siehe <see cref="PiperVoiceInfo.Accent"/>.</summary>
+    public const string AccentFlemish = "flemish";
 
     /// <summary>Basismodell zum Namen (null = unbekannt).</summary>
     public static PiperBaseModel? BaseModel(string? name) => BaseModels.FirstOrDefault(m => m.Name == name);
@@ -239,7 +252,86 @@ public static class PiperCatalog
             63221984, "51b34b7b88800a6c76ec6e7ea9a6f968b7c8a76803ca7cf4410b0fc801bc8a09",
             6064, "45a33261eefcb92547bda8a2dd3b3071dc3be1b55a9bdaed266a0dd2deb189bd",
             546, "68b981cddd95b10f36f71ae395d7c6210d844111073fee309381e1ed023ac1f7",
-            "CC-BY-4.0", "ClArTTS – Classical Arabic Text-to-Speech Corpus, CC BY 4.0, https://www.clartts.com/", notes: [PiperVoiceNote.Audiobook(), PiperVoiceNote.BaseModel(PiperCatalog.Rdh)])
+            "CC-BY-4.0", "ClArTTS – Classical Arabic Text-to-Speech Corpus, CC BY 4.0, https://www.clartts.com/", notes: [PiperVoiceNote.Audiobook(), PiperVoiceNote.BaseModel(PiperCatalog.Rdh)]),
+
+        // Punkt 13: zweite Stimme je Sprache für den Podcast (möglichst anderes Geschlecht). Stimmen eines Modells mit
+        // mehreren Sprechern teilen sich die Dateien (modelKey); gain gleicht die Lautheit an die Hauptstimme der Sprache an
+        // (RMS der Hauptstimme ÷ RMS dieser Stimme über denselben Podcast-Dialog, gemessen 02.12.2026; Hauptstimmen bleiben 1).
+        Voice("de_DE-kerstin-medium", "de", "Kerstin", "de/de_DE/kerstin/medium",
+            63221984, "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d",
+            6390, "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081",
+            388, "839e83403012b52b1507510f28da2e782654b25d618aa99cabae5ae1a5e1a3b3",
+            "CC-BY-4.0", "OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets", notes: [PiperVoiceNote.BaseModel(PiperCatalog.HifiTts92)],
+            gain: 1.08),
+        Voice("en_US-kristin-medium", "en", "Kristin", "en/en_US/kristin/medium",
+            63531379, "5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
+            4968, "5681426d4aead22195de70531eeeeddb46493cfaffc5764b2ea3db73428b651c",
+            479, "8c181b1d5f7d8152b914faab941fcbe6b8f0495e63e5189d6f27b8c68c8393fc",
+            "Public Domain", "LibriVox (public domain), https://librivox.org; Bryce Beattie, https://brycebeattie.com/files/tts/",
+            noiseScale: 0.667, noiseW: 0.8, notes: [PiperVoiceNote.Audiobook()], gain: 0.82),
+        Voice("fr_FR-mls_6856-medium", "fr", "MLS 6856", "fr/fr_FR/mls/medium",
+            76733750, "0ed223f78466917f2bae05ee90096ce69ab1fdeb251f55590d0e7422d234e162",
+            7036, "252b0b0a6e4cc4949e23eccb956f9c779986c32f934f2f7e2191e5fdc2edca61",
+            222, "443ca90f1ed8e57d9fb802da6dc19c302d5d9b51ddbfbf27a17f3fb5c37ad154",
+            "CC-BY-4.0", "Multilingual LibriSpeech (MLS), CC BY 4.0, http://openslr.org/94/",
+            noiseScale: 0.333, noiseW: 0.333, speakerId: 45, notes: [PiperVoiceNote.ModelSpeaker("6856", "fr_FR-mls")],
+            modelKey: "fr_FR-mls-medium", gain: 2.31),
+        Voice("es_ES-sharvard_f-medium", "es", "Sharvard F", "es/es_ES/sharvard/medium",
+            76753841, "234dc4cf0fdb53ccb76b9b2c4d7ef1330364762674c1b78c1b62d8608c528a54",
+            6160, "c3d92a576c2fb5ac5120c9feeb6dd09e6577a564e20c75b91981ee1ceb441a90",
+            882, "05d80690fb21967f301e69a86c61b3c2320002f941a0d7f9423c805ae653b59f",
+            "CC-BY-3.0", "Sharvard Corpus (University of Edinburgh), CC BY 3.0, https://datashare.ed.ac.uk/handle/10283/574",
+            speakerId: 1, notes: [PiperVoiceNote.ModelSpeaker("F", "es_ES-sharvard"), PiperVoiceNote.BaseModel(PiperCatalog.HifiTts92)],
+            modelKey: "es_ES-sharvard-medium", gain: 1.37),
+        Voice("nl_BE-nathalie-medium", "nl", "Nathalie", "nl/nl_BE/nathalie/medium",
+            63221984, "2f12aea027806c24a0e9fb00080d2ee4cb0954604cc74e2fcdfe40b5d1015a09",
+            6251, "eb3acc456a61317d72c34a5ca97a047e60a6e7b8b31a9b9cb9318d5217374034",
+            455, "f3a3d03509b055f587999b26a78813859c926a0a7da67dcc42bf02552ee7b9b4",
+            "CC-BY-4.0", "OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets", notes: [PiperVoiceNote.BaseModel(PiperCatalog.HifiTts92)],
+            gain: 2.57, accent: AccentFlemish),
+        Voice("pl_PL-darkman-medium", "pl", "Darkman", "pl/pl_PL/darkman/medium",
+            63221984, "cf757ee307e3a7c23d5d8f69934deab51683d01c1c6be376d3e13146020f1530",
+            6133, "1208a7d257daba8d0a421e9f55ec8210db009d785cd4f7e0b0c9936b3168f1a0",
+            419, "a2c89d3059a830d47fb0159973088c02ae3a4c7e56235a3abe63b9507340bdab",
+            "CC0", "OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets", notes: [PiperVoiceNote.BaseModel(PiperCatalog.Rdh)],
+            gain: 1.25),
+        Voice("sv_SE-alma-medium", "sv", "Alma", "sv/sv_SE/alma/medium",
+            63434611, "f75455eb6afeb1db9e2905d5bd7e4115afcd3710e0d399b6a40981766d32fedc",
+            6059, "6924380892f769afa92fc6b28ff91d558690d7fb4e3ef8cbf821cefadc8f38fe",
+            462, "3e4347b72a1d396ca0905470094331fee8dd3a9a641a834466cdbf7812df9396",
+            "CC-BY-4.0", "NST Swedish (Språkbanken, Nasjonalbiblioteket), https://huggingface.co/yeagersthlm/piper-voice-sv-alma",
+            noiseScale: 0.667, noiseW: 0.8, notes: [PiperVoiceNote.TrainedBy("yeagersthlm")], gain: 0.87),
+        Voice("no_NO-nvcc_kon-medium", "nb", "NVCC KON", "no/no_NO/nvcc/medium",
+            76770227, "3f51702946d9544898440a1a66906155661a9d680ee103130ff68f73360b512e",
+            5397, "98410e911e5a9076ac4677a79b08b20f98c54f550c4388e29978f6bafa32b83d",
+            268, "309bb60e631d9c826e862bb0f5732eefd9d2fc4a2ca442b8f93fcf69c78cb3bd",
+            "CC0", "NVCC (Språkbanken, Nasjonalbiblioteket), CC0, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-75/",
+            noiseScale: 0.667, noiseW: 0.5, speakerId: 3, notes: [PiperVoiceNote.ModelSpeaker("KON", "no_NO-nvcc")],
+            modelKey: "no_NO-nvcc-medium", lengthScale: 1.3, gain: 12.25),
+        Voice("cs_CZ-kasandra-medium", "cs", "Kasandra", "cs/cs_CZ/kasandra/medium",
+            63511038, "09d08aa23691ed2d53fb3db242cfe82b189adf9c1812dd5fe928b5789ed76df7",
+            3232, "5039f9e49def4f4f8438db031868800a13bf4c6246b62afdb0947f4c5478770e",
+            424, "328794737f2a0d0f8111f5c628a9965e9924712e55a0e9f50100f9dd3c34f639",
+            "CC-BY-4.0", "Ondřej Šimek, CC BY 4.0, https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz",
+            noiseScale: 0.667, noiseW: 0.8, lengthScale: 1.2, gain: 0.71),
+        Voice("hu_HU-imre-medium", "hu", "Imre", "hu/hu_HU/imre/medium",
+            63221984, "bcec8e6e5404baca0fcaf2895da4d02d414d3340b9f80bd94a2112b5c67061ae",
+            6106, "76255f7f3e37ef4f8c10a3685ba1b6727647a002e902fcafa2a0e2ee233a05f1",
+            420, "948c1d744bfe1431ad06bcc3aa1e8be2ff275b46c80dda7e8c5d05ae4722bf4c",
+            "CC0", "OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets", notes: [PiperVoiceNote.BaseModel(PiperCatalog.Rdh)],
+            gain: 1.25),
+        Voice("uk_UA-ukrainian_tts_mykyta-medium", "uk", "Mykyta", "uk/uk_UA/ukrainian_tts/medium",
+            76735663, "7920419ac5f6fd8b6450520f24b52ed5a319cb53dd018fbcd71c9e079cbac84f",
+            2002, "4e96e72917ca9b94edc77d6ccfee03a73f450ba2fc1ca93c2e562bc014e5aa55",
+            267, "ce09d0c9d1d90cdc98d1ea8a4ecbdeb5e937d44593876e4194302c5eabbaad9d",
+            "CC0", "OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets", noiseScale: 0.667, noiseW: 0.8, speakerId: 1,
+            notes: [PiperVoiceNote.ModelSpeaker("mykyta", "ukrainian_tts")], modelKey: "uk_UA-ukrainian_tts-medium", gain: 1.53),
+        Voice("ru_RU-denis-medium", "ru", "Denis", "ru/ru_RU/denis/medium",
+            63221984, "879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841",
+            6196, "5891b94580ae739a8cdc5d17591db6800333f85164d13599aca893883d99b9eb",
+            418, "917110d5056810771fd3daea2644bbadf1341816b7631f2043b33be245903432",
+            "CC0", "OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets", notes: [PiperVoiceNote.BaseModel(PiperCatalog.Rdh)],
+            gain: 0.90)
     };
 
     // remoteKey: Name auf Hugging Face, wenn er vom lokalen Schlüssel abweicht (URL-kodiert, z. B. „tug%C3%A3o“).
@@ -248,12 +340,17 @@ public static class PiperCatalog
     private static PiperVoiceInfo Voice(string key, string language, string name, string path,
         long modelSize, string modelSha, long configSize, string configSha, long cardSize, string cardSha,
         string license, string attribution, string? remoteKey = null,
-        double noiseScale = 0.5, double noiseW = 0.333, int? speakerId = null, PiperVoiceNote[]? notes = null) =>
-        new(key, language, name,
-            new PiperFile(VoicesBase + path + "/" + (remoteKey ?? key) + ".onnx", modelSize, modelSha, key + ".onnx"),
-            new PiperFile(VoicesBase + path + "/" + (remoteKey ?? key) + ".onnx.json", configSize, configSha, key + ".onnx.json"),
+        double noiseScale = 0.5, double noiseW = 0.333, int? speakerId = null, PiperVoiceNote[]? notes = null,
+        string? modelKey = null, double lengthScale = 1.0, double gain = 1.0, string? accent = null)
+    {
+        var file = modelKey ?? key;
+        var remote = remoteKey ?? file;
+        return new(key, language, name,
+            new PiperFile(VoicesBase + path + "/" + remote + ".onnx", modelSize, modelSha, file + ".onnx"),
+            new PiperFile(VoicesBase + path + "/" + remote + ".onnx.json", configSize, configSha, file + ".onnx.json"),
             new PiperFile(VoicesBase + path + "/MODEL_CARD", cardSize, cardSha, "MODEL_CARD"),
-            22050, license, attribution, VoicesTree + path, noiseScale, noiseW, speakerId, notes);
+            22050, license, attribution, VoicesTree + path, noiseScale, noiseW, speakerId, notes, modelKey, lengthScale, gain, accent);
+    }
 
     /// <summary>Plattform dieses Rechners („win-x64“, „linux-x64“) oder null, wenn es kein Programm dafür gibt.</summary>
     public static string? CurrentRid =>
@@ -273,6 +370,10 @@ public static class PiperCatalog
 
     public static PiperVoiceInfo? Voice(string? key) =>
         Voices.FirstOrDefault(v => string.Equals(v.Key, key, StringComparison.Ordinal));
+
+    /// <summary>Andere Stimmen aus demselben Modell (gemeinsame Dateien: Herunterladen und Entfernen gelten für alle).</summary>
+    public static IReadOnlyList<PiperVoiceInfo> SharingModel(PiperVoiceInfo voice) =>
+        Voices.Where(v => v.Key != voice.Key && string.Equals(v.ModelFolder, voice.ModelFolder, StringComparison.Ordinal)).ToList();
 
     /// <summary>
     /// Stimmen einer Sprache in der Reihenfolge von <c>Languages/&lt;sprache&gt;/piper-voices.txt</c> (Code „de“ oder

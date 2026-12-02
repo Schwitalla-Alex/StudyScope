@@ -114,6 +114,30 @@ public class SpeechSettings
         return value.Length == 0 ? GermanCode : value.ToLowerInvariant();
     }
 
+    /// <summary>
+    /// Gewählte Offline-Stimmen (Piper) je Sprache für den Podcast: Schlüssel aus <see cref="PiperCatalog"/> für
+    /// Moderatorin (<see cref="OfflineVoiceChoice.Primary"/>) und Experte (<see cref="OfflineVoiceChoice.Secondary"/>);
+    /// leer bzw. nicht installiert = automatisch (<see cref="OfflineVoiceRoles"/>).
+    /// </summary>
+    public Dictionary<string, OfflineVoiceChoice> OfflineVoicesByLanguage { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Gewählte Offline-Stimme einer Rolle (0 = Moderatorin, 1 = Experte) für die Sprache; leer = automatisch.</summary>
+    public string GetOfflineVoice(string? language, int speakerIndex) =>
+        OfflineVoicesByLanguage?.TryGetValue(LanguageCode(language), out var choice) == true && choice != null
+            ? (speakerIndex == 0 ? choice.Primary : choice.Secondary) ?? string.Empty
+            : string.Empty;
+
+    /// <summary>Merkt die Offline-Stimme einer Rolle (0/1) für die Sprache; leer = automatisch.</summary>
+    public void SetOfflineVoice(string? language, int speakerIndex, string? voiceKey)
+    {
+        var code = LanguageCode(language);
+        OfflineVoicesByLanguage ??= new Dictionary<string, OfflineVoiceChoice>(StringComparer.OrdinalIgnoreCase);
+        if (!OfflineVoicesByLanguage.TryGetValue(code, out var choice) || choice == null)
+            OfflineVoicesByLanguage[code] = choice = new OfflineVoiceChoice();
+        if (speakerIndex == 0) choice.Primary = voiceKey ?? string.Empty;
+        else choice.Secondary = voiceKey ?? string.Empty;
+    }
+
     /// <summary>Sprechgeschwindigkeit (1 = normal).</summary>
     public double Rate { get; set; } = 1.0;
 
@@ -126,6 +150,12 @@ public class SpeechSettings
             if (choice != null)
                 copy.SystemVoicesByLanguage[language] = new SystemVoiceChoice { Primary = choice.Primary, Secondary = choice.Secondary };
         }
+        copy.OfflineVoicesByLanguage = new Dictionary<string, OfflineVoiceChoice>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (language, choice) in OfflineVoicesByLanguage ?? new Dictionary<string, OfflineVoiceChoice>())
+        {
+            if (choice != null)
+                copy.OfflineVoicesByLanguage[language] = new OfflineVoiceChoice { Primary = choice.Primary, Secondary = choice.Secondary };
+        }
         return copy;
     }
 
@@ -137,6 +167,16 @@ public class SpeechSettings
 public sealed class SystemVoiceChoice
 {
     public string Primary { get; set; } = string.Empty;
+    public string Secondary { get; set; } = string.Empty;
+}
+
+/// <summary>Gewählte Offline-Stimmen einer Sprache für den Podcast (Katalog-Schlüssel, leer = automatisch).</summary>
+public sealed class OfflineVoiceChoice
+{
+    /// <summary>Moderatorin.</summary>
+    public string Primary { get; set; } = string.Empty;
+
+    /// <summary>Experte.</summary>
     public string Secondary { get; set; } = string.Empty;
 }
 

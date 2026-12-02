@@ -24,11 +24,12 @@ public static class WavAudio
     /// Liest Audiodaten: WAV (RIFF/WAVE, PCM) wird ausgepackt, sonst gilt der Inhalt als rohes 16-Bit-PCM mono
     /// mit der Abtastrate aus dem MIME-Typ („audio/l16;rate=24000“), der Angabe <paramref name="sampleRate"/> oder 24 kHz.
     /// </summary>
+    /// <param name="gain">Lautstärkefaktor (1 = unverändert); bei Float-WAV vor dem Umrechnen angewendet, Spitzen werden begrenzt.</param>
     /// <exception cref="InvalidDataException">Unbekanntes oder komprimiertes Format (z. B. MP3).</exception>
-    public static PcmAudio Decode(byte[] data, string? mimeType = null, int? sampleRate = null)
+    public static PcmAudio Decode(byte[] data, string? mimeType = null, int? sampleRate = null, double gain = 1.0)
     {
         if (data.Length >= 12 && Encoding.ASCII.GetString(data, 0, 4) == "RIFF" && Encoding.ASCII.GetString(data, 8, 4) == "WAVE")
-            return DecodeWav(data);
+            return DecodeWav(data, gain);
 
         var mime = (mimeType ?? string.Empty).Trim().ToLowerInvariant();
         if (mime.Length > 0 && !mime.StartsWith("audio/l16") && !mime.StartsWith("audio/pcm") && !mime.StartsWith("audio/wav")
@@ -37,7 +38,7 @@ public static class WavAudio
 
         var rate = sampleRate ?? RateFromMime(mime) ?? DefaultSampleRate;
         var samples = data.Length % 2 == 0 ? data : data[..^1];
-        return new PcmAudio(samples, rate, 1, 16);
+        return Amplify(new PcmAudio(samples, rate, 1, 16), gain);
     }
 
     private static int? RateFromMime(string mime)
@@ -51,7 +52,7 @@ public static class WavAudio
         return null;
     }
 
-    private static PcmAudio DecodeWav(byte[] data)
+    private static PcmAudio DecodeWav(byte[] data, double gain)
     {
         int? rate = null, channels = null, bits = null;
         var isFloat = false;
@@ -87,25 +88,42 @@ public static class WavAudio
         if (samples == null)
             throw new InvalidDataException(InfraStrings.Wav_NoData);
         if (isFloat && bits == 32)
-            return new PcmAudio(FloatToPcm16(samples), rate ?? DefaultSampleRate, channels ?? 1, 16);
+            return new PcmAudio(FloatToPcm16(samples, gain), rate ?? DefaultSampleRate, channels ?? 1, 16);
         if (bits is not null and not 16)
             throw new InvalidDataException(Loc.Format(InfraStrings.Wav_UnsupportedBits, ("bits", bits.Value.ToString(System.Globalization.CultureInfo.InvariantCulture))));
 
-        return new PcmAudio(samples, rate ?? DefaultSampleRate, channels ?? 1, 16);
+        return Amplify(new PcmAudio(samples, rate ?? DefaultSampleRate, channels ?? 1, 16), gain);
+    }
+
+    /// <summary>16-Bit-PCM mit einem Lautstärkefaktor (Spitzen begrenzt); 1 = dieselben Daten.</summary>
+    public static PcmAudio Amplify(PcmAudio audio, double gain)
+    {
+        if (gain == 1.0 || double.IsNaN(gain) || audio.BitsPerSample != 16)
+            return audio;
+        var result = new byte[audio.Samples.Length - audio.Samples.Length % 2];
+        for (var i = 0; i < result.Length; i += 2)
+        {
+            var value = BinaryPrimitives.ReadInt16LittleEndian(audio.Samples.AsSpan(i, 2)) * gain;
+            BinaryPrimitives.WriteInt16LittleEndian(result.AsSpan(i, 2), (short)Math.Round(Math.Clamp(value, short.MinValue, short.MaxValue)));
+        }
+        return audio with { Samples = result };
     }
 
     /// <summary>
     /// Wandelt 32-Bit-Float-Samples (−1…1, little endian; so schreibt Piper seine WAV-Dateien) in 16-Bit-PCM um.
-    /// Werte außerhalb werden begrenzt, ein unvollständiges letztes Sample entfällt.
+    /// Werte außerhalb werden begrenzt, ein unvollständiges letztes Sample entfällt. <paramref name="gain"/> verstärkt vorher
+    /// (fester Faktor je Stimme, damit zwei Stimmen im Podcast gleich laut sind).
     /// </summary>
-    public static byte[] FloatToPcm16(ReadOnlySpan<byte> floats)
+    public static byte[] FloatToPcm16(ReadOnlySpan<byte> floats, double gain = 1.0)
     {
+        var factor = double.IsNaN(gain) ? 1f : (float)gain;
         var count = floats.Length / 4;
         var result = new byte[count * 2];
         for (var i = 0; i < count; i++)
         {
             var value = BinaryPrimitives.ReadSingleLittleEndian(floats.Slice(i * 4, 4));
             if (float.IsNaN(value)) value = 0;
+            value *= factor;
             var sample = (short)Math.Round(Math.Clamp(value, -1f, 1f) * short.MaxValue);
             BinaryPrimitives.WriteInt16LittleEndian(result.AsSpan(i * 2, 2), sample);
         }

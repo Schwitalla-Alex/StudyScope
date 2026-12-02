@@ -8,9 +8,10 @@ namespace StudyScope.ViewModels.Audio;
 
 /// <summary>
 /// Ein Stück der abschnittsweisen Wiedergabe: zugehöriger Abschnitt (Segment bzw. Szene), Text, Stille am Ende.
-/// Leerer Text = Stück nur aus Stille (Folie ohne Sprechtext im Video).
+/// Leerer Text = Stück nur aus Stille (Folie ohne Sprechtext im Video). <paramref name="SpeakerSlot"/>: Sprecherplatz
+/// (0 = Moderatorin bzw. Sprecherin, 1 = Experte) für Stimmen je Rolle.
 /// </summary>
-public sealed record SpeechPieceRequest(int SegmentIndex, string Text, double TrailingSilenceSeconds)
+public sealed record SpeechPieceRequest(int SegmentIndex, string Text, double TrailingSilenceSeconds, int SpeakerSlot = 0)
 {
     public bool IsSilence => string.IsNullOrWhiteSpace(Text);
 }
@@ -49,6 +50,7 @@ public sealed class SegmentedPlayback : IAsyncDisposable
     private readonly SemaphoreSlim _lock = new(1, 1);
     private ISpeechPieceSession? _session;
     private ISegmentSpeechService? _sessionService;
+    private string? _sessionVoices;
     private CancellationTokenSource? _cts;
     private Task _pump = Task.CompletedTask;
     private SemaphoreSlim _advanced = new(0);
@@ -106,7 +108,7 @@ public sealed class SegmentedPlayback : IAsyncDisposable
                 var silence = 0.0;
                 if (k == parts.Count - 1 && n < filled.Count - 1)
                     silence = filled[n + 1].SpeakerSlot == segment.SpeakerSlot ? PauseBetweenSegmentsSeconds : PauseOnSpeakerChangeSeconds;
-                result.Add(new SpeechPieceRequest(segment.Index, parts[k], silence));
+                result.Add(new SpeechPieceRequest(segment.Index, parts[k], silence, segment.SpeakerSlot));
             }
         }
         return result;
@@ -183,7 +185,7 @@ public sealed class SegmentedPlayback : IAsyncDisposable
 
                 var piece = pieces[k].IsSilence
                     ? await session.SilenceAsync(pieces[k].TrailingSilenceSeconds, token)
-                    : await session.SynthesizeAsync(pieces[k].Text, pieces[k].TrailingSilenceSeconds, token);
+                    : await session.SynthesizeAsync(pieces[k].Text, pieces[k].TrailingSilenceSeconds, pieces[k].SpeakerSlot, token);
                 token.ThrowIfCancellationRequested();
                 await _player.EnqueueAsync(id, k, piece.FilePath);
             }
@@ -202,12 +204,15 @@ public sealed class SegmentedPlayback : IAsyncDisposable
     private async Task<ISpeechPieceSession> EnsureSessionAsync(ISegmentSpeechService service, SpeechContext context, CancellationToken token)
     {
         var language = SpeechLanguage.Code(context.Language) ?? SpeechLanguage.Default;
+        // Stimmen je Rolle gehören zur Sitzung: anderes Format (Podcast) oder andere Wahl → neue Sitzung
+        var voices = $"{context.TwoSpeakers}|{context.Settings.GetOfflineVoice(language, 0)}|{context.Settings.GetOfflineVoice(language, 1)}";
         var current = _session;
-        if (current != null && ReferenceEquals(_sessionService, service) && current.Language == language)
+        if (current != null && ReferenceEquals(_sessionService, service) && current.Language == language && _sessionVoices == voices)
             return current;
 
         _session = null;
         _sessionService = null;
+        _sessionVoices = voices;
         if (current != null)
             await current.DisposeAsync();
 

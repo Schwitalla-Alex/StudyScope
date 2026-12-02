@@ -706,6 +706,11 @@ public class JsonStorageService : IStorageService
             ? new Dictionary<string, SystemVoiceChoice>(StringComparer.OrdinalIgnoreCase)
             : new Dictionary<string, SystemVoiceChoice>(
                 settings.SystemVoicesByLanguage.Where(kv => kv.Value != null && kv.Key.Length > 0), StringComparer.OrdinalIgnoreCase);
+        // Wahl der Offline-Stimmen je Rolle (Punkt 13); fehlt in älteren Einstellungen
+        settings.OfflineVoicesByLanguage = settings.OfflineVoicesByLanguage == null
+            ? new Dictionary<string, OfflineVoiceChoice>(StringComparer.OrdinalIgnoreCase)
+            : new Dictionary<string, OfflineVoiceChoice>(
+                settings.OfflineVoicesByLanguage.Where(kv => kv.Value != null && kv.Key.Length > 0), StringComparer.OrdinalIgnoreCase);
         settings.Rate = SpeechSettings.ClampRate(settings.Rate == 0 ? 1.0 : settings.Rate);
         return settings;
     }

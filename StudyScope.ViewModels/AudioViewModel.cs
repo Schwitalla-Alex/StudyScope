@@ -738,7 +738,7 @@ public partial class AudioViewModel : INotifyPropertyChanged
 
         try
         {
-            await _segmented!.StartAsync(service, _speech.Context, _pieces, startPiece, Rate);
+            await _segmented!.StartAsync(service, _speech.Context with { TwoSpeakers = AudioScriptFormats.HasTwoSpeakers(summary) }, _pieces, startPiece, Rate);
         }
         catch (Exception ex)
         {

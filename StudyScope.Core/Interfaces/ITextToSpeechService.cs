@@ -44,8 +44,10 @@ public sealed record SpeechVoice(string Id, string Name, string Language, bool I
 /// <summary>
 /// Was zur Verfügbarkeitsprüfung und Erzeugung gebraucht wird: Einstellungen der Sprachausgabe, Chat-KI des Profils
 /// und die Sprache des vorzulesenden Inhalts (Code „de“, „en“; null = Deutsch wie vor 3c-3, siehe <see cref="SpeechLanguage"/>).
+/// <paramref name="TwoSpeakers"/>: Inhalt mit zwei Rollen (Podcast) – die Offline-Stimme spricht sie dann mit zwei Stimmen
+/// (<see cref="OfflineVoiceRoles"/>); sonst gilt die Hauptstimme der Sprache.
 /// </summary>
-public sealed record SpeechContext(SpeechSettings Settings, AiConfig? ChatConfig, string? Language = null);
+public sealed record SpeechContext(SpeechSettings Settings, AiConfig? ChatConfig, string? Language = null, bool TwoSpeakers = false);
 
 /// <summary>
 /// Sprachausgabe für Audio-Beiträge. Mehrere Anbieter (Systemstimme, Gemini TTS, …); der Reiter wählt je Profil einen aus.
@@ -148,6 +150,13 @@ public interface ISpeechPieceSession : IAsyncDisposable
     /// <see cref="Common.LlmServiceException"/>.
     /// </summary>
     Task<SpeechPiece> SynthesizeAsync(string text, double trailingSilenceSeconds, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Wie <see cref="SynthesizeAsync(string, double, CancellationToken)"/> für einen Sprecherplatz (0 = Moderatorin bzw.
+    /// Sprecherin, 1 = Experte). Sitzungen mit nur einer Stimme sprechen jeden Platz mit ihr.
+    /// </summary>
+    Task<SpeechPiece> SynthesizeAsync(string text, double trailingSilenceSeconds, int speakerSlot, CancellationToken cancellationToken = default) =>
+        SynthesizeAsync(text, trailingSilenceSeconds, cancellationToken);
 
     /// <summary>
     /// Ein Stück nur aus Stille (Folie ohne Sprechtext im Video), im Format der Stimme – ohne Aufruf des Programms.

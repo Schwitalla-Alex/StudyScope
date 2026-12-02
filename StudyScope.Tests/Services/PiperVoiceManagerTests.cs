@@ -215,6 +215,27 @@ public class PiperVoiceManagerTests
     }
 
     [Test]
+    public async Task SharedModel_InstalledOnce_RemovedTogether()
+    {
+        var (_, handler, voice) = Create();
+        var second = voice with { Key = "de_DE-test_zwei-medium", ModelKey = voice.Key, SpeakerId = 1 };
+        var manager = new PiperVoiceManager(_root, new HttpClient(handler), null, new[] { voice, second }, () => true);
+
+        await manager.InstallVoiceAsync(second.Key);
+        Assert.That(manager.IsVoiceInstalled(voice.Key), Is.True, "Dateien liegen im Ordner des Modells");
+        Assert.That(manager.VoiceModelPath(second), Is.EqualTo(manager.VoiceModelPath(voice)));
+        Assert.That(Directory.Exists(Path.Combine(_root, "voices", second.Key)), Is.False);
+        Assert.That(manager.InstalledVoicesFor("de").Select(v => v.Voice.Key), Is.EqualTo(new[] { voice.Key, second.Key }));
+
+        var requests = handler.Requests.Count;
+        await manager.InstallVoiceAsync(voice.Key);
+        Assert.That(handler.Requests, Has.Count.EqualTo(requests), "kein zweiter Download");
+
+        manager.RemoveVoice(second.Key);
+        Assert.That(manager.IsVoiceInstalled(voice.Key), Is.False, "Entfernen gilt für das ganze Modell");
+    }
+
+    [Test]
     public async Task Remove_DeletesOnlyTheChosenPart()
     {
         var (manager, _, voice) = Create();

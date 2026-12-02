@@ -30,9 +30,18 @@ public class VideoSegmentedPlaybackTests
         _time = new ManualTime();
     }
 
+    private readonly List<VideoViewModel> _vms = new();
+
+    /// <summary>Beendet zuerst jede Wiedergabe (die Attrappe schreibt sonst im Hintergrund weiter, während der Ordner gelöscht wird).</summary>
     [TearDown]
-    public void TearDown()
+    public async Task TearDown()
     {
+        foreach (var vm in _vms)
+        {
+            try { await vm.StopAsync(); }
+            catch { /* Aufräumen */ }
+        }
+        _vms.Clear();
         if (Directory.Exists(_tempDir))
             Directory.Delete(_tempDir, recursive: true);
     }
@@ -59,6 +68,7 @@ public class VideoSegmentedPlaybackTests
         var coordinator = new PlaybackCoordinator();
         var vm = new VideoViewModel(new VideoScriptService(new FakeLlmService(), _tempDir), presentationService, new FakeDocuments(), storage,
             new ITextToSpeechService[] { service }, player, coordinator, _time, (_, _) => Task.CompletedTask);
+        _vms.Add(vm);
         await vm.LoadForProfileAsync(Profile);
         vm.UseNotesDirectly = true;
         await vm.GenerateAsync(Array.Empty<DocumentItem>());

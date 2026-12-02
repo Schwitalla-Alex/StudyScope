@@ -39,8 +39,9 @@ public class PiperCatalogTests
                 Assert.That(PiperVoiceManager.IsSha256(file.Sha256), Is.True, $"SHA-256 fehlt/ungültig: {file.Url}");
                 Assert.That(file.FileName, Does.Not.Contain("/").And.Not.Contain("\\").And.Not.Contain(".."));
             }
-            Assert.That(voice.Model.FileName, Is.EqualTo(voice.Key + ".onnx"));
-            Assert.That(voice.Config.FileName, Is.EqualTo(voice.Key + ".onnx.json"));
+            Assert.That(voice.Model.FileName, Is.EqualTo(voice.ModelFolder + ".onnx"));
+            Assert.That(voice.Config.FileName, Is.EqualTo(voice.ModelFolder + ".onnx.json"));
+            Assert.That(voice.ModelFolder, Does.EndWith("-medium"));
             Assert.That(voice.SampleRate, Is.EqualTo(22050), "nur medium (Entscheidung D)");
             Assert.That(voice.Key, Does.EndWith("-medium"));
         }
@@ -146,7 +147,59 @@ public class PiperCatalogTests
         var voice = PiperCatalog.Voice("uk_UA-ukrainian_tts-medium")!;
         Assert.That(voice.SpeakerId, Is.EqualTo(2), "speaker_id_map: lada 0, mykyta 1, tetiana 2");
         Assert.That(voice.Name, Is.EqualTo("Tetiana"));
-        Assert.That(PiperCatalog.Voices.Where(v => v != voice).Select(v => v.SpeakerId), Has.All.Null);
+        var mykyta = PiperCatalog.Voice("uk_UA-ukrainian_tts_mykyta-medium")!;
+        Assert.That(mykyta.SpeakerId, Is.EqualTo(1));
+        Assert.That(mykyta.ModelFolder, Is.EqualTo(voice.Key), "Mykyta teilt die Dateien von Tetiana");
+        Assert.That(mykyta.Files.Select(f => (f.Url, f.Sha256, f.FileName)), Is.EqualTo(voice.Files.Select(f => (f.Url, f.Sha256, f.FileName))));
+        Assert.That(PiperCatalog.SharingModel(voice), Is.EqualTo(new[] { mykyta }));
+        // Weitere Modelle mit mehreren Sprechern (Punkt 13): Sprecher aus speaker_id_map der Stimmkonfiguration
+        Assert.That(PiperCatalog.Voice("fr_FR-mls_6856-medium")!.SpeakerId, Is.EqualTo(45));
+        Assert.That(PiperCatalog.Voice("es_ES-sharvard_f-medium")!.SpeakerId, Is.EqualTo(1));
+        Assert.That(PiperCatalog.Voice("no_NO-nvcc_kon-medium")!.SpeakerId, Is.EqualTo(3));
+        var withSpeaker = new[] { voice.Key, mykyta.Key, "fr_FR-mls_6856-medium", "es_ES-sharvard_f-medium", "no_NO-nvcc_kon-medium" };
+        Assert.That(PiperCatalog.Voices.Where(v => !withSpeaker.Contains(v.Key)).Select(v => v.SpeakerId), Has.All.Null);
+    }
+
+    [Test]
+    public void SecondVoices_ForThePodcast_OtherGenderWhereAvailable()
+    {
+        (string Language, string Second, bool Female)[] expected =
+        {
+            ("de", "de_DE-kerstin-medium", true), ("en", "en_US-kristin-medium", true), ("fr", "fr_FR-mls_6856-medium", false),
+            ("es", "es_ES-sharvard_f-medium", true), ("nl", "nl_BE-nathalie-medium", true), ("pl", "pl_PL-darkman-medium", false),
+            ("sv", "sv_SE-alma-medium", true), ("nb", "no_NO-nvcc_kon-medium", true), ("cs", "cs_CZ-kasandra-medium", true),
+            ("hu", "hu_HU-imre-medium", false), ("uk", "uk_UA-ukrainian_tts_mykyta-medium", false), ("ru", "ru_RU-denis-medium", false)
+        };
+        foreach (var (language, second, female) in expected)
+        {
+            var voices = PiperCatalog.VoicesFor(language);
+            Assert.That(voices, Has.Count.EqualTo(2), language);
+            Assert.That(voices[1].Voice.Key, Is.EqualTo(second), language);
+            Assert.That(voices[1].IsFemale, Is.EqualTo(female), language);
+            Assert.That(voices[1].Voice.Language, Is.EqualTo(language));
+            // Nur Russisch hat zwei gleiche Geschlechter (dmitri und denis, Stimmlage deutlich verschieden)
+            Assert.That(voices[0].IsFemale != voices[1].IsFemale, Is.EqualTo(language != "ru"), language);
+        }
+        Assert.That(PiperCatalog.Languages.Where(l => PiperCatalog.VoicesFor(l).Count > 1), Is.EquivalentTo(expected.Select(e => e.Language)));
+        Assert.That(PiperCatalog.Voice("nl_BE-nathalie-medium")!.Accent, Is.EqualTo(PiperCatalog.AccentFlemish));
+        Assert.That(PiperCatalog.Voices.Where(v => v.Accent != null).Select(v => v.Key), Is.EqualTo(new[] { "nl_BE-nathalie-medium" }));
+    }
+
+    [Test]
+    public void SecondVoices_GainAndTempo_OnlyWhereMeasured()
+    {
+        // Hauptstimmen bleiben unverändert (Gain 1, Tempo 1) – bestehende Audiodateien klingen wie bisher
+        foreach (var language in PiperCatalog.Languages)
+        {
+            var main = PiperCatalog.VoicesFor(language)[0].Voice;
+            Assert.That(main.Gain, Is.EqualTo(1.0), main.Key);
+            Assert.That(main.LengthScale, Is.EqualTo(1.0), main.Key);
+        }
+        Assert.That(PiperCatalog.Voices.Select(v => v.Gain), Has.All.InRange(0.5, 13.0));
+        Assert.That(PiperCatalog.Voice("no_NO-nvcc_kon-medium")!.LengthScale, Is.EqualTo(1.3));
+        Assert.That(PiperCatalog.Voice("cs_CZ-kasandra-medium")!.LengthScale, Is.EqualTo(1.2));
+        Assert.That(PiperCatalog.Voices.Where(v => v.LengthScale != 1.0).Select(v => v.Key),
+            Is.EquivalentTo(new[] { "no_NO-nvcc_kon-medium", "cs_CZ-kasandra-medium" }));
     }
 
     [Test]
@@ -240,7 +293,10 @@ public class PiperCatalogTests
         Assert.That(PiperCatalog.HifiTts92, Is.EqualTo(new PiperBaseModel("hifi_tts_92", "CC BY 4.0", "Hi-Fi TTS", "Cori Samuel", "https://www.openslr.org/109/")));
         var onHifi = PiperCatalog.Voices.Where(v => v.AllNotes.Contains(PiperVoiceNote.BaseModel(PiperCatalog.HifiTts92))).Select(v => v.Key).ToList();
         Assert.That(onHifi, Is.EquivalentTo(new[] { "fr_FR-siwis-medium", "it_IT-paola-medium", "pt_PT-tugao-medium", "pl_PL-gosia-medium",
-            "cs_CZ-jirka-medium", "sk_SK-lili-medium", "hu_HU-anna-medium", "ru_RU-dmitri-medium" }));
-        Assert.That(PiperCatalog.Voices.Where(v => onHifi.Contains(v.Key)).Select(v => v.License), Is.All.EqualTo("CC-BY-4.0"));
+            "cs_CZ-jirka-medium", "sk_SK-lili-medium", "hu_HU-anna-medium", "ru_RU-dmitri-medium",
+            "de_DE-kerstin-medium", "es_ES-sharvard_f-medium", "nl_BE-nathalie-medium" }));
+        // CC BY 4.0 bzw. strenger: sharvard (Daten CC BY 3.0) bleibt CC-BY-3.0, die Namensnennung von hifi_tts_92 kommt hinzu
+        Assert.That(PiperCatalog.Voices.Where(v => onHifi.Contains(v.Key)).Select(v => v.License), Is.All.EqualTo("CC-BY-4.0").Or.EqualTo("CC-BY-3.0"));
+        Assert.That(PiperCatalog.Voices.Where(v => v.License == "CC-BY-3.0").Select(v => v.Key), Is.EqualTo(new[] { "es_ES-sharvard_f-medium" }));
     }
 }

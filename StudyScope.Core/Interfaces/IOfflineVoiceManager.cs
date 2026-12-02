@@ -73,6 +73,18 @@ public interface IOfflineVoiceManager
     /// <summary>Erste installierte Stimme der Sprache (Reihenfolge aus <c>piper-voices.txt</c>), sonst null.</summary>
     PiperVoiceInfo? InstalledVoiceFor(string? language);
 
+    /// <summary>
+    /// Alle installierten Stimmen der Sprache in der Reihenfolge von <c>piper-voices.txt</c>, mit Geschlecht (für die
+    /// Rollen im Podcast, <see cref="OfflineVoiceRoles"/>).
+    /// </summary>
+    IReadOnlyList<PiperLanguageVoice> InstalledVoicesFor(string? language)
+    {
+        var listed = PiperCatalog.VoicesFor(language).Where(v => IsVoiceInstalled(v.Voice.Key)).ToList();
+        if (listed.Count > 0)
+            return listed;
+        return InstalledVoiceFor(language) is { } voice ? new[] { new PiperLanguageVoice(voice, false) } : Array.Empty<PiperLanguageVoice>();
+    }
+
     /// <summary>Was zum Sprechen in <paramref name="language"/> fehlt (<see cref="OfflineVoiceProblem.None"/> = bereit).</summary>
     OfflineVoiceProblem ProblemFor(string? language);
 

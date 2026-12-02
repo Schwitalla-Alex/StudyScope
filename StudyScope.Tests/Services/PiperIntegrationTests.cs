@@ -60,9 +60,10 @@ public class PiperIntegrationTests
         var files = new Dictionary<string, string> { [engine.Archive.Url] = zip! };
         foreach (var voice in PiperCatalog.Voices)
         {
-            files[voice.Model.Url] = Path.Combine(voicesDir!, voice.Key + ".onnx");
-            files[voice.Config.Url] = Path.Combine(voicesDir!, voice.Key + ".onnx.json");
-            files[voice.ModelCard.Url] = Path.Combine(voicesDir!, voice.Key + ".MODEL_CARD");
+            // Dateien je Modell (Stimmen eines Modells mit mehreren Sprechern teilen sie)
+            files[voice.Model.Url] = Path.Combine(voicesDir!, voice.Model.FileName);
+            files[voice.Config.Url] = Path.Combine(voicesDir!, voice.Config.FileName);
+            files[voice.ModelCard.Url] = Path.Combine(voicesDir!, voice.ModelFolder + ".MODEL_CARD");
         }
 
         var manager = new PiperVoiceManager(_root, new HttpClient(new LocalFiles(files)), engine);
@@ -71,8 +72,11 @@ public class PiperIntegrationTests
         await manager.InstallEngineAsync();
         // Nur Stimmen, deren Dateien bereitliegen (ein Ordner mit allen Stimmen ist über 1 GB groß); Tests für Sprachen
         // ohne Stimme werden übersprungen.
-        foreach (var voice in PiperCatalog.Voices.Where(v => File.Exists(Path.Combine(voicesDir!, v.Key + ".onnx"))))
-            await manager.InstallVoiceAsync(voice.Key);
+        foreach (var voice in PiperCatalog.Voices.Where(v => File.Exists(Path.Combine(voicesDir!, v.Model.FileName))))
+        {
+            if (!manager.IsVoiceInstalled(voice.Key))
+                await manager.InstallVoiceAsync(voice.Key);
+        }
         return manager;
     }
 
@@ -237,6 +241,73 @@ public class PiperIntegrationTests
             Assert.That(b.Result.DurationSeconds, Is.GreaterThan(2));
         }
         Assert.That(Directory.Exists(session.WorkDirectory), Is.False);
+    }
+
+    /// <summary>
+    /// Zweite Stimme für den Podcast (Punkt 13) mit dem echten Programm: zwei Modelle (de: Kerstin moderiert, Thorsten
+    /// ist Experte) bzw. ein Modell mit zwei Sprechern (uk), als Datei und live. Die Lautstärkefaktoren gleichen die
+    /// Stimmen an: Lautheit (RMS der gesprochenen Teile) beider Rollen höchstens 35 % auseinander.
+    /// </summary>
+    [TestCase("de", "de_DE-kerstin-medium", "de_DE-thorsten-medium",
+        "Willkommen zu unserem Lern-Podcast. Heute geht es um die Photosynthese.",
+        "Pflanzen nutzen Lichtenergie, um aus Kohlendioxid und Wasser Traubenzucker herzustellen.")]
+    [TestCase("uk", "uk_UA-ukrainian_tts-medium", "uk_UA-ukrainian_tts_mykyta-medium",
+        "Вітаємо у нашому навчальному подкасті. Сьогодні говоримо про фотосинтез.",
+        "Рослини використовують енергію світла, щоб із вуглекислого газу та води утворити глюкозу.")]
+    [TestCase("nb", "no_NO-nvcc_kon-medium", "no_NO-talesyntese-medium",
+        "Velkommen til vår læringspodkast. I dag handler det om fotosyntese.",
+        "Planter bruker lysenergi til å lage druesukker av karbondioksid og vann.")]
+    public async Task RealPiper_TwoVoices_PodcastFileAndLive(string language, string moderator, string expert, string first, string second)
+    {
+        var manager = await InstallAsync();
+        if (!manager.IsVoiceInstalled(moderator) || !manager.IsVoiceInstalled(expert))
+            Assert.Ignore($"Stimmen {moderator}/{expert} liegen nicht in STUDYSCOPE_PIPER_VOICES_DIR.");
+        var service = new PiperTextToSpeechService(manager);
+        var podcast = new AudioSummary
+        {
+            Language = language,
+            Format = AudioScriptFormat.Podcast,
+            Segments = { new AudioSegment { Speaker = "Moderatorin", Text = first }, new AudioSegment { Speaker = "Experte", Text = second } }
+        };
+        var target = Path.Combine(_root, "Beiträge", $"podcast_{language}.wav");
+
+        var result = await service.SynthesizeToFileAsync(podcast, new SpeechContext(new SpeechSettings(), null, language), target);
+
+        Assert.That(result.CreatedWith, Is.EqualTo($"Piper ({moderator}, {expert})"));
+        var audio = WavAudio.Decode(await File.ReadAllBytesAsync(target));
+        var split = (int)(result.SegmentStartSeconds[1] * audio.SampleRate) * 2;
+        var loudModerator = SpokenRms(audio.Samples.AsSpan(0, split));
+        var loudExpert = SpokenRms(audio.Samples.AsSpan(split));
+        TestContext.Out.WriteLine($"{language}: {result.DurationSeconds} s, RMS Moderatorin {loudModerator:0.000}, Experte {loudExpert:0.000}");
+        Assert.That(loudModerator / loudExpert, Is.InRange(1 / 1.35, 1.35), "Lautheit angeglichen");
+        if (Environment.GetEnvironmentVariable("STUDYSCOPE_PIPER_SAMPLES_DIR") is { Length: > 0 } samples)
+        {
+            Directory.CreateDirectory(samples);
+            File.Copy(target, Path.Combine(samples, $"podcast_{language}.wav"), overwrite: true);
+        }
+
+        await using var session = (PiperPieceSession)await service.OpenSessionAsync(
+            new SpeechContext(new SpeechSettings(), null, language, TwoSpeakers: true));
+        var a = await session.SynthesizeAsync(first, 0.5, 0);
+        var b = await session.SynthesizeAsync(second, 0, 1);
+        Assert.That(a.DurationSeconds, Is.GreaterThan(1));
+        Assert.That(b.DurationSeconds, Is.GreaterThan(1));
+        Assert.That(session.EngineStarts, Is.EqualTo(session.Cast.First.ModelFolder == session.Cast.Second.ModelFolder ? 1 : 2));
+    }
+
+    /// <summary>RMS der Samples über 0,01 (nur gesprochene Teile).</summary>
+    private static double SpokenRms(ReadOnlySpan<byte> pcm)
+    {
+        double sum = 0;
+        var count = 0;
+        for (var i = 0; i + 1 < pcm.Length; i += 2)
+        {
+            var value = System.Buffers.Binary.BinaryPrimitives.ReadInt16LittleEndian(pcm.Slice(i, 2)) / 32768.0;
+            if (Math.Abs(value) <= 0.01) continue;
+            sum += value * value;
+            count++;
+        }
+        return count == 0 ? 0 : Math.Sqrt(sum / count);
     }
 
     private static void RequireVoice(PiperVoiceManager manager, string language)

@@ -47,10 +47,13 @@ public class PiperPieceSessionTests
         public int CrashExitCode { get; set; } = 1;
         public IReadOnlyList<string>? Arguments { get; private set; }
         public string? WorkingDirectory { get; private set; }
+        /// <summary>Argumente je gestartetem Prozess (gleiche Reihenfolge wie <see cref="Processes"/>).</summary>
+        public List<IReadOnlyList<string>> AllArguments { get; } = new();
 
         public IRunningProcess Start(string executable, IReadOnlyList<string> arguments, string workingDirectory)
         {
             Arguments = arguments;
+            AllArguments.Add(arguments);
             WorkingDirectory = workingDirectory;
             var process = new FakeProcess(this, workingDirectory);
             Processes.Add(process);
@@ -62,6 +65,8 @@ public class PiperPieceSessionTests
     {
         private readonly Channel<string?> _output = Channel.CreateUnbounded<string?>();
         public bool Killed { get; private set; }
+        /// <summary>Zeilen, die dieser Prozess bekommen hat.</summary>
+        public List<string> Received { get; } = new();
         public int? ExitCode { get; private set; }
         public string ErrorTail { get; private set; } = string.Empty;
 
@@ -70,6 +75,7 @@ public class PiperPieceSessionTests
             if (ExitCode != null) throw new IOException("Pipe ist geschlossen.");
             Assert.That(line, Does.Not.Contain('\n').And.Not.Contain('\r'), "eine Zeile je Stück");
             owner.Lines.Add(line);
+            Received.Add(line);
             var number = owner.Lines.Count;
             if (owner.CrashOnLine.Contains(number))
             {

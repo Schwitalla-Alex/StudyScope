@@ -8,9 +8,9 @@ using StudyScope.Infrastructure.Resources;
 namespace StudyScope.Infrastructure.Services;
 
 /// <summary>
-/// Vorlesen ohne Datei mit der Offline-Stimme: Ein <c>piper_exe --json-input</c> läuft für die ganze Wiedergabe, jedes
-/// Stück geht als eigene JSON-Zeile über stdin, die fertige Datei meldet das Programm auf stdout (Vorprüfung
-/// 02.12.2026: Zeile für Zeile, Datei bei Meldung vollständig).
+/// Vorlesen ohne Datei mit der Offline-Stimme: Ein <c>piper_exe --json-input</c> je Modell läuft für die ganze
+/// Wiedergabe, jedes Stück geht als eigene JSON-Zeile über stdin, die fertige Datei meldet das Programm auf stdout
+/// (Vorprüfung 02.12.2026: Zeile für Zeile, Datei bei Meldung vollständig).
 /// <para>
 /// Regeln: JSON-Zeilen nur über den Serializer (<see cref="PiperTextToSpeechService.JsonLine"/>), leere Stücke werden
 /// nie geschickt, jede gemeldete Datei wird geprüft (das Programm meldet auch Dateien, die es nicht schreiben konnte).
@@ -19,27 +19,38 @@ namespace StudyScope.Infrastructure.Services;
 /// Erzeugte Stücke liegen als 16-Bit-PCM im eigenen Arbeitsordner <c>work/&lt;guid&gt;</c> (mit Sperrdatei) und
 /// bleiben bis zum Entsorgen der Sitzung erhalten.
 /// </para>
+/// <para>
+/// Podcast mit zwei Stimmen (Punkt 13): Brauchen die Rollen verschiedene Modelle, startet beim ersten Stück auch das
+/// Programm der anderen Rolle, damit der erste Rollenwechsel nicht auf das Laden des Modells wartet. Stimmen desselben
+/// Modells teilen ein Programm (Sprecher je Zeile über <c>speaker_id</c>). Der Lautstärkefaktor der Stimme
+/// (<see cref="PiperVoiceInfo.Gain"/>) wirkt beim Umrechnen in 16 Bit.
+/// </para>
 /// </summary>
 public sealed class PiperPieceSession : ISpeechPieceSession
 {
     private readonly IOfflineVoiceManager _voices;
     private readonly IStreamingProcessRunner _runner;
-    private readonly PiperVoiceInfo _voice;
+    private readonly OfflineVoiceCast _cast;
     private readonly string _root;
     private readonly string _workName;
     private readonly string _workDirectory;
     private readonly FileStream _workLock;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly Dictionary<string, SpeechPiece> _cache = new(StringComparer.Ordinal);
-    private IRunningProcess? _process;
+    private readonly Dictionary<string, IRunningProcess> _processes = new(StringComparer.Ordinal);
     private int _counter;
     private bool _disposed;
 
     public PiperPieceSession(IOfflineVoiceManager voices, IStreamingProcessRunner runner, PiperVoiceInfo voice, string language)
+        : this(voices, runner, new OfflineVoiceCast(voice, voice), language)
+    {
+    }
+
+    public PiperPieceSession(IOfflineVoiceManager voices, IStreamingProcessRunner runner, OfflineVoiceCast cast, string language)
     {
         _voices = voices;
         _runner = runner;
-        _voice = voice;
+        _cast = cast;
         Language = language;
         _root = voices.RootDirectory;
         var id = Guid.NewGuid().ToString("N");
@@ -52,19 +63,26 @@ public sealed class PiperPieceSession : ISpeechPieceSession
 
     public string Language { get; }
 
+    /// <summary>Stimmen der Sprecherplätze.</summary>
+    public OfflineVoiceCast Cast => _cast;
+
     /// <summary>Arbeitsordner der Sitzung (für Tests).</summary>
     public string WorkDirectory => _workDirectory;
 
-    /// <summary>Wie oft das Programm gestartet wurde (für Tests).</summary>
+    /// <summary>Wie oft ein Programm gestartet wurde (alle Modelle zusammen, für Tests).</summary>
     public int EngineStarts { get; private set; }
 
-    public async Task<SpeechPiece> SynthesizeAsync(string text, double trailingSilenceSeconds, CancellationToken cancellationToken = default)
+    public Task<SpeechPiece> SynthesizeAsync(string text, double trailingSilenceSeconds, CancellationToken cancellationToken = default) =>
+        SynthesizeAsync(text, trailingSilenceSeconds, 0, cancellationToken);
+
+    public async Task<SpeechPiece> SynthesizeAsync(string text, double trailingSilenceSeconds, int speakerSlot, CancellationToken cancellationToken = default)
     {
         var clean = PiperTextToSpeechService.CleanForInput(text);
         if (clean.Length == 0)
             throw new ArgumentException("Leere Stücke werden nicht erzeugt.", nameof(text));
         var silence = Math.Clamp(trailingSilenceSeconds, 0, 5);
-        var key = $"{silence:R}\u001f{clean}";
+        var voice = _cast.ForSlot(speakerSlot);
+        var key = $"{voice.Key}\u001f{silence:R}\u001f{clean}";
 
         await _gate.WaitAsync(cancellationToken);
         try
@@ -77,7 +95,7 @@ public sealed class PiperPieceSession : ISpeechPieceSession
             {
                 var number = ++_counter;
                 var rawName = $"{_workName}/raw_{number:D5}.wav";
-                var outcome = await RunOneAsync(clean, rawName, cancellationToken);
+                var outcome = await RunOneAsync(voice, clean, rawName, cancellationToken);
                 if (outcome is { } crash)
                 {
                     // Programm unerwartet beendet: einmal neu starten und dasselbe Stück erneut erzeugen
@@ -88,7 +106,7 @@ public sealed class PiperPieceSession : ISpeechPieceSession
                         PiperTextToSpeechService.ProviderName, null, error.Detail);
                 }
 
-                var piece = ConvertPiece(Path.Combine(_root, rawName), Path.Combine(_workDirectory, $"piece_{number:D5}.wav"), silence);
+                var piece = ConvertPiece(Path.Combine(_root, rawName), Path.Combine(_workDirectory, $"piece_{number:D5}.wav"), silence, voice.Gain);
                 _cache[key] = piece;
                 return piece;
             }
@@ -102,7 +120,7 @@ public sealed class PiperPieceSession : ISpeechPieceSession
     public async Task<SpeechPiece> SilenceAsync(double seconds, CancellationToken cancellationToken = default)
     {
         var duration = Math.Clamp(seconds, 0.1, MaxSilenceSeconds);
-        var key = $"{duration:R}<stille>";
+        var key = $"{duration:R}<stille>";
 
         await _gate.WaitAsync(cancellationToken);
         try
@@ -116,7 +134,7 @@ public sealed class PiperPieceSession : ISpeechPieceSession
             double length;
             using (var writer = new WavFileWriter(temp))
             {
-                writer.Append(new PcmAudio(Array.Empty<byte>(), _voice.SampleRate, 1, 16));
+                writer.Append(new PcmAudio(Array.Empty<byte>(), _cast.First.SampleRate, 1, 16));
                 writer.AppendSilence(duration);
                 length = writer.DurationSeconds;
                 writer.Complete();
@@ -139,9 +157,11 @@ public sealed class PiperPieceSession : ISpeechPieceSession
     /// Schickt eine Zeile und wartet auf die Meldung der Datei. Rückgabe null = gemeldet; sonst das Ergebnis des
     /// beendeten Programms (Rückgabewert, Fehlerausgabe) für Neustart bzw. Meldung.
     /// </summary>
-    private async Task<ProcessRunResult?> RunOneAsync(string text, string rawName, CancellationToken cancellationToken)
+    private async Task<ProcessRunResult?> RunOneAsync(PiperVoiceInfo voice, string text, string rawName, CancellationToken cancellationToken)
     {
-        var process = EnsureProcess();
+        var engine = PiperTextToSpeechService.EngineKey(voice);
+        var process = EnsureProcess(voice);
+        StartOtherEngines(engine);
         var timeout = PiperTextToSpeechService.TimeoutFor(text.Length);
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         limit.CancelAfter(timeout);
@@ -149,18 +169,18 @@ public sealed class PiperPieceSession : ISpeechPieceSession
         {
             try
             {
-                await process.WriteLineAsync(PiperTextToSpeechService.JsonLine(text, rawName), limit.Token);
+                await process.WriteLineAsync(PiperTextToSpeechService.JsonLine(text, rawName, voice.SpeakerId), limit.Token);
             }
             catch (IOException)
             {
-                return await CrashedAsync(process);
+                return await CrashedAsync(engine, process);
             }
 
             while (true)
             {
                 var line = await process.ReadLineAsync(limit.Token);
                 if (line == null)
-                    return await CrashedAsync(process);
+                    return await CrashedAsync(engine, process);
                 if (SamePath(line, rawName))
                     return null;
             }
@@ -168,7 +188,7 @@ public sealed class PiperPieceSession : ISpeechPieceSession
         catch (OperationCanceledException)
         {
             // Zustand der laufenden Zeile unbekannt → Programm beenden, die nächste Erzeugung startet es neu
-            await StopProcessAsync();
+            await StopProcessAsync(engine);
             if (cancellationToken.IsCancellationRequested)
                 throw;
             var minutes = (int)Math.Ceiling(timeout.TotalMinutes);
@@ -176,18 +196,41 @@ public sealed class PiperPieceSession : ISpeechPieceSession
         }
     }
 
-    private IRunningProcess EnsureProcess()
+    /// <summary>
+    /// Startet die Programme der anderen Rolle schon jetzt (das Modell lädt im Hintergrund, während das erste Stück
+    /// erzeugt und abgespielt wird). Scheitert der Start, meldet sich das erst beim Stück dieser Rolle.
+    /// </summary>
+    private void StartOtherEngines(string current)
     {
-        if (_process is { ExitCode: null })
-            return _process;
+        foreach (var voice in new[] { _cast.First, _cast.Second })
+        {
+            if (PiperTextToSpeechService.EngineKey(voice) == current)
+                continue;
+            try
+            {
+                EnsureProcess(voice);
+            }
+            catch (LlmServiceException) { }
+        }
+    }
 
-        _process?.Dispose();
-        _process = null;
+    private IRunningProcess EnsureProcess(PiperVoiceInfo voice)
+    {
+        var engine = PiperTextToSpeechService.EngineKey(voice);
+        if (_processes.TryGetValue(engine, out var running))
+        {
+            if (running.ExitCode == null)
+                return running;
+            running.Dispose();
+            _processes.Remove(engine);
+        }
+
         try
         {
-            _process = _runner.Start(_voices.EngineExecutablePath, PiperTextToSpeechService.EngineArguments(_voices, _voice), _root);
+            var process = _runner.Start(_voices.EngineExecutablePath, PiperTextToSpeechService.EngineArguments(_voices, voice), _root);
+            _processes[engine] = process;
             EngineStarts++;
-            return _process;
+            return process;
         }
         catch (Win32Exception ex)
         {
@@ -196,13 +239,13 @@ public sealed class PiperPieceSession : ISpeechPieceSession
         }
     }
 
-    private async Task<ProcessRunResult> CrashedAsync(IRunningProcess process)
+    private async Task<ProcessRunResult> CrashedAsync(string engine, IRunningProcess process)
     {
         await process.KillAsync();
         var result = new ProcessRunResult(process.ExitCode ?? -1, process.ErrorTail);
         process.Dispose();
-        if (ReferenceEquals(_process, process))
-            _process = null;
+        if (_processes.TryGetValue(engine, out var current) && ReferenceEquals(current, process))
+            _processes.Remove(engine);
         return result;
     }
 
@@ -220,8 +263,8 @@ public sealed class PiperPieceSession : ISpeechPieceSession
         return a == b || a.EndsWith("/" + b, StringComparison.Ordinal);
     }
 
-    /// <summary>Prüft die gemeldete Datei und schreibt sie als 16-Bit-PCM mit Stille am Ende.</summary>
-    private static SpeechPiece ConvertPiece(string rawPath, string piecePath, double silence)
+    /// <summary>Prüft die gemeldete Datei und schreibt sie als 16-Bit-PCM (mit Lautstärkefaktor) mit Stille am Ende.</summary>
+    private static SpeechPiece ConvertPiece(string rawPath, string piecePath, double silence, double gain)
     {
         PcmAudio audio;
         try
@@ -230,7 +273,7 @@ public sealed class PiperPieceSession : ISpeechPieceSession
             if (!info.Exists || info.Length <= 44)
                 throw new LlmServiceException(InfraStrings.Piper_LivePieceMissing, PiperTextToSpeechService.ProviderName, null,
                     info.Exists ? $"{rawPath}: {info.Length} B" : $"{rawPath}: fehlt");
-            audio = WavAudio.Decode(File.ReadAllBytes(rawPath));
+            audio = WavAudio.Decode(File.ReadAllBytes(rawPath), gain: gain);
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException)
         {
@@ -263,7 +306,7 @@ public sealed class PiperPieceSession : ISpeechPieceSession
         await _gate.WaitAsync();
         try
         {
-            await StopProcessAsync();
+            await StopAllProcessesAsync();
         }
         finally
         {
@@ -271,13 +314,17 @@ public sealed class PiperPieceSession : ISpeechPieceSession
         }
     }
 
-    private async Task StopProcessAsync()
+    private async Task StopProcessAsync(string engine)
     {
-        var process = _process;
-        _process = null;
-        if (process == null) return;
+        if (!_processes.Remove(engine, out var process)) return;
         await process.KillAsync();
         process.Dispose();
+    }
+
+    private async Task StopAllProcessesAsync()
+    {
+        foreach (var engine in _processes.Keys.ToList())
+            await StopProcessAsync(engine);
     }
 
     public async ValueTask DisposeAsync()
@@ -287,7 +334,7 @@ public sealed class PiperPieceSession : ISpeechPieceSession
         {
             if (_disposed) return;
             _disposed = true;
-            await StopProcessAsync();
+            await StopAllProcessesAsync();
             _cache.Clear();
             _workLock.Dispose();
             PiperTextToSpeechService.TryDeleteDirectory(_workDirectory);
