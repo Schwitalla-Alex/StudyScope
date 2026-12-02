@@ -17,10 +17,10 @@ public static class AppInfo
     public const string LicenseUrl = "https://github.com/Schwitalla-Alex/StudyScope/blob/master/LICENSE";
 
     /// <summary>
-    /// Spendenseite für „StudyScope unterstützen“ (Hilfe-Menü). Leer bzw. keine https-Adresse → Menüeintrag ausgeblendet.
-    /// Dieselbe Adresse steht in README.md und .github/FUNDING.yml.
+    /// PayPal-Spendenseite aus <c>Donation/donation.json</c> (<see cref="DonationOptions"/>); leer, wenn nicht gültig.
+    /// Dieselbe Adresse steht in README.md und .github/FUNDING.yml (Test).
     /// </summary>
-    public const string DonationUrl = "https://www.paypal.com/ncp/payment/JS8K7QTNVQGN8";
+    public static string DonationUrl => DonationOptions.Current.PayPalUrl;
 
     /// <summary>
     /// Adresse für „Übersetzungsfehler melden“ (Hilfe-Menü): neues GitHub-Issue mit der Vorlage

@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Spendendialog mit Zahlungsauswahl:** „☰ › Hilfe › StudyScope unterstützen“ zeigt die Spendenwege als Kacheln mit Auswahl und „Weiter“: PayPal (auch mit Karte, ohne PayPal-Konto) öffnet wie bisher die Spendenseite im Browser, „Überweisung“ zeigt Kontoinhaber, IBAN und Verwendungszweck („Spende StudyScope“) mit je einem Kopieren-Knopf. StudyScope verarbeitet keine Zahlungsdaten. Bedienbar mit Pfeiltasten (bei Arabisch gespiegelt), Texte in allen 25 Sprachen.
+
 ## [1.13.0] – 2026-12-02
 
 Im Podcast sprechen Moderatorin und Experte jetzt mit zwei verschiedenen Offline-Stimmen – in zwölf Sprachen, je Rolle wählbar.

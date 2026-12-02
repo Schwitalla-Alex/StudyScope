@@ -1,12 +1,15 @@
 @using Microsoft.JSInterop
 @using StudyScope.Core.Common
 @using StudyScope.Core.Interfaces
+@using StudyScope.Core.Localization
+@using StudyScope.ViewModels.Support
 @inject IExternalLinkOpener LinkOpener
 @inject IJSRuntime JS
 
-@* Hilfe › „StudyScope unterstützen ❤“: kurzer Spendenaufruf; die Spendenseite öffnet sich im System-Browser. *@
+@* Hilfe › „StudyScope unterstützen ❤“: Spendenwege als Kacheln (DonationOptions aus donation.json). Link-Spendenwege
+   öffnen den System-Browser, die Überweisung zeigt nur die Bankverbindung – StudyScope verarbeitet keine Zahlungsdaten. *@
 <div class="ss-dialog-overlay" data-ss-dialog @onclick="CloseAsync">
-    <div class="ss-dialog" style="width: 460px; padding: 0; overflow: hidden;" role="dialog" aria-modal="true" aria-labelledby="ss-support-title"
+    <div class="ss-dialog" style="width: 540px; padding: 0; overflow: hidden;" role="dialog" aria-modal="true" aria-labelledby="ss-support-title"
          @onclick:stopPropagation="true">
         <div style="padding: 14px 18px; border-bottom: 1px solid var(--ss-border-light); display: flex; justify-content: space-between; align-items: center; background: var(--ss-panel-light);">
             <h4 id="ss-support-title" style="margin: 0; font-size: 15px; color: var(--ss-text);">@UiStrings.Support_Title</h4>
@@ -14,25 +17,77 @@
                     @onclick="CloseAsync">✕</button>
         </div>
 
-        <div style="padding: 18px 20px; font-size: 13px; color: var(--ss-text-2); line-height: 1.55; display: flex; flex-direction: column; gap: 10px;">
-            <p style="margin: 0;">@UiStrings.Support_Text1</p>
-            <p style="margin: 0;">@UiStrings.Support_Text2</p>
-            <p style="margin: 0; font-size: 12px; color: var(--ss-text-muted);">@UiStrings.Support_Text3</p>
-            @if (openFailed)
+        <div style="padding: 18px 20px; font-size: 13px; color: var(--ss-text-2); line-height: 1.55; display: flex; flex-direction: column; gap: 12px; max-height: calc(100vh - 160px); overflow-y: auto;">
+            @if (vm.Step == SupportStep.Choose)
             {
-                <div role="alert" style="background: var(--ss-warning-bg); color: var(--ss-warning-text); border: 1px solid var(--ss-warning-border); border-radius: 4px; padding: 8px 10px; font-size: 12px;">
-                    @UiStrings.Support_OpenFailed
-                    <div style="user-select: all; word-break: break-all; margin-top: 4px; font-family: Consolas, monospace;">@AppInfo.DonationUrl</div>
+                <p style="margin: 0;">@UiStrings.Support_Text1</p>
+                <p style="margin: 0;">@UiStrings.Support_Text2</p>
+                <p style="margin: 0; font-size: 12px; color: var(--ss-text-muted);">@UiStrings.Support_Text3</p>
+
+                <div class="ss-pay-tiles" role="radiogroup" aria-label="@UiStrings.Support_MethodsLabel" @onkeydown="OnTilesKeyDown">
+                    @foreach (var method in vm.Methods)
+                    {
+                        var selected = vm.Selected == method;
+                        <button type="button" id="@TileId(method)" class="ss-pay-tile" role="radio" aria-checked="@(selected ? "true" : "false")"
+                                tabindex="@(selected ? 0 : -1)" @onclick="() => vm.Select(method)" @ondblclick="() => ContinueWith(method)">
+                            <span class="ss-pay-icon" aria-hidden="true">@Icon(method)</span>
+                            <span class="ss-pay-name">@Name(method)</span>
+                            <span class="ss-pay-hint">@Hint(method)</span>
+                            <span class="ss-pay-radio" aria-hidden="true"></span>
+                        </button>
+                    }
                 </div>
+
+                @if (vm.OpenFailed)
+                {
+                    <div role="alert" style="background: var(--ss-warning-bg); color: var(--ss-warning-text); border: 1px solid var(--ss-warning-border); border-radius: 4px; padding: 8px 10px; font-size: 12px;">
+                        @UiStrings.Support_OpenFailed
+                        <div dir="ltr" style="user-select: all; word-break: break-all; margin-top: 4px; font-family: Consolas, monospace;">@vm.FailedUrl</div>
+                    </div>
+                }
+            }
+            else if (vm.Options.BankTransfer is { } bank)
+            {
+                <p style="margin: 0;">@UiStrings.Support_Bank_Intro</p>
+                <dl class="ss-bank-list">
+                    <dt>@UiStrings.Support_Bank_Holder</dt>
+                    <dd>@bank.AccountHolder</dd>
+                    @CopyButton("holder", UiStrings.Support_Bank_Holder, bank.AccountHolder)
+
+                    <dt>@UiStrings.Support_Bank_Iban</dt>
+                    <dd><bdi class="ss-bank-iban" dir="ltr">@bank.IbanFormatted</bdi></dd>
+                    @CopyButton("iban", UiStrings.Support_Bank_Iban, bank.IbanCompact)
+
+                    <dt>@UiStrings.Support_Bank_Reference</dt>
+                    <dd>@bank.Reference</dd>
+                    @CopyButton("reference", UiStrings.Support_Bank_Reference, bank.Reference)
+                </dl>
+                @if (copyFailed)
+                {
+                    <div role="alert" style="background: var(--ss-warning-bg); color: var(--ss-warning-text); border: 1px solid var(--ss-warning-border); border-radius: 4px; padding: 8px 10px; font-size: 12px;">
+                        @UiStrings.Support_CopyFailed
+                    </div>
+                }
+                <p style="margin: 0; font-size: 12px; color: var(--ss-text-muted);">@UiStrings.Support_Bank_NoReceipt</p>
             }
         </div>
 
         <div style="padding: 10px 18px; border-top: 1px solid var(--ss-border-light); display: flex; justify-content: flex-end; gap: 8px; background: var(--ss-panel-light);">
-            <button type="button" style="padding: 6px 14px; background: var(--ss-secondary); color: var(--ss-on-accent); border: none; border-radius: 4px; font-size: 13px; cursor: pointer;"
-                    @onclick="CloseAsync">@UiStrings.Common_Close</button>
-            <button id="ss-support-open" type="button" disabled="@(!canDonate)"
-                    style="padding: 6px 16px; background: var(--ss-donate); color: var(--ss-on-accent); border: none; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer;"
-                    @onclick="OpenDonation">@UiStrings.Support_Open</button>
+            @if (vm.Step == SupportStep.Choose)
+            {
+                <button type="button" style="padding: 6px 14px; background: var(--ss-secondary); color: var(--ss-on-accent); border: none; border-radius: 4px; font-size: 13px; cursor: pointer;"
+                        @onclick="CloseAsync">@UiStrings.Common_Close</button>
+                <button id="ss-support-continue" type="button" disabled="@(!vm.CanContinue)"
+                        style="padding: 6px 16px; background: var(--ss-donate); color: var(--ss-on-accent); border: none; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer;"
+                        @onclick="Continue">@UiStrings.Support_Continue</button>
+            }
+            else
+            {
+                <button id="ss-support-back" type="button" style="padding: 6px 14px; background: var(--ss-secondary); color: var(--ss-on-accent); border: none; border-radius: 4px; font-size: 13px; cursor: pointer;"
+                        @onclick="Back">@UiStrings.Common_Back</button>
+                <button type="button" style="padding: 6px 16px; background: var(--ss-donate); color: var(--ss-on-accent); border: none; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer;"
+                        @onclick="CloseAsync">@UiStrings.Common_Close</button>
+            }
         </div>
     </div>
 </div>
@@ -40,20 +95,103 @@
 @code {
     [Parameter] public EventCallback OnClose { get; set; }
 
-    private readonly bool canDonate = AppInfo.IsValidDonationUrl(AppInfo.DonationUrl);
-    private bool openFailed;
+    private SupportViewModel vm = null!;
+    private string? copiedField;
+    private bool copyFailed;
+    private string? focusAfterRender;
+
+    protected override void OnInitialized() => vm = new SupportViewModel(DonationOptions.Current, LinkOpener);
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender) return;
-        try { await JS.InvokeVoidAsync("studyScopeLayout.focusElementLater", "ss-support-open"); }
+        var target = firstRender ? (vm.Selected is { } m ? TileId(m) : "ss-support-continue") : focusAfterRender;
+        focusAfterRender = null;
+        if (target == null) return;
+        try { await JS.InvokeVoidAsync("studyScopeLayout.focusElementLater", target); }
         catch (JSException) { }
     }
 
-    private void OpenDonation()
+    private static string TileId(DonationMethod method) => "ss-pay-" + method.ToString().ToLowerInvariant();
+
+    private static string Icon(DonationMethod method) => method switch
     {
-        // Der Spendenknopf nimmt nur https (strenger als IExternalLinkOpener, der auch http erlaubt)
-        openFailed = !canDonate || !LinkOpener.OpenUrl(AppInfo.DonationUrl);
+        DonationMethod.PayPal => "🅿️",
+        DonationMethod.BankTransfer => "🏦",
+        DonationMethod.GooglePay => "📱",
+        _ => "💳"
+    };
+
+    private static string Name(DonationMethod method) => method switch
+    {
+        DonationMethod.PayPal => UiStrings.Support_Method_PayPal,
+        DonationMethod.BankTransfer => UiStrings.Support_Method_Bank,
+        DonationMethod.GooglePay => UiStrings.Support_Method_GooglePay,
+        _ => UiStrings.Support_Method_CardName
+    };
+
+    private static string Hint(DonationMethod method) => method switch
+    {
+        DonationMethod.PayPal => UiStrings.Support_Method_PayPalHint,
+        DonationMethod.BankTransfer => UiStrings.Support_Method_BankHint,
+        _ => UiStrings.Support_Method_ProviderHint
+    };
+
+    private RenderFragment CopyButton(string field, string label, string value) => __builder =>
+    {
+        <button type="button" class="ss-copy-btn" title="@Loc.Format(UiStrings.Support_CopyTitle, ("label", label))"
+                aria-label="@Loc.Format(UiStrings.Support_CopyTitle, ("label", label))" @onclick="() => CopyAsync(field, value)">
+            @(copiedField == field ? UiStrings.Support_Copied : UiStrings.Support_Copy)
+        </button>
+    };
+
+    private void OnTilesKeyDown(KeyboardEventArgs e)
+    {
+        if (e.CtrlKey || e.AltKey || e.MetaKey) return;
+        if (e.Key is "Enter")
+        {
+            Continue();
+            return;
+        }
+        if (vm.HandleKey(TextDirection.LogicalArrowKey(e.Key, TextDirection.UiIsRightToLeft)) && vm.Selected is { } m)
+            focusAfterRender = TileId(m);
+    }
+
+    private void ContinueWith(DonationMethod method)
+    {
+        vm.Select(method);
+        Continue();
+    }
+
+    private void Continue()
+    {
+        vm.Continue();
+        if (vm.Step == SupportStep.BankTransfer)
+        {
+            copiedField = null;
+            copyFailed = false;
+            focusAfterRender = "ss-support-back";
+        }
+    }
+
+    private void Back()
+    {
+        vm.Back();
+        if (vm.Selected is { } m) focusAfterRender = TileId(m);
+    }
+
+    private async Task CopyAsync(string field, string value)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", value);
+            copiedField = field;
+            copyFailed = false;
+        }
+        catch (Exception)
+        {
+            copiedField = null;
+            copyFailed = true;
+        }
     }
 
     private Task CloseAsync() => OnClose.InvokeAsync();
