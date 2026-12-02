@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.15.0] – 2026-12-02
+
+KI-Antworten aus dem Chat lassen sich als Dokument übernehmen – gekennzeichnet als KI-generiert und erst nach dem Anhaken genutzt.
+
+*English summary:* **Save a chat answer as a document:** Below every AI answer in the chat, “📄 Save as document” saves the answer as a text file in the profile – with the note “AI-generated – not original material”, the question, date, model and sources (web sources only with title and address). StudyScope suggests a file name from the date and question. The document appears in the document list with 💬 and is not ticked at first; “Select all” leaves AI answers out. Once ticked, the chat and all other areas use it like your own material, and the AI is told that it is an earlier AI answer. An answer that has already been saved is recognised. When removing it, StudyScope asks whether to delete the saved file too; deleting the profile deletes these files. All texts are available in all 25 languages.
+
 ### Neu
 - **Chat-Antwort als Dokument übernehmen:** Unter jeder KI-Antwort im Chat speichert „📄 Als Dokument übernehmen“ die Antwort als Textdatei im Profil – mit dem Vermerk „KI-generiert – keine Originalunterlage“, Frage, Datum, Modell und Quellen (Web-Quellen nur mit Titel und Adresse). Den Dateinamen schlägt StudyScope aus Datum und Frage vor. Das Dokument erscheint in der Dokumentliste mit 💬 und ist zunächst nicht angehakt; „Alle an“ lässt KI-Antworten aus. Angehakt nutzen Chat und alle anderen Bereiche es wie eine Unterlage, die KI erfährt dabei, dass es sich um eine frühere KI-Antwort handelt. Eine schon übernommene Antwort wird erkannt. Beim Entfernen fragt StudyScope, ob die gespeicherte Datei mitgelöscht wird; beim Löschen des Profils werden die Dateien mitgelöscht. Texte in allen 25 Sprachen.
 
