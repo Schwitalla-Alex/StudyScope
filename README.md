@@ -160,9 +160,9 @@ API-Schlüssel (KI-Anbieter, Gemini TTS, Tavily) speichert StudyScope in Ihren B
 
 StudyScope ist freie Open-Source-Software unter der [Apache License 2.0](LICENSE) und bleibt kostenlos – ohne Werbung, ohne Abo und ohne Funktionen, die erst nach einer Spende freigeschaltet werden. Wenn Ihnen StudyScope beim Lernen hilft, freue ich mich über eine freiwillige Unterstützung:
 
-**[❤ Spenden über PayPal](https://www.paypal.com/ncp/payment/JS8K7QTNVQGN8)**
+**[❤ Spenden über PayPal](https://www.paypal.com/ncp/payment/JS8K7QTNVQGN8)** – auch mit Karte, ohne PayPal-Konto.
 
-In der App finden Sie denselben Link unter **☰ ➔ Hilfe ➔ StudyScope unterstützen**. Genauso willkommen sind Fehlerberichte und Ideen über die [Issues](https://github.com/Schwitalla-Alex/StudyScope/issues).
+In der App finden Sie unter **☰ ➔ Hilfe ➔ StudyScope unterstützen** denselben Link und zusätzlich die Bankverbindung für eine SEPA-Überweisung (mit Kopieren-Knopf). Eine Spendenquittung kann ich nicht ausstellen; StudyScope ist kein gemeinnütziger Verein. Genauso willkommen sind Fehlerberichte und Ideen über die [Issues](https://github.com/Schwitalla-Alex/StudyScope/issues).
 
 ---
 

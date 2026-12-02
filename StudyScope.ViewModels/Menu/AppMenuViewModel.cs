@@ -48,7 +48,7 @@ public class AppMenuViewModel
 
     /// <summary>Einträge (neu) aufbauen – beim Start und nach einem Sprachwechsel, damit die Beschriftungen passen.</summary>
     public void RefreshTexts() =>
-        Navigator.SetItems(BuildItems(AppInfo.IsValidDonationUrl(AppInfo.DonationUrl), AppearanceSettingsAvailable));
+        Navigator.SetItems(BuildItems(DonationOptions.Current.HasAny, AppearanceSettingsAvailable));
 
     /// <summary>Menü nur außerhalb von Vortrag und Vollbild.</summary>
     public static bool IsAvailable(bool isPresenting) => !isPresenting;
