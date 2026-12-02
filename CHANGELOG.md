@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Audio: Vorlesen mit der Offline-Stimme ohne Audiodatei:** ▶ liest einen Beitrag jetzt direkt mit der Offline-Stimme vor – Stück für Stück auf diesem Computer erzeugt, der erste Ton nach etwa einer Sekunde, die übrigen Stücke entstehen während des Zuhörens. Die Audiodatei brauchen Sie nur noch für Export und Bericht. Ist eine Audiodatei vorhanden und aktuell, wird wie bisher sie abgespielt; wurde das Skript danach bearbeitet, liest ▶ die neue Fassung vor. Hervorhebung, ⏮/⏭, Pause und Tempo funktionieren wie gewohnt. Stürzt das Programm der Offline-Stimme ab, startet StudyScope es einmal neu und macht beim aktuellen Stück weiter – sonst erscheint eine klare Meldung.
+
 ## [1.11.2] – 2026-12-02
 
 Korrekturen zu 1.11.1: Der Speichern-Dialog schlägt wieder einen Dateinamen vor, und unter Linux weist das Installationsskript auf eine fehlende Emoji-Schrift hin.

@@ -730,7 +730,7 @@
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (cloud)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Configurare voce offline (Setări › Sinteză vocală)</value></data>
-  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Vocea offline creează fișierul audio pe acest computer (WAV). La podcast, ambele roluri folosesc aceeași voce.</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Vocea offline citește direct și creează fișierul audio (WAV) – ambele pe acest computer. La podcast, ambele roluri folosesc aceeași voce.</value></data>
   <data name="Video_PiperNote" xml:space="preserve"><value>💻 Vocea offline creează audio pe acest computer, scenă cu scenă.</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Textul scriptului rămâne pe acest computer.</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Textul narat rămâne pe acest computer. Fiecare scenă se generează complet sau deloc.</value></data>
@@ -741,4 +741,6 @@
   <data name="Offline_UpdateNow" xml:space="preserve"><value>Actualizare acum</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>Text</value></data>
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, pipeline RAG</value></data>
+  <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ citește cu vocea offline: generată fragment cu fragment pe acest computer, fără fișier audio. Fișierul audio vă trebuie doar pentru export și rapoarte.</value></data>
+  <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Scriptul a fost modificat după generarea fișierului audio. ▶ citește noua versiune cu vocea offline; pentru export și rapoarte, regenerați fișierul audio.</value></data>
 </root>

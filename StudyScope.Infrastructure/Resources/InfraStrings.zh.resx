@@ -103,4 +103,6 @@
   <data name="Offline_UnknownVoice" xml:space="preserve"><value>此语音不在 StudyScope 的目录中。</value></data>
   <data name="Piper_EngineOutdated" xml:space="preserve"><value>有可用的程序更新（约 {size} MB）。</value></data>
   <data name="Piper_UpdateHint" xml:space="preserve"><value>此版本的 StudyScope 需要更新版本的程序。请在“⚙️ 设置 › 文本转语音 › 离线语音”中进行一次更新——你的语音将被保留。</value></data>
+  <data name="Piper_LiveStopped" xml:space="preserve"><value>离线语音在朗读时意外停止，重新启动后问题仍未解决。{reason}</value></data>
+  <data name="Piper_LivePieceMissing" xml:space="preserve"><value>离线语音未返回下一部分的音频。请再次单击 ▶；如果仍然无效，请在“⚙️ 设置 › 文本转语音”中使用“▶ 试听”检查离线语音。</value></data>
 </root>

@@ -507,4 +507,7 @@
   <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>Download {item}? Approx. {size} MB from {source}. No text leaves your computer – only the files are fetched. Each file is verified against its checksum. The previous version (Piper {old}) is only removed once the update has completed successfully; your voices are kept.</value></data>
   <data name="OfflineVoice_Updated" xml:space="preserve"><value>The program was updated (Piper {version}) and verified. Your voices are kept.</value></data>
   <data name="Menu_ReportTranslation" xml:space="preserve"><value>Report a translation error</value></data>
+  <data name="Media_PiecePlaybackFailed" xml:space="preserve"><value>⚠️ A part could not be played. Click ▶ again.</value></data>
+  <data name="Media_PlaybackBlocked" xml:space="preserve"><value>Playback was paused because playing without a click is not allowed. Click ▶ to continue.</value></data>
+  <data name="Media_PreparingPiece" xml:space="preserve"><value>⏳ Preparing the next part …</value></data>
 </root>

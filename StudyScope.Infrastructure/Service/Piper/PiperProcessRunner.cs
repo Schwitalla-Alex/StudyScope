@@ -20,9 +20,175 @@ public interface IProcessRunner
         Action<string>? onOutputLine, TimeSpan timeout, CancellationToken cancellationToken);
 }
 
-/// <summary>Echter Prozess: ohne Fenster, Ausgaben umgeleitet, Fehlerausgabe auf die letzten 40 Zeilen gekürzt.</summary>
-public sealed class ProcessRunner : IProcessRunner
+/// <summary>
+/// Startet ein Programm, das dauerhaft läuft und Zeile für Zeile über stdin bedient wird (Vorlesen ohne Datei: ein
+/// <c>piper_exe</c> je Wiedergabe, das Modell wird nur einmal geladen).
+/// </summary>
+public interface IStreamingProcessRunner
 {
+    /// <summary>Startet <paramref name="executable"/> (Argumente einzeln über <c>ArgumentList</c>) im Ordner <paramref name="workingDirectory"/>.</summary>
+    /// <exception cref="System.ComponentModel.Win32Exception">Programm ließ sich nicht starten.</exception>
+    IRunningProcess Start(string executable, IReadOnlyList<string> arguments, string workingDirectory);
+}
+
+/// <summary>Laufender Prozess mit offener Ein- und Ausgabe.</summary>
+public interface IRunningProcess : IDisposable
+{
+    /// <summary>Schreibt eine Zeile (UTF-8 ohne BOM, Zeilenende „\n“) und leert den Puffer.</summary>
+    /// <exception cref="IOException">Der Prozess hat die Eingabe geschlossen (z. B. beendet).</exception>
+    Task WriteLineAsync(string line, CancellationToken cancellationToken);
+
+    /// <summary>Nächste nicht leere Zeile der Standardausgabe; <c>null</c>, wenn der Prozess seine Ausgabe geschlossen hat (beendet).</summary>
+    Task<string?> ReadLineAsync(CancellationToken cancellationToken);
+
+    /// <summary>Rückgabewert, sobald der Prozess beendet ist (sonst null).</summary>
+    int? ExitCode { get; }
+
+    /// <summary>Letzte 40 Zeilen der Fehlerausgabe.</summary>
+    string ErrorTail { get; }
+
+    /// <summary>Beendet den ganzen Prozessbaum und wartet (höchstens einige Sekunden) auf das Ende.</summary>
+    Task KillAsync();
+}
+
+/// <summary>Echter Prozess: ohne Fenster, Ausgaben umgeleitet, Fehlerausgabe auf die letzten 40 Zeilen gekürzt.</summary>
+public sealed class ProcessRunner : IProcessRunner, IStreamingProcessRunner
+{
+    public IRunningProcess Start(string executable, IReadOnlyList<string> arguments, string workingDirectory) =>
+        RunningProcess.Start(executable, arguments, workingDirectory);
+
+    private sealed class RunningProcess : IRunningProcess
+    {
+        private readonly Process _process;
+        private readonly System.Threading.Channels.Channel<string> _output =
+            System.Threading.Channels.Channel.CreateUnbounded<string>(new System.Threading.Channels.UnboundedChannelOptions { SingleReader = true });
+        private readonly Queue<string> _errorTail = new();
+        private readonly Task _readers;
+        private int _disposed;
+
+        private RunningProcess(Process process)
+        {
+            _process = process;
+            var readOutput = Task.Run(async () =>
+            {
+                try
+                {
+                    string? line;
+                    while ((line = await process.StandardOutput.ReadLineAsync()) != null)
+                    {
+                        if (line.Length > 0) _output.Writer.TryWrite(line);
+                    }
+                }
+                catch (Exception) { /* Prozess beendet bzw. entsorgt */ }
+                finally { _output.Writer.TryComplete(); }
+            }, CancellationToken.None);
+            var readError = Task.Run(async () =>
+            {
+                try
+                {
+                    string? line;
+                    while ((line = await process.StandardError.ReadLineAsync()) != null)
+                    {
+                        lock (_errorTail)
+                        {
+                            _errorTail.Enqueue(line);
+                            while (_errorTail.Count > 40) _errorTail.Dequeue();
+                        }
+                    }
+                }
+                catch (Exception) { /* Prozess beendet bzw. entsorgt */ }
+            }, CancellationToken.None);
+            _readers = Task.WhenAll(readOutput, readError);
+        }
+
+        public static RunningProcess Start(string executable, IReadOnlyList<string> arguments, string workingDirectory)
+        {
+            var info = new ProcessStartInfo(executable)
+            {
+                UseShellExecute = false,
+                RedirectStandardInput = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                CreateNoWindow = true,
+                WorkingDirectory = workingDirectory,
+                StandardInputEncoding = new UTF8Encoding(false),
+                StandardOutputEncoding = Encoding.UTF8,
+                StandardErrorEncoding = Encoding.UTF8
+            };
+            foreach (var argument in arguments)
+                info.ArgumentList.Add(argument);
+
+            var process = new Process { StartInfo = info, EnableRaisingEvents = true };
+            try
+            {
+                process.Start();
+            }
+            catch
+            {
+                process.Dispose();
+                throw;
+            }
+            process.StandardInput.NewLine = "\n";
+            return new RunningProcess(process);
+        }
+
+        public async Task WriteLineAsync(string line, CancellationToken cancellationToken)
+        {
+            try
+            {
+                await _process.StandardInput.WriteLineAsync(line.AsMemory(), cancellationToken);
+                await _process.StandardInput.FlushAsync(cancellationToken);
+            }
+            catch (ObjectDisposedException ex)
+            {
+                throw new IOException("Prozess beendet.", ex);
+            }
+        }
+
+        public async Task<string?> ReadLineAsync(CancellationToken cancellationToken)
+        {
+            while (await _output.Reader.WaitToReadAsync(cancellationToken))
+            {
+                if (_output.Reader.TryRead(out var line))
+                    return line;
+            }
+            return null;
+        }
+
+        public int? ExitCode
+        {
+            get
+            {
+                try { return _process.HasExited ? _process.ExitCode : null; }
+                catch (InvalidOperationException) { return null; }
+            }
+        }
+
+        public string ErrorTail
+        {
+            get { lock (_errorTail) return string.Join(Environment.NewLine, _errorTail); }
+        }
+
+        public async Task KillAsync()
+        {
+            Kill(_process);
+            try
+            {
+                using var wait = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+                await _process.WaitForExitAsync(wait.Token);
+                await _readers.WaitAsync(wait.Token);
+            }
+            catch (Exception) { /* beendet oder nicht mehr erreichbar */ }
+        }
+
+        public void Dispose()
+        {
+            if (Interlocked.Exchange(ref _disposed, 1) == 1) return;
+            Kill(_process);
+            _process.Dispose();
+        }
+    }
+
     public async Task<ProcessRunResult> RunAsync(string executable, IReadOnlyList<string> arguments, string workingDirectory, string standardInput,
         Action<string>? onOutputLine, TimeSpan timeout, CancellationToken cancellationToken)
     {

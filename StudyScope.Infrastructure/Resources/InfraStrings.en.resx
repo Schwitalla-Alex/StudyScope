@@ -103,4 +103,6 @@
   <data name="Offline_UnknownVoice" xml:space="preserve"><value>This voice is not in StudyScope's catalog.</value></data>
   <data name="Piper_EngineOutdated" xml:space="preserve"><value>Program update available (approx. {size} MB).</value></data>
   <data name="Piper_UpdateHint" xml:space="preserve"><value>This version of StudyScope needs a newer version of the program. Update it once under ⚙️ Settings › Text-to-speech › Offline voice – your voices are kept.</value></data>
+  <data name="Piper_LiveStopped" xml:space="preserve"><value>The offline voice stopped unexpectedly while reading aloud, and restarting it did not help. {reason}</value></data>
+  <data name="Piper_LivePieceMissing" xml:space="preserve"><value>The offline voice returned no audio for the next part. Click ▶ again; if that does not help, check the offline voice under ⚙️ Settings › Text-to-speech with “▶ Test”.</value></data>
 </root>

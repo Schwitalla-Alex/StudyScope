@@ -730,7 +730,7 @@
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (облако)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Настроить офлайн-голос (Параметры › Озвучивание)</value></data>
-  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Офлайн-голос создает аудиофайл на этом компьютере (WAV). В подкасте обе роли озвучиваются одним голосом.</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Офлайн-голос читает напрямую и создает аудиофайл (WAV) – и то и другое на этом компьютере. В подкасте обе роли озвучиваются одним голосом.</value></data>
   <data name="Video_PiperNote" xml:space="preserve"><value>💻 Офлайн-голос создает аудио на этом компьютере, сцену за сценой.</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Текст сценария остается на этом компьютере.</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Текст диктора остается на этом компьютере. Каждая сцена создается полностью или не создается вовсе.</value></data>
@@ -741,4 +741,6 @@
   <data name="Offline_UpdateNow" xml:space="preserve"><value>Обновить сейчас</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>Текст</value></data>
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, конвейер RAG</value></data>
+  <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ читает офлайн-голосом: озвучивание создается фрагмент за фрагментом на этом компьютере, без аудиофайла. Аудиофайл нужен только для экспорта и отчета.</value></data>
+  <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Сценарий изменен после создания аудиофайла. ▶ читает новую версию офлайн-голосом; для экспорта и отчета создайте аудиофайл заново.</value></data>
 </root>

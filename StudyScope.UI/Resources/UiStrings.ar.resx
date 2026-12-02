@@ -730,7 +730,7 @@
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (سحابي)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ إعداد الصوت دون اتصال (الإعدادات › تحويل النص إلى كلام)</value></data>
-  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 ينشئ الصوت دون اتصال الملف الصوتي على هذا الكمبيوتر (WAV). في البودكاست يتحدث الدوران بالصوت نفسه.</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 يقرأ الصوت دون اتصال مباشرة وينشئ الملف الصوتي (WAV) – وكلاهما على هذا الكمبيوتر. في البودكاست يتحدث الدوران بالصوت نفسه.</value></data>
   <data name="Video_PiperNote" xml:space="preserve"><value>💻 ينشئ الصوت دون اتصال الصوت على هذا الكمبيوتر، مشهدًا تلو الآخر.</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 يبقى نص الحلقة على هذا الكمبيوتر.</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 يبقى التعليق الصوتي على هذا الكمبيوتر. يُنشأ كل مشهد كاملًا أو لا يُنشأ على الإطلاق.</value></data>
@@ -741,4 +741,6 @@
   <data name="Offline_UpdateNow" xml:space="preserve"><value>تحديث الآن</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>نص</value></data>
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET، Blazor، مسار RAG</value></data>
+  <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ يقرأ بالصوت دون اتصال: يتم الإنشاء جزءًا تلو الآخر على هذا الكمبيوتر، دون ملف صوتي. لا يلزم الملف الصوتي إلا للتصدير والتقارير.</value></data>
+  <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ تم تغيير النص بعد إنشاء الملف الصوتي. ▶ يقرأ النسخة الجديدة بالصوت دون اتصال؛ يرجى إعادة إنشاء الملف الصوتي للتصدير والتقارير.</value></data>
 </root>

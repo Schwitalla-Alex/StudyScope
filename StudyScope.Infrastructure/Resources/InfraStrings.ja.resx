@@ -103,4 +103,6 @@
   <data name="Offline_UnknownVoice" xml:space="preserve"><value>この音声はStudyScopeのカタログにありません。</value></data>
   <data name="Piper_EngineOutdated" xml:space="preserve"><value>プログラムの更新があります (約{size} MB)。</value></data>
   <data name="Piper_UpdateHint" xml:space="preserve"><value>このバージョンのStudyScopeには、より新しいバージョンのプログラムが必要です。⚙️ [設定] › [音声読み上げ] › [オフライン音声] で一度だけ更新してください – 音声はそのまま保持されます。</value></data>
+  <data name="Piper_LiveStopped" xml:space="preserve"><value>読み上げ中にオフライン音声が予期せず停止しました。再起動しても解決しませんでした。{reason}</value></data>
+  <data name="Piper_LivePieceMissing" xml:space="preserve"><value>オフライン音声から次の部分の音声データが返されませんでした。もう一度 ▶ をクリックしてください。解決しない場合は、⚙️ [設定] › [音声読み上げ] の [▶ テスト] でオフライン音声を確認してください。</value></data>
 </root>

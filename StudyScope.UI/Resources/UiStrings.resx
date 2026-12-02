@@ -730,7 +730,7 @@
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (Cloud)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Offline-Stimme einrichten (Einstellungen › Sprachausgabe)</value></data>
-  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Die Offline-Stimme erzeugt die Audiodatei auf diesem Computer (WAV). Beim Podcast sprechen beide Rollen mit derselben Stimme.</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Die Offline-Stimme liest direkt vor und erzeugt die Audiodatei (WAV) – beides auf diesem Computer. Beim Podcast sprechen beide Rollen mit derselben Stimme.</value></data>
   <data name="Video_PiperNote" xml:space="preserve"><value>💻 Die Offline-Stimme erzeugt das Audio auf diesem Computer, Szene für Szene.</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Der Skripttext bleibt auf diesem Computer.</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Die Sprechtexte bleiben auf diesem Computer. Jede Szene entsteht vollständig oder gar nicht.</value></data>
@@ -741,4 +741,6 @@
   <data name="Offline_UpdateNow" xml:space="preserve"><value>Jetzt aktualisieren</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>Text</value><comment>Knopf für den Export als reine Textdatei (.txt), hinter einem Symbol</comment></data>
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, RAG-Pipeline</value><comment>Wert hinter „Architektur:“ im Info-Dialog</comment></data>
+  <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ liest mit der Offline-Stimme vor: Stück für Stück auf diesem Computer erzeugt, ohne Audiodatei. Die Audiodatei brauchen Sie nur für Export und Bericht.</value></data>
+  <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Das Skript wurde nach dem Erzeugen geändert. ▶ liest die neue Fassung mit der Offline-Stimme vor; für Export und Bericht erzeugen Sie die Audiodatei neu.</value></data>
 </root>

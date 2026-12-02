@@ -730,7 +730,7 @@
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (クラウド)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ オフライン音声を設定 ([設定] › [音声読み上げ])</value></data>
-  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 オフライン音声は、このコンピューター上でオーディオ ファイル (WAV) を生成します。ポッドキャストでは、両方の役割が同じ音声で話します。</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 オフライン音声は、直接の読み上げとオーディオ ファイル (WAV) の生成を、どちらもこのコンピューター上で行います。ポッドキャストでは、両方の役割が同じ音声で話します。</value></data>
   <data name="Video_PiperNote" xml:space="preserve"><value>💻 オフライン音声は、このコンピューター上でシーンごとに音声を生成します。</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 台本のテキストはこのコンピューターから出ることはありません。</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 ナレーションはこのコンピューターから出ることはありません。各シーンは完全に生成されるか、まったく生成されないかのどちらかです。</value></data>
@@ -741,4 +741,6 @@
   <data name="Offline_UpdateNow" xml:space="preserve"><value>今すぐ更新</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>テキスト</value></data>
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET、Blazor、RAGパイプライン</value></data>
+  <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ ではオフライン音声で読み上げます。このコンピューター上で部分ごとに生成するため、オーディオ ファイルは不要です。オーディオ ファイルが必要なのは、エクスポートとレポートの場合だけです。</value></data>
+  <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ オーディオ ファイルの生成後に台本が変更されました。▶ では新しい内容をオフライン音声で読み上げます。エクスポートとレポートには、オーディオ ファイルを再生成してください。</value></data>
 </root>

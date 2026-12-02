@@ -507,4 +507,7 @@
   <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>下载{item}？约 {size} MB，来源：{source}。不会向网络发送任何文本，只会获取文件。每个文件都会通过校验和进行验证。之前的版本 (Piper {old}) 只有在更新成功完成后才会删除；你的语音将被保留。</value></data>
   <data name="OfflineVoice_Updated" xml:space="preserve"><value>程序已更新 (Piper {version}) 并通过验证。你的语音将被保留。</value></data>
   <data name="Menu_ReportTranslation" xml:space="preserve"><value>报告翻译错误</value></data>
+  <data name="Media_PiecePlaybackFailed" xml:space="preserve"><value>⚠️ 无法播放其中一个部分。请再次单击 ▶。</value></data>
+  <data name="Media_PlaybackBlocked" xml:space="preserve"><value>播放已暂停，因为不允许在未单击的情况下播放。单击 ▶ 继续。</value></data>
+  <data name="Media_PreparingPiece" xml:space="preserve"><value>⏳ 正在准备下一部分…</value></data>
 </root>

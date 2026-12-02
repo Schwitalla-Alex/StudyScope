@@ -21,7 +21,7 @@ namespace StudyScope.Infrastructure.Services;
 /// Benutzernamen nicht über die Codepage der Kommandozeile verloren gehen.
 /// </para>
 /// </summary>
-public sealed class PiperTextToSpeechService : IAudioFileSpeechService
+public sealed class PiperTextToSpeechService : IAudioFileSpeechService, ISegmentSpeechService
 {
     public const string ProviderName = "Piper";
 
@@ -33,11 +33,13 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
 
     private readonly IOfflineVoiceManager _voices;
     private readonly IProcessRunner _runner;
+    private readonly IStreamingProcessRunner _streaming;
 
-    public PiperTextToSpeechService(IOfflineVoiceManager voices, IProcessRunner? runner = null)
+    public PiperTextToSpeechService(IOfflineVoiceManager voices, IProcessRunner? runner = null, IStreamingProcessRunner? streaming = null)
     {
         _voices = voices;
         _runner = runner ?? new ProcessRunner();
+        _streaming = streaming ?? _runner as IStreamingProcessRunner ?? new ProcessRunner();
     }
 
     public SpeechProviderType Provider => SpeechProviderType.Piper;
@@ -159,16 +161,7 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
             for (var i = 0; i < segments.Count; i++)
                 input.Append(JsonLine(segments[i].Text, $"{workName}/seg_{i:D4}.wav")).Append('\n');
 
-            var arguments = new List<string>
-            {
-                "--espeak_data", Relative(root, _voices.EspeakDataPath),
-                "-m", Relative(root, _voices.VoiceModelPath(voice)),
-                "--noise_scale", voice.NoiseScale.ToString(CultureInfo.InvariantCulture),
-                "--noise_w", voice.NoiseW.ToString(CultureInfo.InvariantCulture),
-                "--json-input"
-            };
-            if (voice.SpeakerId is { } speaker)
-                arguments.AddRange(new[] { "--speaker", speaker.ToString(CultureInfo.InvariantCulture) });
+            var arguments = EngineArguments(_voices, voice);
 
             var finished = 0;
             progress?.Report(new SpeechSynthesisProgress(0, segments.Count + 1));
@@ -251,6 +244,47 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
     }
 
     /// <summary>
+    /// Argumente für <c>piper_exe</c> mit <c>--json-input</c>: espeak-Daten und Modell relativ zum Ordner der
+    /// Offline-Stimme (Arbeitsordner), Rauschwerte und ggf. Sprecher aus dem Katalog.
+    /// </summary>
+    internal static List<string> EngineArguments(IOfflineVoiceManager voices, PiperVoiceInfo voice)
+    {
+        var root = voices.RootDirectory;
+        var arguments = new List<string>
+        {
+            "--espeak_data", Relative(root, voices.EspeakDataPath),
+            "-m", Relative(root, voices.VoiceModelPath(voice)),
+            "--noise_scale", voice.NoiseScale.ToString(CultureInfo.InvariantCulture),
+            "--noise_w", voice.NoiseW.ToString(CultureInfo.InvariantCulture),
+            "--json-input"
+        };
+        if (voice.SpeakerId is { } speaker)
+            arguments.AddRange(new[] { "--speaker", speaker.ToString(CultureInfo.InvariantCulture) });
+        return arguments;
+    }
+
+    // ---------------- Vorlesen ohne Datei ----------------
+
+    /// <summary>
+    /// Sitzung für das Vorlesen ohne Datei: ein <c>piper_exe</c> für die ganze Wiedergabe (Modell einmal geladen),
+    /// jedes Stück als eigene Zeile über stdin, eigener Arbeitsordner mit Sperrdatei (siehe <see cref="PiperPieceSession"/>).
+    /// </summary>
+    public Task<ISpeechPieceSession> OpenSessionAsync(SpeechContext context, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var language = SpeechLanguage.Code(context.Language) ?? SpeechLanguage.Default;
+        if (_voices.ProblemFor(language) != OfflineVoiceProblem.None)
+        {
+            var availability = AvailabilityFor(language);
+            throw new LlmServiceException($"{availability.Message} {availability.Hint}".Trim(), ProviderName);
+        }
+
+        var voice = _voices.InstalledVoiceFor(language)!;
+        CleanupStaleWork(_voices.RootDirectory, StaleWorkAge);
+        return Task.FromResult<ISpeechPieceSession>(new PiperPieceSession(_voices, _streaming, voice, language));
+    }
+
+    /// <summary>
     /// Fehler des Programms als Meldung mit Handlungsempfehlung (Visual-C++-Laufzeit, Linux: System zu alt, Bibliothek
     /// fehlt, nicht ausführbar, Signal – siehe <see cref="PiperProgramErrors"/>), Fehlerausgabe in <c>Detail</c>.
     /// </summary>
@@ -309,9 +343,9 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
         }
     }
 
-    private static string Relative(string root, string path) => Path.GetRelativePath(root, path).Replace('\\', '/');
+    internal static string Relative(string root, string path) => Path.GetRelativePath(root, path).Replace('\\', '/');
 
-    private static void TryDelete(string path)
+    internal static void TryDelete(string path)
     {
         try
         {
@@ -321,7 +355,7 @@ public sealed class PiperTextToSpeechService : IAudioFileSpeechService
         catch (UnauthorizedAccessException) { }
     }
 
-    private static void TryDeleteDirectory(string path)
+    internal static void TryDeleteDirectory(string path)
     {
         try
         {

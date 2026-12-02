@@ -148,7 +148,7 @@ class Program
         appBuilder.Services.AddSingleton<OfflineVoiceSettingsViewModel>(sp => new OfflineVoiceSettingsViewModel(
             sp.GetRequiredService<IOfflineVoiceManager>(),
             sp.GetRequiredService<IExternalLinkOpener>(),
-            sp.GetServices<ITextToSpeechService>()));
+            sp.GetServices<ITextToSpeechService>()) { Coordinator = sp.GetRequiredService<PlaybackCoordinator>() });
         appBuilder.Services.AddSingleton<SpeechSettingsViewModel>(sp => new SpeechSettingsViewModel(
             sp.GetRequiredService<IStorageService>(),
             sp.GetServices<ITextToSpeechService>(),
@@ -209,7 +209,7 @@ class Program
         var videoViewModel = app.Services.GetRequiredService<VideoViewModel>();
         app.MainWindow.RegisterWindowClosingHandler((_, _) =>
         {
-            _ = audioViewModel.StopAsync();
+            _ = audioViewModel.ReleaseOfflineVoiceAsync();
             _ = videoViewModel.StopAsync();
             return false; // Schließen nicht verhindern
         });

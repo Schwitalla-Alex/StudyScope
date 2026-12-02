@@ -730,7 +730,7 @@
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (cloud)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Nastaviť offline hlas (Nastavenia › Hlasový výstup)</value></data>
-  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Offline hlas vytvorí zvukový súbor v tomto počítači (WAV). V podcaste hovoria obe roly tým istým hlasom.</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Offline hlas číta priamo a vytvorí zvukový súbor (WAV) – oboje v tomto počítači. V podcaste hovoria obe roly tým istým hlasom.</value></data>
   <data name="Video_PiperNote" xml:space="preserve"><value>💻 Offline hlas vytvorí zvuk v tomto počítači, scénu po scéne.</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Text scenára zostane v tomto počítači.</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Hovorený text zostane v tomto počítači. Každá scéna vznikne celá alebo vôbec.</value></data>
@@ -741,4 +741,6 @@
   <data name="Offline_UpdateNow" xml:space="preserve"><value>Aktualizovať teraz</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>Text</value></data>
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, kanál RAG</value></data>
+  <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ číta offline hlasom: vytvára sa časť po časti v tomto počítači, bez zvukového súboru. Zvukový súbor potrebujete len na export a správu.</value></data>
+  <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Scenár sa po vygenerovaní zvukového súboru zmenil. ▶ prečíta novú verziu offline hlasom; na export a správu vygenerujte zvukový súbor znova.</value></data>
 </root>

@@ -177,6 +177,68 @@ public class PiperIntegrationTests
     /// </summary>
     private static double MinWordsPerMinute(string language) => language == "cs" ? 75 : 90;
 
+    /// <summary>
+    /// Vorlesen ohne Datei (Punkt 12-1) mit echtem Piper: ein Prozess für alle Stücke, Sonderzeichen (Anführungszeichen,
+    /// Backslash, Zeilenumbruch, Emoji, arabische und chinesische Zeichen) in einer JSON-Zeile, Neustart nach einem von
+    /// außen beendeten Programm, zwei Sitzungen gleichzeitig (z. B. Vorlesen und „Audiodatei erzeugen“). Die Zeiten je
+    /// Stück stehen in der Testausgabe.
+    /// </summary>
+    [Test]
+    public async Task RealPiper_LiveSession_SpecialCharacters_RestartAndParallel()
+    {
+        var manager = await InstallAsync();
+        RequireVoice(manager, "de");
+        var service = new PiperTextToSpeechService(manager);
+        var context = new SpeechContext(new SpeechSettings { Provider = SpeechProviderType.Piper }, null, "de");
+        string[] texts =
+        {
+            "Er sagte: \"Hallo\" und öffnete C:\\Daten\\neu.",
+            "Erste Zeile\nzweite Zeile 😀 mit Emoji.",
+            "Gemischt: مرحبا und 你好 im deutschen Satz.",
+        };
+
+        var session = (PiperPieceSession)await service.OpenSessionAsync(context);
+        await using (session)
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            foreach (var text in texts)
+            {
+                var started = watch.Elapsed;
+                var piece = await session.SynthesizeAsync(text, 0.35);
+                var audio = WavAudio.Decode(await File.ReadAllBytesAsync(piece.FilePath));
+                TestContext.Out.WriteLine($"{(watch.Elapsed - started).TotalSeconds:0.00} s Erzeugung, {piece.DurationSeconds:0.00} s Ton: {text.Replace('\n', ' ')}");
+                Assert.That(audio.BitsPerSample, Is.EqualTo(16));
+                Assert.That(piece.DurationSeconds, Is.GreaterThan(1.0), text);
+            }
+            Assert.That(session.EngineStarts, Is.EqualTo(1));
+
+            // Programm von außen beenden: das nächste Stück startet es neu
+            foreach (var process in System.Diagnostics.Process.GetProcessesByName("piper_exe"))
+            {
+                try
+                {
+                    if (process.MainModule?.FileName?.StartsWith(_root, StringComparison.OrdinalIgnoreCase) == true)
+                        process.Kill();
+                }
+                catch (System.ComponentModel.Win32Exception) { /* fremder Prozess */ }
+            }
+            var after = await session.SynthesizeAsync("Nach dem Neustart geht es weiter.", 0);
+            Assert.That(File.Exists(after.FilePath), Is.True);
+            Assert.That(session.EngineStarts, Is.EqualTo(2));
+
+            // zweite Sitzung gleichzeitig
+            await using var second = (PiperPieceSession)await service.OpenSessionAsync(context);
+            var both = System.Diagnostics.Stopwatch.StartNew();
+            var a = session.SynthesizeAsync("Das Vorlesen läuft im Audio-Reiter weiter, während daneben etwas anderes passiert.", 0);
+            var b = second.SynthesizeAsync("Gleichzeitig erzeugt eine zweite Sitzung ein eigenes Stück mit derselben Stimme.", 0);
+            await Task.WhenAll(a, b);
+            TestContext.Out.WriteLine($"zwei Prozesse gleichzeitig: {both.Elapsed.TotalSeconds:0.00} s für zwei Stücke ({a.Result.DurationSeconds:0.0} s + {b.Result.DurationSeconds:0.0} s Ton)");
+            Assert.That(a.Result.DurationSeconds, Is.GreaterThan(2));
+            Assert.That(b.Result.DurationSeconds, Is.GreaterThan(2));
+        }
+        Assert.That(Directory.Exists(session.WorkDirectory), Is.False);
+    }
+
     private static void RequireVoice(PiperVoiceManager manager, string language)
     {
         if (manager.ProblemFor(language) == OfflineVoiceProblem.VoiceMissing)
