@@ -730,7 +730,7 @@
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (sky)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Konfigurer offlinestemme (Innstillinger › Talesyntese)</value></data>
-  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Offlinestemmen lager lydfilen på denne datamaskinen (WAV). I en podkast bruker begge rollene samme stemme.</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Offlinestemmen leser opp direkte og lager lydfilen (WAV) – begge deler på denne datamaskinen. I en podkast bruker begge rollene samme stemme.</value></data>
   <data name="Video_PiperNote" xml:space="preserve"><value>💻 Offlinestemmen lager lyden på denne datamaskinen, scene for scene.</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Manusteksten blir værende på denne datamaskinen.</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Fortellerteksten blir værende på denne datamaskinen. Hver scene lages helt eller ikke i det hele tatt.</value></data>
@@ -741,4 +741,6 @@
   <data name="Offline_UpdateNow" xml:space="preserve"><value>Oppdater nå</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>Tekst</value></data>
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, RAG-pipeline</value></data>
+  <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ leser opp med offlinestemmen: lages del for del på denne datamaskinen, uten lydfil. Lydfilen trenger du bare for eksport og rapporter.</value></data>
+  <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Manuset ble endret etter at lydfilen ble laget. ▶ leser opp den nye versjonen med offlinestemmen; lag lydfilen på nytt for eksport og rapporter.</value></data>
 </root>

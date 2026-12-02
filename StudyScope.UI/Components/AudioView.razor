@@ -234,6 +234,10 @@
                         <div style="flex: 1; min-width: 160px;">
                             <div class="au-bar"><div class="au-bar-fill" style="width: @(Percent(AuVm.Progress))%;"></div></div>
                             <div class="au-meta" dir="auto" style="margin-top: 3px;">@AuVm.ProgressText @(AuVm.IsPaused ? $"· {UiStrings.Common_Paused}" : "")</div>
+                            @if (AuVm.IsPreparingPiece && !AuVm.IsPaused)
+                            {
+                                <div class="au-meta" role="status" style="margin-top: 2px;">@VmStrings.Media_PreparingPiece</div>
+                            }
                         </div>
                         <label class="au-meta" dir="auto" style="display: inline-flex; align-items: center; gap: 6px;" title="@UiStrings.Common_TempoTitle">
                             @UiStrings.Common_Tempo
@@ -248,6 +252,10 @@
                     @if (AuVm.PlayDisabledReason is { } playReason)
                     {
                         <div class="au-hint">🔇 @playReason</div>
+                    }
+                    else if (AuVm.UsesSegmentedPlayback && !summary.HasAudioFile)
+                    {
+                        <div class="au-meta" style="margin-top: 4px;">@UiStrings.Audio_LiveWithOfflineVoice</div>
                     }
 
                     @AudioFilePanel(summary)
@@ -601,7 +609,7 @@
                 }
                 else if (summary.IsAudioOutdated)
                 {
-                    <div class="au-hint">@UiStrings.Audio_FileOutdated</div>
+                    <div class="au-hint">@(AuVm.UsesSegmentedPlayback ? UiStrings.Audio_FileOutdatedLive : UiStrings.Audio_FileOutdated)</div>
                 }
                 else if (!AuVm.UsesFilePlayback && service is { SupportsLivePlayback: true })
                 {

@@ -355,7 +355,7 @@ public class OfflineVoiceViewModelTests
     }
 
     [Test]
-    public void Settings_RemoveOnlyAfterConfirmation()
+    public async Task Settings_RemoveOnlyAfterConfirmation()
     {
         var manager = new FakeManager { EngineInstalled = true };
         manager.InstalledVoices.Add("de_DE-thorsten-medium");
@@ -363,7 +363,7 @@ public class OfflineVoiceViewModelTests
 
         vm.AskRemove("de_DE-thorsten-medium");
         Assert.That(manager.Calls, Is.Empty);
-        vm.ConfirmRemove();
+        await vm.ConfirmRemoveAsync();
 
         Assert.That(manager.Calls, Is.EqualTo(new[] { "remove de_DE-thorsten-medium" }));
         Assert.That(vm.StatusMessage, Does.Contain("Stimme „Thorsten“ wurde entfernt"));

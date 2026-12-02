@@ -66,8 +66,17 @@ public partial class AudioViewModel : INotifyPropertyChanged
         _filePlayer = filePlayer;
         if (_filePlayer != null)
             _filePlayer.PositionChanged += OnFilePositionChanged;
+        if (filePlayer is IAudioQueuePlayer queuePlayer)
+        {
+            _segmented = new SegmentedPlayback(queuePlayer);
+            _segmented.PieceStarted += OnPieceStarted;
+            _segmented.Completed += OnSegmentedCompleted;
+            _segmented.Failed += message => _ = OnSegmentedFailedAsync(message);
+            _segmented.Blocked += OnSegmentedBlocked;
+            _segmented.PreparingChanged += () => OnPropertyChanged(nameof(IsPreparingPiece));
+        }
         _coordinator = coordinator;
-        _coordinator?.Register(PlaybackCoordinator.AudioParticipant, () => _isPlaying, StopAsync);
+        _coordinator?.Register(PlaybackCoordinator.AudioParticipant, () => _isPlaying, StopAsync, ReleaseOfflineVoiceAsync);
     }
 
     // ---------------- Beiträge ----------------
@@ -83,6 +92,8 @@ public partial class AudioViewModel : INotifyPropertyChanged
         {
             _selectedSummary = value;
             _currentSegmentIndex = -1;
+            if (_segmented != null)
+                _ = _segmented.ResetAsync();
             OnPropertyChanged();
             OnPlayerChanged();
             _ = ApplySpeechContentAsync(value);
@@ -236,6 +247,19 @@ public partial class AudioViewModel : INotifyPropertyChanged
             return;
         Cancel();
         await StopAsync();
+        if (_segmented != null)
+            await _segmented.ResetAsync();
+    }
+
+    /// <summary>
+    /// Beendet die Wiedergabe und gibt die Offline-Stimme ganz frei (Programm beendet, erzeugte Stücke gelöscht) – vor
+    /// „Stimme entfernen“, „Programm aktualisieren“ und beim Schließen des Fensters.
+    /// </summary>
+    public async Task ReleaseOfflineVoiceAsync()
+    {
+        await StopAsync();
+        if (_segmented != null)
+            await _segmented.ResetAsync();
     }
 
     // ---------------- Chat-KI und Sprachausgabe ----------------
@@ -373,6 +397,13 @@ public partial class AudioViewModel : INotifyPropertyChanged
             if (IsBusy) return VmStrings.Media_Busy;
             var service = CurrentSpeechService;
             if (service == null) return VmStrings.Media_SpeechUnavailable;
+            if (UsesSegmentedPlayback)
+            {
+                // Offline-Stimme ohne (aktuelle) Datei: Stück für Stück erzeugen
+                if (SpeechProviderState.AvailabilityReason(CurrentAvailability) is { } unavailable)
+                    return unavailable;
+                return _segmented!.IsReady ? null : VmStrings.Media_PlayerLoading;
+            }
             if (!service.SupportsLivePlayback)
             {
                 // Erzeugte Audiodatei abspielen (dafür ist kein Schlüssel nötig)
@@ -485,6 +516,12 @@ public partial class AudioViewModel : INotifyPropertyChanged
             return;
         }
 
+        if (UsesSegmentedPlayback)
+        {
+            await PlaySegmentedAsync();
+            return;
+        }
+
         var live = (ILiveSpeechService)CurrentSpeechService!;
         if (_isPlaying && _isPaused)
         {
@@ -504,6 +541,13 @@ public partial class AudioViewModel : INotifyPropertyChanged
     public async Task PauseAsync()
     {
         if (!_isPlaying || _isPaused) return;
+        if (_segmentMode)
+        {
+            await _segmented!.PauseAsync();
+            _isPaused = true;
+            OnPlayerChanged();
+            return;
+        }
         if (_fileMode)
         {
             await _filePlayer!.PauseAsync();
@@ -525,11 +569,19 @@ public partial class AudioViewModel : INotifyPropertyChanged
     {
         var wasPlaying = _isPlaying;
         var wasFile = _fileMode;
+        var wasSegmented = _segmentMode;
         _playGeneration++;
         _isPlaying = false;
         _isPaused = false;
         _fileMode = false;
-        if (wasPlaying && wasFile && _filePlayer != null)
+        _segmentMode = false;
+        if (wasSegmented)
+        {
+            // wartet, bis das Programm beendet ist – danach darf z. B. „Audiodatei erzeugen“ starten
+            try { await _segmented!.StopAsync(); }
+            catch { /* Stopp ist immer erlaubt */ }
+        }
+        else if (wasPlaying && wasFile && _filePlayer != null)
         {
             try { await _filePlayer.StopAsync(); }
             catch { /* Stopp ist immer erlaubt */ }
@@ -560,6 +612,18 @@ public partial class AudioViewModel : INotifyPropertyChanged
             return;
         }
 
+        if (_segmentMode || UsesSegmentedPlayback)
+        {
+            if (_isPlaying && _segmentMode)
+                await StartSegmentedAtAsync(index);
+            else
+            {
+                _currentSegmentIndex = index;
+                OnPlayerChanged();
+            }
+            return;
+        }
+
         var resume = _isPlaying;
         await StopAsync();
         _currentSegmentIndex = index;
@@ -571,6 +635,12 @@ public partial class AudioViewModel : INotifyPropertyChanged
 
     private async Task RestartCurrentSegmentIfPlayingAsync()
     {
+        if (_segmentMode)
+        {
+            // Tempo wirkt sofort auf die Warteschlange; die Stimme ist bei der Offline-Stimme fest
+            await _segmented!.SetRateAsync(Rate);
+            return;
+        }
         if (_fileMode)
         {
             if (_filePlayer != null)
@@ -595,7 +665,124 @@ public partial class AudioViewModel : INotifyPropertyChanged
     /// Abspielen über die Audiodatei: wenn die gewählte Sprachausgabe nicht direkt vorliest (Gemini TTS) und für den
     /// Beitrag eine Datei vorhanden ist. Mit der Systemstimme wird immer live vorgelesen.
     /// </summary>
-    public bool UsesFilePlayback => CurrentSpeechService is { SupportsLivePlayback: false } && SelectedAudioFilePath != null;
+    public bool UsesFilePlayback =>
+        CurrentSpeechService is { SupportsLivePlayback: false } && SelectedAudioFilePath != null
+        && !(CanReadSegmented && SelectedSummary is { IsAudioOutdated: true });
+
+    // ---------------- Vorlesen ohne Datei (Offline-Stimme) ----------------
+
+    private readonly SegmentedPlayback? _segmented;
+    private bool _segmentMode;
+    private IReadOnlyList<SpeechPieceRequest> _pieces = Array.Empty<SpeechPieceRequest>();
+
+    /// <summary>Die gewählte Sprachausgabe kann Stück für Stück vorlesen und der Player hat eine Warteschlange.</summary>
+    private bool CanReadSegmented => _segmented != null && CurrentSpeechService is ISegmentSpeechService;
+
+    /// <summary>
+    /// ▶ liest mit der Offline-Stimme ohne Datei vor: keine Audiodatei oder sie ist nach einer Bearbeitung veraltet
+    /// (eine aktuelle Datei wird wie bisher abgespielt).
+    /// </summary>
+    public bool UsesSegmentedPlayback => CanReadSegmented && !UsesFilePlayback;
+
+    /// <summary>Gerade ist nichts zu hören, weil das nächste Stück noch erzeugt wird („Abschnitt wird vorbereitet …“).</summary>
+    public bool IsPreparingPiece => _segmentMode && _segmented!.IsPreparing;
+
+    private async Task PlaySegmentedAsync()
+    {
+        if (_isPlaying && _isPaused)
+        {
+            await _segmented!.ResumeAsync();
+            _isPaused = false;
+            OnPlayerChanged();
+            return;
+        }
+
+        if (_isPlaying) return;
+
+        if (_currentSegmentIndex < 0 || _currentSegmentIndex >= SegmentCount)
+            _currentSegmentIndex = 0;
+        await StartSegmentedAtAsync(_currentSegmentIndex);
+    }
+
+    /// <summary>Startet beim ersten Stück des Abschnitts <paramref name="segmentIndex"/> (bzw. dem nächsten Abschnitt mit Text).</summary>
+    private async Task StartSegmentedAtAsync(int segmentIndex)
+    {
+        var summary = SelectedSummary;
+        if (summary == null || CurrentSpeechService is not ISegmentSpeechService service) return;
+
+        _pieces = SegmentedPlayback.Split(summary);
+        var startPiece = -1;
+        for (var k = 0; k < _pieces.Count; k++)
+        {
+            if (_pieces[k].SegmentIndex < segmentIndex) continue;
+            startPiece = k;
+            break;
+        }
+        if (startPiece < 0)
+        {
+            await StopAsync();
+            _currentSegmentIndex = -1;
+            OnPlayerChanged();
+            return;
+        }
+
+        _playGeneration++;
+        _fileMode = false;
+        _segmentMode = true;
+        _isPlaying = true;
+        _isPaused = false;
+        _playingTitle = summary.Title;
+        _currentSegmentIndex = _pieces[startPiece].SegmentIndex;
+        ClearStatus();
+        OnPlayerChanged();
+
+        try
+        {
+            await _segmented!.StartAsync(service, _speech.Context, _pieces, startPiece, Rate);
+        }
+        catch (Exception ex)
+        {
+            _segmentMode = false;
+            _isPlaying = false;
+            _isPaused = false;
+            ShowStatus(Loc.Format(VmStrings.Media_FilePlaybackFailed, ("error", ex.Message)), isError: true);
+            OnPlayerChanged();
+        }
+    }
+
+    private void OnPieceStarted(int piece)
+    {
+        if (!_segmentMode || piece < 0 || piece >= _pieces.Count) return;
+        _currentSegmentIndex = _pieces[piece].SegmentIndex;
+        OnPlayerChanged();
+    }
+
+    private void OnSegmentedCompleted()
+    {
+        if (!_segmentMode) return;
+        _segmentMode = false;
+        _isPlaying = false;
+        _isPaused = false;
+        _currentSegmentIndex = -1;
+        OnPlayerChanged();
+        // Programm beenden (Speicher frei), erzeugte Stücke bleiben für ein erneutes ▶
+        _ = _segmented!.StopAsync();
+    }
+
+    private async Task OnSegmentedFailedAsync(string message)
+    {
+        if (!_segmentMode) return;
+        await StopAsync();
+        ShowStatus($"⚠️ {message}", isError: true);
+    }
+
+    private void OnSegmentedBlocked()
+    {
+        if (!_segmentMode) return;
+        _isPaused = true;
+        ShowStatus(VmStrings.Media_PlaybackBlocked, isError: false, isWarning: true);
+        OnPlayerChanged();
+    }
 
     private double SegmentStart(int index)
     {
@@ -1198,6 +1385,8 @@ public partial class AudioViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(GenerateAudioDisabledReason));
         OnPropertyChanged(nameof(HasScript));
         OnPropertyChanged(nameof(UsesFilePlayback));
+        OnPropertyChanged(nameof(UsesSegmentedPlayback));
+        OnPropertyChanged(nameof(IsPreparingPiece));
         OnPropertyChanged(nameof(CanExportAudio));
         OnPropertyChanged(nameof(AudioEstimateText));
     }

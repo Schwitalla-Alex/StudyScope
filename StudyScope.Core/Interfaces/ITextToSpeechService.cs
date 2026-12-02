@@ -118,6 +118,86 @@ public interface IAudioFileSpeechService : ITextToSpeechService
 }
 
 /// <summary>
+/// Sprachausgabe ohne eigene Live-Stimme, die trotzdem ohne Audiodatei vorlesen kann: Sie erzeugt das Skript Stück für
+/// Stück als kurze WAV-Dateien, die nacheinander über <see cref="IAudioQueuePlayer"/> abgespielt werden (Offline-Stimme).
+/// </summary>
+public interface ISegmentSpeechService : ITextToSpeechService
+{
+    /// <summary>
+    /// Öffnet eine Sitzung für die Sprache des Inhalts. Fehlt Programm oder Stimme, kommt eine
+    /// <see cref="Common.LlmServiceException"/> mit Meldung und Handlungsempfehlung.
+    /// </summary>
+    Task<ISpeechPieceSession> OpenSessionAsync(SpeechContext context, CancellationToken cancellationToken = default);
+}
+
+/// <summary>Ein erzeugtes Stück: 16-Bit-PCM-WAV (vollständige Größenangaben) und seine Dauer.</summary>
+public sealed record SpeechPiece(string FilePath, double DurationSeconds);
+
+/// <summary>
+/// Sitzung einer abschnittsweisen Wiedergabe. Erzeugte Stücke bleiben bis <see cref="IAsyncDisposable.DisposeAsync"/>
+/// erhalten (gleicher Text und gleiche Pause → dieselbe Datei, ohne neue Erzeugung). Aufrufe nacheinander, nicht parallel.
+/// </summary>
+public interface ISpeechPieceSession : IAsyncDisposable
+{
+    /// <summary>Sprache der Sitzung (Code wie „de“).</summary>
+    string Language { get; }
+
+    /// <summary>
+    /// Erzeugt ein Stück (bzw. liefert es aus dem Zwischenspeicher) mit <paramref name="trailingSilenceSeconds"/> Stille
+    /// am Ende. Abbruch beendet die laufende Erzeugung (<see cref="OperationCanceledException"/>); Fehler kommen als
+    /// <see cref="Common.LlmServiceException"/>.
+    /// </summary>
+    Task<SpeechPiece> SynthesizeAsync(string text, double trailingSilenceSeconds, CancellationToken cancellationToken = default);
+
+    /// <summary>Beendet das Programm im Hintergrund (Speicher frei); erzeugte Stücke bleiben, die nächste Erzeugung startet es neu.</summary>
+    Task ReleaseEngineAsync();
+}
+
+/// <summary>Meldungen der Warteschlange des Players.</summary>
+public enum AudioQueueEventKind
+{
+    /// <summary>Ein Stück beginnt zu spielen.</summary>
+    Started,
+
+    /// <summary>Ein Stück ist zu Ende gespielt.</summary>
+    Finished,
+
+    /// <summary>Das vorige Stück ist zu Ende, das nächste ist noch nicht da – die Warteschlange wartet.</summary>
+    Starved,
+
+    /// <summary>Die WebView verweigert das Abspielen ohne Benutzergeste.</summary>
+    Blocked,
+
+    /// <summary>Das Stück ließ sich nicht abspielen.</summary>
+    Error
+}
+
+/// <summary>Meldung der Warteschlange: Sitzung (verspätete Meldungen älterer Sitzungen werden ignoriert) und Stück.</summary>
+public sealed record AudioQueueEvent(int Session, int Piece, AudioQueueEventKind Kind);
+
+/// <summary>
+/// Spielt Stücke lückenlos nacheinander: Das nächste Stück wird während des aktuellen übergeben und vorgeladen, beim Ende
+/// wechselt der Player selbst (ohne Umweg über .NET). Pause, Weiter, Stopp und Tempo wie bei <see cref="IAudioFilePlayer"/>.
+/// </summary>
+public interface IAudioQueuePlayer
+{
+    bool IsReady { get; }
+
+    /// <summary>Beginnt eine neue Warteschlange (eine laufende Wiedergabe oder Warteschlange endet).</summary>
+    Task BeginQueueAsync(int session, double rate);
+
+    /// <summary>Hängt ein Stück an; wartet die Warteschlange gerade, spielt es sofort.</summary>
+    Task EnqueueAsync(int session, int piece, string filePath);
+
+    Task PauseAsync();
+    Task ResumeAsync();
+    Task StopAsync();
+    Task SetRateAsync(double rate);
+
+    event Action<AudioQueueEvent>? QueueEvent;
+}
+
+/// <summary>
 /// Spielt eine Audiodatei ab (in der Oberfläche über ein HTML-Audio-Element). Die Position meldet der Player über
 /// <see cref="PositionChanged"/>; so kann das ViewModel den gerade gesprochenen Abschnitt hervorheben.
 /// </summary>

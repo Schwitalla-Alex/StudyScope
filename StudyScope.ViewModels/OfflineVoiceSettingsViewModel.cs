@@ -38,6 +38,14 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
+    /// <summary>
+    /// Beendet vor „Entfernen“ und vor der Installation des Programms alle Wiedergaben (Audio, Video) und gibt die
+    /// Offline-Stimme frei – ein laufendes Vorlesen hielte sonst Programm bzw. Stimme offen (fehlt in Tests).
+    /// </summary>
+    public PlaybackCoordinator? Coordinator { get; set; }
+
+    private Task StopAllPlaybackAsync() => Coordinator?.StopAllAsync() ?? Task.CompletedTask;
+
     /// <summary>Etwas wurde installiert oder entfernt (z. B. damit Audio/Video die Verfügbarkeit neu prüfen).</summary>
     public event Action? Changed;
 
@@ -208,6 +216,7 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
 
             if (plan.WithEngine && !IsEngineInstalled)
             {
+                await StopAllPlaybackAsync();
                 await _manager.InstallEngineAsync(report, token);
                 offset = _manager.Engine?.Archive.Size ?? 0;
             }
@@ -255,10 +264,11 @@ public sealed class OfflineVoiceSettingsViewModel : INotifyPropertyChanged
         PendingRemove = key;
     }
 
-    public void ConfirmRemove()
+    public async Task ConfirmRemoveAsync()
     {
         if (PendingRemove is not { } key || IsBusy) return;
         PendingRemove = null;
+        await StopAllPlaybackAsync();
         var item = key == EngineKey
             ? VmStrings.OfflineVoice_ProgramItem
             : Loc.Format(VmStrings.OfflineVoice_VoiceItem, ("voice", PiperCatalog.Voice(key)?.Name ?? key));

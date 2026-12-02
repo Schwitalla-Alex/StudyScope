@@ -730,7 +730,7 @@
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (cloud)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Configura la voce offline (Impostazioni › Sintesi vocale)</value></data>
-  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 La voce offline crea il file audio su questo computer (WAV). In un podcast, entrambi i ruoli usano la stessa voce.</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 La voce offline legge direttamente ad alta voce e crea il file audio (WAV) – entrambe le cose su questo computer. In un podcast, entrambi i ruoli usano la stessa voce.</value></data>
   <data name="Video_PiperNote" xml:space="preserve"><value>💻 La voce offline crea l’audio su questo computer, scena per scena.</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Il testo dello script resta su questo computer.</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Il testo narrato resta su questo computer. Ogni scena viene creata completamente o per niente.</value></data>
@@ -741,4 +741,6 @@
   <data name="Offline_UpdateNow" xml:space="preserve"><value>Aggiorna ora</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>Testo</value></data>
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, pipeline RAG</value></data>
+  <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ legge ad alta voce con la voce offline: generata parte per parte su questo computer, senza file audio. Il file audio ti serve solo per l’esportazione e i report.</value></data>
+  <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Lo script è stato modificato dopo la generazione del file audio. ▶ legge la nuova versione con la voce offline; per l’esportazione e i report, genera di nuovo il file audio.</value></data>
 </root>

@@ -507,4 +507,7 @@
   <data name="OfflineVoice_ConfirmUpdate" xml:space="preserve"><value>{item} herunterladen? Ca. {size} MB von {source}. Es gehen keine Texte ins Netz – nur der Abruf der Dateien. Jede Datei wird anhand ihrer Prüfsumme kontrolliert. Der bisherige Stand (Piper {old}) wird erst nach erfolgreichem Abschluss entfernt; Ihre Stimmen bleiben erhalten.</value></data>
   <data name="OfflineVoice_Updated" xml:space="preserve"><value>Das Programm wurde aktualisiert (Piper {version}) und geprüft. Ihre Stimmen bleiben erhalten.</value></data>
   <data name="Menu_ReportTranslation" xml:space="preserve"><value>Übersetzungsfehler melden</value><comment>Menüeintrag unter Hilfe: öffnet ein neues GitHub-Issue (Vorlage „Übersetzung verbessern“)</comment></data>
+  <data name="Media_PiecePlaybackFailed" xml:space="preserve"><value>⚠️ Ein Stück ließ sich nicht abspielen. Klicken Sie erneut auf ▶.</value></data>
+  <data name="Media_PlaybackBlocked" xml:space="preserve"><value>Die Wiedergabe wurde angehalten, weil das Abspielen ohne Klick nicht erlaubt ist. Klicken Sie auf ▶, um fortzusetzen.</value></data>
+  <data name="Media_PreparingPiece" xml:space="preserve"><value>⏳ Nächstes Stück wird vorbereitet …</value></data>
 </root>

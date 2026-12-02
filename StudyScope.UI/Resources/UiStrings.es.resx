@@ -730,7 +730,7 @@
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (nube)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Configurar la voz sin conexión (Configuración › Texto a voz)</value></data>
-  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 La voz sin conexión crea el archivo de audio en este ordenador (WAV). En un pódcast, ambos papeles usan la misma voz.</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 La voz sin conexión lee en voz alta directamente y crea el archivo de audio (WAV) – ambas cosas en este ordenador. En un pódcast, ambos papeles usan la misma voz.</value></data>
   <data name="Video_PiperNote" xml:space="preserve"><value>💻 La voz sin conexión crea el audio en este ordenador, escena por escena.</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 El texto del guion se queda en este ordenador.</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 La narración se queda en este ordenador. Cada escena se crea completa o no se crea.</value></data>
@@ -741,4 +741,6 @@
   <data name="Offline_UpdateNow" xml:space="preserve"><value>Actualizar ahora</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>Texto</value></data>
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, pipeline RAG</value></data>
+  <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ lee en voz alta con la voz sin conexión: se genera fragmento a fragmento en este ordenador, sin archivo de audio. Solo necesitas el archivo de audio para exportar y para los informes.</value></data>
+  <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ El guion se ha modificado después de generar el archivo de audio. ▶ lee la nueva versión con la voz sin conexión; para exportar y para los informes, vuelve a generar el archivo de audio.</value></data>
 </root>

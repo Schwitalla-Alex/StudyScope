@@ -730,7 +730,7 @@
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (pilvi)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ Ota offline-ääni käyttöön (Asetukset › Ääneenluku)</value></data>
-  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Offline-ääni luo äänitiedoston tällä tietokoneella (WAV). Podcastissa molemmat roolit puhuvat samalla äänellä.</value></data>
+  <data name="Audio_PiperNote" xml:space="preserve"><value>💻 Offline-ääni lukee ääneen suoraan ja luo äänitiedoston (WAV) – kumpikin tällä tietokoneella. Podcastissa molemmat roolit puhuvat samalla äänellä.</value></data>
   <data name="Video_PiperNote" xml:space="preserve"><value>💻 Offline-ääni luo äänen tällä tietokoneella kohtaus kerrallaan.</value></data>
   <data name="Audio_StaysLocal" xml:space="preserve"><value>🔒 Käsikirjoituksen teksti pysyy tällä tietokoneella.</value></data>
   <data name="Video_StaysLocal" xml:space="preserve"><value>🔒 Puhetekstit pysyvät tällä tietokoneella. Jokainen kohtaus luodaan kokonaan tai ei lainkaan.</value></data>
@@ -741,4 +741,6 @@
   <data name="Offline_UpdateNow" xml:space="preserve"><value>Päivitä nyt</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>Teksti</value></data>
   <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET, Blazor, RAG-putki</value></data>
+  <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ lukee ääneen offline-äänellä: luodaan osa kerrallaan tällä tietokoneella, ilman äänitiedostoa. Äänitiedostoa tarvitset vain vientiin ja raportteihin.</value></data>
+  <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ Käsikirjoitusta on muutettu äänitiedoston luomisen jälkeen. ▶ lukee uuden version ääneen offline-äänellä; luo äänitiedosto uudelleen vientiä ja raportteja varten.</value></data>
 </root>
