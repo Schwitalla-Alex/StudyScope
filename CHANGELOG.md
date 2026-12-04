@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Spenden über Ko-fi:** Im Dialog „☰ › Hilfe › StudyScope unterstützen“ steht Ko-fi („Einmalig oder monatlich“) als zweite Kachel neben PayPal; die Kacheln stehen jetzt in einem Raster mit zwei Spalten, die Überweisung in der zweiten Zeile. PayPal bleibt vorausgewählt. Vorbereitet ist eine gemeinsame Kachel „Karte / Google Pay / Apple Pay“, die erscheint, sobald der Zahlungslink eingetragen ist. Texte in allen 25 Sprachen.
+
 ## [1.15.0] – 2026-12-02
 
 KI-Antworten aus dem Chat lassen sich als Dokument übernehmen – gekennzeichnet als KI-generiert und erst nach dem Anhaken genutzt.

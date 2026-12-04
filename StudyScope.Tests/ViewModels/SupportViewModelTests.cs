@@ -11,8 +11,8 @@ public class SupportViewModelTests
     private static DonationOptions All() => DonationOptions.Parse("""
         {
           "paypalUrl": "https://example.org/paypal",
+          "kofiUrl": "https://example.org/kofi",
           "bankTransfer": { "accountHolder": "Testperson", "iban": "DE89370400440532013000", "reference": "Spende StudyScope" },
-          "googlePayUrl": "https://example.org/gpay",
           "cardUrl": "https://example.org/karte"
         }
         """);
@@ -40,9 +40,9 @@ public class SupportViewModelTests
     {
         var vm = new SupportViewModel(All(), Mock.Of<IExternalLinkOpener>());
         Assert.That(vm.HandleKey("ArrowRight"), Is.True);
-        Assert.That(vm.Selected, Is.EqualTo(DonationMethod.BankTransfer));
+        Assert.That(vm.Selected, Is.EqualTo(DonationMethod.KoFi));
         vm.HandleKey("ArrowDown");
-        Assert.That(vm.Selected, Is.EqualTo(DonationMethod.GooglePay));
+        Assert.That(vm.Selected, Is.EqualTo(DonationMethod.BankTransfer));
         vm.HandleKey("End");
         Assert.That(vm.Selected, Is.EqualTo(DonationMethod.Card));
         vm.HandleKey("ArrowRight");
@@ -59,7 +59,7 @@ public class SupportViewModelTests
     {
         var vm = new SupportViewModel(All(), Mock.Of<IExternalLinkOpener>());
         vm.HandleKey(TextDirection.LogicalArrowKey("ArrowLeft", rightToLeft: true));
-        Assert.That(vm.Selected, Is.EqualTo(DonationMethod.BankTransfer));
+        Assert.That(vm.Selected, Is.EqualTo(DonationMethod.KoFi));
     }
 
     [Test]
@@ -87,7 +87,7 @@ public class SupportViewModelTests
         Assert.That(vm.FailedUrl, Is.EqualTo("https://example.org/paypal"));
         vm.Select(DonationMethod.PayPal); // Klick nach Enter auf derselben Kachel
         Assert.That(vm.OpenFailed, Is.True);
-        vm.Select(DonationMethod.GooglePay);
+        vm.Select(DonationMethod.KoFi);
         Assert.That(vm.OpenFailed, Is.False);
     }
 
@@ -105,6 +105,18 @@ public class SupportViewModelTests
         vm.Back();
         Assert.That(vm.Step, Is.EqualTo(SupportStep.Choose));
         Assert.That(vm.Selected, Is.EqualTo(DonationMethod.BankTransfer));
+    }
+
+    [Test]
+    public void Continue_KoFi_OpensKoFiUrl()
+    {
+        var opener = new Mock<IExternalLinkOpener>();
+        opener.Setup(o => o.OpenUrl(It.IsAny<string>())).Returns(true);
+        var vm = new SupportViewModel(All(), opener.Object);
+        vm.Select(DonationMethod.KoFi);
+        vm.Continue();
+        opener.Verify(o => o.OpenUrl("https://example.org/kofi"), Times.Once);
+        opener.VerifyNoOtherCalls();
     }
 
     [Test]
