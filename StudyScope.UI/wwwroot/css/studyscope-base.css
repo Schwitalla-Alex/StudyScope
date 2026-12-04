@@ -247,14 +247,15 @@ input[type="text"], input[type="search"], input:not([type]), textarea { unicode-
 .ss-dialog { background: var(--ss-surface); border-radius: 8px; max-width: 92vw; max-height: calc(100vh - 32px); overflow-y: auto; box-sizing: border-box; padding: 18px; box-shadow: var(--ss-dialog-shadow); color: var(--ss-text); }
 
 /* Spendendialog: Zahlungsarten als Kacheln (Optionsgruppe), Bankverbindung mit Kopieren */
-.ss-pay-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+/* Immer zwei Spalten (PayPal | Ko-fi, Überweisung | Karte); bei RTL spiegelt das Raster die Reihenfolge selbst */
+.ss-pay-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ss-pay-tile { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; text-align: start; padding: 10px 12px; padding-inline-end: 30px; border: 1px solid var(--ss-border); border-radius: 8px; background: var(--ss-surface); color: var(--ss-text); cursor: pointer; font: inherit; }
 .ss-pay-tile:hover { background: var(--ss-hover); }
 .ss-pay-tile:focus-visible { outline: 2px solid var(--ss-primary); outline-offset: 2px; }
 .ss-pay-tile[aria-checked="true"] { background: var(--ss-selected-bg); border-color: var(--ss-selected-border); box-shadow: inset 0 0 0 1px var(--ss-selected-border); }
 .ss-pay-icon { grid-row: span 2; font-size: 22px; line-height: 1; }
-.ss-pay-name { font-size: 14px; font-weight: 600; }
-.ss-pay-hint { font-size: 12px; color: var(--ss-text-muted); }
+.ss-pay-name { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.ss-pay-hint { font-size: 12px; color: var(--ss-text-muted); overflow-wrap: anywhere; }
 .ss-pay-radio { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; inline-size: 14px; block-size: 14px; border-radius: 50%; border: 2px solid var(--ss-border-strong); box-sizing: border-box; }
 .ss-pay-tile[aria-checked="true"] .ss-pay-radio { border-color: var(--ss-primary); background: radial-gradient(circle, var(--ss-primary) 0 3px, transparent 4px); }
 .ss-bank-list { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 10px; align-items: center; margin: 0; }

@@ -12,11 +12,11 @@ public class DonationOptionsTests
     private const string ExampleIban = "DE89 3704 0044 0532 0130 00";
 
     [Test]
-    public void ConfiguredDonation_HasPayPalAndBankTransfer()
+    public void ConfiguredDonation_HasPayPalKoFiAndBankTransfer()
     {
         var options = DonationOptions.Current;
-        Assert.That(options.Methods, Is.EqualTo(new[] { DonationMethod.PayPal, DonationMethod.BankTransfer }),
-            "Google Pay und Kreditkarte bleiben ausgeblendet, bis ein Link eingetragen ist.");
+        Assert.That(options.Methods, Is.EqualTo(new[] { DonationMethod.PayPal, DonationMethod.KoFi, DonationMethod.BankTransfer }),
+            "Die Kachel „Karte / Google Pay / Apple Pay“ bleibt ausgeblendet, bis der Payment Link eingetragen ist.");
         Assert.That(options.BankTransfer, Is.Not.Null, "Kontoinhaber, IBAN (Prüfziffer!) und Verwendungszweck in donation.json prüfen.");
         Assert.That(options.BankTransfer!.Reference, Is.EqualTo("Spende StudyScope"));
         Assert.That(options.BankTransfer.AccountHolder, Is.Not.Empty);
@@ -65,6 +65,24 @@ public class DonationOptionsTests
         Assert.That(AppInfo.DonationUrl, Is.EqualTo(url));
     }
 
+    [Test]
+    public void ConfiguredKoFiUrl_MatchesReadmeAndFunding()
+    {
+        var root = TestContext.CurrentContext.TestDirectory;
+        while (root != null && !File.Exists(Path.Combine(root, "StudyScope.slnx"))) root = Path.GetDirectoryName(root);
+        var url = DonationOptions.Current.KoFiUrl;
+        Assert.That(url, Does.StartWith("https://ko-fi.com/"));
+        Assert.That(File.ReadAllText(Path.Combine(root!, "README.md")), Does.Contain(url));
+        Assert.That(File.ReadAllText(Path.Combine(root!, ".github", "FUNDING.yml")), Does.Contain("ko_fi: " + url["https://ko-fi.com/".Length..]));
+    }
+
+    [Test]
+    public void LegacyGooglePayUrl_IsIgnored()
+    {
+        var options = DonationOptions.Parse("""{ "googlePayUrl": "https://example.org/gpay" }""");
+        Assert.That(options.HasAny, Is.False);
+    }
+
     [TestCase(ExampleIban)]
     [TestCase("de89370400440532013000")]
     [TestCase("  DE89 3704 0044 0532 0130 00 ")]
@@ -93,7 +111,7 @@ public class DonationOptionsTests
         {
           "paypalUrl": "http://example.org/nur-http",
           "bankTransfer": { "accountHolder": "", "iban": "DE89 3704 0044 0532 0130 00", "reference": "Spende StudyScope" },
-          "googlePayUrl": "",
+          "kofiUrl": "",
           "cardUrl": "javascript:alert(1)"
         }
         """;
@@ -116,13 +134,15 @@ public class DonationOptionsTests
         var json = """
         {
           "cardUrl": "https://example.org/karte",
-          "googlePayUrl": "https://example.org/gpay",
           "bankTransfer": { "accountHolder": "Testperson", "iban": "DE89370400440532013000", "reference": "Spende StudyScope" },
-          "paypalUrl": "https://example.org/paypal"
+          "paypalUrl": "https://example.org/paypal",
+          "kofiUrl": "https://example.org/kofi"
         }
         """;
         var options = DonationOptions.Parse(json);
-        Assert.That(options.Methods, Is.EqualTo(new[] { DonationMethod.PayPal, DonationMethod.BankTransfer, DonationMethod.GooglePay, DonationMethod.Card }));
+        // Raster mit zwei Spalten: PayPal | Ko-fi, Überweisung | Karte
+        Assert.That(options.Methods, Is.EqualTo(new[] { DonationMethod.PayPal, DonationMethod.KoFi, DonationMethod.BankTransfer, DonationMethod.Card }));
+        Assert.That(options.UrlFor(DonationMethod.KoFi), Is.EqualTo("https://example.org/kofi"));
         Assert.That(options.UrlFor(DonationMethod.Card), Is.EqualTo("https://example.org/karte"));
         Assert.That(options.UrlFor(DonationMethod.BankTransfer), Is.Empty);
     }

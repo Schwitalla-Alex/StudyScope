@@ -162,7 +162,9 @@ StudyScope ist freie Open-Source-Software unter der [Apache License 2.0](LICENSE
 
 **[❤ Spenden über PayPal](https://www.paypal.com/ncp/payment/JS8K7QTNVQGN8)** – auch mit Karte, ohne PayPal-Konto.
 
-In der App finden Sie unter **☰ ➔ Hilfe ➔ StudyScope unterstützen** denselben Link und zusätzlich die Bankverbindung für eine SEPA-Überweisung (mit Kopieren-Knopf). Eine Spendenquittung kann ich nicht ausstellen; StudyScope ist kein gemeinnütziger Verein. Genauso willkommen sind Fehlerberichte und Ideen über die [Issues](https://github.com/Schwitalla-Alex/StudyScope/issues).
+**[☕ Spenden über Ko-fi](https://ko-fi.com/alexforchheimgmail)** – einmalig oder monatlich.
+
+In der App finden Sie unter **☰ ➔ Hilfe ➔ StudyScope unterstützen** dieselben Links und zusätzlich die Bankverbindung für eine SEPA-Überweisung (mit Kopieren-Knopf). Eine Spendenquittung kann ich nicht ausstellen; StudyScope ist kein gemeinnütziger Verein. Genauso willkommen sind Fehlerberichte und Ideen über die [Issues](https://github.com/Schwitalla-Alex/StudyScope/issues).
 
 ---
 

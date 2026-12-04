@@ -116,22 +116,23 @@
     private static string Icon(DonationMethod method) => method switch
     {
         DonationMethod.PayPal => "🅿️",
+        DonationMethod.KoFi => "☕",
         DonationMethod.BankTransfer => "🏦",
-        DonationMethod.GooglePay => "📱",
         _ => "💳"
     };
 
     private static string Name(DonationMethod method) => method switch
     {
         DonationMethod.PayPal => UiStrings.Support_Method_PayPal,
+        DonationMethod.KoFi => UiStrings.Support_Method_KoFi,
         DonationMethod.BankTransfer => UiStrings.Support_Method_Bank,
-        DonationMethod.GooglePay => UiStrings.Support_Method_GooglePay,
-        _ => UiStrings.Support_Method_CardName
+        _ => UiStrings.Support_Method_Card
     };
 
     private static string Hint(DonationMethod method) => method switch
     {
         DonationMethod.PayPal => UiStrings.Support_Method_PayPalHint,
+        DonationMethod.KoFi => UiStrings.Support_Method_KoFiHint,
         DonationMethod.BankTransfer => UiStrings.Support_Method_BankHint,
         _ => UiStrings.Support_Method_ProviderHint
     };

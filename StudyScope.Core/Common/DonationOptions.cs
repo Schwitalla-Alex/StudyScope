@@ -2,12 +2,17 @@ using System.Text.Json;
 
 namespace StudyScope.Core.Common;
 
-/// <summary>Spendenweg im Dialog „StudyScope unterstützen“ (feste Reihenfolge der Kacheln).</summary>
+/// <summary>
+/// Spendenweg im Dialog „StudyScope unterstützen“ (feste Reihenfolge der Kacheln; im Raster mit zwei Spalten
+/// PayPal | Ko-fi, Überweisung | Karte).
+/// </summary>
 public enum DonationMethod
 {
     PayPal,
+    KoFi,
     BankTransfer,
-    GooglePay,
+
+    /// <summary>Karte, Google Pay und Apple Pay über einen Payment Link (eine Seite für alle drei).</summary>
     Card
 }
 
@@ -31,7 +36,9 @@ public sealed class DonationOptions
     private const string ResourceName = "StudyScope.Core.Donation.donation.json";
 
     public string PayPalUrl { get; }
-    public string GooglePayUrl { get; }
+    public string KoFiUrl { get; }
+
+    /// <summary>Payment Link für Karte / Google Pay / Apple Pay (z. B. Stripe); leer = Kachel ausgeblendet.</summary>
     public string CardUrl { get; }
 
     /// <summary>Bankverbindung, nur wenn vollständig und gültig; sonst null.</summary>
@@ -43,10 +50,10 @@ public sealed class DonationOptions
     /// <summary>Gibt es überhaupt einen Spendenweg? Sonst ist der Menüeintrag ausgeblendet.</summary>
     public bool HasAny => Methods.Count > 0;
 
-    private DonationOptions(string? payPal, BankTransferDetails? bank, string? googlePay, string? card)
+    private DonationOptions(string? payPal, string? koFi, BankTransferDetails? bank, string? card)
     {
         PayPalUrl = ValidUrlOrEmpty(payPal);
-        GooglePayUrl = ValidUrlOrEmpty(googlePay);
+        KoFiUrl = ValidUrlOrEmpty(koFi);
         CardUrl = ValidUrlOrEmpty(card);
         BankTransfer = bank != null
                        && !string.IsNullOrWhiteSpace(bank.AccountHolder)
@@ -57,8 +64,8 @@ public sealed class DonationOptions
 
         var methods = new List<DonationMethod>();
         if (PayPalUrl.Length > 0) methods.Add(DonationMethod.PayPal);
+        if (KoFiUrl.Length > 0) methods.Add(DonationMethod.KoFi);
         if (BankTransfer != null) methods.Add(DonationMethod.BankTransfer);
-        if (GooglePayUrl.Length > 0) methods.Add(DonationMethod.GooglePay);
         if (CardUrl.Length > 0) methods.Add(DonationMethod.Card);
         Methods = methods;
     }
@@ -70,7 +77,7 @@ public sealed class DonationOptions
     public string UrlFor(DonationMethod method) => method switch
     {
         DonationMethod.PayPal => PayPalUrl,
-        DonationMethod.GooglePay => GooglePayUrl,
+        DonationMethod.KoFi => KoFiUrl,
         DonationMethod.Card => CardUrl,
         _ => string.Empty
     };
@@ -89,7 +96,7 @@ public sealed class DonationOptions
             if (root.TryGetProperty("bankTransfer", out var b) && b.ValueKind == JsonValueKind.Object)
                 bank = new BankTransferDetails(Text(b, "accountHolder"), Text(b, "iban"), Text(b, "reference"));
 
-            return new DonationOptions(Text(root, "paypalUrl"), bank, Text(root, "googlePayUrl"), Text(root, "cardUrl"));
+            return new DonationOptions(Text(root, "paypalUrl"), Text(root, "kofiUrl"), bank, Text(root, "cardUrl"));
         }
         catch (JsonException)
         {
