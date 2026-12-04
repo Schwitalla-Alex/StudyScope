@@ -12,11 +12,13 @@ public class DonationOptionsTests
     private const string ExampleIban = "DE89 3704 0044 0532 0130 00";
 
     [Test]
-    public void ConfiguredDonation_HasPayPalKoFiAndBankTransfer()
+    public void ConfiguredDonation_HasAllFourMethods()
     {
         var options = DonationOptions.Current;
-        Assert.That(options.Methods, Is.EqualTo(new[] { DonationMethod.PayPal, DonationMethod.KoFi, DonationMethod.BankTransfer }),
-            "Die Kachel „Karte / Google Pay / Apple Pay“ bleibt ausgeblendet, bis der Payment Link eingetragen ist.");
+        Assert.That(options.Methods,
+            Is.EqualTo(new[] { DonationMethod.PayPal, DonationMethod.KoFi, DonationMethod.BankTransfer, DonationMethod.Card }),
+            "PayPal, Ko-fi, Überweisung und Karte (Stripe Payment Link) müssen in donation.json gültig eingetragen sein.");
+        Assert.That(options.CardUrl, Does.StartWith("https://buy.stripe.com/"), "cardUrl ist der Stripe Payment Link.");
         Assert.That(options.BankTransfer, Is.Not.Null, "Kontoinhaber, IBAN (Prüfziffer!) und Verwendungszweck in donation.json prüfen.");
         Assert.That(options.BankTransfer!.Reference, Is.EqualTo("Spende StudyScope"));
         Assert.That(options.BankTransfer.AccountHolder, Is.Not.Empty);
