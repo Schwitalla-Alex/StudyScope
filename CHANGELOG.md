@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.16.2] – 2026-12-04
+
+Arabische Texte zeigen lateinische Namen jetzt in der richtigen Reihenfolge – auch die neue Spendenkachel.
+
+*English summary:* **Arabic: Latin names in the right order:** When an Arabic text contains several Latin names separated only by a slash, comma, dash or brackets, each name is now isolated on its own. The donation tile “بطاقة / Google Pay / Apple Pay”, for example, now displays correctly even when it wraps (previously “Google Pay / / بطاقة”). 18 texts were affected, including the donation dialog, export settings, video export, offline voice and web search.
+
 ### Behoben
 - **Arabisch: lateinische Namen in richtiger Reihenfolge:** Stehen in einem arabischen Text mehrere lateinische Namen, die nur durch Schrägstrich, Komma, Gedankenstrich oder Klammern getrennt sind, werden sie jetzt einzeln isoliert. So erscheint z. B. die Spendenkachel „بطاقة / Google Pay / Apple Pay“ auch mit Zeilenumbruch richtig (vorher „Google Pay / / بطاقة“). Betroffen waren 18 Texte, u. a. Spendendialog, Export-Einstellungen, Video-Export, Offline-Stimme und Websuche.
 
