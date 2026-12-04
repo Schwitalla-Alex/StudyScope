@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.16.0] – 2026-12-04
+
+Spenden geht jetzt auch über Ko-fi – einmalig oder monatlich.
+
+*English summary:* **Donate via Ko-fi:** In “☰ › Help › Support StudyScope”, Ko-fi (“One-time or monthly”) is now the second tile next to PayPal; the tiles are arranged in two columns, with the bank transfer in the second row. PayPal stays preselected. A shared tile “Card / Google Pay / Apple Pay” is prepared and appears as soon as its payment link is added. All texts are available in all 25 languages.
+
 ### Neu
 - **Spenden über Ko-fi:** Im Dialog „☰ › Hilfe › StudyScope unterstützen“ steht Ko-fi („Einmalig oder monatlich“) als zweite Kachel neben PayPal; die Kacheln stehen jetzt in einem Raster mit zwei Spalten, die Überweisung in der zweiten Zeile. PayPal bleibt vorausgewählt. Vorbereitet ist eine gemeinsame Kachel „Karte / Google Pay / Apple Pay“, die erscheint, sobald der Zahlungslink eingetragen ist. Texte in allen 25 Sprachen.
 
