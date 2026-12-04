@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Spenden mit Karte, Google Pay oder Apple Pay:** Im Dialog „☰ › Hilfe › StudyScope unterstützen“ ist die Kachel „Karte / Google Pay / Apple Pay“ jetzt freigeschaltet; sie öffnet die Zahlungsseite von Stripe im Browser. StudyScope verarbeitet selbst keine Zahlungsdaten.
+
 ## [1.16.0] – 2026-12-04
 
 Spenden geht jetzt auch über Ko-fi – einmalig oder monatlich.
