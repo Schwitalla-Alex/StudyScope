@@ -448,7 +448,7 @@
   <data name="WebSearch_TestFailed" xml:space="preserve"><value>فشل الاختبار: {error}</value></data>
   <data name="WebSearch_Saved" xml:space="preserve"><value>✓ تم حفظ إعدادات البحث على الويب.</value></data>
   <data name="WebSearch_KeyMissing" xml:space="preserve"><value>يرجى إدخال مفتاح API الخاص بـ Tavily.</value></data>
-  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>يرجى إدخال عنوان صالح لمثيل SearXNG (http أو https، مثل http://localhost:8888).</value></data>
+  <data name="WebSearch_UrlInvalid" xml:space="preserve"><value>يرجى إدخال عنوان صالح لمثيل ⁦SearXNG⁩ (⁦http⁩ أو https، مثل http://localhost:8888).</value></data>
   <data name="WebSearch_Verifying" xml:space="preserve"><value>جارٍ التحقق من الوصول إلى {provider}…</value></data>
   <data name="WebSearch_SavedVerified" xml:space="preserve"><value>✓ تم التحقق من الوصول إلى {provider} وحفظ الإعدادات.</value></data>
   <data name="WebSearch_Usage" xml:space="preserve"><value>المستخدم هذا الشهر وفقًا لـ Tavily: {used} من أصل {limitCount, plural, zero {{limit} رصيد} one {رصيد واحد} two {رصيدين} few {{limit} أرصدة} many {{limit} رصيدًا} other {{limit} رصيد}}. قد يحتسب Tavily بعض عمليات البحث الجديدة لاحقًا.</value></data>
@@ -497,7 +497,7 @@
   <data name="OfflineVoice_RemoveFailed" xml:space="preserve"><value>تعذّرت إزالة {item} بالكامل (هل الملف قيد الاستخدام؟). يرجى إنهاء عمليات الإنشاء الجارية وإعادة المحاولة.</value></data>
   <data name="OfflineVoice_PlatformNotSupported" xml:space="preserve"><value>يتوفر الصوت دون اتصال (ملفات صوتية تنشأ محليًا ومجانًا) لنظامي Windows وLinux (64 بت، x64). على هذا النظام، يمكن استخدام صوت النظام أو Gemini TTS.</value></data>
   <data name="OfflineVoice_SystemTooOld" xml:space="preserve"><value>نظام Linux هذا قديم جدًا بالنسبة إلى الصوت دون اتصال (glibc {found}، والمطلوب {required} أو أحدث). يعمل على Ubuntu 22.04 أو Debian 12 أو Fedora 35 أو أحدث – وحتى ذلك الحين يمكن استخدام صوت النظام أو Gemini TTS.</value></data>
-  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>مكتبة وقت تشغيل Microsoft Visual C++ (x64) اللازمة للصوت دون اتصال مفقودة. لا يتضمنها StudyScope – يرجى تثبيتها باستخدام برنامج التثبيت الرسمي من Microsoft، ثم إعادة التحقق.</value></data>
+  <data name="OfflineVoice_RuntimeMissing" xml:space="preserve"><value>مكتبة وقت تشغيل ⁦Microsoft Visual C++⁩ (⁦x64⁩) اللازمة للصوت دون اتصال مفقودة. لا يتضمنها StudyScope – يرجى تثبيتها باستخدام برنامج التثبيت الرسمي من Microsoft، ثم إعادة التحقق.</value></data>
   <data name="OfflineVoice_EngineNotPublished" xml:space="preserve"><value>برنامج الصوت دون اتصال غير متاح بعد لهذا الإصدار من StudyScope.</value></data>
   <data name="OfflineVoice_LinkFailed" xml:space="preserve"><value>تعذّر فتح العنوان: {url}</value></data>
   <data name="OfflineVoice_RemoveVoicesFirst" xml:space="preserve"><value>لا حاجة إلى البرنامج إلا مع الأصوات؛ يمكن إزالته عند التوقف عن استخدام الصوت دون اتصال.</value></data>

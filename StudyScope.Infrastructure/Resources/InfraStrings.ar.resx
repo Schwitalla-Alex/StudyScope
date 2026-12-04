@@ -40,10 +40,10 @@
   <data name="Ffmpeg_Missing" xml:space="preserve"><value>ينقص ffmpeg هذا: {codecs}. يرجى تثبيت إصدار كامل – {hint}</value></data>
   <data name="Ffmpeg_NotFoundCustom" xml:space="preserve"><value>لم يتم العثور على ffmpeg في «{path}» أو أنه لا يبدأ – ولم يتم العثور عليه في أي مكان آخر على هذا الكمبيوتر.</value></data>
   <data name="Ffmpeg_NotFoundWindows" xml:space="preserve"><value>لم يتم العثور على ffmpeg على هذا الكمبيوتر (PATH، مجلد WinGet).</value></data>
-  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>لم يتم العثور على ffmpeg على هذا الكمبيوتر (PATH، /usr/bin).</value></data>
+  <data name="Ffmpeg_NotFoundLinux" xml:space="preserve"><value>لم يتم العثور على ffmpeg على هذا الكمبيوتر (⁦PATH⁩، ⁦/usr/bin⁩).</value></data>
   <data name="Ffmpeg_StartFailed" xml:space="preserve"><value>تعذّر بدء تشغيل ffmpeg: {error}</value></data>
   <data name="Ffmpeg_Failed" xml:space="preserve"><value>توقف ffmpeg بسبب خطأ (الرمز {code}). لم يتم حفظ أي ملف جزئي. يرجى التحقق من المساحة الحرة على القرص وأذونات الكتابة في المجلد الوجهة، والرسالة التقنية موجودة في التفاصيل.</value></data>
-  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>ينقص ffmpeg هذا مشفّر MP3 (libmp3lame). {hint}</value></data>
+  <data name="Ffmpeg_NoMp3" xml:space="preserve"><value>ينقص ffmpeg هذا مشفّر ⁦MP3⁩ (⁦libmp3lame⁩). {hint}</value></data>
   <data name="Mp4_NoH264" xml:space="preserve"><value>لا يستطيع ffmpeg هذا كتابة ملفات MP4 بترميز H.264 وAAC.</value></data>
   <data name="Mp4_FontconfigHint" xml:space="preserve"><value>في Linux يحتاج التصدير بتنسيق MP4 إلى مكتبة fontconfig: «sudo apt install libfontconfig1»، ثم إعادة تشغيل StudyScope.</value></data>
   <data name="Mp4_ReinstallHint" xml:space="preserve"><value>يرجى إعادة تثبيت StudyScope (الملف libSkiaSharp مفقود أو تالف).</value></data>
@@ -66,7 +66,7 @@
   <data name="Wav_FormatMismatch" xml:space="preserve"><value>للأجزاء الصوتية تنسيقات مختلفة ({rate} Hz، عدد القنوات: {channels} مقابل {otherRate} Hz، عدد القنوات: {otherChannels}).</value></data>
   <data name="WebSearch_TavilyNoKey" xml:space="preserve"><value>مفتاح API لـ Tavily مفقود. يرجى إدخاله في الإعدادات › البحث على الويب.</value></data>
   <data name="WebSearch_SearxngInvalidUrl" xml:space="preserve"><value>عنوان مثيل SearXNG غير صالح. يُسمح فقط بعناوين http وhttps، على سبيل المثال http://localhost:8888.</value></data>
-  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>يرفض مثيل SearXNG الطلبات بتنسيق JSON (HTTP 403). يجب تفعيل تنسيق JSON في المثيل (search › formats: json في settings.yml).</value></data>
+  <data name="WebSearch_SearxngJsonDisabled" xml:space="preserve"><value>يرفض مثيل SearXNG الطلبات بتنسيق ⁦JSON⁩ (⁦HTTP 403⁩). يجب تفعيل تنسيق JSON في المثيل (search › formats: json في settings.yml).</value></data>
   <data name="WebSearch_SearxngNoJson" xml:space="preserve"><value>لم يُرجع مثيل SearXNG بيانات JSON. يرجى التحقق من العنوان ومن تفعيل تنسيق JSON في المثيل.</value></data>
   <data name="Tts_ReadyLockedKey" xml:space="preserve"><value>جاهز – المفتاح موجود في حلقة المفاتيح المقفلة وسيتم إلغاء قفلها عند الإنشاء.</value></data>
   <data name="Piper_DisplayName" xml:space="preserve"><value>صوت دون اتصال (Piper، محلي)</value></data>
@@ -78,7 +78,7 @@
   <data name="Piper_LinuxTooOld" xml:space="preserve"><value>لا يمكن تشغيل برنامج الصوت دون اتصال على نظام Linux هذا لأن إحدى مكتبات النظام قديمة جدًا ({requirement}). يتطلب الصوت دون اتصال Ubuntu 22.04 أو Debian 12 أو Fedora 35 أو أحدث.</value></data>
   <data name="Piper_LinuxLibraryMissing" xml:space="preserve"><value>تنقص برنامج الصوت دون اتصال مكتبة ({library}). إذا كانت مكتبة نظام، فيرجى تثبيتها عبر مدير الحزم، وإلا فيرجى إزالة البرنامج في ⚙️ الإعدادات › تحويل النص إلى كلام وتنزيله من جديد.</value></data>
   <data name="Piper_LinuxNotExecutable" xml:space="preserve"><value>لا يُسمح بتشغيل برنامج الصوت دون اتصال. هل يقع المجلد الرئيسي على محرك أقراص مُركّب بالخيار «noexec»؟ وإلا فيرجى إزالة البرنامج في ⚙️ الإعدادات › تحويل النص إلى كلام وتنزيله من جديد.</value></data>
-  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>برنامج الصوت دون اتصال غير مناسب لهذا النظام. فهو يتطلب Linux (x64) مع glibc، مثل Ubuntu أو Debian أو Fedora.</value></data>
+  <data name="Piper_LinuxWrongSystem" xml:space="preserve"><value>برنامج الصوت دون اتصال غير مناسب لهذا النظام. فهو يتطلب ⁦Linux⁩ (⁦x64⁩) مع glibc، مثل Ubuntu أو Debian أو Fedora.</value></data>
   <data name="Piper_LinuxSignal" xml:space="preserve"><value>أنهى النظام برنامج الصوت دون اتصال (الإشارة {signal})، على سبيل المثال بسبب نقص الذاكرة. يرجى إغلاق البرامج الأخرى وإعادة المحاولة.</value></data>
   <data name="Piper_ProbeTimeout" xml:space="preserve"><value>لم يستجب برنامج الصوت دون اتصال أثناء التشغيل التجريبي ولم يتم إعداده. يرجى إعادة المحاولة.</value></data>
   <data name="Piper_RuntimeMissing" xml:space="preserve"><value>وقت تشغيل Microsoft Visual C++ مفقود.</value></data>

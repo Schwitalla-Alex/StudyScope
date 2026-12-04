@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Behoben
+- **Arabisch: lateinische Namen in richtiger Reihenfolge:** Stehen in einem arabischen Text mehrere lateinische Namen, die nur durch Schrägstrich, Komma, Gedankenstrich oder Klammern getrennt sind, werden sie jetzt einzeln isoliert. So erscheint z. B. die Spendenkachel „بطاقة / Google Pay / Apple Pay“ auch mit Zeilenumbruch richtig (vorher „Google Pay / / بطاقة“). Betroffen waren 18 Texte, u. a. Spendendialog, Export-Einstellungen, Video-Export, Offline-Stimme und Websuche.
+
 ## [1.16.1] – 2026-12-04
 
 Spenden geht jetzt auch mit Karte, Google Pay oder Apple Pay.

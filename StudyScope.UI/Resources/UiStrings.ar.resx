@@ -44,7 +44,7 @@
   <data name="Support_Method_KoFiHint" xml:space="preserve"><value>مرة واحدة أو شهريًا</value></data>
   <data name="Support_Method_Bank" xml:space="preserve"><value>تحويل مصرفي</value></data>
   <data name="Support_Method_BankHint" xml:space="preserve"><value>عرض البيانات المصرفية (SEPA)</value></data>
-  <data name="Support_Method_Card" xml:space="preserve"><value>بطاقة / Google Pay / Apple Pay</value></data>
+  <data name="Support_Method_Card" xml:space="preserve"><value>بطاقة / ⁦Google Pay⁩ / ⁦Apple Pay⁩</value></data>
   <data name="Support_Method_ProviderHint" xml:space="preserve"><value>يفتح صفحة مزوّد الدفع</value></data>
   <data name="Support_Continue" xml:space="preserve"><value>متابعة</value></data>
   <data name="Support_Bank_Intro" xml:space="preserve"><value>يُرجى إدخال هذه البيانات في نموذج التحويل لدى المصرف. لا حاجة إلى رمز BIC داخل منطقة SEPA.</value></data>
@@ -149,7 +149,7 @@
   <data name="Settings_ApiKeyPlaceholder" xml:space="preserve"><value>أدخل مفتاح API هنا…</value></data>
   <data name="Settings_FetchModels" xml:space="preserve"><value>🔄 جلب النماذج عبر الإنترنت</value></data>
   <data name="Settings_Model" xml:space="preserve"><value>تحديد النموذج:</value></data>
-  <data name="Settings_ModelCustomPlaceholder" xml:space="preserve"><value>مثل: llama-3.3-70b-versatile، deepseek-chat…</value></data>
+  <data name="Settings_ModelCustomPlaceholder" xml:space="preserve"><value>مثل: ⁦llama-3.3-70b-versatile⁩، ⁦deepseek-chat⁩…</value></data>
   <data name="Settings_LocalHint" xml:space="preserve"><value>ℹ️ يرجى التأكد من تشغيل {provider}، ثم النقر على &lt;strong&gt;«البحث عن النماذج»&lt;/strong&gt; في الأعلى.</value></data>
   <data name="Settings_CloudHint" xml:space="preserve"><value>⚠️ يرجى إدخال مفتاح API أولًا، ثم النقر على &lt;strong&gt;«جلب النماذج عبر الإنترنت»&lt;/strong&gt; في الأعلى.</value></data>
   <data name="Settings_ResetTitle" xml:space="preserve"><value>إعادة تعيين كل الحقول</value></data>
@@ -177,12 +177,12 @@
   <data name="Speech_Test" xml:space="preserve"><value>🔌 اختبار الاتصال</value></data>
   <data name="Export_Searching" xml:space="preserve"><value>جارٍ البحث عن ffmpeg…</value></data>
   <data name="Export_PathLabel" xml:space="preserve"><value>مسار ffmpeg (اختياري):</value></data>
-  <data name="Export_PathPlaceholderLinux" xml:space="preserve"><value>فارغ = بحث تلقائي (PATH، /usr/bin)</value></data>
+  <data name="Export_PathPlaceholderLinux" xml:space="preserve"><value>فارغ = بحث تلقائي (⁦PATH⁩، ⁦/usr/bin⁩)</value></data>
   <data name="Export_PathPlaceholderWindows" xml:space="preserve"><value>فارغ = بحث تلقائي (PATH، مجلد WinGet)</value></data>
   <data name="Export_PathHint" xml:space="preserve"><value>مطلوب فقط إذا لم يتم العثور على ffmpeg تلقائيًا – مثل &lt;code&gt;{example}&lt;/code&gt; أو المجلد الذي يحتوي على ffmpeg.</value></data>
   <data name="Export_InstallTitle" xml:space="preserve"><value>تثبيت ffmpeg</value></data>
   <data name="Export_InstallWindows" xml:space="preserve"><value>Windows: افتح موجه الأوامر وأدخل &lt;code&gt;{command}&lt;/code&gt;، ثم أعد تشغيل StudyScope (أو استخدم «البحث عن ffmpeg/اختباره» هنا).</value></data>
-  <data name="Export_InstallLinux" xml:space="preserve"><value>Linux (Ubuntu/Debian): &lt;code&gt;{command}&lt;/code&gt;، وFedora: &lt;code&gt;sudo dnf install ffmpeg&lt;/code&gt;.</value></data>
+  <data name="Export_InstallLinux" xml:space="preserve"><value>⁦Linux⁩ (⁦Ubuntu/Debian⁩): &lt;code&gt;{command}&lt;/code&gt;، وFedora: &lt;code&gt;sudo dnf install ffmpeg&lt;/code&gt;.</value></data>
   <data name="Export_TestTitle" xml:space="preserve"><value>يبحث عن ffmpeg باستخدام المسار المُدخل (فارغ = تلقائي) ويتحقق من MP4/MP3 – دون حفظ</value></data>
   <data name="Export_Testing" xml:space="preserve"><value>جارٍ البحث…</value></data>
   <data name="Export_Test" xml:space="preserve"><value>🔎 البحث عن ffmpeg/اختباره</value></data>
@@ -292,7 +292,7 @@
   <data name="Presentation_FromMindmapTitle" xml:space="preserve"><value>اشتقاق الشرائح من الخريطة الذهنية لملف التعريف هذا (دون ذكاء اصطناعي، فورًا)</value></data>
   <data name="Presentation_PresentTitle" xml:space="preserve"><value>بدء العرض من الشريحة الأولى (Esc للإنهاء)</value></data>
   <data name="Presentation_PrintTitle" xml:space="preserve"><value>طباعة الشرائح أو حفظها بتنسيق PDF (شريحة واحدة في كل صفحة)</value></data>
-  <data name="Presentation_PptxTitle" xml:space="preserve"><value>حفظ كملف PowerPoint (.pptx) – مع ملاحظات المتحدث</value></data>
+  <data name="Presentation_PptxTitle" xml:space="preserve"><value>حفظ كملف ⁦PowerPoint⁩ (⁦.pptx⁩) – مع ملاحظات المتحدث</value></data>
   <data name="Presentation_DeleteTitle" xml:space="preserve"><value>حذف العرض التقديمي لملف التعريف هذا</value></data>
   <data name="Presentation_GeneratingInfo" xml:space="preserve"><value>📽️ يهيكل الذكاء الاصطناعي المحتوى ويصوغ الشرائح…</value></data>
   <data name="Presentation_Empty" xml:space="preserve"><value>لا يوجد عرض تقديمي بعد.</value></data>
@@ -620,13 +620,13 @@
   <data name="Video_ExportTextTitle" xml:space="preserve"><value>حفظ التعليق الصوتي كملف نصي</value></data>
   <data name="Video_ExportMarkdownTitle" xml:space="preserve"><value>حفظ التعليق الصوتي بتنسيق Markdown</value></data>
   <data name="Video_HtmlTitle" xml:space="preserve"><value>حفظ كصفحة ويب تفاعلية – تعمل الشرائح والنقاط والصوت في المستعرض حتى دون StudyScope</value></data>
-  <data name="Video_Mp4Title" xml:space="preserve"><value>حفظ كفيديو MP4 (1920 × 1080، H.264) – يعمل على أي جهاز ويمكن رفعه</value></data>
+  <data name="Video_Mp4Title" xml:space="preserve"><value>حفظ كفيديو ⁦MP4⁩ (⁦1920 × 1080⁩، ⁦H.264⁩) – يعمل على أي جهاز ويمكن رفعه</value></data>
   <data name="Video_Mp4Reason" xml:space="preserve"><value>🎞️ MP4: {reason}</value></data>
-  <data name="Video_Mp4ConfirmTitle" xml:space="preserve"><value>🎞️ حفظ الفيديو بتنسيق MP4 (1920 × 1080)</value></data>
+  <data name="Video_Mp4ConfirmTitle" xml:space="preserve"><value>🎞️ حفظ الفيديو بتنسيق ⁦MP4⁩ (⁦1920 × 1080⁩)</value></data>
   <data name="Video_NoAudioHint" xml:space="preserve"><value>🔇 {reason} للحصول على صوت يرجى إنشاء الصوت باستخدام Gemini TTS أولًا.</value></data>
   <data name="Video_Mp4Explanation" xml:space="preserve"><value>تبدو الشرائح كما في علامة التبويب هذه، وتظهر النقاط واحدة تلو الأخرى، مع انتقال تدريجي بين الشرائح. بيانات الوقت والحجم تقديرية.</value></data>
   <data name="Video_SaveMp4" xml:space="preserve"><value>💾 حفظ MP4…</value></data>
-  <data name="Video_Mp3TrackTitle" xml:space="preserve"><value>حفظ المسار الصوتي فقط بتنسيق MP3 (64 kbit/s، أحادي)</value></data>
+  <data name="Video_Mp3TrackTitle" xml:space="preserve"><value>حفظ المسار الصوتي فقط بتنسيق ⁦MP3⁩ (⁦64 kbit/s⁩، أحادي)</value></data>
   <data name="Video_Mp3Track" xml:space="preserve"><value>🎵 المسار الصوتي فقط (MP3)…</value></data>
   <data name="Video_HtmlConfirmTitle" xml:space="preserve"><value>🌐 حفظ الفيديو كملف HTML تفاعلي</value></data>
   <data name="Video_HtmlSize" xml:space="preserve"><value>حجم الملف التقريبي: &lt;b&gt;{size}&lt;/b&gt;</value></data>
@@ -706,7 +706,7 @@
   <data name="Appearance_ZoomIn" xml:space="preserve"><value>تكبير</value></data>
   <data name="Appearance_ZoomOut" xml:space="preserve"><value>تصغير</value></data>
   <data name="Appearance_ZoomReset" xml:space="preserve"><value>الحجم الافتراضي</value></data>
-  <data name="Appearance_ZoomHint" xml:space="preserve"><value>يكبّر الواجهة بأكملها أو يصغّرها ويسري فورًا. ممكن أيضًا باستخدام Ctrl + عجلة الماوس أو Ctrl + Plus / Ctrl + Minus، ويعيد Ctrl + 0 الحجم الافتراضي.</value></data>
+  <data name="Appearance_ZoomHint" xml:space="preserve"><value>يكبّر الواجهة بأكملها أو يصغّرها ويسري فورًا. ممكن أيضًا باستخدام Ctrl + عجلة الماوس أو ⁦Ctrl + Plus⁩ / ⁦Ctrl + Minus⁩، ويعيد Ctrl + 0 الحجم الافتراضي.</value></data>
   <data name="Appearance_LanguageOverride" xml:space="preserve"><value>تم تعيين اللغة حاليًا إلى «{culture}» بواسطة متغير البيئة {variable}. يتم حفظ اختيارك ويسري بمجرد إزالة المتغير.</value></data>
   <data name="Settings_OutputLanguage" xml:space="preserve"><value>لغة نتائج الذكاء الاصطناعي:</value></data>
   <data name="Settings_Tab_WebSearch" xml:space="preserve"><value>🌐 البحث على الويب</value></data>
@@ -744,7 +744,7 @@
   <data name="Offline_Recheck" xml:space="preserve"><value>إعادة التحقق</value></data>
   <data name="Offline_License" xml:space="preserve"><value>الترخيص: {license} · {attribution}</value></data>
   <data name="Offline_Folder" xml:space="preserve"><value>موقع الحفظ: {path}</value></data>
-  <data name="Offline_Notice" xml:space="preserve"><value>يعمل Piper (piper1-gpl، GPL-3.0) كبرنامج مستقل، وتتوفر التعليمات البرمجية المصدر ونصوص الترخيص في الإصدار «piper-engine-{version}» الخاص بـ StudyScope على GitHub.</value></data>
+  <data name="Offline_Notice" xml:space="preserve"><value>يعمل ⁦Piper⁩ (⁦piper1-gpl⁩، ⁦GPL-3.0⁩) كبرنامج مستقل، وتتوفر التعليمات البرمجية المصدر ونصوص الترخيص في الإصدار «piper-engine-{version}» الخاص بـ StudyScope على GitHub.</value></data>
   <data name="Offline_ProgramVersion" xml:space="preserve"><value>Piper {version}</value></data>
   <data name="Gemini_Title" xml:space="preserve"><value>☁️ Gemini TTS (سحابي)</value></data>
   <data name="Speech_SetupOffline" xml:space="preserve"><value>⚙️ إعداد الصوت دون اتصال (الإعدادات › تحويل النص إلى كلام)</value></data>
@@ -760,7 +760,7 @@
   <data name="Speech_UpdateOffline" xml:space="preserve"><value>⚙️ تحديث الصوت دون اتصال (الإعدادات › تحويل النص إلى كلام)</value></data>
   <data name="Offline_UpdateNow" xml:space="preserve"><value>تحديث الآن</value></data>
   <data name="Common_FormatText" xml:space="preserve"><value>نص</value></data>
-  <data name="About_ArchitectureStack" xml:space="preserve"><value>Photino.NET، Blazor، مسار RAG</value></data>
+  <data name="About_ArchitectureStack" xml:space="preserve"><value>⁦Photino.NET⁩، ⁦Blazor⁩، مسار RAG</value></data>
   <data name="Audio_LiveWithOfflineVoice" xml:space="preserve"><value>▶ يقرأ بالصوت دون اتصال: يتم الإنشاء جزءًا تلو الآخر على هذا الكمبيوتر، دون ملف صوتي. لا يلزم الملف الصوتي إلا للتصدير والتقارير.</value></data>
   <data name="Audio_FileOutdatedLive" xml:space="preserve"><value>✏️ تم تغيير النص بعد إنشاء الملف الصوتي. ▶ يقرأ النسخة الجديدة بالصوت دون اتصال؛ يرجى إعادة إنشاء الملف الصوتي للتصدير والتقارير.</value></data>
   <data name="Chat_SaveAsDocument" xml:space="preserve"><value>📄 حفظ كمستند</value></data>
