@@ -166,6 +166,56 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
 
+  manual:
+    name: Bedienungsanleitung (PDF)
+    # Bei jedem Lauf: So fällt ein PDF-Fehler schon im Pull Request auf. Chrome und Node bringt der Runner mit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Quellcode holen
+        uses: actions/checkout@v7
+
+      - name: .NET 10 einrichten
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+
+      # Schriften auch für Arabisch, Chinesisch, Japanisch und die Symbole der Knöpfe
+      - name: Schriften installieren
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji fonts-dejavu-core
+
+      - name: Hilfeseiten und PDF erzeugen
+        run: |
+          dotnet run --project StudyScope.Manual -c Release -- . "$RUNNER_TEMP/hilfe"
+          node build/handbuch/pdf.mjs "$RUNNER_TEMP/hilfe" "$RUNNER_TEMP/pdf" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Platzhalter statt der echten Pakete: Fehler im Release-Text fallen so vor dem Tag auf
+      - name: Release-Text und Prüfsummen proben
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content Directory.Build.props -Raw)).SelectSingleNode("//Version").InnerText
+          $dist = Join-Path $env:RUNNER_TEMP "dist"
+          New-Item -ItemType Directory $dist | Out-Null
+          Copy-Item "$env:RUNNER_TEMP/pdf/*.pdf" $dist
+          foreach ($name in "StudyScope-$version-Setup.exe", "StudyScope-$version-linux-x64.tar.gz") { Set-Content (Join-Path $dist $name) "Probe" }
+          ./.github/scripts/release-notes.ps1 -Version $version -PackageDirectory $dist -OutFile "$env:RUNNER_TEMP/release-notes.md"
+          $notes = Get-Content "$env:RUNNER_TEMP/release-notes.md" -Raw
+          foreach ($pdf in Get-ChildItem $dist -Filter *.pdf) { if (-not $notes.Contains($pdf.Name)) { throw "$($pdf.Name) fehlt im Release-Text." } }
+          Push-Location $dist
+          sha256sum -c SHA256SUMS.txt
+          if ($LASTEXITCODE -ne 0) { throw "SHA256SUMS.txt stimmt nicht." }
+
+      - name: PDF hochladen
+        uses: actions/upload-artifact@v7
+        with:
+          name: bedienungsanleitung-pdf
+          path: ${{ runner.temp }}/pdf/StudyScope-Manual-*.pdf
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
+
   packages:
     name: Installationspaket
     # Nicht bei jedem Pull Request – nur nach dem Merge auf master, auf Knopfdruck, beim Release (Tag) und in

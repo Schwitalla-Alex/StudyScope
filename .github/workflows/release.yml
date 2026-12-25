@@ -66,6 +66,12 @@ jobs:
           merge-multiple: true
           path: dist
 
+      - name: Bedienungsanleitung (PDF) holen
+        uses: actions/download-artifact@v8
+        with:
+          name: bedienungsanleitung-pdf
+          path: dist
+
       - name: Release-Text und Prüfsummen erstellen
         shell: pwsh
         run: ./.github/scripts/release-notes.ps1 -Version "$env:VERSION" -PackageDirectory dist -OutFile release-notes.md
@@ -77,6 +83,7 @@ jobs:
             "dist/StudyScope-$VERSION-linux-x64.tar.gz" \
             "dist/StudyScope-Setup.exe" \
             "dist/StudyScope-linux-x64.tar.gz" \
+            dist/StudyScope-Manual-*.pdf \
             "dist/SHA256SUMS.txt" \
             --draft --verify-tag \
             --title "StudyScope $VERSION" \

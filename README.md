@@ -77,6 +77,12 @@ cd StudyScope-*-linux-x64
 bash install.sh
 ```
 
+### Bedienungsanleitung
+Die Anleitung erklärt alles Schritt für Schritt und mit Bildern. In der App öffnen Sie sie mit **F1** oder über **☰ ➔ Hilfe ➔ Bedienungsanleitung**. Zum Ausdrucken gibt es sie ab Version 1.17.0 als PDF:
+
+- Deutsch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-de.pdf>
+- Englisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-en.pdf>
+
 ### Download prüfen (SHA-256)
 Zu jedem Release stehen in der Beschreibung die SHA-256-Prüfsummen der Dateien, zusätzlich liegt die Datei `SHA256SUMS.txt` bei. Stimmt die Prüfsumme Ihrer heruntergeladenen Datei mit der angegebenen überein, ist die Datei vollständig und unverändert.
 
