@@ -103,15 +103,15 @@
   <data name="GenStatus_NoContent_Tip" xml:space="preserve"><value>يرجى التحقق من أن الملفات لا تزال موجودة وتحتوي على نص (ملفات PDF الممسوحة ضوئيًا دون التعرف على النص تحتوي على صور فقط).</value></data>
   <data name="GenStatus_EmptyResponse" xml:space="preserve"><value>⚠️ لم يقدّم الذكاء الاصطناعي أي إجابة.</value></data>
   <data name="GenStatus_EmptyResponse_TipLocal" xml:space="preserve"><value>للنماذج المحلية: هل Ollama أو LM Studio قيد التشغيل وهل تم تحميل النموذج؟</value></data>
-  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ أبلغت خدمة الذكاء الاصطناعي عن خطأ، لذا تعذّر إنشاء {subject, select, mindmap {الخريطة الذهنية} presentation {العرض التقديمي} topicList {قائمة المواضيع} quiz {الاختبار} audioScript {نص الحلقة الصوتية} dataTable {جدول البيانات} newRows {صفوف جديدة} report {التقرير} videoScript {نص الفيديو} other {أي نتيجة}}.</value></data>
+  <data name="GenStatus_ServiceError" xml:space="preserve"><value>⚠️ أبلغت خدمة الذكاء الاصطناعي عن خطأ، لذا تعذّر إنشاء {subject, select, mindmap {الخريطة الذهنية} presentation {العرض التقديمي} topicList {قائمة الموضوعات} quiz {الاختبار} audioScript {نص الحلقة الصوتية} dataTable {جدول البيانات} newRows {صفوف جديدة} report {التقرير} videoScript {نص الفيديو} other {أي نتيجة}}.</value></data>
   <data name="GenStatus_ServiceMessage" xml:space="preserve"><value>رسالة الخدمة: «{message}»</value></data>
-  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ أجاب الذكاء الاصطناعي بنص عادي بدلًا من {subject, select, mindmap {خريطة ذهنية} presentation {عرض تقديمي} topicList {قائمة مواضيع} quiz {اختبار} audioScript {نص حلقة صوتية} dataTable {جدول بيانات} newRows {صفوف جديدة} report {تقرير} videoScript {نص فيديو} other {النتيجة المتوقعة}}.</value></data>
-  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ لم يعثر الذكاء الاصطناعي في المستندات على مواضيع تصلح لـ{subject, select, mindmap {خريطة ذهنية} presentation {عرض تقديمي} topicList {قائمة مواضيع} quiz {اختبار} audioScript {نص حلقة صوتية} dataTable {جدول بيانات} newRows {صفوف جديدة} report {تقرير} videoScript {نص فيديو} other {أي نتيجة}}.</value></data>
+  <data name="GenStatus_PlainText" xml:space="preserve"><value>⚠️ أجاب الذكاء الاصطناعي بنص عادي بدلًا من {subject, select, mindmap {خريطة ذهنية} presentation {عرض تقديمي} topicList {قائمة موضوعات} quiz {اختبار} audioScript {نص حلقة صوتية} dataTable {جدول بيانات} newRows {صفوف جديدة} report {تقرير} videoScript {نص فيديو} other {النتيجة المتوقعة}}.</value></data>
+  <data name="GenStatus_NoTopics" xml:space="preserve"><value>⚠️ لم يعثر الذكاء الاصطناعي في المستندات على موضوعات تصلح لـ{subject, select, mindmap {خريطة ذهنية} presentation {عرض تقديمي} topicList {قائمة موضوعات} quiz {اختبار} audioScript {نص حلقة صوتية} dataTable {جدول بيانات} newRows {صفوف جديدة} report {تقرير} videoScript {نص فيديو} other {أي نتيجة}}.</value></data>
   <data name="GenStatus_NoTopics_Tip" xml:space="preserve"><value>يرجى استخدام مستندات تحتوي على مزيد من النص المتصل.</value></data>
-  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ كانت إجابة الذكاء الاصطناعي غير مكتملة أو غير صالحة، لذا تعذّر إنشاء {subject, select, mindmap {الخريطة الذهنية} presentation {العرض التقديمي} topicList {قائمة المواضيع} quiz {الاختبار} audioScript {نص الحلقة الصوتية} dataTable {جدول البيانات} newRows {صفوف جديدة} report {التقرير} videoScript {نص الفيديو} other {أي نتيجة}}.</value></data>
+  <data name="GenStatus_InvalidJson" xml:space="preserve"><value>⚠️ كانت إجابة الذكاء الاصطناعي غير مكتملة أو غير صالحة، لذا تعذّر إنشاء {subject, select, mindmap {الخريطة الذهنية} presentation {العرض التقديمي} topicList {قائمة الموضوعات} quiz {الاختبار} audioScript {نص الحلقة الصوتية} dataTable {جدول البيانات} newRows {صفوف جديدة} report {التقرير} videoScript {نص الفيديو} other {أي نتيجة}}.</value></data>
   <data name="Mindmap_Create" xml:space="preserve"><value>إنشاء خريطة ذهنية</value></data>
-  <data name="Mindmap_Success" xml:space="preserve"><value>✓ تم إنشاء الخريطة الذهنية ({count, plural, zero {بلا مواضيع} one {موضوع واحد} two {موضوعان} few {# مواضيع} many {# موضوعًا} other {# موضوع}}). انقر على موضوع لعرض التفاصيل.</value></data>
-  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ تم إنشاء الخريطة الذهنية ({count, plural, zero {بلا مواضيع} one {موضوع واحد} two {موضوعان} few {# مواضيع} many {# موضوعًا} other {# موضوع}}). لكن إجابة الذكاء الاصطناعي كانت غير مكتملة أو غير صالحة، لذا قد تكون بعض المواضيع مفقودة.</value></data>
+  <data name="Mindmap_Success" xml:space="preserve"><value>✓ تم إنشاء الخريطة الذهنية ({count, plural, zero {بلا موضوعات} one {موضوع واحد} two {موضوعان} few {# موضوعات} many {# موضوعًا} other {# موضوع}}). انقر على موضوع لعرض التفاصيل.</value></data>
+  <data name="Mindmap_SuccessRepaired" xml:space="preserve"><value>✓ تم إنشاء الخريطة الذهنية ({count, plural, zero {بلا موضوعات} one {موضوع واحد} two {موضوعان} few {# موضوعات} many {# موضوعًا} other {# موضوع}}). لكن إجابة الذكاء الاصطناعي كانت غير مكتملة أو غير صالحة، لذا قد تكون بعض الموضوعات مفقودة.</value></data>
   <data name="Mindmap_SuccessRepaired_TipRegenerate" xml:space="preserve"><value>للحصول على خريطة ذهنية كاملة، انقر على «{button}» – يجيب الذكاء الاصطناعي بشكل مختلف قليلًا في كل مرة.</value></data>
   <data name="Mindmap_SuccessRepaired_TipFewer" xml:space="preserve"><value>فقط في حالة المواد الكبيرة جدًا: تحديد عدد أقل من المستندات حتى تكون الإجابة أقصر.</value></data>
   <data name="Mindmap_NoDocuments" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي لإنشاء خريطة ذهنية.</value></data>
@@ -130,7 +130,7 @@
   <data name="Presentation_SourceInfoWithSources" xml:space="preserve"><value>{count, plural, zero {لا توجد شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}، تم الإنشاء {origin, select, mindmap {من الخريطة الذهنية} other {بواسطة الذكاء الاصطناعي}} بتاريخ {date} – المصادر: {sources}</value></data>
   <data name="Presentation_NoDocuments" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي لإنشاء عرض تقديمي.</value></data>
   <data name="Presentation_Cancelled" xml:space="preserve"><value>تم إلغاء إنشاء العرض التقديمي.</value></data>
-  <data name="Presentation_Success" xml:space="preserve"><value>✓ تم إنشاء العرض التقديمي ({count, plural, zero {بلا شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}). يبدأ وضع العرض التقديمي بالنقر على «{button}».</value></data>
+  <data name="Presentation_Success" xml:space="preserve"><value>✓ تم إنشاء العرض التقديمي ({count, plural, zero {بلا شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}). يبدأ وضع التقديم بالنقر على «{button}».</value></data>
   <data name="Presentation_SuccessRepaired" xml:space="preserve"><value>✓ تم إنشاء العرض التقديمي ({count, plural, zero {بلا شرائح} one {شريحة واحدة} two {شريحتان} few {# شرائح} many {# شريحة} other {# شريحة}}). لكن إجابة الذكاء الاصطناعي كانت غير مكتملة أو غير صالحة، لذا قد تكون بعض الشرائح مفقودة.</value></data>
   <data name="Presentation_SuccessRepaired_Tip" xml:space="preserve"><value>للحصول على عرض تقديمي كامل، يرجى إعادة الإنشاء أو اختيار عدد أقل من الشرائح أو المستندات.</value></data>
   <data name="Presentation_Error" xml:space="preserve"><value>⚠️ تعذّر إنشاء العرض التقديمي: {error}</value></data>
@@ -143,7 +143,7 @@
   <data name="Presentation_PptxError" xml:space="preserve"><value>⚠️ تعذّر التصدير إلى PowerPoint: {error}</value></data>
   <data name="Presentation_PptxError_Tip" xml:space="preserve"><value>هل لا يزال الملف مفتوحًا في PowerPoint؟ يرجى إغلاقه وإعادة التصدير.</value></data>
   <data name="Quiz_NewTopic" xml:space="preserve"><value>➕ موضوع جديد</value></data>
-  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ اقتراح مواضيع</value></data>
+  <data name="Quiz_SuggestTopics" xml:space="preserve"><value>✨ اقتراح موضوعات</value></data>
   <data name="Quiz_Start" xml:space="preserve"><value>▶ بدء الاختبار</value></data>
   <data name="Quiz_FormNameMissing" xml:space="preserve"><value>يرجى إدخال اسم للموضوع.</value></data>
   <data name="Quiz_FormNameExists" xml:space="preserve"><value>يوجد موضوع باسم «{name}» بالفعل.</value></data>
@@ -152,18 +152,18 @@
   <data name="Quiz_TopicCreated" xml:space="preserve"><value>✓ تم إنشاء الموضوع «{name}». سيتم إنشاء الأسئلة عند أول اختبار.</value></data>
   <data name="Quiz_TopicDeleted" xml:space="preserve"><value>✓ تم حذف الموضوع «{name}».</value></data>
   <data name="Quiz_QuestionsReset" xml:space="preserve"><value>✓ تم تجاهل أسئلة «{name}». سيتم إنشاء أسئلة جديدة في الاختبار التالي.</value></data>
-  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي ليتمكن الذكاء الاصطناعي من اقتراح مواضيع.</value></data>
-  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 جارٍ قراءة المستندات والبحث عن مواضيع…</value></data>
-  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>تم إلغاء البحث عن المواضيع.</value></data>
-  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>لم يعثر الذكاء الاصطناعي إلا على مواضيع موجودة بالفعل.</value></data>
-  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ تعذّر البحث عن المواضيع: {error}</value></data>
-  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ تمت إضافة المواضيع المقترحة ({count, plural, zero {لا شيء} one {موضوع واحد} two {موضوعان} few {# مواضيع} many {# موضوعًا} other {# موضوع}}) وتحديدها للاختبار التالي.</value></data>
+  <data name="Quiz_SuggestNoDocuments" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي ليتمكن الذكاء الاصطناعي من اقتراح موضوعات.</value></data>
+  <data name="Quiz_SuggestProgress" xml:space="preserve"><value>🧠 جارٍ قراءة المستندات والبحث عن موضوعات…</value></data>
+  <data name="Quiz_SuggestCancelled" xml:space="preserve"><value>تم إلغاء البحث عن الموضوعات.</value></data>
+  <data name="Quiz_SuggestOnlyKnown" xml:space="preserve"><value>لم يعثر الذكاء الاصطناعي إلا على موضوعات موجودة بالفعل.</value></data>
+  <data name="Quiz_SuggestError" xml:space="preserve"><value>⚠️ تعذّر البحث عن الموضوعات: {error}</value></data>
+  <data name="Quiz_SuggestionsAccepted" xml:space="preserve"><value>✓ تمت إضافة الموضوعات المقترحة ({count, plural, zero {لا شيء} one {موضوع واحد} two {موضوعان} few {# موضوعات} many {# موضوعًا} other {# موضوع}}) وتحديدها للاختبار التالي.</value></data>
   <data name="Quiz_NoTopicSelected" xml:space="preserve"><value>⚠️ يرجى تحديد موضوع واحد على الأقل للاختبار.</value></data>
-  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>يمكن إنشاء موضوع عبر «{newTopic}» أو ترك الذكاء الاصطناعي يقترح مواضيع عبر «{suggest}».</value></data>
+  <data name="Quiz_NoTopicSelected_Tip" xml:space="preserve"><value>يمكن إنشاء موضوع عبر «{newTopic}» أو ترك الذكاء الاصطناعي يقترح موضوعات عبر «{suggest}».</value></data>
   <data name="Quiz_NoTypeSelected" xml:space="preserve"><value>⚠️ يرجى تحديد نوع واحد على الأقل من الأسئلة.</value></data>
   <data name="Quiz_GenerateProgress" xml:space="preserve"><value>✨ جارٍ إنشاء أسئلة حول «{topic}»… ({done} من {total} من الأسئلة الجديدة)</value></data>
-  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ لا توجد أسئلة للمواضيع وأنواع الأسئلة المحددة.</value></data>
-  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>يرجى تحديد مزيد من أنواع الأسئلة أو المواضيع.</value></data>
+  <data name="Quiz_NoQuestions" xml:space="preserve"><value>⚠️ لا توجد أسئلة للموضوعات وأنواع الأسئلة المحددة.</value></data>
+  <data name="Quiz_NoQuestions_Tip" xml:space="preserve"><value>يرجى تحديد مزيد من أنواع الأسئلة أو الموضوعات.</value></data>
   <data name="Quiz_Partial" xml:space="preserve"><value>تعذّر إنشاء أكثر من {count} من أصل {requested} من الأسئلة – يبدأ الاختبار بها.</value></data>
   <data name="Quiz_Partial_Tip" xml:space="preserve"><value>لمزيد من الأسئلة: إضافة مستندات أخرى إلى الموضوع أو اختيار نموذج أكبر.</value></data>
   <data name="Quiz_RunningNote" xml:space="preserve"><value>الاختبار قيد التشغيل. ملاحظة:</value></data>
@@ -351,7 +351,7 @@
   <data name="Video_SourcesMatch" xml:space="preserve"><value>تم الإنشاء من: {sources}</value></data>
   <data name="Video_SourcesMismatch" xml:space="preserve"><value>مصدر العرض التقديمي: {sources}. المحدد حاليًا: {selected}.</value></data>
   <data name="Video_NoDocumentChecked" xml:space="preserve"><value>لا يوجد مستند</value></data>
-  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ لا يوجد عرض تقديمي لملف التعريف هذا بعد. يمكن إنشاء عرض في علامة التبويب «العرض التقديمي» أو إنشاء شرائح جديدة هنا.</value></data>
+  <data name="Video_NoPresentation" xml:space="preserve"><value>⚠️ لا يوجد عرض تقديمي لملف التعريف هذا بعد. يمكن إنشاء عرض تقديمي في علامة التبويب «العرض التقديمي» أو إنشاء شرائح جديدة هنا.</value></data>
   <data name="Video_SelectDocument" xml:space="preserve"><value>⚠️ يرجى تحديد مستند واحد على الأقل في الشريط الجانبي لإنشاء شرائح جديدة.</value></data>
   <data name="Video_BusySlides" xml:space="preserve"><value>جارٍ تنظيم المحتوى وصياغة الشرائح…</value></data>
   <data name="Video_BusyNarration" xml:space="preserve"><value>جارٍ كتابة التعليق الصوتي للشرائح…</value></data>

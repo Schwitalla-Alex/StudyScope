@@ -81,7 +81,7 @@ Glossar Deutsch → Englisch → Arabisch (Modernes Hocharabisch, `ar`) für die
 | Menü | menu | القائمة | |
 | Fenster | window | النافذة | |
 | Vollbild | full screen | ملء الشاشة | |
-| Vortragsmodus | presentation mode | وضع العرض التقديمي | |
+| Vortragsmodus | presentation mode | وضع التقديم | Vortragen immer «تقديم»; «عرض تقديمي» ist nur die Präsentation selbst |
 | Ansicht | view | طريقة العرض | |
 | Abschnitt | section | قسم | |
 | Darstellung | Appearance | المظهر | |
@@ -186,7 +186,7 @@ Glossar Deutsch → Englisch → Arabisch (Modernes Hocharabisch, `ar`) für die
 | Mindmap | mind map | خريطة ذهنية | Reiter „الخريطة الذهنية“ |
 | Ast / Hauptast | branch / main branch | فرع / فرع رئيسي | |
 | Knoten | node | عقدة | |
-| Thema / Unterthema | topic / subtopic | موضوع / موضوع فرعي | |
+| Thema / Unterthema | topic / subtopic | موضوع / موضوع فرعي | Mehrzahl immer «موضوعات», nie die andere Form |
 | Im Chat erklären lassen | Explain in chat | الشرح في الدردشة | |
 | Präsentation | presentation | عرض تقديمي | wie PowerPoint |
 | Folie(n) | slide(s) | شريحة / شرائح | Plural siehe Grundregeln |
