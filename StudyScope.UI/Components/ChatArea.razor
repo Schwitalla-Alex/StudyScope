@@ -18,7 +18,7 @@
                 <button type="button"
                         style="padding: 4px 8px; font-size: 11px; background: var(--ss-danger); color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer;"
                         disabled="@ChatVm.IsBusy"
-                        @onclick="ChatVm.ClearConversation">
+                        @onclick="() => confirmClear = true">
                     @UiStrings.Chat_Clear
                 </button>
             }
@@ -218,6 +218,13 @@
     <ChatAnswerDocumentDialog InitialName="@_suggestedName" OnSave="SaveAnswerAsync" OnCancel="CancelSaveDialog" />
 }
 
+@if (confirmClear)
+{
+    <ConfirmDeleteDialog Title="@UiStrings.Chat_Clear" ConfirmText="@UiStrings.Chat_Clear" OnConfirm="ClearConversation" OnCancel="() => confirmClear = false">
+        @UiStrings.ConfirmDelete_Chat
+    </ConfirmDeleteDialog>
+}
+
 <style>
     .ss-chat-sources { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--ss-border-faint); display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ss-text-2); }
     .ss-chat-sources-group { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
@@ -229,6 +236,14 @@
 </style>
 
 @code {
+    private bool confirmClear;
+
+    private void ClearConversation()
+    {
+        confirmClear = false;
+        ChatVm.ClearConversation();
+    }
+
     /// <summary>Öffnet Einstellungen › Websuche (Knopf am Hinweis „Websuche nicht verfügbar“).</summary>
     [Parameter] public EventCallback OnOpenWebSearchSettings { get; set; }
 

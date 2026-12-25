@@ -162,6 +162,13 @@
     </style>
 </div>
 
+@if (discardingTopic != null)
+{
+    <ConfirmDeleteDialog Title="@UiStrings.ConfirmDelete_QuizTitle" ConfirmText="@UiStrings.ConfirmDelete_QuizTitle" OnConfirm="DiscardQuestionsAsync" OnCancel="() => discardingTopic = null">
+        @LocHtml.Format(UiStrings.ConfirmDelete_Quiz, ("name", discardingTopic.Name))
+    </ConfirmDeleteDialog>
+}
+
 @code {
     private ElementReference rootRef;
     private bool focusRoot;
@@ -292,7 +299,7 @@
                             else
                             {
                                 <button class="qz-icon-btn" title="@UiStrings.Quiz_EditTopicTitle" aria-label="@UiStrings.Quiz_EditTopicTitle" @onclick="() => QuizVm.OpenEditTopicForm(t.Id)">✏️</button>
-                                <button class="qz-icon-btn" title="@UiStrings.Quiz_ResetQuestionsTitle" aria-label="@UiStrings.Quiz_ResetQuestionsTitle" disabled="@(t.Questions.Count == 0)" @onclick="() => QuizVm.ResetTopicQuestionsAsync(t.Id)">🔄</button>
+                                <button class="qz-icon-btn" title="@UiStrings.Quiz_ResetQuestionsTitle" aria-label="@UiStrings.Quiz_ResetQuestionsTitle" disabled="@(t.Questions.Count == 0)" @onclick="() => discardingTopic = t">🔄</button>
                                 <button class="qz-icon-btn" title="@UiStrings.Quiz_DeleteTopicTitle" aria-label="@UiStrings.Quiz_DeleteTopicTitle" @onclick="() => confirmDeleteTopicId = t.Id">🗑️</button>
                             }
                         </div>
@@ -652,6 +659,15 @@
     private void OpenNewTopic() => QuizVm.OpenNewTopicForm(DocVm.Documents);
     private Task SaveTopicAsync() => QuizVm.SaveTopicFormAsync(DocVm.Documents);
     private Task SuggestAsync() => QuizVm.SuggestTopicsAsync(DocVm.Documents);
+
+    private QuizTopic? discardingTopic;
+
+    private async Task DiscardQuestionsAsync()
+    {
+        var topic = discardingTopic;
+        discardingTopic = null;
+        if (topic != null) await QuizVm.ResetTopicQuestionsAsync(topic.Id);
+    }
 
     private async Task DeleteTopicAsync(string topicId)
     {

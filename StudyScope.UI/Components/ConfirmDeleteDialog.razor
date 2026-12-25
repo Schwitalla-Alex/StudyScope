@@ -1,0 +1,61 @@
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
+@* Rückfrage vor dem endgültigen Löschen (Profil, Karteikarten, Mindmap, Präsentation, Chatverlauf, Quizfragen).
+   Der Fokus liegt auf „Abbrechen“, damit Enter oder Leertaste nicht versehentlich löschen. Tasten bleiben im Dialog,
+   sonst würde z. B. die Leertaste die Karteikarte dahinter umdrehen. *@
+<div class="ss-dialog-overlay" data-ss-dialog @onclick="CancelAsync" @onclick:stopPropagation="true" @onkeydown:stopPropagation="true">
+    <div class="ss-dialog" style="width: 400px;" role="alertdialog" aria-modal="true" aria-labelledby="ss-confirmdelete-title"
+         aria-describedby="ss-confirmdelete-text" @onclick:stopPropagation="true">
+        <h4 id="ss-confirmdelete-title" style="margin: 0 0 10px 0; font-size: 14px; color: var(--ss-text);">@Title</h4>
+        <div id="ss-confirmdelete-text" style="font-size: 13px; color: var(--ss-text-2); margin: 0 0 16px 0; line-height: 1.5; overflow-wrap: anywhere;">
+            <p style="margin: 0 0 8px 0;">@ChildContent</p>
+            <p style="margin: 0; font-weight: 600;">@UiStrings.ConfirmDelete_CannotUndo</p>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;">
+            <button id="ss-confirmdelete-cancel" type="button" data-ss-dialog-close style="padding: 6px 14px; background: var(--ss-secondary); color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer; font-size: 13px;"
+                    @onclick="CancelAsync">
+                @UiStrings.Common_Cancel
+            </button>
+            <button id="ss-confirmdelete-confirm" type="button" disabled="@confirmed"
+                    style="padding: 6px 14px; background: var(--ss-danger); color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold;"
+                    @onclick="ConfirmAsync">
+                @(ConfirmText ?? UiStrings.Common_Delete)
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>Überschrift, dieselben Worte wie am auslösenden Knopf bzw. in seinem Tooltip.</summary>
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+
+    /// <summary>Was verloren geht und was bleibt.</summary>
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Text des roten Knopfs, ohne Angabe „Löschen“.</summary>
+    [Parameter] public string? ConfirmText { get; set; }
+
+    [Parameter, EditorRequired] public EventCallback OnConfirm { get; set; }
+
+    [Parameter, EditorRequired] public EventCallback OnCancel { get; set; }
+
+    private bool confirmed;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try { await JS.InvokeVoidAsync("studyScopeLayout.focusElementLater", "ss-confirmdelete-cancel"); }
+        catch (JSException) { }
+    }
+
+    private Task ConfirmAsync()
+    {
+        if (confirmed) return Task.CompletedTask; // Doppelklick
+        confirmed = true;
+        return OnConfirm.InvokeAsync();
+    }
+
+    private Task CancelAsync() => OnCancel.InvokeAsync();
+}

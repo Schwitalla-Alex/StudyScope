@@ -122,7 +122,7 @@ const shot = async (name, { area, pad = 8, marks = [], height } = {}) => {
 };
 const ask = async text => {
   // Jedes Bild beginnt mit einem leeren Verlauf
-  if (await js(`[...document.querySelectorAll('button')].some(b => b.textContent.trim() === ${q(texts.Chat_Clear)})`)) await click('Chat_Clear');
+  if (await js(`[...document.querySelectorAll('button')].some(b => b.textContent.trim() === ${q(texts.Chat_Clear)})`)) { await click('Chat_Clear'); await click('Chat_Clear', '[data-ss-dialog]'); }
   await js(`(() => { const e=[...document.querySelectorAll('input,textarea')].find(x => x.placeholder === ${q(texts.Chat_Placeholder)}); e.focus(); })()`);
   await cdp('Input.insertText', { text }); await click('Chat_Send');
   await until(`!document.querySelector('.loading-spinner-dark')`, 'Antwort'); await wait(300);

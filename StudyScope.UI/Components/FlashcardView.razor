@@ -71,7 +71,7 @@
                 <button type="button"
                         style="padding: 7px 12px; background: var(--ss-danger); color: var(--ss-on-accent); border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 13px;"
                         title="@UiStrings.Flashcards_DeleteAllTitle"
-                        @onclick="ClearCardsAsync">
+                        @onclick="() => confirmClear = true">
                     @UiStrings.Flashcards_DeleteAll
                 </button>
             }
@@ -80,6 +80,13 @@
     </div>
 
     <!-- Auswahl beim Erstellen, wenn schon Karten vorhanden sind: hinzufügen (Standard) oder ersetzen -->
+    @if (confirmClear)
+    {
+        <ConfirmDeleteDialog Title="@UiStrings.Flashcards_DeleteAllTitle" OnConfirm="ClearCardsAsync" OnCancel="() => confirmClear = false">
+            @UiStrings.ConfirmDelete_Flashcards
+        </ConfirmDeleteDialog>
+    }
+
     @if (showModeDialog)
     {
         <div class="flash-mode-backdrop" data-ss-dialog @onclick="CancelModeDialog">
@@ -711,8 +718,11 @@
         await EnsureFocusAsync();
     }
 
+    private bool confirmClear;
+
     private async Task ClearCardsAsync()
     {
+        confirmClear = false;
         await FlashVm.ClearFlashcardsAsync(DocVm.CurrentProfile);
         statusMessage = UiStrings.Flashcards_Cleared;
         await InvokeAsync(StateHasChanged);

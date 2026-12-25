@@ -51,7 +51,7 @@
                         title="@UiStrings.Mindmap_PrintTitle"
                         @onclick="PrintAsync">@UiStrings.Common_PrintPdf</button>
                 <button type="button" class="mm-btn" style="background: var(--ss-info);" title="@UiStrings.Mindmap_ExportTitle" @onclick="ExportMarkdownAsync">@UiStrings.Common_ExportMd</button>
-                <button type="button" class="mm-btn" style="background: var(--ss-danger);" title="@UiStrings.Mindmap_DeleteTitle" @onclick="DeleteAsync">🗑️ @UiStrings.Common_Delete</button>
+                <button type="button" class="mm-btn" style="background: var(--ss-danger);" title="@UiStrings.Mindmap_DeleteTitle" @onclick="() => confirmDelete = true">🗑️ @UiStrings.Common_Delete</button>
             }
         </div>
     </div>
@@ -246,6 +246,13 @@
     </style>
 </div>
 
+@if (confirmDelete)
+{
+    <ConfirmDeleteDialog Title="@UiStrings.Mindmap_DeleteTitle" OnConfirm="DeleteAsync" OnCancel="() => confirmDelete = false">
+        @UiStrings.ConfirmDelete_Mindmap
+    </ConfirmDeleteDialog>
+}
+
 @code {
     /// <summary>Wird ausgelöst, wenn zu einem Thema eine Frage im Chat gestellt werden soll.</summary>
     [Parameter] public EventCallback<string> OnAskQuestion { get; set; }
@@ -292,7 +299,13 @@
 
     private Task GenerateAsync() => MapVm.GenerateAsync(DocVm.CurrentProfile, DocVm.Documents);
 
-    private Task DeleteAsync() => MapVm.DeleteAsync(DocVm.CurrentProfile);
+    private bool confirmDelete;
+
+    private Task DeleteAsync()
+    {
+        confirmDelete = false;
+        return MapVm.DeleteAsync(DocVm.CurrentProfile);
+    }
 
     private async Task AskInChatAsync(MindmapNode node)
     {

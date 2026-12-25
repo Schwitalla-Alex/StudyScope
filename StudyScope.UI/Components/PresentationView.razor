@@ -49,7 +49,7 @@
                 <button type="button" class="pp-btn" style="background: var(--ss-success);" title="@UiStrings.Presentation_PresentTitle" @onclick="() => StartPresentingAsync(true)">@VmStrings.Presentation_Present</button>
                 <button type="button" class="pp-btn" style="background: var(--ss-secondary);" title="@UiStrings.Presentation_PrintTitle" @onclick="PrintAsync">@UiStrings.Common_PrintPdf</button>
                 <button type="button" class="pp-btn" style="background: #d24726;" title="@UiStrings.Presentation_PptxTitle" @onclick="ExportPptxAsync">📊 PowerPoint</button> @* ss:feste-farbe – PowerPoint-Markenfarbe *@
-                <button type="button" class="pp-btn" style="background: var(--ss-danger);" title="@UiStrings.Presentation_DeleteTitle" aria-label="@UiStrings.Presentation_DeleteTitle" @onclick="DeleteAsync">🗑️</button>
+                <button type="button" class="pp-btn" style="background: var(--ss-danger);" title="@UiStrings.Presentation_DeleteTitle" aria-label="@UiStrings.Presentation_DeleteTitle" @onclick="() => confirmDelete = true">🗑️</button>
             }
         </div>
     </div>
@@ -227,6 +227,13 @@
     </style>
 </div>
 
+@if (confirmDelete)
+{
+    <ConfirmDeleteDialog Title="@UiStrings.Presentation_DeleteTitle" OnConfirm="DeleteAsync" OnCancel="() => confirmDelete = false">
+        @UiStrings.ConfirmDelete_Presentation
+    </ConfirmDeleteDialog>
+}
+
 @code {
     private ElementReference rootRef;
     private ElementReference presentRef;
@@ -293,7 +300,13 @@
         ? PresVm.GenerateFromDocumentsAsync(DocVm.CurrentProfile, DocVm.Documents)
         : PresVm.CreateFromMindmapAsync(DocVm.CurrentProfile);
 
-    private Task DeleteAsync() => PresVm.DeleteAsync(DocVm.CurrentProfile);
+    private bool confirmDelete;
+
+    private Task DeleteAsync()
+    {
+        confirmDelete = false;
+        return PresVm.DeleteAsync(DocVm.CurrentProfile);
+    }
 
     private async Task GoToAsync(int index)
     {
