@@ -1,4 +1,4 @@
-<!-- quelle: c93b22712892 -->
+<!-- quelle: b550db719a16 -->
 # Solving problems, privacy and more
 
 ## If something does not work {#hilfe-probleme}
@@ -31,9 +31,19 @@ Downloading the offline voice only fetches files and does not send any texts. Wi
 ## Reporting mistakes {#hilfe-melden}
 
 - **A translation sounds wrong:** {{pfad:☰/Menu_Help/Menu_ReportTranslation}}.
-- **Something does not work:** Describe the problem [on GitHub](https://github.com/Schwitalla-Alex/StudyScope/issues). You need a free account there. Everyone can read what you write. Do not include API keys or anything personal.
+- **Something does not work:** Describe the problem [on GitHub](https://github.com/Schwitalla-Alex/StudyScope/issues). You need a free account there. Everyone can read what you write. You can also send an email, see [Contact](#hilfe-kontakt).
 
-Your version is shown under {{pfad:☰/Menu_Help/Menu_About}}.
+Please mention your version. It is shown under {{pfad:☰/Menu_Help/Menu_About}}.
+
+::: hinweis
+**Do not send any API keys or personal data**, neither on GitHub nor by email. Check your screenshots for them, too.
+:::
+
+## Contact {#hilfe-kontakt}
+
+- **Email:** `info.schwitalla@gmail.com`
+- **Web:** [`https://alex-schwitalla.de/`](https://alex-schwitalla.de/)
+- **GitHub:** [`https://github.com/Schwitalla-Alex/`](https://github.com/Schwitalla-Alex/)
 
 ## Supporting StudyScope {#hilfe-unterstuetzen}
 

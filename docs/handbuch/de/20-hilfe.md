@@ -30,9 +30,19 @@ Beim Herunterladen der Offline-Stimme werden nur Dateien geholt, aber keine Text
 ## Fehler melden {#hilfe-melden}
 
 - **Eine Übersetzung klingt falsch:** {{pfad:☰/Menu_Help/Menu_ReportTranslation}}.
-- **Etwas funktioniert nicht:** Beschreiben Sie das Problem [auf GitHub](https://github.com/Schwitalla-Alex/StudyScope/issues). Dafür brauchen Sie dort ein kostenloses Konto. Was Sie schreiben, können alle lesen. Nennen Sie keine API-Schlüssel und nichts Persönliches.
+- **Etwas funktioniert nicht:** Beschreiben Sie das Problem [auf GitHub](https://github.com/Schwitalla-Alex/StudyScope/issues). Dafür brauchen Sie dort ein kostenloses Konto. Was Sie schreiben, können alle lesen. Sie können auch eine E-Mail schreiben, siehe [Kontakt](#hilfe-kontakt).
 
-Ihre Version steht unter {{pfad:☰/Menu_Help/Menu_About}}.
+Schreiben Sie Ihre Version dazu. Sie steht unter {{pfad:☰/Menu_Help/Menu_About}}.
+
+::: hinweis
+**Senden Sie keine API-Schlüssel und keine persönlichen Daten**, weder auf GitHub noch per E-Mail. Achten Sie auch bei Bildschirmfotos darauf.
+:::
+
+## Kontakt {#hilfe-kontakt}
+
+- **E-Mail:** `info.schwitalla@gmail.com`
+- **Web:** [`https://alex-schwitalla.de/`](https://alex-schwitalla.de/)
+- **GitHub:** [`https://github.com/Schwitalla-Alex/`](https://github.com/Schwitalla-Alex/)
 
 ## StudyScope unterstützen {#hilfe-unterstuetzen}
 

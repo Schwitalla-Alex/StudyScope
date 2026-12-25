@@ -51,6 +51,8 @@ Das Setup erscheint in der Sprache Ihres Systems, wenn StudyScope sie anbietet (
 > **Hinweis zur SmartScreen-Warnung:** Die `setup.exe` ist (noch) nicht digital signiert. Windows zeigt deshalb beim ersten Start „Der Computer wurde durch Windows geschützt“ an. Klicken Sie auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Wer sichergehen will, prüft vorher die SHA-256-Prüfsumme (siehe [Download prüfen](#download-prüfen-sha-256)).
 
 ### Linux
+Voraussetzung: Ubuntu 24.04, Debian 13, Fedora 39 oder neuer (x86_64, glibc 2.38 – verlangt von Photino 4).
+
 1. `StudyScope-<Version>-linux-x64.tar.gz` herunterladen.
 2. Im Terminal entpacken und das Installationsskript starten:
    ```bash

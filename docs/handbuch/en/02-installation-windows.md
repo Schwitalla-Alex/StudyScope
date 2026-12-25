@@ -1,11 +1,11 @@
-<!-- quelle: b447ff18c3d6 -->
+<!-- quelle: b913b8a7e4ab -->
 # Installing on Windows
 
 StudyScope runs on Windows 10 and 11. It is installed for your user account only. You do not need administrator rights.
 
 ## Download and start {#windows-installieren}
 
-1. Open the [StudyScope download page](https://github.com/Schwitalla-Alex/StudyScope/releases/latest).
+1. Open the StudyScope download page: [`https://github.com/Schwitalla-Alex/StudyScope/releases/latest`](https://github.com/Schwitalla-Alex/StudyScope/releases/latest)
 2. Download the file ending in `Setup.exe`.
 3. Double-click the file to start it. If Windows shows a blue warning, read the next section.
 4. Go through the wizard with {{SetupStrings:Button_Next}}. The defaults suit most people.

@@ -16,7 +16,7 @@ Ein Profil ist ein Themengebiet, zum Beispiel ein Schulfach. Jedes Profil hat ei
 Zum Wechseln wählen Sie das Profil in der Liste (①).
 
 ::: hinweis
-**Profil löschen:** Der Papierkorb 🗑️ löscht das gerade offene Profil. StudyScope fragt vorher nach. Danach sind auch seine Karteikarten, Quizfragen und anderen Ergebnisse aus StudyScope verschwunden. Rückgängig machen lässt sich das nicht. Ihre Dokumente auf der Festplatte bleiben erhalten. Das Profil {{Profile_DefaultName}} lässt sich nicht löschen.
+**Profil löschen:** Der Papierkorb 🗑️ löscht das gerade offene Profil. StudyScope fragt vorher nach. Damit löschen Sie auch alles, was StudyScope in diesem Profil erstellt hat: Karteikarten, Quizfragen, Berichte, Tondateien und alle anderen Ergebnisse. Rückgängig machen lässt sich das nicht. Ihre eigenen Dokumente bleiben auf der Festplatte erhalten. Das Profil {{Profile_DefaultName}} lässt sich nicht löschen.
 :::
 
 ## Dokumente hinzufügen {#dokumente-hinzufuegen}
