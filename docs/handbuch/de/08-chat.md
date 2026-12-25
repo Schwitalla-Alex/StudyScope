@@ -44,6 +44,6 @@ Eine übernommene Antwort stammt von der KI und kann Fehler enthalten. Prüfen S
 ## Den Verlauf speichern oder leeren {#chat-verlauf}
 
 - {{Chat_Export}} speichert das ganze Gespräch als Textdatei.
-- {{Chat_Clear}} löscht das Gespräch.
+- {{Chat_Clear}} löscht das Gespräch. StudyScope fragt vorher nach.
 
 StudyScope merkt sich das Gespräch nur, solange das Programm läuft. Nach dem Schließen ist es weg. Jedes Profil hat sein eigenes Gespräch.

@@ -34,6 +34,6 @@ Ihre Karten sind immer gespeichert. {{Common_PrintPdf}} druckt sie auf Papier od
 
 ## Gut zu wissen {#karteikarten-gut-zu-wissen}
 
-- {{Flashcards_DeleteAll}} löscht den ganzen Stapel sofort und ohne Rückfrage.
+- {{Flashcards_DeleteAll}} löscht nach einer Rückfrage den ganzen Stapel samt Lernstand.
 - Lernen Sie lieber jeden Tag ein paar Karten als einmal in der Woche sehr viele.
 - Klingt eine Antwort seltsam? Schauen Sie in Ihren Unterlagen nach. Die KI kann sich irren.
