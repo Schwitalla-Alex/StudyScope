@@ -61,7 +61,7 @@ $changelog
 ### Installation
 - **Windows:** ``$setup`` herunterladen und starten. Voraussetzung ist die WebView2-Runtime (unter Windows 11 vorinstalliert).
   - Die setup.exe ist **nicht digital signiert**. Windows SmartScreen zeigt deshalb möglicherweise „Der Computer wurde durch Windows geschützt“. Dann auf **Weitere Informationen** und anschließend auf **Trotzdem ausführen** klicken.
-- **Linux (x86_64):** Erforderlich ist **WebKitGTK 4.1** (``libwebkit2gtk-4.1``, z. B. ab Ubuntu 22.04 / Debian 12). ``install.sh`` prüft die Systembibliotheken und nennt bei Bedarf den passenden Installationsbefehl. Das Archiv entpackt sich in den Ordner ``$folder``:
+- **Linux (x86_64):** Mindestens **Ubuntu 24.04, Debian 13 oder Fedora 39** (glibc 2.38), dazu **WebKitGTK 4.1** (``libwebkit2gtk-4.1``). ``install.sh`` prüft die Systembibliotheken und nennt bei Bedarf den passenden Installationsbefehl. Das Archiv entpackt sich in den Ordner ``$folder``:
   ``````bash
   tar -xzf $linux
   cd $folder
@@ -69,7 +69,7 @@ $changelog
   ``````
 - **Optional – ffmpeg:** Nur für den Export von Videos als **MP4** und von Audio als **MP3** nötig, alles andere funktioniert ohne. Windows: ``winget install Gyan.FFmpeg`` · Linux: ``sudo apt install ffmpeg``.
 
-*Installation in English:* **Windows** – download and run ``$setup`` (requires the WebView2 runtime, preinstalled on Windows 11). The setup is not digitally signed; if SmartScreen shows “Windows protected your PC”, click **More info** and then **Run anyway**. **Linux (x86_64)** – requires **WebKitGTK 4.1**; unpack the archive and run ``bash install.sh`` in the folder ``$folder`` (commands above). **ffmpeg** is optional and only needed for MP4/MP3 export.
+*Installation in English:* **Windows** – download and run ``$setup`` (requires the WebView2 runtime, preinstalled on Windows 11). The setup is not digitally signed; if SmartScreen shows “Windows protected your PC”, click **More info** and then **Run anyway**. **Linux (x86_64)** – requires at least **Ubuntu 24.04, Debian 13 or Fedora 39** (glibc 2.38) and **WebKitGTK 4.1**; unpack the archive and run ``bash install.sh`` in the folder ``$folder`` (commands above). **ffmpeg** is optional and only needed for MP4/MP3 export.
 
 $manualText
 ### Prüfsummen (SHA-256)
