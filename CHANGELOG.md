@@ -7,6 +7,13 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Bedienungsanleitung in sieben weiteren Sprachen:** Schwedisch, Dänisch, Norwegisch, Finnisch, Tschechisch, Slowakisch und Ungarisch – mit eigenen Bildern je Sprache, in der App und als PDF. Damit sind es jetzt 15 Sprachen; in den übrigen erscheint weiter der englische Text.
+
+### Behoben
+- **Italienisch: Suchfeld der Dokumentliste:** Es heißt jetzt „Filtra i documenti…“, weil es die Liste nach dem Dateinamen filtert und nicht im Inhalt sucht. Die Anleitung erklärt es entsprechend.
+- **Bedienungsanleitung als PDF:** Am Fuß einzelner Seiten steht kein feiner Strich mehr.
+
 ## [1.18.0] – 2026-12-25
 
 Die Bedienungsanleitung gibt es jetzt in acht Sprachen.

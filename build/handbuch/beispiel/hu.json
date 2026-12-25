@@ -1,0 +1,55 @@
+{
+  "profil": "Biológia", "weiteresProfil": "Történelem",
+  "dokumente": ["Fotoszintézis.txt", "Sejtlégzés.txt", "Mérési adatok.csv"],
+  "text": "A fotoszintézis a kloroplasztiszokban zajlik. A fényszakaszban a víz felbomlik, közben oxigén, ATP és NADPH keletkezik. A Calvin-ciklusban a növény szén-dioxidból szőlőcukrot épít fel. ",
+  "frage": "Mi történik a fényszakaszban?",
+  "antwort": "A fényszakaszban a növény a fényenergiát kémiai energiává alakítja.\n\n1. A klorofill elnyeli a fényt.\n2. A víz felbomlik, és oxigén szabadul fel.\n3. ATP és NADPH keletkezik. Mindkettő a Calvin-ciklushoz kell.\n\nA fényszakasz a kloroplasztiszok tilakoidjaiban zajlik.",
+  "webFrage": "Mely növények hasznosítják különösen jól a fényt?",
+  "webAntwort": "A dokumentumai szerint a fotoszintézist a fény, a szén-dioxid és a hőmérséklet korlátozza [D1].\n\nA C4-es növények, például a kukorica és a cukornád, különösen jól hasznosítják az erős fényt és a meleget [W1]. A leveleikben feldúsítják a szén-dioxidot, ezért kevesebb energiát veszítenek [W2].",
+  "webTreffer": ["A C4-es növények egyszerűen", "Hogyan dúsítja fel a kukorica a szén-dioxidot?"],
+  "karten": [
+    ["Hol zajlik a fotoszintézis?", "A növényi sejtek kloroplasztiszaiban."],
+    ["Milyen gázt vesz fel a növény?", "Szén-dioxidot. Ez a gázcserenyílásokon át jut a levélbe."],
+    ["Mi keletkezik a fényszakaszban?", "Oxigén, ATP és NADPH."],
+    ["Mire szolgál a Calvin-ciklus?", "Szén-dioxidból szőlőcukrot épít fel."],
+    ["Miért zöldek a levelek?", "A klorofill főleg a vörös és a kék fényt nyeli el. A zöld fényt visszaveri."],
+    ["Mi korlátozza a fotoszintézist?", "A fény, a szén-dioxid, a hőmérséklet és a víz."]
+  ],
+  "mindmap": ["Fotoszintézis", "A növények fény segítségével cukrot építenek fel.", [
+    ["Fényszakasz", "A fényt kémiai energiává alakítja, és oxigént szabadít fel.", ["A víz bontása", "ATP és NADPH", "Tilakoidok"]],
+    ["Calvin-ciklus", "Szén-dioxidból szőlőcukrot épít fel.", ["Szén-dioxid megkötése", "Cukor felépítése"]],
+    ["Hatások", "Ezek a tényezők határozzák meg, milyen gyors a fotoszintézis.", ["Fényerősség", "Hőmérséklet", "Szén-dioxid"]],
+    ["Jelentőség", "Szinte minden földi élet alapja.", ["Oxigén", "Táplálék"]]
+  ]],
+  "folien": { "titel": "Fotoszintézis", "untertitel": "Hogyan készítenek a növények fényből cukrot?", "inhalt": [
+    ["A legfontosabbak röviden", ["A kloroplasztiszokban zajlik", "Fény, víz és szén-dioxid kell hozzá", "Szőlőcukrot és oxigént ad"], "Ma megnézzük, hogyan állítanak elő a növények fényből, vízből és szén-dioxidból cukrot, és miért fontos ez mindannyiunknak."],
+    ["A fényszakasz", ["A klorofill elnyeli a fényt", "A víz felbomlik", "ATP és NADPH keletkezik"], "A fényszakaszban a víz felbomlik. Ekkor szabadul fel az oxigén, amelyet belélegzünk."],
+    ["A Calvin-ciklus", ["Megköti a szén-dioxidot", "ATP és NADPH kell hozzá", "Szőlőcukrot épít fel"], "A Calvin-ciklushoz nem kell fény, de kell hozzá a fényszakaszból származó energia."],
+    ["Mi korlátozza a fotoszintézist?", ["Fényerősség", "Szén-dioxid", "Hőmérséklet"], "Ha csak egy is hiányzik ezek közül, az egész folyamat lelassul."]
+  ]},
+  "quiz": { "themen": [["Fényszakasz", "Folyamat, hely és termékek"], ["Calvin-ciklus", "A szőlőcukor felépítése"]], "fragen": [
+    ["Mi bomlik fel a fényszakaszban?", ["A víz", "A szőlőcukor", "A szén-dioxid", "A keményítő"], "A víz bomlik fel. Közben oxigén keletkezik."],
+    ["Hol zajlik a fényszakasz?", ["A tilakoidokban", "A sejtmagban", "A sejtfalban", "A gyökérben"], "A tilakoidok a kloroplasztiszokban lévő membránok."],
+    ["Melyik anyag nyeli el a fényt?", ["Klorofill", "Cellulóz", "Keményítő", "Oxigén"], "A klorofill a levelek zöld színanyaga."],
+    ["Mi szabadul fel a fényszakaszban?", ["Oxigén", "Nitrogén", "Metán", "Hélium"], "Az oxigén a felbomlott vízből származik."],
+    ["Mire kell a növénynek az ATP?", ["A Calvin-ciklushoz", "A levelek színéhez", "A gázcserenyílásokhoz", "A gyökérszőrökhöz"], "Az ATP adja az energiát a cukor felépítéséhez."]
+  ]},
+  "tabelle": { "titel": "A fotoszintézis fogalmai", "spalten": ["Fogalom", "Meghatározás", "Példa"], "zeilen": [
+    ["Klorofill", "A levelek zöld színanyaga, amely elnyeli a fényt", "Zöldre színezi a leveleket"],
+    ["Kloroplasztisz", "A növényi sejt része, ahol a fotoszintézis zajlik", "Levélsejt"],
+    ["Fényszakasz", "A fényt kémiai energiává alakítja", "Felbomlik a víz"],
+    ["Calvin-ciklus", "Szén-dioxidból cukrot épít fel", "Szőlőcukor keletkezik"],
+    ["Gázcserenyílás", "Kis nyílás a levélen a gázcseréhez", "Szárazságban bezárul"],
+    ["ATP", "A sejt energiahordozója", "Hajtja a Calvin-ciklust"]
+  ]},
+  "audio": { "titel": "Beszélgetés a fotoszintézisről", "abschnitte": [
+    "Üdvözöljük tanulópodcastunkban! Ma a fotoszintézisről lesz szó. Miért is olyan fontos ez?",
+    "Mert szinte minden élet ettől függ. A növények fényből, vízből és szén-dioxidból cukrot készítenek. Közben pedig oxigén keletkezik, amelyet belélegzünk.",
+    "Vagyis növények nélkül nem lenne mit belélegeznünk?",
+    "Pontosan. Az oxigén akkor szabadul fel, amikor a növény a fényszakaszban vizet bont."
+  ]},
+  "bericht": { "titel": "Tanulási útmutató: fotoszintézis", "zusammenfassung": "A fotoszintézis a fényenergiát kémiai energiává alakítja. Két részből áll: a fényszakaszból és a Calvin-ciklusból.", "abschnitte": [
+    ["A fényszakasz", "A tilakoidokban a klorofill elnyeli a fényt. A víz felbomlik, és oxigén szabadul fel.", "Fény nélkül sem ATP, sem NADPH nem keletkezik.", [["ATP", "A sejt energiahordozója"]]],
+    ["A Calvin-ciklus", "A növény a fényszakaszból származó energiával szén-dioxidból szőlőcukrot épít fel.", "A Calvin-ciklushoz a fényszakasz termékei kellenek.", [["Szőlőcukor", "A növény energiában gazdag építőanyaga"]]]
+  ]}
+}

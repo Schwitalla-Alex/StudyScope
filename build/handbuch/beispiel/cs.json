@@ -1,0 +1,55 @@
+{
+  "profil": "Biologie", "weiteresProfil": "Dějepis",
+  "dokumente": ["Fotosyntéza.txt", "Buněčné dýchání.txt", "Měření.csv"],
+  "text": "Fotosyntéza probíhá v chloroplastech. Ve světelné fázi se štěpí voda a vzniká kyslík, ATP a NADPH. V Calvinově cyklu rostlina vytváří z oxidu uhličitého glukózu. ",
+  "frage": "Co se děje ve světelné fázi?",
+  "antwort": "Ve světelné fázi mění rostlina světelnou energii na chemickou.\n\n1. Chlorofyl pohlcuje světlo.\n2. Voda se štěpí a uvolňuje se kyslík.\n3. Vzniká ATP a NADPH. Obojí je potřeba v Calvinově cyklu.\n\nSvětelná fáze probíhá v tylakoidech chloroplastů.",
+  "webFrage": "Které rostliny využívají světlo obzvlášť dobře?",
+  "webAntwort": "Podle vašich podkladů omezuje fotosyntézu světlo, oxid uhličitý a teplota [D1].\n\nRostliny C4, například kukuřice a cukrová třtina, využívají silné světlo a teplo obzvlášť dobře [W1]. V listech hromadí oxid uhličitý, a proto ztrácejí méně energie [W2].",
+  "webTreffer": ["Rostliny C4 jednoduše vysvětlené", "Jak kukuřice hromadí oxid uhličitý"],
+  "karten": [
+    ["Kde probíhá fotosyntéza?", "V chloroplastech rostlinných buněk."],
+    ["Který plyn rostlina přijímá?", "Oxid uhličitý. Do listu se dostává průduchy."],
+    ["Co vzniká ve světelné fázi?", "Kyslík, ATP a NADPH."],
+    ["K čemu slouží Calvinův cyklus?", "Vytváří z oxidu uhličitého glukózu."],
+    ["Proč jsou listy zelené?", "Chlorofyl pohlcuje hlavně červené a modré světlo. Zelené světlo se odráží."],
+    ["Co omezuje fotosyntézu?", "Světlo, oxid uhličitý, teplota a voda."]
+  ],
+  "mindmap": ["Fotosyntéza", "Rostliny vytvářejí pomocí světla cukr.", [
+    ["Světelná fáze", "Mění světlo na chemickou energii a uvolňuje kyslík.", ["Štěpení vody", "ATP a NADPH", "Tylakoidy"]],
+    ["Calvinův cyklus", "Vytváří z oxidu uhličitého glukózu.", ["Vazba oxidu uhličitého", "Tvorba cukru"]],
+    ["Vlivy", "Tyto veličiny určují, jak rychle fotosyntéza probíhá.", ["Intenzita světla", "Teplota", "Oxid uhličitý"]],
+    ["Význam", "Základ téměř veškerého života na Zemi.", ["Kyslík", "Potrava"]]
+  ]],
+  "folien": { "titel": "Fotosyntéza", "untertitel": "Jak rostliny vyrábějí ze světla cukr", "inhalt": [
+    ["To nejdůležitější ve zkratce", ["Probíhá v chloroplastech", "Potřebuje světlo, vodu a oxid uhličitý", "Dodává glukózu a kyslík"], "Dnes se podíváme na to, jak rostliny vyrábějí ze světla, vody a oxidu uhličitého cukr a proč je to důležité pro nás všechny."],
+    ["Světelná fáze", ["Chlorofyl pohlcuje světlo", "Voda se štěpí", "Vzniká ATP a NADPH"], "Ve světelné fázi se štěpí voda. Přitom se uvolňuje kyslík, který dýcháme."],
+    ["Calvinův cyklus", ["Váže oxid uhličitý", "Potřebuje ATP a NADPH", "Vytváří glukózu"], "Calvinův cyklus nepotřebuje světlo, ale energii ze světelné fáze."],
+    ["Co omezuje fotosyntézu", ["Intenzita světla", "Oxid uhličitý", "Teplota"], "Když chybí jen jedna z těchto veličin, celý děj probíhá pomaleji."]
+  ]},
+  "quiz": { "themen": [["Světelná fáze", "Průběh, místo a produkty"], ["Calvinův cyklus", "Tvorba glukózy"]], "fragen": [
+    ["Co se štěpí ve světelné fázi?", ["Voda", "Glukóza", "Oxid uhličitý", "Škrob"], "Štěpí se voda. Přitom vzniká kyslík."],
+    ["Kde probíhá světelná fáze?", ["V tylakoidech", "V buněčném jádře", "V buněčné stěně", "V kořeni"], "Tylakoidy jsou membrány v chloroplastech."],
+    ["Která látka pohlcuje světlo?", ["Chlorofyl", "Celulóza", "Škrob", "Kyslík"], "Chlorofyl je zelené listové barvivo."],
+    ["Co se uvolňuje ve světelné fázi?", ["Kyslík", "Dusík", "Metan", "Helium"], "Kyslík pochází z rozštěpené vody."],
+    ["K čemu rostlina potřebuje ATP?", ["Pro Calvinův cyklus", "Pro barvu listů", "Pro průduchy", "Pro kořenové vlásky"], "ATP dodává energii k tvorbě cukru."]
+  ]},
+  "tabelle": { "titel": "Pojmy fotosyntézy", "spalten": ["Pojem", "Definice", "Příklad"], "zeilen": [
+    ["Chlorofyl", "Zelené listové barvivo, které pohlcuje světlo", "Barví listy zeleně"],
+    ["Chloroplast", "Část rostlinné buňky, kde probíhá fotosyntéza", "Buňka listu"],
+    ["Světelná fáze", "Mění světlo na chemickou energii", "Voda se štěpí"],
+    ["Calvinův cyklus", "Vytváří z oxidu uhličitého cukr", "Vzniká glukóza"],
+    ["Průduch", "Malý otvor v listu pro výměnu plynů", "Za sucha se zavírá"],
+    ["ATP", "Přenašeč energie v buňce", "Pohání Calvinův cyklus"]
+  ]},
+  "audio": { "titel": "Rozhovor o fotosyntéze", "abschnitte": [
+    "Vítejte u našeho studijního podcastu. Dnes si povíme o fotosyntéze. Proč je vlastně tak důležitá?",
+    "Protože na ní závisí téměř veškerý život. Rostliny vyrábějí ze světla, vody a oxidu uhličitého cukr. A přitom vzniká kyslík, který dýcháme.",
+    "To znamená, že bez rostlin bychom neměli co dýchat?",
+    "Přesně tak. Kyslík se uvolňuje, když rostlina ve světelné fázi štěpí vodu."
+  ]},
+  "bericht": { "titel": "Studijní přehled: Fotosyntéza", "zusammenfassung": "Fotosyntéza přeměňuje světelnou energii na chemickou. Skládá se ze dvou částí: světelné fáze a Calvinova cyklu.", "abschnitte": [
+    ["Světelná fáze", "V tylakoidech pohlcuje chlorofyl světlo. Voda se štěpí a uvolňuje se kyslík.", "Bez světla nevzniká ATP ani NADPH.", [["ATP", "Přenašeč energie v buňce"]]],
+    ["Calvinův cyklus", "Pomocí energie ze světelné fáze vytváří rostlina z oxidu uhličitého glukózu.", "Calvinův cyklus potřebuje produkty světelné fáze.", [["Glukóza", "Stavební látka rostliny bohatá na energii"]]]
+  ]}
+}

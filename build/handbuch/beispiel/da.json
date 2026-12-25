@@ -1,0 +1,55 @@
+{
+  "profil": "Biologi", "weiteresProfil": "Historie",
+  "dokumente": ["Fotosyntese.txt", "Respiration.txt", "Måledata.csv"],
+  "text": "Fotosyntesen foregår i kloroplasterne. I lysreaktionen spaltes vand, og der dannes ilt, ATP og NADPH. I Calvincyklussen opbygger planten druesukker af kuldioxid. ",
+  "frage": "Hvad sker der i lysreaktionen?",
+  "antwort": "I lysreaktionen omdanner planten lysenergi til kemisk energi.\n\n1. Klorofyl optager lys.\n2. Vand spaltes, og der frigives ilt.\n3. Der dannes ATP og NADPH. Begge dele bruges i Calvincyklussen.\n\nLysreaktionen foregår i kloroplasternes thylakoider.",
+  "webFrage": "Hvilke planter udnytter lys særligt godt?",
+  "webAntwort": "Ifølge dit materiale begrænses fotosyntesen af lys, kuldioxid og temperatur [D1].\n\nC4-planter som majs og sukkerrør udnytter kraftigt lys og varme særligt godt [W1]. De opkoncentrerer kuldioxid i bladene og mister derfor mindre energi [W2].",
+  "webTreffer": ["C4-planter forklaret enkelt", "Sådan opkoncentrerer majs kuldioxid"],
+  "karten": [
+    ["Hvor foregår fotosyntesen?", "I plantecellernes kloroplaster."],
+    ["Hvilken gas optager planten?", "Kuldioxid. Den kommer ind i bladet gennem spalteåbningerne."],
+    ["Hvad dannes i lysreaktionen?", "Ilt, ATP og NADPH."],
+    ["Hvad bruges Calvincyklussen til?", "Den opbygger druesukker af kuldioxid."],
+    ["Hvorfor er blade grønne?", "Klorofyl optager især rødt og blåt lys. Grønt lys kastes tilbage."],
+    ["Hvad begrænser fotosyntesen?", "Lys, kuldioxid, temperatur og vand."]
+  ],
+  "mindmap": ["Fotosyntese", "Planter opbygger sukker ved hjælp af lys.", [
+    ["Lysreaktionen", "Omdanner lys til kemisk energi og frigiver ilt.", ["Spaltning af vand", "ATP og NADPH", "Thylakoider"]],
+    ["Calvincyklussen", "Opbygger druesukker af kuldioxid.", ["Binde kuldioxid", "Opbygge sukker"]],
+    ["Påvirkning", "Disse faktorer afgør, hvor hurtigt fotosyntesen går.", ["Lysstyrke", "Temperatur", "Kuldioxid"]],
+    ["Betydning", "Grundlaget for næsten alt liv på Jorden.", ["Ilt", "Føde"]]
+  ]],
+  "folien": { "titel": "Fotosyntese", "untertitel": "Sådan laver planter sukker af lys", "inhalt": [
+    ["Det vigtigste i korte træk", ["Foregår i kloroplasterne", "Kræver lys, vand og kuldioxid", "Giver druesukker og ilt"], "I dag ser vi på, hvordan planter laver sukker af lys, vand og kuldioxid, og hvorfor det er vigtigt for os alle."],
+    ["Lysreaktionen", ["Klorofyl optager lys", "Vand spaltes", "ATP og NADPH dannes"], "I lysreaktionen spaltes vand. Så frigives den ilt, vi indånder."],
+    ["Calvincyklussen", ["Binder kuldioxid", "Kræver ATP og NADPH", "Opbygger druesukker"], "Calvincyklussen kræver ikke lys, men den kræver energien fra lysreaktionen."],
+    ["Det, der begrænser fotosyntesen", ["Lysstyrke", "Kuldioxid", "Temperatur"], "Hvis bare én af disse faktorer mangler, går hele processen langsommere."]
+  ]},
+  "quiz": { "themen": [["Lysreaktionen", "Forløb, sted og produkter"], ["Calvincyklussen", "Opbygning af druesukker"]], "fragen": [
+    ["Hvad spaltes i lysreaktionen?", ["Vand", "Druesukker", "Kuldioxid", "Stivelse"], "Vandet spaltes. Så dannes ilten."],
+    ["Hvor foregår lysreaktionen?", ["I thylakoiderne", "I cellekernen", "I cellevæggen", "I roden"], "Thylakoiderne er membraner i kloroplasterne."],
+    ["Hvilket stof optager lyset?", ["Klorofyl", "Cellulose", "Stivelse", "Ilt"], "Klorofyl er det grønne farvestof i blade."],
+    ["Hvad frigives i lysreaktionen?", ["Ilt", "Kvælstof", "Metan", "Helium"], "Ilten kommer fra det spaltede vand."],
+    ["Hvad skal planten bruge ATP til?", ["Til Calvincyklussen", "Til bladenes farve", "Til spalteåbningerne", "Til rodhårene"], "ATP leverer energien til at opbygge sukker."]
+  ]},
+  "tabelle": { "titel": "Begreber om fotosyntese", "spalten": ["Begreb", "Definition", "Eksempel"], "zeilen": [
+    ["Klorofyl", "Grønt farvestof i blade, som optager lys", "Farver blade grønne"],
+    ["Kloroplast", "Del af plantecellen, hvor fotosyntesen foregår", "Bladcelle"],
+    ["Lysreaktionen", "Omdanner lys til kemisk energi", "Vand spaltes"],
+    ["Calvincyklussen", "Opbygger sukker af kuldioxid", "Druesukker dannes"],
+    ["Spalteåbning", "Lille åbning i bladet til udveksling af gasser", "Lukker sig ved tørke"],
+    ["ATP", "Cellens energibærer", "Driver Calvincyklussen"]
+  ]},
+  "audio": { "titel": "En samtale om fotosyntese", "abschnitte": [
+    "Velkommen til vores læringspodcast. I dag handler det om fotosyntesen. Hvorfor er den egentlig så vigtig?",
+    "Fordi næsten alt liv afhænger af den. Planter laver sukker af lys, vand og kuldioxid. Og samtidig dannes den ilt, vi indånder.",
+    "Det vil sige, at uden planter ville vi ikke have luft at trække vejret i?",
+    "Netop. Ilten frigives, når planten spalter vand i lysreaktionen."
+  ]},
+  "bericht": { "titel": "Studieguide: Fotosyntese", "zusammenfassung": "Fotosyntesen omdanner lysenergi til kemisk energi. Den består af to dele: lysreaktionen og Calvincyklussen.", "abschnitte": [
+    ["Lysreaktionen", "I thylakoiderne optager klorofyl lys. Vand spaltes, og ilt frigives.", "Uden lys dannes hverken ATP eller NADPH.", [["ATP", "Cellens energibærer"]]],
+    ["Calvincyklussen", "Med energien fra lysreaktionen opbygger planten druesukker af kuldioxid.", "Calvincyklussen kræver produkterne fra lysreaktionen.", [["Druesukker", "Plantens energirige byggesten"]]]
+  ]}
+}

@@ -91,6 +91,15 @@ public class ManualTests
             Assert.That(Directory.EnumerateFiles(language).Sum(f => new FileInfo(f).Length), Is.LessThanOrEqualTo(MaxImageBytes), Path.GetFileName(language));
     }
 
+    /// <summary>Rahmen um Knöpfe und Tasten ragten im PDF als feiner Strich über den Seitenumbruch (Noto Sans in der CI).</summary>
+    [Test]
+    public void PrintCss_DrawsButtonFramesInside()
+    {
+        var css = ManualBuilder.ReadAsset("manual.css");
+        var print = css[css.IndexOf("@media print", StringComparison.Ordinal)..];
+        Assert.That(print, Does.Contain(".ui { border: none;").And.Contain("kbd { border: none;"));
+    }
+
     [Test]
     public void Css_UsesLogicalProperties() =>
         Assert.That(Regex.Matches(ManualBuilder.ReadAsset("manual.css"), @"(?<![\w-])((margin|padding|border)-(left|right)|(left|right)\s*:|text-align:\s*(left|right))").Select(m => m.Value), Is.Empty);
