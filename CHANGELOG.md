@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.22.0] – 2026-12-25
+
+StudyScope zeigt jetzt, was von früher gelöschten Profilen noch auf der Festplatte liegt, und räumt auf Wunsch auf.
+
+*English summary:* **Clean up leftovers from former profiles:** Older versions left the results on your hard drive when you deleted a profile. “☰ › Settings › Clean up” now lists them with their size and date. You can delete them (always with a confirmation) or restore them as a profile; StudyScope never deletes anything on its own. If you create a profile with a former name, StudyScope asks whether to keep or delete the old results. **Changes:** The repository contains the full Apache 2.0 license text, all program files carry the same product details, and some Chinese and Arabic terms are now used consistently.
+
 ### Neu
 - **Reste früherer Profile aufräumen:** Ältere Versionen ließen beim Löschen eines Profils die Ergebnisse auf der Festplatte liegen. „☰ › Einstellungen › Aufräumen“ zeigt, was davon noch da ist – mit Bereichen, Größe und Datum. Sie können die Ergebnisse löschen (einzeln oder alle, immer mit Rückfrage) oder als Profil wiederherstellen. StudyScope löscht nichts von selbst.
 - **Neues Profil mit einem früheren Namen:** Gibt es dazu noch alte Ergebnisse, fragt StudyScope, ob Sie sie übernehmen oder löschen möchten. Bisher tauchten sie ungefragt im neuen Profil auf.
