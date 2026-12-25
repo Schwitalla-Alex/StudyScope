@@ -47,4 +47,30 @@
 		</Content>
 	</ItemGroup>
 
+	<!-- Bedienungsanleitung: StudyScope.Manual (nur Bauzeit) erzeugt aus docs/handbuch je Sprache eine Hilfeseite;
+	     sie landet unter wwwroot/help im Ausgabe- und Veröffentlichungsordner. Unbekannte Schlüssel = Build-Fehler. -->
+	<ItemGroup>
+		<ProjectReference Include="..\StudyScope.Manual\StudyScope.Manual.csproj" ReferenceOutputAssembly="false"
+		                  OutputItemType="StudyScopeManualTool" Private="false" SkipGetTargetFrameworkProperties="true"
+		                  GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;PublishDir;OutputPath;OutDir" />
+		<StudyScopeManualSource Include="..\docs\handbuch\**\*;..\StudyScope.*\Resources\*.resx;..\Directory.Build.props" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<StudyScopeManualOutput>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)handbuch\$(Configuration)\</StudyScopeManualOutput>
+	</PropertyGroup>
+
+	<Target Name="StudyScopeGenerateManual" AfterTargets="ResolveProjectReferences"
+	        Inputs="@(StudyScopeManualSource);@(StudyScopeManualTool)" Outputs="$(StudyScopeManualOutput)manual.css">
+		<Exec Command="dotnet &quot;@(StudyScopeManualTool)&quot; &quot;$(MSBuildProjectDirectory)/..&quot; &quot;$(StudyScopeManualOutput.TrimEnd('\/'))&quot;" />
+	</Target>
+
+	<Target Name="StudyScopeIncludeManual" AfterTargets="StudyScopeGenerateManual" BeforeTargets="AssignTargetPaths">
+		<ItemGroup>
+			<_StudyScopeManualFile Include="$(StudyScopeManualOutput)**\*" />
+			<None Include="@(_StudyScopeManualFile)" Link="wwwroot\help\%(_StudyScopeManualFile.RecursiveDir)%(Filename)%(Extension)"
+			      CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		</ItemGroup>
+	</Target>
+
 </Project>

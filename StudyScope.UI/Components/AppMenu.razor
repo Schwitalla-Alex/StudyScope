@@ -31,6 +31,7 @@
     /// <summary>Einstellungsdialog im genannten Abschnitt öffnen („ai“, „speech“, „export“).</summary>
     [Parameter] public EventCallback<string> OnOpenSettings { get; set; }
     [Parameter] public EventCallback OnShowAbout { get; set; }
+    [Parameter] public EventCallback OnShowManual { get; set; }
 
     private bool showNewProfile;
     private bool showSupport;
@@ -51,6 +52,9 @@
                 break;
             case AppMenuViewModel.NewProfile:
                 showNewProfile = true;
+                break;
+            case AppMenuViewModel.Manual:
+                await OnShowManual.InvokeAsync();
                 break;
             case AppMenuViewModel.About:
                 await OnShowAbout.InvokeAsync();

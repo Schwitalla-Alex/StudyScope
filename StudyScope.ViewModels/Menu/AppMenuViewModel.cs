@@ -18,6 +18,7 @@ public class AppMenuViewModel
     public const string SettingsWebSearch = "settings:websearch";
     public const string SettingsAppearance = "settings:appearance";
     public const string Help = "help";
+    public const string Manual = "manual";
     public const string About = "about";
     public const string Support = "support";
     public const string ReportTranslation = "report-translation";
@@ -68,7 +69,7 @@ public class AppMenuViewModel
         };
         if (appearanceAvailable) settings.Add(new(SettingsAppearance, VmStrings.Menu_SettingsAppearance, "🎨"));
 
-        var help = new List<MenuEntry> { new(About, VmStrings.Menu_About, "ℹ️") };
+        var help = new List<MenuEntry> { new(Manual, VmStrings.Menu_Manual, "📖"), new(About, VmStrings.Menu_About, "ℹ️") };
         help.Add(new(ReportTranslation, VmStrings.Menu_ReportTranslation, "📝"));
         if (donationAvailable) help.Add(new(Support, VmStrings.Menu_Support, "🤝"));
 

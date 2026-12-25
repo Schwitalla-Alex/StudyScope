@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- Bauzeit-Werkzeug: wandelt docs/handbuch/<sprache>/*.md in die Hilfeseiten der App um. Wird nicht ausgeliefert. -->
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<IsPublishable>false</IsPublishable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Markdig" Version="1.8.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="Assets\manual.css" LogicalName="manual.css" />
+		<EmbeddedResource Include="Assets\manual.js" LogicalName="manual.js" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\StudyScope.Core\StudyScope.Core.csproj" />
+	</ItemGroup>
+
+</Project>

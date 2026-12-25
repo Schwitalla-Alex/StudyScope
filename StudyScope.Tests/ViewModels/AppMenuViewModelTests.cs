@@ -25,7 +25,7 @@ public class AppMenuViewModelTests
             AppMenuViewModel.SettingsAi, AppMenuViewModel.SettingsSpeech, AppMenuViewModel.SettingsExport,
             AppMenuViewModel.SettingsWebSearch, AppMenuViewModel.SettingsAppearance
         }));
-        Assert.That(items[3].Children!.Select(c => c.Id), Is.EqualTo(new[] { AppMenuViewModel.About, AppMenuViewModel.ReportTranslation, AppMenuViewModel.Support }));
+        Assert.That(items[3].Children!.Select(c => c.Id), Is.EqualTo(new[] { AppMenuViewModel.Manual, AppMenuViewModel.About, AppMenuViewModel.ReportTranslation, AppMenuViewModel.Support }));
         Assert.That(items[4].IsDanger, Is.True);
     }
 
