@@ -29,7 +29,7 @@ function badLineBreaks() {
     const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT), range = document.createRange();
     let text = '', last = null;
     while (walker.nextNode()) {
-      const node = walker.currentNode;
+      const node = walker.currentNode, code = node.parentElement.closest('code'); // „%APPDATA%“, „.pdf“ dürfen eine Zeile beginnen
       if (node.parentElement.closest('h1, h2, h3, p, li, td, th, figcaption, pre') !== block) continue;
       for (let i = 0; i < node.length; i++) {
         const c = node.data[i];
@@ -37,7 +37,7 @@ function badLineBreaks() {
         range.setStart(node, i); range.setEnd(node, i + 1);
         const box = range.getBoundingClientRect();
         if (!box.height) continue;
-        if (last && box.top >= last.bottom - 2 && (notAtStart.includes(c) || notAtEnd.includes(text.at(-1)))) found.push(`${text.slice(-8)}|${node.data.slice(i, i + 6)}`);
+        if (!code && last && box.top >= last.bottom - 2 && (notAtStart.includes(c) || notAtEnd.includes(text.at(-1)))) found.push(`${text.slice(-8)}|${node.data.slice(i, i + 6)}`);
         text += c; last = box;
       }
     }
