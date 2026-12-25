@@ -1,0 +1,55 @@
+{
+  "profil": "Biology", "weiteresProfil": "History",
+  "dokumente": ["Photosynthesis.txt", "Cell respiration.txt", "Measurements.csv"],
+  "text": "Photosynthesis takes place in the chloroplasts. In the light reactions water is split, releasing oxygen, ATP and NADPH. In the Calvin cycle the plant builds glucose from carbon dioxide. ",
+  "frage": "What happens in the light reactions?",
+  "antwort": "In the light reactions the plant turns light energy into chemical energy.\n\n1. Chlorophyll absorbs light.\n2. Water is split and oxygen is released.\n3. ATP and NADPH are formed. Both are needed in the Calvin cycle.\n\nThe light reactions take place in the thylakoids of the chloroplasts.",
+  "webFrage": "Which plants make especially good use of light?",
+  "webAntwort": "According to your documents, light, carbon dioxide and temperature limit photosynthesis [D1].\n\nC4 plants such as maize and sugar cane make especially good use of strong light and heat [W1]. They concentrate carbon dioxide in their leaves and so lose less energy [W2].",
+  "webTreffer": ["C4 plants explained simply", "How maize concentrates carbon dioxide"],
+  "karten": [
+    ["Where does photosynthesis take place?", "In the chloroplasts of plant cells."],
+    ["Which gas does the plant take in?", "Carbon dioxide. It enters the leaf through the stomata."],
+    ["What do the light reactions produce?", "Oxygen, ATP and NADPH."],
+    ["What is the Calvin cycle for?", "It builds glucose from carbon dioxide."],
+    ["Why are leaves green?", "Chlorophyll mainly absorbs red and blue light. Green light is reflected."],
+    ["What limits photosynthesis?", "Light, carbon dioxide, temperature and water."]
+  ],
+  "mindmap": ["Photosynthesis", "Plants use light to build sugar.", [
+    ["Light reactions", "Turn light into chemical energy and release oxygen.", ["Splitting water", "ATP and NADPH", "Thylakoids"]],
+    ["Calvin cycle", "Builds glucose from carbon dioxide.", ["Fixing carbon dioxide", "Building sugar"]],
+    ["Influences", "These factors determine how fast photosynthesis runs.", ["Light intensity", "Temperature", "Carbon dioxide"]],
+    ["Importance", "The basis of almost all life on Earth.", ["Oxygen", "Food"]]
+  ]],
+  "folien": { "titel": "Photosynthesis", "untertitel": "How plants turn light into sugar", "inhalt": [
+    ["The essentials", ["Takes place in the chloroplasts", "Needs light, water and carbon dioxide", "Produces glucose and oxygen"], "Today we look at how plants make sugar from light, water and carbon dioxide, and why that matters to all of us."],
+    ["The light reactions", ["Chlorophyll absorbs light", "Water is split", "ATP and NADPH are formed"], "In the light reactions water is split. This releases the oxygen that we breathe."],
+    ["The Calvin cycle", ["Fixes carbon dioxide", "Needs ATP and NADPH", "Builds glucose"], "The Calvin cycle needs no light, but it does need the energy from the light reactions."],
+    ["What limits photosynthesis", ["Light intensity", "Carbon dioxide", "Temperature"], "If just one of these factors is missing, the whole process slows down."]
+  ]},
+  "quiz": { "themen": [["Light reactions", "Process, place and products"], ["Calvin cycle", "How glucose is built"]], "fragen": [
+    ["What is split in the light reactions?", ["Water", "Glucose", "Carbon dioxide", "Starch"], "Water is split. This releases the oxygen."],
+    ["Where do the light reactions take place?", ["In the thylakoids", "In the nucleus", "In the cell wall", "In the root"], "Thylakoids are membranes inside the chloroplasts."],
+    ["Which substance absorbs the light?", ["Chlorophyll", "Cellulose", "Starch", "Oxygen"], "Chlorophyll is the green pigment in leaves."],
+    ["What do the light reactions release?", ["Oxygen", "Nitrogen", "Methane", "Helium"], "The oxygen comes from the split water."],
+    ["What does the plant need ATP for?", ["For the Calvin cycle", "For the leaf colour", "For the stomata", "For the root hairs"], "ATP supplies the energy to build sugar."]
+  ]},
+  "tabelle": { "titel": "Photosynthesis terms", "spalten": ["Term", "Definition", "Example"], "zeilen": [
+    ["Chlorophyll", "Green leaf pigment that absorbs light", "Makes leaves green"],
+    ["Chloroplast", "Part of the plant cell where photosynthesis takes place", "Leaf cell"],
+    ["Light reactions", "Turn light into chemical energy", "Water is split"],
+    ["Calvin cycle", "Builds sugar from carbon dioxide", "Glucose is formed"],
+    ["Stoma", "Small opening in the leaf for gas exchange", "Closes in dry weather"],
+    ["ATP", "Energy carrier of the cell", "Drives the Calvin cycle"]
+  ]},
+  "audio": { "titel": "A conversation about photosynthesis", "abschnitte": [
+    "Welcome to our study podcast. Today we are talking about photosynthesis. Why is it so important?",
+    "Because almost all life depends on it. Plants turn light, water and carbon dioxide into sugar. And along the way they make the oxygen that we breathe.",
+    "So without plants we would have no air to breathe?",
+    "Exactly. The oxygen is released when the plant splits water in the light reactions."
+  ]},
+  "bericht": { "titel": "Study guide: Photosynthesis", "zusammenfassung": "Photosynthesis turns light energy into chemical energy. It has two parts: the light reactions and the Calvin cycle.", "abschnitte": [
+    ["The light reactions", "In the thylakoids, chlorophyll absorbs light. Water is split and oxygen is released.", "Without light, neither ATP nor NADPH is formed.", [["ATP", "Energy carrier of the cell"]]],
+    ["The Calvin cycle", "Using the energy from the light reactions, the plant builds glucose from carbon dioxide.", "The Calvin cycle needs the products of the light reactions.", [["Glucose", "Energy-rich building material of the plant"]]]
+  ]}
+}
