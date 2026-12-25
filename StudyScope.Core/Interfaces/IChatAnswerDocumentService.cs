@@ -32,9 +32,6 @@ public interface IChatAnswerDocumentService
 
     /// <summary>Löscht eine übernommene Antwort (nur Dateien aus dem eigenen Ordner); true = gelöscht oder schon weg.</summary>
     bool DeleteFile(string? filePath);
-
-    /// <summary>Löscht den Ordner eines Profils (beim Löschen des Profils).</summary>
-    void DeleteProfileFolder(string profileName);
 }
 
 /// <summary>Was in die Datei einer übernommenen Antwort geschrieben wird.</summary>

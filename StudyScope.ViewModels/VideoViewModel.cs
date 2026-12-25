@@ -320,6 +320,19 @@ public partial class VideoViewModel : INotifyPropertyChanged
 
     // ---------------- Laden ----------------
 
+    /// <summary>Vor dem Löschen eines Profils: laufende Aufträge dieses Profils abbrechen und ihr Ende abwarten.</summary>
+    public async Task ReleaseProfileAsync(string profileName)
+    {
+        if (!string.Equals(_profileName, profileName, StringComparison.OrdinalIgnoreCase)) return;
+        Cancel();
+        CancelAudioGeneration();
+        CancelMediaExport();
+        await ReleaseOfflineVoiceAsync();
+        IsPresenting = false;
+        await ProfileRelease.WaitUntilIdleAsync(() => IsBusy || IsGeneratingAudio || IsExportingMedia);
+        _isLoaded = false; // ein neues Profil gleichen Namens lädt neu, statt die gelöschten Videos zu zeigen
+    }
+
     /// <param name="documents">Dokumente des Profils für die Vorauswahl der Grundlage im Formular.</param>
     public async Task LoadForProfileAsync(string profileName, IEnumerable<DocumentItem>? documents = null)
     {

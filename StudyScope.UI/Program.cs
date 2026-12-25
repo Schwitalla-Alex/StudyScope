@@ -104,7 +104,8 @@ class Program
         appBuilder.Services.AddSingleton<DocumentListViewModel>(sp => new DocumentListViewModel(
             sp.GetRequiredService<IStorageService>(), sp.GetRequiredService<IDocumentService>(), sp.GetRequiredService<IWebSearchService>())
         {
-            AnswerDocuments = sp.GetRequiredService<IChatAnswerDocumentService>()
+            AnswerDocuments = sp.GetRequiredService<IChatAnswerDocumentService>(),
+            ProfileData = new ProfileDataService(AppPaths.UserDataDirectory)
         });
         appBuilder.Services.AddSingleton<LayoutViewModel>();
         appBuilder.Services.AddSingleton<StudyScope.ViewModels.Menu.AppMenuViewModel>();
@@ -209,6 +210,23 @@ class Program
         // Gespeicherten Zoom als Startwert: Photino wendet ihn an, sobald der WebView geladen ist (kein Aufblitzen in 100 %)
         var startupZoom = UiZoom.Normalize(startupUi?.Zoom ?? 0);
         if (startupZoom != UiZoom.Default) app.MainWindow.Zoom = startupZoom;
+
+        // Profil löschen: vorher bricht jeder Bereich seine Aufträge und Wiedergaben dieses Profils ab
+        var documentList = app.Services.GetRequiredService<DocumentListViewModel>();
+        var chatViewModel = app.Services.GetRequiredService<ChatViewModel>();
+        documentList.ProfileDeleting = new Func<string, Task>[]
+        {
+            chatViewModel.ReleaseProfileAsync,
+            app.Services.GetRequiredService<FlashcardViewModel>().ReleaseProfileAsync,
+            app.Services.GetRequiredService<MindmapViewModel>().ReleaseProfileAsync,
+            app.Services.GetRequiredService<PresentationViewModel>().ReleaseProfileAsync,
+            app.Services.GetRequiredService<QuizViewModel>().ReleaseProfileAsync,
+            app.Services.GetRequiredService<DataTableViewModel>().ReleaseProfileAsync,
+            app.Services.GetRequiredService<ReportViewModel>().ReleaseProfileAsync,
+            app.Services.GetRequiredService<AudioViewModel>().ReleaseProfileAsync,
+            app.Services.GetRequiredService<VideoViewModel>().ReleaseProfileAsync
+        };
+        documentList.ProfileDeleted = chatViewModel.ForgetProfile;
 
         // Beim Schließen eine laufende Audio- bzw. Video-Wiedergabe beenden (nicht abwarten: der Aufruf ginge über die WebView)
         var audioViewModel = app.Services.GetRequiredService<AudioViewModel>();

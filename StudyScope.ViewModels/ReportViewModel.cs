@@ -313,6 +313,14 @@ public class ReportViewModel : INotifyPropertyChanged
 
     // ---------------- Laden ----------------
 
+    /// <summary>Vor dem Löschen eines Profils: laufende Aufträge dieses Profils abbrechen und ihr Ende abwarten.</summary>
+    public async Task ReleaseProfileAsync(string profileName)
+    {
+        if (!string.Equals(_profileName, profileName, StringComparison.OrdinalIgnoreCase)) return;
+        Cancel();
+        await ProfileRelease.WaitUntilIdleAsync(() => IsBusy);
+    }
+
     public async Task LoadForProfileAsync(string profileName)
     {
         Cancel();

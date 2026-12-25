@@ -229,6 +229,27 @@
     </div>
 }
 
+<!-- Nicht alle Dateien eines gelöschten Profils ließen sich entfernen -->
+@if (undeletedFiles.Count > 0)
+{
+    <div class="ss-dialog-overlay" data-ss-dialog>
+        <div class="ss-dialog" style="width: 480px;" role="alertdialog" aria-modal="true" aria-labelledby="ss-undeleted-title">
+            <h4 id="ss-undeleted-title" style="margin: 0 0 10px 0; font-size: 14px; color: var(--ss-text);">@UiStrings.Sidebar_DeleteProfile</h4>
+            <p style="margin: 0 0 8px 0; font-size: 13px; line-height: 1.5; color: var(--ss-text-2);">@UiStrings.DeleteProfile_Incomplete</p>
+            <div dir="ltr" style="max-height: 180px; overflow: auto; margin-bottom: 16px; padding: 8px; font-size: 12px; background: var(--ss-panel); color: var(--ss-text); border-radius: 4px; overflow-wrap: anywhere;">
+                @foreach (var file in undeletedFiles)
+                {
+                    <div>@file</div>
+                }
+            </div>
+            <div style="display: flex; justify-content: flex-end;">
+                <button type="button" data-ss-dialog-close style="padding: 6px 14px; background: var(--ss-secondary); color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer; font-size: 13px;"
+                        @onclick="() => undeletedFiles = Array.Empty<string>()">@UiStrings.Common_Close</button>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     [Parameter] public EventCallback OnOpenSettings { get; set; }
 
@@ -400,6 +421,9 @@
     /// <summary>Profil, dessen Löschen gerade bestätigt werden soll (null = keine Rückfrage offen).</summary>
     private string? deletingProfile;
 
+    // Dateien, die beim Löschen des Profils liegen geblieben sind (z. B. von einem anderen Programm gesperrt)
+    private IReadOnlyList<string> undeletedFiles = Array.Empty<string>();
+
     private async Task DeleteProfileAsync()
     {
         var profileToDelete = deletingProfile;
@@ -407,7 +431,7 @@
         if (profileToDelete == null || ProfileDisplay.IsDefault(profileToDelete))
             return;
 
-        await DocVm.DeleteProfileAsync(profileToDelete);
+        undeletedFiles = await DocVm.DeleteProfileAsync(profileToDelete);
         await SettingsVm.InitializeAsync();
     }
 
