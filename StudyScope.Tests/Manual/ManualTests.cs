@@ -113,6 +113,25 @@ public class ManualTests
     public void EveryTab_HasAChapterForF1() =>
         Assert.That(ManualPage.Chapters.Keys, Is.EquivalentTo(AppTabs.All.Select(t => t.Id)));
 
+    [Test]
+    public void Chapters_ForTabsAndSettings_Exist() =>
+        Assert.That(ManualPage.Chapters.Values.Append(ManualPage.SettingsChapter),
+            Is.SubsetOf(Builder.Chapters("de").Select(c => Regex.Replace(Path.GetFileNameWithoutExtension(c.FileName), @"^\d+-", ""))));
+
+    /// <summary>Jeder Reiter, jeder Menüeintrag und jeder Einstellungsabschnitt kommt in der deutschen Anleitung vor.</summary>
+    [Test]
+    public void EveryTabAndMenuEntry_IsMentioned()
+    {
+        var text = string.Join("\n", Builder.Chapters("de").Select(c => c.Markdown));
+        var keys = Regex.Matches(File.ReadAllText(Path.Combine(Root, "StudyScope.ViewModels", "Resources", "VmStrings.resx")), "<data name=\"((?:Menu|Tab)_\\w+)\"")
+            .Select(m => m.Groups[1].Value).ToList();
+        Assert.Multiple(() =>
+        {
+            Assert.That(keys, Has.Count.GreaterThan(20));
+            Assert.That(keys.Where(k => !Regex.IsMatch(text, $@"\b{k}\b")), Is.Empty);
+        });
+    }
+
     [TestCase("de-AT", "help/de/index.html#chat")]
     [TestCase("zh-CN", "help/zh/index.html#chat")]
     [TestCase("fr", "help/en/index.html#chat")]

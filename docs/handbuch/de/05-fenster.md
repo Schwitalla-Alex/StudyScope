@@ -12,6 +12,12 @@
 
 ![Das geöffnete Menü mit den Einstellungen](menue.webp "Das geöffnete Menü mit den Einstellungen")
 
+- {{Menu_OpenFile}} fügt dem offenen Profil ein Dokument hinzu.
+- {{Menu_NewProfile}} legt ein [Profil](#profile-anlegen) an.
+- {{Menu_Settings}} führt zu KI, Stimmen, Websuche und Darstellung.
+- {{Menu_Help}} enthält auch diese Anleitung.
+- {{Menu_Exit}} beendet StudyScope. Speichern müssen Sie vorher nichts, nur das Gespräch im Chat geht verloren.
+
 Sie können das Menü auch mit der Tastatur bedienen: Pfeiltasten zum Bewegen, {{taste:Enter}} zum Auswählen, {{taste:Esc}} zum Schließen.
 
 ## Mehr Platz schaffen {#fenster-platz}

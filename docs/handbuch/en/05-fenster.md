@@ -1,4 +1,4 @@
-<!-- quelle: 0abf237157e7 -->
+<!-- quelle: 1a0d05f7f295 -->
 # The window at a glance
 
 ![The main window of StudyScope](fenster.webp "The main window of StudyScope")
@@ -12,6 +12,12 @@
 ## The menu {#fenster-menue}
 
 ![The open menu with the settings](menue.webp "The open menu with the settings")
+
+- {{Menu_OpenFile}} adds a document to the open profile.
+- {{Menu_NewProfile}} creates a [profile](#profile-anlegen).
+- {{Menu_Settings}} takes you to AI, voices, web search and appearance.
+- {{Menu_Help}} also contains this manual.
+- {{Menu_Exit}} closes StudyScope. You do not need to save anything first, only the chat conversation is lost.
 
 You can also use the menu with the keyboard: arrow keys to move, {{taste:Enter}} to choose, {{taste:Esc}} to close.
 
