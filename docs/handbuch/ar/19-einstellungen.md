@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # الإعدادات واختصارات لوحة المفاتيح
 
 تجد كل الإعدادات تحت {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@
 | {{Menu_SettingsExport}} | [برنامج ffmpeg](#exporte-ffmpeg) لملفات MP3 وMP4 |
 | {{Menu_SettingsWebSearch}} | [خدمة البحث](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | الألوان وحجم الواجهة ولغتها |
+| {{Menu_SettingsCleanup}} | [بقايا ملفات التعريف السابقة](#profile-reste) |
 
 ## الألوان والحجم واللغة {#einstellungen-darstellung}
 

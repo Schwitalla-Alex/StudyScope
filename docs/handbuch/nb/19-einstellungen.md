@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Innstillinger og hurtigtaster
 
 Alle innstillingene finner du under {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Alle innstillingene finner du under {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) for MP3 og MP4 |
 | {{Menu_SettingsWebSearch}} | [søketjenesten](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | farger, størrelse og språk i grensesnittet |
+| {{Menu_SettingsCleanup}} | [rester etter tidligere profiler](#profile-reste) |
 
 ## Farger, størrelse og språk {#einstellungen-darstellung}
 

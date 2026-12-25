@@ -1,0 +1,123 @@
+@using StudyScope.ViewModels
+@inject CleanupViewModel CleanupVm
+@implements IDisposable
+
+@* Einstellungen › „🧹 Aufräumen“: Ergebnisse früher gelöschter Profile. Gelöscht wird nur nach Rückfrage. *@
+
+<div style="display: flex; flex-direction: column; gap: 12px;">
+    <div style="font-size: 12.5px; color: var(--ss-text-2); line-height: 1.5;">@UiStrings.Cleanup_Intro</div>
+
+    @if (!string.IsNullOrEmpty(CleanupVm.StatusMessage))
+    {
+        <div role="status" style="font-size: 12px; padding: 7px 10px; border-radius: 4px; background: var(--ss-success-bg); color: var(--ss-success-text); border: 1px solid var(--ss-success-border); overflow-wrap: anywhere;">@CleanupVm.StatusMessage</div>
+    }
+    @if (CleanupVm.Undeleted.Count > 0)
+    {
+        <div role="alert" style="font-size: 12px; padding: 8px 10px; line-height: 1.45; border-radius: 4px; background: var(--ss-danger-bg); color: var(--ss-danger-text); border: 1px solid var(--ss-danger-border);">
+            @UiStrings.DeleteProfile_Incomplete
+            <div dir="ltr" style="margin-top: 4px; max-height: 140px; overflow: auto; overflow-wrap: anywhere;">
+                @foreach (var file in CleanupVm.Undeleted)
+                {
+                    <div>@file</div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (CleanupVm.Items.Count == 0)
+    {
+        <div class="cl-empty">@(CleanupVm.IsBusy ? UiStrings.Cleanup_Searching : UiStrings.Cleanup_None)</div>
+    }
+    else
+    {
+        <ul class="cl-list">
+            @foreach (var item in CleanupVm.Items)
+            {
+                <li class="cl-item" @key="item.Name">
+                    <div class="cl-name"><bdi>@item.Name</bdi></div>
+                    <div class="cl-meta">@CleanupViewModel.AreasText(item)</div>
+                    <div class="cl-meta">
+                        <span>@CleanupViewModel.SizeText(item.SizeBytes)</span>
+                        <span>@Loc.Format(UiStrings.Cleanup_Changed, ("date", CleanupViewModel.DateText(item)))</span>
+                    </div>
+                    @if (item.SharedFiles > 0)
+                    {
+                        <div class="cl-meta">@UiStrings.Cleanup_Shared</div>
+                    }
+                    <div class="cl-actions">
+                        @if (CleanupVm.CanRestore(item))
+                        {
+                            <button type="button" class="cl-btn cl-restore" disabled="@CleanupVm.IsBusy" @onclick="() => CleanupVm.RestoreAsync(item)">@UiStrings.Cleanup_Restore</button>
+                        }
+                        <button type="button" class="cl-btn cl-delete" disabled="@CleanupVm.IsBusy" @onclick="() => deleting = item">@UiStrings.Common_Delete</button>
+                    </div>
+                </li>
+            }
+        </ul>
+        <div style="font-size: 11.5px; color: var(--ss-text-muted); line-height: 1.4;">@UiStrings.Cleanup_RestoreHint</div>
+    }
+</div>
+
+<div class="st-footer">
+    @if (CleanupVm.Items.Count > 1)
+    {
+        <button type="button" class="cl-btn cl-delete" disabled="@CleanupVm.IsBusy" @onclick="() => deletingAll = true">@UiStrings.Cleanup_DeleteAll</button>
+    }
+    <button type="button" class="cl-btn" style="margin-inline-start: auto; background: var(--ss-secondary); color: var(--ss-on-accent); border-color: transparent;" @onclick="() => OnClose.InvokeAsync()">@UiStrings.Common_Close</button>
+</div>
+
+@if (deleting is { } remnant)
+{
+    <ConfirmDeleteDialog Title="@UiStrings.Cleanup_DeleteTitle" OnConfirm="DeleteAsync" OnCancel="() => deleting = null">
+        @LocHtml.Format(UiStrings.Cleanup_DeleteText, ("name", remnant.Name))
+    </ConfirmDeleteDialog>
+}
+@if (deletingAll)
+{
+    <ConfirmDeleteDialog Title="@UiStrings.Cleanup_DeleteAll" ConfirmText="@UiStrings.Cleanup_DeleteAll" OnConfirm="DeleteAllAsync" OnCancel="() => deletingAll = false">
+        @Loc.Format(UiStrings.Cleanup_DeleteAllText, ("size", CleanupViewModel.SizeText(CleanupVm.TotalBytes)))
+    </ConfirmDeleteDialog>
+}
+
+<style>
+    .cl-empty { padding: 14px; font-size: 13px; text-align: center; color: var(--ss-text-2); background: var(--ss-panel); border-radius: 6px; }
+    .cl-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .cl-item { padding: 10px 12px; border: 1px solid var(--ss-border-light); border-radius: 6px; background: var(--ss-surface); }
+    .cl-name { font-size: 13.5px; font-weight: bold; color: var(--ss-text); overflow-wrap: anywhere; }
+    .cl-meta { display: flex; flex-wrap: wrap; column-gap: 14px; margin-top: 3px; font-size: 12px; line-height: 1.4; color: var(--ss-text-muted); }
+    .cl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .cl-btn { padding: 6px 12px; font-size: 12.5px; border: 1px solid; border-radius: 4px; cursor: pointer; background: var(--ss-surface); }
+    .cl-restore { color: var(--ss-link); border-color: var(--ss-border-strong); }
+    .cl-delete { color: var(--ss-danger-fg); border-color: var(--ss-danger); }
+    .cl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+</style>
+
+@code {
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private ProfileRemnant? deleting;
+    private bool deletingAll;
+
+    protected override async Task OnInitializedAsync()
+    {
+        CleanupVm.PropertyChanged += OnChanged;
+        await CleanupVm.LoadAsync();
+    }
+
+    private async Task DeleteAsync()
+    {
+        var item = deleting;
+        deleting = null;
+        if (item != null) await CleanupVm.DeleteAsync(item);
+    }
+
+    private async Task DeleteAllAsync()
+    {
+        deletingAll = false;
+        await CleanupVm.DeleteAllAsync();
+    }
+
+    private void OnChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => CleanupVm.PropertyChanged -= OnChanged;
+}

@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Perfiles y documentos
 
 Un perfil es un área temática, por ejemplo, una asignatura. Cada perfil tiene sus propios documentos, sus propios resultados y su propia configuración de la IA. Así no se mezcla nada.
@@ -19,6 +19,15 @@ Para cambiar de perfil, elígelo en la lista (①).
 ::: hinweis
 **Eliminar un perfil:** La papelera 🗑️ elimina el perfil que está abierto. StudyScope te pide confirmación antes. También se elimina todo lo que StudyScope ha creado en ese perfil: tarjetas, preguntas de los cuestionarios, informes, archivos de audio y todos los demás resultados. Esto no se puede deshacer. Tus propios documentos se conservan en el disco. El perfil {{Profile_DefaultName}} no se puede eliminar.
 :::
+
+## Restos de perfiles anteriores {#profile-reste}
+
+Al eliminar un perfil, las versiones antiguas de StudyScope dejaban sus resultados en el disco duro. En {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}} puede ver lo que queda de ellos.
+
+- {{Cleanup_Restore}} recupera los resultados como perfil. Tendrá que volver a añadir los documentos y configurar la IA.
+- {{Common_Delete}} elimina los resultados definitivamente. StudyScope pregunta antes.
+
+Si crea un perfil con un nombre anterior, StudyScope le pregunta si quiere conservar o eliminar los resultados antiguos.
 
 ## Añadir documentos {#dokumente-hinzufuegen}
 

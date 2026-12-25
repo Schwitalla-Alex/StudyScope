@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Kaikki aiheen &lt;b&gt;{name}&lt;/b&gt; kysymykset poistetaan. Tekoäly kirjoittaa uudet seuraavaan tietovisaan.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>Toimintoa ei voi kumota.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Joitakin tiedostoja ei voitu poistaa. Sulje ohjelmat, jotka saattavat vielä käyttää niitä, ja poista tiedostot sitten käsin:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Tässä ovat aiempien profiilien tulokset, esimerkiksi kortit tai äänitiedostot. Itse profiileja ei enää ole. StudyScope ei poista mitään itsestään.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Aiemmista profiileista ei ole jäänteitä.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Haetaan…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>viimeksi muutettu {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Toinen profiili käyttää joitakin keskustelun vastauksia. Ne säilyvät poistettaessa.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Palauta profiiliksi</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Vain tulokset palautetaan. Asiakirjat on lisättävä ja tekoäly määritettävä uudelleen.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Poista tulokset</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Kaikki aiemman profiilin &lt;b&gt;{name}&lt;/b&gt; tulokset poistetaan. Omat asiakirjat säilyvät.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Poista kaikki</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Kaikkien tässä lueteltujen profiilien tulokset poistetaan ({size}). Omat asiakirjat säilyvät.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Aiempia tuloksia löytyi</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Aiemmasta profiilista &lt;b&gt;{name}&lt;/b&gt; on vielä tuloksia:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Haluatko säilyttää ne uudessa profiilissa vai poistaa ne? Poistoa ei voi kumota.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Säilytä</value></data>
 </root>

@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Postavke i tipkovni prečaci
 
 Sve postavke pronaći ćete pod {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Sve postavke pronaći ćete pod {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) za MP3 i MP4 |
 | {{Menu_SettingsWebSearch}} | [tražilicu](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | boje, veličinu i jezik sučelja |
+| {{Menu_SettingsCleanup}} | [ostatke prijašnjih profila](#profile-reste) |
 
 ## Boje, veličina i jezik {#einstellungen-darstellung}
 

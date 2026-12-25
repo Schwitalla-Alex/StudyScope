@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profielen en documenten
 
 Een profiel is een vakgebied, bijvoorbeeld een schoolvak. Elk profiel heeft eigen documenten, eigen leerresultaten en eigen AI-instellingen. Zo raakt er niets door elkaar.
@@ -19,6 +19,15 @@ Om van profiel te wisselen, kies je het in de lijst (①).
 ::: hinweis
 **Profiel verwijderen:** De prullenbak 🗑️ verwijdert het profiel dat nu open is. StudyScope vraagt eerst om bevestiging. Je verwijdert daarmee ook alles wat StudyScope in dit profiel heeft gemaakt: flashcards, quizvragen, rapporten, audiobestanden en alle andere resultaten. Dat kun je niet ongedaan maken. Je eigen documenten blijven op de schijf staan. Het profiel {{Profile_DefaultName}} kun je niet verwijderen.
 :::
+
+## Resten van eerdere profielen {#profile-reste}
+
+Oudere versies van StudyScope lieten bij het verwijderen van een profiel de resultaten op de harde schijf staan. Wat er nog is, ziet u onder {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}} haalt de resultaten terug als profiel. Voeg de documenten opnieuw toe en stel de AI opnieuw in.
+- {{Common_Delete}} verwijdert de resultaten definitief. StudyScope vraagt eerst om bevestiging.
+
+Maakt u een profiel met een eerdere naam, dan vraagt StudyScope of u de oude resultaten wilt behouden of verwijderen.
 
 ## Documenten toevoegen {#dokumente-hinzufuegen}
 

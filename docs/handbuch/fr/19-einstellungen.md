@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Paramètres et raccourcis clavier
 
 Vous trouvez tous les paramètres dans {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Vous trouvez tous les paramètres dans {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) pour les fichiers MP3 et MP4 |
 | {{Menu_SettingsWebSearch}} | [le service de recherche](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | les couleurs, la taille et la langue de l’interface |
+| {{Menu_SettingsCleanup}} | [les restes d’anciens profils](#profile-reste) |
 
 ## Couleurs, taille et langue {#einstellungen-darstellung}
 

@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Inställningar och kortkommandon
 
 Alla inställningar hittar du under {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Alla inställningar hittar du under {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) för MP3 och MP4 |
 | {{Menu_SettingsWebSearch}} | [söktjänsten](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | gränssnittets färger, storlek och språk |
+| {{Menu_SettingsCleanup}} | [rester av tidigare profiler](#profile-reste) |
 
 ## Färger, storlek och språk {#einstellungen-darstellung}
 

@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profiles and documents
 
 A profile is a subject area, for example a school subject. Each profile has its own documents, its own study results and its own AI settings. That keeps everything apart.
@@ -19,6 +19,15 @@ To switch profiles, choose one from the list (①).
 ::: hinweis
 **Deleting a profile:** The bin 🗑️ deletes the open profile. StudyScope asks first. This also deletes everything StudyScope has created in this profile: flashcards, quiz questions, reports, audio files and all other results. This cannot be undone. Your own documents stay on your disk. The profile {{Profile_DefaultName}} cannot be deleted.
 :::
+
+## Leftovers from former profiles {#profile-reste}
+
+When you deleted a profile, older versions of StudyScope left its results on your hard drive. You can see what is still there under {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}} brings the results back as a profile. You need to add your documents and set up the AI again.
+- {{Common_Delete}} removes the results for good. StudyScope asks you first.
+
+If you create a profile with a former name, StudyScope asks whether you want to keep or delete the old results.
 
 ## Adding documents {#dokumente-hinzufuegen}
 

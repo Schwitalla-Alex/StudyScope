@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profiilit ja asiakirjat
 
 Profiili on yksi aihealue, esimerkiksi kouluaine. Jokaisella profiililla on omat asiakirjansa, omat oppimistuloksensa ja omat tekoälyasetuksensa. Näin mikään ei mene sekaisin.
@@ -19,6 +19,15 @@ Kun haluat vaihtaa profiilia, valitse se luettelosta (①).
 ::: hinweis
 **Profiilin poistaminen:** Roskakori 🗑️ poistaa profiilin, joka on juuri avoinna. StudyScope kysyy ensin varmistuksen. Samalla poistuu kaikki, mitä StudyScope on tehnyt tässä profiilissa: muistikortit, tietovisan kysymykset, raportit, äänitiedostot ja kaikki muut tulokset. Poistoa ei voi kumota. Omat asiakirjasi säilyvät kiintolevyllä. Profiilia {{Profile_DefaultName}} ei voi poistaa.
 :::
+
+## Aiempien profiilien jäänteet {#profile-reste}
+
+Kun profiili poistettiin, StudyScopen vanhemmat versiot jättivät sen tulokset kiintolevylle. Näet jäljellä olevat tulokset kohdassa {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}} palauttaa tulokset profiiliksi. Asiakirjat on lisättävä ja tekoäly määritettävä uudelleen.
+- {{Common_Delete}} poistaa tulokset pysyvästi. StudyScope pyytää ensin vahvistuksen.
+
+Jos luot profiilin aiemmalla nimellä, StudyScope kysyy, haluatko säilyttää vai poistaa vanhat tulokset.
 
 ## Lisää asiakirjoja {#dokumente-hinzufuegen}
 

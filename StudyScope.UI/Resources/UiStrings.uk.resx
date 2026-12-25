@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Усі запитання за темою &lt;b&gt;{name}&lt;/b&gt; буде видалено. Для наступного тесту ШІ напише нові.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>Цю дію не можна скасувати.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Деякі файли не вдалося видалити. Закрийте програми, які ще можуть їх використовувати, а потім видаліть файли вручну:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Тут зібрано результати колишніх профілів, наприклад картки або аудіофайли. Самих профілів уже немає. StudyScope нічого не видаляє самостійно.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Залишків колишніх профілів немає.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Триває пошук…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>остання зміна: {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Деякі відповіді чату використовує інший профіль. Під час видалення вони залишаться.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Відновити як профіль</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Відновлюються лише результати. Документи потрібно додати знову, а ШІ — знову налаштувати.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Видалити результати</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Усі результати колишнього профілю &lt;b&gt;{name}&lt;/b&gt; буде видалено. Власні документи залишаться.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Видалити все</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Результати всіх наведених тут профілів буде видалено ({size}). Власні документи залишаться.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Знайдено попередні результати</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Залишилися результати колишнього профілю &lt;b&gt;{name}&lt;/b&gt;:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Зберегти їх у новому профілі чи видалити? Видалення не можна скасувати.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Зберегти</value></data>
 </root>

@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # 配置文件和文档
 
 一个配置文件对应一个学科领域，例如一门课程。每个配置文件都有自己的文档、学习成果和 AI 设置，因此不会混在一起。
@@ -19,6 +19,15 @@
 ::: hinweis
 **删除配置文件**：回收站图标 🗑️ 会删除当前打开的配置文件。StudyScope 会先请你确认。StudyScope 在此配置文件中生成的所有内容也会一并删除：抽认卡、测验问题、报告、音频文件以及其他所有结果。此操作无法撤消。你自己的文档仍会保留在硬盘上。{{Profile_DefaultName}}配置文件无法删除。
 :::
+
+## 以前的配置文件留下的结果 {#profile-reste}
+
+旧版 StudyScope 在删除配置文件时，会把结果留在硬盘上。您可以在 {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}} 中查看还剩下什么。
+
+- {{Cleanup_Restore}}：将结果恢复为配置文件。您需要重新添加文档，并重新设置 AI。
+- {{Common_Delete}}：永久删除结果。StudyScope 会先询问您。
+
+如果您用以前的名称新建配置文件，StudyScope 会询问您要保留还是删除旧结果。
 
 ## 添加文档 {#dokumente-hinzufuegen}
 

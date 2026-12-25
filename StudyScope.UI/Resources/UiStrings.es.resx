@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Se eliminarán todas las preguntas del tema &lt;b&gt;{name}&lt;/b&gt;. En el próximo cuestionario la IA escribirá otras nuevas.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>No se puede deshacer.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Algunos archivos no se han podido eliminar. Cierre los programas que aún puedan estar usándolos y elimine después los archivos a mano:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Aquí aparecen resultados de perfiles anteriores, por ejemplo tarjetas o archivos de audio. Esos perfiles ya no existen. StudyScope no elimina nada por su cuenta.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>No quedan restos de perfiles anteriores.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Buscando…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>última modificación: {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Otro perfil utiliza algunas respuestas del chat. Se conservan al eliminar.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Restaurar como perfil</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Al restaurar solo se recuperan los resultados. Tendrá que volver a añadir los documentos y configurar la IA.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Eliminar resultados</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Se eliminarán todos los resultados del perfil anterior &lt;b&gt;{name}&lt;/b&gt;. Los documentos propios se conservan.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Eliminar todo</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Se eliminarán los resultados de todos los perfiles que aparecen aquí ({size}). Los documentos propios se conservan.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Resultados anteriores encontrados</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Todavía hay resultados de un perfil anterior &lt;b&gt;{name}&lt;/b&gt;:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>¿Quiere conservarlos en el perfil nuevo o eliminarlos? La eliminación no se puede deshacer.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Conservar</value></data>
 </root>

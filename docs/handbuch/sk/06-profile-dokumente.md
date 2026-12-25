@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profily a dokumenty
 
 Profil je tematická oblasť, napríklad školský predmet. Každý profil má vlastné dokumenty, vlastné študijné výsledky a vlastné nastavenia AI. Nič sa tak nepomieša.
@@ -19,6 +19,15 @@ Keď chcete prejsť na iný profil, vyberte ho v zozname (①).
 ::: hinweis
 **Odstránenie profilu:** Kôš 🗑️ odstráni práve otvorený profil. StudyScope sa predtým opýta. Odstránite tým aj všetko, čo StudyScope v tomto profile vytvoril: kartičky, kvízové otázky, správy, zvukové súbory a všetky ostatné výsledky. Vrátiť späť sa to nedá. Vaše vlastné dokumenty zostanú na disku. Profil {{Profile_DefaultName}} sa odstrániť nedá.
 :::
+
+## Zvyšky predošlých profilov {#profile-reste}
+
+Staršie verzie StudyScope nechávali po odstránení profilu jeho výsledky na pevnom disku. Čo z nich ešte zostalo, uvidíte v časti {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}} vráti výsledky ako profil. Dokumenty treba znova pridať a AI znova nastaviť.
+- {{Common_Delete}} odstráni výsledky natrvalo. StudyScope sa najprv opýta.
+
+Ak vytvoríte profil s predošlým názvom, StudyScope sa opýta, či chcete staré výsledky ponechať alebo odstrániť.
 
 ## Pridanie dokumentov {#dokumente-hinzufuegen}
 

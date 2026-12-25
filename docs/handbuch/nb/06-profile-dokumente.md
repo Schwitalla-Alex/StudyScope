@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profiler og dokumenter
 
 En profil er et fagområde, for eksempel et skolefag. Hver profil har egne dokumenter, egne læringsresultater og egne KI-innstillinger. Slik blandes ingenting sammen.
@@ -19,6 +19,15 @@ Du bytter profil ved å velge den i listen (①).
 ::: hinweis
 **Slette en profil:** Papirkurven 🗑️ sletter profilen som er åpen akkurat nå. StudyScope spør først. Da sletter du også alt StudyScope har laget i denne profilen: studiekort, quizspørsmål, rapporter, lydfiler og alle andre resultater. Det kan ikke angres. Dine egne dokumenter blir liggende på datamaskinen. Profilen {{Profile_DefaultName}} kan ikke slettes.
 :::
+
+## Rester etter tidligere profiler {#profile-reste}
+
+Når en profil ble slettet, lot eldre versjoner av StudyScope resultatene bli liggende på harddisken. Du ser hva som er igjen, under {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}} henter resultatene tilbake som en profil. Du må legge til dokumentene og sette opp KI-en på nytt.
+- {{Common_Delete}} fjerner resultatene for godt. StudyScope spør først.
+
+Hvis du oppretter en profil med et tidligere navn, spør StudyScope om du vil beholde eller slette de gamle resultatene.
 
 ## Legge til dokumenter {#dokumente-hinzufuegen}
 

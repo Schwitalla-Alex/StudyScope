@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Všetky otázky k téme &lt;b&gt;{name}&lt;/b&gt; sa odstránia. Pri ďalšom kvíze AI napíše nové.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>Túto akciu nie je možné vrátiť späť.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Niektoré súbory sa nepodarilo odstrániť. Zatvorte programy, ktoré ich možno ešte používajú, a potom súbory odstráňte ručne:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Tu sú výsledky predošlých profilov, napríklad kartičky alebo zvukové súbory. Samotné profily už neexistujú. StudyScope sám nič neodstraňuje.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Po predošlých profiloch nič nezostalo.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Prebieha hľadanie…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>naposledy zmenené {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Niektoré odpovede z četu používa iný profil. Pri odstraňovaní zostanú zachované.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Obnoviť ako profil</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Obnovia sa iba výsledky. Dokumenty treba znova pridať a AI znova nastaviť.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Odstrániť výsledky</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Všetky výsledky predošlého profilu &lt;b&gt;{name}&lt;/b&gt; sa odstránia. Vlastné dokumenty zostanú zachované.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Odstrániť všetko</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Výsledky všetkých tu uvedených profilov sa odstránia ({size}). Vlastné dokumenty zostanú zachované.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Našli sa predošlé výsledky</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Po predošlom profile &lt;b&gt;{name}&lt;/b&gt; ešte zostali výsledky:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Chcete ich ponechať v novom profile alebo odstrániť? Odstránenie nie je možné vrátiť späť.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Ponechať</value></data>
 </root>

@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Toate întrebările despre tema &lt;b&gt;{name}&lt;/b&gt; vor fi șterse. La următorul quiz, IA scrie altele noi.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>Acțiunea nu poate fi anulată.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Unele fișiere nu au putut fi șterse. Închideți programele care le-ar putea folosi încă, apoi ștergeți fișierele manual:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Aici se află rezultatele unor profiluri anterioare, de exemplu cartonașe sau fișiere audio. Profilurile nu mai există. StudyScope nu șterge nimic de la sine.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Nu există resturi ale unor profiluri anterioare.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Se caută…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>ultima modificare: {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Unele răspunsuri din chat sunt folosite de alt profil. Acestea se păstrează la ștergere.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Restaurare ca profil</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Se restaurează doar rezultatele. Documentele trebuie adăugate din nou, iar IA trebuie configurată din nou.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Ștergere rezultate</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Toate rezultatele profilului anterior &lt;b&gt;{name}&lt;/b&gt; vor fi șterse. Documentele proprii se păstrează.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Ștergere totală</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Rezultatele tuturor profilurilor afișate aici vor fi șterse ({size}). Documentele proprii se păstrează.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Rezultate anterioare găsite</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Există încă rezultate ale unui profil anterior &lt;b&gt;{name}&lt;/b&gt;:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Doriți să le păstrați în noul profil sau să le ștergeți? Ștergerea nu poate fi anulată.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Păstrare</value></data>
 </root>

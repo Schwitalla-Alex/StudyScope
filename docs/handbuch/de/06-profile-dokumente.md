@@ -19,6 +19,15 @@ Zum Wechseln wählen Sie das Profil in der Liste (①).
 **Profil löschen:** Der Papierkorb 🗑️ löscht das gerade offene Profil. StudyScope fragt vorher nach. Damit löschen Sie auch alles, was StudyScope in diesem Profil erstellt hat: Karteikarten, Quizfragen, Berichte, Tondateien und alle anderen Ergebnisse. Rückgängig machen lässt sich das nicht. Ihre eigenen Dokumente bleiben auf der Festplatte erhalten. Das Profil {{Profile_DefaultName}} lässt sich nicht löschen.
 :::
 
+## Reste früherer Profile {#profile-reste}
+
+Ältere Versionen von StudyScope ließen beim Löschen eines Profils die Ergebnisse auf der Festplatte liegen. Was davon noch da ist, sehen Sie unter {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}} holt die Ergebnisse als Profil zurück. Ihre Dokumente fügen Sie neu hinzu, und die KI stellen Sie neu ein.
+- {{Common_Delete}} entfernt die Ergebnisse endgültig. StudyScope fragt vorher nach.
+
+Legen Sie ein Profil mit einem früheren Namen an, fragt StudyScope, ob Sie die alten Ergebnisse übernehmen oder löschen möchten.
+
 ## Dokumente hinzufügen {#dokumente-hinzufuegen}
 
 1. Klicken Sie auf {{Sidebar_AddDocument}}.

@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>All questions on the topic &lt;b&gt;{name}&lt;/b&gt; will be deleted. The AI writes new ones for the next quiz.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>This cannot be undone.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Some files could not be deleted. Close any programs that might still be using them, then delete the files by hand:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>These are results from former profiles, such as flashcards or audio files. The profiles themselves no longer exist. StudyScope never deletes anything on its own.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>There are no leftovers from former profiles.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>last changed on {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Some chat answers are used by another profile. They are kept when you delete.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Restore as profile</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Restoring brings back the results only. You need to add your documents and set up the AI again.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Delete results</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>All results of the former profile &lt;b&gt;{name}&lt;/b&gt; will be deleted. Your own documents are kept.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Delete all</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>The results of all profiles listed here will be deleted ({size}). Your own documents are kept.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Earlier results found</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>There are still results from a former profile &lt;b&gt;{name}&lt;/b&gt;:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Do you want to keep them in the new profile or delete them? Deleting cannot be undone.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Keep</value></data>
 </root>

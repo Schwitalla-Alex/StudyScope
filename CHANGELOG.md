@@ -7,7 +7,13 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Reste früherer Profile aufräumen:** Ältere Versionen ließen beim Löschen eines Profils die Ergebnisse auf der Festplatte liegen. „☰ › Einstellungen › Aufräumen“ zeigt, was davon noch da ist – mit Bereichen, Größe und Datum. Sie können die Ergebnisse löschen (einzeln oder alle, immer mit Rückfrage) oder als Profil wiederherstellen. StudyScope löscht nichts von selbst.
+- **Neues Profil mit einem früheren Namen:** Gibt es dazu noch alte Ergebnisse, fragt StudyScope, ob Sie sie übernehmen oder löschen möchten. Bisher tauchten sie ungefragt im neuen Profil auf.
+
 ### Geändert
+- **Lizenz:** Die Datei `LICENSE` enthält jetzt den vollständigen Text der Apache-2.0-Lizenz; die Übersicht fremder Bestandteile nennt auch die mitgelieferten Pakete.
+- **Produktangaben:** Alle Programmdateien von StudyScope nennen unter „Eigenschaften › Details“ einheitlich Produktname, Hersteller und Version.
 - **Chinesisch:** Der Knopf „Aus Mindmap“ der Präsentation heißt jetzt „从思维导图生成“, das Suchfeld der Websuche bei Datentabelle und Bericht „网络搜索内容“.
 - **Arabisch:** „Vortragen“ heißt überall «تقديم» und „Themen“ überall «موضوعات».
 

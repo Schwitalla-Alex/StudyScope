@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Налаштування та сполучення клавіш
 
 Усі налаштування ви знайдете в {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) для MP3 і MP4 |
 | {{Menu_SettingsWebSearch}} | [пошукова служба](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | кольори, розмір і мова інтерфейсу |
+| {{Menu_SettingsCleanup}} | [залишки колишніх профілів](#profile-reste) |
 
 ## Кольори, розмір і мова {#einstellungen-darstellung}
 

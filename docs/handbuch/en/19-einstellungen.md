@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Settings and keyboard shortcuts
 
 You will find all settings under {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ You will find all settings under {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) for MP3 and MP4 |
 | {{Menu_SettingsWebSearch}} | [the search service](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | colours, size and language of the interface |
+| {{Menu_SettingsCleanup}} | [leftovers from former profiles](#profile-reste) |
 
 ## Colours, size and language {#einstellungen-darstellung}
 

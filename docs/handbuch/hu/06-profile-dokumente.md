@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profilok és dokumentumok
 
 A profil egy témakör, például egy tantárgy. Minden profilnak saját dokumentumai, saját tanulási eredményei és saját MI-beállításai vannak. Így semmi sem keveredik össze.
@@ -19,6 +19,15 @@ Ha másik profilra szeretne váltani, válassza ki a listából (①).
 ::: hinweis
 **Profil törlése:** A kuka 🗑️ az éppen megnyitott profilt törli. A StudyScope előtte rákérdez. Ezzel minden törlődik, amit a StudyScope ebben a profilban létrehozott: a tanulókártyák, a kvízkérdések, a jelentések, a hangfájlok és az összes többi eredmény. Ez nem vonható vissza. A saját dokumentumai megmaradnak a merevlemezen. Ez a profil nem törölhető: {{Profile_DefaultName}}.
 :::
+
+## Korábbi profilok maradványai {#profile-reste}
+
+A StudyScope régebbi verziói a profil törlésekor a merevlemezen hagyták az eredményeket. Hogy mi maradt meg belőlük, itt láthatja: {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}}: profilként visszahozza az eredményeket. A dokumentumokat újra hozzá kell adni, az MI-t pedig újra be kell állítani.
+- {{Common_Delete}}: véglegesen eltávolítja az eredményeket. A StudyScope előbb rákérdez.
+
+Ha egy korábbi névvel hoz létre profilt, a StudyScope megkérdezi, hogy megtartja vagy törli-e a régi eredményeket.
 
 ## Dokumentumok hozzáadása {#dokumente-hinzufuegen}
 

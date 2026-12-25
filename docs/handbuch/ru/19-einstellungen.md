@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Параметры и сочетания клавиш
 
 Все параметры находятся в {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) для MP3 и MP4 |
 | {{Menu_SettingsWebSearch}} | [поисковая служба](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | цвета, размер и язык интерфейса |
+| {{Menu_SettingsCleanup}} | [остатки прежних профилей](#profile-reste) |
 
 ## Цвета, размер и язык {#einstellungen-darstellung}
 

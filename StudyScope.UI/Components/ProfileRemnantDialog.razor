@@ -1,0 +1,78 @@
+@using Microsoft.JSInterop
+@inject DocumentListViewModel DocVm
+@inject IJSRuntime JS
+
+@* Neues Profil, zu dessen Namen es noch Ergebnisse eines früheren Profils gibt: übernehmen, löschen oder abbrechen.
+   Fokus auf „Abbrechen“, damit Enter nichts löscht; Tasten bleiben im Dialog. *@
+<div class="ss-dialog-overlay" style="z-index: 2100;" data-ss-dialog @onclick:stopPropagation="true" @onkeydown:stopPropagation="true">
+    <div class="ss-dialog" style="width: 440px;" role="alertdialog" aria-modal="true" aria-labelledby="ss-remnant-title" aria-describedby="ss-remnant-text">
+        <h4 id="ss-remnant-title" style="margin: 0 0 10px 0; font-size: 14px; color: var(--ss-text);">@UiStrings.Remnant_Title</h4>
+        <div id="ss-remnant-text" style="font-size: 13px; color: var(--ss-text-2); line-height: 1.5; overflow-wrap: anywhere;">
+            <p style="margin: 0 0 8px 0;">@LocHtml.Format(UiStrings.Remnant_Text, ("name", ProfileName))</p>
+            <p style="margin: 0 0 8px 0;">@CleanupViewModel.AreasText(Remnant)</p>
+            <p style="margin: 0 0 16px 0;">@UiStrings.Remnant_Question</p>
+        </div>
+
+        @if (undeleted.Count > 0)
+        {
+            <div role="alert" style="margin-bottom: 14px; padding: 8px 10px; font-size: 12px; line-height: 1.45; background: var(--ss-danger-bg); color: var(--ss-danger-text); border: 1px solid var(--ss-danger-border); border-radius: 4px;">
+                @UiStrings.DeleteProfile_Incomplete
+                <div dir="ltr" style="margin-top: 4px; max-height: 120px; overflow: auto; overflow-wrap: anywhere;">
+                    @foreach (var file in undeleted)
+                    {
+                        <div>@file</div>
+                    }
+                </div>
+            </div>
+        }
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;">
+            <button id="ss-remnant-cancel" type="button" class="ss-remnant-btn" data-ss-dialog-close style="background: var(--ss-secondary);" @onclick="() => OnCancel.InvokeAsync()">@UiStrings.Common_Cancel</button>
+            <button type="button" class="ss-remnant-btn" style="background: var(--ss-danger);" disabled="@busy" @onclick="DeleteAsync">@UiStrings.Common_Delete</button>
+            <button type="button" class="ss-remnant-btn" style="background: var(--ss-primary);" disabled="@busy" @onclick="AdoptAsync">@UiStrings.Remnant_Keep</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ss-remnant-btn { padding: 6px 14px; color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer; font-size: 13px; }
+</style>
+
+@code {
+    [Parameter, EditorRequired] public ProfileRemnant Remnant { get; set; } = null!;
+
+    /// <summary>Eingegebener Name des neuen Profils.</summary>
+    [Parameter, EditorRequired] public string ProfileName { get; set; } = string.Empty;
+
+    /// <summary>Entschieden: true = übernehmen, false = Reste sind gelöscht. Danach legt der Aufrufer das Profil an.</summary>
+    [Parameter, EditorRequired] public EventCallback<bool> OnReady { get; set; }
+
+    [Parameter, EditorRequired] public EventCallback OnCancel { get; set; }
+
+    private bool busy;
+    private IReadOnlyList<string> undeleted = Array.Empty<string>();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try { await JS.InvokeVoidAsync("studyScopeLayout.focusElementLater", "ss-remnant-cancel"); }
+        catch (JSException) { }
+    }
+
+    private async Task AdoptAsync()
+    {
+        if (busy) return;
+        busy = true;
+        await OnReady.InvokeAsync(true);
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (busy) return; // Doppelklick
+        busy = true;
+        undeleted = await DocVm.DeleteRemnantAsync(Remnant.Name);
+        // Blieb etwas liegen, das Profil nicht anlegen – sonst tauchten die Reste darin auf
+        if (undeleted.Count == 0) await OnReady.InvokeAsync(false);
+        busy = false;
+    }
+}

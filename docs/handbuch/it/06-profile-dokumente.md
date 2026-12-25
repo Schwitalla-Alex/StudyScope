@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profili e documenti
 
 Un profilo è un’area tematica, ad esempio una materia scolastica. Ogni profilo ha i propri documenti, i propri risultati di studio e le proprie impostazioni dell’IA. Così non si mescola nulla.
@@ -19,6 +19,15 @@ Per cambiare profilo, sceglilo nell’elenco (①).
 ::: hinweis
 **Eliminare un profilo:** il cestino 🗑️ elimina il profilo aperto. Prima StudyScope ti chiede conferma. Elimini così anche tutto ciò che StudyScope ha creato in questo profilo: flashcard, domande dei quiz, report, file audio e tutti gli altri risultati. Non si può tornare indietro. I tuoi documenti restano sul disco. Il profilo {{Profile_DefaultName}} non si può eliminare.
 :::
+
+## Resti di profili precedenti {#profile-reste}
+
+Quando si eliminava un profilo, le versioni meno recenti di StudyScope ne lasciavano i risultati sul disco rigido. In {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}} può vedere che cosa è rimasto.
+
+- {{Cleanup_Restore}} recupera i risultati come profilo. Occorre aggiungere di nuovo i documenti e configurare di nuovo l’IA.
+- {{Common_Delete}} rimuove i risultati definitivamente. StudyScope chiede prima conferma.
+
+Se crea un profilo con un nome già usato in passato, StudyScope chiede se conservare o eliminare i vecchi risultati.
 
 ## Aggiungere documenti {#dokumente-hinzufuegen}
 

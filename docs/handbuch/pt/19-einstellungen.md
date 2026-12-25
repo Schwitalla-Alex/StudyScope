@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Definições e atalhos de teclado
 
 Todas as definições estão em {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Todas as definições estão em {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) para MP3 e MP4 |
 | {{Menu_SettingsWebSearch}} | [o serviço de pesquisa](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | cores, tamanho e idioma da interface |
+| {{Menu_SettingsCleanup}} | [restos de perfis anteriores](#profile-reste) |
 
 ## Cores, tamanho e idioma {#einstellungen-darstellung}
 
