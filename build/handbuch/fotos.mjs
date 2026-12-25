@@ -100,6 +100,8 @@ const settings = async section => {
   await closeMenu();
   await pick('#ss-appmenu-trigger'); await click('Menu_Settings', '.ss-menu'); await click(section, '.ss-menu'); await wait(400);
 };
+/** Breiteres Fenster für Reiter mit zwei Spalten; die Hauptschleife stellt danach die normale Größe wieder her. */
+const wide = async () => { await app.size(1320, 720, 1.5); await wait(500); };
 const close = async () => { await pick('[data-ss-dialog-close]'); await wait(250); };
 const clearMarks = () => js(`document.querySelectorAll('.foto-marke').forEach(e => e.remove())`);
 /** Ausschnitt um die Elemente (oder das ganze Fenster) aufnehmen; marks: Nummern an Elementen [selector, x-Anteil, y-Anteil]. */
@@ -145,6 +147,16 @@ const bilder = {
     await tab('chat'); await pick('.ss-websearch-toggle input'); await ask(d.webFrage);
     await shot('websuche', { marks: [['.ss-websearch-toggle', 0.95, 0.5], ['.ss-chat-sources', 0.6, 0.5]] }); await pick('.ss-websearch-toggle input');
   },
+  async karteikarten() { await tab('cards'); await click('Flashcards_Reveal'); await wait(900); await shot('karteikarten', { area: main, pad: 0 }); },
+  async mindmap() { await tab('mindmap'); await wide(); await click('Mindmap_ExpandAll'); await click('Mindmap_ZoomOut'); await js(`document.querySelectorAll('.mm-node')[1].dispatchEvent(new MouseEvent('click', { bubbles: true }))`); await wait(400); await shot('mindmap', { area: main, pad: 0 }); },
+  async praesentation() { await tab('presentation'); await pick('.pp-btn-outline', 1); await pick('.pp-btn-outline', 1); await shot('praesentation', { area: main, pad: 0 }); },
+  async quiz() { await tab('quiz'); await click('Quiz_SelectAll'); await shot('quiz', { area: main, pad: 0 }); },
+  async datentabelle() { await wide(); await tab('tables'); await shot('datentabelle', { area: main, pad: 0 }); },
+  async audio() { await tab('audio'); await wait(800); await shot('audio', { area: main, pad: 0 }); },
+  async video() { await tab('video'); await wait(800); await shot('video', { area: main, pad: 0 }); },
+  async berichte() { await wide(); await tab('reports'); await wait(1200); await shot('berichte', { area: main, pad: 0 }); },
+  async 'offline-stimme'() { await settings('Menu_SettingsSpeech'); await shot('offline-stimme', { area: dialog, pad: 0 }); await close(); },
+  async darstellung() { await settings('Menu_SettingsAppearance'); await shot('darstellung', { area: dialog, pad: 0 }); await close(); },
   /** Willkommensseite des Installationsprogramms (Debug-Build mit leerem Paket, Installation in der Sandbox, nichts wird geklickt). */
   async setup() {
     const zip = path.join(box, 'leer.zip'), out = path.join(os.tmpdir(), 'studyscope-fotos', 'setup');
@@ -176,7 +188,8 @@ try {
   await app.size(1100, 700, 1.5); await wait(1500); await markMain();
   for (const [name, take] of Object.entries(bilder)) {
     if (only.length && !only.includes(name)) continue;
-    try { await take(); await markMain(); }
+    await app.size(1100, 700, 1.5); await wait(200); await markMain();
+    try { await take(); }
     catch (e) { failed++; console.log(`FEHLER ${name}: ${e.message}`); await clearMarks().catch(() => {}); await js(`document.querySelector('[data-ss-dialog-close]')?.click()`).catch(() => {}); }
     const text = await js(`document.body.innerText`);
     const user = os.userInfo().username;
