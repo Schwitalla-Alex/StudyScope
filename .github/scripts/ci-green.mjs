@@ -29,14 +29,18 @@ export function evaluate({ checks, runs, status, required, packagesMaySkip = fal
   if (!Array.isArray(required) || !required.length) red.push('Es sind keine Pflicht-Jobs festgelegt.');
   if (red.length) return { state: 'red', problems: red };
 
+  // CodeQL steht auf „neutral“, bis alle Analysen fertig sind: beim Warten kein endgültiger Fehler, aber nie grün
+  const neutral = [];
   const judge = (label, item, maySkip) => {
     if (item?.status !== 'completed') pending.push(`${label}: ${item?.status ?? 'ohne Status'}`);
+    else if (item.conclusion === 'neutral') neutral.push(`${label}: neutral`);
     else if (item.conclusion !== 'success' && !(maySkip && item.conclusion === 'skipped')) red.push(`${label}: ${item.conclusion ?? 'ohne Ergebnis'}`);
   };
   for (const c of checks.check_runs) judge(c?.name ?? 'Job ohne Namen', c, packagesMaySkip && c?.name === PACKAGES_SKIPPED);
   for (const r of runs.workflow_runs) judge(`Workflow „${r?.name ?? '?'}“`, r, false);
   for (const s of status.statuses)
     if (s?.state !== 'success') (s?.state === 'pending' ? pending : red).push(`${s?.context ?? 'Status'}: ${s?.state ?? 'ohne Ergebnis'}`);
+  (pending.length ? pending : red).push(...neutral);
   // Direkt nach einem Push fehlen Jobs noch: beim Warten kein endgültiger Fehler, aber nie grün
   for (const name of required)
     if (!checks.check_runs.some(c => c?.name === name)) pending.push(`${name}: fehlt`);

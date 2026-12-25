@@ -114,6 +114,18 @@ test('--wait wartet auf laufende Jobs und mergt dann', async () => {
   assert.equal(n, 3);
 });
 
+test('CodeQL „neutral“, solange Analysen laufen: --wait wartet weiter; bleibt es dabei, kein Merge', async () => {
+  const neutral = FEATURE.map(c => c.name === 'CodeQL' ? { ...c, conclusion: 'neutral' } : c), running = job('Analyze (csharp)', null, 'in_progress');
+  const args = ['pr', '1', '--wait', '--merge'];
+  let n = 0;
+  assert.equal((await run(fakeGh({ checks: () => ++n < 3 ? [...neutral, running] : FEATURE }), args)).code, 0);
+  assert.equal(n, 3);
+  await refuses(fakeGh({ checks: [...neutral, running] }), /CodeQL: neutral/, args);
+  n = 0;
+  await refuses(fakeGh({ checks: () => { n++; return neutral; } }), /CodeQL: neutral/, args);
+  assert.equal(n, 1, 'nichts läuft mehr: sofort ablehnen');
+});
+
 test('--wait: Zeit abgelaufen, roter Job oder Abfragefehler unterwegs mergen nicht', async () => {
   const running = FEATURE.map(c => ({ ...c, status: 'in_progress', conclusion: null }));
   const args = ['pr', '1', '--wait', '--merge'];
