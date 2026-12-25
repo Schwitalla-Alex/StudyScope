@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Behoben
+- **Herkunft der Offline-Stimmen:** Die Quellenangaben der arabischen und der norwegischen Stimme führten zu Seiten, die es nicht mehr gibt. Bei der norwegischen Stimme „Talesyntese“ steht jetzt auch der richtige Datensatz (NST text-to-speech dataset statt NB Tale).
+
 ## [1.22.0] – 2026-12-25
 
 StudyScope zeigt jetzt, was von früher gelöschten Profilen noch auf der Festplatte liegt, und räumt auf Wunsch auf.
