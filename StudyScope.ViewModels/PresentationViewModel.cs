@@ -163,6 +163,16 @@ public class PresentationViewModel : INotifyPropertyChanged
 
     // ---------------- Laden / Erstellen ----------------
 
+    private string? _generationProfile;
+
+    /// <summary>Vor dem Löschen eines Profils: eine laufende Erzeugung dieses Profils abbrechen und ihr Ende abwarten.</summary>
+    public async Task ReleaseProfileAsync(string profileName)
+    {
+        if (!IsGenerating || !string.Equals(_generationProfile, profileName, StringComparison.OrdinalIgnoreCase)) return;
+        CancelGeneration();
+        await ProfileRelease.WaitUntilIdleAsync(() => IsGenerating);
+    }
+
     public async Task LoadForProfileAsync(string profileName)
     {
         // Profilwechsel während einer Erzeugung: diese abbrechen, damit keine fremde Präsentation erscheint
@@ -186,6 +196,7 @@ public class PresentationViewModel : INotifyPropertyChanged
 
         IsGenerating = true;
         ClearStatus();
+        _generationProfile = profileName;
         _generationCts = new CancellationTokenSource();
         var token = _generationCts.Token;
 

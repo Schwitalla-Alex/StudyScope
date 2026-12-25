@@ -38,6 +38,18 @@ public class DocumentListViewModel : INotifyPropertyChanged
     /// </summary>
     public IChatAnswerDocumentService? AnswerDocuments { get; set; }
 
+    /// <summary>Löscht die Ergebnisse eines Profils außerhalb der Profildatei; in <c>Program.cs</c> gesetzt.</summary>
+    public IProfileDataService? ProfileData { get; set; }
+
+    /// <summary>
+    /// Vor dem Löschen eines Profils aufgerufen: Jeder Bereich bricht seine laufenden Aufträge und Wiedergaben dieses
+    /// Profils ab, damit keine Datei gesperrt ist oder danach neu entsteht. In <c>Program.cs</c> gesetzt.
+    /// </summary>
+    public IReadOnlyList<Func<string, Task>> ProfileDeleting { get; set; } = Array.Empty<Func<string, Task>>();
+
+    /// <summary>Nach dem Löschen (und dem Wechsel auf „Standard“) aufgerufen, z. B. für den Chatverlauf im Speicher.</summary>
+    public Action<string>? ProfileDeleted { get; set; }
+
     public string CurrentProfile
     {
         get => _currentProfile;
@@ -241,26 +253,48 @@ public class DocumentListViewModel : INotifyPropertyChanged
         return true;
     }
 
-    public async Task DeleteProfileAsync(string profileName)
+    /// <summary>
+    /// Löscht ein Profil samt allen Ergebnissen. Liefert die Pfade der Dateien, die sich nicht löschen ließen
+    /// (leer = vollständig gelöscht). Ist die Profildatei selbst gesperrt, bleibt das Profil unverändert bestehen.
+    /// </summary>
+    public async Task<IReadOnlyList<string>> DeleteProfileAsync(string profileName)
     {
         if (string.IsNullOrWhiteSpace(profileName) ||
             profileName.Equals("Standard", StringComparison.OrdinalIgnoreCase))
         {
-            return; // Standard-Profil darf nicht gelöscht werden
+            return Array.Empty<string>(); // Standard-Profil darf nicht gelöscht werden
         }
 
-        // 1. Aus dem Speicher löschen (samt Ordner der übernommenen Chat-Antworten)
-        await _storageService.DeleteProfileAsync(profileName);
-        AnswerDocuments?.DeleteProfileFolder(profileName);
+        // 1. Laufende Aufträge und Wiedergaben des Profils beenden
+        foreach (var release in ProfileDeleting)
+        {
+            try { await release(profileName); }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Profil freigeben: {ex.Message}"); }
+        }
 
-        // 2. Aus der Liste entfernen
+        // 2. Profildatei zuerst: Scheitert das, ist noch nichts verloren
+        try
+        {
+            await _storageService.DeleteProfileAsync(profileName);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return new[] { Path.Combine(AppPaths.UserDataDirectory, "Profiles", $"{profileName}.json") };
+        }
+        var failed = ProfileData == null
+            ? Array.Empty<string>()
+            : await Task.Run(() => ProfileData.DeleteProfileData(profileName));
+
+        // 3. Aus der Liste entfernen
         AvailableProfiles.Remove(profileName);
 
-        // 3. Falls das aktuell ausgewählte Profil gelöscht wurde, auf "Standard" zurückfallen
+        // 4. Falls das aktuell ausgewählte Profil gelöscht wurde, auf "Standard" zurückfallen
         if (CurrentProfile.Equals(profileName, StringComparison.OrdinalIgnoreCase))
         {
             await SwitchProfileAsync("Standard");
         }
+        ProfileDeleted?.Invoke(profileName);
+        return failed;
     }
 
     public async Task LoadDocumentsAsync()

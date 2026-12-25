@@ -196,6 +196,18 @@ public partial class AudioViewModel : INotifyPropertyChanged
 
     // ---------------- Laden ----------------
 
+    /// <summary>Vor dem Löschen eines Profils: laufende Aufträge dieses Profils abbrechen und ihr Ende abwarten.</summary>
+    public async Task ReleaseProfileAsync(string profileName)
+    {
+        if (!string.Equals(_profileName, profileName, StringComparison.OrdinalIgnoreCase)) return;
+        Cancel();
+        CancelAudioGeneration();
+        CancelMp3Export();
+        await ReleaseOfflineVoiceAsync();
+        await ProfileRelease.WaitUntilIdleAsync(() => IsBusy || IsGeneratingAudio || IsExportingMp3);
+        _isLoaded = false; // ein neues Profil gleichen Namens lädt neu, statt die gelöschten Beiträge zu zeigen
+    }
+
     public async Task LoadForProfileAsync(string profileName)
     {
         Cancel();

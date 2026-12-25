@@ -147,20 +147,6 @@ public sealed class ChatAnswerDocumentService : IChatAnswerDocumentService
         }
     }
 
-    public void DeleteProfileFolder(string profileName)
-    {
-        var folder = GetProfileFolder(profileName);
-        try
-        {
-            if (Directory.Exists(folder))
-                Directory.Delete(folder, recursive: true);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            // Löschen des Profils nie an diesem Ordner scheitern lassen
-        }
-    }
-
     /// <summary>Frage für den Dateinamen: eine Zeile, höchstens <see cref="MaxQuestionLength"/> Zeichen an einer Wortgrenze.</summary>
     public static string Shorten(string? question)
     {

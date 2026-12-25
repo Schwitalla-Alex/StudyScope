@@ -254,6 +254,19 @@ public class FlashcardViewModel : INotifyPropertyChanged
     //    }
     //}
 
+    private string? _generationProfile;
+
+    /// <summary>
+    /// Vor dem Löschen eines Profils: Die Erzeugung von Karten lässt sich nicht abbrechen – ihr Ergebnis wird verworfen
+    /// (<see cref="GenerateCardsFromDocumentsAsync"/> prüft das vor dem Speichern).
+    /// </summary>
+    public Task ReleaseProfileAsync(string profileName)
+    {
+        if (string.Equals(_generationProfile, profileName, StringComparison.OrdinalIgnoreCase))
+            _generationProfile = null;
+        return Task.CompletedTask;
+    }
+
     public async Task LoadCardsForProfileAsync(string profileName)
     {
         Flashcards.Clear();
@@ -320,6 +333,7 @@ public class FlashcardViewModel : INotifyPropertyChanged
             return FlashcardGenerationResult.Nothing(mode);
 
         IsGenerating = true;
+        _generationProfile = profileName;
         try
         {
             var allChunks = new List<string>();
@@ -333,6 +347,10 @@ public class FlashcardViewModel : INotifyPropertyChanged
             var deckLanguage = mode == FlashcardGenerationMode.Append ? DominantLanguage(Flashcards.Select(c => c.Language)) : null;
             var setting = deckLanguage ?? await OutputLanguageSettingAsync(profileName);
             var generatedCards = await _flashcardService.GenerateFlashcardsAsync(allChunks, cardCount, setting);
+
+            // Profil inzwischen gelöscht: nichts speichern (sonst entstünde die Datei neu)
+            if (_generationProfile == null)
+                return FlashcardGenerationResult.Nothing(mode);
 
             // Keine verwertbare Antwort: vorhandene Karten (samt Lernstand) nicht durch einen leeren Stapel ersetzen
             if (generatedCards == null || generatedCards.Count == 0)

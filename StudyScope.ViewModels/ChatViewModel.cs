@@ -281,6 +281,18 @@ public class ChatViewModel : INotifyPropertyChanged
             .Select(x => x.Index)
             .ToList();
     }
+
+    /// <summary>Vor dem Löschen eines Profils: Anfrage dieses Profils abbrechen und ihr Ende abwarten.</summary>
+    public async Task ReleaseProfileAsync(string profileName)
+    {
+        if (!string.Equals(_activeProfile, profileName, StringComparison.OrdinalIgnoreCase)) return;
+        CancelPrompt();
+        await ProfileRelease.WaitUntilIdleAsync(() => IsBusy);
+    }
+
+    /// <summary>Nach dem Löschen: Der Verlauf verschwindet, sonst zeigte ihn ein neues Profil gleichen Namens wieder.</summary>
+    public void ForgetProfile(string profileName) => _historyByProfile.Remove(profileName);
+
     /// <summary>
     /// Bricht die aktuell laufende KI-Anfrage ab.
     /// </summary>

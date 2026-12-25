@@ -13,6 +13,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 ### Geändert
 - **Rückfrage vor dem Löschen:** Profil, Karteikarten, Mindmap, Präsentation, Chatverlauf und die Fragen eines Quiz-Themas werden erst nach einer Bestätigung gelöscht. Der Dialog sagt, was verloren geht und was erhalten bleibt.
 
+### Behoben
+- **Profil löschen entfernt alle Daten:** Bisher blieben Karteikarten, Mindmap, Präsentation, Quiz, Tabellen, Berichte, Audio und Video eines gelöschten Profils auf der Festplatte und erschienen in einem neuen Profil gleichen Namens wieder. Jetzt werden sie mitgelöscht, laufende Aufträge des Profils werden vorher beendet. Lässt sich eine Datei nicht löschen, zeigt StudyScope, wo sie liegt.
+
 ## [1.16.2] – 2026-12-04
 
 Arabische Texte zeigen lateinische Namen jetzt in der richtigen Reihenfolge – auch die neue Spendenkachel.

@@ -320,6 +320,7 @@ public class ChatAnswerDocumentTests
         await _service.SaveAsync("Testprofil", "Antwort", Content(), TestCultures.De);
         vm.AvailableProfiles.Add("Testprofil");
 
+        vm.ProfileData = new ProfileDataService(_dir);
         await vm.DeleteProfileAsync("Testprofil");
 
         Assert.That(Directory.Exists(_service.GetProfileFolder("Testprofil")), Is.False);
