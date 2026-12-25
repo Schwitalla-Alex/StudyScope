@@ -1,0 +1,55 @@
+{
+  "profil": "Biologie", "weiteresProfil": "Histoire",
+  "dokumente": ["Photosynthèse.txt", "Respiration cellulaire.txt", "Mesures.csv"],
+  "text": "La photosynthèse a lieu dans les chloroplastes. Pendant la phase photochimique, l’eau est décomposée, ce qui produit du dioxygène, de l’ATP et du NADPH. Dans le cycle de Calvin, la plante fabrique du glucose à partir de dioxyde de carbone. ",
+  "frage": "Que se passe-t-il pendant la phase photochimique ?",
+  "antwort": "Pendant la phase photochimique, la plante transforme l’énergie lumineuse en énergie chimique.\n\n1. La chlorophylle absorbe la lumière.\n2. L’eau est décomposée, ce qui libère du dioxygène.\n3. De l’ATP et du NADPH se forment. Tous deux servent ensuite dans le cycle de Calvin.\n\nLa phase photochimique se déroule dans les thylakoïdes des chloroplastes.",
+  "webFrage": "Quelles plantes utilisent particulièrement bien la lumière ?",
+  "webAntwort": "D’après vos supports, la lumière, le dioxyde de carbone et la température limitent la photosynthèse [D1].\n\nLes plantes en C4 comme le maïs et la canne à sucre utilisent particulièrement bien une lumière forte et la chaleur [W1]. Elles concentrent le dioxyde de carbone dans leurs feuilles et perdent ainsi moins d’énergie [W2].",
+  "webTreffer": ["Les plantes en C4 expliquées simplement", "Comment le maïs concentre le dioxyde de carbone"],
+  "karten": [
+    ["Où a lieu la photosynthèse ?", "Dans les chloroplastes des cellules végétales."],
+    ["Quel gaz la plante absorbe-t-elle ?", "Le dioxyde de carbone. Il entre dans la feuille par les stomates."],
+    ["Que produit la phase photochimique ?", "Du dioxygène, de l’ATP et du NADPH."],
+    ["À quoi sert le cycle de Calvin ?", "Il fabrique du glucose à partir de dioxyde de carbone."],
+    ["Pourquoi les feuilles sont-elles vertes ?", "La chlorophylle absorbe surtout la lumière rouge et bleue. La lumière verte est renvoyée."],
+    ["Qu’est-ce qui limite la photosynthèse ?", "La lumière, le dioxyde de carbone, la température et l’eau."]
+  ],
+  "mindmap": ["Photosynthèse", "Les plantes fabriquent du sucre grâce à la lumière.", [
+    ["Phase photochimique", "Transforme la lumière en énergie chimique et libère du dioxygène.", ["Décomposition de l’eau", "ATP et NADPH", "Thylakoïdes"]],
+    ["Cycle de Calvin", "Fabrique du glucose à partir de dioxyde de carbone.", ["Fixer le CO₂", "Fabriquer du sucre"]],
+    ["Facteurs", "Ces facteurs déterminent la vitesse de la photosynthèse.", ["Intensité lumineuse", "Température", "Dioxyde de carbone"]],
+    ["Importance", "Base de presque toute vie sur Terre.", ["Dioxygène", "Nourriture"]]
+  ]],
+  "folien": { "titel": "Photosynthèse", "untertitel": "Comment les plantes font du sucre avec la lumière", "inhalt": [
+    ["L’essentiel en bref", ["A lieu dans les chloroplastes", "Nécessite lumière, eau et dioxyde de carbone", "Fournit du glucose et du dioxygène"], "Aujourd’hui, nous allons voir comment les plantes fabriquent du sucre avec de la lumière, de l’eau et du dioxyde de carbone, et pourquoi c’est important pour nous tous."],
+    ["La phase photochimique", ["La chlorophylle absorbe la lumière", "L’eau est décomposée", "De l’ATP et du NADPH se forment"], "Pendant la phase photochimique, l’eau est décomposée. C’est ainsi qu’est libéré le dioxygène que nous respirons."],
+    ["Le cycle de Calvin", ["Fixe le dioxyde de carbone", "Consomme de l’ATP et du NADPH", "Fabrique du glucose"], "Le cycle de Calvin n’a pas besoin de lumière, mais de l’énergie issue de la phase photochimique."],
+    ["Ce qui limite la photosynthèse", ["Intensité lumineuse", "Dioxyde de carbone", "Température"], "Il suffit qu’un seul de ces facteurs manque pour que tout le processus ralentisse."]
+  ]},
+  "quiz": { "themen": [["Phase photochimique", "Déroulement, lieu et produits"], ["Cycle de Calvin", "Fabrication du glucose"]], "fragen": [
+    ["Qu’est-ce qui est décomposé pendant la phase photochimique ?", ["L’eau", "Le glucose", "Le dioxyde de carbone", "L’amidon"], "C’est l’eau qui est décomposée. Le dioxygène se forme à ce moment-là."],
+    ["Où se déroule la phase photochimique ?", ["Dans les thylakoïdes", "Dans le noyau", "Dans la paroi cellulaire", "Dans la racine"], "Les thylakoïdes sont des membranes situées dans les chloroplastes."],
+    ["Quelle substance absorbe la lumière ?", ["La chlorophylle", "La cellulose", "L’amidon", "Le dioxygène"], "La chlorophylle est le pigment vert des feuilles."],
+    ["Quel gaz la phase photochimique libère-t-elle ?", ["Du dioxygène", "Du diazote", "Du méthane", "De l’hélium"], "Le dioxygène provient de l’eau décomposée."],
+    ["À quoi l’ATP sert-il à la plante ?", ["Au cycle de Calvin", "À la couleur des feuilles", "Aux stomates", "Aux poils absorbants"], "L’ATP fournit l’énergie nécessaire pour fabriquer du sucre."]
+  ]},
+  "tabelle": { "titel": "Termes de la photosynthèse", "spalten": ["Terme", "Définition", "Exemple"], "zeilen": [
+    ["Chlorophylle", "Pigment vert des feuilles qui absorbe la lumière", "Colore les feuilles en vert"],
+    ["Chloroplaste", "Partie de la cellule végétale où a lieu la photosynthèse", "Cellule de feuille"],
+    ["Phase photochimique", "Transforme la lumière en énergie chimique", "L’eau est décomposée"],
+    ["Cycle de Calvin", "Fabrique du sucre à partir de dioxyde de carbone", "Du glucose se forme"],
+    ["Stomate", "Petite ouverture de la feuille pour les échanges gazeux", "Se ferme en cas de sécheresse"],
+    ["ATP", "Transporteur d’énergie de la cellule", "Alimente le cycle de Calvin"]
+  ]},
+  "audio": { "titel": "La photosynthèse en conversation", "abschnitte": [
+    "Bienvenue dans notre podcast pour apprendre. Aujourd’hui, nous parlons de la photosynthèse. Pourquoi est-elle si importante, au fond ?",
+    "Parce que presque toute la vie en dépend. Avec de la lumière, de l’eau et du dioxyde de carbone, les plantes fabriquent du sucre. Et au passage, elles produisent le dioxygène que nous respirons.",
+    "Donc, sans les plantes, nous n’aurions pas d’air à respirer ?",
+    "Exactement. Le dioxygène est libéré quand la plante décompose l’eau pendant la phase photochimique."
+  ]},
+  "bericht": { "titel": "Guide d’étude : photosynthèse", "zusammenfassung": "La photosynthèse transforme l’énergie lumineuse en énergie chimique. Elle comprend deux parties : la phase photochimique et le cycle de Calvin.", "abschnitte": [
+    ["La phase photochimique", "Dans les thylakoïdes, la chlorophylle absorbe la lumière. L’eau est décomposée et du dioxygène est libéré.", "Sans lumière, il ne se forme ni ATP ni NADPH.", [["ATP", "Transporteur d’énergie de la cellule"]]],
+    ["Le cycle de Calvin", "Avec l’énergie issue de la phase photochimique, la plante fabrique du glucose à partir de dioxyde de carbone.", "Le cycle de Calvin a besoin des produits de la phase photochimique.", [["Glucose", "Matière riche en énergie pour la plante"]]]
+  ]}
+}

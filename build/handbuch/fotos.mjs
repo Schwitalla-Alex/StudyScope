@@ -164,12 +164,12 @@ const bilder = {
       execFileSync('python', ['-c', "import sys,zipfile; zipfile.ZipFile(sys.argv[1],'w').writestr('StudyScope.UI.exe','')", zip]);
       execFileSync('dotnet', ['build', path.join(repo, 'StudyScope.Setup'), '-c', 'Debug', '-v', 'q', '--nologo', `-p:PayloadZip=${zip}`, '-o', out]);
     }
-    const setup = await startApp({ exe: path.join(out, 'StudyScope.Setup.exe'), box: path.join(box, 'setup'), lang, port: 9950 + (lang.charCodeAt(0) + lang.charCodeAt(1)) % 40,
+    const setup = await startApp({ exe: path.join(out, 'StudyScope.Setup.exe'), box: path.join(box, 'setup'), lang, port: 8700 + parseInt(lang, 36) % 676, // je Sprache ein eigener Port, sonst fotografiert ein Lauf das Setup des anderen
       env: { STUDYSCOPE_SETUP_SANDBOX: path.join(box, 'setup-ziel') } });
     try {
       await setup.until(`document.querySelectorAll('button').length > 1`, 'Setup'); await wait(800);
       // Versionsnummer und Sandbox-Kennzeichen gehören nicht ins Bild
-      await setup.js(`(() => { const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const t = w.currentNode; t.data = t.data.replace(/ ?\\d+\\.\\d+\\.\\d+/, ''); if (t.data.trim() === 'Sandbox') t.parentElement.style.display = 'none'; if (/^Version\\s*$/.test(t.data)) t.data = ''; } })()`);
+      await setup.js(`document.querySelectorAll('.wizard-title span').forEach(s => s.style.display = 'none'); const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/\\s?\\d+\\.\\d+\\.\\d+/, '')`);
       await setup.size(760, 560, 1.5); await wait(400);
       const { data: image } = await setup.cdp('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(path.join(png, 'setup.png'), Buffer.from(image, 'base64'));

@@ -8,7 +8,7 @@ Die KI sammelt Angaben aus Ihren Unterlagen in einer Tabelle, zum Beispiel Begri
 
 1. Haken Sie in der Seitenleiste die Dokumente an.
 2. Öffnen Sie den Reiter {{Tab_Tables}} und klicken Sie auf {{DataTable_New}}.
-3. Wählen Sie eine Vorlage. Mit {{Common_YourInstructions}} beschreiben Sie selbst, was in die Tabelle soll.
+3. Wählen Sie eine Vorlage. Mit {{VmStrings:DtTemplate_Custom}} beschreiben Sie selbst, was in die Tabelle soll.
 4. Wenn Sie möchten, geben Sie eigene Spalten oder ein Thema ein.
 5. Klicken Sie auf {{DataTable_Generate}}.
 

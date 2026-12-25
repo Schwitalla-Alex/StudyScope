@@ -1,0 +1,55 @@
+{
+  "profil": "Biologia", "weiteresProfil": "Storia",
+  "dokumente": ["Fotosintesi.txt", "Respirazione cellulare.txt", "Misurazioni.csv"],
+  "text": "La fotosintesi avviene nei cloroplasti. Nella fase luminosa l’acqua viene scissa e si formano ossigeno, ATP e NADPH. Nel ciclo di Calvin la pianta produce glucosio a partire dall’anidride carbonica. ",
+  "frage": "Che cosa succede nella fase luminosa?",
+  "antwort": "Nella fase luminosa la pianta trasforma l’energia della luce in energia chimica.\n\n1. La clorofilla assorbe la luce.\n2. L’acqua viene scissa e si libera ossigeno.\n3. Si formano ATP e NADPH. Entrambi servono nel ciclo di Calvin.\n\nLa fase luminosa si svolge nei tilacoidi dei cloroplasti.",
+  "webFrage": "Quali piante sfruttano particolarmente bene la luce?",
+  "webAntwort": "Secondo i tuoi materiali, luce, anidride carbonica e temperatura limitano la fotosintesi [D1].\n\nLe piante C4 come il mais e la canna da zucchero sfruttano particolarmente bene la luce intensa e il calore [W1]. Concentrano l’anidride carbonica nelle foglie e così perdono meno energia [W2].",
+  "webTreffer": ["Le piante C4 spiegate in modo semplice", "Come il mais concentra l’anidride carbonica"],
+  "karten": [
+    ["Dove avviene la fotosintesi?", "Nei cloroplasti delle cellule vegetali."],
+    ["Quale gas assorbe la pianta?", "L’anidride carbonica. Entra nella foglia attraverso gli stomi."],
+    ["Che cosa si forma nella fase luminosa?", "Ossigeno, ATP e NADPH."],
+    ["A che cosa serve il ciclo di Calvin?", "Produce glucosio a partire dall’anidride carbonica."],
+    ["Perché le foglie sono verdi?", "La clorofilla assorbe soprattutto la luce rossa e blu. La luce verde viene riflessa."],
+    ["Che cosa limita la fotosintesi?", "Luce, anidride carbonica, temperatura e acqua."]
+  ],
+  "mindmap": ["Fotosintesi", "Le piante producono zucchero con la luce.", [
+    ["Fase luminosa", "Trasforma la luce in energia chimica e libera ossigeno.", ["Scissione dell’acqua", "ATP e NADPH", "Tilacoidi"]],
+    ["Ciclo di Calvin", "Produce glucosio a partire dall’anidride carbonica.", ["Fissare la CO₂", "Produrre zucchero"]],
+    ["Fattori", "Questi fattori determinano la velocità della fotosintesi.", ["Intensità della luce", "Temperatura", "Anidride carbonica"]],
+    ["Importanza", "Base di quasi tutta la vita sulla Terra.", ["Ossigeno", "Nutrimento"]]
+  ]],
+  "folien": { "titel": "Fotosintesi", "untertitel": "Come le piante trasformano la luce in zucchero", "inhalt": [
+    ["L’essenziale in breve", ["Avviene nei cloroplasti", "Richiede luce, acqua e anidride carbonica", "Fornisce glucosio e ossigeno"], "Oggi vediamo come le piante producono zucchero con luce, acqua e anidride carbonica e perché questo è importante per tutti noi."],
+    ["La fase luminosa", ["La clorofilla assorbe la luce", "L’acqua viene scissa", "Si formano ATP e NADPH"], "Nella fase luminosa l’acqua viene scissa. Così si libera l’ossigeno che respiriamo."],
+    ["Il ciclo di Calvin", ["Fissa l’anidride carbonica", "Richiede ATP e NADPH", "Produce glucosio"], "Il ciclo di Calvin non ha bisogno di luce, ma dell’energia della fase luminosa."],
+    ["Che cosa limita la fotosintesi", ["Intensità della luce", "Anidride carbonica", "Temperatura"], "Se manca anche uno solo di questi fattori, l’intero processo rallenta."]
+  ]},
+  "quiz": { "themen": [["Fase luminosa", "Svolgimento, luogo e prodotti"], ["Ciclo di Calvin", "Produzione di glucosio"]], "fragen": [
+    ["Che cosa viene scisso nella fase luminosa?", ["L’acqua", "Il glucosio", "L’anidride carbonica", "L’amido"], "Viene scissa l’acqua. Così si forma l’ossigeno."],
+    ["Dove si svolge la fase luminosa?", ["Nei tilacoidi", "Nel nucleo", "Nella parete cellulare", "Nella radice"], "I tilacoidi sono membrane all’interno dei cloroplasti."],
+    ["Quale sostanza assorbe la luce?", ["La clorofilla", "La cellulosa", "L’amido", "L’ossigeno"], "La clorofilla è il pigmento verde delle foglie."],
+    ["Che cosa si libera nella fase luminosa?", ["Ossigeno", "Azoto", "Metano", "Elio"], "L’ossigeno proviene dall’acqua scissa."],
+    ["A che cosa serve l’ATP alla pianta?", ["Al ciclo di Calvin", "Al colore delle foglie", "Agli stomi", "Ai peli radicali"], "L’ATP fornisce l’energia per produrre zucchero."]
+  ]},
+  "tabelle": { "titel": "Termini della fotosintesi", "spalten": ["Termine", "Definizione", "Esempio"], "zeilen": [
+    ["Clorofilla", "Pigmento verde delle foglie che assorbe la luce", "Colora di verde le foglie"],
+    ["Cloroplasto", "Parte della cellula vegetale in cui avviene la fotosintesi", "Cellula della foglia"],
+    ["Fase luminosa", "Trasforma la luce in energia chimica", "L’acqua viene scissa"],
+    ["Ciclo di Calvin", "Produce zucchero dall’anidride carbonica", "Si forma glucosio"],
+    ["Stoma", "Piccola apertura della foglia per lo scambio di gas", "Si chiude in caso di siccità"],
+    ["ATP", "Trasportatore di energia della cellula", "Alimenta il ciclo di Calvin"]
+  ]},
+  "audio": { "titel": "Conversazione sulla fotosintesi", "abschnitte": [
+    "Ti diamo il benvenuto nel nostro podcast di studio. Oggi parliamo della fotosintesi. Ma perché è così importante?",
+    "Perché quasi tutta la vita dipende da lei. Con luce, acqua e anidride carbonica le piante producono zucchero. E intanto si forma l’ossigeno che respiriamo.",
+    "Quindi senza piante non avremmo aria da respirare?",
+    "Esatto. L’ossigeno si libera quando la pianta scinde l’acqua nella fase luminosa."
+  ]},
+  "bericht": { "titel": "Guida allo studio: fotosintesi", "zusammenfassung": "La fotosintesi trasforma l’energia della luce in energia chimica. È composta da due parti: la fase luminosa e il ciclo di Calvin.", "abschnitte": [
+    ["La fase luminosa", "Nei tilacoidi la clorofilla assorbe la luce. L’acqua viene scissa e si libera ossigeno.", "Senza luce non si formano né ATP né NADPH.", [["ATP", "Trasportatore di energia della cellula"]]],
+    ["Il ciclo di Calvin", "Con l’energia della fase luminosa la pianta produce glucosio a partire dall’anidride carbonica.", "Il ciclo di Calvin ha bisogno dei prodotti della fase luminosa.", [["Glucosio", "Sostanza ricca di energia per la pianta"]]]
+  ]}
+}

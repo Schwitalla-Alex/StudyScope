@@ -1,4 +1,4 @@
-<!-- quelle: a7e91af9cded -->
+<!-- quelle: ffe0bd4d5d1e -->
 # Data table
 
 The AI collects information from your documents in a table, for example terms with explanations or events with dates. Every row shows which document it comes from.
@@ -9,7 +9,7 @@ The AI collects information from your documents in a table, for example terms wi
 
 1. Tick the documents in the sidebar.
 2. Open the {{Tab_Tables}} tab and click {{DataTable_New}}.
-3. Choose a template. With {{Common_YourInstructions}} you describe yourself what the table should contain.
+3. Choose a template. With {{VmStrings:DtTemplate_Custom}} you describe yourself what the table should contain.
 4. If you like, enter your own columns or a topic.
 5. Click {{DataTable_Generate}}.
 

@@ -1,0 +1,55 @@
+{
+  "profil": "Biología", "weiteresProfil": "Historia",
+  "dokumente": ["Fotosíntesis.txt", "Respiración celular.txt", "Mediciones.csv"],
+  "text": "La fotosíntesis tiene lugar en los cloroplastos. En la fase luminosa se descompone el agua y se forman oxígeno, ATP y NADPH. En el ciclo de Calvin, la planta produce glucosa a partir de dióxido de carbono. ",
+  "frage": "¿Qué ocurre en la fase luminosa?",
+  "antwort": "En la fase luminosa, la planta transforma la energía de la luz en energía química.\n\n1. La clorofila absorbe la luz.\n2. El agua se descompone y se libera oxígeno.\n3. Se forman ATP y NADPH. Ambos se necesitan en el ciclo de Calvin.\n\nLa fase luminosa tiene lugar en los tilacoides de los cloroplastos.",
+  "webFrage": "¿Qué plantas aprovechan especialmente bien la luz?",
+  "webAntwort": "Según tus materiales, la luz, el dióxido de carbono y la temperatura limitan la fotosíntesis [D1].\n\nLas plantas C4, como el maíz y la caña de azúcar, aprovechan especialmente bien la luz intensa y el calor [W1]. Concentran dióxido de carbono en las hojas y así pierden menos energía [W2].",
+  "webTreffer": ["Las plantas C4 explicadas de forma sencilla", "Cómo concentra el maíz el dióxido de carbono"],
+  "karten": [
+    ["¿Dónde tiene lugar la fotosíntesis?", "En los cloroplastos de las células vegetales."],
+    ["¿Qué gas absorbe la planta?", "Dióxido de carbono. Entra en la hoja por los estomas."],
+    ["¿Qué se forma en la fase luminosa?", "Oxígeno, ATP y NADPH."],
+    ["¿Para qué sirve el ciclo de Calvin?", "Produce glucosa a partir de dióxido de carbono."],
+    ["¿Por qué son verdes las hojas?", "La clorofila absorbe sobre todo luz roja y azul. La luz verde se refleja."],
+    ["¿Qué limita la fotosíntesis?", "La luz, el dióxido de carbono, la temperatura y el agua."]
+  ],
+  "mindmap": ["Fotosíntesis", "Las plantas producen azúcar con la luz.", [
+    ["Fase luminosa", "Transforma la luz en energía química y libera oxígeno.", ["Fotólisis del agua", "ATP y NADPH", "Tilacoides"]],
+    ["Ciclo de Calvin", "Produce glucosa a partir de dióxido de carbono.", ["Fijar dióxido de carbono", "Formar azúcar"]],
+    ["Factores", "Determinan la velocidad de la fotosíntesis.", ["Intensidad de la luz", "Temperatura", "Dióxido de carbono"]],
+    ["Importancia", "Base de casi toda la vida en la Tierra.", ["Oxígeno", "Alimento"]]
+  ]],
+  "folien": { "titel": "Fotosíntesis", "untertitel": "Cómo las plantas convierten la luz en azúcar", "inhalt": [
+    ["Lo más importante", ["Tiene lugar en los cloroplastos", "Necesita luz, agua y dióxido de carbono", "Produce glucosa y oxígeno"], "Hoy vamos a ver cómo las plantas producen azúcar con luz, agua y dióxido de carbono, y por qué es tan importante para todos nosotros."],
+    ["La fase luminosa", ["La clorofila absorbe la luz", "El agua se descompone", "Se forman ATP y NADPH"], "En la fase luminosa se descompone el agua. Así se libera el oxígeno que respiramos."],
+    ["El ciclo de Calvin", ["Fija dióxido de carbono", "Necesita ATP y NADPH", "Produce glucosa"], "El ciclo de Calvin no necesita luz, pero sí la energía de la fase luminosa."],
+    ["Qué limita la fotosíntesis", ["Intensidad de la luz", "Dióxido de carbono", "Temperatura"], "Si falta uno solo de estos factores, todo el proceso va más lento."]
+  ]},
+  "quiz": { "themen": [["Fase luminosa", "Proceso, lugar y productos"], ["Ciclo de Calvin", "Formación de glucosa"]], "fragen": [
+    ["¿Qué se descompone en la fase luminosa?", ["El agua", "La glucosa", "El dióxido de carbono", "El almidón"], "Se descompone el agua. Así se forma el oxígeno."],
+    ["¿Dónde tiene lugar la fase luminosa?", ["En los tilacoides", "En el núcleo celular", "En la pared celular", "En la raíz"], "Los tilacoides son membranas que están dentro de los cloroplastos."],
+    ["¿Qué sustancia absorbe la luz?", ["La clorofila", "La celulosa", "El almidón", "El oxígeno"], "La clorofila es el pigmento verde de las hojas."],
+    ["¿Qué se libera en la fase luminosa?", ["Oxígeno", "Nitrógeno", "Metano", "Helio"], "El oxígeno procede del agua descompuesta."],
+    ["¿Para qué necesita la planta el ATP?", ["Para el ciclo de Calvin", "Para el color de las hojas", "Para los estomas", "Para los pelos de la raíz"], "El ATP aporta la energía para formar azúcar."]
+  ]},
+  "tabelle": { "titel": "Términos de la fotosíntesis", "spalten": ["Término", "Definición", "Ejemplo"], "zeilen": [
+    ["Clorofila", "Pigmento verde de las hojas que absorbe la luz", "Da el color verde a las hojas"],
+    ["Cloroplasto", "Parte de la célula vegetal donde tiene lugar la fotosíntesis", "Célula de la hoja"],
+    ["Fase luminosa", "Transforma la luz en energía química", "Se descompone el agua"],
+    ["Ciclo de Calvin", "Produce azúcar a partir de dióxido de carbono", "Se forma glucosa"],
+    ["Estoma", "Pequeña abertura de la hoja para el intercambio de gases", "Se cierra con la sequía"],
+    ["ATP", "Transportador de energía de la célula", "Impulsa el ciclo de Calvin"]
+  ]},
+  "audio": { "titel": "Conversación sobre la fotosíntesis", "abschnitte": [
+    "Te damos la bienvenida a nuestro pódcast de estudio. Hoy hablamos de la fotosíntesis. ¿Por qué es tan importante?",
+    "Porque casi toda la vida depende de ella. Las plantas producen azúcar con luz, agua y dióxido de carbono. Y, de paso, se forma el oxígeno que respiramos.",
+    "Entonces, ¿sin plantas no tendríamos aire para respirar?",
+    "Exacto. El oxígeno se libera cuando la planta descompone el agua en la fase luminosa."
+  ]},
+  "bericht": { "titel": "Guía de estudio: fotosíntesis", "zusammenfassung": "La fotosíntesis transforma la energía de la luz en energía química. Consta de dos partes: la fase luminosa y el ciclo de Calvin.", "abschnitte": [
+    ["La fase luminosa", "En los tilacoides, la clorofila absorbe la luz. El agua se descompone y se libera oxígeno.", "Sin luz no se forman ni ATP ni NADPH.", [["ATP", "Transportador de energía de la célula"]]],
+    ["El ciclo de Calvin", "Con la energía de la fase luminosa, la planta produce glucosa a partir de dióxido de carbono.", "El ciclo de Calvin necesita los productos de la fase luminosa.", [["Glucosa", "Sustancia rica en energía que la planta usa para crecer"]]]
+  ]}
+}
