@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.20.0] – 2026-12-25
+
+Die Bedienungsanleitung gibt es jetzt in 22 Sprachen.
+
+*English summary:* **User guide in seven more languages:** Romanian, Greek, Bulgarian, Croatian, Slovenian, Ukrainian and Russian, each with its own screenshots – in the app (“☰ › Help › User guide” or F1) and as PDFs attached to this release. That makes 22 languages; Arabic, Chinese and Japanese still show the English text with button and menu names from your own interface. **Changes:** The box above the document list is now called “Filter documents…” (or the equivalent) in every language, because it filters the list by file name and does not search the contents. In the Slovenian installer, the title is shorter so that all five steps fit in the header.
+
 ### Neu
 - **Bedienungsanleitung in sieben weiteren Sprachen:** Rumänisch, Griechisch, Bulgarisch, Kroatisch, Slowenisch, Ukrainisch und Russisch – mit eigenen Bildern je Sprache, in der App und als PDF. Damit sind es jetzt 22 Sprachen; auf Arabisch, Chinesisch und Japanisch erscheint weiter der englische Text.
 
