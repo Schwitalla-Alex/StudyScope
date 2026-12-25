@@ -142,6 +142,11 @@ jobs:
         shell: pwsh
         run: ./.github/scripts/test-summary.ps1 -ResultsDirectory TestResults -Title "Tests (${{ matrix.name }})"
 
+      # Prüfung vor dem Mergen und Taggen (.github/scripts/ci-green.mjs); Node bringt der Runner mit
+      - name: Merge-Prüfung testen
+        if: ${{ !cancelled() && matrix.name == 'Linux' }}
+        run: node --test ".github/scripts/*.test.mjs"
+
       # Übersetzungslücken (aus Englisch ergänzte Texte, fehlende Sprachdateien) nur als Bericht, einmal je Lauf
       - name: Übersetzungen prüfen
         if: ${{ !cancelled() && matrix.name == 'Linux' }}
