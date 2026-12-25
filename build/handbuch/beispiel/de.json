@@ -1,0 +1,55 @@
+{
+  "profil": "Biologie", "weiteresProfil": "Geschichte",
+  "dokumente": ["Photosynthese.txt", "Zellatmung.txt", "Messwerte.csv"],
+  "text": "Photosynthese findet in den Chloroplasten statt. In der Lichtreaktion wird Wasser gespalten, dabei entstehen Sauerstoff, ATP und NADPH. Im Calvin-Zyklus baut die Pflanze aus Kohlendioxid Traubenzucker auf. ",
+  "frage": "Was passiert in der Lichtreaktion?",
+  "antwort": "In der Lichtreaktion wandelt die Pflanze Lichtenergie in chemische Energie um.\n\n1. Chlorophyll nimmt Licht auf.\n2. Wasser wird gespalten, dabei wird Sauerstoff frei.\n3. Es entstehen ATP und NADPH. Beide werden im Calvin-Zyklus gebraucht.\n\nDie Lichtreaktion läuft in den Thylakoiden der Chloroplasten ab.",
+  "webFrage": "Welche Pflanzen nutzen Licht besonders gut aus?",
+  "webAntwort": "Laut Ihren Unterlagen begrenzen Licht, Kohlendioxid und Temperatur die Photosynthese [D1].\n\nC4-Pflanzen wie Mais und Zuckerrohr nutzen starkes Licht und Wärme besonders gut aus [W1]. Sie reichern Kohlendioxid in den Blättern an und verlieren dadurch weniger Energie [W2].",
+  "webTreffer": ["C4-Pflanzen einfach erklärt", "Wie Mais Kohlendioxid anreichert"],
+  "karten": [
+    ["Wo findet die Photosynthese statt?", "In den Chloroplasten der Pflanzenzellen."],
+    ["Welches Gas nimmt die Pflanze auf?", "Kohlendioxid. Es gelangt durch die Spaltöffnungen in das Blatt."],
+    ["Was entsteht in der Lichtreaktion?", "Sauerstoff, ATP und NADPH."],
+    ["Wozu dient der Calvin-Zyklus?", "Er baut aus Kohlendioxid Traubenzucker auf."],
+    ["Warum sind Blätter grün?", "Chlorophyll nimmt vor allem rotes und blaues Licht auf. Grünes Licht wird zurückgeworfen."],
+    ["Was begrenzt die Photosynthese?", "Licht, Kohlendioxid, Temperatur und Wasser."]
+  ],
+  "mindmap": ["Photosynthese", "Pflanzen bauen mit Licht Zucker auf.", [
+    ["Lichtreaktion", "Wandelt Licht in chemische Energie um und setzt Sauerstoff frei.", ["Wasserspaltung", "ATP und NADPH", "Thylakoide"]],
+    ["Calvin-Zyklus", "Baut aus Kohlendioxid Traubenzucker auf.", ["Kohlendioxid binden", "Zucker aufbauen"]],
+    ["Einflüsse", "Diese Größen bestimmen, wie schnell die Photosynthese läuft.", ["Lichtstärke", "Temperatur", "Kohlendioxid"]],
+    ["Bedeutung", "Grundlage fast allen Lebens auf der Erde.", ["Sauerstoff", "Nahrung"]]
+  ]],
+  "folien": { "titel": "Photosynthese", "untertitel": "Wie Pflanzen aus Licht Zucker machen", "inhalt": [
+    ["Das Wichtigste in Kürze", ["Findet in den Chloroplasten statt", "Braucht Licht, Wasser und Kohlendioxid", "Liefert Traubenzucker und Sauerstoff"], "Heute sehen wir uns an, wie Pflanzen aus Licht, Wasser und Kohlendioxid Zucker herstellen und warum das für uns alle wichtig ist."],
+    ["Die Lichtreaktion", ["Chlorophyll nimmt Licht auf", "Wasser wird gespalten", "ATP und NADPH entstehen"], "In der Lichtreaktion wird Wasser gespalten. Dabei wird der Sauerstoff frei, den wir atmen."],
+    ["Der Calvin-Zyklus", ["Bindet Kohlendioxid", "Braucht ATP und NADPH", "Baut Traubenzucker auf"], "Der Calvin-Zyklus braucht kein Licht, aber die Energie aus der Lichtreaktion."],
+    ["Was die Photosynthese begrenzt", ["Lichtstärke", "Kohlendioxid", "Temperatur"], "Fehlt nur eine dieser Größen, läuft der ganze Vorgang langsamer."]
+  ]},
+  "quiz": { "themen": [["Lichtreaktion", "Ablauf, Ort und Produkte"], ["Calvin-Zyklus", "Aufbau von Traubenzucker"]], "fragen": [
+    ["Was wird in der Lichtreaktion gespalten?", ["Wasser", "Traubenzucker", "Kohlendioxid", "Stärke"], "Das Wasser wird gespalten. Dabei entsteht der Sauerstoff."],
+    ["Wo läuft die Lichtreaktion ab?", ["In den Thylakoiden", "Im Zellkern", "In der Zellwand", "In der Wurzel"], "Die Thylakoide sind Membranen in den Chloroplasten."],
+    ["Welcher Stoff nimmt das Licht auf?", ["Chlorophyll", "Zellulose", "Stärke", "Sauerstoff"], "Chlorophyll ist der grüne Blattfarbstoff."],
+    ["Was wird bei der Lichtreaktion frei?", ["Sauerstoff", "Stickstoff", "Methan", "Helium"], "Der Sauerstoff stammt aus dem gespaltenen Wasser."],
+    ["Wofür braucht die Pflanze ATP?", ["Für den Calvin-Zyklus", "Für die Blattfarbe", "Für die Spaltöffnungen", "Für die Wurzelhaare"], "ATP liefert die Energie, um Zucker aufzubauen."]
+  ]},
+  "tabelle": { "titel": "Begriffe der Photosynthese", "spalten": ["Begriff", "Definition", "Beispiel"], "zeilen": [
+    ["Chlorophyll", "Grüner Blattfarbstoff, der Licht aufnimmt", "Färbt Blätter grün"],
+    ["Chloroplast", "Teil der Pflanzenzelle, in dem die Photosynthese abläuft", "Blattzelle"],
+    ["Lichtreaktion", "Wandelt Licht in chemische Energie um", "Wasser wird gespalten"],
+    ["Calvin-Zyklus", "Baut aus Kohlendioxid Zucker auf", "Traubenzucker entsteht"],
+    ["Spaltöffnung", "Kleine Öffnung im Blatt für den Gasaustausch", "Schließt sich bei Trockenheit"],
+    ["ATP", "Energieträger der Zelle", "Treibt den Calvin-Zyklus an"]
+  ]},
+  "audio": { "titel": "Photosynthese im Gespräch", "abschnitte": [
+    "Willkommen zu unserem Lern-Podcast. Heute geht es um die Photosynthese. Warum ist sie eigentlich so wichtig?",
+    "Weil fast alles Leben von ihr abhängt. Pflanzen machen aus Licht, Wasser und Kohlendioxid Zucker. Und nebenbei entsteht der Sauerstoff, den wir atmen.",
+    "Das heißt, ohne Pflanzen hätten wir keine Luft zum Atmen?",
+    "Genau. Der Sauerstoff wird frei, wenn die Pflanze in der Lichtreaktion Wasser spaltet."
+  ]},
+  "bericht": { "titel": "Lernübersicht: Photosynthese", "zusammenfassung": "Die Photosynthese verwandelt Lichtenergie in chemische Energie. Sie besteht aus zwei Teilen: der Lichtreaktion und dem Calvin-Zyklus.", "abschnitte": [
+    ["Die Lichtreaktion", "In den Thylakoiden nimmt Chlorophyll Licht auf. Wasser wird gespalten, Sauerstoff wird frei.", "Ohne Licht entstehen weder ATP noch NADPH.", [["ATP", "Energieträger der Zelle"]]],
+    ["Der Calvin-Zyklus", "Mit der Energie aus der Lichtreaktion baut die Pflanze aus Kohlendioxid Traubenzucker auf.", "Der Calvin-Zyklus braucht die Produkte der Lichtreaktion.", [["Traubenzucker", "Energiereicher Baustoff der Pflanze"]]]
+  ]}
+}
