@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.18.0] – 2026-12-25
+
+Die Bedienungsanleitung gibt es jetzt in acht Sprachen.
+
+*English summary:* **User guide in six more languages:** French, Spanish, Italian, Portuguese, Dutch and Polish, each with its own screenshots – in the app (“☰ › Help › User guide” or F1) and as PDFs attached to this release. All other languages still show the English text with button and menu names from your own interface. **Fixes:** The guide now names the right template when you create a data table, and the notes on sidebar width and confidential material are more precise. In Spanish, hints about web search now use the actual name of the checkbox (“Incluir internet”).
+
 ### Neu
 - **Bedienungsanleitung in sechs weiteren Sprachen:** Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch und Polnisch – mit eigenen Bildern je Sprache, in der App und als PDF. Zusammen mit Deutsch und Englisch sind es jetzt acht Sprachen; in den übrigen erscheint weiter der englische Text.
 
