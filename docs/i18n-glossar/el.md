@@ -173,7 +173,7 @@ Griechische Tastaturen sind lateinisch beschriftet; das griechische Windows nenn
 | Quelle / Quelldokumente | source / source documents | πηγή / έγγραφα προέλευσης | |
 | Chat & Fragen | Chat & questions | Συνομιλία | Reitername bewusst kurz |
 | Gesprächsverlauf | conversation history | ιστορικό συνομιλίας | |
-| Chat-Protokoll | chat log | αρχείο συνομιλίας | |
+| Chat-Protokoll | chat log | αρχείο συνομιλίας | Knopf „Protokoll exportieren“: „Εξαγωγή συνομιλίας“ |
 | Sie / Assistent (KI) | You / Assistant (AI) | Εσείς / Βοηθός (ΤΝ) | |
 | Hilfreich / Nicht hilfreich | Helpful / Not helpful | Χρήσιμο / Μη χρήσιμο | |
 

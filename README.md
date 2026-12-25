@@ -104,6 +104,9 @@ Die Anleitung erklärt alles Schritt für Schritt und mit Bildern. In der App ö
 - Slowenisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-sl.pdf>
 - Ukrainisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-uk.pdf>
 - Russisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-ru.pdf>
+- Arabisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-ar.pdf>
+- Chinesisch (vereinfacht): <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-zh.pdf>
+- Japanisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-ja.pdf>
 
 ### Download prüfen (SHA-256)
 Zu jedem Release stehen in der Beschreibung die SHA-256-Prüfsummen der Dateien, zusätzlich liegt die Datei `SHA256SUMS.txt` bei. Stimmt die Prüfsumme Ihrer heruntergeladenen Datei mit der angegebenen überein, ist die Datei vollständig und unverändert.

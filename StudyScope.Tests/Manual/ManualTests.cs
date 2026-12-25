@@ -38,6 +38,8 @@ public class ManualTests
         {
             Assert.That(html, Does.Not.Contain("{{").And.Not.Contain("}}"));
             Assert.That(html, Does.Not.Contain(":::"));
+            // „**…：**文“ wird in Texten ohne Leerzeichen nicht fett, die Sterne blieben sichtbar
+            Assert.That(Regex.Matches(html, @".{0,20}\*\*.{0,20}").Select(m => m.Value), Is.Empty);
             Assert.That(html, Does.Contain(language == "ar" ? "dir=\"rtl\">\n<head>" : "dir=\"ltr\">\n<head>"));
             Assert.That(html.Contains("class=\"note\""), Is.EqualTo(Builder.Chapters(language).Count < Builder.Chapters("de").Count));
         });
@@ -80,6 +82,31 @@ public class ManualTests
                 Assert.That(english.GetValueOrDefault(german.FileName)?.SourceHash, Is.EqualTo(ManualBuilder.HashOf(german)),
                     $"{german.FileName}: englischen Text anpassen, dann 'dotnet run --project StudyScope.Manual -- . --stempel en'");
         });
+    }
+
+    /// <summary>Lateinische Wortgruppen einzeln isolieren (wie in den Ressourcen, siehe <see cref="Localization.RtlIsolationTests"/>).</summary>
+    [Test]
+    public void ArabicChapters_IsolateEveryLatinRun()
+    {
+        var problems = Builder.Chapters("ar").SelectMany(c => c.Markdown.Split('\n').Select(line =>
+            {
+                // Knöpfe, Tasten und Code isoliert schon die Seite; Kennungen, Sterne und Linkziele sind kein Text
+                var text = Regex.Replace(line, @"\{\{.*?\}\}|`[^`]*`", "\u05D0");
+                return (c.FileName, Text: Regex.Replace(text, @"\{#[\w-]+\}|\*\*|\]\([^)\s]*|<!--.*?-->", ""));
+            }))
+            .SelectMany(l => Localization.RtlIsolationTests.FindUnisolatedRuns(l.Text).Select(run => $"{l.FileName}: {string.Join(" | ", run)}"));
+        Assert.That(problems, Is.Empty);
+    }
+
+    /// <summary>Absätze stehen in einer Zeile: Ein Zeilenumbruch ergäbe zwischen chinesischen oder japanischen Zeichen ein Leerzeichen.</summary>
+    [TestCase("zh")]
+    [TestCase("ja")]
+    public void CjkChapters_HaveNoLineBreakInsideParagraphs(string language)
+    {
+        var problems = Builder.Chapters(language).SelectMany(c =>
+            Regex.Matches(Regex.Replace(c.Markdown, "```.*?```", "", RegexOptions.Singleline), @"^(?![#|:!<\n]).+\n(?!\s*([-#|!<\n]|\d+\.|:::|$)).+", RegexOptions.Multiline)
+                .Select(m => $"{c.FileName}: {m.Value}"));
+        Assert.That(problems, Is.Empty);
     }
 
     [Test]

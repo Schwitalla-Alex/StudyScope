@@ -24,7 +24,8 @@
     });
 
     // Vergleich ohne Groß-/Kleinschreibung und Akzente
-    function fold(text) { return text.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g, '').toLowerCase(); }
+    // (Arabisch: ohne Vokalzeichen, Hamza und Tatweel, ى wie ي – wie SearchText.Fold in der App)
+    function fold(text) { return text.normalize('NFD').replace(/[\u0300-\u036f\u0640\u064b-\u0655\u2066-\u2069]/g, '').replace(/\u0649/g, '\u064a').toLowerCase(); }
 
     // Ein Abschnitt reicht von einer Überschrift bis zur nächsten
     var sections = [];
@@ -64,7 +65,7 @@
     input.addEventListener('input', search);
 
     document.addEventListener('keydown', function (e) {
-        if (e.key !== 'Escape') return;
+        if (e.key !== 'Escape' || e.isComposing) return; // Esc während der Eingabe (Japanisch, Chinesisch) gehört der Eingabehilfe
         e.preventDefault();
         if (input.value) { input.value = ''; search(); return; }
         if (app) app.postMessage({ type: 'studyscope-manual-close' }, '*');

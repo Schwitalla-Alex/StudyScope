@@ -104,10 +104,11 @@ const settings = async section => {
 const wide = async () => { await app.size(1320, 720, 1.5); await wait(500); };
 const close = async () => { await pick('[data-ss-dialog-close]'); await wait(250); };
 const clearMarks = () => js(`document.querySelectorAll('.foto-marke').forEach(e => e.remove())`);
-/** Ausschnitt um die Elemente (oder das ganze Fenster) aufnehmen; marks: Nummern an Elementen [selector, x-Anteil, y-Anteil]. */
+/** Ausschnitt um die Elemente (oder das ganze Fenster) aufnehmen; marks: Nummern an Elementen [selector, x-Anteil ab dem Zeilenanfang, y-Anteil]. */
 const shot = async (name, { area, pad = 8, marks = [], height } = {}) => {
   await js(`document.activeElement?.blur()`);
   await js(`${q(marks)}.forEach(([s, fx = 0.5, fy = 0.5], i) => { const e = [...document.querySelectorAll(s)].find(x => x.offsetParent) ; if (!e) throw new Error('Marke fehlt: ' + s);
+    if (document.documentElement.dir === 'rtl') fx = 1 - fx;
     const r = e.getBoundingClientRect(), m = document.createElement('div'); m.className = 'foto-marke'; m.textContent = i + 1;
     m.style.cssText = 'position:fixed;z-index:99999;width:26px;height:26px;border-radius:50%;background:#c2185b;color:#fff;font:bold 15px/26px Segoe UI,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff;left:' + (r.left + r.width * fx - 13) + 'px;top:' + (r.top + r.height * fy - 13) + 'px'; document.body.appendChild(m); })`);
   await wait(250);

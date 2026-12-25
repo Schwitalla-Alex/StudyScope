@@ -7,6 +7,13 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Bedienungsanleitung auf Arabisch, Chinesisch (vereinfacht) und Japanisch:** mit eigenen Bildern je Sprache, in der App und als PDF. Damit gibt es die Anleitung in allen 25 Sprachen. Die arabische Anleitung läuft von rechts nach links und zeigt die gespiegelte Oberfläche; chinesische und japanische Texte erscheinen in der Schrift ihrer Sprache.
+
+### Geändert
+- **Griechisch:** Der Knopf zum Speichern des Chatverlaufs heißt jetzt „Εξαγωγή συνομιλίας“ (Gespräch exportieren) statt „Εξαγωγή αρχείου“ (Datei exportieren).
+- **Suche in der Anleitung:** Arabische Wörter werden auch gefunden, wenn sie mit Vokalzeichen oder in anderer Schreibweise eingegeben werden.
+
 ## [1.20.0] – 2026-12-25
 
 Die Bedienungsanleitung gibt es jetzt in 22 Sprachen.
