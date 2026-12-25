@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.17.0] – 2026-12-25
+
+StudyScope hat jetzt eine Bedienungsanleitung – in der App und als PDF.
+
+*English summary:* **User guide:** “☰ › Help › User guide” or F1 opens a guide with 20 illustrated chapters, a table of contents and search, without internet access. F1 jumps straight to the chapter for the active tab. It is available in German and English; all other languages show the English text for now, with button and menu names from your own interface. Both versions are attached to this release as PDFs. **Confirmation before deleting:** Profiles, flashcards, mind maps, presentations, the chat history and the questions of a quiz topic are only deleted after you confirm. **Deleting a profile now removes all its data** from the disk; previously its results reappeared in a new profile with the same name. **Linux requirement corrected:** StudyScope needs at least Ubuntu 24.04, Debian 13 or Fedora 39 (glibc 2.38).
+
 ### Neu
 - **Bedienungsanleitung in der App:** „☰ › Hilfe › Bedienungsanleitung“ oder F1 – F1 öffnet gleich das Kapitel zum aktiven Reiter. Mit Inhaltsverzeichnis und Suche, ohne Internet. 20 Kapitel mit Bildern, von der Installation bis zur Problemlösung. Deutsch und Englisch; in den übrigen Sprachen erscheint vorerst der englische Text, Knöpfe und Menüs heißen darin wie in der eigenen Oberfläche. Zum Ausdrucken liegt sie jedem Release als PDF bei (Deutsch und Englisch).
 
@@ -15,6 +21,7 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ### Behoben
 - **Profil löschen entfernt alle Daten:** Bisher blieben Karteikarten, Mindmap, Präsentation, Quiz, Tabellen, Berichte, Audio und Video eines gelöschten Profils auf der Festplatte und erschienen in einem neuen Profil gleichen Namens wieder. Jetzt werden sie mitgelöscht, laufende Aufträge des Profils werden vorher beendet. Lässt sich eine Datei nicht löschen, zeigt StudyScope, wo sie liegt.
+- **Angabe zur Linux-Mindestversion korrigiert:** StudyScope braucht mindestens Ubuntu 24.04, Debian 13 oder Fedora 39 (glibc 2.38). Ubuntu 22.04 und Debian 12 reichen nur für das Programm der Offline-Stimme, nicht für StudyScope selbst. An der Software hat sich dadurch nichts geändert.
 
 ## [1.16.2] – 2026-12-04
 

@@ -8,7 +8,7 @@ StudyScope ist eine Desktop-Lernsoftware für Windows und Linux (Photino.Blazor 
 
 ## Befehle
 
-Alle Projekte zielen auf `net10.0`. Solution-Datei ist `StudyScope.slnx`. Unter Linux braucht Photino 4 zusätzlich WebKitGTK **4.1** (`libwebkit2gtk-4.1.so.0`), GTK 3 und libnotify. Photino 3.x war gegen WebKitGTK 4.0 gelinkt, das ab Ubuntu 24.04 fehlt – nicht auf 3.x zurückgehen. Alle Photino-Projekte (UI und Setup) müssen dieselbe Photino.Blazor-Version nutzen.
+Alle Projekte zielen auf `net10.0`. Solution-Datei ist `StudyScope.slnx`. Unter Linux braucht Photino 4 zusätzlich WebKitGTK **4.1** (`libwebkit2gtk-4.1.so.0`), GTK 3 und libnotify. `Photino.Native` 4.0.22 verlangt zwingend glibc 2.38 und `GLIBCXX_3.4.31`: StudyScope und Setup brauchen mindestens Ubuntu 24.04, Debian 13 oder Fedora 39 (steht in README, Handbuch Kap. 3 und `release-notes.ps1` – bei einem Photino-Wechsel neu prüfen, `readelf -V`); Ubuntu 22.04/Debian 12 gilt nur für die Piper-Engine. Photino 3.x war gegen WebKitGTK 4.0 gelinkt, das ab Ubuntu 24.04 fehlt – nicht auf 3.x zurückgehen. Alle Photino-Projekte (UI und Setup) müssen dieselbe Photino.Blazor-Version nutzen.
 
 ```bash
 dotnet build StudyScope.slnx
