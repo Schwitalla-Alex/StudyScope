@@ -522,7 +522,7 @@ public class OfflineVoiceViewModelTests
             "OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Sprecherin „tetiana“ des Modells ukrainian_tts"));
         Assert.That(Plain(PiperCatalog.Voice("sv_SE-nst-medium")!), Does.EndWith("; trainiert von KBLab (Kungliga biblioteket)"));
         Assert.That(Plain(PiperCatalog.Voice("ar_JO-clartts-medium")!), Is.EqualTo(
-            "ClArTTS – Classical Arabic Text-to-Speech Corpus, CC BY 4.0, https://www.clartts.com/; Hörbuch mit einem Sprecher; Basismodell rdh (CC0)"));
+            "ClArTTS – Classical Arabic Text-to-Speech Corpus, CC BY 4.0, https://huggingface.co/datasets/MBZUAI/ClArTTS; Hörbuch mit einem Sprecher; Basismodell rdh (CC0)"));
         Assert.That(Plain(PiperCatalog.Voice("de_DE-thorsten-medium")!),
             Is.EqualTo("Thorsten-Voice (Thorsten Müller), https://github.com/thorstenMueller/Thorsten-Voice"));
     }
@@ -534,7 +534,7 @@ public class OfflineVoiceViewModelTests
         foreach (var voice in PiperCatalog.Voices)
             Assert.That(Plain(voice), Does.Not.Match("Basismodell|Sprecher|Hörbuch|trainiert"), voice.Key);
         Assert.That(Plain(PiperCatalog.Voice("ar_JO-clartts-medium")!), Is.EqualTo(
-            "ClArTTS – Classical Arabic Text-to-Speech Corpus, CC BY 4.0, https://www.clartts.com/; audiobook with a single speaker; Base model rdh (CC0)"));
+            "ClArTTS – Classical Arabic Text-to-Speech Corpus, CC BY 4.0, https://huggingface.co/datasets/MBZUAI/ClArTTS; audiobook with a single speaker; Base model rdh (CC0)"));
     }
 
     [TestCase("ar", "؛ ")]

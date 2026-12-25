@@ -196,7 +196,7 @@ public static class PiperCatalog
             63221984, "f5f33d4e2a67cbef7cc5bab6d4b773a815e6a5cb02438509ea9b7493696f539f",
             6256, "373bcab7364e99f8ab9d4ffc79dfb7599171000e62c010d4354a3268bd2d404c",
             453, "d728ecea4943d315ee7e4cd5de00f425a40b79c691e01f72062f4c9ebaaa8bb6",
-            "CC0", "NB Tale (Språkbanken, Nasjonalbiblioteket), CC0, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-15/", notes: [PiperVoiceNote.BaseModel(PiperCatalog.Rdh)]),
+            "CC0", "NST text-to-speech dataset (Språkbanken, Nasjonalbiblioteket), CC0, https://www.nb.no/sbfil/talesyntese/NST-tts-dataset-documentation.pdf", notes: [PiperVoiceNote.BaseModel(PiperCatalog.Rdh)]),
         Voice("fi_FI-harri-medium", "fi", "Harri", "fi/fi_FI/harri/medium",
             63221984, "315cd970fc5e3dbae98998cbe9926527196c0a3ebdc7e02e21bd9e7325fd085b",
             6079, "716ad6fd8cadcdf2f926e76d6f5ce757a93a3fe55e78077319006ea27e60777f",
@@ -252,7 +252,7 @@ public static class PiperCatalog
             63221984, "51b34b7b88800a6c76ec6e7ea9a6f968b7c8a76803ca7cf4410b0fc801bc8a09",
             6064, "45a33261eefcb92547bda8a2dd3b3071dc3be1b55a9bdaed266a0dd2deb189bd",
             546, "68b981cddd95b10f36f71ae395d7c6210d844111073fee309381e1ed023ac1f7",
-            "CC-BY-4.0", "ClArTTS – Classical Arabic Text-to-Speech Corpus, CC BY 4.0, https://www.clartts.com/", notes: [PiperVoiceNote.Audiobook(), PiperVoiceNote.BaseModel(PiperCatalog.Rdh)]),
+            "CC-BY-4.0", "ClArTTS – Classical Arabic Text-to-Speech Corpus, CC BY 4.0, https://huggingface.co/datasets/MBZUAI/ClArTTS", notes: [PiperVoiceNote.Audiobook(), PiperVoiceNote.BaseModel(PiperCatalog.Rdh)]),
 
         // Punkt 13: zweite Stimme je Sprache für den Podcast (möglichst anderes Geschlecht). Stimmen eines Modells mit
         // mehreren Sprechern teilen sich die Dateien (modelKey); gain gleicht die Lautheit an die Hauptstimme der Sprache an

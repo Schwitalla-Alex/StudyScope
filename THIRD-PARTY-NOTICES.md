@@ -98,7 +98,7 @@ Von Hugging Face [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voi
 | `nl_NL-pim-medium` | Nederlands | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets |
 | `pl_PL-gosia-medium` | Polski | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
 | `sv_SE-nst-medium` | Svenska | CC0 | NST Swedish (Språkbanken, Nasjonalbiblioteket), CC0, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-17/; trainiert von KBLab (Kungliga biblioteket) |
-| `no_NO-talesyntese-medium` | Norsk bokmål | CC0 | NB Tale (Språkbanken, Nasjonalbiblioteket), CC0, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-15/ |
+| `no_NO-talesyntese-medium` | Norsk bokmål | CC0 | NST text-to-speech dataset (Språkbanken, Nasjonalbiblioteket), CC0, https://www.nb.no/sbfil/talesyntese/NST-tts-dataset-documentation.pdf (Lizenz laut / license per https://huggingface.co/rhasspy/piper-voices/blob/7d1912925c997866f80a3948d2122926c87a6058/no/no_NO/talesyntese/medium/MODEL_CARD) |
 | `fi_FI-harri-medium` | Suomi | CC0 | Finnish Single Speaker Speech Dataset (CC0), https://www.kaggle.com/bryanpark/finnish-single-speaker-speech-dataset |
 | `cs_CZ-jirka-medium` | Čeština | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
 | `sk_SK-lili-medium` | Slovenčina | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
@@ -109,7 +109,7 @@ Von Hugging Face [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voi
 | `sl_SI-artur-medium` | Slovenščina | CC BY 4.0 | ARTUR Studio TTS (ppisljar), CC BY 4.0, https://huggingface.co/datasets/ppisljar/artur_studio_tts/ |
 | `uk_UA-ukrainian_tts-medium` | Українська | CC0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Sprecherin „tetiana“ des Modells ukrainian_tts / speaker “tetiana” |
 | `ru_RU-dmitri-medium` | Русский | CC BY 4.0 | OHF-Voice voice-datasets (CC0), https://github.com/OHF-Voice/voice-datasets; Basismodell hifi_tts_92: Hi-Fi TTS (Sprecherin Cori Samuel), CC BY 4.0, https://www.openslr.org/109/ |
-| `ar_JO-clartts-medium` | العربية | CC BY 4.0 | ClArTTS – Classical Arabic Text-to-Speech Corpus (Hörbuch, ein Sprecher / audiobook, one speaker), CC BY 4.0, https://www.clartts.com/ |
+| `ar_JO-clartts-medium` | العربية | CC BY 4.0 | ClArTTS – Classical Arabic Text-to-Speech Corpus (Hörbuch, ein Sprecher / audiobook, one speaker), CC BY 4.0, https://huggingface.co/datasets/MBZUAI/ClArTTS |
 
 Zweite Stimmen für den Podcast / Second voices for the podcast:
 
