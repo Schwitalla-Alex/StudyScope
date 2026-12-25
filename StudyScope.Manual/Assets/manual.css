@@ -93,4 +93,7 @@ nav a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--text)
     figure { text-align: center; }
     img { max-height: 8.5cm; width: auto; }
     a { text-decoration: none; }
+    /* Befehle, Paketnamen und Adressen nie trennen: Aus dem PDF kopiert fehlte sonst der Bindestrich am Zeilenende */
+    code { white-space: nowrap; }
+    pre code { white-space: pre; }
 }

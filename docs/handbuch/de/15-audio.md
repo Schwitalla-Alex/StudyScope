@@ -36,7 +36,7 @@ Gefällt Ihnen ein Satz nicht, doppelklicken Sie darauf und ändern Sie ihn.
 
 ![Stimmen herunterladen](offline-stimme.webp "Stimmen herunterladen")
 
-Eine Stimme braucht rund 63 MB Speicherplatz. Für den Podcast laden Sie eine zweite dazu, dann klingen beide Personen verschieden.
+Eine Stimme braucht rund 63 MB Speicherplatz. Für den Podcast können Sie eine zweite Stimme dazuladen, falls es für Ihre Sprache eine gibt. Dann klingen beide Personen verschieden.
 
 ## Eine Tondatei speichern {#audio-datei}
 

@@ -1,4 +1,4 @@
-<!-- quelle: 6f1459fdc3f4 -->
+<!-- quelle: ccc9755dc9ce -->
 # Audio: summaries to listen to
 
 The AI turns your documents into a text to be read aloud, if you like as a conversation between two people. Your computer reads it to you.
@@ -37,7 +37,7 @@ If you do not like a sentence, double-click it and change it.
 
 ![Downloading voices](offline-stimme.webp "Downloading voices")
 
-A voice needs about 63 MB of disk space. For the podcast, download a second one so that the two people sound different.
+A voice needs about 63 MB of disk space. For the podcast, you can download a second voice if there is one for your language. The two people then sound different.
 
 ## Saving an audio file {#audio-datei}
 

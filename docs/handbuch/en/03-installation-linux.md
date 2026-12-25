@@ -1,11 +1,11 @@
-<!-- quelle: de6c54ab7176 -->
+<!-- quelle: 167116bc3c18 -->
 # Installing on Linux
 
-StudyScope runs on 64-bit systems (x86_64) with a desktop, for example Ubuntu 24.04 or later.
+StudyScope runs on 64-bit systems (x86_64) with a desktop. You need at least Ubuntu 24.04, Debian 13 or Fedora 39. StudyScope does not start on older systems such as Ubuntu 22.04 or Debian 12.
 
 ## Installing {#linux-installieren}
 
-1. Open the [StudyScope download page](https://github.com/Schwitalla-Alex/StudyScope/releases/latest).
+1. Open the StudyScope download page: [`https://github.com/Schwitalla-Alex/StudyScope/releases/latest`](https://github.com/Schwitalla-Alex/StudyScope/releases/latest)
 2. Download `StudyScope-linux-x64.tar.gz`.
 3. Open a terminal in your download folder.
 4. Enter these three lines one after the other:
