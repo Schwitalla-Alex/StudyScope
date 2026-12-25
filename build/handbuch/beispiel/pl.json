@@ -1,0 +1,55 @@
+{
+  "profil": "Biologia", "weiteresProfil": "Historia",
+  "dokumente": ["Fotosynteza.txt", "Oddychanie komórkowe.txt", "Pomiary.csv"],
+  "text": "Fotosynteza zachodzi w chloroplastach. W fazie jasnej rozkładana jest woda, a powstają tlen, ATP i NADPH. W cyklu Calvina roślina wytwarza glukozę z dwutlenku węgla. ",
+  "frage": "Co dzieje się w fazie jasnej?",
+  "antwort": "W fazie jasnej roślina zamienia energię światła na energię chemiczną.\n\n1. Chlorofil pochłania światło.\n2. Woda jest rozkładana i uwalnia się tlen.\n3. Powstają ATP i NADPH. Oba związki są potrzebne w cyklu Calvina.\n\nFaza jasna zachodzi w tylakoidach chloroplastów.",
+  "webFrage": "Które rośliny szczególnie dobrze wykorzystują światło?",
+  "webAntwort": "Według twoich materiałów fotosyntezę ograniczają światło, dwutlenek węgla i temperatura [D1].\n\nRośliny C4, takie jak kukurydza i trzcina cukrowa, szczególnie dobrze wykorzystują silne światło i ciepło [W1]. Zagęszczają dwutlenek węgla w liściach i dzięki temu tracą mniej energii [W2].",
+  "webTreffer": ["Rośliny C4 w prostych słowach", "Jak kukurydza zagęszcza dwutlenek węgla"],
+  "karten": [
+    ["Gdzie zachodzi fotosynteza?", "W chloroplastach komórek roślinnych."],
+    ["Jaki gaz pobiera roślina?", "Dwutlenek węgla. Dostaje się do liścia przez aparaty szparkowe."],
+    ["Co powstaje w fazie jasnej?", "Tlen, ATP i NADPH."],
+    ["Do czego służy cykl Calvina?", "Wytwarza glukozę z dwutlenku węgla."],
+    ["Dlaczego liście są zielone?", "Chlorofil pochłania głównie światło czerwone i niebieskie. Światło zielone jest odbijane."],
+    ["Co ogranicza fotosyntezę?", "Światło, dwutlenek węgla, temperatura i woda."]
+  ],
+  "mindmap": ["Fotosynteza", "Rośliny wytwarzają cukier dzięki światłu.", [
+    ["Faza jasna", "Zamienia światło na energię chemiczną i uwalnia tlen.", ["Rozkład wody", "ATP i NADPH", "Tylakoidy"]],
+    ["Cykl Calvina", "Wytwarza glukozę z dwutlenku węgla.", ["Wiązanie dwutlenku węgla", "Wytwarzanie cukru"]],
+    ["Czynniki", "Od nich zależy, jak szybko przebiega fotosynteza.", ["Natężenie światła", "Temperatura", "Dwutlenek węgla"]],
+    ["Znaczenie", "Podstawa prawie całego życia na Ziemi.", ["Tlen", "Pożywienie"]]
+  ]],
+  "folien": { "titel": "Fotosynteza", "untertitel": "Jak rośliny robią cukier ze światła", "inhalt": [
+    ["Najważniejsze w skrócie", ["Zachodzi w chloroplastach", "Wymaga światła, wody i dwutlenku węgla", "Dostarcza glukozy i tlenu"], "Dziś zobaczymy, jak rośliny wytwarzają cukier ze światła, wody i dwutlenku węgla i dlaczego jest to ważne dla nas wszystkich."],
+    ["Faza jasna", ["Chlorofil pochłania światło", "Woda jest rozkładana", "Powstają ATP i NADPH"], "W fazie jasnej rozkładana jest woda. Uwalnia się przy tym tlen, którym oddychamy."],
+    ["Cykl Calvina", ["Wiąże dwutlenek węgla", "Potrzebuje ATP i NADPH", "Wytwarza glukozę"], "Cykl Calvina nie potrzebuje światła, ale potrzebuje energii z fazy jasnej."],
+    ["Co ogranicza fotosyntezę", ["Natężenie światła", "Dwutlenek węgla", "Temperatura"], "Jeśli brakuje choć jednego z tych czynników, cały proces przebiega wolniej."]
+  ]},
+  "quiz": { "themen": [["Faza jasna", "Przebieg, miejsce i produkty"], ["Cykl Calvina", "Wytwarzanie glukozy"]], "fragen": [
+    ["Co jest rozkładane w fazie jasnej?", ["Woda", "Glukoza", "Dwutlenek węgla", "Skrobia"], "Rozkładana jest woda. Powstaje przy tym tlen."],
+    ["Gdzie zachodzi faza jasna?", ["W tylakoidach", "W jądrze komórkowym", "W ścianie komórkowej", "W korzeniu"], "Tylakoidy to błony w chloroplastach."],
+    ["Która substancja pochłania światło?", ["Chlorofil", "Celuloza", "Skrobia", "Tlen"], "Chlorofil to zielony barwnik liści."],
+    ["Co uwalnia się w fazie jasnej?", ["Tlen", "Azot", "Metan", "Hel"], "Tlen pochodzi z rozłożonej wody."],
+    ["Do czego roślina potrzebuje ATP?", ["Do cyklu Calvina", "Do barwy liści", "Do aparatów szparkowych", "Do włośników"], "ATP dostarcza energii do wytwarzania cukru."]
+  ]},
+  "tabelle": { "titel": "Pojęcia: fotosynteza", "spalten": ["Pojęcie", "Definicja", "Przykład"], "zeilen": [
+    ["Chlorofil", "Zielony barwnik liści, który pochłania światło", "Barwi liście na zielono"],
+    ["Chloroplast", "Część komórki roślinnej, w której zachodzi fotosynteza", "Komórka liścia"],
+    ["Faza jasna", "Zamienia światło na energię chemiczną", "Rozkład wody"],
+    ["Cykl Calvina", "Wytwarza cukier z dwutlenku węgla", "Powstaje glukoza"],
+    ["Aparat szparkowy", "Mały otwór w liściu do wymiany gazów", "Zamyka się podczas suszy"],
+    ["ATP", "Nośnik energii w komórce", "Napędza cykl Calvina"]
+  ]},
+  "audio": { "titel": "Rozmowa o fotosyntezie", "abschnitte": [
+    "Witamy w naszym podcaście do nauki. Dziś porozmawiamy o fotosyntezie. Dlaczego właściwie jest tak ważna?",
+    "Bo zależy od niej prawie całe życie. Rośliny robią cukier ze światła, wody i dwutlenku węgla. A przy okazji powstaje tlen, którym oddychamy.",
+    "To znaczy, że bez roślin nie mielibyśmy czym oddychać?",
+    "Dokładnie. Tlen uwalnia się, gdy roślina w fazie jasnej rozkłada wodę."
+  ]},
+  "bericht": { "titel": "Przewodnik do nauki: fotosynteza", "zusammenfassung": "Fotosynteza zamienia energię światła na energię chemiczną. Składa się z dwóch części: fazy jasnej i cyklu Calvina.", "abschnitte": [
+    ["Faza jasna", "W tylakoidach chlorofil pochłania światło. Woda jest rozkładana i uwalnia się tlen.", "Bez światła nie powstają ani ATP, ani NADPH.", [["ATP", "Nośnik energii w komórce"]]],
+    ["Cykl Calvina", "Dzięki energii z fazy jasnej roślina wytwarza glukozę z dwutlenku węgla.", "Cykl Calvina potrzebuje produktów fazy jasnej.", [["Glukoza", "Bogaty w energię budulec rośliny"]]]
+  ]}
+}

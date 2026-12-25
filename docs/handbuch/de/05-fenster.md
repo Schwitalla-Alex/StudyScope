@@ -23,7 +23,7 @@ Sie können das Menü auch mit der Tastatur bedienen: Pfeiltasten zum Bewegen, {
 ## Mehr Platz schaffen {#fenster-platz}
 
 - **Seitenleiste ausblenden:** {{taste:Ctrl+B}} oder der kleine Pfeil oben in der Seitenleiste. Mit derselben Taste kommt sie zurück.
-- **Seitenleiste breiter machen:** Ziehen Sie die Trennlinie mit der Maus. Ein Doppelklick stellt die alte Breite wieder her.
+- **Seitenleiste breiter machen:** Ziehen Sie die Trennlinie mit der Maus. Ein Doppelklick stellt die normale Breite wieder her.
 - **Alles größer oder kleiner:** {{taste:Ctrl}} halten und am Mausrad drehen. {{taste:Ctrl+0}} stellt die normale Größe wieder her.
 
 In einem schmalen Fenster blendet StudyScope die Seitenleiste selbst aus.

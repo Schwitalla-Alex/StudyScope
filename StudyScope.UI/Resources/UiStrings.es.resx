@@ -91,7 +91,7 @@
   <data name="WebNotice_LocalAi" xml:space="preserve"><value>Tu IA del chat se ejecuta localmente. Con la búsqueda web, las respuestas ya no se crean completamente sin conexión.</value></data>
   <data name="WebNotice_Mindmap" xml:space="preserve"><value>Las preguntas que vienen del mapa mental nunca buscan en internet.</value></data>
   <data name="WebNotice_Profile" xml:space="preserve"><value>Esta opción solo se aplica al perfil &lt;b&gt;{profile}&lt;/b&gt; y puede desactivarse en cualquier momento.</value></data>
-  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>La confirmación se aplica al perfil &lt;b&gt;{profile}&lt;/b&gt;. La casilla «Buscar también en internet» del chat no cambia.</value></data>
+  <data name="WebNotice_ProfileForm" xml:space="preserve"><value>La confirmación se aplica al perfil &lt;b&gt;{profile}&lt;/b&gt;. La casilla «Incluir internet» del chat no cambia.</value></data>
   <data name="WebNotice_Accept" xml:space="preserve"><value>Entendido, activar</value></data>
   <data name="Sidebar_SelectAll" xml:space="preserve"><value>✓ Todos</value></data>
   <data name="Sidebar_DeselectAllTitle" xml:space="preserve"><value>Desmarcar todos los documentos</value></data>
@@ -714,7 +714,7 @@
   <data name="Appearance_LanguageOverride" xml:space="preserve"><value>El idioma está fijado actualmente en «{culture}» mediante la variable de entorno {variable}. Tu elección se guarda y se aplicará cuando la variable deje de estar definida.</value></data>
   <data name="Settings_OutputLanguage" xml:space="preserve"><value>Idioma de los resultados de la IA:</value></data>
   <data name="Settings_Tab_WebSearch" xml:space="preserve"><value>🌐 Búsqueda web</value></data>
-  <data name="WebSearch_Intro" xml:space="preserve"><value>La búsqueda web completa las respuestas del chat con resultados de internet. Está desactivada en todos los perfiles hasta que la activas con «Buscar también en internet» en la barra lateral. Entonces solo se envía al proveedor de búsqueda la pregunta que escribes tú, nunca extractos, nombres de archivo ni contenido de tus documentos.</value></data>
+  <data name="WebSearch_Intro" xml:space="preserve"><value>La búsqueda web completa las respuestas del chat con resultados de internet. Está desactivada en todos los perfiles hasta que la activas con «Incluir internet» en la barra lateral. Entonces solo se envía al proveedor de búsqueda la pregunta que escribes tú, nunca extractos, nombres de archivo ni contenido de tus documentos.</value></data>
   <data name="WebSearch_ProviderLabel" xml:space="preserve"><value>Proveedor de búsqueda:</value></data>
   <data name="WebSearch_NoneHint" xml:space="preserve"><value>Sin un proveedor de búsqueda, la búsqueda web no se puede activar en ningún perfil.</value></data>
   <data name="WebSearch_TavilyKeyLabel" xml:space="preserve"><value>Clave de API de Tavily:</value></data>

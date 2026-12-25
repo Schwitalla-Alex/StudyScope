@@ -309,7 +309,7 @@ Zielvariante: Spanisch (Spanien, es-ES). Grundlage: `docs/i18n-glossar.md` (Deut
 | Websuche | web search | búsqueda web | Abschnitt „🌐 Búsqueda web“ |
 | Suchdienst | search provider | proveedor de búsqueda | |
 | Kein Suchdienst | No search provider | Ningún proveedor de búsqueda | |
-| Auch im Internet suchen | Also search the web | Buscar también en internet | |
+| Auch im Internet suchen | Also search the web | Incluir internet | Name des Häkchens; Hinweise nennen es genau so |
 | Treffer (der Suche) | result(s) | resultado(s) | „Resultados por pregunta“ |
 | Web-Quelle | web source | fuente web | |
 | Suchanfrage | search query | consulta de búsqueda | |

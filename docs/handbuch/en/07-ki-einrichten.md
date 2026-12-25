@@ -1,4 +1,4 @@
-<!-- quelle: 7534f5cc0944 -->
+<!-- quelle: ab20b0921c3e -->
 # Setting up the AI
 
 Without an AI, StudyScope only shows sample answers. You have two options:
@@ -48,7 +48,7 @@ For this you need an API key. This is a long password that lets StudyScope use t
 ![Setting up a service on the internet](ki-cloud.webp "Setting up a service on the internet")
 
 ::: hinweis
-**Treat the key like a password.** Anyone who knows it can use the service at your expense. The provider tells you what a service costs and what happens to your data. Do not use confidential documents if you do not want them to be sent.
+**Treat the key like a password.** Anyone who knows it can use the service at your expense. The provider tells you what a service costs and what happens to your data. Do not use confidential documents if you do not want them to be sent to the service.
 :::
 
 You can set up other services such as Groq or OpenRouter with {{Settings_Provider_Custom}}. There you enter the server address and the model name yourself.

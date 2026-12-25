@@ -47,7 +47,7 @@ Dafür brauchen Sie einen API-Schlüssel. Das ist ein langes Passwort, mit dem S
 ![Einen Dienst im Internet einrichten](ki-cloud.webp "Einen Dienst im Internet einrichten")
 
 ::: hinweis
-**Behandeln Sie den Schlüssel wie ein Passwort.** Wer ihn kennt, kann auf Ihre Kosten arbeiten. Was ein Dienst kostet und was er mit Ihren Daten macht, steht beim Anbieter. Laden Sie keine vertraulichen Unterlagen hoch, wenn Sie das nicht möchten.
+**Behandeln Sie den Schlüssel wie ein Passwort.** Wer ihn kennt, kann auf Ihre Kosten arbeiten. Was ein Dienst kostet und was er mit Ihren Daten macht, steht beim Anbieter. Verwenden Sie keine vertraulichen Unterlagen, wenn diese nicht an den Dienst gehen sollen.
 :::
 
 Andere Dienste wie Groq oder OpenRouter richten Sie über {{Settings_Provider_Custom}} ein. Dort tragen Sie die Server-Adresse und den Modellnamen selbst ein.

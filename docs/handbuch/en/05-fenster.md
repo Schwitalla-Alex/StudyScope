@@ -1,4 +1,4 @@
-<!-- quelle: 1a0d05f7f295 -->
+<!-- quelle: 55ef62b4d9b7 -->
 # The window at a glance
 
 ![The main window of StudyScope](fenster.webp "The main window of StudyScope")

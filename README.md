@@ -80,10 +80,16 @@ bash install.sh
 ```
 
 ### Bedienungsanleitung
-Die Anleitung erklärt alles Schritt für Schritt und mit Bildern. In der App öffnen Sie sie mit **F1** oder über **☰ ➔ Hilfe ➔ Bedienungsanleitung**. Zum Ausdrucken gibt es sie ab Version 1.17.0 als PDF:
+Die Anleitung erklärt alles Schritt für Schritt und mit Bildern. In der App öffnen Sie sie mit **F1** oder über **☰ ➔ Hilfe ➔ Bedienungsanleitung**. Zum Ausdrucken gibt es sie als PDF:
 
 - Deutsch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-de.pdf>
 - Englisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-en.pdf>
+- Französisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-fr.pdf>
+- Spanisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-es.pdf>
+- Italienisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-it.pdf>
+- Portugiesisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-pt.pdf>
+- Niederländisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-nl.pdf>
+- Polnisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-pl.pdf>
 
 ### Download prüfen (SHA-256)
 Zu jedem Release stehen in der Beschreibung die SHA-256-Prüfsummen der Dateien, zusätzlich liegt die Datei `SHA256SUMS.txt` bei. Stimmt die Prüfsumme Ihrer heruntergeladenen Datei mit der angegebenen überein, ist die Datei vollständig und unverändert.
