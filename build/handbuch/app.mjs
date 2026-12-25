@@ -30,7 +30,8 @@ export async function startApp({ exe, box, lang, port, args = [], env = {} }) {
       const d = JSON.parse(m.data);
       if (d.method === 'Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text);
       if (d.method === 'Log.entryAdded' && d.params.entry.level === 'error') errors.push(d.params.entry.text + ' ' + (d.params.entry.url ?? ''));
-      open.get(d.id)?.(d); open.delete(d.id);
+      const done = open.get(d.id);
+      if (typeof done === 'function') { open.delete(d.id); done(d); }
     };
     const cdp = (method, params = {}) => new Promise((resolve, reject) => {
       const n = ++id;
