@@ -1,4 +1,4 @@
-<!-- quelle: 798526dea028 -->
+<!-- quelle: dce078ae5e95 -->
 # Quiz
 
 The quiz tests what you know. The AI writes the questions, StudyScope marks them and remembers your results.
@@ -35,5 +35,5 @@ You see your result and all solutions. {{Quiz_RetryWrong|count=3}} starts a new 
 ## Good to know {#quiz-gut-zu-wissen}
 
 - StudyScope keeps the questions. The next quiz starts with new questions and those you got wrong last time.
-- 🔄 next to a topic discards its questions. The AI then writes new ones.
+- 🔄 next to a topic asks first and then discards its questions. The AI then writes new ones.
 - If you stop a quiz early, the result is not saved.

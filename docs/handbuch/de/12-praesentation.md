@@ -33,4 +33,4 @@ Haben Sie schon eine Mindmap? Dann klicken Sie auf {{Presentation_FromMindmap}}.
 
 - Texte ändern Sie am besten in PowerPoint. In StudyScope selbst lassen sich Folien nicht bearbeiten.
 - Jedes Profil hat eine Präsentation. Eine neue ersetzt die alte. StudyScope fragt vorher nach.
-- 🗑️ löscht die Präsentation dagegen ohne Rückfrage.
+- 🗑️ löscht die Präsentation. Auch hier fragt StudyScope vorher nach.

@@ -1,4 +1,4 @@
-<!-- quelle: d4b32c2d6e4e -->
+<!-- quelle: 27218cadd631 -->
 # Mind map
 
 A mind map shows how the topics in your documents are connected. It is good for a first overview.
@@ -25,5 +25,5 @@ The mind map is saved automatically. {{Common_PrintPdf}} prints exactly what is 
 ## Good to know {#mindmap-gut-zu-wissen}
 
 - Each profile has one mind map. {{Common_Regenerate}} replaces the old one.
-- Deleting happens at once, without asking.
+- {{Common_Delete}} removes the mind map. StudyScope asks first.
 - One click turns a mind map into a [presentation](#praesentation-erstellen).

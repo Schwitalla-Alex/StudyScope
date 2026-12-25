@@ -1,4 +1,4 @@
-<!-- quelle: 1ff9c1e1734a -->
+<!-- quelle: d10818a058b7 -->
 # Flashcards
 
 The AI turns your documents into cards with a question and an answer. You use them to test yourself.
@@ -35,6 +35,6 @@ Your cards are always saved. {{Common_PrintPdf}} prints them on paper or to a PD
 
 ## Good to know {#karteikarten-gut-zu-wissen}
 
-- {{Flashcards_DeleteAll}} deletes the whole deck at once, without asking.
+- {{Flashcards_DeleteAll}} asks first and then deletes the whole deck with your learning progress.
 - It is better to study a few cards every day than a lot of them once a week.
 - Does an answer sound odd? Look it up in your documents. The AI can be wrong.

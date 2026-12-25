@@ -1,4 +1,4 @@
-<!-- quelle: cab53bbb4e0b -->
+<!-- quelle: c3549f5b436a -->
 # Presentation
 
 StudyScope turns your documents into slides with bullet points and notes. You can present them in StudyScope or keep working on them in PowerPoint.
@@ -34,4 +34,4 @@ Do you already have a mind map? Then click {{Presentation_FromMindmap}}. This is
 
 - It is best to change texts in PowerPoint. Slides cannot be edited in StudyScope itself.
 - Each profile has one presentation. A new one replaces the old one. StudyScope asks first.
-- 🗑️, however, deletes the presentation without asking.
+- 🗑️ deletes the presentation. Here, too, StudyScope asks first.

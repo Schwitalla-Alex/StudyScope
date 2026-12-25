@@ -24,5 +24,5 @@ Die Mindmap wird von selbst gespeichert. {{Common_PrintPdf}} druckt genau das, w
 ## Gut zu wissen {#mindmap-gut-zu-wissen}
 
 - Jedes Profil hat eine Mindmap. {{Common_Regenerate}} ersetzt die alte.
-- Das Löschen geschieht sofort und ohne Rückfrage.
+- {{Common_Delete}} entfernt die Mindmap. StudyScope fragt vorher nach.
 - Aus einer Mindmap wird mit einem Klick eine [Präsentation](#praesentation-erstellen).

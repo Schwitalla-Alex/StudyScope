@@ -1,4 +1,4 @@
-<!-- quelle: 3e978a64dabb -->
+<!-- quelle: 3a31cff4b0ed -->
 # Chat: questions about your documents
 
 In the chat you ask questions, and the AI answers using the knowledge in your documents.
@@ -45,6 +45,6 @@ A saved answer was written by the AI and may contain mistakes. Check it before y
 ## Saving or clearing the conversation {#chat-verlauf}
 
 - {{Chat_Export}} saves the whole conversation as a text file.
-- {{Chat_Clear}} deletes the conversation.
+- {{Chat_Clear}} deletes the conversation. StudyScope asks first.
 
 StudyScope only remembers the conversation while the program is running. It is gone once you close it. Each profile has its own conversation.

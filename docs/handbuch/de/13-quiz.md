@@ -34,5 +34,5 @@ Sie sehen Ihr Ergebnis und alle Lösungen. {{Quiz_RetryWrong|count=3}} startet e
 ## Gut zu wissen {#quiz-gut-zu-wissen}
 
 - StudyScope bewahrt die Fragen auf. Beim nächsten Quiz kommen zuerst neue Fragen und solche, die zuletzt falsch waren.
-- 🔄 neben einem Thema verwirft seine Fragen. Danach schreibt die KI neue.
+- 🔄 neben einem Thema verwirft nach einer Rückfrage seine Fragen. Danach schreibt die KI neue.
 - Brechen Sie ein Quiz ab, wird das Ergebnis nicht gespeichert.
