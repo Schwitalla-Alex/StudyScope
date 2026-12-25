@@ -7,6 +7,12 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+## [1.22.1] – 2026-12-25
+
+Diese Version berichtigt die Quellenangaben zweier Offline-Stimmen.
+
+*English summary:* **Corrected source credits for two offline voices.** The links for the Arabic and Norwegian voices pointed to pages that no longer exist, and the Norwegian voice “Talesyntese” now names the right dataset (NST text-to-speech dataset instead of NB Tale). The voices themselves are unchanged; you do not need to download them again.
+
 ### Behoben
 - **Herkunft der Offline-Stimmen:** Die Quellenangaben der arabischen und der norwegischen Stimme führten zu Seiten, die es nicht mehr gibt. Bei der norwegischen Stimme „Talesyntese“ steht jetzt auch der richtige Datensatz (NST text-to-speech dataset statt NB Tale).
 
