@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Izbrisat će se sva pitanja o temi &lt;b&gt;{name}&lt;/b&gt;. Za sljedeći kviz AI piše nova.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>To se ne može poništiti.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Neke datoteke nije bilo moguće izbrisati. Zatvorite programe koji ih možda još koriste, a zatim ručno izbrišite datoteke:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Ovdje su rezultati prijašnjih profila, na primjer kartice ili zvučne datoteke. Sami profili više ne postoje. StudyScope ništa ne briše samostalno.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Nema ostataka prijašnjih profila.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Traženje…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>zadnja promjena: {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Neke odgovore iz razgovora upotrebljava drugi profil. Oni se pri brisanju zadržavaju.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Vrati kao profil</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Vraćaju se samo rezultati. Dokumente treba ponovno dodati, a UI ponovno postaviti.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Brisanje rezultata</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Svi rezultati prijašnjeg profila &lt;b&gt;{name}&lt;/b&gt; izbrisat će se. Vlastiti dokumenti ostaju sačuvani.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Izbriši sve</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Rezultati svih ovdje navedenih profila izbrisat će se ({size}). Vlastiti dokumenti ostaju sačuvani.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Pronađeni su prijašnji rezultati</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Još postoje rezultati prijašnjeg profila &lt;b&gt;{name}&lt;/b&gt;:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Želite li ih zadržati u novom profilu ili izbrisati? Brisanje se ne može poništiti.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Zadrži</value></data>
 </root>

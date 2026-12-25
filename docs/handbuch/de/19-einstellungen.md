@@ -9,6 +9,7 @@ Alle Einstellungen finden Sie unter {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) für MP3 und MP4 |
 | {{Menu_SettingsWebSearch}} | [den Suchdienst](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | Farben, Größe und Sprache der Oberfläche |
+| {{Menu_SettingsCleanup}} | [Reste früherer Profile](#profile-reste) |
 
 ## Farben, Größe und Sprache {#einstellungen-darstellung}
 

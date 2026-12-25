@@ -229,6 +229,11 @@
     </div>
 }
 
+@if (remnant != null)
+{
+    <ProfileRemnantDialog Remnant="remnant" ProfileName="@newProfileName.Trim()" OnReady="CreateProfileAsync" OnCancel="() => remnant = null" />
+}
+
 <!-- Nicht alle Dateien eines gelöschten Profils ließen sich entfernen -->
 @if (undeletedFiles.Count > 0)
 {
@@ -376,10 +381,21 @@
         showCreateModal = false;
     }
 
+    // Ergebnisse eines früheren Profils gleichen Namens (offen = Rückfrage „übernehmen oder löschen“)
+    private ProfileRemnant? remnant;
+
     private async Task ConfirmCreateProfileAsync()
     {
+        remnant = await DocVm.FindRemnantAsync(newProfileName);
+        if (remnant == null) await CreateProfileAsync(false);
+    }
+
+    private async Task CreateProfileAsync(bool adopt)
+    {
+        remnant = null;
+
         // 1. ZUERST das neue Profil im ViewModel erstellen und aktivieren (ungültige Namen lehnt das ViewModel ab)
-        if (!await DocVm.CreateNewProfileAsync(newProfileName))
+        if (!await DocVm.CreateNewProfileAsync(newProfileName, adopt))
         {
             profileNameError = DocVm.ValidateProfileName(newProfileName);
             return;

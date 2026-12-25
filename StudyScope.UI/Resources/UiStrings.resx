@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Alle Fragen zum Thema &lt;b&gt;{name}&lt;/b&gt; werden gelöscht. Beim nächsten Quiz schreibt die KI neue.</value><comment>Enthält HTML; {name} = Thema</comment></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>Das lässt sich nicht rückgängig machen.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Einige Dateien ließen sich nicht löschen. Schließen Sie Programme, die sie noch verwenden könnten, und löschen Sie die Dateien danach von Hand:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Hier stehen Ergebnisse früherer Profile, zum Beispiel Karteikarten oder Tondateien. Die Profile dazu gibt es nicht mehr. StudyScope löscht nichts von selbst.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Es gibt keine Reste früherer Profile.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Suche läuft …</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>zuletzt geändert am {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Einige Chat-Antworten benutzt ein anderes Profil. Sie bleiben beim Löschen erhalten.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Als Profil wiederherstellen</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Beim Wiederherstellen kommen nur die Ergebnisse zurück. Ihre Dokumente fügen Sie neu hinzu, und die KI stellen Sie neu ein.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Ergebnisse löschen</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Alle Ergebnisse des früheren Profils &lt;b&gt;{name}&lt;/b&gt; werden gelöscht. Ihre eigenen Dokumente bleiben erhalten.</value><comment>Enthält HTML</comment></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Alle löschen</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Die Ergebnisse aller hier aufgeführten Profile werden gelöscht ({size}). Ihre eigenen Dokumente bleiben erhalten.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Ergebnisse von früher gefunden</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Von einem früheren Profil &lt;b&gt;{name}&lt;/b&gt; gibt es noch Ergebnisse:</value><comment>Enthält HTML</comment></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Möchten Sie sie in das neue Profil übernehmen oder löschen? Löschen lässt sich nicht rückgängig machen.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Übernehmen</value></data>
 </root>

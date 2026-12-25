@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Nastavenia a klávesové skratky
 
 Všetky nastavenia nájdete pod {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Všetky nastavenia nájdete pod {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) pre MP3 a MP4 |
 | {{Menu_SettingsWebSearch}} | [vyhľadávaciu službu](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | farby, veľkosť a jazyk rozhrania |
+| {{Menu_SettingsCleanup}} | [zvyšky predošlých profilov](#profile-reste) |
 
 ## Farby, veľkosť a jazyk {#einstellungen-darstellung}
 

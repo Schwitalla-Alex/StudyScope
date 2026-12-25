@@ -108,6 +108,7 @@ class Program
             ProfileData = new ProfileDataService(AppPaths.UserDataDirectory)
         });
         appBuilder.Services.AddSingleton<LayoutViewModel>();
+        appBuilder.Services.AddSingleton<CleanupViewModel>();
         appBuilder.Services.AddSingleton<StudyScope.ViewModels.Menu.AppMenuViewModel>();
         appBuilder.Services.AddSingleton<IUiLanguageService>(languageService);
         // Sprache der KI-Ergebnisse je Profil (Profil → global → wie Oberfläche), an alle erzeugenden ViewModels

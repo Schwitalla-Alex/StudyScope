@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # 设置和快捷键
 
 所有设置都在{{pfad:☰/Menu_Settings}}中。
@@ -10,6 +10,7 @@
 | {{Menu_SettingsExport}} | 用于 MP3 和 MP4 的 [ffmpeg](#exporte-ffmpeg) |
 | {{Menu_SettingsWebSearch}} | [搜索服务](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | 界面的颜色、大小和语言 |
+| {{Menu_SettingsCleanup}} | [以前的配置文件留下的结果](#profile-reste) |
 
 ## 颜色、大小和语言 {#einstellungen-darstellung}
 

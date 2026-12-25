@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profils et documents
 
 Un profil correspond à un domaine, par exemple une matière scolaire. Chaque profil a ses propres documents, ses propres résultats et ses propres réglages d’IA. Ainsi, rien ne se mélange.
@@ -19,6 +19,15 @@ Pour changer de profil, choisissez-le dans la liste (①).
 ::: hinweis
 **Supprimer un profil :** la corbeille 🗑️ supprime le profil ouvert. StudyScope vous demande d’abord confirmation. Vous supprimez aussi tout ce que StudyScope a créé dans ce profil : fiches, questions de quiz, rapports, fichiers audio et tous les autres résultats. Il est impossible de revenir en arrière. Vos propres documents restent sur le disque. Le profil {{Profile_DefaultName}} ne peut pas être supprimé.
 :::
+
+## Restes d’anciens profils {#profile-reste}
+
+Quand vous supprimiez un profil, les anciennes versions de StudyScope laissaient ses résultats sur le disque dur. Vous voyez ce qu’il en reste dans {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}} récupère les résultats sous forme de profil. Vous devez ajouter à nouveau vos documents et reconfigurer l’IA.
+- {{Common_Delete}} supprime définitivement les résultats. StudyScope demande d’abord confirmation.
+
+Si vous créez un profil avec un ancien nom, StudyScope vous demande si vous voulez reprendre ou supprimer les anciens résultats.
 
 ## Ajouter des documents {#dokumente-hinzufuegen}
 

@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Configuración y atajos de teclado
 
 Todas las opciones están en {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Todas las opciones están en {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) para MP3 y MP4 |
 | {{Menu_SettingsWebSearch}} | [el proveedor de búsqueda](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | colores, tamaño e idioma de la interfaz |
+| {{Menu_SettingsCleanup}} | [restos de perfiles anteriores](#profile-reste) |
 
 ## Colores, tamaño e idioma {#einstellungen-darstellung}
 

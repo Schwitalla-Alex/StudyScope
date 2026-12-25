@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>主题 &lt;b&gt;{name}&lt;/b&gt; 的所有问题都将被删除。下次测验时 AI 会编写新问题。</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>此操作无法撤消。</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>部分文件无法删除。请关闭可能仍在使用这些文件的程序，然后手动删除它们：</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>这里列出以前的配置文件留下的结果，例如卡片或音频文件。这些配置文件本身已不存在。StudyScope 不会自行删除任何内容。</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>没有以前的配置文件留下的结果。</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>正在搜索…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>最后更改：{date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>部分聊天回答正由其他配置文件使用，删除时会保留。</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>恢复为配置文件</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>只会恢复结果。您需要重新添加文档，并重新设置 AI。</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>删除结果</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>以前的配置文件 &lt;b&gt;{name}&lt;/b&gt; 的所有结果将被删除。您自己的文档会保留。</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>全部删除</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>此处列出的所有配置文件的结果将被删除（{size}）。您自己的文档会保留。</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>找到以前的结果</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>以前的配置文件 &lt;b&gt;{name}&lt;/b&gt; 仍有结果：</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>要将它们保留到新配置文件中，还是删除？删除后无法撤消。</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>保留</value></data>
 </root>

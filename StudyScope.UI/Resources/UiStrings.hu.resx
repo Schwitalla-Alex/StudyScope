@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>A(z) &lt;b&gt;{name}&lt;/b&gt; téma összes kérdése törlődik. A következő kvízhez az MI újakat ír.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>Ez nem vonható vissza.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Néhány fájlt nem sikerült törölni. Zárja be azokat a programokat, amelyek még használhatják őket, majd törölje a fájlokat kézzel:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Itt korábbi profilok eredményei láthatók, például kártyák vagy hangfájlok. Maguk a profilok már nem léteznek. A StudyScope magától semmit sem töröl.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Korábbi profilokból nem maradt semmi.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Keresés folyamatban…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>utolsó módosítás: {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Néhány csevegési választ egy másik profil használ. Ezek törléskor megmaradnak.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Visszaállítás profilként</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Csak az eredmények állnak vissza. A dokumentumokat újra hozzá kell adni, az MI-t pedig újra be kell állítani.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Eredmények törlése</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>A(z) &lt;b&gt;{name}&lt;/b&gt; nevű korábbi profil összes eredménye törlődik. A saját dokumentumok megmaradnak.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Összes törlése</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Az itt felsorolt összes profil eredményei törlődnek ({size}). A saját dokumentumok megmaradnak.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Korábbi eredmények találhatók</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>A(z) &lt;b&gt;{name}&lt;/b&gt; nevű korábbi profilból még vannak eredmények:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Megtartja őket az új profilban, vagy törli őket? A törlés nem vonható vissza.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Megtartás</value></data>
 </root>

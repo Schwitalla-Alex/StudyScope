@@ -8,7 +8,7 @@ namespace StudyScope.Infrastructure.Services;
 /// dieselbe Absicherung wie beim Speichern (<see cref="JsonStorageService.ToSafeProfileFileName"/>).
 /// Ein neuer Dienst, der je Profil speichert, muss seinen Ordner hier eintragen (Test <c>ProfileDataServiceTests</c>).
 /// </summary>
-public sealed class ProfileDataService : IProfileDataService
+public sealed partial class ProfileDataService : IProfileDataService
 {
     /// <summary>Alle Unterordner mit Daten je Profil (ohne <c>Profiles</c>, die Profildatei löscht der Speicherdienst).</summary>
     public static readonly IReadOnlyList<string> Folders = new[]

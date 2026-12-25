@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Asetukset ja pikanäppäimet
 
 Kaikki asetukset löydät kohdasta {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Kaikki asetukset löydät kohdasta {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) MP3- ja MP4-tiedostoja varten |
 | {{Menu_SettingsWebSearch}} | [hakupalvelu](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | käyttöliittymän värit, koko ja kieli |
+| {{Menu_SettingsCleanup}} | [aiempien profiilien jäänteet](#profile-reste) |
 
 ## Värit, koko ja kieli {#einstellungen-darstellung}
 

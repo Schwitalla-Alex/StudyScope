@@ -8,6 +8,8 @@
 		<!-- Versionsnummer steht zentral in Directory.Build.props -->
 		<!-- Icon der exe (Startmenü, Desktop-Verknüpfung, „Apps & Features“) -->
 		<ApplicationIcon>wwwroot\favicon.ico</ApplicationIcon>
+		<!-- Dateibeschreibung (Task-Manager, Eigenschaften) -->
+		<AssemblyTitle>StudyScope</AssemblyTitle>
 	</PropertyGroup>
 
 	<ItemGroup>

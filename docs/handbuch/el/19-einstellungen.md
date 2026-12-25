@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Ρυθμίσεις και συντομεύσεις πληκτρολογίου
 
 Όλες οι ρυθμίσεις βρίσκονται στο {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@
 | {{Menu_SettingsExport}} | [το ffmpeg](#exporte-ffmpeg) για MP3 και MP4 |
 | {{Menu_SettingsWebSearch}} | [την υπηρεσία αναζήτησης](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | τα χρώματα, το μέγεθος και τη γλώσσα του περιβάλλοντος |
+| {{Menu_SettingsCleanup}} | [υπολείμματα παλαιότερων προφίλ](#profile-reste) |
 
 ## Χρώματα, μέγεθος και γλώσσα {#einstellungen-darstellung}
 

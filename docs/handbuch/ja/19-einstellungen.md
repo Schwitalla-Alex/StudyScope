@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # 設定とショートカット キー
 
 設定はすべて{{pfad:☰/Menu_Settings}}にあります。
@@ -10,6 +10,7 @@
 | {{Menu_SettingsExport}} | MP3とMP4に使う[ffmpeg](#exporte-ffmpeg) |
 | {{Menu_SettingsWebSearch}} | [検索サービス](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | インターフェイスの色、大きさ、言語 |
+| {{Menu_SettingsCleanup}} | [以前のプロファイルの残り](#profile-reste) |
 
 ## 色、大きさ、言語 {#einstellungen-darstellung}
 

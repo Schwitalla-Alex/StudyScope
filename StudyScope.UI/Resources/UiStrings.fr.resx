@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Toutes les questions du thème &lt;b&gt;{name}&lt;/b&gt; seront supprimées. L’IA en écrira de nouvelles au prochain quiz.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>Cette action est irréversible.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Certains fichiers n’ont pas pu être supprimés. Fermez les programmes qui pourraient encore les utiliser, puis supprimez les fichiers à la main :</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Voici les résultats d’anciens profils, par exemple des fiches ou des fichiers audio. Ces profils n’existent plus. StudyScope ne supprime rien de lui-même.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Il ne reste rien d’anciens profils.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Recherche en cours…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>dernière modification le {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Certaines réponses du chat sont utilisées par un autre profil. Elles sont conservées lors de la suppression.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Restaurer comme profil</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>La restauration ne récupère que les résultats. Vous devez ajouter à nouveau vos documents et reconfigurer l’IA.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Supprimer les résultats</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Tous les résultats de l’ancien profil &lt;b&gt;{name}&lt;/b&gt; seront supprimés. Vos propres documents sont conservés.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Tout supprimer</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Les résultats de tous les profils affichés ici seront supprimés ({size}). Vos propres documents sont conservés.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Anciens résultats trouvés</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Il reste des résultats d’un ancien profil &lt;b&gt;{name}&lt;/b&gt; :</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Voulez-vous les reprendre dans le nouveau profil ou les supprimer ? La suppression est irréversible.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Reprendre</value></data>
 </root>

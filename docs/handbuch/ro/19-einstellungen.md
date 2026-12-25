@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Setări și comenzi rapide de la tastatură
 
 Toate setările se află în {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Toate setările se află în {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) pentru MP3 și MP4 |
 | {{Menu_SettingsWebSearch}} | [serviciul de căutare](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | culorile, dimensiunea și limba interfeței |
+| {{Menu_SettingsCleanup}} | [resturi ale profilurilor anterioare](#profile-reste) |
 
 ## Culori, dimensiune și limbă {#einstellungen-darstellung}
 

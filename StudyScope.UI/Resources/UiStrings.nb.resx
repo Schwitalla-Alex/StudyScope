@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Alle spørsmål om emnet &lt;b&gt;{name}&lt;/b&gt; slettes. KI-en skriver nye ved neste quiz.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>Dette kan ikke angres.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Noen filer kunne ikke slettes. Lukk programmer som kanskje fortsatt bruker dem, og slett deretter filene manuelt:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Her vises resultater fra tidligere profiler, for eksempel kort eller lydfiler. Selve profilene finnes ikke lenger. StudyScope sletter aldri noe på egen hånd.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Det er ingen rester etter tidligere profiler.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Søker …</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>sist endret {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Noen chatsvar brukes av en annen profil. De beholdes når du sletter.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Gjenopprett som profil</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Bare resultatene gjenopprettes. Du må legge til dokumentene og sette opp KI-en på nytt.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Slett resultater</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Alle resultatene fra den tidligere profilen &lt;b&gt;{name}&lt;/b&gt; slettes. Egne dokumenter beholdes.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Slett alle</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Resultatene fra alle profilene på listen slettes ({size}). Egne dokumenter beholdes.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Fant tidligere resultater</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Det finnes fortsatt resultater fra en tidligere profil &lt;b&gt;{name}&lt;/b&gt;:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Vil du beholde dem i den nye profilen eller slette dem? Slettingen kan ikke angres.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Behold</value></data>
 </root>

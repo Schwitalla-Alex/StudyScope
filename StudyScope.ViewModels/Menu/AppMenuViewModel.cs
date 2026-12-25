@@ -17,6 +17,7 @@ public class AppMenuViewModel
     public const string SettingsExport = "settings:export";
     public const string SettingsWebSearch = "settings:websearch";
     public const string SettingsAppearance = "settings:appearance";
+    public const string SettingsCleanup = "settings:cleanup";
     public const string Help = "help";
     public const string Manual = "manual";
     public const string About = "about";
@@ -68,6 +69,7 @@ public class AppMenuViewModel
             new(SettingsWebSearch, VmStrings.Menu_SettingsWebSearch, "🌐"),
         };
         if (appearanceAvailable) settings.Add(new(SettingsAppearance, VmStrings.Menu_SettingsAppearance, "🎨"));
+        settings.Add(new(SettingsCleanup, VmStrings.Menu_SettingsCleanup, "🧹"));
 
         var help = new List<MenuEntry> { new(Manual, VmStrings.Menu_Manual, "📖"), new(About, VmStrings.Menu_About, "ℹ️") };
         help.Add(new(ReportTranslation, VmStrings.Menu_ReportTranslation, "📝"));

@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Настройки и клавишни комбинации
 
 Всички настройки са в {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) за MP3 и MP4 |
 | {{Menu_SettingsWebSearch}} | [услугата за търсене](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | цветовете, размера и езика на интерфейса |
+| {{Menu_SettingsCleanup}} | [остатъци от предишни профили](#profile-reste) |
 
 ## Цветове, размер и език {#einstellungen-darstellung}
 

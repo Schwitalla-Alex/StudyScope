@@ -523,4 +523,8 @@
   <data name="Chat_AnswerSaved" xml:space="preserve"><value>Als Dokument übernommen: {name}. Haken Sie es in der Dokumentliste an, um es zu nutzen.</value><comment>{name} = Dateiname</comment></data>
   <data name="Chat_AnswerAlreadySaved" xml:space="preserve"><value>Diese Antwort ist schon als Dokument „{name}“ übernommen.</value><comment>{name} = Dateiname</comment></data>
   <data name="Chat_AnswerSaveFailed" xml:space="preserve"><value>Die Antwort konnte nicht gespeichert werden: {error}</value><comment>{error} = technische Meldung</comment></data>
+  <data name="Menu_SettingsCleanup" xml:space="preserve"><value>Aufräumen</value></data>
+  <data name="Cleanup_Deleted" xml:space="preserve"><value>Die Ergebnisse von „{name}“ sind gelöscht.</value></data>
+  <data name="Cleanup_DeletedAll" xml:space="preserve"><value>Die Ergebnisse sind gelöscht.</value></data>
+  <data name="Cleanup_Restored" xml:space="preserve"><value>Das Profil „{name}“ ist wieder da. Sie finden es in der Profilauswahl.</value></data>
 </root>

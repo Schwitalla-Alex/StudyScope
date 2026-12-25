@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>سيتم حذف جميع الأسئلة حول الموضوع &lt;b&gt;{name}&lt;/b&gt;. ينشئ الذكاء الاصطناعي أسئلة جديدة في الاختبار التالي.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>لا يمكن التراجع عن ذلك.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>تعذّر حذف بعض الملفات. أغلق البرامج التي قد لا تزال تستخدمها، ثم احذف الملفات يدويًا:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>هنا نتائج ملفات تعريف سابقة، مثل البطاقات أو الملفات الصوتية. لم تعد ملفات التعريف نفسها موجودة. لا يحذف StudyScope أي شيء من تلقاء نفسه.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>لا توجد بقايا من ملفات تعريف سابقة.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>آخر تغيير: {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>يستخدم ملف تعريف آخر بعض إجابات الدردشة. تبقى هذه الإجابات محفوظة عند الحذف.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>استعادة كملف تعريف</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>تُستعاد النتائج فقط. عليك إضافة مستنداتك وإعداد الذكاء الاصطناعي من جديد.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>حذف النتائج</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>سيتم حذف جميع نتائج ملف التعريف السابق &lt;b&gt;{name}&lt;/b&gt;. تبقى مستنداتك الأصلية محفوظة.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>حذف الكل</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>سيتم حذف نتائج جميع ملفات التعريف المذكورة هنا ({size}). تبقى مستنداتك الأصلية محفوظة.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>تم العثور على نتائج سابقة</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>ما زالت هناك نتائج من ملف تعريف سابق &lt;b&gt;{name}&lt;/b&gt;:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>هل تريد الاحتفاظ بها في ملف التعريف الجديد أم حذفها؟ لا يمكن التراجع عن الحذف.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>احتفاظ</value></data>
 </root>

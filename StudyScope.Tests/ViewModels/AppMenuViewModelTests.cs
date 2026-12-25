@@ -23,7 +23,7 @@ public class AppMenuViewModelTests
         Assert.That(items[2].Children!.Select(c => c.Id), Is.EqualTo(new[]
         {
             AppMenuViewModel.SettingsAi, AppMenuViewModel.SettingsSpeech, AppMenuViewModel.SettingsExport,
-            AppMenuViewModel.SettingsWebSearch, AppMenuViewModel.SettingsAppearance
+            AppMenuViewModel.SettingsWebSearch, AppMenuViewModel.SettingsAppearance, AppMenuViewModel.SettingsCleanup
         }));
         Assert.That(items[3].Children!.Select(c => c.Id), Is.EqualTo(new[] { AppMenuViewModel.Manual, AppMenuViewModel.About, AppMenuViewModel.ReportTranslation, AppMenuViewModel.Support }));
         Assert.That(items[4].IsDanger, Is.True);

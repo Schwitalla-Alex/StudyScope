@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profiluri și documente
 
 Un profil este un domeniu, de exemplu o materie școlară. Fiecare profil are propriile documente, propriile rezultate și propriile setări IA. Astfel, lucrurile nu se amestecă.
@@ -19,6 +19,15 @@ Ca să treceți la alt profil, alegeți-l din listă (①).
 ::: hinweis
 **Ștergerea unui profil:** Coșul de gunoi 🗑️ șterge profilul deschis. StudyScope vă întreabă înainte. Astfel ștergeți și tot ce a creat StudyScope în acest profil: cartonașe, întrebări de quiz, rapoarte, fișiere audio și toate celelalte rezultate. Ștergerea nu poate fi anulată. Documentele dvs. rămân pe disc. Profilul {{Profile_DefaultName}} nu poate fi șters.
 :::
+
+## Resturi ale profilurilor anterioare {#profile-reste}
+
+La ștergerea unui profil, versiunile mai vechi ale StudyScope lăsau rezultatele pe hard disk. Ce a mai rămas vedeți în {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}} readuce rezultatele sub formă de profil. Documentele trebuie adăugate din nou, iar IA trebuie configurată din nou.
+- {{Common_Delete}} elimină definitiv rezultatele. StudyScope cere mai întâi confirmarea.
+
+Dacă creați un profil cu un nume anterior, StudyScope întreabă dacă doriți să păstrați sau să ștergeți rezultatele vechi.
 
 ## Adăugarea documentelor {#dokumente-hinzufuegen}
 

@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Ustawienia i skróty klawiaturowe
 
 Wszystkie ustawienia znajdziesz w {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Wszystkie ustawienia znajdziesz w {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) do MP3 i MP4 |
 | {{Menu_SettingsWebSearch}} | [usługę wyszukiwania](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | kolory, rozmiar i język interfejsu |
+| {{Menu_SettingsCleanup}} | [pozostałości po dawnych profilach](#profile-reste) |
 
 ## Kolory, rozmiar i język {#einstellungen-darstellung}
 

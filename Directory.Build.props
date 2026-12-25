@@ -7,4 +7,12 @@
 		<FileVersion>1.21.0.0</FileVersion>
 	</PropertyGroup>
 
+	<!-- Einheitliche Produktangaben in allen Programmdateien (Eigenschaften › Details); Hersteller wie in „Apps & Features“.
+	     Ohne Git-Hash ist die Produktversion überall genau die Versionsnummer. -->
+	<PropertyGroup>
+		<Product>StudyScope</Product>
+		<Company>StudyScope</Company>
+		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+	</PropertyGroup>
+
 </Project>

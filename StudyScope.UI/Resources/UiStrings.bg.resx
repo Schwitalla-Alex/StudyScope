@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Всички въпроси по темата &lt;b&gt;{name}&lt;/b&gt; ще бъдат изтрити. При следващия тест ИИ ще напише нови.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>Това не може да бъде отменено.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Някои файлове не можаха да бъдат изтрити. Затворете програмите, които може още да ги използват, и след това изтрийте файловете ръчно:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Тук са резултатите от предишни профили, например карти или аудиофайлове. Самите профили вече не съществуват. StudyScope не изтрива нищо самостоятелно.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Няма остатъци от предишни профили.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Търсене…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>последна промяна: {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Някои отговори от чата се използват от друг профил. Те се запазват при изтриването.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Възстановяване като профил</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Възстановяват се само резултатите. Документите трябва да се добавят отново, а ИИ да се настрои отново.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Изтриване на резултатите</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Всички резултати от предишния профил &lt;b&gt;{name}&lt;/b&gt; ще бъдат изтрити. Собствените документи се запазват.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Изтриване на всички</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Резултатите от всички изброени тук профили ще бъдат изтрити ({size}). Собствените документи се запазват.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Намерени са предишни резултати</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Все още има резултати от предишен профил &lt;b&gt;{name}&lt;/b&gt;:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Искате ли да ги запазите в новия профил, или да ги изтриете? Изтриването не може да бъде отменено.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Запазване</value></data>
 </root>

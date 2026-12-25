@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Instellingen en sneltoetsen
 
 Alle instellingen vind je onder {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Alle instellingen vind je onder {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) voor MP3 en MP4 |
 | {{Menu_SettingsWebSearch}} | [de zoekdienst](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | kleuren, grootte en taal van de interface |
+| {{Menu_SettingsCleanup}} | [resten van eerdere profielen](#profile-reste) |
 
 ## Kleuren, grootte en taal {#einstellungen-darstellung}
 

@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profile i dokumenty
 
 Profil to dziedzina, na przykład przedmiot szkolny. Każdy profil ma własne dokumenty, własne wyniki nauki i własne ustawienia AI. Dzięki temu nic się nie miesza.
@@ -19,6 +19,15 @@ Aby zmienić profil, wybierz go z listy (①).
 ::: hinweis
 **Usuwanie profilu:** Kosz 🗑️ usuwa profil, który jest właśnie otwarty. StudyScope najpierw prosi o potwierdzenie. Usuwasz w ten sposób także wszystko, co StudyScope utworzył w tym profilu: fiszki, pytania do quizów, raporty, pliki audio i wszystkie inne wyniki. Tego nie można cofnąć. Twoje własne dokumenty zostają na dysku. Profilu {{Profile_DefaultName}} nie można usunąć.
 :::
+
+## Pozostałości po dawnych profilach {#profile-reste}
+
+Starsze wersje StudyScope po usunięciu profilu pozostawiały jego wyniki na dysku. To, co jeszcze zostało, widać w {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}} przywraca wyniki jako profil. Dokumenty trzeba dodać ponownie, a AI ponownie skonfigurować.
+- {{Common_Delete}} usuwa wyniki na stałe. StudyScope najpierw prosi o potwierdzenie.
+
+Przy tworzeniu profilu o dawnej nazwie StudyScope pyta, czy zachować, czy usunąć stare wyniki.
 
 ## Dodawanie dokumentów {#dokumente-hinzufuegen}
 

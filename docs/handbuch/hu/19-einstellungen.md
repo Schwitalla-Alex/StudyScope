@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Beállítások és billentyűparancsok
 
 Az összes beállítást itt találja: {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Az összes beállítást itt találja: {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [az ffmpeg programot](#exporte-ffmpeg) MP3- és MP4-fájlokhoz |
 | {{Menu_SettingsWebSearch}} | [a keresőszolgáltatást](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | a felület színeit, méretét és nyelvét |
+| {{Menu_SettingsCleanup}} | [korábbi profilok maradványai](#profile-reste) |
 
 ## Színek, méret és nyelv {#einstellungen-darstellung}
 

@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Indstillinger og genvejstaster
 
 Du finder alle indstillinger under {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Du finder alle indstillinger under {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) til MP3 og MP4 |
 | {{Menu_SettingsWebSearch}} | [søgetjenesten](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | brugerfladens farver, størrelse og sprog |
+| {{Menu_SettingsCleanup}} | [rester fra tidligere profiler](#profile-reste) |
 
 ## Farver, størrelse og sprog {#einstellungen-darstellung}
 

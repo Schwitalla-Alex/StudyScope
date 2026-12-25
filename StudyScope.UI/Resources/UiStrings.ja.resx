@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>トピック&lt;b&gt;{name}&lt;/b&gt;のすべての問題を削除します。次のクイズでAIが新しい問題を作成します。</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>この操作は元に戻せません。</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>一部のファイルを削除できませんでした。まだ使用している可能性のあるプログラムを閉じてから、ファイルを手動で削除してください：</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>以前のプロファイルの結果（カードや音声ファイルなど）が表示されます。プロファイル自体はもうありません。StudyScopeが自動で削除することはありません。</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>以前のプロファイルの結果は残っていません。</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>検索中…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>最終更新：{date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>一部のチャットの回答は別のプロファイルが使用しています。削除しても残ります。</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>プロファイルとして復元</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>復元されるのは結果だけです。ドキュメントの追加とAIの設定は、もう一度行ってください。</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>結果の削除</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>以前のプロファイル&lt;b&gt;{name}&lt;/b&gt;の結果をすべて削除します。お手持ちのドキュメントは残ります。</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>すべて削除</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>ここに表示されているすべてのプロファイルの結果を削除します（{size}）。お手持ちのドキュメントは残ります。</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>以前の結果が見つかりました</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>以前のプロファイル&lt;b&gt;{name}&lt;/b&gt;の結果が残っています：</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>新しいプロファイルに引き継ぎますか、それとも削除しますか？削除は元に戻せません。</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>引き継ぐ</value></data>
 </root>

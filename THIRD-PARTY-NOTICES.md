@@ -1,9 +1,9 @@
 # Fremde Bestandteile / Third-party notices
 
-StudyScope selbst steht unter der [Apache-2.0-Lizenz](LICENSE). Hier stehen Programme und Daten, die StudyScope nicht
-mitliefert, aber auf Wunsch des Benutzers herunterlädt und nutzt.
-StudyScope itself is licensed under [Apache-2.0](LICENSE). Listed here are programs and data that StudyScope does not
-ship, but downloads and uses at the user's request.
+StudyScope selbst steht unter der [Apache-2.0-Lizenz](LICENSE). Hier stehen fremde Bestandteile, die StudyScope
+enthält, mitliefert oder auf Wunsch des Benutzers herunterlädt.
+StudyScope itself is licensed under [Apache-2.0](LICENSE). Listed here are third-party components that StudyScope
+contains, ships, or downloads at the user's request.
 
 ## Im Quellcode enthalten / Included in the source code
 
@@ -15,6 +15,44 @@ Für den MP4-Export nutzt StudyScope außerdem die NuGet-Pakete SkiaSharp, SkiaS
 https://github.com/mono/SkiaSharp) mit den nativen Bibliotheken von Skia (BSD-3-Clause) und HarfBuzz („Old MIT“).
 For the MP4 export StudyScope also uses the NuGet packages SkiaSharp, SkiaSharp.HarfBuzz and HarfBuzzSharp (MIT) with the
 native Skia (BSD-3-Clause) and HarfBuzz ("Old MIT") libraries.
+
+## Mitgelieferte Pakete / Packages shipped with StudyScope
+
+| Bestandteil / Component | Lizenz / License | Quelle / Source |
+|---|---|---|
+| .NET-Laufzeit / .NET runtime | MIT; einzelne Windows-Dateien (z. B. `coreclr.dll`) / some Windows files: Microsoft .NET Library License | https://github.com/dotnet/core/blob/main/license-information.md |
+| Photino.Blazor, Photino.NET, Photino.Native | Apache-2.0 | https://github.com/tryphotino |
+| WebView2 Loader (Windows) | BSD-3-Clause (Microsoft) | https://www.nuget.org/packages/Microsoft.Web.WebView2 |
+| PdfPig | Apache-2.0 | https://github.com/UglyToad/PdfPig |
+| MessageFormat 8.0.0 (Commit `dae6f0b`) | MIT, siehe unten / see below | https://github.com/jeffijoe/messageformat.net |
+| Tmds.DBus.Protocol | MIT | https://github.com/tmds/Tmds.DBus |
+
+Das NuGet-Paket MessageFormat nennt selbst keine Lizenz; sie steht im Quellcode desselben Commits:
+The MessageFormat package itself states no license; it is in the source code of the same commit:
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2014 Jeff Hansen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Offline-Stimme (Piper) / Offline voice (Piper)
 

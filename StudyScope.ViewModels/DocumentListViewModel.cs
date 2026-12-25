@@ -229,7 +229,8 @@ public class DocumentListViewModel : INotifyPropertyChanged
     /// Legt ein Profil an und aktiviert es. Ungültige und bereits vorhandene Namen werden abgelehnt
     /// (Rückgabe <c>false</c>, nichts wird gespeichert – vorhandene Profile behalten ihre Dokumente).
     /// </summary>
-    public async Task<bool> CreateNewProfileAsync(string newProfileName)
+    /// <param name="adoptAnswers">Übernommene Chat-Antworten eines früheren Profils gleichen Namens in die Liste aufnehmen.</param>
+    public async Task<bool> CreateNewProfileAsync(string newProfileName, bool adoptAnswers = false)
     {
         if (ValidateProfileName(newProfileName) != null)
             return false;
@@ -243,7 +244,7 @@ public class DocumentListViewModel : INotifyPropertyChanged
         CurrentProfile = trimmed;
 
         // 2. Initiales Profil ausschließlich über den Storage-Service anlegen (kein harter File-Zugriff)
-        await _storageService.SaveDocumentsAsync(trimmed, new List<DocumentItem>());
+        await _storageService.SaveDocumentsAsync(trimmed, adoptAnswers ? await ChatAnswersOfAsync(trimmed) : new List<DocumentItem>());
         await _storageService.SetLastActiveProfileNameAsync(trimmed);
 
         // 3. Ansicht aktualisieren (ein neues Profil sucht nie im Internet – kein globaler Rückfall)
@@ -251,6 +252,57 @@ public class DocumentListViewModel : INotifyPropertyChanged
         await RefreshCurrentAiModelAsync();
         await RefreshWebSearchStateAsync();
         return true;
+    }
+
+    /// <summary>Ergebnisse früherer Profile, zu denen es kein Profil mehr gibt (Einstellungen › Aufräumen).</summary>
+    public async Task<IReadOnlyList<ProfileRemnant>> FindRemnantsAsync()
+    {
+        if (ProfileData == null) return Array.Empty<ProfileRemnant>();
+        var remnants = await Task.Run(ProfileData.FindRemnants);
+        return remnants.Where(r => !ProfileInUse(r.Name)).ToList();
+    }
+
+    /// <summary>Reste eines früheren Profils mit diesem Namen – vor dem Anlegen fragt die Oberfläche, was damit geschehen soll.</summary>
+    public async Task<ProfileRemnant?> FindRemnantAsync(string profileName)
+    {
+        if (ProfileData == null || ValidateProfileName(profileName) != null) return null;
+        return await Task.Run(() => ProfileData.FindRemnant(profileName.Trim()));
+    }
+
+    /// <summary>Löscht die Reste eines Namens; liefert die Dateien, die sich nicht löschen ließen.</summary>
+    public async Task<IReadOnlyList<string>> DeleteRemnantAsync(string name) =>
+        ProfileData == null || ProfileInUse(name) ? Array.Empty<string>() : await Task.Run(() => ProfileData.DeleteRemnant(name));
+
+    /// <summary>
+    /// Legt zu Resten wieder ein Profil an, ohne dorthin zu wechseln. Zurück kommen die Ergebnisse und übernommene
+    /// Chat-Antworten; Dokumentliste und Einstellungen wurden mit der Profildatei gelöscht.
+    /// </summary>
+    public async Task<bool> RestoreProfileAsync(string name)
+    {
+        if (ValidateProfileName(name) != null) return false;
+        await _storageService.SaveDocumentsAsync(name, await ChatAnswersOfAsync(name));
+        AvailableProfiles.Add(name);
+        OnPropertyChanged(nameof(AvailableProfiles));
+        return true;
+    }
+
+    /// <summary>Geöffnetes oder in der Auswahl stehendes Profil – auch wenn seine Datei gerade fehlt, ist das kein Rest.</summary>
+    private bool ProfileInUse(string name) =>
+        name.Equals(CurrentProfile, StringComparison.OrdinalIgnoreCase) || AvailableProfiles.Any(p => p.Equals(name, StringComparison.OrdinalIgnoreCase));
+
+    private async Task<List<DocumentItem>> ChatAnswersOfAsync(string profileName)
+    {
+        var documents = new List<DocumentItem>();
+        foreach (var path in ProfileData?.FindChatAnswers(profileName) ?? Array.Empty<string>())
+            documents.Add(new DocumentItem
+            {
+                FilePath = path,
+                FileName = Path.GetFileName(path),
+                IsSelected = false, // wie beim Übernehmen aus dem Chat
+                ExtractedChunkCount = await _pdfService.GetChunkCountAsync(path),
+                Origin = DocumentOrigin.ChatAnswer
+            });
+        return documents;
     }
 
     /// <summary>

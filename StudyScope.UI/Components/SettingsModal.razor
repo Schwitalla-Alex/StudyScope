@@ -51,6 +51,10 @@
         {
             <WebSearchSettingsSection OnClose="() => OnClose.InvokeAsync()" />
         }
+        else if (section == "cleanup")
+        {
+            <CleanupSettingsSection OnClose="() => OnClose.InvokeAsync()" />
+        }
         else
         {
         <div style="display: flex; flex-direction: column; gap: 14px;">
@@ -250,7 +254,7 @@
 @code {
     [Parameter] public EventCallback OnClose { get; set; }
 
-    /// <summary>Abschnitt beim Öffnen: „ai“ (KI-Modell), „speech“ (Sprachausgabe), „export“ (ffmpeg), „websearch“ (Websuche) oder „appearance“ (Darstellung).</summary>
+    /// <summary>Abschnitt beim Öffnen: „ai“ (KI-Modell), „speech“ (Sprachausgabe), „export“ (ffmpeg), „websearch“ (Websuche), „appearance“ (Darstellung) oder „cleanup“ (Aufräumen).</summary>
     [Parameter] public string InitialSection { get; set; } = "ai";
 
     private string section = "ai";
@@ -263,9 +267,10 @@
         ("export", UiStrings.Settings_Tab_Export),
         ("websearch", UiStrings.Settings_Tab_WebSearch),
         ("appearance", UiStrings.Settings_Tab_Appearance),
+        ("cleanup", $"🧹 {VmStrings.Menu_SettingsCleanup}"),
     ];
 
-    protected override void OnInitialized() => section = InitialSection is "speech" or "export" or "websearch" or "appearance" ? InitialSection : "ai";
+    protected override void OnInitialized() => section = InitialSection is "speech" or "export" or "websearch" or "appearance" or "cleanup" ? InitialSection : "ai";
 
     protected override Task OnInitializedAsync()
     {

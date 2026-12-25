@@ -27,6 +27,12 @@
     </div>
 </div>
 
+@* Nach dem Dialog, damit Esc zuerst die Rückfrage schließt *@
+@if (remnant != null)
+{
+    <ProfileRemnantDialog Remnant="remnant" ProfileName="@name.Trim()" OnReady="CreateAsync" OnCancel="() => remnant = null" />
+}
+
 @code {
     [Parameter] public EventCallback OnClose { get; set; }
 
@@ -48,7 +54,17 @@
     private async Task ConfirmAsync()
     {
         if (string.IsNullOrWhiteSpace(name)) return;
-        await DocVm.CreateNewProfileAsync(name.Trim());
+        // Ergebnisse eines früheren Profils gleichen Namens: erst fragen, nichts still übernehmen
+        remnant = await DocVm.FindRemnantAsync(name);
+        if (remnant == null) await CreateAsync(false);
+    }
+
+    private ProfileRemnant? remnant;
+
+    private async Task CreateAsync(bool adopt)
+    {
+        remnant = null;
+        await DocVm.CreateNewProfileAsync(name.Trim(), adopt);
         SettingsVm.ResetForm(); // Maske leeren
         await CloseAsync();
     }

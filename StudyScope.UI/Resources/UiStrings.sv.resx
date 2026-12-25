@@ -789,4 +789,19 @@
   <data name="ConfirmDelete_Quiz" xml:space="preserve"><value>Alla frågor om ämnet &lt;b&gt;{name}&lt;/b&gt; tas bort. AI:n skriver nya vid nästa quiz.</value></data>
   <data name="ConfirmDelete_CannotUndo" xml:space="preserve"><value>Det går inte att ångra.</value></data>
   <data name="DeleteProfile_Incomplete" xml:space="preserve"><value>Vissa filer kunde inte tas bort. Stäng program som kanske fortfarande använder dem och ta sedan bort filerna för hand:</value></data>
+  <data name="Cleanup_Intro" xml:space="preserve"><value>Här visas resultat från tidigare profiler, till exempel kort eller ljudfiler. Själva profilerna finns inte längre. StudyScope tar aldrig bort något på egen hand.</value></data>
+  <data name="Cleanup_None" xml:space="preserve"><value>Det finns inga rester av tidigare profiler.</value></data>
+  <data name="Cleanup_Searching" xml:space="preserve"><value>Söker…</value></data>
+  <data name="Cleanup_Changed" xml:space="preserve"><value>senast ändrad {date}</value></data>
+  <data name="Cleanup_Shared" xml:space="preserve"><value>Vissa chattsvar används av en annan profil. De finns kvar när du tar bort resten.</value></data>
+  <data name="Cleanup_Restore" xml:space="preserve"><value>Återställ som profil</value></data>
+  <data name="Cleanup_RestoreHint" xml:space="preserve"><value>Bara resultaten återställs. Du behöver lägga till dokumenten och ställa in AI:n på nytt.</value></data>
+  <data name="Cleanup_DeleteTitle" xml:space="preserve"><value>Ta bort resultat</value></data>
+  <data name="Cleanup_DeleteText" xml:space="preserve"><value>Alla resultat från den tidigare profilen &lt;b&gt;{name}&lt;/b&gt; tas bort. Egna dokument finns kvar.</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Ta bort alla</value></data>
+  <data name="Cleanup_DeleteAllText" xml:space="preserve"><value>Resultaten från alla profiler i listan tas bort ({size}). Egna dokument finns kvar.</value></data>
+  <data name="Remnant_Title" xml:space="preserve"><value>Tidigare resultat hittades</value></data>
+  <data name="Remnant_Text" xml:space="preserve"><value>Det finns fortfarande resultat från en tidigare profil &lt;b&gt;{name}&lt;/b&gt;:</value></data>
+  <data name="Remnant_Question" xml:space="preserve"><value>Vill du behålla dem i den nya profilen eller ta bort dem? Borttagningen går inte att ångra.</value></data>
+  <data name="Remnant_Keep" xml:space="preserve"><value>Behåll</value></data>
 </root>

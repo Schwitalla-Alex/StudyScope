@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Nastavitve in bližnjice na tipkovnici
 
 Vse nastavitve najdete v razdelku {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Vse nastavitve najdete v razdelku {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) za MP3 in MP4 |
 | {{Menu_SettingsWebSearch}} | [iskalno storitev](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | barve, velikost in jezik vmesnika |
+| {{Menu_SettingsCleanup}} | [ostanke prejšnjih profilov](#profile-reste) |
 
 ## Barve, velikost in jezik {#einstellungen-darstellung}
 

@@ -1,4 +1,4 @@
-<!-- quelle: a5b6b2e13947 -->
+<!-- quelle: 714219d8a502 -->
 # Profili in dokumenti
 
 Profil je eno področje, na primer šolski predmet. Vsak profil ima svoje dokumente, svoje učne rezultate in svoje nastavitve UI. Tako se nič ne pomeša.
@@ -19,6 +19,15 @@ Ko želite preklopiti na drug profil, ga izberite na seznamu (①).
 ::: hinweis
 **Brisanje profila:** Koš 🗑️ izbriše profil, ki je trenutno odprt. StudyScope prej vpraša za potrditev. S tem izbrišete tudi vse, kar je StudyScope ustvaril v tem profilu: učne kartice, vprašanja za kviz, poročila, zvočne datoteke in vse druge rezultate. Tega ni mogoče razveljaviti. Vaši lastni dokumenti ostanejo na disku. Profila {{Profile_DefaultName}} ni mogoče izbrisati.
 :::
+
+## Ostanki prejšnjih profilov {#profile-reste}
+
+Starejše različice programa StudyScope so ob brisanju profila pustile njegove rezultate na trdem disku. Kaj je od tega ostalo, vidite pod {{pfad:☰/Menu_Settings/Menu_SettingsCleanup}}.
+
+- {{Cleanup_Restore}} vrne rezultate kot profil. Dokumente je treba znova dodati, UI pa znova nastaviti.
+- {{Common_Delete}} trajno odstrani rezultate. StudyScope prej vpraša za potrditev.
+
+Če ustvarite profil s prejšnjim imenom, StudyScope vpraša, ali želite stare rezultate obdržati ali izbrisati.
 
 ## Dodajanje dokumentov {#dokumente-hinzufuegen}
 

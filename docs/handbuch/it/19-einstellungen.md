@@ -1,4 +1,4 @@
-<!-- quelle: cc17eb813f46 -->
+<!-- quelle: 691e45cde93f -->
 # Impostazioni e scelte rapide da tastiera
 
 Trovi tutte le impostazioni in {{pfad:☰/Menu_Settings}}.
@@ -10,6 +10,7 @@ Trovi tutte le impostazioni in {{pfad:☰/Menu_Settings}}.
 | {{Menu_SettingsExport}} | [ffmpeg](#exporte-ffmpeg) per MP3 e MP4 |
 | {{Menu_SettingsWebSearch}} | [il servizio di ricerca](#websuche-einrichten) |
 | {{Menu_SettingsAppearance}} | colori, dimensioni e lingua dell’interfaccia |
+| {{Menu_SettingsCleanup}} | [resti di profili precedenti](#profile-reste) |
 
 ## Colori, dimensioni e lingua {#einstellungen-darstellung}
 
