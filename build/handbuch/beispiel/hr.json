@@ -1,0 +1,55 @@
+{
+  "profil": "Biologija", "weiteresProfil": "Povijest",
+  "dokumente": ["Fotosinteza.txt", "Stanično disanje.txt", "Mjerenja.csv"],
+  "text": "Fotosinteza se odvija u kloroplastima. U svjetlosnoj reakciji razgrađuje se voda, a pritom nastaju kisik, ATP i NADPH. U Calvinovu ciklusu biljka iz ugljikova dioksida stvara glukozu. ",
+  "frage": "Što se događa u svjetlosnoj reakciji?",
+  "antwort": "U svjetlosnoj reakciji biljka pretvara svjetlosnu energiju u kemijsku.\n\n1. Klorofil upija svjetlost.\n2. Voda se razgrađuje i pritom se oslobađa kisik.\n3. Nastaju ATP i NADPH. Oboje je potrebno u Calvinovu ciklusu.\n\nSvjetlosna reakcija odvija se u tilakoidima kloroplasta.",
+  "webFrage": "Koje biljke posebno dobro iskorištavaju svjetlost?",
+  "webAntwort": "Prema vašim materijalima fotosintezu ograničavaju svjetlost, ugljikov dioksid i temperatura [D1].\n\nC4-biljke kao što su kukuruz i šećerna trska posebno dobro iskorištavaju jaku svjetlost i toplinu [W1]. One u listovima nakupljaju ugljikov dioksid i tako gube manje energije [W2].",
+  "webTreffer": ["C4-biljke jednostavno objašnjene", "Kako kukuruz nakuplja ugljikov dioksid"],
+  "karten": [
+    ["Gdje se odvija fotosinteza?", "U kloroplastima biljnih stanica."],
+    ["Koji plin biljka prima iz zraka?", "Ugljikov dioksid. U list ulazi kroz puči."],
+    ["Što nastaje u svjetlosnoj reakciji?", "Kisik, ATP i NADPH."],
+    ["Čemu služi Calvinov ciklus?", "Iz ugljikova dioksida stvara glukozu."],
+    ["Zašto su listovi zeleni?", "Klorofil upija ponajprije crvenu i plavu svjetlost. Zelena se svjetlost odbija."],
+    ["Što ograničava fotosintezu?", "Svjetlost, ugljikov dioksid, temperatura i voda."]
+  ],
+  "mindmap": ["Fotosinteza", "Biljke pomoću svjetlosti stvaraju šećer.", [
+    ["Svjetlosna reakcija", "Pretvara svjetlost u kemijsku energiju i oslobađa kisik.", ["Razgradnja vode", "ATP i NADPH", "Tilakoidi"]],
+    ["Calvinov ciklus", "Iz ugljikova dioksida stvara glukozu.", ["Vezanje CO₂", "Stvaranje šećera"]],
+    ["Utjecaji", "O ovim čimbenicima ovisi brzina fotosinteze.", ["Jakost svjetlosti", "Temperatura", "Ugljikov dioksid"]],
+    ["Značenje", "Temelj gotovo svega života na Zemlji.", ["Kisik", "Hrana"]]
+  ]],
+  "folien": { "titel": "Fotosinteza", "untertitel": "Kako biljke od svjetlosti stvaraju šećer", "inhalt": [
+    ["Najvažnije ukratko", ["Odvija se u kloroplastima", "Treba svjetlost, vodu i ugljikov dioksid", "Daje glukozu i kisik"], "Danas ćemo vidjeti kako biljke od svjetlosti, vode i ugljikova dioksida stvaraju šećer i zašto je to važno za sve nas."],
+    ["Svjetlosna reakcija", ["Klorofil upija svjetlost", "Voda se razgrađuje", "Nastaju ATP i NADPH"], "U svjetlosnoj reakciji razgrađuje se voda. Pritom se oslobađa kisik koji udišemo."],
+    ["Calvinov ciklus", ["Veže ugljikov dioksid", "Treba ATP i NADPH", "Stvara glukozu"], "Calvinov ciklus ne treba svjetlost, ali treba energiju iz svjetlosne reakcije."],
+    ["Što ograničava fotosintezu", ["Jakost svjetlosti", "Ugljikov dioksid", "Temperatura"], "Ako nedostaje samo jedan od ovih čimbenika, cijeli se proces usporava."]
+  ]},
+  "quiz": { "themen": [["Svjetlosna reakcija", "Tijek, mjesto i produkti"], ["Calvinov ciklus", "Stvaranje glukoze"]], "fragen": [
+    ["Što se razgrađuje u svjetlosnoj reakciji?", ["Voda", "Glukoza", "Ugljikov dioksid", "Škrob"], "Razgrađuje se voda. Pritom nastaje kisik."],
+    ["Gdje se odvija svjetlosna reakcija?", ["U tilakoidima", "U jezgri stanice", "U staničnoj stijenci", "U korijenu"], "Tilakoidi su membrane u kloroplastima."],
+    ["Koja tvar upija svjetlost?", ["Klorofil", "Celuloza", "Škrob", "Kisik"], "Klorofil je zeleni pigment u listovima."],
+    ["Što se oslobađa u svjetlosnoj reakciji?", ["Kisik", "Dušik", "Metan", "Helij"], "Kisik potječe iz razgrađene vode."],
+    ["Za što biljka treba ATP?", ["Za Calvinov ciklus", "Za boju listova", "Za puči", "Za korijenove dlačice"], "ATP daje energiju za stvaranje šećera."]
+  ]},
+  "tabelle": { "titel": "Pojmovi o fotosintezi", "spalten": ["Pojam", "Definicija", "Primjer"], "zeilen": [
+    ["Klorofil", "Zeleni pigment lista koji upija svjetlost", "Daje listovima zelenu boju"],
+    ["Kloroplast", "Dio biljne stanice u kojem se odvija fotosinteza", "Stanica lista"],
+    ["Svjetlosna reakcija", "Pretvara svjetlost u kemijsku energiju", "Voda se razgrađuje"],
+    ["Calvinov ciklus", "Iz ugljikova dioksida stvara šećer", "Nastaje glukoza"],
+    ["Puč", "Mali otvor na listu za izmjenu plinova", "Zatvara se za suše"],
+    ["ATP", "Prijenosnik energije u stanici", "Pokreće Calvinov ciklus"]
+  ]},
+  "audio": { "titel": "Razgovor o fotosintezi", "abschnitte": [
+    "Dobro došli u naš podcast za učenje. Danas govorimo o fotosintezi. Zašto je ona zapravo toliko važna?",
+    "Zato što o njoj ovisi gotovo sav život. Biljke od svjetlosti, vode i ugljikova dioksida stvaraju šećer. A usput nastaje kisik koji udišemo.",
+    "Znači, bez biljaka ne bismo imali zraka za disanje?",
+    "Tako je. Kisik se oslobađa kad biljka u svjetlosnoj reakciji razgrađuje vodu."
+  ]},
+  "bericht": { "titel": "Vodič za učenje: fotosinteza", "zusammenfassung": "Fotosinteza pretvara svjetlosnu energiju u kemijsku. Sastoji se od dvaju dijelova: svjetlosne reakcije i Calvinova ciklusa.", "abschnitte": [
+    ["Svjetlosna reakcija", "U tilakoidima klorofil upija svjetlost. Voda se razgrađuje i oslobađa se kisik.", "Bez svjetlosti ne nastaju ni ATP ni NADPH.", [["ATP", "Prijenosnik energije u stanici"]]],
+    ["Calvinov ciklus", "Energijom iz svjetlosne reakcije biljka iz ugljikova dioksida stvara glukozu.", "Calvinov ciklus treba produkte svjetlosne reakcije.", [["Glukoza", "Energijom bogata građevna tvar biljke"]]]
+  ]}
+}

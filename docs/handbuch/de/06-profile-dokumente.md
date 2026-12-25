@@ -40,7 +40,7 @@ StudyScope liest diese Dateien:
 StudyScope verwendet nur Dokumente mit Häkchen (③). Das gilt für den Chat und für alle anderen Reiter.
 
 - {{Sidebar_SelectAll}} und {{Sidebar_DeselectAll}} ändern alle auf einmal.
-- Über {{Sidebar_SearchPlaceholder}} finden Sie ein Dokument in einer langen Liste.
+- Mit {{Sidebar_SearchPlaceholder}} kürzen Sie eine lange Liste: Geben Sie einen Teil des Dateinamens ein, dann sehen Sie nur die passenden Dokumente.
 - Ein Doppelklick auf den Namen öffnet die Datei.
 
 ::: tipp

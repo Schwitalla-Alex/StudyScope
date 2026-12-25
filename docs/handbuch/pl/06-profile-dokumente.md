@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Profile i dokumenty
 
 Profil to dziedzina, na przykład przedmiot szkolny. Każdy profil ma własne dokumenty, własne wyniki nauki i własne ustawienia AI. Dzięki temu nic się nie miesza.
@@ -41,7 +41,7 @@ StudyScope odczytuje takie pliki:
 StudyScope używa tylko zaznaczonych dokumentów (③). Dotyczy to czatu i wszystkich innych kart.
 
 - {{Sidebar_SelectAll}} i {{Sidebar_DeselectAll}} zmieniają wszystkie naraz.
-- Pole {{Sidebar_SearchPlaceholder}} pomaga znaleźć dokument na długiej liście.
+- Pole {{Sidebar_SearchPlaceholder}} skraca długą listę: wpisz część nazwy pliku, a zobaczysz tylko pasujące dokumenty.
 - Dwukrotne kliknięcie nazwy otwiera plik.
 
 ::: tipp

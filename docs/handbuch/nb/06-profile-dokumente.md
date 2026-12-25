@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Profiler og dokumenter
 
 En profil er et fagområde, for eksempel et skolefag. Hver profil har egne dokumenter, egne læringsresultater og egne KI-innstillinger. Slik blandes ingenting sammen.
@@ -41,7 +41,7 @@ StudyScope kan lese disse filene:
 StudyScope bruker bare dokumenter som er merket av (③). Det gjelder både chatten og alle andre faner.
 
 - {{Sidebar_SelectAll}} og {{Sidebar_DeselectAll}} endrer alle på én gang.
-- I feltet {{Sidebar_SearchPlaceholder}} skriver du en del av filnavnet for å finne et dokument i en lang liste.
+- Med {{Sidebar_SearchPlaceholder}} gjør du en lang liste kortere: Skriv en del av filnavnet, så ser du bare dokumentene som passer.
 - Dobbeltklikk på navnet for å åpne filen.
 
 ::: tipp

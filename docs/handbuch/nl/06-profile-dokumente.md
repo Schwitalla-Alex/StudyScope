@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Profielen en documenten
 
 Een profiel is een vakgebied, bijvoorbeeld een schoolvak. Elk profiel heeft eigen documenten, eigen leerresultaten en eigen AI-instellingen. Zo raakt er niets door elkaar.
@@ -41,7 +41,7 @@ StudyScope leest deze bestanden:
 StudyScope gebruikt alleen documenten met een vinkje (③). Dat geldt voor de chat en voor alle andere tabbladen.
 
 - {{Sidebar_SelectAll}} en {{Sidebar_DeselectAll}} wijzigen alle documenten in één keer.
-- Met {{Sidebar_SearchPlaceholder}} vind je een document in een lange lijst.
+- Met {{Sidebar_SearchPlaceholder}} maak je een lange lijst korter: typ een deel van de bestandsnaam en je ziet alleen de passende documenten.
 - Dubbelklik op de naam om het bestand te openen.
 
 ::: tipp

@@ -160,7 +160,10 @@ const bilder = {
   /** Willkommensseite des Installationsprogramms (Debug-Build mit leerem Paket, Installation in der Sandbox, nichts wird geklickt). */
   async setup() {
     const zip = path.join(box, 'leer.zip'), out = path.join(os.tmpdir(), 'studyscope-fotos', 'setup');
-    if (!fs.existsSync(path.join(out, 'StudyScope.Setup.exe'))) {
+    // Zwischengespeichertes Setup nur weiterverwenden, wenn seitdem kein Setup-Text geändert wurde
+    const texts = path.join(repo, 'StudyScope.Setup', 'Resources'), built = path.join(out, 'StudyScope.Setup.dll');
+    const newest = Math.max(...fs.readdirSync(texts).map(f => fs.statSync(path.join(texts, f)).mtimeMs));
+    if (!fs.existsSync(built) || fs.statSync(built).mtimeMs < newest) {
       execFileSync('python', ['-c', "import sys,zipfile; zipfile.ZipFile(sys.argv[1],'w').writestr('StudyScope.UI.exe','')", zip]);
       execFileSync('dotnet', ['build', path.join(repo, 'StudyScope.Setup'), '-c', 'Debug', '-v', 'q', '--nologo', `-p:PayloadZip=${zip}`, '-o', out]);
     }

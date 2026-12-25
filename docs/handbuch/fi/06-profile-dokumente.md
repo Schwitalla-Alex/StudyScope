@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Profiilit ja asiakirjat
 
 Profiili on yksi aihealue, esimerkiksi kouluaine. Jokaisella profiililla on omat asiakirjansa, omat oppimistuloksensa ja omat tekoälyasetuksensa. Näin mikään ei mene sekaisin.
@@ -41,7 +41,7 @@ StudyScope lukee näitä tiedostoja:
 StudyScope käyttää vain asiakirjoja, joilla on valintamerkki (③). Tämä koskee chattia ja kaikkia muita välilehtiä.
 
 - {{Sidebar_SelectAll}} ja {{Sidebar_DeselectAll}} muuttavat kaikki kerralla.
-- Kentän {{Sidebar_SearchPlaceholder}} avulla löydät asiakirjan pitkästä luettelosta sen nimen perusteella.
+- Kenttä {{Sidebar_SearchPlaceholder}} lyhentää pitkää luetteloa: kirjoita osa tiedoston nimestä, niin näet vain sitä vastaavat asiakirjat.
 - Kun kaksoisnapsautat nimeä, tiedosto avautuu.
 
 ::: tipp

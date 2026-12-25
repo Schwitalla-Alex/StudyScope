@@ -1,0 +1,55 @@
+{
+  "profil": "Biologie", "weiteresProfil": "Istorie",
+  "dokumente": ["Fotosinteza.txt", "Respirația celulară.txt", "Măsurători.csv"],
+  "text": "Fotosinteza are loc în cloroplaste. În faza luminoasă apa este descompusă și se formează oxigen, ATP și NADPH. În ciclul Calvin planta produce glucoză din dioxid de carbon. ",
+  "frage": "Ce se întâmplă în faza luminoasă?",
+  "antwort": "În faza luminoasă, planta transformă energia luminii în energie chimică.\n\n1. Clorofila absoarbe lumina.\n2. Apa este descompusă și se eliberează oxigen.\n3. Se formează ATP și NADPH. Ambele sunt necesare în ciclul Calvin.\n\nFaza luminoasă are loc în tilacoidele cloroplastelor.",
+  "webFrage": "Ce plante folosesc deosebit de bine lumina?",
+  "webAntwort": "Conform materialelor dvs., lumina, dioxidul de carbon și temperatura limitează fotosinteza [D1].\n\nPlantele C4, precum porumbul și trestia de zahăr, folosesc deosebit de bine lumina puternică și căldura [W1]. Ele concentrează dioxidul de carbon în frunze și pierd astfel mai puțină energie [W2].",
+  "webTreffer": ["Plantele C4 pe înțelesul tuturor", "Cum concentrează porumbul dioxidul de carbon"],
+  "karten": [
+    ["Unde are loc fotosinteza?", "În cloroplastele celulelor vegetale."],
+    ["Ce gaz absoarbe planta?", "Dioxid de carbon. El intră în frunză prin stomate."],
+    ["Ce se formează în faza luminoasă?", "Oxigen, ATP și NADPH."],
+    ["La ce servește ciclul Calvin?", "Produce glucoză din dioxid de carbon."],
+    ["De ce sunt frunzele verzi?", "Clorofila absoarbe mai ales lumina roșie și albastră. Lumina verde este reflectată."],
+    ["Ce limitează fotosinteza?", "Lumina, dioxidul de carbon, temperatura și apa."]
+  ],
+  "mindmap": ["Fotosinteza", "Plantele produc zahăr cu ajutorul luminii.", [
+    ["Faza luminoasă", "Transformă lumina în energie chimică și eliberează oxigen.", ["Descompunerea apei", "ATP și NADPH", "Tilacoide"]],
+    ["Ciclul Calvin", "Produce glucoză din dioxid de carbon.", ["Fixarea carbonului", "Producerea zahărului"]],
+    ["Influențe", "Acești factori determină cât de repede decurge fotosinteza.", ["Intensitatea luminii", "Temperatura", "Dioxidul de carbon"]],
+    ["Importanță", "Baza aproape întregii vieți de pe Pământ.", ["Oxigen", "Hrană"]]
+  ]],
+  "folien": { "titel": "Fotosinteza", "untertitel": "Cum fac plantele zahăr din lumină", "inhalt": [
+    ["Esențialul pe scurt", ["Are loc în cloroplaste", "Necesită lumină, apă și dioxid de carbon", "Produce glucoză și oxigen"], "Astăzi vedem cum produc plantele zahăr din lumină, apă și dioxid de carbon și de ce este important pentru noi toți."],
+    ["Faza luminoasă", ["Clorofila absoarbe lumina", "Apa este descompusă", "Se formează ATP și NADPH"], "În faza luminoasă apa este descompusă. Astfel se eliberează oxigenul pe care îl respirăm."],
+    ["Ciclul Calvin", ["Fixează dioxidul de carbon", "Necesită ATP și NADPH", "Produce glucoză"], "Ciclul Calvin nu are nevoie de lumină, dar are nevoie de energia din faza luminoasă."],
+    ["Ce limitează fotosinteza", ["Intensitatea luminii", "Dioxidul de carbon", "Temperatura"], "Dacă lipsește fie și unul dintre acești factori, întregul proces încetinește."]
+  ]},
+  "quiz": { "themen": [["Faza luminoasă", "Desfășurare, loc și produși"], ["Ciclul Calvin", "Producerea glucozei"]], "fragen": [
+    ["Ce se descompune în faza luminoasă?", ["Apa", "Glucoza", "Dioxidul de carbon", "Amidonul"], "Apa este descompusă. Astfel se formează oxigenul."],
+    ["Unde are loc faza luminoasă?", ["În tilacoide", "În nucleu", "În peretele celular", "În rădăcină"], "Tilacoidele sunt membrane din interiorul cloroplastelor."],
+    ["Ce substanță absoarbe lumina?", ["Clorofila", "Celuloza", "Amidonul", "Oxigenul"], "Clorofila este pigmentul verde al frunzelor."],
+    ["Ce se eliberează în faza luminoasă?", ["Oxigen", "Azot", "Metan", "Heliu"], "Oxigenul provine din apa descompusă."],
+    ["La ce îi trebuie plantei ATP?", ["Pentru ciclul Calvin", "Pentru culoarea frunzelor", "Pentru stomate", "Pentru perii radiculari"], "ATP furnizează energia pentru producerea zahărului."]
+  ]},
+  "tabelle": { "titel": "Termenii fotosintezei", "spalten": ["Termen", "Definiție", "Exemplu"], "zeilen": [
+    ["Clorofilă", "Pigment verde al frunzelor, care absoarbe lumina", "Dă frunzelor culoarea verde"],
+    ["Cloroplast", "Parte a celulei vegetale în care are loc fotosinteza", "Celulă din frunză"],
+    ["Faza luminoasă", "Transformă lumina în energie chimică", "Apa este descompusă"],
+    ["Ciclul Calvin", "Produce zahăr din dioxid de carbon", "Se formează glucoză"],
+    ["Stomată", "Deschidere mică în frunză pentru schimbul de gaze", "Se închide pe timp de secetă"],
+    ["ATP", "Purtător de energie al celulei", "Alimentează ciclul Calvin"]
+  ]},
+  "audio": { "titel": "O conversație despre fotosinteză", "abschnitte": [
+    "Bun venit la podcastul nostru de învățare. Astăzi vorbim despre fotosinteză. De ce este ea, de fapt, atât de importantă?",
+    "Pentru că aproape toată viața depinde de ea. Plantele fac zahăr din lumină, apă și dioxid de carbon. Și tot atunci se formează oxigenul pe care îl respirăm.",
+    "Adică fără plante nu am avea aer de respirat?",
+    "Exact. Oxigenul se eliberează când planta descompune apa în faza luminoasă."
+  ]},
+  "bericht": { "titel": "Ghid de studiu: Fotosinteza", "zusammenfassung": "Fotosinteza transformă energia luminii în energie chimică. Ea are două părți: faza luminoasă și ciclul Calvin.", "abschnitte": [
+    ["Faza luminoasă", "În tilacoide, clorofila absoarbe lumina. Apa este descompusă și se eliberează oxigen.", "Fără lumină nu se formează nici ATP, nici NADPH.", [["ATP", "Purtător de energie al celulei"]]],
+    ["Ciclul Calvin", "Cu energia din faza luminoasă, planta produce glucoză din dioxid de carbon.", "Ciclul Calvin are nevoie de produșii fazei luminoase.", [["Glucoză", "Substanță bogată în energie, folosită de plantă la construcție"]]]
+  ]}
+}

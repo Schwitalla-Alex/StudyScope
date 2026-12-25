@@ -66,6 +66,7 @@ Verbindliche Begriffe und Regeln für die Übersetzung der Oberfläche. Die deut
 | » Mehr | » More | Überlaufmenü der Reiter |
 | Seitenleiste | sidebar | |
 | Seitenleiste ein-/ausklappen | Collapse/expand sidebar | |
+| Dokumente filtern… (Feld der Seitenleiste) | Filter documents… | kürzt die Liste nach dem Dateinamen; in keiner Sprache „durchsuchen“, das klingt nach Suche im Inhalt |
 | Statusleiste | status bar | |
 | Menü | menu | |
 | Fenster | window | |
