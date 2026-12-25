@@ -124,6 +124,7 @@ public sealed partial class ManualBuilder
             </head>
             <body>
             <nav aria-label="{T("UiStrings:Manual_Contents")}">
+            <p class="print-title">StudyScope<small>{T("VmStrings:Menu_Manual")} · {Core.Common.AppInfo.Version}</small></p>
             <input id="q" type="search" autocomplete="off" placeholder="{T("UiStrings:Manual_Search")}" aria-label="{T("UiStrings:Manual_Search")}">
             <p id="none" role="status" data-text="{T("UiStrings:Manual_NoHits")}"></p>
             <ol id="hits" hidden></ol>

@@ -56,6 +56,7 @@ nav a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--text)
 #toc a::before { content: counter(chapter) ". "; color: var(--muted); }
 
 @media screen {
+    .print-title { display: none; }
     body { display: grid; grid-template-columns: 260px minmax(0, 1fr); overflow: hidden; }
     nav { overflow-y: auto; background: var(--panel); border-inline-end: 1px solid var(--border); padding: 12px 10px; }
     main { overflow-y: auto; padding-inline: 28px; }
@@ -77,15 +78,19 @@ nav a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--text)
 }
 @media print {
     html, body { height: auto; }
-    body { font-size: 10.5pt; line-height: 1.5; }
+    body { font-size: 10pt; line-height: 1.45; }
+    table { font-size: 9.5pt; }
+    th, td { padding: 4px 8px; }
     #q, #none, #hits { display: none; }
     nav { break-after: page; }
+    .print-title { font-size: 30pt; font-weight: 700; line-height: 1.2; margin-block: 2cm 1.5cm; }
+    .print-title small { display: block; font-size: 14pt; font-weight: 400; color: var(--muted); margin-block-start: 6px; }
     .cover { display: none; }
     .chapter { max-width: none; padding-block: 0; border: none; break-before: page; }
     .note + .chapter, .cover + .chapter { break-before: auto; }
     h1, h2, h3 { break-after: avoid; }
-    figure, tr, .hinweis, .tipp { break-inside: avoid; }
+    figure, table, .hinweis, .tipp { break-inside: avoid; }
     figure { text-align: center; }
-    img { max-height: 11cm; width: auto; }
+    img { max-height: 8.5cm; width: auto; }
     a { text-decoration: none; }
 }

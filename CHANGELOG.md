@@ -8,7 +8,7 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 ## [Unveröffentlicht]
 
 ### Neu
-- **Bedienungsanleitung in der App:** „☰ › Hilfe › Bedienungsanleitung“ oder F1 – F1 öffnet gleich das Kapitel zum aktiven Reiter. Mit Inhaltsverzeichnis und Suche, ohne Internet. 20 Kapitel mit Bildern, von der Installation bis zur Problemlösung. Deutsch und Englisch; in den übrigen Sprachen erscheint vorerst der englische Text, Knöpfe und Menüs heißen darin wie in der eigenen Oberfläche.
+- **Bedienungsanleitung in der App:** „☰ › Hilfe › Bedienungsanleitung“ oder F1 – F1 öffnet gleich das Kapitel zum aktiven Reiter. Mit Inhaltsverzeichnis und Suche, ohne Internet. 20 Kapitel mit Bildern, von der Installation bis zur Problemlösung. Deutsch und Englisch; in den übrigen Sprachen erscheint vorerst der englische Text, Knöpfe und Menüs heißen darin wie in der eigenen Oberfläche. Zum Ausdrucken liegt sie jedem Release als PDF bei (Deutsch und Englisch).
 
 ## [1.16.2] – 2026-12-04
 
