@@ -17,6 +17,34 @@ fs.mkdirSync(target, { recursive: true });
 const chrome = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
   'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(p => p && fs.existsSync(p));
 if (!chrome) throw new Error('Google Chrome wurde nicht gefunden (CHROME=<pfad> setzen).');
+// Schriften, die je Sprache erscheinen müssen. Die Schriftzeichen von Chinesisch und Japanisch teilen sich die Codes, sehen aber
+// verschieden aus – eine andere ostasiatische Schrift ist deshalb ein Fehler (z. B. wenn auf dem CI-Rechner ein Paket fehlt).
+const requiredFont = { zh: /YaHei|Noto Sans (CJK )?SC/, ja: /Yu Gothic|Meiryo|Noto Sans (CJK )?JP/, ar: /Segoe UI|Noto Sans Arabic/ };
+const eastAsianFont = /YaHei|JhengHei|SimSun|NSimSun|SimHei|Yu Gothic|Meiryo|MS (P|UI )?Gothic|Malgun|CJK|Noto (Sans|Serif) (SC|TC|HK|JP|KR)|IPA|WenQuanYi|Droid Sans Fallback/;
+
+/** Im Browser: Satzzeichen, die am Zeilenanfang bzw. Zeilenende nicht stehen dürfen, als „Zeile davor|Zeile danach“. */
+function badLineBreaks() {
+  const notAtStart = '、。，．：；！？）」』】〉》〕”’…ー々・,.:;!?)]%؟،؛»', notAtEnd = '（「『【〈《〔“‘([«', found = [];
+  for (const block of document.querySelectorAll('main h1, main h2, main h3, main p, main li, main td, main th, main figcaption')) {
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT), range = document.createRange();
+    let text = '', last = null;
+    while (walker.nextNode()) {
+      const node = walker.currentNode, code = node.parentElement.closest('code'); // „%APPDATA%“, „.pdf“ dürfen eine Zeile beginnen
+      if (node.parentElement.closest('h1, h2, h3, p, li, td, th, figcaption, pre') !== block) continue;
+      for (let i = 0; i < node.length; i++) {
+        const c = node.data[i];
+        if (!c.trim()) continue;
+        range.setStart(node, i); range.setEnd(node, i + 1);
+        const box = range.getBoundingClientRect();
+        if (!box.height) continue;
+        if (!code && last && box.top >= last.bottom - 2 && (notAtStart.includes(c) || notAtEnd.includes(text.at(-1)))) found.push(`${text.slice(-8)}|${node.data.slice(i, i + 6)}`);
+        text += c; last = box;
+      }
+    }
+  }
+  return found;
+}
+
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'studyscope-pdf-'));
 const browser = spawn(chrome, ['--headless', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -41,12 +69,33 @@ try {
   });
   const js = async expression => (await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result.value;
 
+  /** Schrift und Umbruch in der Breite des gedruckten Textes prüfen (ar, zh, ja). */
+  const checkScript = async lang => {
+    await cdp('Emulation.setEmulatedMedia', { media: 'print' });
+    await cdp('Emulation.setDeviceMetricsOverride', { width: 650, height: 940, deviceScaleFactor: 1, mobile: false });
+    const breaks = await js(`(${badLineBreaks})()`);
+    if (!Array.isArray(breaks)) throw new Error(`${lang}: Umbruch ließ sich nicht prüfen.`);
+    if (breaks.length) throw new Error(`${lang}: Umbruch an einem Satzzeichen: ${breaks.slice(0, 10).join('  ')}`);
+    await cdp('DOM.enable'); await cdp('CSS.enable');
+    const { root } = await cdp('DOM.getDocument', { depth: 1 });
+    const { nodeIds } = await cdp('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '.print-title small, #toc a, main h1, main h2, main p, main li, main td, main th, main figcaption, main strong, main .ui, main kbd, main code' });
+    const fonts = {};
+    for (const nodeId of nodeIds)
+      for (const f of (await cdp('CSS.getPlatformFontsForNode', { nodeId })).fonts) fonts[f.familyName] = (fonts[f.familyName] ?? 0) + f.glyphCount;
+    await cdp('CSS.disable'); await cdp('DOM.disable');
+    await cdp('Emulation.clearDeviceMetricsOverride'); await cdp('Emulation.setEmulatedMedia', { media: '' });
+    const names = Object.keys(fonts), wrong = lang === 'ar' ? [] : names.filter(n => eastAsianFont.test(n) && !requiredFont[lang].test(n));
+    if (!names.some(n => requiredFont[lang].test(n)) || wrong.length) throw new Error(`${lang}: falsche Schrift – verwendet: ${JSON.stringify(fonts)}`);
+    console.log(`${lang}: Umbruch in Ordnung, Schriften ${names.join(', ')}`);
+  };
+
   for (const lang of languages) {
     const file = path.resolve(source, lang, 'index.html');
     await cdp('Page.navigate', { url: pathToFileURL(file).href });
     for (let i = 0; i < 100 && !(await js(`location.href.includes(${JSON.stringify(`/${lang}/`)}) && document.readyState === 'complete'`)); i++) await wait(100);
     const broken = await js(`Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().then(() => null, () => i.src); })).then(r => r.filter(Boolean))`);
     if (broken.length) throw new Error(`${lang}: Bilder nicht geladen: ${broken.join(', ')}`);
+    if (requiredFont[lang]) await checkScript(lang);
     const { data } = await cdp('Page.printToPDF', {
       paperWidth: 8.27, paperHeight: 11.69, marginTop: 0.7, marginBottom: 0.75, marginLeft: 0.75, marginRight: 0.75,
       printBackground: true, generateDocumentOutline: true, generateTaggedPDF: true, displayHeaderFooter: true, headerTemplate: '<span></span>',
