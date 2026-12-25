@@ -47,9 +47,11 @@ $manuals = @(Get-ChildItem -LiteralPath $PackageDirectory -File -Filter "StudySc
 foreach ($file in $manuals) {
     $sums.Add("$((Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($file.Name)")
 }
-$manualText = if ($manuals.Count -gt 0) {
-    "`n### Bedienungsanleitung`nIn der App über **☰ ➔ Hilfe ➔ Bedienungsanleitung** oder mit F1, zum Ausdrucken als PDF: $(($manuals | ForEach-Object { "``$($_.Name)``" }) -join ', ').`n"
-} else { "" }
+$manualNames = ($manuals | ForEach-Object { '`' + $_.Name + '`' }) -join ', '
+$manualText = ""
+if ($manualNames) {
+    $manualText = "`n### Bedienungsanleitung`nIn der App über **☰ ➔ Hilfe ➔ Bedienungsanleitung** oder mit F1, zum Ausdrucken als PDF: $manualNames.`n"
+}
 # Format wie sha256sum: „<hash>  <datei>“, LF – damit funktioniert „sha256sum -c SHA256SUMS.txt“
 [System.IO.File]::WriteAllText((Join-Path $PackageDirectory "SHA256SUMS.txt"), ($sums -join "`n") + "`n", [System.Text.UTF8Encoding]::new($false))
 

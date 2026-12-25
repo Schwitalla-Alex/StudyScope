@@ -187,6 +187,7 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji fonts-dejavu-core
 
       - name: Hilfeseiten und PDF erzeugen
+        shell: bash # mit pipefail, sonst verdeckt tee einen Fehler
         run: |
           dotnet run --project StudyScope.Manual -c Release -- . "$RUNNER_TEMP/hilfe"
           node build/handbuch/pdf.mjs "$RUNNER_TEMP/hilfe" "$RUNNER_TEMP/pdf" | tee -a "$GITHUB_STEP_SUMMARY"
