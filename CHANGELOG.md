@@ -7,6 +7,10 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Geändert
+- **Chinesisch:** Der Knopf „Aus Mindmap“ der Präsentation heißt jetzt „从思维导图生成“, das Suchfeld der Websuche bei Datentabelle und Bericht „网络搜索内容“.
+- **Arabisch:** „Vortragen“ heißt überall «تقديم» und „Themen“ überall «موضوعات».
+
 ## [1.21.0] – 2026-12-25
 
 Die Bedienungsanleitung gibt es jetzt in allen 25 Sprachen.

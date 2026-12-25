@@ -337,7 +337,7 @@ Glossar Deutsch → Englisch → Chinesisch (vereinfacht, Festland, `zh`) für d
 | Tavily-Konto öffnen | Open Tavily account | 打开 Tavily 帐户 | „帐户“ wie Microsoft |
 | Einstellungen der Websuche | Web search settings | 网络搜索设置 | |
 | ⚙ Einstellungen öffnen | ⚙ Open settings | ⚙ 打开设置 | |
-| Im Internet suchen nach | Search the web for | 在网络上搜索 | |
+| Im Internet suchen nach | Search the web for | 网络搜索内容 | Beschriftung des Suchfelds |
 | Suchtext | search text | 搜索文本 | |
 | Beim Ergänzen auch im Internet suchen | Also search the web when adding rows | 添加行时同时搜索网络 | |
 | Web: Titel | Web: title | Web: 标题 | „Web:“ unverändert |
