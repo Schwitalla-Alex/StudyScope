@@ -10,6 +10,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 ### Neu
 - **Bedienungsanleitung in der App:** „☰ › Hilfe › Bedienungsanleitung“ oder F1 – F1 öffnet gleich das Kapitel zum aktiven Reiter. Mit Inhaltsverzeichnis und Suche, ohne Internet. 20 Kapitel mit Bildern, von der Installation bis zur Problemlösung. Deutsch und Englisch; in den übrigen Sprachen erscheint vorerst der englische Text, Knöpfe und Menüs heißen darin wie in der eigenen Oberfläche. Zum Ausdrucken liegt sie jedem Release als PDF bei (Deutsch und Englisch).
 
+### Geändert
+- **Rückfrage vor dem Löschen:** Profil, Karteikarten, Mindmap, Präsentation, Chatverlauf und die Fragen eines Quiz-Themas werden erst nach einer Bestätigung gelöscht. Der Dialog sagt, was verloren geht und was erhalten bleibt.
+
 ## [1.16.2] – 2026-12-04
 
 Arabische Texte zeigen lateinische Namen jetzt in der richtigen Reihenfolge – auch die neue Spendenkachel.

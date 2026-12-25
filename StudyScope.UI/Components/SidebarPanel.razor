@@ -74,7 +74,7 @@
                 <button type="button"
                         style="width: 32px; height: 32px; padding: 0; background: var(--ss-danger); color: var(--ss-on-accent); border: none; border-radius: 4px; cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; line-height: 1; flex-shrink: 0;"
                         title="@UiStrings.Sidebar_DeleteProfile"
-                        @onclick="DeleteCurrentProfileAsync">
+                        @onclick="() => deletingProfile = DocVm.CurrentProfile">
                     🗑️
                 </button>
             }
@@ -180,6 +180,13 @@
 @if (removingAnswer != null)
 {
     <RemoveAnswerDocumentDialog FileName="@removingAnswer.FileName" OnConfirm="ConfirmRemoveAnswerAsync" OnCancel="() => removingAnswer = null" />
+}
+
+@if (deletingProfile != null)
+{
+    <ConfirmDeleteDialog Title="@UiStrings.Sidebar_DeleteProfile" OnConfirm="DeleteProfileAsync" OnCancel="() => deletingProfile = null">
+        @LocHtml.Format(UiStrings.ConfirmDelete_Profile, ("name", DocVm.DisplayName(deletingProfile)))
+    </ConfirmDeleteDialog>
 }
 
 <!-- Modal-Dialog: Neues Profil anlegen -->
@@ -390,10 +397,14 @@
         }
     }
 
-    private async Task DeleteCurrentProfileAsync()
+    /// <summary>Profil, dessen Löschen gerade bestätigt werden soll (null = keine Rückfrage offen).</summary>
+    private string? deletingProfile;
+
+    private async Task DeleteProfileAsync()
     {
-        var profileToDelete = DocVm.CurrentProfile;
-        if (ProfileDisplay.IsDefault(profileToDelete))
+        var profileToDelete = deletingProfile;
+        deletingProfile = null;
+        if (profileToDelete == null || ProfileDisplay.IsDefault(profileToDelete))
             return;
 
         await DocVm.DeleteProfileAsync(profileToDelete);
