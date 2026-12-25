@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Profiles and documents
 
 A profile is a subject area, for example a school subject. Each profile has its own documents, its own study results and its own AI settings. That keeps everything apart.
@@ -41,7 +41,7 @@ StudyScope reads these files:
 StudyScope only uses documents that are ticked (③). This applies to the chat and to all other tabs.
 
 - {{Sidebar_SelectAll}} and {{Sidebar_DeselectAll}} change all of them at once.
-- Use {{Sidebar_SearchPlaceholder}} to find a document in a long list.
+- Use {{Sidebar_SearchPlaceholder}} to shorten a long list: type part of a file name, and you only see the matching documents.
 - Double-click a name to open the file.
 
 ::: tipp

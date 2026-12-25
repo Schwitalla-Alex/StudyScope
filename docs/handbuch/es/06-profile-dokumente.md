@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Perfiles y documentos
 
 Un perfil es un área temática, por ejemplo, una asignatura. Cada perfil tiene sus propios documentos, sus propios resultados y su propia configuración de la IA. Así no se mezcla nada.
@@ -41,7 +41,7 @@ StudyScope lee estos archivos:
 StudyScope solo usa los documentos que tienen la casilla marcada (③). Esto vale para el chat y para todas las demás pestañas.
 
 - {{Sidebar_SelectAll}} y {{Sidebar_DeselectAll}} cambian todas las casillas de una vez.
-- Con {{Sidebar_SearchPlaceholder}} encuentras un documento en una lista larga.
+- Con {{Sidebar_SearchPlaceholder}} acortas una lista larga: escribe una parte del nombre del archivo y verás solo los documentos que coinciden.
 - Con un doble clic en el nombre se abre el archivo.
 
 ::: tipp

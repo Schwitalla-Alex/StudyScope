@@ -1,0 +1,55 @@
+{
+  "profil": "Biologija", "weiteresProfil": "Zgodovina",
+  "dokumente": ["Fotosinteza.txt", "Celično dihanje.txt", "Meritve.csv"],
+  "text": "Fotosinteza poteka v kloroplastih. V svetlobni reakciji se razcepi voda, pri tem nastanejo kisik, ATP in NADPH. V Calvinovem ciklu rastlina iz ogljikovega dioksida gradi glukozo. ",
+  "frage": "Kaj se zgodi v svetlobni reakciji?",
+  "antwort": "V svetlobni reakciji rastlina pretvori svetlobno energijo v kemično.\n\n1. Klorofil sprejme svetlobo.\n2. Voda se razcepi in pri tem se sprosti kisik.\n3. Nastaneta ATP in NADPH. Oba sta potrebna v Calvinovem ciklu.\n\nSvetlobna reakcija poteka v tilakoidah kloroplastov.",
+  "webFrage": "Katere rastline posebno dobro izkoristijo svetlobo?",
+  "webAntwort": "Po vaših gradivih fotosintezo omejujejo svetloba, ogljikov dioksid in temperatura [D1].\n\nRastline C4, kot sta koruza in sladkorni trs, posebno dobro izkoristijo močno svetlobo in toploto [W1]. V listih kopičijo ogljikov dioksid in zato izgubijo manj energije [W2].",
+  "webTreffer": ["Rastline C4, preprosto razložene", "Kako koruza kopiči ogljikov dioksid"],
+  "karten": [
+    ["Kje poteka fotosinteza?", "V kloroplastih rastlinskih celic."],
+    ["Kateri plin sprejme rastlina?", "Ogljikov dioksid. V list pride skozi listne reže."],
+    ["Kaj nastane v svetlobni reakciji?", "Kisik, ATP in NADPH."],
+    ["Čemu služi Calvinov cikel?", "Iz ogljikovega dioksida gradi glukozo."],
+    ["Zakaj so listi zeleni?", "Klorofil sprejema predvsem rdečo in modro svetlobo. Zelena svetloba se odbije."],
+    ["Kaj omejuje fotosintezo?", "Svetloba, ogljikov dioksid, temperatura in voda."]
+  ],
+  "mindmap": ["Fotosinteza", "Rastline s svetlobo gradijo sladkor.", [
+    ["Svetlobna reakcija", "Pretvori svetlobo v kemično energijo in sprosti kisik.", ["Cepitev vode", "ATP in NADPH", "Tilakoide"]],
+    ["Calvinov cikel", "Iz ogljikovega dioksida gradi glukozo.", ["Vezava CO₂", "Gradnja sladkorja"]],
+    ["Vplivi", "Ti dejavniki določajo, kako hitro poteka fotosinteza.", ["Jakost svetlobe", "Temperatura", "Ogljikov dioksid"]],
+    ["Pomen", "Temelj skoraj vsega življenja na Zemlji.", ["Kisik", "Hrana"]]
+  ]],
+  "folien": { "titel": "Fotosinteza", "untertitel": "Kako rastline iz svetlobe naredijo sladkor", "inhalt": [
+    ["Najpomembnejše na kratko", ["Poteka v kloroplastih", "Potrebuje svetlobo, vodo in ogljikov dioksid", "Daje glukozo in kisik"], "Danes si bomo ogledali, kako rastline iz svetlobe, vode in ogljikovega dioksida izdelajo sladkor in zakaj je to pomembno za vse nas."],
+    ["Svetlobna reakcija", ["Klorofil sprejme svetlobo", "Voda se razcepi", "Nastaneta ATP in NADPH"], "V svetlobni reakciji se razcepi voda. Pri tem se sprosti kisik, ki ga dihamo."],
+    ["Calvinov cikel", ["Veže ogljikov dioksid", "Potrebuje ATP in NADPH", "Gradi glukozo"], "Calvinov cikel ne potrebuje svetlobe, potrebuje pa energijo iz svetlobne reakcije."],
+    ["Kaj omejuje fotosintezo", ["Jakost svetlobe", "Ogljikov dioksid", "Temperatura"], "Če manjka samo eden od teh dejavnikov, ves proces poteka počasneje."]
+  ]},
+  "quiz": { "themen": [["Svetlobna reakcija", "Potek, kraj in produkti"], ["Calvinov cikel", "Gradnja glukoze"]], "fragen": [
+    ["Kaj se razcepi v svetlobni reakciji?", ["Voda", "Glukoza", "Ogljikov dioksid", "Škrob"], "Razcepi se voda. Pri tem nastane kisik."],
+    ["Kje poteka svetlobna reakcija?", ["V tilakoidah", "V celičnem jedru", "V celični steni", "V korenini"], "Tilakoide so membrane v kloroplastih."],
+    ["Katera snov sprejme svetlobo?", ["Klorofil", "Celuloza", "Škrob", "Kisik"], "Klorofil je zeleno listno barvilo."],
+    ["Kaj se sprosti pri svetlobni reakciji?", ["Kisik", "Dušik", "Metan", "Helij"], "Kisik izvira iz razcepljene vode."],
+    ["Za kaj rastlina potrebuje ATP?", ["Za Calvinov cikel", "Za barvo listov", "Za listne reže", "Za koreninske laske"], "ATP daje energijo za gradnjo sladkorja."]
+  ]},
+  "tabelle": { "titel": "Pojmi o fotosintezi", "spalten": ["Pojem", "Definicija", "Primer"], "zeilen": [
+    ["Klorofil", "Zeleno listno barvilo, ki sprejema svetlobo", "Liste obarva zeleno"],
+    ["Kloroplast", "Del rastlinske celice, v katerem poteka fotosinteza", "Listna celica"],
+    ["Svetlobna reakcija", "Pretvori svetlobo v kemično energijo", "Voda se razcepi"],
+    ["Calvinov cikel", "Iz ogljikovega dioksida gradi sladkor", "Nastane glukoza"],
+    ["Listna reža", "Majhna odprtina v listu za izmenjavo plinov", "Ob suši se zapre"],
+    ["ATP", "Prenašalec energije v celici", "Poganja Calvinov cikel"]
+  ]},
+  "audio": { "titel": "Pogovor o fotosintezi", "abschnitte": [
+    "Dobrodošli v našem učnem podcastu. Danes govorimo o fotosintezi. Zakaj je pravzaprav tako pomembna?",
+    "Ker je od nje odvisno skoraj vse življenje. Rastline iz svetlobe, vode in ogljikovega dioksida naredijo sladkor. Mimogrede pa nastane kisik, ki ga dihamo.",
+    "Torej brez rastlin ne bi imeli zraka za dihanje?",
+    "Točno tako. Kisik se sprosti, ko rastlina v svetlobni reakciji cepi vodo."
+  ]},
+  "bericht": { "titel": "Učni pregled: fotosinteza", "zusammenfassung": "Fotosinteza pretvori svetlobno energijo v kemično. Sestavljena je iz dveh delov: svetlobne reakcije in Calvinovega cikla.", "abschnitte": [
+    ["Svetlobna reakcija", "V tilakoidah klorofil sprejme svetlobo. Voda se razcepi in sprosti se kisik.", "Brez svetlobe ne nastaneta ne ATP ne NADPH.", [["ATP", "Prenašalec energije v celici"]]],
+    ["Calvinov cikel", "Z energijo iz svetlobne reakcije rastlina iz ogljikovega dioksida gradi glukozo.", "Calvinov cikel potrebuje produkte svetlobne reakcije.", [["Glukoza", "Z energijo bogat gradnik rastline"]]]
+  ]}
+}

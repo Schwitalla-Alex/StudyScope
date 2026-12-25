@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Profils et documents
 
 Un profil correspond à un domaine, par exemple une matière scolaire. Chaque profil a ses propres documents, ses propres résultats et ses propres réglages d’IA. Ainsi, rien ne se mélange.
@@ -41,7 +41,7 @@ StudyScope lit les fichiers suivants :
 StudyScope n’utilise que les documents cochés (③). Cela vaut pour le chat et pour tous les autres onglets.
 
 - {{Sidebar_SelectAll}} et {{Sidebar_DeselectAll}} cochent ou décochent tous les documents d’un coup.
-- {{Sidebar_SearchPlaceholder}} vous aide à trouver un document dans une longue liste.
+- {{Sidebar_SearchPlaceholder}} raccourcit une longue liste : tapez une partie du nom du fichier, seuls les documents correspondants restent affichés.
 - Un double-clic sur le nom ouvre le fichier.
 
 ::: tipp

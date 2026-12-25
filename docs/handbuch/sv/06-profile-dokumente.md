@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Profiler och dokument
 
 En profil är ett ämnesområde, till exempel ett skolämne. Varje profil har egna dokument, egna studieresultat och egna AI-inställningar. Så blandas ingenting ihop.
@@ -41,7 +41,7 @@ StudyScope kan läsa de här filerna:
 StudyScope använder bara dokument som är markerade (③). Det gäller både chatten och alla andra flikar.
 
 - {{Sidebar_SelectAll}} och {{Sidebar_DeselectAll}} ändrar alla på en gång.
-- I fältet {{Sidebar_SearchPlaceholder}} skriver du en del av filnamnet för att hitta ett dokument i en lång lista.
+- Med {{Sidebar_SearchPlaceholder}} kortar du en lång lista: skriv en del av filnamnet, så ser du bara de dokument som passar.
 - Dubbelklicka på namnet för att öppna filen.
 
 ::: tipp

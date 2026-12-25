@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Profili e documenti
 
 Un profilo è un’area tematica, ad esempio una materia scolastica. Ogni profilo ha i propri documenti, i propri risultati di studio e le proprie impostazioni dell’IA. Così non si mescola nulla.

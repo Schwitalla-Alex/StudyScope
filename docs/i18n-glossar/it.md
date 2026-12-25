@@ -147,7 +147,7 @@ Verbindliche Begriffe für die italienische Oberfläche. Grundlage: `docs/i18n-g
 |---|---|---|---|
 | Dokument(e) | document(s) | documento/documenti | |
 | aktivierte / angehakte Dokumente | selected documents | documenti selezionati | |
-| Dokumente durchsuchen… (Suchfeld der Seitenleiste) | Search documents… | Filtra i documenti… | filtert die Liste nach dem Dateinamen; nicht „Cerca nei documenti“ (klingt nach Suche im Inhalt) |
+| Dokumente filtern… (Suchfeld der Seitenleiste) | Filter documents… | Filtra i documenti… | filtert die Liste nach dem Dateinamen; nicht „Cerca nei documenti“ (klingt nach Suche im Inhalt) |
 | fehlt (Datei nicht gefunden) | missing | mancante | |
 | Unterlagen | materials | materiali | „in base ai miei materiali“, „i tuoi materiali“ |
 | Textstelle(n) | passage(s) | brano/brani | durchgehend „brano“ |

@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Profily a dokumenty
 
 Profil je tematická oblasť, napríklad školský predmet. Každý profil má vlastné dokumenty, vlastné študijné výsledky a vlastné nastavenia AI. Nič sa tak nepomieša.
@@ -41,7 +41,7 @@ StudyScope číta tieto súbory:
 StudyScope používa len začiarknuté dokumenty (③). Platí to pre chat aj pre všetky ostatné karty.
 
 - {{Sidebar_SelectAll}} a {{Sidebar_DeselectAll}} zmenia všetky naraz.
-- Pomocou poľa {{Sidebar_SearchPlaceholder}} nájdete v dlhom zozname dokument podľa jeho názvu.
+- Pole {{Sidebar_SearchPlaceholder}} skráti dlhý zoznam: napíšte časť názvu súboru a uvidíte len zodpovedajúce dokumenty.
 - Dvojitým kliknutím na názov súbor otvoríte.
 
 ::: tipp

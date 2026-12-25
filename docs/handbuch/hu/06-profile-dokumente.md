@@ -1,4 +1,4 @@
-<!-- quelle: e588c3dc6d0d -->
+<!-- quelle: a5b6b2e13947 -->
 # Profilok és dokumentumok
 
 A profil egy témakör, például egy tantárgy. Minden profilnak saját dokumentumai, saját tanulási eredményei és saját MI-beállításai vannak. Így semmi sem keveredik össze.
@@ -41,7 +41,7 @@ A StudyScope ezeket a fájlokat olvassa:
 A StudyScope csak a bejelölt dokumentumokat használja (③). Ez a csevegésre és az összes többi lapra is érvényes.
 
 - A {{Sidebar_SelectAll}} és az {{Sidebar_DeselectAll}} gomb egyszerre módosítja az összeset.
-- A {{Sidebar_SearchPlaceholder}} mezővel egy hosszú listában is megtalálhat egy dokumentumot a neve alapján.
+- A {{Sidebar_SearchPlaceholder}} mezővel lerövidíthet egy hosszú listát: írja be a fájlnév egy részét, és csak az egyező dokumentumok látszanak.
 - Ha duplán kattint a névre, megnyílik a fájl.
 
 ::: tipp
