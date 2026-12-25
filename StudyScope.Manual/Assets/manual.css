@@ -93,6 +93,11 @@ nav a { display: block; padding: 4px 8px; border-radius: 4px; color: var(--text)
     figure { text-align: center; }
     img { max-height: 8.5cm; width: auto; }
     a { text-decoration: none; }
+    /* Rahmen nach innen zeichnen: Ein echter Rahmen ist mit manchen Schriften (Noto Sans) höher als die Textzeile und ragte
+       als feiner Strich auf die vorige Seite */
+    .ui { border: none; padding: 0 6px; box-shadow: inset 0 0 0 1px var(--ui-border); }
+    h1 .ui, h2 .ui, h3 .ui, th .ui { box-shadow: none; }
+    kbd { border: none; padding: 0 7px; box-shadow: inset 0 0 0 1px var(--border), inset 0 -2px 0 var(--border); }
     /* Befehle, Paketnamen und Adressen nie trennen: Aus dem PDF kopiert fehlte sonst der Bindestrich am Zeilenende */
     code { white-space: nowrap; }
     pre code { white-space: pre; }

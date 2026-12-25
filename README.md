@@ -90,6 +90,13 @@ Die Anleitung erklärt alles Schritt für Schritt und mit Bildern. In der App ö
 - Portugiesisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-pt.pdf>
 - Niederländisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-nl.pdf>
 - Polnisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-pl.pdf>
+- Schwedisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-sv.pdf>
+- Dänisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-da.pdf>
+- Norwegisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-nb.pdf>
+- Finnisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-fi.pdf>
+- Tschechisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-cs.pdf>
+- Slowakisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-sk.pdf>
+- Ungarisch: <https://github.com/Schwitalla-Alex/StudyScope/releases/latest/download/StudyScope-Manual-hu.pdf>
 
 ### Download prüfen (SHA-256)
 Zu jedem Release stehen in der Beschreibung die SHA-256-Prüfsummen der Dateien, zusätzlich liegt die Datei `SHA256SUMS.txt` bei. Stimmt die Prüfsumme Ihrer heruntergeladenen Datei mit der angegebenen überein, ist die Datei vollständig und unverändert.

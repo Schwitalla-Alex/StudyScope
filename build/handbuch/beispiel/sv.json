@@ -1,0 +1,55 @@
+{
+  "profil": "Biologi", "weiteresProfil": "Historia",
+  "dokumente": ["Fotosyntes.txt", "Cellandning.txt", "Mätvärden.csv"],
+  "text": "Fotosyntesen sker i kloroplasterna. I ljusreaktionen spjälkas vatten, och då bildas syre, ATP och NADPH. I Calvincykeln bygger växten upp druvsocker av koldioxid. ",
+  "frage": "Vad händer i ljusreaktionen?",
+  "antwort": "I ljusreaktionen omvandlar växten ljusenergi till kemisk energi.\n\n1. Klorofyll tar upp ljus.\n2. Vatten spjälkas, och då frigörs syre.\n3. ATP och NADPH bildas. Båda behövs i Calvincykeln.\n\nLjusreaktionen sker i kloroplasternas tylakoider.",
+  "webFrage": "Vilka växter utnyttjar ljus särskilt bra?",
+  "webAntwort": "Enligt ditt material begränsas fotosyntesen av ljus, koldioxid och temperatur [D1].\n\nC4-växter som majs och sockerrör utnyttjar starkt ljus och värme särskilt bra [W1]. De koncentrerar koldioxid i bladen och förlorar därför mindre energi [W2].",
+  "webTreffer": ["C4-växter enkelt förklarat", "Så koncentrerar majs koldioxid"],
+  "karten": [
+    ["Var sker fotosyntesen?", "I växtcellernas kloroplaster."],
+    ["Vilken gas tar växten upp?", "Koldioxid. Den kommer in i bladet genom klyvöppningarna."],
+    ["Vad bildas i ljusreaktionen?", "Syre, ATP och NADPH."],
+    ["Vad är Calvincykelns uppgift?", "Den bygger upp druvsocker av koldioxid."],
+    ["Varför är blad gröna?", "Klorofyll tar främst upp rött och blått ljus. Grönt ljus reflekteras."],
+    ["Vad begränsar fotosyntesen?", "Ljus, koldioxid, temperatur och vatten."]
+  ],
+  "mindmap": ["Fotosyntes", "Växter bygger upp socker med hjälp av ljus.", [
+    ["Ljusreaktionen", "Omvandlar ljus till kemisk energi och frigör syre.", ["Vatten spjälkas", "ATP och NADPH", "Tylakoider"]],
+    ["Calvincykeln", "Bygger upp druvsocker av koldioxid.", ["Binda koldioxid", "Bygga upp socker"]],
+    ["Påverkan", "De här faktorerna avgör hur snabbt fotosyntesen går.", ["Ljusstyrka", "Temperatur", "Koldioxid"]],
+    ["Betydelse", "Grunden för nästan allt liv på jorden.", ["Syre", "Föda"]]
+  ]],
+  "folien": { "titel": "Fotosyntes", "untertitel": "Så gör växter socker av ljus", "inhalt": [
+    ["Det viktigaste i korthet", ["Sker i kloroplasterna", "Kräver ljus, vatten och koldioxid", "Ger druvsocker och syre"], "I dag ska vi titta på hur växter gör socker av ljus, vatten och koldioxid och varför det är viktigt för oss alla."],
+    ["Ljusreaktionen", ["Klorofyll tar upp ljus", "Vatten spjälkas", "ATP och NADPH bildas"], "I ljusreaktionen spjälkas vatten. Då frigörs syret som vi andas."],
+    ["Calvincykeln", ["Binder koldioxid", "Kräver ATP och NADPH", "Bygger upp druvsocker"], "Calvincykeln behöver inget ljus, men den behöver energin från ljusreaktionen."],
+    ["Det som begränsar fotosyntesen", ["Ljusstyrka", "Koldioxid", "Temperatur"], "Om bara en av de här faktorerna saknas går hela processen långsammare."]
+  ]},
+  "quiz": { "themen": [["Ljusreaktionen", "Förlopp, plats och produkter"], ["Calvincykeln", "Uppbyggnad av druvsocker"]], "fragen": [
+    ["Vad spjälkas i ljusreaktionen?", ["Vatten", "Druvsocker", "Koldioxid", "Stärkelse"], "Vattnet spjälkas. Då bildas syret."],
+    ["Var sker ljusreaktionen?", ["I tylakoiderna", "I cellkärnan", "I cellväggen", "I roten"], "Tylakoiderna är membran i kloroplasterna."],
+    ["Vilket ämne tar upp ljuset?", ["Klorofyll", "Cellulosa", "Stärkelse", "Syre"], "Klorofyll är det gröna färgämnet i blad."],
+    ["Vad frigörs i ljusreaktionen?", ["Syre", "Kväve", "Metan", "Helium"], "Syret kommer från det spjälkade vattnet."],
+    ["Vad behöver växten ATP till?", ["Till Calvincykeln", "Till bladens färg", "Till klyvöppningarna", "Till rothåren"], "ATP ger energin som behövs för att bygga upp socker."]
+  ]},
+  "tabelle": { "titel": "Begrepp inom fotosyntesen", "spalten": ["Begrepp", "Definition", "Exempel"], "zeilen": [
+    ["Klorofyll", "Grönt färgämne i blad som tar upp ljus", "Gör bladen gröna"],
+    ["Kloroplast", "Del av växtcellen där fotosyntesen sker", "Bladcell"],
+    ["Ljusreaktionen", "Omvandlar ljus till kemisk energi", "Vatten spjälkas"],
+    ["Calvincykeln", "Bygger upp socker av koldioxid", "Druvsocker bildas"],
+    ["Klyvöppning", "Liten öppning i bladet för gasutbyte", "Stängs vid torka"],
+    ["ATP", "Cellens energibärare", "Driver Calvincykeln"]
+  ]},
+  "audio": { "titel": "Ett samtal om fotosyntesen", "abschnitte": [
+    "Välkommen till vår studiepodd. I dag handlar det om fotosyntesen. Varför är den egentligen så viktig?",
+    "För att nästan allt liv är beroende av den. Växter gör socker av ljus, vatten och koldioxid. Och på köpet bildas syret som vi andas.",
+    "Så utan växter skulle vi inte ha någon luft att andas?",
+    "Precis. Syret frigörs när växten spjälkar vatten i ljusreaktionen."
+  ]},
+  "bericht": { "titel": "Studieguide: Fotosyntes", "zusammenfassung": "Fotosyntesen omvandlar ljusenergi till kemisk energi. Den består av två delar: ljusreaktionen och Calvincykeln.", "abschnitte": [
+    ["Ljusreaktionen", "I tylakoiderna tar klorofyll upp ljus. Vatten spjälkas och syre frigörs.", "Utan ljus bildas varken ATP eller NADPH.", [["ATP", "Cellens energibärare"]]],
+    ["Calvincykeln", "Med energin från ljusreaktionen bygger växten upp druvsocker av koldioxid.", "Calvincykeln behöver ljusreaktionens produkter.", [["Druvsocker", "Växtens energirika byggsten"]]]
+  ]}
+}

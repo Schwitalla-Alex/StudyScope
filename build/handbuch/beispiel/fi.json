@@ -1,0 +1,55 @@
+{
+  "profil": "Biologia", "weiteresProfil": "Historia",
+  "dokumente": ["Fotosynteesi.txt", "Soluhengitys.txt", "Mittaustulokset.csv"],
+  "text": "Fotosynteesi tapahtuu viherhiukkasissa. Valoreaktioissa vesi hajoaa, ja syntyy happea, ATP:tä ja NADPH:ta. Calvinin kierrossa kasvi valmistaa hiilidioksidista glukoosia. ",
+  "frage": "Mitä valoreaktioissa tapahtuu?",
+  "antwort": "Valoreaktioissa kasvi muuttaa valoenergian kemialliseksi energiaksi.\n\n1. Lehtivihreä sitoo valoa.\n2. Vesi hajoaa, ja happea vapautuu.\n3. Syntyy ATP:tä ja NADPH:ta. Molempia tarvitaan Calvinin kierrossa.\n\nValoreaktiot tapahtuvat viherhiukkasten tylakoideissa.",
+  "webFrage": "Mitkä kasvit käyttävät valoa erityisen tehokkaasti?",
+  "webAntwort": "Aineistosi mukaan fotosynteesiä rajoittavat valo, hiilidioksidi ja lämpötila [D1].\n\nC4-kasvit, kuten maissi ja sokeriruoko, hyödyntävät voimakasta valoa ja lämpöä erityisen hyvin [W1]. Ne rikastavat hiilidioksidia lehtiinsä ja menettävät siksi vähemmän energiaa [W2].",
+  "webTreffer": ["C4-kasvit helposti selitettynä", "Miten maissi rikastaa hiilidioksidia"],
+  "karten": [
+    ["Missä fotosynteesi tapahtuu?", "Kasvisolujen viherhiukkasissa."],
+    ["Mitä kaasua kasvi ottaa ilmasta?", "Hiilidioksidia. Se pääsee lehteen ilmarakojen kautta."],
+    ["Mitä valoreaktioissa syntyy?", "Happea, ATP:tä ja NADPH:ta."],
+    ["Mihin Calvinin kiertoa tarvitaan?", "Siinä hiilidioksidista syntyy glukoosia."],
+    ["Miksi lehdet ovat vihreitä?", "Lehtivihreä sitoo ennen kaikkea punaista ja sinistä valoa. Vihreä valo heijastuu takaisin."],
+    ["Mikä rajoittaa fotosynteesiä?", "Valo, hiilidioksidi, lämpötila ja vesi."]
+  ],
+  "mindmap": ["Fotosynteesi", "Kasvit valmistavat valon avulla sokeria.", [
+    ["Valoreaktiot", "Muuttavat valon kemialliseksi energiaksi ja vapauttavat happea.", ["Veden hajoaminen", "ATP ja NADPH", "Tylakoidit"]],
+    ["Calvinin kierto", "Valmistaa hiilidioksidista glukoosia.", ["Hiilidioksidin sidonta", "Sokerin valmistus"]],
+    ["Vaikuttavat tekijät", "Nämä tekijät määräävät, miten nopeasti fotosynteesi etenee.", ["Valon määrä", "Lämpötila", "Hiilidioksidi"]],
+    ["Merkitys", "Lähes kaiken maapallon elämän perusta.", ["Happi", "Ravinto"]]
+  ]],
+  "folien": { "titel": "Fotosynteesi", "untertitel": "Miten kasvit tekevät valosta sokeria", "inhalt": [
+    ["Tärkein lyhyesti", ["Tapahtuu viherhiukkasissa", "Tarvitsee valoa, vettä ja hiilidioksidia", "Tuottaa glukoosia ja happea"], "Tänään katsomme, miten kasvit valmistavat valosta, vedestä ja hiilidioksidista sokeria ja miksi se on meille kaikille tärkeää."],
+    ["Valoreaktiot", ["Lehtivihreä sitoo valoa", "Vesi hajoaa", "Syntyy ATP:tä ja NADPH:ta"], "Valoreaktioissa vesi hajoaa. Silloin vapautuu happi, jota hengitämme."],
+    ["Calvinin kierto", ["Sitoo hiilidioksidia", "Tarvitsee ATP:tä ja NADPH:ta", "Valmistaa glukoosia"], "Calvinin kierto ei tarvitse valoa, mutta se tarvitsee valoreaktioiden energiaa."],
+    ["Mikä rajoittaa fotosynteesiä", ["Valon määrä", "Hiilidioksidi", "Lämpötila"], "Jos yhtäkin näistä on liian vähän, koko tapahtuma hidastuu."]
+  ]},
+  "quiz": { "themen": [["Valoreaktiot", "Vaiheet, paikka ja tuotteet"], ["Calvinin kierto", "Glukoosin valmistus"]], "fragen": [
+    ["Mikä aine hajoaa valoreaktioissa?", ["Vesi", "Glukoosi", "Hiilidioksidi", "Tärkkelys"], "Vesi hajoaa. Silloin syntyy happea."],
+    ["Missä valoreaktiot tapahtuvat?", ["Tylakoideissa", "Tumassa", "Soluseinässä", "Juuressa"], "Tylakoidit ovat viherhiukkasten sisällä olevia kalvoja."],
+    ["Mikä aine sitoo valoa?", ["Lehtivihreä", "Selluloosa", "Tärkkelys", "Happi"], "Lehtivihreä on lehtien vihreä väriaine."],
+    ["Mitä valoreaktioissa vapautuu?", ["Happea", "Typpeä", "Metaania", "Heliumia"], "Happi on peräisin hajonneesta vedestä."],
+    ["Mihin kasvi tarvitsee ATP:tä?", ["Calvinin kiertoon", "Lehtien väriin", "Ilmarakoihin", "Juurikarvoihin"], "ATP antaa energiaa sokerin valmistukseen."]
+  ]},
+  "tabelle": { "titel": "Fotosynteesin käsitteitä", "spalten": ["Käsite", "Määritelmä", "Esimerkki"], "zeilen": [
+    ["Lehtivihreä", "Lehtien vihreä väriaine, joka sitoo valoa", "Värjää lehdet vihreiksi"],
+    ["Viherhiukkanen", "Kasvisolun osa, jossa fotosynteesi tapahtuu", "Lehden solu"],
+    ["Valoreaktiot", "Muuttavat valon kemialliseksi energiaksi", "Vesi hajoaa"],
+    ["Calvinin kierto", "Valmistaa hiilidioksidista sokeria", "Syntyy glukoosia"],
+    ["Ilmarako", "Lehden pieni aukko, jonka kautta kaasut vaihtuvat", "Sulkeutuu kuivuudessa"],
+    ["ATP", "Solun energiankantaja", "Pitää Calvinin kierron käynnissä"]
+  ]},
+  "audio": { "titel": "Keskustelu fotosynteesistä", "abschnitte": [
+    "Tervetuloa oppimispodcastimme pariin. Tänään puhumme fotosynteesistä. Miksi se oikeastaan on niin tärkeä?",
+    "Koska lähes kaikki elämä riippuu siitä. Kasvit tekevät valosta, vedestä ja hiilidioksidista sokeria. Samalla syntyy happi, jota hengitämme.",
+    "Eli ilman kasveja meillä ei olisi happea hengitettäväksi?",
+    "Juuri niin. Happi vapautuu, kun vesi hajoaa kasvin valoreaktioissa."
+  ]},
+  "bericht": { "titel": "Opiskeluopas: fotosynteesi", "zusammenfassung": "Fotosynteesi muuttaa valoenergian kemialliseksi energiaksi. Siinä on kaksi osaa: valoreaktiot ja Calvinin kierto.", "abschnitte": [
+    ["Valoreaktiot", "Lehtivihreä sitoo valoa tylakoideissa. Vesi hajoaa, ja happea vapautuu.", "Ilman valoa ei synny ATP:tä eikä NADPH:ta.", [["ATP", "Solun energiankantaja"]]],
+    ["Calvinin kierto", "Kasvi valmistaa hiilidioksidista glukoosia valoreaktioista saadun energian avulla.", "Calvinin kierto tarvitsee valoreaktioiden tuotteita.", [["Glukoosi", "Kasvin runsasenerginen rakennusaine"]]]
+  ]}
+}

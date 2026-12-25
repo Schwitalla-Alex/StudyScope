@@ -41,7 +41,7 @@ StudyScope legge questi file:
 StudyScope usa solo i documenti con la spunta (③). Questo vale per la chat e per tutte le altre schede.
 
 - {{Sidebar_SelectAll}} e {{Sidebar_DeselectAll}} mettono o tolgono la spunta a tutti i documenti in una volta.
-- Con {{Sidebar_SearchPlaceholder}} trovi un documento in un elenco lungo.
+- Con {{Sidebar_SearchPlaceholder}} riduci l’elenco: scrivi una parte del nome e vedi solo i documenti corrispondenti.
 - Un doppio clic sul nome apre il file.
 
 ::: tipp

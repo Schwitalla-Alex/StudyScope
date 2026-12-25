@@ -1,0 +1,55 @@
+{
+  "profil": "Biologi", "weiteresProfil": "Historie",
+  "dokumente": ["Fotosyntese.txt", "Celleånding.txt", "Måledata.csv"],
+  "text": "Fotosyntesen foregår i kloroplastene. I lysreaksjonen spaltes vann, og det dannes oksygen, ATP og NADPH. I Calvinsyklusen bygger planten opp druesukker av karbondioksid. ",
+  "frage": "Hva skjer i lysreaksjonen?",
+  "antwort": "I lysreaksjonen omdanner planten lysenergi til kjemisk energi.\n\n1. Klorofyll tar opp lys.\n2. Vann spaltes, og oksygen frigjøres.\n3. Det dannes ATP og NADPH. Begge brukes i Calvinsyklusen.\n\nLysreaksjonen foregår i tylakoidene i kloroplastene.",
+  "webFrage": "Hvilke planter utnytter lys spesielt godt?",
+  "webAntwort": "Ifølge materialet ditt begrenses fotosyntesen av lys, karbondioksid og temperatur [D1].\n\nC4-planter som mais og sukkerrør utnytter sterkt lys og varme spesielt godt [W1]. De konsentrerer karbondioksid i bladene og taper derfor mindre energi [W2].",
+  "webTreffer": ["C4-planter enkelt forklart", "Slik konsentrerer mais karbondioksid"],
+  "karten": [
+    ["Hvor foregår fotosyntesen?", "I kloroplastene i plantecellene."],
+    ["Hvilken gass tar planten opp?", "Karbondioksid. Den kommer inn i bladet gjennom spalteåpningene."],
+    ["Hva dannes i lysreaksjonen?", "Oksygen, ATP og NADPH."],
+    ["Hva brukes Calvinsyklusen til?", "Den bygger opp druesukker av karbondioksid."],
+    ["Hvorfor er blader grønne?", "Klorofyll tar særlig opp rødt og blått lys. Grønt lys kastes tilbake."],
+    ["Hva begrenser fotosyntesen?", "Lys, karbondioksid, temperatur og vann."]
+  ],
+  "mindmap": ["Fotosyntese", "Planter bygger opp sukker ved hjelp av lys.", [
+    ["Lysreaksjonen", "Omdanner lys til kjemisk energi og frigjør oksygen.", ["Spalting av vann", "ATP og NADPH", "Tylakoider"]],
+    ["Calvinsyklusen", "Bygger opp druesukker av karbondioksid.", ["Binde karbondioksid", "Bygge opp sukker"]],
+    ["Påvirkning", "Disse faktorene avgjør hvor raskt fotosyntesen går.", ["Lysstyrke", "Temperatur", "Karbondioksid"]],
+    ["Betydning", "Grunnlaget for nesten alt liv på jorda.", ["Oksygen", "Næring"]]
+  ]],
+  "folien": { "titel": "Fotosyntese", "untertitel": "Slik lager planter sukker av lys", "inhalt": [
+    ["Det viktigste i korte trekk", ["Foregår i kloroplastene", "Trenger lys, vann og karbondioksid", "Gir druesukker og oksygen"], "I dag skal vi se på hvordan planter lager sukker av lys, vann og karbondioksid, og hvorfor det er viktig for oss alle."],
+    ["Lysreaksjonen", ["Klorofyll tar opp lys", "Vann spaltes", "ATP og NADPH dannes"], "I lysreaksjonen spaltes vann. Da frigjøres oksygenet som vi puster inn."],
+    ["Calvinsyklusen", ["Binder karbondioksid", "Trenger ATP og NADPH", "Bygger opp druesukker"], "Calvinsyklusen trenger ikke lys, men den trenger energien fra lysreaksjonen."],
+    ["Det som begrenser fotosyntesen", ["Lysstyrke", "Karbondioksid", "Temperatur"], "Hvis bare én av disse faktorene mangler, går hele prosessen saktere."]
+  ]},
+  "quiz": { "themen": [["Lysreaksjonen", "Forløp, sted og produkter"], ["Calvinsyklusen", "Oppbygging av druesukker"]], "fragen": [
+    ["Hva spaltes i lysreaksjonen?", ["Vann", "Druesukker", "Karbondioksid", "Stivelse"], "Vannet spaltes. Da dannes oksygenet."],
+    ["Hvor foregår lysreaksjonen?", ["I tylakoidene", "I cellekjernen", "I celleveggen", "I roten"], "Tylakoidene er membraner i kloroplastene."],
+    ["Hvilket stoff tar opp lyset?", ["Klorofyll", "Cellulose", "Stivelse", "Oksygen"], "Klorofyll er det grønne fargestoffet i blader."],
+    ["Hva frigjøres i lysreaksjonen?", ["Oksygen", "Nitrogen", "Metan", "Helium"], "Oksygenet kommer fra vannet som spaltes."],
+    ["Hva trenger planten ATP til?", ["Til Calvinsyklusen", "Til bladfargen", "Til spalteåpningene", "Til rothårene"], "ATP gir energien som trengs for å bygge opp sukker."]
+  ]},
+  "tabelle": { "titel": "Begreper om fotosyntese", "spalten": ["Begrep", "Definisjon", "Eksempel"], "zeilen": [
+    ["Klorofyll", "Grønt fargestoff i blader som tar opp lys", "Gjør blader grønne"],
+    ["Kloroplast", "Del av plantecellen der fotosyntesen foregår", "Bladcelle"],
+    ["Lysreaksjonen", "Omdanner lys til kjemisk energi", "Vann spaltes"],
+    ["Calvinsyklusen", "Bygger opp sukker av karbondioksid", "Druesukker dannes"],
+    ["Spalteåpning", "Liten åpning i bladet for utveksling av gasser", "Lukker seg ved tørke"],
+    ["ATP", "Energibæreren i cellen", "Driver Calvinsyklusen"]
+  ]},
+  "audio": { "titel": "En samtale om fotosyntese", "abschnitte": [
+    "Velkommen til læringspodkasten vår. I dag handler det om fotosyntesen. Hvorfor er den egentlig så viktig?",
+    "Fordi nesten alt liv er avhengig av den. Planter lager sukker av lys, vann og karbondioksid. Og samtidig dannes oksygenet som vi puster inn.",
+    "Så uten planter ville vi ikke hatt luft å puste i?",
+    "Nettopp. Oksygenet frigjøres når planten spalter vann i lysreaksjonen."
+  ]},
+  "bericht": { "titel": "Studieguide: Fotosyntese", "zusammenfassung": "Fotosyntesen omdanner lysenergi til kjemisk energi. Den består av to deler: lysreaksjonen og Calvinsyklusen.", "abschnitte": [
+    ["Lysreaksjonen", "I tylakoidene tar klorofyll opp lys. Vann spaltes, og oksygen frigjøres.", "Uten lys dannes verken ATP eller NADPH.", [["ATP", "Energibæreren i cellen"]]],
+    ["Calvinsyklusen", "Med energien fra lysreaksjonen bygger planten opp druesukker av karbondioksid.", "Calvinsyklusen trenger produktene fra lysreaksjonen.", [["Druesukker", "Energirik byggestein i planten"]]]
+  ]}
+}
