@@ -7,6 +7,9 @@ Hier steht, was sich in den einzelnen Versionen von StudyScope geändert hat. Di
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Bedienungsanleitung in der App:** „☰ › Hilfe › Bedienungsanleitung“ oder F1 – F1 öffnet gleich das Kapitel zum aktiven Reiter. Mit Inhaltsverzeichnis und Suche, ohne Internet. Deutsch und Englisch; in den übrigen Sprachen erscheint vorerst der englische Text, Knöpfe und Menüs heißen darin wie in der eigenen Oberfläche.
+
 ## [1.16.2] – 2026-12-04
 
 Arabische Texte zeigen lateinische Namen jetzt in der richtigen Reihenfolge – auch die neue Spendenkachel.

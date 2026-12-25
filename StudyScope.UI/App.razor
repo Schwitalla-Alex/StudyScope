@@ -24,7 +24,7 @@
     <div class="ss-topbar">
         @if (AppMenuViewModel.IsAvailable(IsPresenting))
         {
-            <AppMenu OnOpenSettings="OpenSettings" OnShowAbout="OpenAboutModal" />
+            <AppMenu OnOpenSettings="OpenSettings" OnShowAbout="OpenAboutModal" OnShowManual="() => OpenManual(null)" />
         }
         <TabBar @bind-ActiveTab="activeTab" />
     </div>
@@ -93,6 +93,12 @@
     <AboutModal OnClose="CloseAboutModal" />
 }
 
+<!-- Bedienungsanleitung (☰ › Hilfe oder F1); nach den anderen Dialogen, damit Esc zuerst sie schließt -->
+@if (manualChapter is not null)
+{
+    <ManualDialog Chapter="@manualChapter" OnClose="() => manualChapter = null" />
+}
+
 <!-- Warten auf das Entsperren des Linux-Schlüsselbunds: über allem, mit „Abbrechen“ -->
 <KeyringUnlockBanner />
 </div>
@@ -100,6 +106,9 @@
 @code {
     private bool showSettings = false;
     private bool showAbout = false;
+
+    /// <summary>Geöffnete Anleitung: Kennung des Kapitels, „“ = Anfang, null = geschlossen.</summary>
+    private string? manualChapter;
     private string activeTab = "chat";
 
     private DotNetObjectReference<App>? selfRef;
@@ -148,6 +157,8 @@
         ZoomVm.ApplyToWindow();
         try { await JS.InvokeVoidAsync("studyScopeLayout.attachZoom", selfRef); }
         catch (JSException) { /* Skript fehlt: Zoom nur über Einstellungen › Darstellung */ }
+        try { await JS.InvokeVoidAsync("studyScopeHelp.attach", selfRef); }
+        catch (JSException) { /* Skript fehlt: Anleitung nur über ☰ › Hilfe */ }
     }
 
     /// <summary>Strg + Plus/Minus/0 aus <c>studyscope-layout.js</c>; ausgewertet in <see cref="ZoomViewModel"/>.</summary>
@@ -166,6 +177,18 @@
         MenuVm.CloseAll();
         await ZoomVm.HandleWheelAsync(deltaY);
     }
+
+    /// <summary>F1 aus <c>studyscope-help.js</c>: Kapitel zum aktiven Reiter bzw. zu den offenen Einstellungen.</summary>
+    [JSInvokable]
+    public void OnHelpKey()
+    {
+        if (IsPresenting || manualChapter is not null) return;
+        MenuVm.CloseAll();
+        OpenManual(ManualPage.ChapterFor(activeTab, showSettings));
+        StateHasChanged();
+    }
+
+    private void OpenManual(string? chapter) => manualChapter = chapter ?? "";
 
     /// <summary>Strg+B aus <c>studyscope-layout.js</c>; die Bedingungen prüft <see cref="LayoutViewModel"/>.</summary>
     [JSInvokable]
@@ -227,6 +250,7 @@
         AppearanceVm.LanguageChanged -= OnLanguageChanged;
         try { _ = JS.InvokeVoidAsync("studyScopeLayout.detach"); } catch { /* Fenster wird geschlossen */ }
         try { _ = JS.InvokeVoidAsync("studyScopeLayout.detachZoom"); } catch { /* Fenster wird geschlossen */ }
+        try { _ = JS.InvokeVoidAsync("studyScopeHelp.detach"); } catch { /* Fenster wird geschlossen */ }
         selfRef?.Dispose();
     }
 
